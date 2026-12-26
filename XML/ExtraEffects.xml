@@ -512,4 +512,28 @@
     <Price source="Plant" min="4" max="7" />
     <Price source="Skill" min="49" max="62" />
   </Effect>
+  <Effect id="ShockMiasma" class="Resanagia.Effect_Miasma" sources="Spell Wand Scroll Skill" name="雷の瘴気" itemName="雷の瘴気" element="電撃" harmful="true" risk="4" pool="30" description="毎ターン電撃ダメージを受け、周囲2マスの仲間にうつる。浄化で治る">
+    <Price source="Spell" min="82" max="108" />
+    <Price source="Wand" min="68" max="90" />
+    <Price source="Scroll" min="39" max="51" />
+    <Price source="Skill" min="98" max="130" />
+  </Effect>
+  <Effect id="PoisonMiasma" class="Resanagia.Effect_Miasma" sources="Spell Wand Scroll Skill" name="毒の瘴気" itemName="毒の瘴気" element="毒" harmful="true" risk="4" pool="30" description="毎ターン毒ダメージを受け、周囲2マスの仲間にうつる。浄化で治る">
+    <Price source="Spell" min="82" max="108" />
+    <Price source="Wand" min="68" max="90" />
+    <Price source="Scroll" min="39" max="51" />
+    <Price source="Skill" min="98" max="130" />
+  </Effect>
+  <Effect id="FireMiasma" class="Resanagia.Effect_Miasma" sources="Spell Wand Scroll Skill" name="炎の瘴気" itemName="炎の瘴気" element="火炎" harmful="true" risk="4" pool="30" description="毎ターン火炎ダメージを受け、周囲2マスの仲間にうつる。浄化で治る">
+    <Price source="Spell" min="82" max="108" />
+    <Price source="Wand" min="68" max="90" />
+    <Price source="Scroll" min="39" max="51" />
+    <Price source="Skill" min="98" max="130" />
+  </Effect>
+  <Effect id="FrostMiasma" class="Resanagia.Effect_Miasma" sources="Spell Wand Scroll Skill" name="氷の瘴気" itemName="氷の瘴気" element="氷結" harmful="true" risk="4" pool="30" description="毎ターン氷結ダメージを受け、周囲2マスの仲間にうつる。浄化で治る">
+    <Price source="Spell" min="82" max="108" />
+    <Price source="Wand" min="68" max="90" />
+    <Price source="Scroll" min="39" max="51" />
+    <Price source="Skill" min="98" max="130" />
+  </Effect>
 </Effects>

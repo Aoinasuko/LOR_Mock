@@ -17,8 +17,11 @@
 
 | 定義ファイル | 初期データ | 変更できる主な項目 |
 | --- | --- | --- |
-| [Creatures.xml](../XML/Creatures.xml) | 旅人 6 種族、住民 5 職種、[通常敵 310 種](Bestiary.md)、固有種 3 種、リザナギア、野生動物 120 種 | 記号、色、[基礎レベル・技能・部位別攻撃・歴史からの習得](CreatureRoster.md)、能力、耐性、体型、特技、食性、適温、生息域、[全体HPの有無](Vitality.md)、[賢さ](Tactics.md) |
-| [Races.xml](../XML/Races.xml) | 人型 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
+| [UniqueNPC.xml](../XML/UniqueNPC.xml) | リザナギアと固有住民3人 | [ボスの能力と住民の種族、技能、性格、挨拶](UniqueNPC.md) |
+| [FixBuild.xml](../XML/FixBuild.xml) | [建物の固定図面](FixBuild.md) | 各階の地形、階段、昇降機、家具、露店、[生物の配置](FixSpawn.md) |
+| [TownFurniture.xml](../XML/TownFurniture.xml) | [街や村の機能家具](TownFurniture.md) | 施設やギルドに合う家具の候補、配置の確率 |
+| [Creatures.xml](../XML/Creatures.xml) | 旅人 6 種族、住民 5 職種、[通常敵 350 種](Bestiary.md)、固有種 3 種、野生動物 120 種 | 記号、色、[基礎レベル・技能・部位別攻撃・歴史からの習得](CreatureRoster.md)、能力、耐性、体型、特技、食性、適温、生息域、[全体HPの有無](Vitality.md)、[賢さ](Tactics.md) |
+| [Races.xml](../XML/Races.xml) | [全 115 種族](RaceCatalog.md)のうち旅人は 6 種族 | [六大能力の初期値](Progression.md)、生成年齢、寿命、遺伝する特徴、婚姻条件。[家族と血統](Family.md) |
 | [Biomes.xml](../XML/Biomes.xml) | 海を含む 10 種 | 気候帯、出現比率、標高、気温、植生、地図の色と文字、動物相。[追加例](GeographyData.md) |
 | [Strongholds.xml](../XML/Strongholds.xml) | 17 系統の群れと 10 種の拠点 | [洞窟・廃墟](Strongholds.md)の種類別生成数、記号、群れの規模、来歴 |
 | [Structures.xml](../XML/Structures.xml) | [山の横穴](MountainSettlements.md)を含む恒久建造物 54 種、[フラシア](FlasiaStructures.md) 4 種、修飾 30 種、滅亡都市の廃墟 | [種類別の生成数](StructureCounts.md)、バイオーム、レベル、階数、[階ごとの命令](GeographyData.md)、歴史上の役割 |
@@ -38,8 +41,8 @@
 | [Workshop.xml](../XML/Workshop.xml) | 作業台 5 種、素材 6 系統、薬・道具の製法 19 種、魔法書と巻物の製本 | 店と作業台の対応、在庫、材料の個数、製法を教える職種と対応する術。[鍛冶と製作](Workshop.md) |
 | [Guilds.xml](../XML/Guilds.xml) | 3 ギルド、25 種類の術 | 支部の出現率、料金、修練時間、在庫、注文可能な術。[支部の編集](Guilds.md) |
 | [Arrows.xml](../XML/Arrows.xml) | 材質 7 種、塗布 9 通り | 矢の束の本数、材質候補、近接武器と矢に塗る薬の威力換算率。[矢と薬の編集](Arrows.md) |
-| [Bodies.xml](../XML/Bodies.xml) | 33 体型、固有種の前肢・後肢各 5 種 | 体型別の部位構成、名称と HP 配分、翼の有無、通常敵の武装。[生物の編集例](Creatures.md) |
-| [Speeds.xml](../XML/Speeds.xml) | 12 の役割と種族別の指定 370 件 | 個体ごとの基準速度の範囲。[行動と経過時間](Simulation.md) |
+| [Bodies.xml](../XML/Bodies.xml) | 34 体型、固有種の前肢・後肢各 5 種 | 体型別の部位構成、名称と HP 配分、翼の有無、通常敵の武装。[生物の編集例](Creatures.md) |
+| [Speeds.xml](../XML/Speeds.xml) | 12 の役割と生物別の指定 470 件 | 個体ごとの基準速度の範囲。[行動と経過時間](Simulation.md) |
 | [Personality.xml](../XML/Personality.xml) | 10 軸 | 両端の名称、性格と行動・相性の関係。[性格を増やす](Personality.md) |
 | [Wands.xml](../XML/Wands.xml) | 触媒 10 種 | 基本回数、触媒ごとの回数と威力の補正。[魔法杖](Wands.md) |
 | [Items.xml](../XML/Items.xml) | 薬 8、魔法書 7、巻物 8、金貨、旅の手帳、魔法杖、矢、看板、檻、道具 56、食料 7、容器 5、交換品 4、松明、竜の血 | 名称、効能、基礎値、価格、材質、重量、容量、耐水性、保冷、鮮度。[所持品と容器](Inventory.md) |
@@ -69,7 +72,7 @@
 | [Requests.xml](../XML/Requests.xml) | 依頼（15日更新） | [依頼条件と期限、報酬、達成判定、受注・報告・失効通知](ModSociety.md) |
 | [Services.xml](../XML/Services.xml) | 施設と話題（追加サービス・情報屋） | [区画の生成率、独自支部、有料サービス、営業時間と利用条件](ModSociety.md) |
 | [NpcActions.xml](../XML/NpcActions.xml) | NPCの意思決定（追加用の表） | [戦闘時・通常時の候補、性格、対象選び、優先度と独自行動](ModCombat.md) |
-| [EnemySkills.xml](../XML/EnemySkills.xml) | 敵の技（射程と消費・再使用） | [射程、消費、準備、中断、再使用、発動時の処理](ModCombat.md) |
+| [EnemySkills.xml](../XML/EnemySkills.xml) | [固有技 21 種](EnemySkills.md) | [射程、消費、準備、中断、再使用、発動時の処理](ModCombat.md) |
 | [CombatRules.xml](../XML/CombatRules.xml) | 攻撃の補正（追加用の表） | [命中や威力、耐性の補正、攻撃結果の通知](ModCombat.md) |
 | [FixedFormulas.xml](../XML/FixedFormulas.xml) | 固定処方（追加用の表） | [共通効能から作る薬、複合処方、魔法書と巻物、武器と矢への塗布・命中通知](ModCombat.md) |
 | [SpellShapes.xml](../XML/SpellShapes.xml) | 術と薬の形（9種） | [射程、半径、範囲内のマス、処方ごとの発動条件](ModCombat.md) |

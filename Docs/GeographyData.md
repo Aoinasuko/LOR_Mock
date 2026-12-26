@@ -2,6 +2,10 @@
 
 世界を作るときに [Biomes.xml](../XML/Biomes.xml) の地形候補を使い、500 年の歴史を進めながら [Structures.xml](../XML/Structures.xml) の設計に従って建造物や遺跡を配置する。設計の変更は新しい世界で確かめる。バイオームや設計の番号は定義の順序で変わるため、開発中のデータ変更後に以前のセーブを読み直す運用は想定しない。
 
+## 固定図面を使う
+
+都市は `Settlement`、塔・砦・地下迷宮は `Form` の `fixBuild` から [FixBuild.xml](../XML/FixBuild.xml) の図面を呼び出せる。[地図と設備の書き方](FixBuild.md)、[生物の指定配置](FixSpawn.md)、[サンプルMOD](../SampleMods/StarLoft)を参照。
+
 ## 現存する集落の数
 
 [WorldTerrain.xml](../XML/WorldTerrain.xml) の `Land` に、元年の件数 `minTowns="50" maxTowns="70"` と 500 年後の目標 `minSurvivingTowns="120" maxSurvivingTowns="150"` を指定する。戦争で滅んだ集落や、放棄される開拓地は現存数から除外して補う。詳しくは[500年後の集落と山の横穴](MountainSettlements.md)を参照。

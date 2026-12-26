@@ -341,6 +341,19 @@
     <Part slot="LeftSensor" name="左霊眼" percent="42" />
     <Part slot="RightSensor" name="右霊眼" percent="42" />
   </Body>
+  <Body id="mindveil" attacks="eye">
+    <Part slot="Head" name="受信冠" percent="90" />
+    <Part slot="Core" name="思念核" percent="145" />
+    <Part slot="LeftArm" name="左触腕" percent="84" />
+    <Part slot="RightArm" name="右触腕" percent="84" />
+    <Part slot="LeftLeg" name="左浮袋" percent="78" />
+    <Part slot="RightLeg" name="右浮袋" percent="78" />
+    <Part slot="LeftEye" name="左晶眼" percent="35" />
+    <Part slot="RightEye" name="右晶眼" percent="35" />
+    <Part slot="LeftSensor" name="左念角" percent="41" />
+    <Part slot="RightSensor" name="右念角" percent="41" />
+    <Part slot="Gland" name="共鳴嚢" percent="46" inside="Core" chance="17" />
+  </Body>
   <Body id="eye" attacks="eye">
     <Part slot="Head" name="瞳孔" percent="100" />
     <Part slot="Core" name="眼球" percent="150" />

@@ -1,0 +1,19 @@
+<Language>
+  <Text key="Storeys.Sturdy">Spans up to {0} tiles from a support below.</Text>
+  <Text key="Storeys.Lift">Joins two floors. Build another section above to extend the shaft.</Text>
+  <Text key="Storeys.Mixed">Stairs and lifts need separate landings.</Text>
+  <Text key="Storeys.LiftUse">[PgUp] Up  [PgDn] Down</Text>
+  <Text key="Storeys.SturdyBuilt">You lay a reinforced floor of {0}.</Text>
+  <Text key="Storeys.LiftBuilt">Your {0} lift connects {1} and {2}.</Text>
+  <Text key="Storeys.Arrived">The lift takes you to {0}.</Text>
+  <Text key="Storeys.Actor">{0} takes the lift {1}.</Text>
+  <Text key="Storeys.Here">There is a lift here.</Text>
+  <Text key="Storeys.Ascend">Take the lift up</Text>
+  <Text key="Storeys.Descend">Take the lift down</Text>
+  <Text key="Storeys.Destination">Lift from {0}  ·  Destination</Text>
+  <Text key="Storeys.Trip">{0} → {1}</Text>
+  <Text key="Town.OpenShop">{0} · {1}</Text>
+  <Text key="Town.TavernStall">Food and hirelings (35 G). Ask the broker for appraisals or rumours.</Text>
+  <Text key="Town.Shelf">Shelf   {0}</Text>
+  <Text key="Town.Shopkeeper">Shopkeeper   {0}</Text>
+</Language>

@@ -12,25 +12,27 @@ internal enum Intelligence { Hearsay, Investigation, Lesson }
 
 public static partial class Society
 {
-    // The innkeeper, recruit and broker must all be reachable from the door.
-    // A crowded entrance may require a seat farther inside the room.
+    // Prefer the entrance of an enclosed tavern or the keeper of an open stall.
     internal static void SeatInformant(Game g, Site town)
     {
         var host = g.Actors.Find(a => a.SiteId == town.Id && a.Facility == Facility.Tavern && a.Role == Role.Merchant);
         if (host == null || g.Actors.Any(a => a.SiteId == town.Id && a.Informant)) return;
-        var door = g.Cells(town, 0).First(c => c.Tile.Terrain == Terrain.Door &&
-            Math.Abs(c.X - host.HomeX) + Math.Abs(c.Y - host.HomeY) == 1);
+        int z = host.HomeZ;
+        (int X, int Y) door = host.Shop is { DoorX: >= 0 } shop ? (shop.DoorX, shop.DoorY) : (host.HomeX, host.HomeY);
         int dx = host.HomeX - door.X, dy = host.HomeY - door.Y;
-        var spot = g.Cells(town, 0).Where(c => c.Tile is { Facility: Facility.Tavern, Terrain: Terrain.Floor, ShelfId: 0 })
+        var spot = g.Cells(town, z).Where(c => c.Tile is { Terrain: Terrain.Floor, ShelfId: 0 } &&
+            Markets.SamePlot(g, host, c.Tile) && (c.Tile.Stall ? Markets.StallSpace(g, c.X, c.Y, z, c.Tile) :
+                Construction.At(g, c.X, c.Y, z) == null))
             .Select(c => (x: c.X, y: c.Y))
             .OrderBy(c => (Math.Max(Math.Abs(c.x - door.X), Math.Abs(c.y - door.Y)),
                 Math.Abs(c.x - host.HomeX - dy) + Math.Abs(c.y - host.HomeY + dx)))
-            .First(c => g.Occupant(c.x, c.y) == null && g.Player.Distance(c.x, c.y, 0) > 0);
+            .FirstOrDefault(c => g.Occupant(c.x, c.y, z) == null && g.Player.Distance(c.x, c.y, z) > 0);
+        if (spot == default) return;
         uint state = g.State;
         try
         {
             g.State = WorldGen.Sample(g.Seed, town.Id, 721) | 1u;
-            var a = Person(g, town, spot.x, spot.y, Role.Resident, Facility.Tavern);
+            var a = Person(g, town, spot.x, spot.y, Role.Resident, Facility.Tavern, z);
             a.Informant = true;
             a.Color = 0xffc862;
             a.Background = "旅人から各地の噂や暮らしの知恵を買い集めている。";

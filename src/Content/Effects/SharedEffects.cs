@@ -13,6 +13,7 @@ internal sealed record EffectDefinition(Essence Id, string Name, string Element,
     public string ItemName { get; init; } = Name;
     public EffectSource Sources { get; init; } = EffectSource.All;
     public Dictionary<(EffectSource, Shape?), EffectPrices.Range> Prices { get; init; } = [];
+    public bool Fatal { get; init; }
     public bool IgnoresResistance => Id == Essence.SoulBurn;
 }
 
@@ -81,7 +82,7 @@ internal static class SharedEffects
             foreach (var e in root.Elements())
             {
                 if (e.Name != "Effect") throw e.Error("Effect を指定してください。");
-                e.Only("id", "name", "itemName", "element", "harmful", "risk", "pool", "description", "class", "sources");
+                e.Only("id", "name", "itemName", "element", "harmful", "risk", "pool", "description", "class", "sources", "fatal");
                 string key = e.Required("id");
                 var handler = ModHooks.Bind<Effect_Behavior>(e);
                 if (!TryResolve(key, out var id))
@@ -106,7 +107,7 @@ internal static class SharedEffects
                 var definition = new EffectDefinition(id, name, element, e.Flag("harmful"),
                     e.Number("risk", 1, 5), pool, e.Required("description"))
                 {
-                    Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
+                    Fatal = e.Flag("fatal"), Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
                 };
                 if (!definitions.TryAdd(id, definition)) throw e.Error($"重複した効能 {id}");
             }

@@ -12,7 +12,9 @@ internal static partial class Workstations
             PlanId = item.BaseId, MaterialId = item.MaterialId, X = x, Y = y, Z = z,
             Original = tile.Terrain, BuilderId = builderId, ShopOwnerId = shopOwnerId, StationItem = item
         };
-        g.Furnishings.Add(Game.Index(x, y, z), f);
+        long key = Game.Index(x, y, z);
+        g.Furnishings.Add(key, f);
+        g.UpdateLight(key);
         (item.X, item.Y, item.Z) = (x, y, z);
         tile.Terrain = Terrain.Floor;
         if (f.Plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnBuilt(g, f));
@@ -22,8 +24,9 @@ internal static partial class Workstations
     internal static bool Place(Game g, Item item, int x, int y)
     {
         var p = g.Player;
-        if (!p.Bag.Contains(item) || !Smithing.IsBench(item) || Markets.Unpaid(item) || item.Durability <= 0) return false;
-        var plan = Construction.Plans[item.BaseId];
+        var crown = TreeFurniture.Of(item);
+        if (!p.Bag.Contains(item) || !Smithing.IsBench(item) && crown == null || Markets.Unpaid(item) || item.Durability <= 0) return false;
+        var plan = crown?.Plan ?? Construction.Plans[item.BaseId];
         string reason = Construction.Obstruction(g, plan, x, y);
         if (reason.Length != 0) { g.Log(reason); return false; }
         BaseKnowledge.Learn(p, item);
@@ -49,7 +52,9 @@ internal static partial class Workstations
     {
         if (!g.Player.Alive || g.Player.Distance(f.X, f.Y, f.Z) > 1 || f.StationItem == null ||
             Construction.At(g, f.X, f.Y, f.Z) != f) return false;
-        g.Furnishings.Remove(Game.Index(f.X, f.Y, f.Z));
+        long key = Game.Index(f.X, f.Y, f.Z);
+        g.Furnishings.Remove(key);
+        g.UpdateLight(key);
         var tile = g.At(f.X, f.Y, f.Z);
         if (tile.Flood == null || tile.BridgeMaterial != null) tile.Terrain = f.Original;
         Construction.Removed(g, f, false);

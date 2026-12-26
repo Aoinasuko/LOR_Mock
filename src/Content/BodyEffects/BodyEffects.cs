@@ -4,10 +4,13 @@ namespace Resanagia;
 // mutable stats are saved too, so unrelated gains survive expiry and reload.
 public sealed class BodyClock
 {
-    public int Doom, Fever, Still, Haste, Wither, Lifeline, Grounded, Shield, Barrier;
+    public int Doom, Fever, Still, Haste, Wither, Lifeline, Grounded, Shield, Barrier, CatsEye;
     public int? DoomSource, FeverSource;
+    public MiasmaCurse? Miasma;
     public bool Flies, WingFlight;
-    internal bool Empty => (Doom | Fever | Still | Haste | Wither | Lifeline | Grounded | Shield) == 0;
+    internal int CurseCount => (Doom > 0 ? 1 : 0) + (Wither > 0 ? 1 : 0) + (Fever > 0 ? 1 : 0) +
+        (Still > 0 ? 1 : 0) + (Miasma != null ? 1 : 0);
+    internal bool Empty => Miasma == null && (Doom | Fever | Still | Haste | Wither | Lifeline | Grounded | Shield | CatsEye) == 0;
 }
 
 public partial class Actor
@@ -69,6 +72,7 @@ internal static class BodyEffects
         List<string> states = [];
         void Show(string name, int turns) { if (turns > 0) states.Add(name + turns); }
         Show(Loc.T("Log.BodyEffects.Status.01"), b.Doom);
+        if (b.Miasma is { } curse) Show(Loc.Label(Flora.Label(curse.Effect)) + " ", curse.Remaining);
         Show(Loc.T("Log.BodyEffects.Status.02"), b.Fever);
         Show(Loc.T("Log.BodyEffects.Status.03"), b.Still);
         Show(Loc.T("Log.BodyEffects.Status.04"), b.Wither);
@@ -76,6 +80,7 @@ internal static class BodyEffects
         Show(Loc.T("Log.BodyEffects.Status.06"), b.Lifeline);
         Show(Loc.T("Log.BodyEffects.Status.07"), b.Haste);
         Show(Loc.T("Log.BodyEffects.Status.08"), b.Shield);
+        Show(Loc.Label("猫の目") + " ", b.CatsEye);
         return string.Join(" ", states);
     }
 
@@ -92,6 +97,7 @@ internal static class BodyEffects
         if (b.Wither > 0) Stats.Mutate(a, Stat.筋力, 5);
         b.Doom = b.Still = b.Fever = b.Wither = 0;
         b.DoomSource = b.FeverSource = null;
+        b.Miasma = null;
         if (restoreFlight && b.Grounded > 0) RestoreFlight(a, b);
         if (b.Empty) a.BodyClock = null;
     }
@@ -125,6 +131,11 @@ internal static class BodyEffects
                 if (!a.Alive) return;
             }
         }
+        if (b.Miasma != null)
+        {
+            Sim.TickMiasma(g, a, b);
+            if (!a.Alive) return;
+        }
         if (b.Lifeline > 0)
         {
             b.Lifeline--;
@@ -137,6 +148,7 @@ internal static class BodyEffects
             }
         }
         if (b.Still > 0) b.Still--;
+        if (b.CatsEye > 0) b.CatsEye--;
         if (b.Haste > 0 && --b.Haste == 0) a.MutationSpeed -= 30;
         if (b.Wither > 0 && --b.Wither == 0) Stats.Mutate(a, Stat.筋力, 5);
         if (b.Grounded > 0 && --b.Grounded == 0) RestoreFlight(a, b);
@@ -274,7 +286,7 @@ internal static class BodyEffects
                 if (a.BodyClock is { } blessed)
                 {
                     if (blessed.Haste > 0) a.MutationSpeed -= 30;
-                    blessed.Haste = blessed.Lifeline = 0;
+                    blessed.Haste = blessed.Lifeline = blessed.CatsEye = 0;
                     ReleaseShield(a, blessed);
                     if (blessed.Empty) a.BodyClock = null;
                 }

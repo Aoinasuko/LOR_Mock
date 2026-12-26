@@ -153,4 +153,13 @@
   <Def id="鰭" name="Fin" />
   <Def id="根" name="Root" />
   <Def id="蹄" name="Hoof" />
+  <Def id="受信冠" name="Crown" />
+  <Def id="思念核" name="Mind core" />
+  <Def id="左浮袋" name="Left float" />
+  <Def id="右浮袋" name="Right float" />
+  <Def id="左晶眼" name="Left prism eye" />
+  <Def id="右晶眼" name="Right prism eye" />
+  <Def id="左念角" name="Left mind horn" />
+  <Def id="右念角" name="Right mind horn" />
+  <Def id="共鳴嚢" name="Resonance sac" />
 </Language>

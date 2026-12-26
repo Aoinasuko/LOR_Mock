@@ -113,4 +113,5 @@
   <Def id="トンボ" name="Dragonfly" heritage="Four agile wings" />
   <Def id="ガ" name="Moth" heritage="Powdered wings" />
   <Def id="クモ" name="Spider" heritage="Silk glands" />
+  <Def id="異界生物" name="Otherworlder" heritage="Thought-sensing antennae" />
 </Language>

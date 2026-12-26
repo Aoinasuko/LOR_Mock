@@ -16,7 +16,7 @@ public static partial class WorldGen
 {
     static readonly (int X, int Y)[] Neighbors = [(1, 0), (0, 1), (-1, 0), (0, -1)];
 
-    static void ConnectLevels(Game g, int x, int y, int z, int dz)
+    internal static void ConnectLevels(Game g, int x, int y, int z, int dz)
     {
         var lower = g.At(x, y, Math.Min(z, z + dz));
         var higher = g.At(x, y, Math.Max(z, z + dz));

@@ -121,6 +121,8 @@ DLL のクラスは `Resanagia` の各基底クラスを継承し、公開され
 
 ## 23　ダンジョンの命令
 
+各階を1マスずつ指定する場合は、[固定図面と生物の配置](FixBuild.md)を使う。[梟の星見やぐら](../SampleMods/StarLoft)では、同じ塔が複数か所に建ち、どの塔の2階にもモリフクロウが現れる。
+
 建造物の数や階数の指定は[地形と建造物の XML](GeographyData.md)、初期配置の例は[建造物ごとの生成数](StructureCounts.md)を参照。
 
 [Structures.xml](../XML/Structures.xml) の `Command` は繰り返し使える部品。`code` には Join と Room だけを並べる。再帰参照はできない。各階は Tower、Maze、DenseMaze、Cavern のいずれかから開始し、展開後は 64 命令まで。

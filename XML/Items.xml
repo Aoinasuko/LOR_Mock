@@ -161,4 +161,51 @@
   <Tool id="manaCell" name="蓄電器" material="copper" weight="520" power="1" price="20" effect="古代の器" />
   <Tool id="worryStone" name="磨き石" material="basalt" weight="260" power="1" price="20" effect="古代の器" />
   <Tool id="windChimes" name="風鈴" material="seaSilver" weight="120" power="1" price="20" effect="古代の器" />
+  <!-- 樹上の街の家具 -->
+  <Tool id="crownCounter" name="枝編みの勘定台" effect="商品棚から取った品を精算する。" class="Resanagia.Item_TreeFurniture" material="oak" power="1" weight="2200" price="28">
+    <ModSettings use="Counter" glyph="C" color="87EAD0" turns="0" light="0"/>
+  </Tool>
+  <Tool id="crownSeat" name="虹傘茸の腰掛け" effect="柔らかな茸に腰を下ろし、疲れを癒やす。" class="Resanagia.Item_TreeFurniture" material="cedar" power="30" weight="1200" price="16">
+    <ModSettings use="Seat" glyph="h" color="D68CF1" turns="30" light="0"/>
+  </Tool>
+  <Tool id="crownHerb" name="露摘みの吊り鉢" effect="葉先の露が毒を和らげる。" class="Resanagia.Item_TreeFurniture" material="pine" power="10" weight="610" price="40">
+    <ModSettings use="Herb" glyph="v" color="A4E6AE" turns="90" light="0"/>
+  </Tool>
+  <Tool id="crownBed" name="花織りの吊り寝台" effect="花びらに包まれて眠ると、傷の治りが早い。" class="Resanagia.Item_TreeFurniture" material="cotton" power="1" weight="1840" price="55">
+    <ModSettings use="Bed" glyph=")" color="FE99BD" turns="0" light="0"/>
+  </Tool>
+  <Tool id="crownLamp" name="宙を漂う蛍灯" effect="淡い光で周囲を照らす。" class="Resanagia.Item_TreeFurniture" material="quartz" power="1" weight="350" price="65">
+    <ModSettings use="Lamp" glyph="*" color="FFF294" turns="0" light="5"/>
+  </Tool>
+  <Tool id="crownScope" name="星見の筒" effect="遠くの地形を地図に写す。高い階ほど遠くが見える。" class="Resanagia.Item_TreeFurniture" material="copper" power="4" weight="2340" price="99">
+    <ModSettings use="Scope" glyph="/" color="97CFEB" turns="0" light="0"/>
+  </Tool>
+  <Tool id="crownNectar" name="花蜜の醸造樽" effect="木の実か野菜を入れ、魔力を補う花蜜酒を醸す。" class="Resanagia.Item_TreeFurniture" material="oak" power="8" weight="2600" price="72">
+    <ModSettings use="Nectar" glyph="U" color="DDA065" turns="90" light="0"/>
+  </Tool>
+  <Tool id="crownDummy" name="枝組みの稽古人形" effect="手にした武器か、素手の扱いを鍛える。" class="Resanagia.Item_TreeFurniture" material="oak" power="1" weight="3400" price="32">
+    <ModSettings use="Dummy" glyph="Y" color="D9BC78" turns="10" light="0"/>
+  </Tool>
+  <Tool id="crownChime" name="鈴蘭の風鈴" effect="澄んだ音色が守りをもたらす。" class="Resanagia.Item_TreeFurniture" material="quartz" power="12" weight="110" price="62">
+    <ModSettings use="Chime" glyph="j" color="A5ECFF" turns="144" light="0"/>
+  </Tool>
+  <Tool id="crownAging" name="風干しの熟成棚" effect="肉や魚を干し、旨味を引き出す。" class="Resanagia.Item_TreeFurniture" material="cedar" power="14" weight="2400" price="44">
+    <ModSettings use="Aging" glyph="]" color="CEAC7C" turns="180" light="0"/>
+  </Tool>
+  <Tool id="crownHearth" name="切り株の暖炉" effect="辺りを暖め、料理の火にもなる。" class="Resanagia.Item_TreeFurniture" material="granite" power="1" weight="4200" price="82">
+    <ModSettings use="Hearth" glyph="{" color="FF9752" turns="0" light="3"/>
+  </Tool>
+  <Tool id="crownGrill" name="木の葉の焼き台" effect="炭火で食材を焼ける。" class="Resanagia.Item_TreeFurniture" material="copper" power="1" weight="1510" price="36">
+    <ModSettings use="Grill" glyph="%" color="F77A64" turns="0" light="1"/>
+  </Tool>
+  <Tool id="crownRation" name="木の実の糧食機" effect="パン、木の実、野菜、卵を旅糧に加工する。" class="Resanagia.Item_TreeFurniture" material="cedar" power="10" weight="1700" price="63">
+    <ModSettings use="Ration" glyph="R" color="B4CC68" turns="18" light="0"/>
+  </Tool>
+  <Tool id="crownWell" name="樹上のつるべ井戸" effect="冷たい水で火を消し、暑さを和らげる。" class="Resanagia.Item_TreeFurniture" material="granite" power="15" weight="5700" price="70">
+    <ModSettings use="Well" glyph="O" color="74D9E6" turns="0" light="0"/>
+  </Tool>
+  <Tool id="crownKiln" name="根土の炭焼き窯" effect="木材を焚火用の木炭に焼き上げる。" class="Resanagia.Item_TreeFurniture" material="granite" power="1" weight="4700" price="73">
+    <ModSettings use="Kiln" glyph="K" color="EBA97C" turns="60" light="0"/>
+  </Tool>
+  <Tool id="crownCoal" name="窯焼きの木炭" effect="焚火を起こす。" class="Resanagia.Item_TreeCoal" material="pine" power="120" weight="140" price="4"/>
 </Items>

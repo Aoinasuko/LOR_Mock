@@ -172,6 +172,7 @@ internal static partial class Cooking
     public static string Heat(Game g)
     {
         var p = g.Player;
+        if (TreeFurniture.Nearby(g, p, grill: true)) return Loc.T("Crown.Heat");
         for (int y = p.Y - 1; y <= p.Y + 1; ++y)
             for (int x = p.X - 1; x <= p.X + 1; ++x)
                 if (g.Inside(x, y) && Burning(g, x, y, p.Z))

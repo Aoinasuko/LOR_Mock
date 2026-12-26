@@ -8,7 +8,7 @@ internal sealed partial class Adventure
     const int StairPage = 5;
     Ravine? Valley => g.Ravines.Find(r => Math.Abs(r.X - P.X) <= 4 && Math.Abs(r.Y - P.Y) <= 3);
     bool HasLevels => !Here.Aquatic && (Here.Rope != null || Here.BuiltSteps || Here.Mine || P.Z != 0 || Local?.EndZ is < 0 or > 0 || Valley != null);
-    bool PlayerStorey => P.Z > 0 && Local == null || Here.StairAbove != null && P.Z == 0;
+    bool PlayerStorey => P.Z > 0 && Local == null || Here.StairAbove != null && P.Z == 0 && Local?.EndZ is null or 0;
     string LevelSite => PlayerStorey ? Loc.T("UI.Floors.LevelSite.01") : Here.Mine ? Loc.T("UI.Floors.LevelSite.02") : Local?.Name ?? Loc.T("UI.Floors.LevelSite.03");
     (int X, int Y, int Min, int Max) Bounds3D
     {
@@ -33,13 +33,13 @@ internal sealed partial class Adventure
                     }
                 return WithRope(P.X, P.Y, min, max);
             }
-            if (Local is { } s) return WithRope(s.X, s.Y, s.MinZ, s.MaxZ);
+            if (Local is { } s) return WithRope(s.IsTown ? P.X : s.X, s.IsTown ? P.Y : s.Y, s.MinZ, s.MaxZ);
             var r = Valley;
             return WithRope(r?.X ?? P.X, r?.Y ?? P.Y, -1, 0);
         }
     }
 
-    // Only present explored cells of this building, even if a second landmark is nearby.
+    // The current town plan is public. Other floors still require exploration.
     bool Charted(int x, int y, int z)
     {
         if (!g.Inside(x, y, z)) return false;
@@ -48,20 +48,27 @@ internal sealed partial class Adventure
         bool same = Here.Mine || PlayerStorey
             ? z == 0 || (z < 0 ? t.Mine : t.BuiltLevel || t.Open && t.SiteId == 0 || t.BridgeMaterial != null)
             : t.SiteId == Here.SiteId && (z == 0 || t.Mine == Here.Mine);
-        return (same || onRope) && (t.Seen || z == P.Z && Sim.CanSee(g, x, y));
+        return (same || onRope) && (t.Seen || z == P.Z && (Local?.IsTown == true || Sim.CanSee(g, x, y)));
     }
     List<(int X, int Y, int Dz)> Stairs(int z)
     {
         var (cx, cy, _, _) = Bounds3D;
         List<(int X, int Y, int Dz)> list = [];
-        for (int y = cy - 5; y <= cy + 5; y++) for (int x = cx - 6; x <= cx + 6; x++)
+        if (Local is { IsTown: true } town)
         {
-            var t = g.At(x, y, z);
-            if ((!t.Up && !t.Down) || !Charted(x, y, z)) continue;
+            foreach (var (x, y, tile) in g.Cells(town, z)) Add(x, y, tile);
+        }
+        else
+            for (int y = cy - 5; y <= cy + 5; y++) for (int x = cx - 6; x <= cx + 6; x++)
+                Add(x, y, g.At(x, y, z));
+        return list;
+
+        void Add(int x, int y, Tile t)
+        {
+            if ((!t.Up && !t.Down) || !Charted(x, y, z)) return;
             if (t.Up) list.Add((x, y, 1));
             if (t.Down) list.Add((x, y, -1));
         }
-        return list;
     }
     void OpenFloors()
     {
@@ -92,8 +99,24 @@ internal sealed partial class Adventure
     }
     void GoToStair((int X, int Y, int Dz) s)
     {
-        if (P.Distance(s.X, s.Y) == 0) Act(() => Sim.Climb(g, s.Dz));
+        if (P.Distance(s.X, s.Y) == 0) ChangeFloor(s.Dz);
         else Travel(s.X, s.Y);
+    }
+    void ChangeFloor(int direction)
+    {
+        if (Here.Lift)
+        {
+            var stops = Storeys.Stops(g, P.X, P.Y, P.Z, direction).ToArray();
+            if (stops.Length > 1)
+            {
+                int origin = P.Z;
+                Open(Loc.T("Storeys.Destination", Game.LevelName(origin)), stops.Select(stop =>
+                    new Row(Game.LevelName(stop), Loc.T("Storeys.Trip", Game.LevelName(origin), Game.LevelName(stop)),
+                        () => Act(() => Sim.Climb(g, stop - origin)), Aqua)));
+                return;
+            }
+        }
+        Act(() => Sim.Climb(g, direction));
     }
     void FloorKey(Keys k, bool shift)
     {
@@ -142,6 +165,7 @@ internal sealed partial class Adventure
                 continue;
             }
             c.Center(left + 1, 9, 38, main ? "[" + Game.LevelName(z) + "]" : Game.LevelName(z), main ? Aqua : Dim);
+            var signs = Local is { IsTown: true } town ? TownSigns(town, z) : [];
             bool any = false;
             for (int dy = -5; dy <= 5; dy++) for (int dx = -6; dx <= 6; dx++)
             {
@@ -149,19 +173,23 @@ internal sealed partial class Adventure
                 if (!Charted(x, y, z)) continue;
                 any = true;
                 Tile t = g.At(x, y, z);
-                var (glyph, fg) = TileStyle(t, 1);
+                var (glyph, fg) = MapTile(g, Local, t, x, y, z, 1);
+                if (Heritage.At(g, x, y, z) is { } decor) (glyph, fg) = (decor.Glyph, decor.Color);
                 if (t.Terrain != Terrain.Door && Construction.At(g, x, y, z) is { } work) (glyph, fg) = (work.Glyph, work.Color);
                 if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
+                if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
+                else if (signs.TryGetValue((x, y), out var sign)) (glyph, fg) = FacilityMark(sign);
                 if (t.Trap is { Found: true }) (glyph, fg) = ('^', Coral);
                 if (main && t.Rope == null && (t.Up || t.Down))
                     fg = stair < steps.Count && steps[stair].X == x && steps[stair].Y == y ? Sun : Dim;
                 if (P.Distance(x, y, z) == 0) { glyph = '@'; fg = Aqua; }
-                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), span: 2);
+                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), t.Stall ? StallColor(t, main) : -1, span: 2);
             }
             if (!any) c.Center(left + 1, 16, 38, Loc.T("UI.Floors.DrawFloors.05"), Faint);
             if (z == P.Z) c.Center(left + 1, 24, 38, Loc.T("UI.Floors.DrawFloors.06"), Aqua);
         }
-        string legend = Loc.T("UI.Floors.DrawFloors.07");
+        var lift = Construction.Plans.GetValueOrDefault("lift");
+        string legend = Loc.T("UI.Floors.DrawFloors.07") + (lift == null ? "" : $"  {lift.Glyph} {lift.Name}");
         string ropeLegend = "< > ↕ " + Loc.T("UI.Rope.Name");
         string altarLegend = Altars.Glyph + " " + Loc.T("Altars.Legend");
         int leftEdge = (Grid.W - Grid.Width(legend) - Grid.Width(ropeLegend) - Grid.Width(altarLegend) - 6) / 2;
@@ -176,7 +204,8 @@ internal sealed partial class Adventure
             var s = steps[i];
             var t = g.At(s.X, s.Y, diagramZ);
             bool usesRope = t.Rope?.Connects(diagramZ + s.Dz) == true;
-            string target = usesRope ? $"{StairGlyph(t)}  " + Loc.T(s.Dz > 0 ? "UI.Rope.Ascend" : "UI.Rope.Descend")
+            string target = t.Lift && !usesRope ? Loc.T(s.Dz > 0 ? "Storeys.Ascend" : "Storeys.Descend")
+                : usesRope ? $"{StairGlyph(t)}  " + Loc.T(s.Dz > 0 ? "UI.Rope.Ascend" : "UI.Rope.Descend")
                 : Loc.T(s.Dz > 0 ? "UI.Floors.DrawFloors.09" : "UI.Floors.DrawFloors.10");
             string position = P.Distance(s.X, s.Y) > 0 ? Bearing(s.X, s.Y)
                 : diagramZ == P.Z ? Loc.T("UI.Floors.DrawFloors.11") : diagramZ > P.Z ? Loc.T("UI.Floors.DrawFloors.12") : Loc.T("UI.Floors.DrawFloors.13");

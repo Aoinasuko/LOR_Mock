@@ -20,7 +20,7 @@ internal static class Heritage
         ("青藍", 0x7aaff9), ("珊瑚", 0xffaa89), ("若草", 0xabdb81), ("象牙", 0xf3e1c6)];
 
     public static DecorDesign? At(Game g, int x, int y, int z) =>
-        z == 0 && g.Interiors.TryGetValue(Game.Index(x, y, z), out int id) ? g.Decor[id - 1] : null;
+        g.Interiors.TryGetValue(Game.Index(x, y, z), out int id) ? g.Decor[id - 1] : null;
 
     public static string Describe(Game g, DecorDesign d)
     {
@@ -115,7 +115,7 @@ internal static class Heritage
     // Group furniture around the centre and outer corners. Keep the doorway
     // and the three squares around its inner edge free for shopkeepers, shelves
     // and tavern staff. A piece is scenery on a walkable floor, never a wall.
-    internal static void Furnish(Game g, Site town, Suite suite, Facility use, WorldGen.Plot p)
+    internal static void Furnish(Game g, Site town, Suite suite, Facility use, WorldGen.Plot p, int z = 0)
     {
         int left = town.X + p.Left + 1, top = town.Y + p.Top + 1;
         int right = left + p.Width - 3, bottom = top + p.Height - 3;
@@ -125,12 +125,15 @@ internal static class Heritage
         for (int y = top; y <= bottom; ++y)
             for (int x = left; x <= right; ++x)
                 if (Math.Max(Math.Abs(x - doorX), Math.Abs(y - doorY)) > 1 &&
+                    town.FixedPlan?.IsReserved(x - town.X, y - town.Y, z) != true &&
+                    town.FixedPlan?.HasSpawn(x - town.X, y - town.Y, z) != true &&
                     (use != Facility.Tavern || !TavernCounter(g, x, y))) open.Add((x, y));
         void Put(DecorDesign design, int x, int y)
         {
+            if (open.Count == 0) return;
             var spot = open.MinBy(c => Math.Abs(c.X - x) + Math.Abs(c.Y - y));
             open.Remove(spot);
-            g.Interiors.Add(Game.Index(spot.X, spot.Y, 0), design.Id);
+            g.Interiors.Add(Game.Index(spot.X, spot.Y, z), design.Id);
         }
         bool gathering = use is Facility.Home or Facility.Tavern or Facility.Inn or Facility.Hall;
         Put(gathering ? suite.Table : suite.Rug, midX, midY);
@@ -149,14 +152,14 @@ internal static class Heritage
         {
             var column = open.MinBy(c => Math.Abs(c.X - midX) + Math.Abs(c.Y - (doorY <= midY ? bottom : top)));
             open.Remove(column);
-            g.At(column.X, column.Y).Pillar = use == Facility.Tavern ? "oak" : use == Facility.Hall ? "granite" : "marble";
+            g.At(column.X, column.Y, z).Pillar = use == Facility.Tavern ? "oak" : use == Facility.Hall ? "granite" : "marble";
         }
         // Local beds use the same sparse index as the rest of the furnishings.
         // The entrance and the counter stay open even in a three-by-three shop.
         if (open.Count > 0) Put(suite.Bed, left, bottom);
         if (open.Count >= 3 && use is Facility.Home or Facility.Barracks or Facility.Inn)
             Put(suite.Bed, right, top);
-        if (use == Facility.Church) Altars.Church(g, town, open);
+        if (use == Facility.Church && open.Count > 0) Altars.Church(g, town, open);
     }
 
     // Add a later commission to an existing room. A change of rulers should

@@ -16,6 +16,8 @@ public partial class Site
     public SettlementShape Shape;
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool Primitive;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool TreeCity;
     public int RadiusX = 6, RadiusY = 5;
     public Project Project;
     public PatrolPoint[] Patrol = [];
@@ -30,9 +32,10 @@ public partial class Tile
 public static partial class WorldGen
 {
     const int TownX = 23, TownY = 18, VillageX = 17, VillageY = 14, KeepX = 6, KeepY = 5;
-    static bool Vacant(Game g, int x, int y, bool town, bool compact = false)
+    static bool Vacant(Game g, int x, int y, bool town, bool compact = false, FixBuild? plan = null)
     {
-        int rx = compact ? VillageX : town ? TownX : KeepX, ry = compact ? VillageY : town ? TownY : KeepY;
+        int rx = plan?.RadiusX ?? (compact ? VillageX : town ? TownX : KeepX);
+        int ry = plan?.RadiusY ?? (compact ? VillageY : town ? TownY : KeepY);
         if (Construction.Occupies(g, x, y, rx + 1, ry + 1)) return false;
         if (g.BuiltHeight.Keys.Any(k => Math.Abs(k % Game.W - x) <= rx + 1 && Math.Abs(k / Game.W - y) <= ry + 1)) return false;
         if (g.Year > g.HistoryYears && Mining.Protected(g, x, y, rx + 1, ry + 1)) return false;
@@ -66,6 +69,7 @@ public static partial class WorldGen
     static (int x, int y)? FindSpace(Game g, bool town, Site? near = null, bool remote = false, Design? design = null)
     {
         int origin = near == null ? -1 : Landmass(g, near.X, near.Y);
+        var plan = design?.FixBuild is { } id ? FixBuild.Get(id) : null;
         for (int i = 0; i < (design == null ? 240 : 4096); i++)
         {
             int x, y;
@@ -85,10 +89,16 @@ public static partial class WorldGen
             if (g.Year > g.HistoryYears)
             {
                 if (g.Player.Distance(x, y) <= TownX) continue;
-                if (!town && (g.Actors.Any(a => a.Alive && a.Z == 0 && a.Distance(x, y) <= KeepX + 1)
+                if (plan != null)
+                {
+                    bool Within(int u, int v, int z) => z >= plan.MinZ && z <= plan.MaxZ &&
+                        Math.Abs(u - x) <= plan.RadiusX + 1 && Math.Abs(v - y) <= plan.RadiusY + 1;
+                    if (g.Actors.Any(a => a.Alive && Within(a.X, a.Y, a.Z)) || g.Ground.Any(i => Within(i.X, i.Y, i.Z))) continue;
+                }
+                else if (!town && (g.Actors.Any(a => a.Alive && a.Z == 0 && a.Distance(x, y) <= KeepX + 1)
                     || g.Ground.Any(i => i.Z == 0 && Math.Abs(i.X - x) <= KeepX + 1 && Math.Abs(i.Y - y) <= KeepY + 1))) continue;
             }
-            if (!Vacant(g, x, y, town)) continue;
+            if (!Vacant(g, x, y, town, plan: plan)) continue;
             var ground = Natural(g, x, y);
             if (ground.Terrain is Terrain.Lava || design != null && !design.Allows(ground.Biome)) continue;
             return (x, y);
@@ -476,8 +486,13 @@ public static partial class WorldGen
             Description = lair ? "石の間から青い霧が立ちのぼる。" : $"{plan.Title}。{StructureCatalog.Hint(type)}に注意。"
         };
         g.Sites.Add(site);
-        BuildKeep(g, site, plan);
-        BuildLevels(g, site);
+        if (design.FixBuild is { } id)
+            FixBuild.Get(id).Build(g, site, Climate(g, x, y), null);
+        else
+        {
+            BuildKeep(g, site, plan);
+            BuildLevels(g, site);
+        }
         string entry = lair ? "Dragon" : project == Project.Memorial ? "Memorial" : "Building";
         Record(g, "", HistoryStories.Compose(g, g.Year, entry, name, origin), site.Id);
         if (project == Project.Survey) return;

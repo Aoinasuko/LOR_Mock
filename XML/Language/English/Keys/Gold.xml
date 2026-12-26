@@ -6,6 +6,7 @@
   <Text key="Gold.Description">1G each    1,000 coins weigh 1g
 Only loose coins can be spent.</Text>
   <Text key="Gold.Drop">Drop 1–{0}G (blank for all)</Text>
+  <Text key="Gold.Pickup">Pick up 1–{0}G (blank for all)</Text>
   <Text key="Gold.Deposit">Store 1–{0}G (blank for all)</Text>
   <Text key="Gold.Withdraw">Take 1–{0}G (blank for all)</Text>
   <Text key="Gold.Invalid">Enter 1–{0}G, or leave blank for all.</Text>

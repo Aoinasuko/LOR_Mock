@@ -131,7 +131,11 @@ public static partial class WorldGen
                 Guilds.Generate(g);
             }
             Roads.OpenLinks(g);
-            if (g.Catalog.Count != 0) Errands.Refresh(g);
+            if (g.Catalog.Count != 0)
+            {
+                Errands.Refresh(g);
+                TownFurniture.Place(g, [s]);
+            }
         }
         return s;
     }
@@ -173,6 +177,15 @@ public static partial class WorldGen
 
     static void Ruin(Game g, Site site, string cause, bool playerAction = false, bool memorial = true)
     {
+        static void ClearFacility(Tile tile)
+        {
+            tile.Facility = Facility.None;
+            tile.BoardId = 0;
+            tile.Stall = false;
+            tile.ShopZone = 0;
+            tile.StockProfile = null;
+        }
+
         Markets.Ruin(g, site);
         site.Ruined = g.Year;
         site.Kind = SiteKind.Ruin;
@@ -187,8 +200,7 @@ public static partial class WorldGen
             {
                 var tile = g.At(x, y);
                 if (tile.SiteId != site.Id) continue;
-                tile.Facility = Facility.None;
-                tile.BoardId = 0;
+                ClearFacility(tile);
                 if (Construction.At(g, x, y, 0) != null) continue;
                 if (tile.WoodFence)
                 {
@@ -202,6 +214,10 @@ public static partial class WorldGen
                 else if (tile.Terrain == Terrain.Door || tile.Terrain == Terrain.Wall && g.Roll(StructureCatalog.WallSurvival) != 0)
                     tile.Terrain = Terrain.Ground;
             }
+        if (site.FixedPlan != null)
+            for (int z = site.MinZ; z <= site.MaxZ; z++)
+                if (z != 0)
+                    foreach (var cell in g.Cells(site, z)) ClearFacility(cell.Tile);
         Altars.Ruin(g, site);
         if (playerAction) Justice.Flee(g, site);
         else
@@ -358,6 +374,9 @@ public static partial class WorldGen
             Discipline.Year(g);
             if (g.Year == g.HistoryYears)
             {
+                // The forest opens its gates in the final year. Count the city
+                // in the census before founding any remaining settlements.
+                FoundFixedTowns(g);
                 foreach (var kind in new[] { SiteKind.Slum, SiteKind.Village, SiteKind.Tribe })
                     if (!g.Sites.Any(s => s.IsTown && s.Kind == kind)) Expand(g, kind);
                 if (!g.Sites.Any(s => s.IsTown && Landmass(g, s.X, s.Y) > 0))
@@ -378,7 +397,7 @@ public static partial class WorldGen
             // New settlements replace losses from wars, while four final plots remain
             // available for any missing settlement types and the island port above.
             int goal = g.Year == g.HistoryYears ? census :
-                foundingCount + (census - 4 - foundingCount) * (g.Year - 1) / (g.HistoryYears - 2);
+                foundingCount + (census - 3 - StructureCatalog.Settlements.Count - foundingCount) * (g.Year - 1) / (g.HistoryYears - 2);
             int missing = goal - g.Sites.Count(s => s.IsTown) + frontier.Count(p => p.Village.IsTown);
             for (int attempts = 0; missing > 0; attempts++)
             {

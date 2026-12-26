@@ -27,6 +27,7 @@ internal static class ItemKnowledge
         item.Studies = g.StudyNotes;
         if (item.PlantId.Length > 0 || item.PlantIngredients != null) item.FloraWorld = g;
         foreach (var inside in item.Contents) Track(g, inside);
+        if (item.FurnitureProduct != null) Track(g, item.FurnitureProduct);
         return item;
     }
 

@@ -46,6 +46,7 @@ public static partial class Sim
         var p = g.Player;
         int vision = AnatomyRules.Sight(p);
         if (p.Z < 0 && g.At(p.X, p.Y, p.Z).Aquatic) return Math.Min(4, vision);
+        if (p.BodyClock is { CatsEye: > 0 }) return vision;
         bool underground = p.Z < 0 && g.At(p.X, p.Y, p.Z) is { SiteId: not 0 } or { Mine: true };
         int radius = underground ? 4 : g.Minute switch
         {
@@ -232,7 +233,7 @@ public static partial class Sim
             if (site.ClanId != "") g.Log(Strongholds.Note(site).TrimEnd());
         }
         if (tile.Up || tile.Down)
-            g.Log(Loc.T(tile.Rope != null ? "Daily.RopeHere" :
+            g.Log(Loc.T(tile.Rope != null ? "Daily.RopeHere" : tile.Lift ? "Storeys.Here" :
                 tile.Up && tile.Down ? "Log.SimEnvironment.EnterTile.02" :
                 tile.Up ? "Log.SimEnvironment.EnterTile.03" : "Log.SimEnvironment.EnterTile.04"));
         if (tile.ShelfId != 0) g.Log(Loc.T("Log.SimEnvironment.EnterTile.05"));
@@ -279,7 +280,8 @@ public static partial class Sim
     {
         int temp = Temperature(g, a.X, a.Y, a.Z);
         int protection = Society.Insulation(a);
-        return (a.Passives.Contains("Fur") ? 0 : a.MinTemp - temp - protection - (a.Torch > 0 || Wonders.EternalHeat(a) ? 5 : 0),
+        int warmth = temp < a.MinTemp - protection && TreeFurniture.Nearby(g, a) ? 8 : 0;
+        return (a.Passives.Contains("Fur") ? 0 : a.MinTemp - temp - protection - warmth - (a.Torch > 0 || Wonders.EternalHeat(a) ? 5 : 0),
             a.Passives.Contains("Heatproof") ? 0 : temp - a.MaxTemp - protection);
     }
 

@@ -13,6 +13,7 @@ public partial class Tile
 internal static partial class Stability
 {
     internal static int Radius = 7;
+    internal static int SturdySpan = 14;
 
     static bool Supports(Game g, int x, int y, int z)
     {
@@ -25,26 +26,46 @@ internal static partial class Stability
 
     // Use the same distance as movement. Scan rings outwards so a solid face
     // stops the search immediately, even on the boundary of an unloaded mine.
-    internal static int Distance(Game g, int x, int y, int z, int omitX = -1, int omitY = -1)
+    internal static int Distance(Game g, int x, int y, int z, int omitX = -1, int omitY = -1, int? span = null)
     {
+        int limit = span ?? Radius - 1;
         bool Solid(int xx, int yy) => (xx != omitX || yy != omitY) && Supports(g, xx, yy, z);
         if (Solid(x, y)) return 0;
-        for (int d = 1; d < Radius; d++)
+        for (int d = 1; d <= limit; d++)
             for (int i = -d; i < d; i++)
                 if (Solid(x + i, y - d) || Solid(x - i, y + d) ||
                     Solid(x - d, y - i) || Solid(x + d, y + i)) return d;
-        return Radius;
+        return limit + 1;
+    }
+
+    // The floor above chooses its span, even when a wall or a lift stands on it.
+    internal static bool Supported(Game g, int x, int y, int z, int omitX = -1, int omitY = -1)
+    {
+        int span = g.At(x, y, z).Sturdy ? SturdySpan : Radius - 1;
+        return Distance(g, x, y, z - 1, omitX, omitY, span) <= span;
+    }
+
+    static IEnumerable<(int X, int Y)> Affected(Game g, int x, int y, int z)
+    {
+        // A reinforced ceiling always has a saved tile. Checking that index
+        // avoids generating distant terrain when digging under wild ground.
+        var above = z == -1 ? g.Surface : g.Levels;
+        for (int yy = y - SturdySpan; yy <= y + SturdySpan; yy++)
+            for (int xx = x - SturdySpan; xx <= x + SturdySpan; xx++)
+            {
+                if (!g.Inside(xx, yy)) continue;
+                bool distant = Math.Max(Math.Abs(xx - x), Math.Abs(yy - y)) >= Radius;
+                if ((distant || !g.Inside(xx, yy, z)) && above.GetValueOrDefault(Game.Index(xx, yy, z + 1))?.Sturdy != true)
+                    continue;
+                if (Ceiling(g, xx, yy, z + 1)) yield return (xx, yy);
+            }
     }
 
     // Test the first storey that would lose support without changing the map.
     internal static bool RisksCollapse(Game g, int x, int y, int z)
     {
         if (z >= Game.MaxZ || !Supports(g, x, y, z)) return false;
-        for (int yy = y - Radius + 1; yy < y + Radius; yy++)
-            for (int xx = x - Radius + 1; xx < x + Radius; xx++)
-                if (g.Inside(xx, yy, z) && Ceiling(g, xx, yy, z + 1) &&
-                    Distance(g, xx, yy, z, x, y) >= Radius) return true;
-        return false;
+        return Affected(g, x, y, z).Any(p => !Supported(g, p.X, p.Y, z + 1, x, y));
     }
 
     internal static string PillarName(string material, int z) =>
@@ -132,7 +153,6 @@ internal static partial class Stability
         return material;
     }
 
-    // A changed support can affect only a 13x13 square on the floor above.
     // Resolve a whole storey together, then propagate upwards, never recursively.
     internal static void Changed(Game g, int x, int y, int z)
     {
@@ -142,14 +162,11 @@ internal static partial class Stability
         while (changed.Count > 0 && z < Game.MaxZ)
         {
             HashSet<(int X, int Y)> candidates = [];
-            foreach (var p in changed)
-                for (int yy = p.Y - Radius + 1; yy < p.Y + Radius; yy++)
-                    for (int xx = p.X - Radius + 1; xx < p.X + Radius; xx++)
-                        if (g.Inside(xx, yy, z) && Ceiling(g, xx, yy, z + 1)) candidates.Add((xx, yy));
+            foreach (var p in changed) candidates.UnionWith(Affected(g, p.X, p.Y, z));
             changed.Clear();
             foreach (var p in candidates)
             {
-                if (Distance(g, p.X, p.Y, z) < Radius) continue;
+                if (Supported(g, p.X, p.Y, z + 1)) continue;
                 broken[(p.X, p.Y, z + 1)] = RemoveCeiling(g, p.X, p.Y, z + 1);
                 changed.Add(p);
             }

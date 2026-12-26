@@ -50,10 +50,15 @@ internal static partial class ModHooks
         Register(typeof(Request_Expedition));
         Register(typeof(Request_Flasia));
         Register(typeof(Item_Expedition));
+        Register(typeof(Item_TreeFurniture));
+        Register(typeof(Item_TreeCoal));
         Register(typeof(Effect_Regrow));
         Register(typeof(Effect_Enhance));
         Register(typeof(Effect_Charm));
         Register(typeof(Effect_Hallucination));
+        Register(typeof(Effect_Miasma));
+        Register(typeof(EnemySkill_CatsEye));
+        Register(typeof(EnemySkill_ShatterHex));
         Register(typeof(Passive_Regenerate));
         Register(typeof(Passive_FastMind));
         foreach (var pack in ContentPacks.Ordered)

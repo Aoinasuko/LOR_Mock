@@ -15,7 +15,7 @@ public static partial class WorldGen
         var occupied = g.Actors.Where(a => a.Z < 0).Select(a => Game.Index(a.X, a.Y, a.Z))
             .Concat(g.Ground.Where(i => i.Z < 0).Select(i => Game.Index(i.X, i.Y, i.Z))).ToHashSet();
         occupied.Add(Game.Index(g.Player.X, g.Player.Y, g.Player.Z));
-        foreach (var site in sites.Where(s => s.Kind == SiteKind.Dungeon))
+        foreach (var site in sites.Where(s => s.Kind == SiteKind.Dungeon && s.FixedPlan == null))
         for (int z = -1; z >= site.MinZ; z--)
         {
             uint roll = Sample(g.Seed ^ 0x162dc035, site.Id, z);

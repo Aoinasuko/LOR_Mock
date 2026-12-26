@@ -2,9 +2,9 @@
 
 [価格設定の書き方](EffectPrices.md)　｜　[効能の説明](SharedEffects.md)　｜　[効能の抽選先](EffectFilters.md)
 
-全209種の効能について、用途ごとの最低価格～最高価格をゴールド（G）で示す。**—** はその用途に基礎価格の設定がないことを表す。
+全213種の効能について、用途ごとの最低価格～最高価格をゴールド（G）で示す。**—** はその用途に基礎価格の設定がないことを表す。
 
-[Effects.xml（94種）](#effectsxml)　｜　[BodyEffects.xml（51種）](#bodyeffectsxml)　｜　[ExtraEffects.xml（64種）](#extraeffectsxml)
+[Effects.xml（94種）](#effectsxml)　｜　[BodyEffects.xml（51種）](#bodyeffectsxml)　｜　[ExtraEffects.xml（68種）](#extraeffectsxml)
 
 ## Effects.xml
 
@@ -167,7 +167,7 @@
 
 ## ExtraEffects.xml
 
-[定義ファイル](../XML/ExtraEffects.xml)　全64種
+[定義ファイル](../XML/ExtraEffects.xml)　全68種
 
 | 名前 | ID | ポーション | 魔法書 | 魔法杖 | 巻物 | 収穫物 | 技術書 |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -235,3 +235,7 @@
 | 強化 | `Enhance` | 32～40 G | 98～124 G | 81～103 G | 46～58 G | — | 118～149 G |
 | 魅了 | `Charm` | 26～34 G | 91～118 G | 76～98 G | 43～55 G | 6～10 G | 109～142 G |
 | 幻覚 | `Hallucination` | 12～15 G | 41～52 G | 34～43 G | 19～24 G | 4～7 G | 49～62 G |
+| 雷の瘴気 | `ShockMiasma` | — | 82～108 G | 68～90 G | 39～51 G | — | 98～130 G |
+| 毒の瘴気 | `PoisonMiasma` | — | 82～108 G | 68～90 G | 39～51 G | — | 98～130 G |
+| 炎の瘴気 | `FireMiasma` | — | 82～108 G | 68～90 G | 39～51 G | — | 98～130 G |
+| 氷の瘴気 | `FrostMiasma` | — | 82～108 G | 68～90 G | 39～51 G | — | 98～130 G |

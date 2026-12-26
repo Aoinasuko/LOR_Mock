@@ -36,7 +36,7 @@ public static partial class Sim
             {
                 if (z != a.HomeZ) return false;
                 var tile = g.At(x, y, z);
-                return tile.SiteId == a.SiteId && tile.Facility == a.Facility;
+                return Markets.SamePlot(g, a, tile);
             }
             bool serving = staff && (p.Distance(a.HomeX, a.HomeY, a.HomeZ) <= 4 ||
                 Markets.InsideShop(g, a) || AtWork(p.X, p.Y, p.Z));
@@ -71,7 +71,7 @@ public static partial class Sim
             if (Distance(x, y, a.HomeX, a.HomeY) > radius || !Open(a, x, y, a.Z)) return;
             var dest = g.At(x, y, a.Z);
             if (dest.SiteId != a.SiteId || dest.Open || dest.Aquatic || dest.Trap != null ||
-                dest.Terrain is Terrain.Stairs or Terrain.Door || staff && dest.Facility != a.Facility ||
+                dest.Terrain is Terrain.Stairs or Terrain.Door || staff && !Markets.SamePlot(g, a, dest) ||
                 Drop(g.At(a.X, a.Y, a.Z), dest) > 0) return;
             Step(a, x, y, a.Z);
         }

@@ -55,6 +55,6 @@ internal static partial class EnemySkills
     internal static bool Unsafe(Game g, Actor a, Actor foe, IEnumerable<Actor> targets)
     {
         if (a.Wits < Intellect.人間並み && !a.Companion) return false;
-        return targets.Any(t => t != foe && (t == a || (t == g.Player ? a.Companion : t.Hostile == a.Hostile)));
+        return targets.Any(t => t != foe && (t == a || (t == g.Player ? a.Companion || !a.Hostile : t.Hostile == a.Hostile)));
     }
 }

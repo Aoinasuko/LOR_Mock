@@ -92,7 +92,7 @@ internal sealed partial class Adventure
                 (focus == null || focus == f))
             {
                 var mirage = Illusion(item);
-                string name = Loc.T("Theft.ShopStation", mirage?.Name ?? f.Name);
+                string name = Loc.T(TreeFurniture.Of(item) != null ? "Crown.Public" : "Theft.ShopStation", mirage?.Name ?? f.Name);
                 Add($"{mirage?.Glyph ?? f.Glyph}   {name}   {place}", null, [item], mirage?.Color ?? f.Color,
                     Loc.T("Theft.Installed"));
             }

@@ -8,6 +8,7 @@ internal enum Layout { Keep, Tower, Hall, Cave, Maze, Mine, Court, Palace }
 internal enum Feature { Rubble, Flood, Roots, Rift, Fire }
 
 internal sealed record DepthBand(int Weight, int Min, int Max);
+internal sealed record FixedSettlement(string Id, string Name, string Description, Biome Biome, string FixBuild, string? Residents);
 internal sealed record Carving(string Op, int X = 0, int Y = 0, int W = 0, int H = 0)
 {
     internal Carving_Behavior? Behavior { get; init; }
@@ -27,6 +28,7 @@ internal sealed record Carving(string Op, int X = 0, int Y = 0, int W = 0, int H
 internal sealed record Design(string Id, string Name, Layout Layout, int Motif, SiteKind Kind, string Generator,
     string Depth, int Min, int Max, HashSet<Biome>? Biomes, bool Wizard, bool Memorial)
 {
+    internal string? FixBuild { get; init; }
     internal string[] Guards { get; init; } = [];
     internal MountainDen Mountainside { get; init; }
     internal FlasiaKind Flasia { get; init; }
@@ -56,6 +58,7 @@ public static class StructureCatalog
     static readonly Dictionary<string, Carving[][]> scripts = [];
     static readonly Dictionary<string, DepthBand[]> bands = [];
     static readonly List<Design> forms = [];
+    static readonly List<FixedSettlement> settlements = [];
     static readonly List<(string Name, Feature Feature, int Severity, string Hint)> aspects = [];
     static readonly Dictionary<Project, (int Type, Design Design)> reserved = [];
     static readonly Dictionary<int, Design> specials = [];
@@ -67,10 +70,12 @@ public static class StructureCatalog
     internal static int FlasiaRolls, FlasiaChance;
     internal static int[] FlasiaForms { get; private set; } = [];
     internal static int MinRemnants, MaxRemnants;
-    internal static IEnumerable<string> SaveKeys => forms.Select(f => "form/" + f.Id)
+    internal static IEnumerable<string> SaveKeys => forms.Select(f => f.FixBuild == null ? $"form/{f.Id}" : $"form/{f.Id}/{f.FixBuild}")
+        .Concat(settlements.Select(s => $"settlement/{s.Id}/{s.FixBuild}"))
         .Concat(aspects.Select(a => "aspect/" + a.Name));
     public static int Count => forms.Count * aspects.Count;
     internal static IReadOnlyList<Design> Forms => forms;
+    internal static IReadOnlyList<FixedSettlement> Settlements => settlements;
     internal static IEnumerable<int> Variants(int index) => Enumerable.Range(0, aspects.Count)
         .Select(a => a * forms.Count + index).Where(k => !specials.ContainsKey(k));
     internal static int AspectCount => aspects.Count;
@@ -128,8 +133,44 @@ public static class StructureCatalog
         return result;
     }
     static int Level(XElement e, string attr, int fallback) => e.Attribute(attr) == null ? fallback : e.Number(attr, 1, 200);
+
+    static FixBuild FixedPlan(XElement e, string id)
+    {
+        try { return FixBuild.Get(id); }
+        catch (InvalidDataException ex) { throw e.Error(ex.Message, "fixBuild"); }
+    }
+
+    static void Settlement(XElement e)
+    {
+        e.Only("id", "name", "description", "biome", "fixBuild", "residents");
+        string id = e.Required("id"), planId = e.Required("fixBuild");
+        string Label(string field) => Loc.Xml("Structures", id, field, e.Required(field));
+        string name = Label("name");
+        if (settlements.Any(s => s.Id == id || s.Name == name))
+            throw e.Error("固定都市の ID または名称が重複しています。");
+        if (!BiomeData.TryParse(e.Required("biome"), out var biome) || biome == Biome.Ocean)
+            throw e.Error("固定都市を置ける地帯を指定してください。", "biome");
+        string? residents = (string?)e.Attribute("residents");
+        if (residents is not (null or "fairy"))
+            throw e.Error("residents は fairy または省略です。", "residents");
+        FixedPlan(e, planId);
+        settlements.Add(new(id, name, Label("description"), biome, planId, residents));
+    }
+
     static void Validate(XElement e, Design d)
     {
+        if (d.FixBuild is { } id)
+        {
+            if (e.Name == "Landmark" || d.Wizard || d.Memorial || d.Mountainside != MountainDen.None ||
+                d.Pack != "" || d.Flasia != FlasiaKind.None)
+                throw e.Error("固定図面は特殊な用途のない通常の Form に指定してください。", "fixBuild");
+            var plan = FixedPlan(e, id);
+            if (plan.UsesTownDecor || plan.MinZ < -WorldGen.MaxDungeonDepth || d.Min > d.Max ||
+                d.Kind == SiteKind.Tower && (plan.MinZ != 0 || plan.MaxZ <= 0) ||
+                d.Kind == SiteKind.Dungeon && (plan.MaxZ != 0 || plan.MinZ >= 0))
+                throw e.Error($"図面「{id}」の階層、都市用区画または Lv 範囲が種類と一致しません。", "fixBuild");
+            return;
+        }
         if (!scripts.ContainsKey(d.Generator) || !bands.TryGetValue(d.Depth, out var depths) ||
             d.Min > d.Max || depths.Any(b => b.Max > (d.Kind == SiteKind.Tower ? Game.MaxZ : WorldGen.MaxDungeonDepth)) ||
             d.Wizard && d.Kind != SiteKind.Tower || d.Memorial && d.Kind != SiteKind.Dungeon)
@@ -146,10 +187,11 @@ public static class StructureCatalog
         int dungeonMin = root.IntOr("dungeonMin", 10, 0, 1000);
         int dungeonMax = root.IntOr("dungeonMax", 20, dungeonMin, 1000);
         Quota = root.Number("quota", 10, 1000);
-        forms.Clear(); aspects.Clear(); scripts.Clear(); bands.Clear(); reserved.Clear(); specials.Clear();
+        forms.Clear(); settlements.Clear(); aspects.Clear(); scripts.Clear(); bands.Clear(); reserved.Clear(); specials.Clear();
         foreach (var e in root.Elements())
-            if (e.Name.LocalName is not ("Command" or "Depth" or "Family" or "Aspect" or "Generator" or "Landmark" or "Ruin") ||
+            if (e.Name.LocalName is not ("Settlement" or "Command" or "Depth" or "Family" or "Aspect" or "Generator" or "Landmark" or "Ruin") ||
                 e.HasElements && e.Name.LocalName is not ("Generator" or "Family")) throw e.Error("不明な構造物定義です。");
+        foreach (var e in root.Elements("Settlement")) Settlement(e);
         var commands = new Dictionary<string, CarvingCommand>();
         foreach (var e in root.Elements("Command"))
         {
@@ -194,7 +236,8 @@ public static class StructureCatalog
             foreach (var f in e.Elements())
             {
                 if (f.Name != "Form" || f.HasElements) throw f.Error("Form が必要です。");
-                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia");
+                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia", "fixBuild");
+                string? fixBuild = f.Attribute("fixBuild") == null ? null : f.Required("fixBuild");
                 var flasia = f.Attribute("flasia") == null ? FlasiaKind.None : f.Choice<FlasiaKind>("flasia");
                 bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null && flasia == FlasiaKind.None;
                 if ((f.Attribute("minCount") == null) != (f.Attribute("maxCount") == null) ||
@@ -202,10 +245,12 @@ public static class StructureCatalog
                     throw f.Error("生成数は群れ以外の形に minCount と maxCount を組にして指定してください。");
                 int min = f.IntOr("minCount", dungeon ? dungeonMin : 0, 0, 1000);
                 var d = new Design(f.Required("id"), f.Required("name"), layout, f.Number("motif", 0, 4), kind,
-                    (string?)f.Attribute("generator") ?? e.Required("generator"), (string?)f.Attribute("depth") ?? e.Required("depth"),
+                    fixBuild != null ? "" : (string?)f.Attribute("generator") ?? e.Required("generator"),
+                    fixBuild != null ? "" : (string?)f.Attribute("depth") ?? e.Required("depth"),
                     Level(f, "minLevel", e.Number("minLevel", 1, 200)), Level(f, "maxLevel", e.Number("maxLevel", 1, 200)),
                     f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"))
                     {
+                        FixBuild = fixBuild,
                         Guards = ((string?)f.Attribute("guards") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries),
                         Flasia = flasia,
                         Mountainside = f.Attribute("mountainside") == null ? MountainDen.None : f.Choice<MountainDen>("mountainside"),
@@ -322,7 +367,9 @@ public static class StructureCatalog
             var d = Definition(key);
             if (g.Year <= g.HistoryYears && d.MaxCount > 0 &&
                 g.Sites.Count(s => s.DesignId == d.Id && s.Kind == d.Kind) >= g.StructureCount(d.MaxCount)) continue;
-            if (!d.Allows(biome))
+            // The preliminary lot was checked for a standard keep. A fixed
+            // plan needs a new clearance check over its actual footprint.
+            if (d.FixBuild != null || !d.Allows(biome))
             {
                 if (relocate(d) is not { } place) continue;
                 (x, y) = place;

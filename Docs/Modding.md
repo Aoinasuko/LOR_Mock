@@ -55,6 +55,14 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
 
 `Mod.xml` や `ModList.xml` 自体が壊れていて一覧を作れない場合は、ファイルを修正して **L** を押す。既存の設定を一覧から変更したときは、保存直前の内容が `Mods/ModList.xml.bak` に残る。再起動に失敗した場合は画面を閉じずに **R** で再試行できる。
 
+## 建物と固有NPCを追加する
+
+[梟の星見やぐら](../SampleMods/StarLoft) は XML だけで森に2階建ての塔を追加する。フォルダごと `Mods` にコピーし、有効化して再起動すると、新しい世界に現れる。
+
+1. [Structures.xml](../SampleMods/StarLoft/XML/Structures.xml) の `fixBuild` で[図面](FixBuild.md)を指定する。
+2. [FixBuild.xml](../SampleMods/StarLoft/XML/FixBuild.xml) で階ごとに床、壁、扉を描き、階段、家具、[生物](FixSpawn.md)の座標を指定する。
+3. 名前や技能が決まった住民を登場させる場合は [UniqueNPC.xml](UniqueNPC.md) に `Resident` を追加し、図面の `Spawn` から `resident` で参照する。モリフクロウなど、通常の生物を指定するときは `creature` を使う。
+
 ## XML だけの例
 
 `Mods/TrailFood/Mod.xml` を作る。ID には半角英数字と `.`、`-`、`_` を使える。大文字小文字だけが違う ID も重複になる。

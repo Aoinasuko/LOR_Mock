@@ -198,13 +198,15 @@ internal static class AttackMethods
 
     public static AttackMethod[] Available(Actor actor, Item? weapon, bool ranged = false)
     {
-        if (weapon != null) return ForWeapon(weapon, ranged);
-        if (ranged) return sets["arrows"];
-        var pool = ForActor(actor);
+        var pool = weapon != null ? ForWeapon(weapon, ranged) : ranged ? sets["arrows"] : ForActor(actor);
+        bool natural = weapon == null && !ranged;
+        bool limited = FatalActions.Restricted(actor);
+        bool Allowed(AttackMethod m) => (!natural || Usable(actor, m.Part)) &&
+            (!limited || m.Chance <= 0 || !FatalActions.Contains(m.Effect));
         for (int i = 0; i < pool.Length; i++)
-            if (!Usable(actor, pool[i].Part))
+            if (!Allowed(pool[i]))
             {
-                pool = pool.Where(m => Usable(actor, m.Part)).ToArray();
+                pool = pool.Where(Allowed).ToArray();
                 break;
             }
         return pool.Length == 0 ? [methods["struggle"].Move] : pool;

@@ -22,6 +22,7 @@ internal static class XmlData
         Bgm.Load();
 
         BiomeData.Load();
+        FixBuild.Load();
         StructureCatalog.Load();
         PrimitiveVillage.Load();
         MaterialDefinitions.Load();
@@ -29,6 +30,7 @@ internal static class XmlData
         Wands.Load();
         ToolUses.Load();
         StockRules.Load();
+        ShopProfiles.Load();
         ElementData.Index();
         SharedEffects.Load();
         Passives.Load();
@@ -41,10 +43,12 @@ internal static class XmlData
         SmallTalk.Load();
         Arrows.Load();
         Guilds.Load();
+        TownFurniture.Load();
         Speeds.Load();
         Society.LoadRelics();
         SkillDefinitions.Load();
         CreatureDefinitions.ResolveSkills();
+        UniqueNPC.LoadResidents();
         Gear.Load();
         MartialArts.Load();
         Faiths.Load();
@@ -53,6 +57,7 @@ internal static class XmlData
         Cooking.Load();
         Workshop.Load();
         Construction.Load();
+        FixBuild.ValidateAll();
         Mining.Load();
         Flora.Load();
         Exposure.Load();

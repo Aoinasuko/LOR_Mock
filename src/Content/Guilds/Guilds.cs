@@ -124,8 +124,8 @@ internal static class Guilds
         }
     }
 
-    internal static bool Available(Game g, Branch b, GuildService service) => g.Player.Z == 0 &&
-        g.At(g.Player.X, g.Player.Y).SiteId == b.SiteId && g.Site(b.SiteId)?.IsTown == true &&
+    internal static bool Available(Game g, Branch b, GuildService service) =>
+        g.At(g.Player.X, g.Player.Y, g.Player.Z).SiteId == b.SiteId && g.Site(b.SiteId)?.IsTown == true &&
         !Justice.Wanted(g, b.SiteId) && g.Branches.Contains(b) && Rules[b.Guild].Service == service;
 
     static bool Pay(Game g, int price)
@@ -190,11 +190,11 @@ internal static class Guilds
         for (int y = p.Y - 1; y <= p.Y + 1; y++)
             for (int x = p.X - 1; x <= p.X + 1; x++)
             {
-                if (p.Distance(x, y) != 1 || !g.Inside(x, y) || g.At(x, y) is not { Walkable: true, Aquatic: false } ||
-                    g.Occupant(x, y) != null) continue;
+                if (p.Distance(x, y) != 1 || !g.Inside(x, y, p.Z) || g.At(x, y, p.Z) is not { Walkable: true, Aquatic: false } ||
+                    g.Occupant(x, y, p.Z) != null) continue;
                 if (!Pay(g, Price(a) + Rules[b.Guild].Fee)) return false;
                 b.People.Remove(a);
-                a.X = a.HomeX = x; a.Y = a.HomeY = y; a.Z = a.HomeZ = 0;
+                a.X = a.HomeX = x; a.Y = a.HomeY = y; a.Z = a.HomeZ = p.Z;
                 g.AddInhabitant(a);
                 Detention.Bind(g, a);
                 return true;

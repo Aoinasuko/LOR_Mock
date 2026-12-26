@@ -6,12 +6,13 @@ internal sealed partial class Adventure
 {
     void CreationRows(List<Row> entries, int x, int y, ref int previous)
     {
-        foreach (var item in P.Bag.Where(i => Smithing.IsBench(i) && !Markets.Unpaid(i) && i.Durability > 0).DistinctBy(i => i.BaseId))
+        foreach (var item in P.Bag.Where(i => (Smithing.IsBench(i) || TreeFurniture.Of(i) != null) && !Markets.Unpaid(i) && i.Durability > 0))
         {
-            var plan = Construction.Plans[item.BaseId];
+            var crown = TreeFurniture.Of(item);
+            var plan = crown?.Plan ?? Construction.Plans[item.BaseId];
             string reason = Construction.Obstruction(g, plan, x, y);
             entries.Add(new($"{plan.Glyph}   " + Loc.T("Station.Place", item.Label),
-                reason == "" ? Loc.T("Station.Own") : reason,
+                reason == "" ? crown?.Description ?? Loc.T("Station.Own") : reason,
                 reason == "" ? () => Act(() => Workstations.Place(g, item, x, y)) : null, reason == "" ? plan.Color : Dim));
         }
         if (Construction.Styles.Count == 0 && !Workshop.Fixtures.Any(f => f.Learned(P))) return;

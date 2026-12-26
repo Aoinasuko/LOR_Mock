@@ -26,7 +26,7 @@ internal static class Creations
 
     internal static bool Suitable(Game g, Item item, ItemDef def) =>
         item.BaseId == def.Id && item.Kind == def.Kind && item.NameKnown && item.Rarity != Rarity.Unique &&
-        !Markets.Unpaid(item) && !item.Stolen && item.Contents.Count == 0 && item.Trap == null &&
+        !Markets.Unpaid(item) && !item.Stolen && item.FurnitureProduct == null && item.Contents.Count == 0 && item.Trap == null &&
         item.Inscription.Length == 0 && !Journals.IsPage(item) && !Detention.Locked(g, item) && MaterialDefinitions.Of(item) != null &&
         (item.Kind != Kind.Arrow || item.ArrowCount > 0);
 

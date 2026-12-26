@@ -28,9 +28,11 @@ internal sealed partial class Adventure
                 () => Act(() => Society.Pay(g, a)), Gold));
         }
         bool atShelf = P.Distance(shelf.X, shelf.Y, shelf.Z) == 0;
-        string instructions = Loc.T("UI.Markets.MarketActions.08", (atShelf ? Loc.T("UI.Markets.MarketActions.07") : Bearing(shelf.X, shelf.Y)), Math.Max(0, shelf.NextDelivery - Markets.Date(g)));
+        string location = shelf.Z != P.Z ? Game.LevelName(shelf.Z) : atShelf ? Loc.T("UI.Markets.MarketActions.07") : Bearing(shelf.X, shelf.Y);
+        string instructions = Loc.T("UI.Markets.MarketActions.08", location, Math.Max(0, shelf.NextDelivery - Markets.Date(g)));
         menu.Add(new(atShelf ? Loc.T("UI.Markets.MarketActions.09") : Loc.T("UI.Markets.MarketActions.10"), instructions,
-            () => { if (atShelf) GroundAt(shelf.X, shelf.Y, () => Meet(a)); else Travel(shelf.X, shelf.Y); }, Aqua));
+            shelf.Z != P.Z ? null : () => { if (atShelf) GroundAt(shelf.X, shelf.Y, () => Meet(a)); else Travel(shelf.X, shelf.Y, toShelf: true); },
+            shelf.Z == P.Z ? Aqua : Dim));
         if (g.Site(a.SiteId)?.Tribute is not { Length: > 0 })
             menu.Add(new(Loc.T("UI.Markets.MarketActions.11"), Loc.T("UI.Markets.MarketActions.12"), () =>
             {

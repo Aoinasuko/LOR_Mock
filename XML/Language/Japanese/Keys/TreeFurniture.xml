@@ -1,0 +1,35 @@
+<Language>
+  <Text key="Crown.Product.Nectar">{0}の花蜜酒</Text>
+  <Text key="Crown.Product.Aging">熟成した{0}</Text>
+  <Text key="Crown.Product.Ration">{0}の旅糧</Text>
+  <Text key="Crown.Take">{0}を取り出した。</Text>
+  <Text key="Crown.Begin">{0}を{1}に仕込んだ。</Text>
+  <Text key="Crown.Unstaffed">店主が見当たらない。</Text>
+  <Text key="Crown.Rest">少し疲れがとれた。</Text>
+  <Text key="Crown.Practice">人形に一撃を打ち込んだ。</Text>
+  <Text key="Crown.Water">冷たい水を浴びた。</Text>
+  <Text key="Crown.Drink">冷たい井戸水を飲んだ。</Text>
+  <Text key="Crown.Well">井戸水を飲む  {0}</Text>
+  <Text key="Crown.Public">街の{0}</Text>
+  <Text key="Crown.Heat">樹上の火床</Text>
+  <Text key="Crown.Wait">あと{0}ターン</Text>
+  <Text key="Crown.Complete">{0}ができている。</Text>
+  <Text key="Crown.Empty">使える材料がない。</Text>
+  <Text key="Crown.Ready">{0}を取り出す</Text>
+  <Text key="Crown.Furniture">それは家具だ。</Text>
+  <Text key="Crown.Action.Counter">支払う</Text>
+  <Text key="Crown.Action.Seat">腰掛ける</Text>
+  <Text key="Crown.Action.Herb">露を飲む</Text>
+  <Text key="Crown.Action.Bed">眠る</Text>
+  <Text key="Crown.Action.Lamp">灯っている</Text>
+  <Text key="Crown.Action.Scope">覗く</Text>
+  <Text key="Crown.Action.Nectar">醸す</Text>
+  <Text key="Crown.Action.Dummy">打ち込む</Text>
+  <Text key="Crown.Action.Chime">鳴らす</Text>
+  <Text key="Crown.Action.Aging">干す</Text>
+  <Text key="Crown.Action.Hearth">料理する</Text>
+  <Text key="Crown.Action.Grill">料理する</Text>
+  <Text key="Crown.Action.Ration">旅糧を作る</Text>
+  <Text key="Crown.Action.Well">水を浴びる</Text>
+  <Text key="Crown.Action.Kiln">炭を焼く</Text>
+</Language>

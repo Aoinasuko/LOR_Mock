@@ -30,11 +30,11 @@ internal static partial class Workstations
                     if (g.At(u, v, z).Terrain == Terrain.Door) return true;
             return false;
         }
-        var spaces = g.Cells(site, z).Where(c => (tower || c.Tile.Facility == owner.Facility) &&
+        var spaces = g.Cells(site, z).Where(c => (tower || Markets.SamePlot(g, owner, c.Tile)) &&
             c.Tile is { Terrain: Terrain.Floor, ShelfId: 0, BoardId: 0, BandId: 0, FaithAltar: null,
                 Up: false, Down: false, Pillar: null, Trap: null, SecretDoor: false, Flood: null } &&
             Heritage.At(g, c.X, c.Y, z) == null && Construction.At(g, c.X, c.Y, z) == null &&
-            !g.At(c.X, c.Y, z + 1).Open)
+            (site.FixedPlan != null || !g.At(c.X, c.Y, z + 1).Open))
             .OrderBy(c => tower ? owner.Distance(c.X, c.Y) : -owner.Distance(c.X, c.Y));
         int index = 0;
         foreach (var (x, y, _) in spaces)

@@ -57,8 +57,10 @@ internal sealed partial class Adventure
     {
         if (Errands.ReportTo(g, q) is not { } recipient || Perception.Hidden(g, recipient))
             return Loc.T("UI.Errands.ErrandText.03");
+        string direction = Bearing(recipient.X, recipient.Y);
+        if (P.Z != recipient.Z) direction = Game.LevelName(recipient.Z) + "  " + direction;
         return Loc.T("Request.Travel.DeliveryClue", g.Site(q.DestinationId)?.Name ?? "", recipient.DisplayName(g),
-            Bearing(recipient.X, recipient.Y), recipient.Sleep > 0 ? Loc.T("UI.Errands.ErrandText.04") : "");
+            direction, recipient.Sleep > 0 ? Loc.T("UI.Errands.ErrandText.04") : "");
     }
 
     string ErrandText(Errand q)
@@ -66,7 +68,7 @@ internal sealed partial class Adventure
         var client = Errands.Client(g, q);
         string name = client == null ? Loc.T("UI.Errands.ErrandText.01") : Loc.T("UI.Errands.ErrandText.02", client.DisplayName(g), client.Affinity);
         var town = g.Site(q.TownId);
-        string where = client == null || Perception.Hidden(g, client) ? Loc.T("UI.Errands.ErrandText.03") : $"{town?.Name}  {Facilities[(int)client.Facility]}  " +
+        string where = client == null || Perception.Hidden(g, client) ? Loc.T("UI.Errands.ErrandText.03") : $"{town?.Name}  {FacilityLabel(client)}  " +
             (P.Z == client.Z ? Bearing(client.X, client.Y) : Game.LevelName(client.Z)) + (client.Sleep > 0 ? Loc.T("UI.Errands.ErrandText.04") : "");
         int end = (q.Until - 1) % 120;
         string deadline = Loc.T("UI.Errands.ErrandText.05", (q.Until - 1) / 120, SeasonName(end), end % 30 + 1);
@@ -132,7 +134,7 @@ internal sealed partial class Adventure
         if (entries.Count == 0)
             entries.Add(new(activeOnly ? Loc.T("UI.Errands.ErrandList.10") : Loc.T("UI.Errands.ErrandList.11"),
                 Loc.T("UI.Errands.ErrandList.12") + (board != null && !activeOnly ? "\n" + ErrandRecord(board.Id) : ""), null, Dim));
-        if (board == null && Local is { IsTown: true } town) entries.Add(BoardGuide(town));
+        if (board == null && P.Z == 0 && Local is { IsTown: true } town) entries.Add(BoardGuide(town));
         string heading = activeOnly ? Loc.T("UI.Errands.ErrandList.13") : Loc.T("UI.Errands.ErrandList.14", board!.Name);
         Open(heading + Loc.T("UI.Errands.ErrandList.17", Errands.Period), entries, null, selected, tab:
             board == null ? null : () => ErrandList(board, !activeOnly));

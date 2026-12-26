@@ -1,0 +1,19 @@
+<Language>
+  <Text key="Storeys.Sturdy">下の階の壁や柱から{0}マスまで支えられる。</Text>
+  <Text key="Storeys.Lift">上下の階をつなぐ。同じ場所に継ぎ足せる。</Text>
+  <Text key="Storeys.Mixed">階段と昇降機は重ねられない。</Text>
+  <Text key="Storeys.LiftUse">[PgUp] 上り　[PgDn] 下り</Text>
+  <Text key="Storeys.SturdyBuilt">{0}で頑丈な床を張った。</Text>
+  <Text key="Storeys.LiftBuilt">{0}の昇降機で{1}と{2}を結んだ。</Text>
+  <Text key="Storeys.Arrived">昇降機で{0}に着いた。</Text>
+  <Text key="Storeys.Actor">{0}が昇降機で{1}。</Text>
+  <Text key="Storeys.Here">ここに昇降機がある。</Text>
+  <Text key="Storeys.Ascend">昇降機で上る</Text>
+  <Text key="Storeys.Descend">昇降機で下りる</Text>
+  <Text key="Storeys.Destination">昇降機　{0}からどこへ？</Text>
+  <Text key="Storeys.Trip">{0} → {1}</Text>
+  <Text key="Town.OpenShop">{0}・{1}</Text>
+  <Text key="Town.TavernStall">食事・傭兵（35 G）。情報屋に鑑定や噂を頼める。</Text>
+  <Text key="Town.Shelf">商品棚   {0}</Text>
+  <Text key="Town.Shopkeeper">店主   {0}</Text>
+</Language>

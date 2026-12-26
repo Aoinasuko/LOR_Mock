@@ -22,7 +22,8 @@ public partial class Actor
             if (Name.Length == 0 || Name == Species) return SpeciesLabel;
             var definition = CreatureDefinitions.Find(Species);
             string title = IsBoss && definition?.BossName == Name ? Loc.Xml("Creatures", Species, "bossName", Name) :
-                Role == Role.Boss || definition?.Title == Name ? Loc.Xml("Creatures", Species, "title", Name) : Name;
+                Role == Role.Boss ? Loc.Xml("UniqueNPC", UniqueNpcId ?? UniqueNPC.BossId, "title", Name) :
+                definition?.Title == Name ? Loc.Xml("Creatures", Species, "title", Name) : Name;
             return Loc.T("Boss.Named", SpeciesLabel, title);
         }
         if (Role is not (Role.Monster or Role.Animal or Role.Beast)) return Name;
@@ -60,6 +61,7 @@ internal static class Perception
         if (distance > 1 && AnatomyRules.Sight(observer) is < 20 and var sight && distance > sight) return true;
         if (!Invisible(target)) return false;
         if (distance > 20) return true;
+        if (observer.BodyClock is { CatsEye: > 0 }) return false;
         bool warm = target.Burning > 0 || !target.ColdBlooded && !target.Passives.Contains("Undead") && Cooking.HasFlesh(target);
         if (warm && Range(observer, true) >= Math.Max(1, distance)) return false;
         return target.Wits == Intellect.無し || Range(observer, false) < Math.Max(1, distance);

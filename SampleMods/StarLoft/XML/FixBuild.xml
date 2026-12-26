@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FixBuild>
+  <Build id="StarLoft.loft" radiusX="4" radiusY="4">
+    <!-- 中央が (0,0)。東へ x が増え、南へ y が増える。南の扉から中央の階段へ。 -->
+    <Floor z="0">
+      ,,,,,,,,,
+      ,,#####,,
+      ,#o...o#,
+      ,#.....#,
+      ,#.....#,
+      ,#.....#,
+      ,#o...o#,
+      ,,##+##,,
+      ,,,,R,,,,
+    </Floor>
+    <!-- 2階の観測台。= は頑丈な床、_ は図面の外。 -->
+    <Floor z="1">
+      _________
+      __=====__
+      _=======_
+      _=======_
+      _===.===_
+      _=======_
+      _=======_
+      __=====__
+      _________
+    </Floor>
+    <Stair id="stairs" x="0" y="0" z="0" />
+    <Fixture id="scope" item="crownScope" x="0" y="-3" z="1" />
+    <Fixture id="lamp" item="crownLamp" x="2" y="1" z="1" />
+    <Spawn id="owl" creature="モリフクロウ" x="-2" y="-1" z="1" />
+  </Build>
+</FixBuild>

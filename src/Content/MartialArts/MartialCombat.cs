@@ -126,6 +126,7 @@ internal static partial class MartialArts
             if (a.ArtReadyAt.GetValueOrDefault(id) > g.Turn) continue;
             var art = g.Arts.Find(t => t.Id == id);
             if (art == null || art.Year > g.Year || EquipmentFor(a, art) == null) continue;
+            if (FatalActions.Restricted(a, learned: true) && FatalActions.Contains(art)) continue;
             bool guard = art.Form == ArtForm.Guard;
             if (guard ? Guarding(a) || distance > 3 : distance > art.Range) continue;
             var aim = AimAt(g, a, art, foe);

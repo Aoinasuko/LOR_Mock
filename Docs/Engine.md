@@ -162,7 +162,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [部位別の身体](Anatomy.md)は個体ごとに部位の種類・名前・HP と最大 HP、外層と内層の対応・損傷確率、脳と首の位置、義肢の位置、臓器不全の原因となった攻撃者を保存する。欠損は部位 HP が 0 かどうかで判定する。
 
-v0.08 と v0.09 の保存形式 41 は[種族と血統](RaceCatalog.md)、[生態・妊娠・成長](Ecology.md)、[集団襲撃](SpeciesActions.md)、[産卵・孵化の予定と親](Eggs.md)、[フラシア](Flasias.md)の出現周期・警告段階・守り手・古代の遺物・塔の崩落跡に加え、[入水状態と油の保護](WaterExposure.md)、[混ぜた薬](PotionMixing.md)の処方、[罠](Traps.md)に封じた呪文と落とし穴、[装備の呪い](CursedGear.md)、[溶岩](Lava.md)に触れたターン、[武技](MartialArts.md)の来歴・習得状況・再使用時刻、[扉](Traps.md)の開閉・施錠と店主、[幻獣の種族・生態・群れ](BeastSpecies.md)、[生物の初期技能・成長と強敵の体力補正](CreatureGrowth.md)、生物の攻撃手段、傷ごとの出血、場所の証言、ログの色、旅人ごとの入手順、[世界設定](Registration.md)と近接武器の塗布処方・残り命中回数を含む。識別子 `LOR41` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-41.lor` を置き換える。直前の保存は `world-41.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-41.lor` という名前で戻す。v0.07 の `world-31.lor` など旧版の記録はそのまま残す。
+開発版の保存形式 42 は[建物の図面ID](FixBuild.md)、[生物の配置済み記録](FixSpawn.md)、[固有NPCの登場済みID](UniqueNPC.md)、[樹上都市と住民](TreeCity.md)、[昇降機の接続と頑丈な床](TreeBuilding.md)、[瘴気と感染源](Miasma.md)、[種族と血統](RaceCatalog.md)、[生態・妊娠・成長](Ecology.md)、[集団襲撃](SpeciesActions.md)、[産卵・孵化の予定と親](Eggs.md)、[フラシア](Flasias.md)の出現周期・警告段階・守り手・古代の遺物・塔の崩落跡に加え、[入水状態と油の保護](WaterExposure.md)、[混ぜた薬](PotionMixing.md)の処方、[罠](Traps.md)に封じた呪文と落とし穴、[装備の呪い](CursedGear.md)、[溶岩](Lava.md)に触れたターン、[武技](MartialArts.md)の来歴・習得状況・再使用時刻、[扉](Traps.md)の開閉・施錠と店主、[幻獣の種族・生態・群れ](BeastSpecies.md)、[生物の初期技能・成長と強敵の体力補正](CreatureGrowth.md)、生物の攻撃手段、傷ごとの出血、場所の証言、ログの色、旅人ごとの入手順、[世界設定](Registration.md)と近接武器の塗布処方・残り命中回数を含む。識別子 `LOR42` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-42.lor` を置き換える。直前の保存は `world-42.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-42.lor` という名前で戻す。v0.08 と v0.09 公開版の `world-41.lor` など旧版の記録はそのまま残す。
 
 [博物館](Museum.md) は別ファイルの `museum.json` を用いる。登録時に現物のデータと表示文を保存する。新しい世界を生成するときに発行する `Game.WorldId` と品物の ID で展示を区別し、種が同じ世界も別に扱う。
 
@@ -205,7 +205,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | CreatureGrowthChecks・NpcSpawnChecks | 生成補正・格闘の実戦成長・ボスの体力・衛兵と隊商・保存と再開 |
 | MonsterArtsChecks・MonsterArtsWorldChecks | 固有技の範囲と属性、歴史上の魔法と武技の抽選・使用・成長 |
 | BeastBirthChecks・BeastMigrationChecks・BeastRaidChecks | 幻獣の種族と生態、フラシアの発生と崩壊、旅・食事・睡眠・集落の襲撃と迎撃 |
-| [BestiaryChecks](../Test/BestiaryChecks.cs) | 固定種 310 種と動物 120 種の生成、性別、速度と六大能力、技能・部位別攻撃の定義、危険度別の候補、食用判定 |
+| [BestiaryChecks](../Test/BestiaryChecks.cs) | 固定種 350 種と動物 120 種の生成、性別、速度と六大能力、技能・部位別攻撃の定義、危険度別の候補、食用判定 |
 | [PassiveChecks](../Test/PassiveChecks.cs) | 能力の割り当て、抽選の境界、反射・治癒の反転、反撃、死亡時の発動、救命状態の保存 |
 | [PerceptionChecks](../Test/PerceptionChecks.cs) | 姿・名前の秘匿、調査・図鑑・射撃・AI・装備と再開 |
 | [ExtraEffectChecks](../Test/ExtraEffectChecks.cs) | 新規効能 60 種、時間経過、アイテムや栽培への作用 |

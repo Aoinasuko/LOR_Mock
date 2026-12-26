@@ -39,6 +39,7 @@ internal sealed partial class Adventure
         return i.Kind switch
         {
             Kind.Gold => Loc.T("ItemPage.Coin"),
+            Kind.Tool when TreeFurniture.Of(i) != null => Loc.T("Crown.Furniture"),
             Kind.Tool when Smithing.IsBench(i) => Loc.T("ItemPage.Bench"),
             Kind.Tool when ItemDefinitions.Behavior(i) is Item_Expedition { IsRope: true } => Loc.T("ItemPage.Rope"),
             Kind.Torch => Loc.T("ItemPage.Torch"),
@@ -109,6 +110,11 @@ internal sealed partial class Adventure
             lines.Add(freshness);
         lines.Add(Loc.T("ItemPage.Basic"));
         lines.Add(ItemType(i));
+        if (i.Identified && TreeFurniture.Of(i) != null)
+        {
+            if (i.FurnitureReady > g.Turn) lines.Add(Loc.T("Crown.Wait", i.FurnitureReady - g.Turn));
+            else if (i.FurnitureProduct != null) lines.Add(Loc.T("Crown.Complete", i.FurnitureProduct.Label));
+        }
         if (i.Oiled) lines.Add(Loc.T("Dip.Oiled"));
         if (i.Identified && i.Waterproof) lines.Add(Loc.T("Dip.Waterproof"));
         if (i.Identified && i.Kind == Kind.Manual)

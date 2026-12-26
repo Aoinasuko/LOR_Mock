@@ -30,7 +30,7 @@ internal static partial class Markets
         // merchandise, never a player's cache or a one-of-a-kind artifact.
         foreach (var merchant in g.Actors.Where(a => a.SiteId == site.Id && a.Shop != null))
             Close(g, merchant, true);
-        var stock = g.Ground.Where(i => i.ShopMade && !Unpaid(i) && i.Z == 0 && g.At(i.X, i.Y).SiteId == site.Id).ToArray();
+        var stock = g.Ground.Where(i => i.ShopMade && !Unpaid(i) && g.At(i.X, i.Y, i.Z).SiteId == site.Id).ToArray();
         foreach (var item in stock) item.ShopMade = false;
         var ordinary = stock.Where(i => i.Rarity != Rarity.Unique && i.BuilderId == 0 && i.Contents.Count == 0 &&
             i.Inscription.Length == 0 && i.Entries is not { Count: > 0 }).ToArray();

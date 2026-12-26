@@ -15,7 +15,7 @@
   <Text key="UI.Drink.Empty">Nothing to drink</Text>
   <Text key="UI.Read.Empty">Nothing to read</Text>
   <Text key="Drop.Empty">Nothing to drop</Text>
-  <Text key="Drop.Help">Drop an item at your feet. For coins, choose how many to drop.</Text>
+  <Text key="Drop.Help">Drop an item at your feet. For a stack, enter a quantity or leave blank for all.</Text>
   <Text key="UI.Eat.Title">Eat    /    Fullness {0}/100</Text>
   <Text key="UI.Eat.Empty">No food to eat in your pack</Text>
   <Text key="UI.Shortcuts.Actions.07">Rest</Text>
@@ -335,7 +335,11 @@ Recipe  {2}</Text>
   <Text key="UI.Containers.GroundActions.02">Captives</Text>
   <Text key="UI.Containers.GroundActions.03">Craft</Text>
   <Text key="UI.Containers.GroundActions.05">Pick up</Text>
+  <Text key="UI.Containers.GroundActions.07">After one item  {0}/{1} slots  {2}
+Speed  {3} → {4}</Text>
+  <Text key="UI.Containers.GroundActions.10">Take  </Text>
   <Text key="UI.Containers.GroundActions.11">Unknown</Text>
+  <Text key="UI.Containers.GroundActions.12">{0} each    Seller {1}&#10;&#10;</Text>
   <Text key="UI.Cooking.ButcherMenu.05">Butcher an unconscious target</Text>
   <Text key="UI.Crafting.CraftMenu.11">Collect liquids</Text>
   <Text key="UI.Crafting.CraftMenu.13">Plant guide</Text>
@@ -671,7 +675,7 @@ Coat melee weapons or arrows with potions. Melee coatings last 10 to 50 hits bas
 Appraise items to reveal their properties.
 Common through Epic items list up to two effects in the name.
 [r] Read a spellbook, technique manual or scroll.
-[d] Drop an item at your feet. For coins, enter an amount or leave it blank for all.
+[d] Drop at your feet. [g] Pick up. Enter a quantity, arrow bundles or coins. Leave blank for all.
 [W] Equip gear. [m] Spells and skills. Press Tab to switch. Theft targets nearby items, gear and belongings. Getting caught costs goodwill and alerts town guards. Cast an unknown spell once to learn its name.
 [J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
   <Text key="UI.Records.Help.22">06   Rest and danger</Text>

@@ -52,6 +52,9 @@
   <Text key="Log.Wands.Recharge.07">You</Text>
   <Text key="Log.Construction.Build.02">Placed {0}. [B] + direction to use or dismantle.</Text>
   <Text key="Log.Markets.BreakWall.01">Use [B] and a direction to dismantle walls or furniture.</Text>
+  <Text key="Log.SocietyEquipment.Pickup.02">You take {0} from the shelf. You still owe the shopkeeper.</Text>
+  <Text key="Log.SocietyEquipment.Pickup.03">You pick up {0}.</Text>
+  <Text key="Log.SocietyEquipment.Drop.02">You drop {0}.</Text>
   <Text key="Log.SocietyEquipment.Reveal.01">Identified as {0}.</Text>
   <Text key="Log.SocietyEquipment.Invoke.03">Your wounds healed.</Text>
   <Text key="Log.Traps.Disarm.02">Your hand slips!</Text>

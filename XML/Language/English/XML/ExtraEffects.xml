@@ -63,4 +63,8 @@
   <Def id="Enhance" itemName="Enhancement" />
   <Def id="Charm" name="Charm" itemName="Charm" description="Control the target or tame a beast or monster. On yourself, occasionally prevents movement." />
   <Def id="Hallucination" name="Hallucination" itemName="Hallucination" description="Creatures and items appear in different guises." />
+  <Def id="ShockMiasma" name="Lightning Miasma" itemName="Lightning Miasma" description="Deals lightning damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
+  <Def id="PoisonMiasma" name="Venomous Miasma" itemName="Venomous Miasma" description="Deals poison damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
+  <Def id="FireMiasma" name="Flame Miasma" itemName="Flame Miasma" description="Deals fire damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
+  <Def id="FrostMiasma" name="Frost Miasma" itemName="Frost Miasma" description="Deals frost damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
 </Language>

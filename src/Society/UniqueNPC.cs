@@ -1,0 +1,85 @@
+using System.Globalization;
+using System.Xml.Linq;
+using System.Text.Json.Serialization;
+
+namespace Resanagia;
+
+public partial class Actor
+{
+    // Persist the distinction through marriage, relocation and succession.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? UniqueNpcId;
+}
+
+internal static class UniqueNPC
+{
+    internal sealed record Profile(string Id, string Name, CreatureDefinition Species, string Description, string Background, int Color,
+        int Age, Sex Sex, int Level, string[] Skills, Dictionary<string, int> Traits, string Greeting)
+    {
+        internal void Apply(Actor a)
+        {
+            a.UniqueNpcId = Id;
+            a.Wits = Intellect.高い;
+            a.Sex = Sex;
+            a.Ancestry = null;
+            a.Skills = [.. Skills];
+            foreach (var axis in Personality.Axes)
+                a.Traits[axis.Id] = Traits.GetValueOrDefault(axis.Id);
+        }
+    }
+
+    internal static string BossId { get; private set; } = "";
+    static XElement[] residents = [];
+    static readonly Dictionary<string, Profile> profiles = [];
+
+    internal static Profile? Find(string id) => profiles.GetValueOrDefault(id);
+    internal static string Greeting(Actor a) => a.UniqueNpcId is { } id && Find(id) is { } profile
+        ? profile.Greeting + "\n" : "";
+
+    // Boss anatomy must be registered before races and skills. Resident
+    // profiles resolve their references once all of those tables are ready.
+    internal static XElement ReadBoss()
+    {
+        var root = XmlData.Root("UniqueNPC.xml", "UniqueNPC");
+        root.Only();
+        if (root.Elements("Boss").Count() != 1) throw root.Error("Boss を1体だけ指定してください。");
+        var boss = root.Element("Boss")!;
+        BossId = boss.Required("id");
+        if (BossId == "random") throw boss.Error("random は予約語です。");
+        residents = root.Elements().Where(row => row != boss).ToArray();
+        return boss;
+    }
+
+    internal static void LoadResidents()
+    {
+        profiles.Clear();
+        foreach (var row in residents)
+        {
+            if (row.Name != "Resident" || row.HasElements) throw row.Error("Resident を指定してください。");
+            row.Only("id", "name", "species", "color", "age", "sex", "level", "skills", "traits", "description", "background", "greeting");
+            string id = row.Required("id");
+            string Label(string field) => Loc.Xml("UniqueNPC", id, field, row.Required(field));
+            if (id == "random" || id == BossId || profiles.ContainsKey(id) || profiles.Values.Any(p => p.Name == Label("name")))
+                throw row.Error($"住民「{id}」のIDまたは名前が重複しているか、予約語 random が使われています。");
+            string kind = row.Required("species");
+            var residentType = CreatureDefinitions.TownRaces.FirstOrDefault(p => p.Type.Name == kind)?.Type
+                ?? throw row.Error($"住民の種族「{kind}」を指定できません。");
+            string rgb = row.Required("color");
+            if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.AllowHexSpecifier,
+                CultureInfo.InvariantCulture, out int color)) throw row.Error("color は6桁の16進数です。");
+            var skills = row.Required("skills").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (skills.Distinct().Count() != skills.Length || skills.Any(s => !EnemySkills.Names.Contains(s)))
+                throw row.Error("skills は EnemySkills.xml の技を重複なしで指定してください。");
+            Dictionary<string, int> traits = [];
+            foreach (var part in row.Required("traits").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var pair = part.Split(':');
+                if (pair.Length != 2 || !Personality.Axes.Any(a => a.Id == pair[0]) ||
+                    !int.TryParse(pair[1], out int n) || n is < -100 or > 100 || !traits.TryAdd(pair[0], n))
+                    throw row.Error($"性格「{part}」は軸IDと -100～100 の値で指定してください。");
+            }
+            profiles.Add(id, new(id, Label("name"), residentType, Label("description"), Label("background"), color,
+                row.Number("age", 18, 9999), row.Choice<Sex>("sex"), row.Number("level", 1, ItemLevels.MaxLevel),
+                skills, traits, Label("greeting")));
+        }
+    }
+}

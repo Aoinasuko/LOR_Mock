@@ -49,6 +49,13 @@ internal class EffectRisk(Game world)
     {
         if (!Discipline.Harmful(effect)) return;
         exposed.Add(target);
+        if (SharedEffects.Behavior(effect) is Effect_Miasma)
+        {
+            if (target.BodyClock?.Miasma != null || power < 2) return;
+            causes.Add(Flora.Label(effect));
+            foreach (var ally in Effect_Miasma.NearbyAllies(game, target, effect)) exposed.Add(ally);
+            return;
+        }
         if (effect is Essence.Fire or Essence.Frost or Essence.Shock)
             Element(target, Flora.Label(effect));
         if (effect == Essence.Conduct)

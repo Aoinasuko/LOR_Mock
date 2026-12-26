@@ -259,7 +259,7 @@
   <Def id="ケンタウロスの薬師" name="Centaur Apothecary" />
   <Def id="ケンタウロスの槍騎士" name="Centaur Lancer" />
   <Def id="ケンタウロスの星読み" name="Centaur Astrologer" />
-  <Def id="ドラゴン" name="Dragon" title="Resanagia" />
+  <Def id="ドラゴン" name="Dragon" />
   <Def id="ベビードラゴン" name="Baby Dragon" />
   <Def id="ワイバーン" name="Wyvern" />
   <Def id="レッドドラゴン" name="Red Dragon" />
@@ -438,4 +438,44 @@
   <Def id="誓いの大天使" name="Archangel of Oaths" />
   <Def id="巨人の雷槌使い" name="Giant Thunderwielder" />
   <Def id="契約の悪魔" name="Pact Demon" />
+  <Def id="オークのミイラ" name="Orc Mummy" />
+  <Def id="人間のミイラ" name="Human Mummy" />
+  <Def id="エルフのミイラ" name="Elven Mummy" />
+  <Def id="ノームのミイラ" name="Gnome Mummy" />
+  <Def id="メッツア" name="Mettsua" />
+  <Def id="アルガン" name="Argan" />
+  <Def id="モリィヴァ" name="Morryva" />
+  <Def id="シュネルム" name="Shunelm" />
+  <Def id="ヴェルキス" name="Velkis" />
+  <Def id="イオラズム" name="Iorazm" />
+  <Def id="バンブルボマー" name="Bombardier Bee" />
+  <Def id="クイックシルバー" name="Quicksilver Ooze" />
+  <Def id="サンルースター" name="Sun Rooster" />
+  <Def id="グリムハウンド" name="Grim Hound" />
+  <Def id="プリズムアイ" name="Prism Eye" />
+  <Def id="リボンテイル" name="Ribbon Tail" />
+  <Def id="ゴブリンの投網師" name="Goblin Netter" />
+  <Def id="コボルトの坑道守" name="Kobold Mine Warden" />
+  <Def id="インプの蝋燭消し" name="Imp Snuffer" />
+  <Def id="鐘のスピリット" name="Bell Spirit" />
+  <Def id="ポーションミミック" name="Potion Mimic" />
+  <Def id="ニンフの織り手" name="Nymph Weaver" />
+  <Def id="ミストメア" name="Mist Mare" />
+  <Def id="オークの破城兵" name="Orc Breacher" />
+  <Def id="ポケットラット" name="Pocket Rat" />
+  <Def id="グラススパイダー" name="Glass Spider" />
+  <Def id="赦しの天使" name="Angel of Absolution" />
+  <Def id="エコーバット" name="Echo Bat" />
+  <Def id="ケンタウロスの伝令" name="Centaur Courier" />
+  <Def id="ダストエレメンタル" name="Dust Elemental" />
+  <Def id="パフボール" name="Puffball" />
+  <Def id="ノームの時計師" name="Gnome Clockmaker" />
+  <Def id="ボーンワーム" name="Bone Worm" />
+  <Def id="シールドライノ" name="Shield Rhino" />
+  <Def id="忘れられた楽師" name="Forgotten Minstrel" />
+  <Def id="ヴァンパイアの侍医" name="Vampire Physician" />
+  <Def id="妖精の灯守" name="Fairy Lamplighter" />
+  <Def id="徴税の悪魔" name="Tithe Demon" />
+  <Def id="ポーセリンゴーレム" name="Porcelain Golem" />
+  <Def id="ブランチキーパー" name="Boughkeeper" />
 </Language>

@@ -6,7 +6,7 @@ internal sealed partial class Adventure
 {
     void GuildMenu()
     {
-        if (P.Z != 0 || Local is not { IsTown: true } town)
+        if (Local is not { IsTown: true } town)
         {
             g.Log(Loc.T("Log.GuildMenu.GuildMenu.01"));
             return;
@@ -65,6 +65,11 @@ internal sealed partial class Adventure
             return new Row(Loc.T("UI.GuildMenu.TrainingHall.08", Column(weapon.Name, 12), level, rate), details,
                 level >= Society.MaxWeaponLevel ? null : () => Act(() => Guilds.Train(g, b, weapon)), rate > 1 ? Gold : Paper);
         });
+        var dummy = g.Furnishings.Values.FirstOrDefault(f => f.ShopOwnerId == b.SiteId && f.Z == P.Z &&
+            TreeFurniture.Of(f.StationItem)?.Use == TreeUse.Dummy);
+        if (dummy != null)
+            choices = choices.Append(new Row($"{dummy.Glyph}  {dummy.Name}   {Bearing(dummy.X, dummy.Y)}",
+                dummy.Description, () => Travel(dummy.X, dummy.Y), dummy.Color));
         Open(Loc.T("UI.GuildMenu.TrainingHall.09", rule.Name, P.Gold), choices, GuildMenu, 0,
             Loc.T("UI.GuildMenu.TrainingHall.10", rule.Fee));
     }

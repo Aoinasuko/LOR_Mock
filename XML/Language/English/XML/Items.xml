@@ -108,4 +108,20 @@
   <Def id="worryStone" name="Polished Stone" effect="Ancient vessel" />
   <Def id="windChimes" name="Wind Chime" effect="Ancient vessel" />
   <Def id="cooler" name="Cooler box" />
+  <Def id="crownCounter" name="Wicker counter" effect="Pay for goods from the shop shelves."/>
+  <Def id="crownSeat" name="Rainbow mushroom stool" effect="Rest on a soft mushroom cap."/>
+  <Def id="crownHerb" name="Hanging dew garden" effect="Dewdrops on the leaves ease poisoning."/>
+  <Def id="crownBed" name="Petal hammock" effect="Sleep among petals to heal faster."/>
+  <Def id="crownLamp" name="Floating firefly lamp" effect="Lights up the surroundings."/>
+  <Def id="crownScope" name="Skywatch telescope" effect="Chart distant lands. Higher floors offer a wider view."/>
+  <Def id="crownNectar" name="Nectar cask" effect="Ferment nuts or vegetables into a mana-restoring drink."/>
+  <Def id="crownDummy" name="Bough dummy" effect="Practice with a weapon or bare hands."/>
+  <Def id="crownChime" name="Lily bell" effect="Its clear tone grants a protective ward."/>
+  <Def id="crownAging" name="Wind-curing rack" effect="Hang meat or fish to cure it."/>
+  <Def id="crownHearth" name="Stump hearth" effect="Warms nearby creatures and provides a cooking fire."/>
+  <Def id="crownGrill" name="Leaf grill" effect="Grill ingredients over hot coals."/>
+  <Def id="crownRation" name="Trail press" effect="Press bread, nuts, vegetables or eggs into trail rations."/>
+  <Def id="crownWell" name="Canopy well" effect="Cool water puts out flames and eases heat stress."/>
+  <Def id="crownKiln" name="Root-clay kiln" effect="Turn wood into charcoal for campfires."/>
+  <Def id="crownCoal" name="Kiln charcoal" effect="Light a campfire."/>
 </Language>

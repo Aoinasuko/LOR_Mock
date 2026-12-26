@@ -15,6 +15,7 @@ internal static class CombatVisuals
 {
     enum Motion { Bolt, Ray, Burst }
     static readonly Dictionary<string, (Motion Mode, int Color)> styles = [];
+    internal static int Color(string id, int fallback) => styles.TryGetValue(id, out var style) ? style.Color : fallback;
     internal static int StepMs { get; private set; } = 40;
 
     internal static void Load()

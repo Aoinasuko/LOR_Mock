@@ -78,7 +78,8 @@ internal sealed partial class Adventure
             var town = g.Site(pair.Key)!;
             var seller = g.Actors.Find(a => a.Alive && a.Role == Role.Merchant && a.SiteId == town.Id &&
                 Markets.Stock(g, a).Any(i => i.DiscoveryId == item.Id));
-            string stock = !town.IsTown ? Loc.T("UI.Records.ResearchDetails.01") : seller == null ? Loc.T("UI.Records.ResearchDetails.02") : Facilities[(int)seller.Facility] + Loc.T("UI.Records.ResearchDetails.03");
+            string stock = !town.IsTown ? Loc.T("UI.Records.ResearchDetails.01") : seller == null ? Loc.T("UI.Records.ResearchDetails.02") :
+                (town.FixedPlanId != null ? Game.LevelName(seller.HomeZ) + " " : "") + FacilityLabel(seller) + Loc.T("UI.Records.ResearchDetails.03");
             return Loc.T("UI.Records.ResearchDetails.04", pair.Value, town.Name, stock);
         }));
         return $"{g.Nations.Single(n => n.Id == d.NationId).Name}   {g.Site(d.SiteId)!.Name}\n" +
@@ -115,28 +116,11 @@ internal sealed partial class Adventure
         Facility.Home => Loc.T("UI.Records.Service.09"),
         _ => Loc.T("UI.Records.Service.10")
     };
-    IEnumerable<(int X, int Y, Facility Type)> Doors(Site town)
-    {
-        foreach (var (x, y, tile) in g.Cells(town, 0))
-        {
-            if (tile.Terrain != Terrain.Door) continue;
-            foreach (var (dx, dy) in new[] { (0, -1), (0, 1), (1, 0), (-1, 0) })
-            {
-                var f = g.At(x + dx, y + dy).Facility;
-                if (f != Facility.None) { yield return (x, y, f); break; }
-            }
-        }
-    }
     void Guide()
     {
         if (HasLevels) { OpenFloors(); return; }
         if (Local is not { IsTown: true } s) { Atlas(P.X, P.Y); return; }
-        var records = Doors(s).OrderBy(d => d.Type == Facility.Tavern ? 0 : (int)d.Type).Select(d =>
-            new Row($"{Facilities[(int)d.Type]}   {FacilityMark(d.Type).Glyph}   {Bearing(d.X, d.Y)}", Service(d.Type) +
-                Loc.T("UI.Records.Guide.01") + SiteInfo(s),
-                () => Travel(d.X, d.Y), FacilityMark(d.Type).Color));
-        Open(s.Name + Loc.T("UI.Records.Guide.02"), records.Append(BoardGuide(s)).Append(
-            new Row(Loc.T("UI.Records.Guide.03"), Loc.T("UI.Records.Guide.04"), () => LocalDecor(s), Lilac)));
+        TownGuide(s);
     }
     Row DecorRecord(DecorDesign d, bool located)
     {
@@ -147,21 +131,21 @@ internal sealed partial class Adventure
     }
     void LocalDecor(Site town)
     {
-        var furnishings = g.Cells(town, 0).GroupBy(c => Heritage.At(g, c.X, c.Y, 0))
+        var furnishings = g.Cells(town, P.Z).GroupBy(c => Heritage.At(g, c.X, c.Y, P.Z))
             .Where(group => group.Key != null).OrderByDescending(group => group.Key!.Year);
         Open(town.Name + Loc.T("UI.Records.LocalDecor.01"), furnishings.Select(group =>
         {
             var d = group.Key!;
             var sample = group.MinBy(c => P.Distance(c.X, c.Y));
             return new Row($"{d.Glyph}   {d.Name}", Heritage.Describe(g, d) +
-                Loc.T("UI.Records.LocalDecor.02", group.Count(), Facilities[(int)sample.Tile.Facility], Bearing(sample.X, sample.Y)),
-                () => Mark(sample.X, sample.Y, d.Name), d.Color);
-        }), Guide);
+                Loc.T("UI.Records.LocalDecor.02", group.Count(), FacilityLabel(sample.Tile), Bearing(sample.X, sample.Y)),
+                P.Z == 0 ? () => Mark(sample.X, sample.Y, d.Name) : () => Travel(sample.X, sample.Y), d.Color);
+        }), () => TownGuide(town));
     }
     void Civic(Facility facility = Facility.None)
     {
         if (CampMenu()) return;
-        if (P.Z != 0 || Local is { EndZ: not 0 }) { Guide(); return; }
+        if (Local is not { IsTown: true } && (P.Z != 0 || Local is { EndZ: not 0 })) { Guide(); return; }
         if (Local is not { IsTown: true } town)
         {
             var settlers = g.Actors.Where(a => a.Alive && a.Companion && !Perception.Hidden(P, a) && !a.Detained && !Family.Child(a) && a.Z == 0 && a.Role != Role.Animal);
@@ -170,8 +154,13 @@ internal sealed partial class Adventure
                 () => Confirm(Loc.T("UI.Records.Civic.03"), TargetName(a) + Loc.T("UI.Records.Civic.04"), () => Act(() => WorldGen.Found(g, a))))));
             return;
         }
-        if (facility == Facility.None) facility = Here.Facility;
-        if (facility == Facility.None) facility = Doors(town).FirstOrDefault(d => P.Distance(d.X, d.Y) == 0).Type;
+        var room = Here;
+        if (facility == Facility.None)
+        {
+            if (room.Terrain == Terrain.Door)
+                room = Doors(town).FirstOrDefault(d => P.Distance(d.X, d.Y) == 0).Interior ?? Here;
+            facility = room.Facility;
+        }
         var opts = new List<Row>();
         if (Justice.Wanted(g, town.Id))
         {
@@ -202,9 +191,12 @@ internal sealed partial class Adventure
                 Open(Loc.T("UI.Records.Civic.16"), g.Sites.Where(s => s.IsTown && s.NationId != town.NationId).Select(s => new Row(s.Name,
                     SiteInfo(s), () => Confirm(Loc.T("UI.Records.Civic.17"), s.Name + Loc.T("UI.Records.Civic.18"), () => Act(() => WorldGen.War(g, town, s)))))), Coral));
         }
+        if (VisibleShopkeeper(P.X, P.Y, Here) is { Hostile: false } merchant && merchant.Distance(P) > 1)
+            opts.Add(new(ShopkeeperDirection(merchant), Profile(merchant), () => Travel(merchant.X, merchant.Y), Gold));
         foreach (var a in Visible(1).Where(a => !a.Hostile)) opts.Add(new(TargetName(a) + Loc.T("UI.Records.Civic.19"), Profile(a), () => Meet(a)));
-        opts.Add(new(Loc.T("UI.Records.Civic.20"), SiteInfo(town), Guide));
-        Open(town.Name + "    /    " + Facilities[(int)facility], opts);
+        opts.Add(new(Loc.T("UI.Records.Civic.20"), SiteInfo(town), () => TownGuide(town)));
+        string title = town.MaxZ == 0 ? town.Name : $"{town.Name}  {Game.LevelName(P.Z)}";
+        Open(title + "    /    " + (facility == room.Facility ? FacilityLabel(room) : Facilities[(int)facility]), opts);
     }
     string ControlGuide()
     {

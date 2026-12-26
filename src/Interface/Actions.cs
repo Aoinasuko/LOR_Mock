@@ -34,6 +34,7 @@ internal sealed partial class Adventure
     // Keep action vocabulary searchable without repeating the command as a tutorial.
     string ActionFacts(Keys command) => command switch
     {
+        Keys.PageUp or Keys.PageDown when Here.Lift => Loc.T("Storeys.LiftUse"),
         Keys.PageUp => Game.LevelName(P.Z + 1),
         Keys.PageDown => Game.LevelName(P.Z - 1),
         Keys.Space => Loc.T("UI.Actions.AllChoices.09"),
@@ -67,19 +68,20 @@ internal sealed partial class Adventure
         }
         if (Here.Up || Here.Aquatic && P.Z < 0)
             HereAction(Loc.T(Here.Aquatic ? "UI.Actions.NearbyChoices.05" :
-                Here.Rope?.Connects(P.Z + 1) == true ? "UI.Rope.Ascend" : "UI.Actions.NearbyChoices.06"),
+                Here.Rope?.Connects(P.Z + 1) == true ? "UI.Rope.Ascend" : Here.Lift ? "Storeys.Ascend" : "UI.Actions.NearbyChoices.06"),
                 Keys.PageUp);
         if (Here.Down || Here.Aquatic && Here.Depth + P.Z > 0)
             HereAction(Loc.T(Here.Aquatic ? "UI.Actions.NearbyChoices.08" :
-                Here.Rope?.Connects(P.Z - 1) == true ? "UI.Rope.Descend" : "UI.Actions.NearbyChoices.09"),
+                Here.Rope?.Connects(P.Z - 1) == true ? "UI.Rope.Descend" : Here.Lift ? "Storeys.Descend" : "UI.Actions.NearbyChoices.09"),
                 Keys.PageDown);
         if (Here.ShelfId != 0 && g.Ground.Any(AtFeet))
             Add(Loc.T("UI.Actions.NearbyChoices.11"), Keys.G, Loc.T("UI.Actions.NearbyChoices.12"),
                 () => GroundAt(P.X, P.Y, () => ActionMenu(false)), P.X, P.Y);
-        foreach (var item in g.Ground.Where(AtFeet))
+        foreach (var (item, count) in Inventory.Stacks(g.Ground.Where(AtFeet)))
         {
             string name = Markets.Unpaid(item) ? Loc.T("UI.Actions.NearbyChoices.13") : item.Kind == Kind.Sign ? Loc.T("UI.Actions.NearbyChoices.14") : item.Kind == Kind.Container ? Loc.T("UI.Actions.NearbyChoices.15") : Loc.T("UI.Actions.NearbyChoices.16");
-            Add(name + "  " + item.Label + ItemSuffix(item), Keys.G, ItemText(item), () => GroundItem(item, () => ActionMenu(false)), P.X, P.Y);
+            Add(name + "  " + item.Label + ItemSuffix(item) + (count > 1 ? $" ×{count}" : ""),
+                Keys.G, ItemText(item), () => GroundItem(item, () => ActionMenu(false)), P.X, P.Y);
         }
         if (Errands.Nearby(g) is { } board)
             Add(Loc.T("UI.Actions.NearbyChoices.17"), Keys.Shift | Keys.J, board.Name, ErrandMenu, board.BoardX, board.BoardY);
@@ -87,7 +89,7 @@ internal sealed partial class Adventure
             Add(camp.Name + Loc.T("UI.Actions.NearbyChoices.19"), Shortcuts.Civic, camp.Origin, () => CampMenu(), camp.X, camp.Y);
         if (Local is { IsTown: true } town)
         {
-            string name = Here.Facility != Facility.None ? Facilities[(int)Here.Facility] : town.Name;
+            string name = Here.Facility != Facility.None ? FacilityLabel(Here) : town.Name;
             HereAction(name + Loc.T("UI.Actions.NearbyChoices.20"), Shortcuts.Civic);
         }
         for (int y = P.Y - 1; y <= P.Y + 1; y++)
@@ -129,7 +131,7 @@ internal sealed partial class Adventure
     List<Choice> AllChoices()
     {
         List<Choice> result = [];
-        bool inTown = Local is { IsTown: true } && P.Z == 0;
+        bool inTown = Local is { IsTown: true };
         foreach (var (name, cmd) in Shortcuts.Actions)
         {
             if (cmd == Keys.Tab) continue;

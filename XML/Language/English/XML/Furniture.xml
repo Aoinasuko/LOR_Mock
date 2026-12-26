@@ -5,6 +5,10 @@
   <Def id="bridge" name="Bridge" />
   <Def id="floor" name="Floor" />
   <Def id="stairs" name="Stairs" />
+  <Def id="sturdyFloor" name="Reinforced floor" />
+  <Def id="lift" name="Lift" />
+  <Def id="treeWall" name="Great tree wall" />
+  <Def id="treePillar" name="Great tree pillar" />
   <Def id="bed" name="Bed" />
   <Def id="sconce" name="Starfire Sconce" />
   <Def id="rack" name="Armor Stand" />

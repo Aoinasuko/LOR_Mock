@@ -57,7 +57,7 @@ internal static class Inventory
     static (Kind, string, string, Item?) StackKey(Item i)
     {
         if (Journals.IsPage(i) || i.Kind is Kind.Weapon or Kind.Armor or Kind.Container or Kind.Sign or Kind.Cage or Kind.Wand or Kind.Gold ||
-            i.Rarity == Rarity.Unique)
+            i.Rarity == Rarity.Unique || TreeFurniture.Of(i) != null)
             return (i.Kind, "", "", i);
         if (i.Kind == Kind.Arrow) return (i.Kind, i.MaterialId, i.Coating + i.CoatPower, null);
         if (i.Kind == Kind.Manual) return (i.Kind, i.BaseId, i.ArtId.ToString(), null);
@@ -67,19 +67,30 @@ internal static class Inventory
     public static int Count(IEnumerable<Item> items) =>
         items.Where(i => i.Kind is not (Kind.Blood or Kind.Gold)).Select(StackKey).Distinct().Count();
 
-    public static IEnumerable<(Item Item, int Count)> Stacks(IEnumerable<Item> items) =>
+    // A displayed row can be narrower than the single slot counted by StackKey.
+    // Selection and transfer must use exactly the same partition.
+    static IEnumerable<IEnumerable<Item>> DisplayGroups(IEnumerable<Item> items) =>
         items.GroupBy(i => (StackKey(i), i.Identified, i.Label, i.Identified ? i.Level : 0, i.Power, i.Rarity, i.Identity, i.ShopId, i.Stolen, Freshness.Stage(i),
             Uses: i.Kind == Kind.Book ? (i.ReadsLeft, i.MaxReads) :
-                i.Kind == Kind.Tool && ItemDefinitions.Behavior(i) is Item_Expedition { Wear: > 0 } ? (i.Durability, 100) : default))
-            .Select(group => (group.First(), group.Count()));
+                i.Kind == Kind.Tool && ItemDefinitions.Behavior(i) is Item_Expedition { Wear: > 0 } ? (i.Durability, 100) : default));
+
+    public static IEnumerable<(Item Item, int Count)> Stacks(IEnumerable<Item> items) =>
+        DisplayGroups(items).Select(group => (group.First(), group.Count()));
+
+    internal static IEnumerable<Item> StackOf(IEnumerable<Item> items, Item selected)
+    {
+        var group = DisplayGroups(items).FirstOrDefault(group => group.Contains(selected));
+        return group == null ? [] : group.Where(i => i != selected).Prepend(selected);
+    }
 
     public static string Kg(int grams) => $"{grams / 1000.0:0.###} kg";
 
     public static int Mass(Item item)
     {
-        long mass = item.Weight;
+        static long Weight(Item i) => (long)i.Weight + (i.FurnitureProduct?.Weight ?? 0);
+        long mass = Weight(item);
         foreach (var child in item.Contents)
-            mass += ((long)child.Weight * Wonders.WeightPercent(item, child) + 99) / 100;
+            mass += (Weight(child) * Wonders.WeightPercent(item, child) + 99) / 100;
         return (int)Math.Min(int.MaxValue, mass);
     }
 

@@ -380,6 +380,7 @@ public static partial class Sim
             caster.Cooldown = g.Roll(3, 7);
             return true;
         }
+        if (FatalActions.ForbiddenSkill(caster, known)) return false;
         var rule = EnemySkills.Get(known);
         if (!EnemySkills.CanCast(g, caster, target, rule)) return false;
         if (charged == null && rule.Windup > 0)

@@ -17,6 +17,14 @@
   <Style id="氷結" mode="Bolt" color="99E6FF"/>
   <Style id="電撃" mode="Ray" color="F4E665"/>
   <Style id="雷光" mode="Ray" color="FBF696"/>
+  <Style id="雷の光線" mode="Ray" color="FBF696"/>
+  <Style id="雷の矢" mode="Bolt" color="F4E665"/>
+  <Style id="雷の瘴気" mode="Bolt" color="F5D655"/>
+  <Style id="毒の瘴気" mode="Bolt" color="B9C369"/>
+  <Style id="毒の剣" mode="Burst" color="87C468"/>
+  <Style id="猫の目" mode="Burst" color="B5FFCA"/>
+  <Style id="破呪" mode="Burst" color="FFF4BA"/>
+  <Style id="眠りの手" mode="Burst" color="C181FF"/>
   <Style id="浄化の光" mode="Ray" color="FFF5CA"/>
   <Style id="石化の視線" mode="Ray" color="FF88AF"/>
   <Style id="治癒" mode="Burst" color="9DF796"/>

@@ -21,14 +21,22 @@ public static partial class Society
 
     // Keep the usual race draw so the next villager's name doesn't change.
     internal static CreatureDefinition ResidentType(Site? site, CreatureDefinitions.People roll) =>
+        site is { TreeCity: true, IsTown: true } ? CreatureDefinitions.Find("フェアリー")! :
         site is { Primitive: true, IsTown: true } ? CreatureDefinitions.Find("人間") ?? roll.Type : roll.Type;
 
-    static Actor Person(Game g, Site s, int x, int y, Role role, Facility facility, int z = 0)
+    internal static Actor Person(Game g, Site s, int x, int y, Role role, Facility facility, int z = 0,
+        UniqueNPC.Profile? profile = null, CreatureDefinition? species = null)
     {
         string name;
-        do name = $"{GivenName(g)}・{g.Pick(NamesStart)}{g.Pick(ClanEnd)}";
-        while (g.Actors.Any(a => a.Name == name));
-        var race = ResidentType(s, g.Pick(CreatureDefinitions.Residents));
+        if (profile != null) name = profile.Name;
+        else
+        {
+            do name = $"{GivenName(g)}・{g.Pick(NamesStart)}{g.Pick(ClanEnd)}";
+            while (g.Actors.Any(a => a.Name == name));
+        }
+        var roll = g.Pick(CreatureDefinitions.Residents);
+        var race = profile?.Species ?? species ??
+            (s.TreeCity && role is Role.Recruit or Role.Merchant ? roll.Type : ResidentType(s, roll));
         var job = CreatureDefinitions.Jobs[role];
         var a = new Actor
         {
@@ -43,22 +51,23 @@ public static partial class Society
             Role = role,
             Facility = facility,
             Name = name,
-            Age = Family.Age(g, race.Name),
-            Description = AppearanceOf(g.Pick),
-            Background = s.Primitive && s.IsTown ? Loc.T(g.Pick(PrimitiveStories)) : Loc.T("Gen.Bio", g.Pick(Bio)),
+            Age = profile?.Age.ToString() ?? Family.Age(g, race.Name),
+            Description = profile?.Description ?? AppearanceOf(g.Pick),
+            Background = profile?.Background ?? (s.Primitive && s.IsTown ? Loc.T(g.Pick(PrimitiveStories)) : Loc.T("Gen.Bio", g.Pick(Bio))),
             Gold = g.Roll(3, 18),
             Affinity = g.Roll(-5, 16),
             Knowledge = g.Roll(100) switch { < 3 => 3, < 25 => 2, _ => 1 }
         };
         race.Apply(a);
-        Passives.Roll(g, a);
+        if (profile == null) Passives.Roll(g, a);
         Speeds.Assign(g, a);
         Family.Person(g, a);
+        profile?.Apply(a);
         a.Affinity = Personality.FirstContact(a, a.Affinity);
         a.Attack = job.Attack == job.MaxAttack ? job.Attack : g.Roll(job.Attack, job.MaxAttack + 1);
         a.Defense = job.Defense;
-        a.Color = job.Colors.Length == 1 ? job.Colors[0] : g.Pick(job.Colors);
-        ItemLevels.Spawn(g, a, true, race);
+        a.Color = profile?.Color ?? (job.Colors.Length == 1 ? job.Colors[0] : g.Pick(job.Colors));
+        ItemLevels.Spawn(g, a, true, race, fixedLevel: profile?.Level);
         if (role == Role.Merchant) Restock(g, a);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.AddInhabitant(a);
@@ -140,22 +149,48 @@ public static partial class Society
 
     public static void PopulateTown(Game g, Site site)
     {
-        if (!site.IsTown) return;
-        Dictionary<Facility, List<(int X, int Y)>> cells = [];
+        if (!site.IsTown || site.FixedSpawnsPlaced) return;
+        for (int z = site.MinZ; z <= site.MaxZ; z++)
+            PopulateStorey(g, site, z);
+        FixBuild.SpawnAll(g, site);
+        AssignKnowledge(g, site);
+        Technology.Stock(g, site);
+        if (g.MarketsReady)
+            foreach (var merchant in g.Actors.Where(a => a.SiteId == site.Id && a.Role == Role.Merchant))
+                Markets.Open(g, merchant);
+    }
+
+    static void PopulateStorey(Game g, Site site, int z)
+    {
+        Dictionary<(Facility Room, long Zone), List<(int X, int Y)>> cells = [];
         List<(int X, int Y)> doors = [];
-        foreach (var (x, y, t) in g.Cells(site, 0))
+        var plan = site.FixedPlan;
+        bool manualHomes = plan?.HasResidents(z) == true;
+        foreach (var (x, y, t) in g.Cells(site, z))
         {
             if (t.Terrain == Terrain.Door) doors.Add((x, y));
             if (t.Facility == Facility.None || !t.Walkable || t.Terrain == Terrain.Door ||
-                g.Occupant(x, y, 0) != null || g.Player.Distance(x, y, 0) == 0) continue;
-            if (!cells.ContainsKey(t.Facility)) cells[t.Facility] = [];
-            cells[t.Facility].Add((x, y));
+                manualHomes && t.Facility == Facility.Home || plan?.HasSpawn(x - site.X, y - site.Y, z) == true ||
+                plan?.IsReserved(x - site.X, y - site.Y, z) == true ||
+                t.Stall && !Markets.StallSpace(g, x, y, z, t) ||
+                g.Occupant(x, y, z) != null || g.Player.Distance(x, y, z) == 0) continue;
+            var key = (t.Facility, Markets.Zone(g, site, x, y, z, t));
+            if (!cells.TryGetValue(key, out var list)) cells[key] = list = [];
+            list.Add((x, y));
         }
-        foreach (var (room, open) in cells)
+        foreach (var (key, open) in cells)
         {
-            // Place shopkeepers and recruits by the entrance even when a building
-            // has been rotated, widened, or moved to the far side of the street.
-            var door = doors.FirstOrDefault(d => open.Any(c => Math.Abs(c.X - d.X) + Math.Abs(c.Y - d.Y) == 1));
+            var room = key.Room;
+            if (site.TreeCity && room == Facility.Barracks) continue;
+            // Stall staff gather around the centre of their sales zone. Only
+            // enclosed rooms use a nearby doorway as their point of service.
+            (int X, int Y) post;
+            if (g.At(open[0].X, open[0].Y, z).Stall)
+            {
+                double cx = open.Average(i => i.X), cy = open.Average(i => i.Y);
+                post = open.MinBy(c => Math.Abs(c.X - cx) + Math.Abs(c.Y - cy));
+            }
+            else post = Markets.PlotDoor(site, open[0].X, open[0].Y, z) ?? doors.FirstOrDefault(d => open.Any(c => Math.Abs(c.X - d.X) + Math.Abs(c.Y - d.Y) == 1));
             int count = room switch
             {
                 Facility.Home => 4,
@@ -169,8 +204,8 @@ public static partial class Society
                 var pos = room is Facility.Barracks or Facility.Home
                     ? n == 0 ? open[open.Count / 2] : open.MaxBy(c =>
                         used.Min(u => Math.Abs(c.X - u.X) + Math.Abs(c.Y - u.Y)))
-                    : open.MinBy(c => (Math.Max(Math.Abs(c.X - door.X), Math.Abs(c.Y - door.Y)),
-                        Math.Abs(c.X - door.X) + Math.Abs(c.Y - door.Y)));
+                    : open.MinBy(c => (Math.Max(Math.Abs(c.X - post.X), Math.Abs(c.Y - post.Y)),
+                        Math.Abs(c.X - post.X) + Math.Abs(c.Y - post.Y)));
                 open.Remove(pos);
                 used.Add(pos);
                 Role role = room switch
@@ -180,20 +215,16 @@ public static partial class Society
                     Facility.Smith or Facility.Magic or Facility.Market or Facility.Tavern => Role.Merchant,
                     _ => Role.Resident
                 };
-                Actor a = Person(g, site, pos.X, pos.Y, role, room);
+                Actor a = Person(g, site, pos.X, pos.Y, role, room, z);
                 a.NightShift = role == Role.Guard && n % 2 == 1;
             }
         }
-        AssignKnowledge(g, site);
-        Technology.Stock(g, site);
-        if (g.MarketsReady)
-            foreach (var merchant in g.Actors.Where(a => a.SiteId == site.Id && a.Role == Role.Merchant))
-                Markets.Open(g, merchant);
     }
 
     internal static bool Fail(Game g, string text) { g.Log(text); return false; }
-    static bool CanSpeak(Game g, Actor npc) =>
-        (!g.Player.Unconscious && npc.Alive && !npc.Hostile && !Justice.Refuses(g, npc) && npc.Sleep <= 0 && !npc.Unconscious && npc.Distance(g.Player) <= 1)
+    static bool CanSpeak(Game g, Actor npc, bool acrossCounter = false) =>
+        (!g.Player.Unconscious && npc.Alive && !npc.Hostile && !Justice.Refuses(g, npc) &&
+            npc.Sleep <= 0 && !npc.Unconscious && (acrossCounter || npc.Distance(g.Player) <= 1))
         || Fail(g, Loc.T("Log.SocietyTown.CanSpeak.01"));
 
     internal static bool Join(Game g, Actor a)

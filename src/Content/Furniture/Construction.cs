@@ -3,7 +3,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
-internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament, Workstation }
+internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament, Workstation, SturdyFloor, Lift }
 
 public abstract class Furniture_Behavior : DefinitionBehavior
 {
@@ -24,7 +24,8 @@ internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, c
     public bool Bearing { get; init; }
     public Furniture_Behavior? Behavior { get; init; }
     public string Lesson => "furniture-" + Id;
-    public bool IsStorey => Kind is BuildingKind.Floor or BuildingKind.Stairs;
+    public bool IsFloor => Kind is BuildingKind.Floor or BuildingKind.SturdyFloor;
+    public bool IsStorey => IsFloor || Kind is BuildingKind.Stairs or BuildingKind.Lift;
     public bool Learned(Actor actor) => IsStorey || actor.Blueprints.Contains(Lesson);
     public string Description => Summary +
         (Bearing && Kind != BuildingKind.Pillar ? "\n" + Loc.T("Text.Stability.Summary.04") : "") +
@@ -36,6 +37,8 @@ internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, c
         BuildingKind.Pillar => Bearing ? Loc.T("Text.Construction.Description.03") : Loc.T("Extension.NoSupport"),
         BuildingKind.Bridge => Loc.T("Text.Construction.Description.04"),
         BuildingKind.Floor => Loc.T("Text.Construction.Description.05"),
+        BuildingKind.SturdyFloor => Loc.T("Storeys.Sturdy", Stability.SturdySpan),
+        BuildingKind.Lift => Loc.T("Storeys.Lift"),
         BuildingKind.Stairs => Loc.T("Text.Construction.Description.06"),
         BuildingKind.Bed => Loc.T("Text.Construction.Description.07"),
         BuildingKind.Sconce => Light == 5 ? Loc.T("Text.Construction.Description.08") : Loc.T("Extension.WallLight", Light),
@@ -66,9 +69,11 @@ public sealed class Furnishing
     public long NextUse;
     public Furnishing? Support;
     public Dictionary<WearSlot, Item> Suits = [];
-    internal BuildingPlan Plan => Design?.Style ?? Construction.Plans[PlanId];
-    internal string Name => StationItem?.Label ?? Design?.Name ?? MaterialDefinitions.All[MaterialId].Name + Loc.T("Text.Construction.Name.01") + Plan.Name;
-    internal string Description => StationItem != null ? Loc.T(ShopOwnerId != 0 ? "Station.Shop" : "Station.Own") :
+    internal BuildingPlan Plan => Design?.Style ?? TreeFurniture.Of(StationItem)?.Plan ?? Construction.Plans[PlanId];
+    internal string Name => StationItem?.Label ?? Design?.Name ?? (PlanId is "treeWall" or "treePillar"
+        ? Plan.Name : MaterialDefinitions.All[MaterialId].Name + Loc.T("Text.Construction.Name.01") + Plan.Name);
+    internal string Description => TreeFurniture.Of(StationItem) is { } crown ? crown.Description :
+        StationItem != null ? Loc.T(ShopOwnerId != 0 ? "Station.Shop" : "Station.Own") :
         Design?.Description ?? Plan.Description;
     internal char Glyph => Plan.Glyph;
     internal int Color => Plan.Color;
@@ -79,6 +84,39 @@ public partial class Game
     public Dictionary<long, Furnishing> Furnishings = [];
     // Coordinate keys only. The furnishings dictionary owns every actual object.
     public HashSet<long> Sconces = [];
+
+    // Derived, never saved. Index each light in every 16x16 sector it can
+    // reach. Walls and doors still affect the line of sight on every query.
+    Dictionary<(int X, int Y, int Z), List<Furnishing>>? lightSectors;
+
+    internal void UpdateLight(long key)
+    {
+        if (Furnishings.GetValueOrDefault(key)?.Plan.Light > 0) Sconces.Add(key);
+        else if (!Sconces.Remove(key)) return;
+        lightSectors = null;
+    }
+
+    internal List<Furnishing>? LightsNear(int x, int y, int z)
+    {
+        if (Sconces.Count == 0) return null;
+        if (lightSectors == null)
+        {
+            lightSectors = [];
+            foreach (long key in Sconces)
+            {
+                var lamp = Furnishings[key];
+                int radius = lamp.Plan.Light;
+                for (int sy = (lamp.Y - radius) >> 4; sy <= (lamp.Y + radius) >> 4; sy++)
+                    for (int sx = (lamp.X - radius) >> 4; sx <= (lamp.X + radius) >> 4; sx++)
+                    {
+                        var sector = (sx, sy, lamp.Z);
+                        if (!lightSectors.TryGetValue(sector, out var lamps)) lightSectors[sector] = lamps = [];
+                        lamps.Add(lamp);
+                    }
+            }
+        }
+        return lightSectors.GetValueOrDefault((x >> 4, y >> 4, z));
+    }
 }
 
 internal static class Construction
@@ -92,8 +130,9 @@ internal static class Construction
 
     internal static void Read(XElement root)
     {
-        root.Only("supportRadius");
+        root.Only("supportRadius", "sturdySpan");
         int radius = root.IntOr("supportRadius", 7, 7, 16);
+        int sturdySpan = root.IntOr("sturdySpan", 14, 1, 32);
         Dictionary<string, BuildingPlan> recipes = [], styles = [];
         foreach (var e in root.Elements())
         {
@@ -149,7 +188,7 @@ internal static class Construction
             }
             if (kind != BuildingKind.Shrine && e.Attribute("effect") != null)
                 throw e.Error("effect は Shrine 専用です。");
-            if (kind is BuildingKind.Floor or BuildingKind.Stairs or BuildingKind.Bridge &&
+            if (kind is BuildingKind.Floor or BuildingKind.SturdyFloor or BuildingKind.Stairs or BuildingKind.Lift or BuildingKind.Bridge &&
                 (e.Attribute("light") != null || e.Attribute("supports") != null || e.Attribute("class") != null))
                 throw e.Error("床・階段・橋には家具の属性を指定できません。");
             if (kind is BuildingKind.Wall or BuildingKind.Door or BuildingKind.Sconce && e.Attribute("supports") != null)
@@ -157,7 +196,7 @@ internal static class Construction
             bool magic = kind is BuildingKind.Shrine or BuildingKind.Mana or BuildingKind.Antidote or BuildingKind.Ward;
             if (!magic && (e.Attribute("power") != null || e.Attribute("interval") != null))
                 throw e.Error("power と interval は魔法家具専用です。");
-            var plan = new BuildingPlan(id, e.Required("name"), kind, symbol, rgb, [.. choices],
+            var plan = new BuildingPlan(id, Loc.Xml("Furniture", id, "name", e.Required("name")), kind, symbol, rgb, [.. choices],
                 e.Number("units", 1, 99), [.. extras], [.. teachers], magic ? e.Number("power", 1, 35) : 0,
                 magic ? e.Number("interval", 1, 34560) : 0)
             {
@@ -173,6 +212,7 @@ internal static class Construction
             if (styles.ContainsKey(plan.Id) || !recipes.TryAdd(plan.Id, plan))
                 throw root.Error($"家具の ID「{plan.Id}」は作業台と重複しています。");
         Stability.Radius = radius;
+        Stability.SturdySpan = Math.Max(radius - 1, sturdySpan);
         Styles = styles;
         Plans.Clear();
         foreach (var pair in recipes) Plans.Add(pair.Key, pair.Value);
@@ -200,12 +240,13 @@ internal static class Construction
 
     public static bool Lit(Game g, int x, int y, int z)
     {
-        foreach (long key in g.Sconces)
+        if (g.LightsNear(x, y, z) is not { } lamps) return false;
+        foreach (var lamp in lamps)
         {
-            var lamp = g.Furnishings[key];
+            var plan = lamp.Plan;
             int dx = x - lamp.X, dy = y - lamp.Y;
-            if (lamp.Z == z && Math.Max(Math.Abs(dx), Math.Abs(dy)) <= lamp.Plan.Light &&
-                (lamp.Plan.Kind != BuildingKind.Sconce || dx == 0 && dy == 0 || dx * lamp.FacingX + dy * lamp.FacingY > 0) &&
+            if (Math.Max(Math.Abs(dx), Math.Abs(dy)) <= plan.Light &&
+                (plan.Kind != BuildingKind.Sconce || dx == 0 && dy == 0 || dx * lamp.FacingX + dy * lamp.FacingY > 0) &&
                 Sim.Clear(g, lamp.X, lamp.Y, x, y, z)) return true;
         }
         return false;
@@ -341,8 +382,7 @@ internal static class Construction
                 tile.DoorShopId = 0;
             }
             g.Furnishings[key] = work;
-            if (plan.Light > 0) g.Sconces.Add(key);
-            else g.Sconces.Remove(key);
+            g.UpdateLight(key);
             if (plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnBuilt(g, work));
         }
         Talents.Train(g, p, Talent.道具製作);
@@ -363,10 +403,8 @@ internal static class Construction
         if (salvage > 0 && !Society.CanCarry(g.Player, [new() { Kind = Kind.Resource, BaseId = "stock-" + f.MaterialId }]))
             return Fail(g, Inventory.Full);
         long key = Game.Index(f.X, f.Y, f.Z);
-        g.Sconces.Remove(key);
         if (f.Support != null)
         {
-            if (f.Support.Plan.Light > 0) g.Sconces.Add(key);
             g.Furnishings[key] = f.Support;
         }
         else
@@ -375,6 +413,7 @@ internal static class Construction
             var tile = g.At(f.X, f.Y, f.Z);
             if (tile.Flood == null || tile.BridgeMaterial != null) tile.Terrain = f.Original;
         }
+        g.UpdateLight(key);
         string message = Loc.T("Log.Construction.Dismantle.02", f.Name);
         if (salvage > 0)
         {
@@ -396,7 +435,7 @@ internal static class Construction
     {
         long key = Game.Index(x, y, z);
         if (!g.Furnishings.Remove(key, out var work)) return;
-        g.Sconces.Remove(key);
+        g.UpdateLight(key);
         var tile = g.At(x, y, z);
         if (tile.Flood == null || tile.BridgeMaterial != null) tile.Terrain = work.Support?.Original ?? work.Original;
         foreach (var item in work.Suits.Values)
@@ -422,6 +461,7 @@ internal static class Construction
 
     public static bool Activate(Game g, Furnishing f)
     {
+        if (TreeFurniture.Of(f.StationItem) != null) return TreeFurniture.Use(g, f);
         if (!Reach(g, f) || f.Plan.Interval == 0 || g.Turn < f.NextUse) return false;
         var p = g.Player;
         if (f.Plan.Kind == BuildingKind.Mana && p.Mp >= p.MaxMp ||

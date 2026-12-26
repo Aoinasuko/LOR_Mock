@@ -44,6 +44,7 @@ internal static partial class Passives
                     if (!recipient.Alive || kind != PassiveKind.Death && !owner.Alive) break;
                 }
                 if (p.Kind != kind || p.Effect is not { } effect) continue;
+                if (FatalActions.Fatal(effect) && FatalActions.Restricted(owner)) continue;
                 if (kind == PassiveKind.Pulse && (g.Turn + owner.Id) % p.Interval != 0) continue;
                 if (p.Proc < 100 && !Sim.Applies(g, p.Proc, 0)) continue;
                 if (kind != PassiveKind.Pulse && Sim.Witnessed(g, owner, recipient))

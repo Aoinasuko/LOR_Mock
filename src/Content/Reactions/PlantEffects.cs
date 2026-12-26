@@ -83,7 +83,9 @@ internal static partial class Flora
                 int ward = Sim.Resistance(a, 1, def.Element);
                 int spell = magic && def.Element != "魔法" ? Sim.Resistance(a, 1, "魔法") : 0;
                 if (!Sim.Applies(g, 100, ward, spell)) return;
-                if (effect != Essence.DeathClock) power = Sim.Scale(Sim.Scale(power, ward), spell);
+                // Miasma checks for infection here. Its damage uses current wards on each turn.
+                if (effect != Essence.DeathClock && behavior is not Effect_Miasma)
+                    power = Sim.Scale(Sim.Scale(power, ward), spell);
                 if (power <= 0) return;
             }
         }

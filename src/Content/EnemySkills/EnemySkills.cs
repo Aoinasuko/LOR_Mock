@@ -30,11 +30,13 @@ internal static partial class EnemySkills
         internal int Radius { get; init; }
         internal int EffectPower { get; init; }
         internal int Chance { get; init; }
+        internal string? WeaponSkill { get; init; }
         internal bool Custom => Handler != null || Attack != null || Effect != null;
         internal int Cooldown(Game g) => Max == Min ? Min : g.Roll(Min, Max + 1);
     }
 
     static readonly Dictionary<string, Technique> rules = [];
+    internal static readonly HashSet<string> HexBreakers = [];
     internal static Technique Default = null!;
     internal static int Skip, MaxRange;
     internal static Technique Get(string id) => rules.GetValueOrDefault(id, Default);
@@ -58,11 +60,12 @@ internal static partial class EnemySkills
             root.Number("cooldownMax", low, 100), 0, false, false, false, 0, 0, null, null, null);
         Skip = root.Number("skipChanceDenominator", 0, 100);
         rules.Clear();
+        HexBreakers.Clear();
         foreach (var e in root.Elements())
         {
             e.Only("id", "range", "cost", "cooldownMin", "cooldownMax", "windup", "self", "hurt", "magic",
                 "score", "power", "powerMax", "breath", "attack", "effect", "class",
-                "shape", "radius", "effectPower", "chance");
+                "shape", "radius", "effectPower", "chance", "weaponSkill");
             string id = e.Required("id");
             int min = e.IntOr("cooldownMin", Default.Min, 0, 100);
             var r = new Technique(id, e.IntOr("range", Default.Range, 1, 20), e.IntOr("cost", Default.Cost, 0, 1000),
@@ -74,6 +77,7 @@ internal static partial class EnemySkills
                 Shape = e.Attribute("shape") == null ? Pattern.Direct : e.Choice<Pattern>("shape"),
                 Radius = e.IntOr("radius", 0, 0, 10),
                 EffectPower = e.IntOr("effectPower", 0, 1, 10000),
+                WeaponSkill = (string?)e.Attribute("weaponSkill"),
                 Chance = e.IntOr("chance", 100, 1, 100)
             };
             if (r.Shape != Pattern.Direct && (!r.Custom || r.Handler != null || e.Flag("breath")) ||
@@ -82,6 +86,9 @@ internal static partial class EnemySkills
                 r.Shape is Pattern.Direct or Pattern.Ray && r.Radius > 0 ||
                 (e.Attribute("chance") != null || r.EffectPower > 0) && (r.Effect == null || e.Flag("breath")))
                 throw e.Error($"敵技 {id} の形状・半径と追加効能を確認してください。");
+            if (r.WeaponSkill is { } weapon && (r.Attack == null || r.Handler != null ||
+                ItemDefinitions.All.GetValueOrDefault(weapon)?.Kind != Kind.Weapon))
+                throw e.Error($"敵技 {id} の weaponSkill には attack と武器のベースIDが必要です。");
             if (e.Flag("breath"))
             {
                 if (r.Effect == null || r.Handler != null || r.Self || r.Attack != null)
@@ -94,19 +101,33 @@ internal static partial class EnemySkills
                 !r.Custom && !ElementData.Attacks.ContainsKey(id) && !SharedEffects.Skill(id, out _) &&
                     id is not ("吸血" or "地響き" or "治癒の歌" or "火矢" or "治癒"))
                 throw e.Error($"敵技 {id} の ID、attack、effect または class を確認してください。");
+            if (r.Handler is EnemySkill_ShatterHex) HexBreakers.Add(id);
             MaxRange = Math.Max(MaxRange, r.Range);
         }
     }
 
-    internal static bool CanCast(Game g, Actor a, Actor foe, Technique r, bool requireMp = true)
+    internal static bool CanCast(Game g, Actor a, Actor foe, Technique r, bool requireMp = true) =>
+        CanCast(g, a, foe, r, requireMp, out _);
+
+    internal static bool CanCast(Game g, Actor a, Actor foe, Technique r, bool requireMp, out int impacts)
     {
+        impacts = 1;
         if (requireMp && a.Mp < Faiths.Cost(a, r.Cost) || a.Distance(foe) > r.Range || r.Hurt && !Tactics.Hurt(a)) return false;
         if (r.Attack == "石化の視線" && (foe.Sleep > 0 || Perception.Hidden(foe, a) || foe == g.Player && !Sim.CanSee(g, a))) return false;
         if (r.Self && r.Effect is Essence.Heal or Essence.InstantHeal && a.Passives.Contains("Undead")) return false;
+        if (!r.Self && r.Effect == Essence.Sleep && r.Attack == null && r.Shape == Pattern.Direct &&
+            (foe.Sleep > 0 || foe.Unconscious || Passives.Blocks(foe, Essence.Sleep))) return false;
+        if (r.Effect is { } curse && r.Attack == null && SharedEffects.Behavior(curse) is Effect_Miasma &&
+            (foe.BodyClock?.Miasma != null || a.Wits == Intellect.高い &&
+                (Passives.Blocks(foe, curse) || Sim.Resistance(foe, 1, SharedEffects.Of(curse).Element) == 20))) return false;
         if (r.Shape != Pattern.Direct)
         {
             var aim = Trace(g, a, foe, r);
             if (!aim.Targets.Contains(foe) || Unsafe(g, a, foe, aim.Targets)) return false;
+            if (a.Wits == Intellect.高い && r.Attack != null &&
+                ElementData.Attacks[r.Attack].Touch.Any(t => t.Op == EffectOp.Conduct) &&
+                Unsafe(g, a, foe, aim.Targets.SelectMany(victim => Sim.Conducted(g, victim).Select(t => t.Target)))) return false;
+            impacts = aim.Targets.Count;
         }
         if (r.Handler is not { } handler) return true;
         if (!ModHooks.Enabled(handler)) return false;
@@ -114,9 +135,9 @@ internal static partial class EnemySkills
         catch (Exception error) { ModHooks.Failed(g, handler, error); return false; }
     }
 
-    internal static int Score(Game g, Actor a, Actor foe, Technique r)
+    internal static int Score(Game g, Actor a, Actor foe, Technique r, int impacts = 1)
     {
-        if (r.Handler is not { } handler) return r.Score;
+        if (r.Handler is not { } handler) return r.Score + (r.Shape == Pattern.Ray && r.Score > 0 ? 10 * (impacts - 1) : 0);
         try { return handler.Score(g, a, r.Self ? a : foe, r.Score); }
         catch (Exception error) { ModHooks.Failed(g, handler, error); return 0; }
     }
@@ -131,14 +152,15 @@ internal static partial class EnemySkills
             Sim.Breath(g, a, foe, r, breath);
             return;
         }
+        bool aid = r.Handler is EnemySkill_ShatterHex && Friends(g, a, target);
         if (Sim.Witnessed(g, a, target)) g.Log(Loc.T("Log.SimCombat.Skill.01", a.DisplayName(g), Loc.Label(r.Id)),
-            target != a && (target == g.Player || target.Companion) ? LogTone.Danger : LogTone.Normal);
+            !aid && target != a && (target == g.Player || target.Companion) ? LogTone.Danger : LogTone.Normal);
         var aim = Trace(g, a, foe, r);
         if (r.Shape == Pattern.Cone) CombatVisuals.Breath(g, a.Z, aim.Cells);
         else if (r.Shape == Pattern.Direct) CombatVisuals.Spell(g, a, target, r.Id);
         else
         {
-            CombatVisuals.Flight(g, a, aim.Path, r.Shape == Pattern.Ray, Ink.Aqua);
+            CombatVisuals.Flight(g, a, aim.Path, r.Shape == Pattern.Ray, CombatVisuals.Color(r.Id, Ink.Aqua));
             if (r.Radius > 0) CombatVisuals.Burst(g, a.Z, aim.Cells, Ink.Aqua);
         }
         int power = r.Power;
@@ -148,10 +170,15 @@ internal static partial class EnemySkills
             if (r.Magic) power = SpellAmplification.Apply(a, power);
             Talents.TrainSpell(g, a, r.Id);
         }
+        if (r.WeaponSkill is { } weapon)
+        {
+            power += Society.SkillDamage(Society.WeaponLevel(a, weapon));
+            SkillDefinitions.Weapon(weapon)?.Practice(g, a);
+        }
         foreach (var victim in aim.Targets)
         {
             if (!victim.Alive) continue;
-            if (victim != a) CreatureLore.Engage(g, a, victim);
+            if (victim != a && !aid) CreatureLore.Engage(g, a, victim);
             if (r.Attack != null)
                 Sim.ElementHit(g, a, victim, Sim.HitLocation(g, victim), power, r.Attack, r.Id, r.Magic);
             if (victim.Alive && r.Effect is { } effect && Sim.Applies(g, r.Chance, 0))
@@ -169,7 +196,7 @@ internal static partial class EnemySkills
         a.ChargingSkill = null;
         var r = Get(pending.Id);
         if (target is { Alive: true } && target.Z == pending.Z && a.Z == pending.Z && a.Silenced <= 0 &&
-            a.Sleep <= 0 && a.Skills.Contains(pending.Id) && !Perception.Hidden(a, target) &&
+            a.Sleep <= 0 && a.Skills.Contains(pending.Id) && !FatalActions.ForbiddenSkill(a, pending.Id) && !Perception.Hidden(a, target) &&
             Sim.Clear(g, a.X, a.Y, target.X, target.Y, a.Z) && CanCast(g, a, target, r))
         {
             if (pending.Remaining <= 1) return Sim.Skill(g, a, target, pending.Id);

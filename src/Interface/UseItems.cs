@@ -135,6 +135,7 @@ internal sealed partial class Adventure
     bool Drinkable(Item item)
     {
         if (Markets.Unpaid(item)) return false;
+        if (item.Kind == Kind.Food && item.BaseId == "kitchen-Nectar") return true;
         // Do not identify coatings by their absence from the drink list.
         if (item.Kind == Kind.Potion)
             return UsableItem(item, true) && (!item.Identified || !Arrows.Oil(item.Effect) &&
@@ -147,7 +148,7 @@ internal sealed partial class Adventure
         g.At(s.X, s.Y, s.Z).Terrain is Terrain.Water or Terrain.Fall or Terrain.Oasis or Terrain.Sea &&
         Sim.CanSee(g, s.X, s.Y, s.Z));
 
-    bool HasDrink() => P.Bag.Any(Drinkable) || WaterSources().Any();
+    bool HasDrink() => P.Bag.Any(Drinkable) || WaterSources().Any() || TreeFurniture.Wells(g).Any();
 
     void DrinkMenu()
     {
@@ -159,6 +160,7 @@ internal sealed partial class Adventure
             void Drink()
             {
                 if (skin) Act(() => Item_Expedition.DrinkWater(g, item));
+                else if (item.Kind == Kind.Food) Act(() => Society.Use(g, item));
                 else if (item.Kind == Kind.Resource) Act(() => Discipline.Drink(g, item));
                 else if (!item.Identified) TryItem(item, () => Society.Use(g, item));
                 else UseWithRisk(item, ResumeItemMenu());
@@ -166,7 +168,7 @@ internal sealed partial class Adventure
             string details = skin ? Loc.T("Drink.SkinInfo", item.EffectivePower) : ItemText(item, true);
             entries.Add(new(label, details, Drink, Hue(item), ItemOnly: true, SortItem: item, SortCount: count));
         }
-        if (WaterSources().Any())
+        if (WaterSources().Any() || TreeFurniture.Wells(g).Any())
         {
             string title = Loc.T("Ground.Drink");
             Action back = entries.Count == 0 ? CloseMenu : DrinkMenu;
@@ -179,8 +181,11 @@ internal sealed partial class Adventure
                     ? new(name, details, () => Confirm(name, details, Drink, back), Coral)
                     : new(name, details, Drink, Aqua);
             }
+            Row Well(Furnishing well) => new(Loc.T("Crown.Well", Bearing(well.X, well.Y)), well.Description,
+                () => Act(() => TreeFurniture.Use(g, well, drink: true)), Aqua);
             void Source() => ChooseSquare(title, (x, y) => ResolveSquare(title,
-                WaterSources().Where(s => s.X == x && s.Y == y).Select(Water), back), back);
+                WaterSources().Where(s => s.X == x && s.Y == y).Select(Water)
+                    .Concat(TreeFurniture.Wells(g).Where(f => f.X == x && f.Y == y).Select(Well)), back), back);
             if (entries.Count == 0) { Source(); return; }
             entries.Add(new(title, "", Source, Aqua));
         }

@@ -15,16 +15,20 @@ internal sealed partial class Adventure
         Terrain.Ground when t.TowerRubble => Loc.T("Flasia.Rubble"),
         Terrain.Oasis when !BiomeData.Of(t.Biome).Oasis => Loc.T("Fishing.Pond"),
         Terrain.Stairs when t.Rope != null => Loc.T("UI.Rope.Name"),
+        Terrain.Stairs when t.Lift => Construction.Plans["lift"].Name,
+        Terrain.Floor when t.Sturdy => Construction.Plans["sturdyFloor"].Name,
         Terrain.Stairs when !t.Up && !t.Down => Loc.T("UI.Field.TileName.01"),
         _ => TerrainNames[(int)t.Terrain]
     };
     static readonly string[] Roles = [Loc.T("UI.Field.Roles.Player"), Loc.T("UI.Field.Roles.Resident"), Loc.T("UI.Field.Roles.Guard"), Loc.T("UI.Field.Roles.Merchant"), Loc.T("UI.Field.Roles.Recruit"), Loc.T("UI.Field.Roles.Captive"), Loc.T("UI.Field.Roles.Animal"), Loc.T("UI.Field.Roles.Monster"), Loc.T("UI.Field.Roles.Beast"), Loc.T("UI.Field.Roles.Demon"), Loc.T("UI.Field.Roles.Giant"), Loc.T("UI.Field.Roles.Boss")];
     static readonly string[] Rarities = [Loc.T("UI.Field.Rarities.Common"), Loc.T("UI.Field.Rarities.Uncommon"), Loc.T("UI.Field.Rarities.Rare"), Loc.T("UI.Field.Rarities.Epic"), Loc.T("UI.Field.Rarities.Legendary"), Loc.T("UI.Field.Rarities.Unique")];
     static readonly int[] Tints = BiomeData.All.Select(b => b.Color).ToArray();
-    static int Hue(Item i) => i.Kind == Kind.Gold ? Gold : i.Identified ? DisplayRules.Colors[i.Rarity] : Dim;
+    static int Hue(Item i) => TreeFurniture.Of(i)?.Plan.Color ??
+        (i.Kind == Kind.Gold ? Gold : i.Identified ? DisplayRules.Colors[i.Rarity] : Dim);
     internal static (char Glyph, int Color) FacilityMark(Facility f) =>
         DisplayRules.Facilities.GetValueOrDefault(f, (' ', Dim));
-    internal static char Symbol(Item i) => Smithing.IsBench(i) ? Construction.Plans[i.BaseId].Glyph : DisplayRules.Symbols[i.Kind];
+    internal static char Symbol(Item i) => TreeFurniture.Of(i)?.Plan.Glyph ??
+        (Smithing.IsBench(i) ? Construction.Plans[i.BaseId].Glyph : DisplayRules.Symbols[i.Kind]);
     const int RopeColor = Moss;
     static char StairGlyph(Tile t) => t.Up && t.Down ? '↕' : t.Up ? '<' : t.Down ? '>' : '=';
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
@@ -50,16 +54,28 @@ internal sealed partial class Adventure
             Terrain.Wall when t.WoodFence => (PrimitiveVillage.FenceGlyph, PrimitiveVillage.WoodColor),
             Terrain.Wall => ('#', t.Facility != Facility.None ? 0xa9a59a : 0x858995),
             Terrain.Door => (t.DoorOpen ? '_' : '+', Sun),
+            Terrain.Stairs when t.Lift => (Construction.Plans["lift"].Glyph, Construction.Plans["lift"].Color),
             Terrain.Stairs => (StairGlyph(t), t.Up ? Aqua : t.Down ? Sun : Dim),
             Terrain.Chasm => ('○', Lilac),
             Terrain.Cliff => ('▼', Coral),
             Terrain.Road => ('·', 0xd3b589),
             Terrain.Bridge => ('=', Bridges.Color(t.BridgeMaterial)),
-            Terrain.Floor when t.FloorMaterial != null && Construction.Plans.TryGetValue("floor", out var floor) => (floor.Glyph, floor.Color),
+            Terrain.Floor when t.FloorMaterial != null && Construction.Plans.TryGetValue(t.Sturdy ? "sturdyFloor" : "floor", out var floor) => (floor.Glyph, floor.Color),
             Terrain.Floor => ('.', t.SiteId > 0 ? 0x978975 : Dim),
             _ => (' ', Dim)
         };
     }
+    // Sky above the forest remains open for falls and construction. Outline
+    // only the edge of a walkable platform on both the field and floor chart.
+    internal static (char Ch, int Ink) MapTile(Game game, Site? site, Tile tile, int x, int y, int z, int hash)
+    {
+        if (!tile.Open || z <= 0 || site?.FixedPlanId == null) return TileStyle(tile, hash);
+        for (int j = -1; j <= 1; j++)
+            for (int i = -1; i <= 1; i++)
+                if (game.At(x + i, y + j, z).Walkable) return ('○', 0x7779A0);
+        return (' ', Ink.Void);
+    }
+
     static string SeasonName(int day) => (day / 30 % 4) switch
     {
         0 => Loc.T("Calendar.Spring"),
@@ -84,24 +100,7 @@ internal sealed partial class Adventure
         var loot = g.Ground.Where(a => P.Distance(a.X, a.Y, a.Z) <= 24).ToLookup(a => (a.X, a.Y));
         var local = Local;
         var town = local is { IsTown: true };
-        var signs = new Dictionary<(int, int), Facility>();
-        if (town)
-        {
-            foreach (var door in Doors(local!))
-            {
-                // A damaged building may have lost both walls flanking the door.
-                var position = (door.X, door.Y);
-                foreach (var (dx, dy) in new[] { (-1, 0), (1, 0), (0, -1), (0, 1) })
-                {
-                    var wall = g.At(door.X + dx, door.Y + dy);
-                    if (wall.Terrain != Terrain.Wall || Construction.At(g, door.X + dx, door.Y + dy, P.Z) != null) continue;
-                    if (signs.ContainsKey((door.X + dx, door.Y + dy))) continue;
-                    position = (door.X + dx, door.Y + dy);
-                    break;
-                }
-                signs.TryAdd(position, door.Type);
-            }
-        }
+        var signs = town ? TownSigns(local!, P.Z) : [];
         int topY = P.Y - MapHeight / 2;
         var selectedEnemy = page == Page.Play ? g.LockedTarget : null;
         if (inspect || page == Page.Aim) topY = Math.Clamp(topY, lookY - MapHeight + 1, lookY);
@@ -124,16 +123,17 @@ internal sealed partial class Adventure
                 bool outskirts = town && radius == 20 && t.SiteId == 0 && !t.Seen && !vis;
                 if (!vis && !t.Seen && !plan && !outskirts) continue;
                 int hash = (int)((uint)(x * 73856093 ^ y * 19349663) % 277);
-                var (glyph, fg) = TileStyle(t, hash);
+                var (glyph, fg) = MapTile(g, local, t, x, y, P.Z, hash);
                 if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, P.Z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
                 var decor = Heritage.At(g, x, y, P.Z);
                 if (decor != null) (glyph, fg) = (decor.Glyph, decor.Color);
                 if (t.Terrain != Terrain.Door && Construction.At(g, x, y, P.Z) is { } furnishing) (glyph, fg) = (furnishing.Glyph, furnishing.Color);
                 if (t.BandId != 0) (glyph, fg) = ('F', Coral);
                 if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
+                if (t.Terrain != Terrain.Wall && signs.TryGetValue((x, y), out var stall)) (glyph, fg) = FacilityMark(stall);
                 // Terrain is conveyed by the glyph and its light level. Reserve
                 // inverse colours for actors, hazards and interactive cues.
-                int bg = Ink.Void;
+                int bg = t.Stall ? StallColor(t, vis) : Ink.Void;
                 if (!vis)
                 {
                     fg = Mix(Ink.Void, fg, t.Up || t.Down ? .91 : plan ? .78 : outskirts ? .36 : P.Z != 0 ? .55 : .29);
@@ -181,7 +181,7 @@ internal sealed partial class Adventure
                         if (a == selectedEnemy) { fg = 0x111825; bg = Aqua; }
                     }
                 }
-                if (signs.TryGetValue((x, y), out var sign) && (t.Terrain == Terrain.Wall || !vis || !actors[(x, y)].Any()))
+                if (t.Terrain == Terrain.Wall && signs.TryGetValue((x, y), out var sign))
                 {
                     (glyph, fg) = FacilityMark(sign);
                     if (radius < 20 && !vis) fg = Mix(Ink.Void, fg, .52);

@@ -68,6 +68,8 @@ public static partial class ModApi
 
     public static string ItemName(string id) => ItemDefinitions.All[id].Name;
     public static string PassiveName(string id) => Resanagia.Passives.Of(id).Name;
+    public static bool IsFatalEffect(string id) => FatalActions.Fatal(Effect(id));
+    public static bool AvoidsFatalEffects(Actor actor, bool learned = false) => FatalActions.Restricted(actor, learned);
     public static string EffectName(string id) => Flora.Label(Effect(id));
 
     public static Item CreateItem(Game game, string id, string? materialId = null)

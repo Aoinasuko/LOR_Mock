@@ -23,7 +23,7 @@
 
 ## 生成レベルと初期値
 
-[Creatures.xml](../XML/Creatures.xml) の `tier` で候補を選び、`baseLevel` を成長の基準にする。六大能力の初期値は `lineage` で指定した[種族の基礎値](RaceCatalog.md)に `statOffsets` を足した値。技能 Lv は `proficiencies` で決める。種別の値は[全 310 種の一覧](Bestiary.md)と[新規 60 種・XML 記述例](CreatureRoster.md)を参照。
+[Creatures.xml](../XML/Creatures.xml) の `tier` で候補を選び、`baseLevel` を成長の基準にする。六大能力の初期値は `lineage` で指定した[種族の基礎値](RaceCatalog.md)に `statOffsets` を足した値。技能 Lv は `proficiencies` で決める。種別の値は[全 350 種の一覧](Bestiary.md)と[新規 40 種・XML 記述例](CreatureRoster.md)を参照。
 
 - ダンジョンの通常敵は種族の基礎 Lv と階層の基準 Lv の高い方に 0～4 を足す。深い階ほど階層の基準が上がる。最終的に構造物のレベル区間に収める。
 - 街や村の衛兵は階層の基準 Lv に 11 を足して職業・種族の基準と比べ、高い方に集落の広さによる 0～7 と個体差 0～3 を加える。キャラバンの護衛は衛兵の職業補正を持ち、基準を最低 19 として 0～4 を加える。

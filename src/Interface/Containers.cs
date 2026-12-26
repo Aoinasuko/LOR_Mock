@@ -56,7 +56,7 @@ internal sealed partial class Adventure
         // A chest or sign is one pickup target, even if it has other uses.
         if (groups.Length == 1 && gathering.Length == 0)
         {
-            Act(() => Society.Pickup(g, groups[0].Item));
+            PickupItem(groups[0].Item, groups[0].Count, cancel);
             return;
         }
         string[] tabs = [Loc.T("UI.Containers.GroundItems.01"), Loc.T("UI.Containers.GroundItems.02"), Loc.T("UI.Containers.GroundItems.03"), Loc.T("UI.Containers.GroundItems.04")];
@@ -94,7 +94,7 @@ internal sealed partial class Adventure
             if (choices.Count == 1) cancel();
             else GroundItem(item, cancel, useOnly);
         }
-        GroundActions(item, choices, 1, false, Refresh, useOnly);
+        GroundActions(item, choices, useOnly ? 1 : Society.GroundStack(g, item).Count(), false, Refresh, useOnly);
         ResolveSquare(Loc.T("UI.Containers.GroundItem.02") + item.Label, choices, cancel);
     }
 
@@ -134,7 +134,8 @@ internal sealed partial class Adventure
         }
         if (blocked != "") text = blocked + "\n\n" + text;
         choices.Add(new(label + ItemSuffix(item), text + "\n\n" + ItemText(item),
-            blocked == "" ? () => Act(() => Society.Pickup(g, item)) : null, blocked == "" ? Hue(item) : Dim));
+            blocked == "" ? () => PickupItem(item, count, page == Page.List ? ResumeItemMenu() : refresh) : null,
+            blocked == "" ? Hue(item) : Dim));
         // Sort the read/open and pickup rows for the same object together.
         for (int row = first; row < choices.Count; row++)
             choices[row] = choices[row] with { SortItem = item, SortCount = count, SortPrice = quote, CompareGear = true };
@@ -198,25 +199,47 @@ internal sealed partial class Adventure
         Open(Loc.T("UI.Commands.ItemMenu.23"), choices);
     }
 
-    void DropItem(Item item, Action cancel)
+    void PickupItem(Item item, int count, Action cancel)
     {
-        if (item.Kind == Kind.Gold)
-            GoldAmount("Gold.Drop", item, n => Society.Drop(g, item, n), cancel);
-        else Act(() => Society.Drop(g, item));
+        bool coins = item.Kind == Kind.Gold && !Markets.Unpaid(item);
+        GroundAmount(item, pickup: true, coins ? item.Coins : count, n => Society.Pickup(g, item, n), cancel);
     }
 
-    void GoldAmount(string key, Item pile, Func<int, bool> transfer, Action cancel)
+    void DropItem(Item item, Action cancel)
+    {
+        int count = item.Kind == Kind.Gold ? item.Coins : Inventory.StackOf(P.Bag, item).Count();
+        GroundAmount(item, pickup: false, count, n => Society.DropAmount(g, item, n), cancel);
+    }
+
+    void GroundAmount(Item item, bool pickup, int count, Func<int, bool> transfer, Action cancel)
+    {
+        if (count <= 1) { Act(() => transfer(count)); return; }
+        if (item.Kind == Kind.Gold)
+        {
+            GoldAmount(pickup ? "Gold.Pickup" : "Gold.Drop", item, transfer, cancel);
+            return;
+        }
+        string key = item.Kind == Kind.Arrow
+            ? pickup ? "Ground.TakeBundles" : "Ground.DropBundles"
+            : pickup ? "Ground.TakeAmount" : "Ground.DropAmount";
+        AskAmount(Loc.T(key, count, Grid.Cut(item.Label, 40)), Loc.T("Ground.Invalid", count), count, transfer, cancel);
+    }
+
+    void GoldAmount(string key, Item pile, Func<int, bool> transfer, Action cancel) =>
+        AskAmount(Loc.T(key, pile.Coins), Loc.T("Gold.Invalid", pile.Coins), pile.Coins, transfer, cancel);
+
+    void AskAmount(string title, string invalid, int maximum, Func<int, bool> transfer, Action cancel)
     {
         void Ask(string heading) => Prompt(heading, "", 10, text =>
         {
-            int count = pile.Coins;
-            if (text.Length != 0 && (!int.TryParse(text, out count) || count <= 0 || count > pile.Coins))
+            int count = maximum;
+            if (text.Length != 0 && (!int.TryParse(text, out count) || count <= 0 || count > maximum))
             {
-                Ask(Loc.T("Gold.Invalid", pile.Coins));
+                Ask(invalid);
                 return;
             }
             Act(() => transfer(count));
         }, cancel, numeric: true);
-        Ask(Loc.T(key, pile.Coins));
+        Ask(title);
     }
 }

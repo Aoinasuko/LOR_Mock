@@ -27,12 +27,15 @@ public static partial class Sim
     public static bool Climb(Game g, int dz)
     {
         Actor p = g.Player;
-        if (!p.Alive || p.Unconscious || dz is not (-1 or 1)) return false;
+        if (!p.Alive || p.Unconscious || dz == 0 || dz < Game.MinZ - p.Z || dz > Game.MaxZ - p.Z) return false;
         Tile here = g.At(p.X, p.Y, p.Z);
+        bool lift = here.Lift && here.Terrain == Terrain.Stairs && here.Rope?.Connects(p.Z + Math.Sign(dz)) != true;
+        if (!lift && dz is not (-1 or 1)) return false;
         if (here.Aquatic) return Swim(g, dz, here);
         int destZ = p.Z + dz;
         Tile there = g.At(p.X, p.Y, destZ);
-        if (!(dz > 0 ? here.Up && there.Down : here.Down && there.Up) || !there.Passable)
+        if (!(dz > 0 ? here.Up && there.Down : here.Down && there.Up) || !there.Passable ||
+            lift && !Storeys.Stops(g, p.X, p.Y, p.Z, Math.Sign(dz)).Contains(destZ))
         {
             g.Log(dz > 0 ? Loc.T("Log.SimVertical.Climb.01") : Loc.T("Log.SimVertical.Climb.02"));
             return false;
@@ -48,8 +51,12 @@ public static partial class Sim
         int origin = p.Z, x = p.X, y = p.Y;
         (p.X, p.Y, p.Z) = (slots[0].X, slots[0].Y, destZ);
         WitnessTransition(g, x, y, origin);
-        string path = here.Rope?.Connects(destZ) == true ? "Daily.RopeClimb" : "Log.SimVertical.Climb.06";
-        g.Log(Loc.T(path, Loc.T(dz > 0 ? "Log.SimVertical.Climb.04" : "Log.SimVertical.Climb.05"), Game.LevelName(destZ)));
+        if (lift) g.Log(Loc.T("Storeys.Arrived", Game.LevelName(destZ)));
+        else
+        {
+            string path = here.Rope?.Connects(destZ) == true ? "Daily.RopeClimb" : "Log.SimVertical.Climb.06";
+            g.Log(Loc.T(path, Loc.T(dz > 0 ? "Log.SimVertical.Climb.04" : "Log.SimVertical.Climb.05"), Game.LevelName(destZ)));
+        }
         if (p.Distance(x, y) > 0) g.Log(Loc.T("Log.SimVertical.Climb.07"));
         int next = 1;
         foreach (var ally in g.Actors.Where(a => a.Alive && a.Companion && a.Z == origin))

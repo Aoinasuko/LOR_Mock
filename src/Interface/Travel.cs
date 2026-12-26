@@ -80,8 +80,11 @@ internal sealed partial class Adventure
         if (a != null && Perception.Hidden(P, a)) a = null;
         var i = g.Ground.FirstOrDefault(i => i.X == lookX && i.Y == lookY && i.Z == P.Z);
         int depth = g.DropDepth(lookX, lookY, P.Z);
-        string feature = t.Aquatic ? Loc.T("UI.Travel.InspectText.02", t.Depth, t.Depth + P.Z) : t.Open ? Loc.T("UI.Travel.InspectText.03", depth, Game.LevelName(P.Z - depth)) : t.Up ? Loc.T("UI.Travel.InspectText.04") : t.Down ? Loc.T("UI.Travel.InspectText.05") : t.Facility != Facility.None ? Facilities[(int)t.Facility] : P.Z == 0 ? Loc.T("UI.Travel.InspectText.06") : "";
+        string feature = t.Aquatic ? Loc.T("UI.Travel.InspectText.02", t.Depth, t.Depth + P.Z) : t.Open ? Loc.T("UI.Travel.InspectText.03", depth, Game.LevelName(P.Z - depth)) : t.Up ? Loc.T("UI.Travel.InspectText.04") : t.Down ? Loc.T("UI.Travel.InspectText.05") : t.Facility != Facility.None ? FacilityLabel(t) : P.Z == 0 ? Loc.T("UI.Travel.InspectText.06") : "";
+        if (Local?.FixedPlanId != null && VisibleShopkeeper(lookX, lookY, t) is { } merchant)
+            feature += "\n" + ShopkeeperDirection(merchant);
         if (t.Rope != null && t.Up && t.Down) feature += "  " + Loc.T("UI.Travel.InspectText.05");
+        if (t.Lift && t.Rope == null) feature = Loc.T("Storeys.LiftUse");
         if (t.Flood != null && t.BridgeMaterial == null)
             feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
         if (t.Rope != null) feature += "\n" + Loc.T("UI.Rope.Warning");
@@ -218,15 +221,15 @@ internal sealed partial class Adventure
         !from.Aquatic && !to.Aquatic && !Sim.CanFly(P);
 
     // Bounded local search: never allocate a grid proportional to the world dimensions.
-    void Travel(int tx, int ty)
+    void Travel(int tx, int ty, bool toShelf = false)
     {
         CloseMenu(); BeginWalk(false);
         if (P.Z == 0 && P.Distance(tx, ty) > WalkLimit) { WalkReport(Loc.T("Recall.TooFar", WalkLimit)); return; }
         if (Here.Aquatic && P.Z < 0) { WalkReport(Loc.T("UI.Travel.Travel.01")); return; }
-        PlanWalk(tx, ty);
+        PlanWalk(tx, ty, toShelf);
     }
 
-    void PlanWalk(int tx, int ty)
+    void PlanWalk(int tx, int ty, bool toShelf = false)
     {
         // A blind order may walk towards the fog, but route finding must not
         // probe its terrain. Stop the search at a square that will reveal the
@@ -241,8 +244,14 @@ internal sealed partial class Adventure
                     break;
                 }
         var start = (P.X, P.Y);
+        int? townId = Local is { IsTown: true } town ? town.Id : null;
         var occupied = g.Actors.Where(a => a.Alive && a.Z == P.Z && P.Distance(a) <= WalkLimit + 20)
             .Select(a => (a.X, a.Y)).ToHashSet();
+        // A shelf is used underfoot. Aim for it even if a friendly customer
+        // stands there now. BlockedStep checks the actual swap on arrival.
+        if (toShelf && nextLeg == null && g.At(tx, ty, P.Z).ShelfId != 0 &&
+            g.Occupant(tx, ty, P.Z) is { Hostile: false })
+            occupied.Remove((tx, ty));
         var queue = new PriorityQueue<(int X, int Y), int>();
         Dictionary<(int, int), int> costs = new() { [start] = 0 };
         Dictionary<(int, int), (int, int)> from = [];
@@ -268,7 +277,7 @@ internal sealed partial class Adventure
                 int x = cell.X + dx, y = cell.Y + dy;
                 if ((dx == 0 && dy == 0) || !g.Inside(x, y, P.Z) || P.Z == 0 && !g.ChartedAt(x, y) || occupied.Contains((x, y))) continue;
                 Tile t = g.At(x, y, P.Z);
-                if (!SafeStep(t) || P.Z != 0 && !t.Seen && !Sim.CanSee(g, x, y) || Dangerous(x, y)) continue;
+                if (!SafeStep(t) || P.Z != 0 && t.SiteId != townId && !t.Seen && !Sim.CanSee(g, x, y) || Dangerous(x, y)) continue;
                 if (Steep(prev, t)) continue;
                 int cost = costs[cell] + (Road(t) ? 10 : 13) + (dx * dy == 0 ? 0 : 3);
                 if (cost >= costs.GetValueOrDefault((x, y), int.MaxValue)) continue;

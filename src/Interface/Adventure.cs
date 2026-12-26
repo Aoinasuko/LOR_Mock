@@ -191,6 +191,8 @@ internal sealed partial class Adventure
         Ecology.Seed(game);
         Errands.Refresh(game);
         game.History = game.History.OrderBy(e => e.Year).ToList();
+        TreeFurniture.InitialStock(game);
+        TownFurniture.Place(game, game.Sites);
         ModHooks.WorldCreated(game);
         return game;
     }

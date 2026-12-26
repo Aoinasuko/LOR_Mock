@@ -12,7 +12,8 @@ public partial class Actor
 
 internal static class ItemLevels
 {
-    public const int MaxLevel = 200, DragonLevel = 50;
+    public const int MaxLevel = 200;
+    public static int DragonLevel => CreatureDefinitions.Special[Role.Boss].BaseLevel;
     public static int Clamp(int level) => Math.Clamp(level, 1, MaxLevel);
 
     // Power includes the level bonus. Keep material, rarity, discoveries and other
@@ -85,7 +86,7 @@ internal static class ItemLevels
         Math.Clamp((site.RadiusX + site.RadiusY - 28) / 2, 0, 7);
 
     // A local draw prevents equipment choices from advancing the simulation RNG.
-    public static void Spawn(Game g, Actor a, bool armed, CreatureDefinition species, int packBaseLevel = 0)
+    public static void Spawn(Game g, Actor a, bool armed, CreatureDefinition species, int packBaseLevel = 0, int? fixedLevel = null)
     {
         var random = new Random(unchecked(g.Seed * 1999 + a.Id * 8191));
         var site = g.Site(a.SiteId);
@@ -110,7 +111,7 @@ internal static class ItemLevels
         // Reserve two levels for the chief without breaking a site's range.
         if (site is { ClanId.Length: > 0 } && a.Role == Role.Monster && !a.IsPackLeader && a.Z == site.EndZ)
             level = Math.Min(level, site.MaxLevel - 2);
-        a.Level = site is { IsTown: false } && a.Role != Role.Boss ? site.BoundLevel(level) : level;
+        a.Level = fixedLevel ?? (site is { IsTown: false } && a.Role != Role.Boss ? site.BoundLevel(level) : level);
 
         Item? Make(Kind kind)
         {

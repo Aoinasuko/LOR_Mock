@@ -196,7 +196,7 @@ internal static partial class Cooking
         return true;
     }
 
-    static int[] Values(IEnumerable<Nutrient> nutrients)
+    internal static int[] Values(IEnumerable<Nutrient> nutrients)
     {
         int[] result = new int[Enum.GetValues<Stat>().Length];
         foreach (var n in nutrients) result[(int)n.Stat] = n.Xp;

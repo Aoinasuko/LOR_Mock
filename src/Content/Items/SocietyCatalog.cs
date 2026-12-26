@@ -235,6 +235,7 @@ public static partial class Society
     public static void PopulateLandmark(Game g, Site site)
     {
         if (site.IsTown || g.Catalog.Count == 0 || site.Kind == SiteKind.Lair) return;
+        FixBuild.SpawnAll(g, site);
         if (site.Kind == SiteKind.Ruin)
         {
             Markets.ScatterRemnants(g, site);

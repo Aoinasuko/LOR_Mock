@@ -15,4 +15,18 @@
   <Def id="影縫い" name="Shadow Bind" />
   <Def id="癒やしの光" name="Healing Light" />
   <Def id="石化の視線" name="Petrifying Gaze" />
+  <Def id="夢のさざ波" name="Dream Ripple" />
+  <Def id="反響の針" name="Echo Needle" />
+  <Def id="迷いの扇" name="Fan of Doubt" />
+  <Def id="声なき合唱" name="Silent Choir" />
+  <Def id="偽りの地平" name="False Horizon" />
+  <Def id="空白の凝視" name="Hollow Stare" />
+  <Def id="眠りの手" name="Touch of Sleep" />
+  <Def id="猫の目" name="Cat's Eye" />
+  <Def id="破呪" name="Shatter Hex" />
+  <Def id="雷の光線" name="Lightning Beam" />
+  <Def id="雷の矢" name="Lightning Arrow" />
+  <Def id="毒の剣" name="Venom Blade" />
+  <Def id="雷の瘴気" name="Lightning Miasma" />
+  <Def id="毒の瘴気" name="Venomous Miasma" />
 </Language>

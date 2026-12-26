@@ -1,6 +1,6 @@
 # 効能別の基礎価格
 
-[全209種の価格表](EffectPriceTable.md)　｜　[効能の抽選先](EffectFilters.md)　｜　[MODの作り方](Modding.md)
+[全213種の価格表](EffectPriceTable.md)　｜　[効能の抽選先](EffectFilters.md)　｜　[MODの作り方](Modding.md)
 
 同じレアリティ・同じランクの魔法書でも、どんな術が書かれているかで値段が変わる。ランク1、強度1の魔法書なら、灯明は18 G、即死は145 G。両方を含む術では合計163 Gが補正前の価格になる。
 

@@ -1,0 +1,35 @@
+<Language>
+  <Text key="Crown.Product.Nectar">{0} nectar</Text>
+  <Text key="Crown.Product.Aging">Cured {0}</Text>
+  <Text key="Crown.Product.Ration">{0} rations</Text>
+  <Text key="Crown.Take">You collect {0}.</Text>
+  <Text key="Crown.Begin">You put {0} in the {1}.</Text>
+  <Text key="Crown.Unstaffed">There is no shopkeeper here.</Text>
+  <Text key="Crown.Rest">You feel rested.</Text>
+  <Text key="Crown.Practice">You strike the dummy.</Text>
+  <Text key="Crown.Water">You splash yourself with cool water.</Text>
+  <Text key="Crown.Drink">You drink cool well water.</Text>
+  <Text key="Crown.Well">Drink from the well  {0}</Text>
+  <Text key="Crown.Public">Town's {0}</Text>
+  <Text key="Crown.Heat">Canopy stove</Text>
+  <Text key="Crown.Wait">{0} turns left</Text>
+  <Text key="Crown.Complete">{0} is ready.</Text>
+  <Text key="Crown.Empty">No suitable ingredients.</Text>
+  <Text key="Crown.Ready">Collect {0}</Text>
+  <Text key="Crown.Furniture">It is furniture.</Text>
+  <Text key="Crown.Action.Counter">Pay</Text>
+  <Text key="Crown.Action.Seat">Sit</Text>
+  <Text key="Crown.Action.Herb">Sip dew</Text>
+  <Text key="Crown.Action.Bed">Sleep</Text>
+  <Text key="Crown.Action.Lamp">Lit</Text>
+  <Text key="Crown.Action.Scope">Look through</Text>
+  <Text key="Crown.Action.Nectar">Ferment</Text>
+  <Text key="Crown.Action.Dummy">Practice</Text>
+  <Text key="Crown.Action.Chime">Ring</Text>
+  <Text key="Crown.Action.Aging">Cure</Text>
+  <Text key="Crown.Action.Hearth">Cook</Text>
+  <Text key="Crown.Action.Grill">Cook</Text>
+  <Text key="Crown.Action.Ration">Make rations</Text>
+  <Text key="Crown.Action.Well">Douse yourself</Text>
+  <Text key="Crown.Action.Kiln">Make charcoal</Text>
+</Language>

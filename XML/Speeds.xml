@@ -443,4 +443,44 @@
   <Species name="誓いの大天使" min="118" max="130" />
   <Species name="巨人の雷槌使い" min="79" max="91" />
   <Species name="契約の悪魔" min="121" max="133" />
+  <Species name="オークのミイラ" min="57" max="69" />
+  <Species name="人間のミイラ" min="66" max="78" />
+  <Species name="エルフのミイラ" min="91" max="103" />
+  <Species name="ノームのミイラ" min="76" max="88" />
+  <Species name="メッツア" min="73" max="85" />
+  <Species name="アルガン" min="123" max="135" />
+  <Species name="モリィヴァ" min="98" max="110" />
+  <Species name="シュネルム" min="66" max="78" />
+  <Species name="ヴェルキス" min="140" max="158" />
+  <Species name="イオラズム" min="108" max="120" />
+  <Species name="バンブルボマー" min="144" max="162" />
+  <Species name="クイックシルバー" min="149" max="167" />
+  <Species name="サンルースター" min="120" max="132" />
+  <Species name="グリムハウンド" min="133" max="145" />
+  <Species name="プリズムアイ" min="79" max="91" />
+  <Species name="リボンテイル" min="153" max="171" />
+  <Species name="ゴブリンの投網師" min="95" max="107" />
+  <Species name="コボルトの坑道守" min="79" max="91" />
+  <Species name="インプの蝋燭消し" min="128" max="140" />
+  <Species name="鐘のスピリット" min="95" max="107" />
+  <Species name="ポーションミミック" min="53" max="65" />
+  <Species name="ニンフの織り手" min="111" max="123" />
+  <Species name="ミストメア" min="147" max="165" />
+  <Species name="オークの破城兵" min="71" max="83" />
+  <Species name="ポケットラット" min="144" max="162" />
+  <Species name="グラススパイダー" min="126" max="138" />
+  <Species name="赦しの天使" min="112" max="124" />
+  <Species name="エコーバット" min="173" max="191" />
+  <Species name="ケンタウロスの伝令" min="154" max="172" />
+  <Species name="ダストエレメンタル" min="83" max="95" />
+  <Species name="パフボール" min="30" max="42" />
+  <Species name="ノームの時計師" min="86" max="98" />
+  <Species name="ボーンワーム" min="64" max="76" />
+  <Species name="シールドライノ" min="85" max="97" />
+  <Species name="忘れられた楽師" min="94" max="106" />
+  <Species name="ヴァンパイアの侍医" min="108" max="120" />
+  <Species name="妖精の灯守" min="143" max="161" />
+  <Species name="徴税の悪魔" min="106" max="118" />
+  <Species name="ポーセリンゴーレム" min="62" max="74" />
+  <Species name="ブランチキーパー" min="45" max="57" />
 </Speeds>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Effects>
   <!-- pool は候補入りの確率。100 は出やすい、60 は出にくい、30 は稀。発動率とは独立。 -->
+  <!-- fatal が true の効能は、avoidFatal 指定のモンスターが使用を避ける。 -->
   <!-- Price の min と max は、用途ごとの最低・最高基礎価格（G）。 -->
   <Effect id="ShatterGear" name="装備破壊" itemName="装備破壊" element="物理" harmful="true" risk="4" pool="30" description="装備中の武具を一つ破損させる。唯一品は壊れない">
     <Price source="Potion" min="23" max="30" />
@@ -18,7 +19,7 @@
     <Price source="Plant" min="10" max="13" />
     <Price source="Skill" min="135" max="165" />
   </Effect>
-  <Effect id="InstantDeath" name="即死" itemName="即死" element="混沌" harmful="true" risk="5" pool="30" description="耐性で防げなければ命を失う">
+  <Effect id="InstantDeath" fatal="true" name="即死" itemName="即死" element="混沌" harmful="true" risk="5" pool="30" description="耐性で防げなければ命を失う">
     <Price source="Potion" min="49" max="60" />
     <Price source="Spell" min="145" max="178" />
     <Price source="Wand" min="120" max="145" />
@@ -26,7 +27,7 @@
     <Price source="Plant" min="12" max="15" />
     <Price source="Skill" min="175" max="214" />
   </Effect>
-  <Effect id="DeathClock" name="死の宣告" itemName="死兆" element="毒" harmful="true" risk="5" pool="30" description="肉体のある生物は威力と同じターン後に死亡する。上限60。浄化で解除できる">
+  <Effect id="DeathClock" fatal="true" name="死の宣告" itemName="死兆" element="毒" harmful="true" risk="5" pool="30" description="肉体のある生物は威力と同じターン後に死亡する。上限60。浄化で解除できる">
     <Price source="Potion" min="35" max="43" />
     <Price source="Spell" min="114" max="140" />
     <Price source="Wand" min="95" max="116" />
@@ -34,7 +35,7 @@
     <Price source="Plant" min="9" max="12" />
     <Price source="Skill" min="137" max="168" />
   </Effect>
-  <Effect id="EraseSpecies" name="種族消滅" itemName="根絶" element="混沌" harmful="true" risk="5" pool="30" description="同じ階の中心から3マス以内にいる指定種族を消滅させる。遺体は残らない">
+  <Effect id="EraseSpecies" fatal="true" name="種族消滅" itemName="根絶" element="混沌" harmful="true" risk="5" pool="30" description="同じ階の中心から3マス以内にいる指定種族を消滅させる。遺体は残らない">
     <Price source="Potion" min="61" max="75" />
     <Price source="Spell" min="180" max="220" />
     <Price source="Wand" min="150" max="180" />
@@ -47,7 +48,7 @@
     <Price source="Wand" min="32" max="40" />
     <Price source="Scroll" min="22" max="28" />
   </Effect>
-  <Effect id="Purify" name="浄化" itemName="浄化" element="神聖" harmful="false" risk="1" pool="100" description="死の宣告、筋萎縮、熱病、再生封じをまとめて解く">
+  <Effect id="Purify" name="浄化" itemName="浄化" element="神聖" harmful="false" risk="1" pool="100" description="死の宣告、瘴気、筋萎縮、熱病、再生封じをまとめて解く">
     <Price source="Potion" min="12" max="14" />
     <Price source="Spell" min="40" max="50" />
     <Price source="Wand" min="33" max="42" />
@@ -135,7 +136,7 @@
     <Price source="Plant" min="4" max="7" />
     <Price source="Skill" min="46" max="58" />
   </Effect>
-  <Effect id="Dispel" name="魔法解除" itemName="魔法解除" element="魔法" harmful="true" risk="2" pool="100" description="守護、命綱、加速、魔力障壁を打ち消す">
+  <Effect id="Dispel" name="魔法解除" itemName="魔法解除" element="魔法" harmful="true" risk="2" pool="100" description="守護、命綱、加速、魔力障壁、猫の目を打ち消す">
     <Price source="Potion" min="10" max="12" />
     <Price source="Spell" min="35" max="43" />
     <Price source="Wand" min="29" max="36" />

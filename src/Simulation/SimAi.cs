@@ -240,17 +240,25 @@ public static partial class Sim
             return true;
         }
 
-        void UseStair(Actor a, int dz)
+        void UseStair(Actor a, int dz, int targetZ)
         {
             int z = a.Z + dz;
+            var here = g.At(a.X, a.Y, a.Z);
+            bool rope = here.Rope?.Connects(z) == true;
+            bool lift = here.Lift && !rope;
+            if (lift)
+            {
+                z = Storeys.Stops(g, a.X, a.Y, a.Z, dz)
+                    .TakeWhile(stop => dz > 0 ? stop <= targetZ : stop >= targetZ).LastOrDefault(a.Z);
+                if (z == a.Z) return;
+            }
             foreach (var slot in LandingArea(g, a.X, a.Y, z, 1))
             {
                 if (!Open(a, slot.X, slot.Y, z)) continue;
                 bool visible = CanSee(g, a);
-                bool rope = g.At(a.X, a.Y, a.Z).Rope?.Connects(z) == true;
                 Step(a, slot.X, slot.Y, z);
                 if (a.Z == z && (visible || CanSee(g, a)))
-                    g.Log(Loc.T(rope ? "Daily.RopeActor" : "Log.SimAi.UseStair.03", a.DisplayName(g),
+                    g.Log(Loc.T(rope ? "Daily.RopeActor" : lift ? "Storeys.Actor" : "Log.SimAi.UseStair.03", a.DisplayName(g),
                         Loc.T(dz > 0 ? "Log.SimAi.UseStair.01" : "Log.SimAi.UseStair.02")));
                 return;
             }
@@ -264,7 +272,7 @@ public static partial class Sim
         {
             int z = a.Z, dz = Math.Sign((targetZ ?? z) - z);
             if (dz == 0 && (a.Distance(tx, ty) == 0 || !g.Inside(tx, ty, z))) return;
-            if (dz != 0 && ConnectedStair(a.X, a.Y, z, dz)) { UseStair(a, dz); return; }
+            if (dz != 0 && ConnectedStair(a.X, a.Y, z, dz)) { UseStair(a, dz, targetZ!.Value); return; }
             int reach = dz == 0 && !Open(a, tx, ty, z) ? 1 : 0;
             if (dz == 0 && a.Distance(tx, ty) <= reach) return;
             if (dz == 0 && (a.X == tx || a.Y == ty || Math.Abs(a.X - tx) == Math.Abs(a.Y - ty)))
@@ -337,6 +345,24 @@ public static partial class Sim
             return nearest;
         }
 
+        // A hex can outlive combat. Check our party and the nearby sector even
+        // without a visible foe, before choosing an offensive spell or moving.
+        bool BreakAlliedHex(Actor a)
+        {
+            foreach (string id in a.Skills)
+            {
+                if (!EnemySkills.HexBreakers.Contains(id)) continue;
+                var rule = EnemySkills.Get(id);
+                if (a.Mp < Faiths.Cost(a, rule.Cost)) continue;
+                bool NeedsAid(Actor t) => t.BodyClock is { CurseCount: > 0 } && EnemySkills.Friends(g, a, t);
+                var recipient = NeedsAid(a) ? a :
+                    NeedsAid(p) && a.Distance(p) <= rule.Range && !Perception.Hidden(a, p) && Clear(g, a.X, a.Y, p.X, p.Y, a.Z) ? p :
+                    Nearest(a, rule.Range, NeedsAid);
+                if (recipient != null && Skill(g, a, recipient, id)) return true;
+            }
+            return false;
+        }
+
         void Fight(Actor a, Actor target)
         {
             if (Perception.Hidden(a, target)) return;
@@ -368,11 +394,21 @@ public static partial class Sim
         void Citizen(Actor a)
         {
             if (DisputeAction(a)) return;
+            static bool Intruder(Actor foe) => foe.Hostile && !foe.Companion &&
+                foe.Role is Role.Monster or Role.Beast or Role.Animal or Role.Giant or Role.Demon;
+            // The canopy residents repel intruders on their own storey without
+            // patrolling, responding to crimes or giving chase across stairs.
+            if (a.UniqueNpcId != null && a.Role == Role.Resident && a.Z == a.HomeZ &&
+                a.Distance(a.HomeX, a.HomeY) <= 6 &&
+                Nearest(a, EnemySkills.Reach(a, 2), Intruder) is { } intruder)
+            {
+                Fight(a, intruder);
+                return;
+            }
             if (a.Role == Role.Guard)
             {
                 int range = Math.Clamp(7 + Personality.Change(a, TraitEffect.Intervention), 1, 12);
-                var foe = Nearest(a, range, other => other.Hostile && !other.Companion &&
-                    other.Role is Role.Monster or Role.Beast or Role.Animal or Role.Giant or Role.Demon);
+                var foe = Nearest(a, range, Intruder);
                 if (foe != null) { Fight(a, foe); return; }
                 if (VisitStorage(a)) return;
                 if ((g.Turn + a.Id) % 2 == 0 && towns.TryGetValue(a.SiteId, out var s)) Patrol(a, s);
@@ -540,6 +576,8 @@ public static partial class Sim
                     if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
                         a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
                     if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
+                    if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.人間並み &&
+                        BreakAlliedHex(a)) continue;
                     if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
                     if (RoadAction(a)) continue;
                     if (BeastRaid(a)) continue;

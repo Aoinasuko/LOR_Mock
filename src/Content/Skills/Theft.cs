@@ -103,9 +103,10 @@ public static partial class Society
                 if (carrier != null && carrier.QuiverId == item.Id) carrier.QuiverId = 0;
             }
             foreach (var inside in item.Contents) inside.Stolen = true;
+            if (item.FurnitureProduct != null) item.FurnitureProduct.Stolen = true;
             ItemKnowledge.Track(g, item);
             p.ReceiveItem(item);
-            if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
+            if (Smithing.IsBench(item) || TreeFurniture.Of(item) != null) BaseKnowledge.Learn(p, item);
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }
         item.ShopMade = false;

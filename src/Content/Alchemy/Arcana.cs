@@ -181,6 +181,7 @@ internal static class Arcana
                 return Fail(Loc.T("Log.Arcana.CastAt.03"));
             f = bound;
         }
+        if (FatalActions.Forbidden(caster, f, learned: source == null)) return false;
         var aim = Trace(g, caster, f, x, y);
         if (aim.Error != "") return Fail(aim.Error);
         if (!player && f.Offensive && aim.Targets.Any(a => !Matches(g, caster, a, f))) return false;

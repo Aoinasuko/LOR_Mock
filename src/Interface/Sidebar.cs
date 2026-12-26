@@ -26,10 +26,12 @@ internal sealed partial class Adventure
             tile.Flood != null && tile.Aquatic ? Loc.T("UI.Sidebar.DrawSidebar.01") :
             water ? Loc.T("UI.Sidebar.DrawSidebar.02", TileName(tile), tile.Depth) :
             tile.Rope != null ? $"{StairGlyph(tile)}  {TileName(tile)}" :
+            tile.Lift ? $"{Construction.Plans["lift"].Glyph}  {TileName(tile)}" :
             tile.Up && tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.03") : tile.Up ? Loc.T("UI.Sidebar.DrawSidebar.04") : tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.05") :
             tile.BridgeMaterial != null ? Bridges.Name(tile) :
-            tile.Facility != Facility.None ? Facilities[(int)tile.Facility] : TileName(tile);
-        int terrainColor = tile.FaithAltar != null ? Gold : tile.Rope != null && !tile.Aquatic ? RopeColor : Dim;
+            tile.Facility != Facility.None ? FacilityLabel(tile) : TileName(tile);
+        int terrainColor = tile.FaithAltar != null ? Gold : tile.Rope != null && !tile.Aquatic ? RopeColor :
+            tile.Stall ? FacilityMark(tile.Facility).Color : Dim;
         if (tile.Trap is { Found: true } floorTrap)
             c.Print(SidebarX, 4, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
         else if (g.Ground.FirstOrDefault(i => AtFeet(i) && i.Trap is { Found: true }) is { } chest)
@@ -41,6 +43,8 @@ internal sealed partial class Adventure
         else c.Print(SidebarX, 4, Grid.Cut(terrain, SidebarWidth), terrainColor);
         if (tile.Aquatic && P.Z < 0)
             SidebarPair(c, 5, Loc.T("UI.Sidebar.DrawSidebar.12"), Paper, $"{P.Air}/{Talents.Breath(P)}", P.Air <= (water ? -P.Z : 4) ? Coral : Aqua);
+        else if (Local?.FixedPlanId != null && VisibleShopkeeper(P.X, P.Y, tile) is { } merchant)
+            c.Print(SidebarX, 5, Grid.Cut(ShopkeeperDirection(merchant), SidebarWidth), Gold);
 
         SidebarPair(c, 6, "@  " + P.Name, Gold, $"{P.Gold} G", Gold);
         var hp = DisplayHp(P);

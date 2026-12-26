@@ -115,7 +115,7 @@ internal static partial class Family
             var line = Combine(mother, father, rng);
             var stages = Races[line.Primary].Timing;
             int BirthDate(Actor c) => (g.Year - Years(c) + stages.AdultAge) * 120 - stages.Youth;
-            var child = people.FirstOrDefault(c => c != a && c != b && c.Role == Role.Resident &&
+            var child = people.FirstOrDefault(c => c != a && c != b && c.Role == Role.Resident && c.UniqueNpcId == null &&
                 c.Facility == Facility.Home && Years(c) >= stages.AdultAge && BirthDate(c) / 120 > wedding);
             if (child == null) return;
             Inherit(g, child, line);

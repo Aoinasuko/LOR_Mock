@@ -1,9 +1,15 @@
+using System.Text.Json.Serialization;
+
 namespace Resanagia;
 
 public partial class Tile
 {
     // A shelf belongs to the shopkeeper. The doorway has its own ownership field.
     public int ShelfId;
+    // A zone denotes one contiguous shop floor. It survives a change of keeper.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public long ShopZone;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool Stall;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? StockProfile;
 }
 
 public partial class Item
@@ -41,6 +47,66 @@ internal static partial class Markets
     static bool LocalTrader(Actor a) => a.Role == Role.Merchant && a.CaravanId == 0 &&
         a.Facility is Facility.Smith or Facility.Magic or Facility.Market or Facility.Tavern;
 
+    // Cardinal connectivity prevents two diagonal plots of the same kind from
+    // sharing a till. Do not let occupants or furniture split a single plot.
+    internal static long Zone(Game g, Site town, int x, int y, int z, Tile start)
+    {
+        if (start.ShopZone != 0 || start.Facility is not (Facility.Smith or Facility.Magic or Facility.Market or Facility.Tavern))
+            return start.ShopZone;
+        long zone = Game.Index(x, y, z) + 1;
+        start.ShopZone = zone;
+        Queue<(int X, int Y)> frontier = new();
+        frontier.Enqueue((x, y));
+        while (frontier.TryDequeue(out var cell))
+        {
+            Visit(cell.X - 1, cell.Y);
+            Visit(cell.X + 1, cell.Y);
+            Visit(cell.X, cell.Y - 1);
+            Visit(cell.X, cell.Y + 1);
+        }
+        return zone;
+
+        void Visit(int u, int v)
+        {
+            var t = g.At(u, v, z);
+            if (t.ShopZone != 0 || !t.Walkable || t.Terrain == Terrain.Door || t.SiteId != town.Id ||
+                t.Facility != start.Facility || t.Stall != start.Stall || t.StockProfile != start.StockProfile) return;
+            t.ShopZone = zone;
+            frontier.Enqueue((u, v));
+        }
+    }
+
+    internal static bool SamePlot(Game g, Actor merchant, Tile t) =>
+        t.SiteId == merchant.SiteId && t.Facility == merchant.Facility &&
+        t.ShopZone == g.At(merchant.HomeX, merchant.HomeY, merchant.HomeZ).ShopZone;
+
+    // Fixtures are part of the sales zone, but the shopkeeper, shelf and
+    // tavern staff each need a free square of their own.
+    internal static bool StallSpace(Game g, int x, int y, int z, Tile t) =>
+        t.Stall && ClearShopFloor(g, x, y, z, t);
+
+    static bool ClearShopFloor(Game g, int x, int y, int z, Tile t) =>
+        t is { Terrain: Terrain.Floor, ShelfId: 0, BoardId: 0, Pillar: null,
+            Up: false, Down: false, Lift: false, FaithAltar: null, Flood: null, Trap: null } &&
+        Construction.At(g, x, y, z) == null && Heritage.At(g, x, y, z) == null;
+
+    // A scripted arrival or piece of furniture may occupy the square
+    // immediately inside an entrance. The plan still identifies its door.
+    internal static (int X, int Y)? PlotDoor(Site site, int x, int y, int z)
+    {
+        if (site.FixedPlan is not { } plan) return null;
+        x -= site.X;
+        y -= site.Y;
+        foreach (var lot in plan.Lots)
+        {
+            var p = lot.Plot;
+            if (!lot.Open && lot.Z == z && x > p.Left && x < p.Left + p.Width - 1 &&
+                y > p.Top && y < p.Top + p.Height - 1)
+                return (site.X + p.DoorX, site.Y + p.DoorY);
+        }
+        return null;
+    }
+
     public static void Generate(Game g)
     {
         g.MarketsReady = true;
@@ -61,11 +127,12 @@ internal static partial class Markets
 
     static (int X, int Y, int DoorX, int DoorY) Counter(Game g, Actor merchant, Site site)
     {
+        var plan = site.FixedPlan;
         // A passing animal can be standing in the doorway when a new village
         // is founded. Keep the actual threshold available even in that case.
         var cells = g.Cells(site, merchant.HomeZ).Where(c =>
             (site.Kind == SiteKind.Tower || merchant.Distance(c.X, c.Y) == 1) && c.Tile.Pillar == null && c.Tile.ShelfId == 0 &&
-            !c.Tile.Up && !c.Tile.Down && !g.At(c.X, c.Y, merchant.HomeZ + 1).Open &&
+            !c.Tile.Up && !c.Tile.Down && (plan != null || !g.At(c.X, c.Y, merchant.HomeZ + 1).Open) &&
             (c.Tile.Terrain == Terrain.Door || c.Tile.Terrain == Terrain.Floor &&
              (site.Kind != SiteKind.Tower || g.Occupant(c.X, c.Y, merchant.HomeZ) == null))).ToList();
         if (site.Kind == SiteKind.Tower)
@@ -74,11 +141,22 @@ internal static partial class Markets
             var spot = cells.Where(c => c.Tile.Terrain == Terrain.Floor).MinBy(c => merchant.Distance(c.X, c.Y));
             return (spot.X, spot.Y, -1, 0);
         }
+        if (plan != null || g.At(merchant.HomeX, merchant.HomeY, merchant.HomeZ).Stall)
+        {
+            var entry = PlotDoor(site, merchant.HomeX, merchant.HomeY, merchant.HomeZ);
+            var spot = cells.Where(c => SamePlot(g, merchant, c.Tile) &&
+                ClearShopFloor(g, c.X, c.Y, merchant.HomeZ, c.Tile) &&
+                plan?.HasSpawn(c.X - site.X, c.Y - site.Y, merchant.HomeZ) != true &&
+                g.Occupant(c.X, c.Y, merchant.HomeZ) == null && g.Player.Distance(c.X, c.Y, merchant.HomeZ) != 0)
+                .OrderBy(c => Math.Abs(c.X - merchant.HomeX) + Math.Abs(c.Y - merchant.HomeY)).FirstOrDefault();
+            return (spot.Tile == null ? merchant.HomeX : spot.X, spot.Tile == null ? merchant.HomeY : spot.Y,
+                entry?.X ?? -1, entry?.Y ?? 0);
+        }
         var door = cells.First(c => c.Tile.Terrain == Terrain.Door &&
             Math.Abs(c.X - merchant.HomeX) + Math.Abs(c.Y - merchant.HomeY) == 1);
         // In a tavern the recruit and the informant both need a seat at the front.
         // Put the goods behind the keeper instead of cutting a seat into the wall.
-        var inside = cells.Where(c => c.Tile.Facility == merchant.Facility &&
+        var inside = cells.Where(c => SamePlot(g, merchant, c.Tile) &&
             c.Tile.BoardId == 0 && Heritage.At(g, c.X, c.Y, merchant.HomeZ) == null &&
             Construction.At(g, c.X, c.Y, merchant.HomeZ) == null &&
             Math.Max(Math.Abs(c.X - door.X), Math.Abs(c.Y - door.Y)) == (merchant.Facility == Facility.Tavern ? 2 : 1))
@@ -98,6 +176,7 @@ internal static partial class Markets
         g.At(x, y, shelf.Z).ShelfId = merchant.Id;
         if (!generating) MartialArts.Restock(g, merchant);
         Receive(g, merchant, shelf, true);
+        if (!generating) TreeFurniture.Deliver(g, merchant);
         Workstations.FitShop(g, town, merchant);
     }
 
@@ -129,6 +208,7 @@ internal static partial class Markets
             if (merchant.Facility == Facility.Magic) Wands.Stock(g, merchant, rng);
             Restoration.Stock(g, merchant);
             if (!opening) MartialArts.Restock(g, merchant);
+            ShopProfiles.Deliver(g, merchant);
             if (ModHooks.Active) ModHooks.Delivery(g, merchant, opening);
             // A delivery replaces unsold workshop stock, never traded goods,
             // regional designs, unique items or goods already held by the player.
@@ -171,6 +251,7 @@ internal static partial class Markets
             if (!merchant.Alive || !Fixed(merchant) || merchant.Shop is not { } shelf ||
                 today < shelf.NextDelivery || merchant.Detained) continue;
             Receive(g, merchant, shelf, false);
+            TreeFurniture.Deliver(g, merchant);
             if (g.Player.Distance(shelf.X, shelf.Y, shelf.Z) <= 5) g.Log(Loc.T("Log.Markets.Day.01", merchant.DisplayName(g)));
         }
     }
@@ -184,8 +265,8 @@ internal static partial class Markets
         var here = g.At(x, y, z);
         if (here.SiteId != merchant.SiteId) return false;
         if (g.Site(merchant.SiteId)?.Kind == SiteKind.Tower) return true;
-        return here.ShelfId == merchant.Id || here.Facility == merchant.Facility ||
-            here.Terrain == Terrain.Door && Math.Abs(x - merchant.HomeX) + Math.Abs(y - merchant.HomeY) == 1;
+        return here.ShelfId == merchant.Id || SamePlot(g, merchant, here) ||
+            here.Terrain == Terrain.Door && shelf.DoorX == x && shelf.DoorY == y;
     }
 
     public static bool Return(Game g, Item item)
@@ -244,7 +325,7 @@ internal static partial class Markets
     {
         if (g.Site(t.SiteId) is not { } site || !site.IsTown && site.Kind != SiteKind.Tower) return;
         var owner = g.Actors.Find(a => a.Alive && Fixed(a) && a.SiteId == site.Id &&
-            (site.Kind == SiteKind.Tower || a.Facility == t.Facility));
+            (site.Kind == SiteKind.Tower || SamePlot(g, a, t)));
         Alarm(g, site.Id, owner, Loc.T("Log.Markets.BreakPillar.01"));
     }
 
@@ -265,16 +346,16 @@ internal static partial class Markets
             g.Log(Loc.T("Log.Markets.BreakWall.02"));
             return false;
         }
-        bool Borders(Facility facility)
+        bool Borders(Actor keeper)
         {
             // Include the corners of the building, diagonally next to its room.
             for (int yy = y - 1; yy <= y + 1; yy++)
                 for (int xx = x - 1; xx <= x + 1; xx++)
-                    if (g.At(xx, yy, p.Z).Facility == facility) return true;
+                    if (SamePlot(g, keeper, g.At(xx, yy, p.Z))) return true;
             return false;
         }
         var owner = g.Actors.Find(a => a.Alive && Fixed(a) && a.SiteId == site.Id &&
-            (site.Kind == SiteKind.Tower || a.HomeZ == p.Z && Borders(a.Facility)));
+            (site.Kind == SiteKind.Tower || a.HomeZ == p.Z && Borders(a)));
         bool fence = wall.WoodFence;
         wall.WoodFence = false;
         wall.Terrain = fence ? Terrain.Ground : Terrain.Floor;
@@ -346,12 +427,23 @@ internal static partial class Markets
 
 public static partial class Society
 {
-    public static bool Pay(Game g, Actor merchant, Item? selected = null)
+    internal static bool PayAtCounter(Game g, Actor owner, int x, int y, int z)
+    {
+        if (g.Player.Distance(x, y, z) > 1 ||
+            TreeFurniture.Of(Construction.At(g, x, y, z)?.StationItem)?.Use != TreeUse.Counter ||
+            !Markets.InsideShop(g, owner, x, y, z) || !Markets.InsideShop(g, owner) ||
+            !Markets.InsideShop(g, owner, owner.X, owner.Y, owner.Z)) return false;
+        return Checkout(g, owner, null, true);
+    }
+
+    public static bool Pay(Game g, Actor merchant, Item? selected = null) => Checkout(g, merchant, selected, false);
+
+    static bool Checkout(Game g, Actor merchant, Item? selected, bool counter)
     {
         if (Doors.ShopClosed(g, merchant)) return Fail(g, Loc.T("ShopHours.Closed"));
         if (Justice.Refuses(g, merchant)) return Fail(g, Loc.T("Log.Markets.Pay.01"));
         var p = g.Player;
-        if (!Markets.Fixed(merchant) || merchant.Detained || !CanSpeak(g, merchant)) return false;
+        if (!Markets.Fixed(merchant) || merchant.Detained || !CanSpeak(g, merchant, counter)) return false;
         var order = p.Bag.Where(i => i.ShopId == merchant.Id && (selected == null || selected == i)).ToList();
         if (order.Count == 0) return Fail(g, Loc.T("Log.Markets.Pay.02"));
         string paid;
@@ -376,7 +468,7 @@ public static partial class Society
         {
             item.ShopId = 0;
             item.ShopMade = false;
-            if (Smithing.IsBench(item)) BaseKnowledge.Learn(p, item);
+            if (Smithing.IsBench(item) || TreeFurniture.Of(item) != null) BaseKnowledge.Learn(p, item);
             if (item.Rarity == Rarity.Unique) Archive(g, item);
         }
         PractiseTrade(g);

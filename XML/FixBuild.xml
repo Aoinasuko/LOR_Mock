@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FixBuild>
+  <Build id="specwing" radiusX="22" radiusY="17">
+    <!-- 西から東、北から南。中央が各階の原点。 -->
+    <Floor z="0">
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ?????????????XXXXXXXXX+XXXXXXXXX?????????????
+      ????????????X.........R.........X????????????
+      ???????????X..........R..........X???????????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X..........ORO..........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X??????????
+      ???????P??X...........R...........X??P???????
+      ??????????X.....O.....R.....O.....X??????????
+      RRRRRRRRRR+RRRRRRRRRRRRRRRRRRRRRRR+RRRRRRRRRR
+      ??????????X.....O.....R.....O.....X??????????
+      ???????P??X...........R...........X??P???????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X..........ORO..........X??????????
+      ??????????X...........R...........X??????????
+      ??????????X...........R...........X?,,,,,,,??
+      ???????????X..........R..........X??,,,,,,,??
+      ????????????X.........R.........X???,,,,,,,??
+      ?????????????XXXXXXXXX+XXXXXXXXX????,,,,,,,??
+      ??????????????????????R?????????????,,,,,,,??
+      ??????????????????????R?????????????,,,,,,,??
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+      ??????????????????????R??????????????????????
+    </Floor>
+    <Floor z="1">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX=O===========O===========vvvvv
+      vvvvvvvvvvvvvvX==========================vvvv
+      vvvvvvvvvvvvvvX=O===========O===========vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv===O==vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvv=======vvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvv======vvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvv=======vvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvv=======vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv========vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvv==========vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvv==============vvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=================vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv================vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===========vv=vvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==========vvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="2">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==========vvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===========vvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=============vvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==============v=vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===v===============vvvvv
+      vvvvvvvvvvvvvvvvvvvvv===vvvv=============vvvv
+      vvvvvvvvvvvvvvvvvvvvv===vvvvvv============vvv
+      vvvvvvvvvvvvvvvvvXXXX===XXXXvvv==========vvvv
+      vvvvvvvvvvvvvvvvX===========Xvvv========vvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvv======vvvvvv
+      vvvvvvvvvvvvvvX===============Xvv=======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv===O==vvvvv
+      vvvvvvvvvvvvvvX=O===========O=Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv=======vvvv
+      vvvvvvvvvvvvvvX=O===========O=Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="3">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvv=v=======vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvv===========vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvv============vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvv=============vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvv==============vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvv===========vvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvv=========vvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvv========vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvv=======vvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvv=======vvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvv======vvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvv=======vvX===============Xvvvvvvvvvvvvvv
+      vvvvv======vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv======vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv==O===vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv===========O===========O=Xvvvvvvvvvvvvvv
+      vvvv==========================Xvvvvvvvvvvvvvv
+      vvvvv===========O===========O=Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="4">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvXXXXXXXXX+XXXXXXXXXvvvvvvvvvvvvv
+      vvvvvvvvvvvvX===================Xvvvvvvvvvvvv
+      vvvvvvvvvvvX=====================Xvvvvvvvvvvv
+      vvvvvvvvvvX=======================Xvvvvvvvvvv
+      vvvvvvvvvvX=======================Xvvvvvvvvvv
+      vvvvvvvvvvX==========O=O==========Xvvvvvvvvvv
+      vvvvvvvvvvX=======================Xvvvvvvvvvv
+      vvvvvvv=vvX=======================Xvv=vvvvvvv
+      vvvvv=====X=======================X======vvvv
+      vvvv===O==X=======================X==O====vvv
+      vvvv======X=====O===========O=====X=======vvv
+      vvv=======+=======================+========vv
+      vvvv======X=====O===========O=====X=======vvv
+      vvvv===O==X=======================X==O====vvv
+      vvvvv=====X=======================X======vvvv
+      vvvvv=====X=======================Xvv=vvvvvvv
+      vvvvv=====X=======================Xvvvvvvvvvv
+      vvvvvv====X==========O=O==========Xvvvvvvvvvv
+      vvvvvv====X=======================Xvvvvvvvvvv
+      vvvvvvv===X=======================Xvvvvvvvvvv
+      vvvvvvv====X=====================Xvvvvvvvvvvv
+      vvvvvvvv====X===================Xvvvvvvvvvvvv
+      vvvvvvvvv====XXXXXXXXX+XXXXXXXXXvvvvvvvvvvvvv
+      vvvvvvvvvv================vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvv===============vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvv=============vvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvv==========vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="5">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX=O===========O===========vvvvv
+      vvvvvvvvvvvvvvX==========================vvvv
+      vvvvvvvvvvvvvvX=O===========O===========vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvv=======vvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvv======vvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvv=======vvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvv=======vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv========vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvv=========vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvv===========vvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==============vvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==============vvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=============vvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv============vvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=======vv=vvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="6">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv==========vv=vvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===============vvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv================vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv================vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===v=============vvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===vvvv=========vvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvv===vvvvvv========vvvvvvv
+      vvvvvvvvvvvvvvvvvXXXX===XXXXvvv=======vvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvv=======vvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvv======vvvvvv
+      vvvvvvvvvvvvvvX===============Xvv=======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv======vvvvv
+      vvvvvvvvvvvvvvX=O===========O=Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvv=======vvvv
+      vvvvvvvvvvvvvvX=O===========O=Xvvv======vvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="7">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvv=======vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvv==========vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvv===========vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvv=============vvvvvvvvvvvvvvvvvvvvv
+      vvvvvvv=vv==============vvvvvvvvvvvvvvvvvvvvv
+      vvvvv===============vvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvv=============vvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvv===========vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvv===========vvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvv=========vvvX===========Xvvvvvvvvvvvvvvvv
+      vvvv========vvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvv=======vvX===============Xvvvvvvvvvvvvvv
+      vvvvv======vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv======vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv======vvvX===============Xvvvvvvvvvvvvvv
+      vvvvv===========O===========O=Xvvvvvvvvvvvvvv
+      vvvv==========================Xvvvvvvvvvvvvvv
+      vvvvv===========O===========O=Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvX===============Xvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvX=====O=O=====Xvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvX===========Xvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvXXXXXXXXXXXvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+    <Floor z="8">
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvv=========vvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvv=========vvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvv=============vvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvv===================vvvvvvvvvvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv==========vv====vvv====vv==========vvvvv
+      vvvvv================vvv================vvvvv
+      vvvvvv===============vvv===============vvvvvv
+      vvvvv================vvv================vvvvv
+      vvvvvv===============vvv===============vvvvvv
+      vvvvv================vvv================vvvvv
+      vvvvv==========vv====vvv====vv==========vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv==========vv===========vv==========vvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvv===================================vvvvv
+      vvvvvvvvvvvvv===================vvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvv=============vvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvv=========vvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvv=========vvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+      vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    </Floor>
+
+    <!-- x,y are the north-west corner including the one-tile rim. The entrance faces the shared hall. -->
+    <Stall id="tavern" z="0" kind="Tavern" x="-9" y="-8" width="7" height="7" door="South" />
+    <Stall id="goods" z="0" kind="Market" x="3" y="-8" width="7" height="7" door="South" />
+    <House wall="tree" id="inn" z="0" kind="Inn" x="-9" y="2" width="7" height="7" door="East" />
+    <House wall="tree" id="roots" z="0" kind="Home" x="3" y="2" width="7" height="7" door="West" />
+    <House wall="tree" id="boughWest" z="4" kind="Home" x="-9" y="-8" width="7" height="7" door="East" />
+    <House wall="tree" id="boughEast" z="4" kind="Home" x="3" y="-8" width="7" height="7" door="West" />
+    <Stall id="bakery" z="4" kind="Market" x="-9" y="2" width="7" height="7" door="North" stock="bakery" />
+    <Stall id="books" z="4" kind="Magic" x="3" y="2" width="7" height="7" door="North" stock="bookshop" />
+    <!-- The interior of a Stall is its sales zone. The unmarked rim is a public aisle. -->
+    <House open="true" id="crownNorth" z="8" kind="Home" x="-3" y="-13" width="7" height="7" door="South" />
+    <House open="true" id="crownWest" z="8" kind="Home" x="-16" y="-9" width="7" height="7" door="East" />
+    <House open="true" id="crownEast" z="8" kind="Home" x="10" y="-9" width="7" height="7" door="West" />
+    <Stall id="drinks" z="8" kind="Market" x="-3" y="7" width="7" height="7" door="North" stock="drinks" />
+    <Stall id="forge" z="8" kind="Smith" x="-16" y="3" width="7" height="7" door="East" />
+    <Stall id="charms" z="8" kind="Magic" x="10" y="3" width="7" height="7" door="West" />
+    <Field id="crops" x="14" y="8" z="0" width="7" height="6" />
+    <Stair id="walk0" x="0" y="14" z="0" />
+    <Stair id="walk1" x="15" y="0" z="1" />
+    <Stair id="walk2" x="0" y="-14" z="2" />
+    <Stair id="walk3" x="-15" y="0" z="3" />
+    <Stair id="walk4" x="0" y="14" z="4" />
+    <Stair id="walk5" x="15" y="0" z="5" />
+    <Stair id="walk6" x="0" y="-14" z="6" />
+    <Stair id="walk7" x="-15" y="0" z="7" />
+    <Lift id="lift" x="2" y="2" z="0" to="8" />
+
+    <Decor id="rest1_0" kind="Plant" x="4" y="4" z="1" />
+    <Decor id="rest1_1" kind="Plant" x="4" y="-4" z="1" />
+    <Decor id="rest1_2" kind="Plant" x="-4" y="4" z="1" />
+    <Decor id="rest1_3" kind="Plant" x="-4" y="-4" z="1" />
+    <Decor id="rest1_4" kind="Emblem" x="-5" y="0" z="1" />
+    <Decor id="rest1_5" kind="Table" x="-3" y="0" z="1" />
+    <Decor id="rest1_6" kind="Seat" x="-3" y="1" z="1" />
+    <Decor id="rest1_7" kind="Seat" x="-3" y="-1" z="1" />
+    <Decor id="rest1_8" kind="Rug" x="-2" y="0" z="1" />
+    <Decor id="rest2_0" kind="Plant" x="4" y="-4" z="2" />
+    <Decor id="rest2_1" kind="Plant" x="-4" y="-4" z="2" />
+    <Decor id="rest2_2" kind="Plant" x="4" y="4" z="2" />
+    <Decor id="rest2_3" kind="Plant" x="-4" y="4" z="2" />
+    <Decor id="rest2_4" kind="Emblem" x="0" y="5" z="2" />
+    <Decor id="rest2_5" kind="Table" x="0" y="3" z="2" />
+    <Decor id="rest2_6" kind="Seat" x="1" y="3" z="2" />
+    <Decor id="rest2_7" kind="Seat" x="-1" y="3" z="2" />
+    <Decor id="rest2_8" kind="Rug" x="0" y="2" z="2" />
+    <Decor id="rest3_0" kind="Plant" x="-4" y="-4" z="3" />
+    <Decor id="rest3_1" kind="Plant" x="-4" y="4" z="3" />
+    <Decor id="rest3_2" kind="Plant" x="4" y="-4" z="3" />
+    <Decor id="rest3_3" kind="Plant" x="4" y="4" z="3" />
+    <Decor id="rest3_4" kind="Emblem" x="5" y="0" z="3" />
+    <Decor id="rest3_5" kind="Table" x="3" y="0" z="3" />
+    <Decor id="rest3_6" kind="Seat" x="3" y="-1" z="3" />
+    <Decor id="rest3_7" kind="Seat" x="3" y="1" z="3" />
+    <Decor id="rest3_8" kind="Rug" x="2" y="0" z="3" />
+    <Decor id="rest5_0" kind="Plant" x="4" y="4" z="5" />
+    <Decor id="rest5_1" kind="Plant" x="4" y="-4" z="5" />
+    <Decor id="rest5_2" kind="Plant" x="-4" y="4" z="5" />
+    <Decor id="rest5_3" kind="Plant" x="-4" y="-4" z="5" />
+    <Decor id="rest5_4" kind="Emblem" x="-5" y="0" z="5" />
+    <Decor id="rest5_5" kind="Table" x="-3" y="0" z="5" />
+    <Decor id="rest5_6" kind="Seat" x="-3" y="1" z="5" />
+    <Decor id="rest5_7" kind="Seat" x="-3" y="-1" z="5" />
+    <Decor id="rest5_8" kind="Rug" x="-2" y="0" z="5" />
+    <Decor id="rest6_0" kind="Plant" x="4" y="-4" z="6" />
+    <Decor id="rest6_1" kind="Plant" x="-4" y="-4" z="6" />
+    <Decor id="rest6_2" kind="Plant" x="4" y="4" z="6" />
+    <Decor id="rest6_3" kind="Plant" x="-4" y="4" z="6" />
+    <Decor id="rest6_4" kind="Emblem" x="0" y="5" z="6" />
+    <Decor id="rest6_5" kind="Table" x="0" y="3" z="6" />
+    <Decor id="rest6_6" kind="Seat" x="1" y="3" z="6" />
+    <Decor id="rest6_7" kind="Seat" x="-1" y="3" z="6" />
+    <Decor id="rest6_8" kind="Rug" x="0" y="2" z="6" />
+    <Decor id="rest7_0" kind="Plant" x="-4" y="-4" z="7" />
+    <Decor id="rest7_1" kind="Plant" x="-4" y="4" z="7" />
+    <Decor id="rest7_2" kind="Plant" x="4" y="-4" z="7" />
+    <Decor id="rest7_3" kind="Plant" x="4" y="4" z="7" />
+    <Decor id="rest7_4" kind="Emblem" x="5" y="0" z="7" />
+    <Decor id="rest7_5" kind="Table" x="3" y="0" z="7" />
+    <Decor id="rest7_6" kind="Seat" x="3" y="-1" z="7" />
+    <Decor id="rest7_7" kind="Seat" x="3" y="1" z="7" />
+    <Decor id="rest7_8" kind="Rug" x="2" y="0" z="7" />
+
+    <!-- Independent furniture positions relative to the lift hall. -->
+    <Fixture id="tavernTill" item="crownCounter" z="0" x="-8" y="-3" />
+    <Fixture id="goodsTill" item="crownCounter" z="0" x="8" y="-3" />
+    <Fixture id="bakeryTill" item="crownCounter" z="4" x="-8" y="3" />
+    <Fixture id="booksTill" item="crownCounter" z="4" x="8" y="3" />
+    <Fixture id="rootsHearth1" item="crownHearth" z="0" x="-1" y="-8" />
+    <Fixture id="rootsAging1" item="crownAging" z="0" x="-1" y="-7" />
+    <Fixture id="rootsKiln1" item="crownKiln" z="0" x="1" y="-8" />
+    <Fixture id="rootsLamp1" item="crownLamp" z="0" x="1" y="-4" />
+    <Fixture id="rootsSeat1" item="crownSeat" z="0" x="-1" y="-4" />
+    <Fixture id="rootsBed1" item="crownBed" z="0" x="-10" y="5" />
+    <Fixture id="rootsWell1" item="crownWell" z="0" x="1" y="8" />
+    <Fixture id="rootsHerb1" item="crownHerb" z="0" x="-1" y="8" />
+    <Fixture id="rootsChime1" item="crownChime" z="0" x="-10" y="1" />
+    <Fixture id="turnOneLamp1" item="crownLamp" z="1" x="13" y="12" />
+    <Fixture id="turnOneSeat1" item="crownSeat" z="1" x="12" y="12" />
+    <Fixture id="turnTwoHerb1" item="crownHerb" z="2" x="16" y="-9" />
+    <Fixture id="turnThreeLamp1" item="crownLamp" z="3" x="-7" y="-15" />
+    <Fixture id="boughsLamp1" item="crownLamp" z="4" x="-13" y="-2" />
+    <Fixture id="boughsSeat1" item="crownSeat" z="4" x="-16" y="-2" />
+    <Fixture id="boughsBed1" item="crownBed" z="4" x="-16" y="2" />
+    <Fixture id="boughsScope1" item="crownScope" z="4" x="17" y="-2" />
+    <Fixture id="boughsSeat2" item="crownSeat" z="4" x="17" y="1" />
+    <Fixture id="boughsHerb1" item="crownHerb" z="4" x="16" y="2" />
+    <Fixture id="boughsLamp2" item="crownLamp" z="4" x="14" y="-2" />
+    <Fixture id="boughsChime1" item="crownChime" z="4" x="-1" y="-8" />
+    <Fixture id="boughsAging1" item="crownAging" z="4" x="-1" y="7" />
+    <Fixture id="boughsHearth1" item="crownHearth" z="4" x="-1" y="8" />
+    <Fixture id="boughsLamp3" item="crownLamp" z="4" x="1" y="8" />
+    <Fixture id="turnFiveLamp1" item="crownLamp" z="5" x="9" y="14" />
+    <Fixture id="turnSixChime1" item="crownChime" z="6" x="12" y="-12" />
+    <Fixture id="turnSixSeat1" item="crownSeat" z="6" x="11" y="-12" />
+    <Fixture id="turnSevenLamp1" item="crownLamp" z="7" x="-17" y="-9" />
+    <Fixture id="crownScope1" item="crownScope" z="8" x="-16" y="-1" />
+    <Fixture id="crownScope2" item="crownScope" z="8" x="16" y="-1" />
+    <Fixture id="crownChime1" item="crownChime" z="8" x="0" y="-5" />
+    <Fixture id="crownDummy1" item="crownDummy" z="8" x="-7" y="1" />
+    <Fixture id="crownLamp1" item="crownLamp" z="8" x="-9" y="1" />
+    <Fixture id="crownLamp2" item="crownLamp" z="8" x="9" y="1" />
+    <Fixture id="crownRation1" item="crownRation" z="8" x="5" y="1" />
+    <Fixture id="crownGrill1" item="crownGrill" z="8" x="6" y="1" />
+    <Fixture id="crownSeat1" item="crownSeat" z="8" x="7" y="1" />
+    <Fixture id="crownNectar1" item="crownNectar" z="8" x="-3" y="6" />
+    <Fixture id="crownNectar2" item="crownNectar" z="8" x="3" y="6" />
+    <Fixture id="crownCounter1" item="crownCounter" z="8" x="0" y="8" />
+    <Fixture id="crownCounter2" item="crownCounter" z="8" x="-11" y="6" />
+    <Fixture id="crownCounter3" item="crownCounter" z="8" x="11" y="6" />
+    <Fixture id="crownSeat2" item="crownSeat" z="8" x="-4" y="8" />
+    <Fixture id="crownSeat3" item="crownSeat" z="8" x="4" y="8" />
+    <Fixture id="crownBed1" item="crownBed" z="8" x="4" y="-4" />
+    <Fixture id="crownHerb1" item="crownHerb" z="8" x="-4" y="-4" />
+
+    <Spawn id="westResident1" x="-4" y="-3" z="4" resident="random" species="フェアリー" />
+    <Spawn id="eastResident1" x="8" y="-6" z="4" resident="random" species="フェアリー" />
+    <Spawn id="westResident2" x="-7" y="-7" z="4" resident="random" species="フェアリー" />
+    <Spawn id="eastResident2" x="4" y="-6" z="4" resident="random" species="フェアリー" />
+    <Spawn id="westResident3" x="-4" y="-6" z="4" resident="random" species="フェアリー" />
+    <Spawn id="northGuest" x="0" y="-8" z="8" resident="fairy_nanasu" />
+    <Spawn id="westGuest" x="-15" y="-7" z="8" resident="fairy_raina" />
+    <Spawn id="eastGuest" x="15" y="-7" z="8" resident="fairy_poina" />
+    <Spawn id="terraceResident" x="16" y="0" z="4" resident="random" species="フェアリー" />
+  </Build>
+</FixBuild>

@@ -6,6 +6,7 @@
   <Text key="Gold.Description">1枚 1G　1000枚 1g
 手持ちの金貨のみ支払い可。</Text>
   <Text key="Gold.Drop">置く金額  1～{0}G（空欄で全額）</Text>
+  <Text key="Gold.Pickup">拾う金額  1～{0}G（空欄で全額）</Text>
   <Text key="Gold.Deposit">しまう金額  1～{0}G（空欄で全額）</Text>
   <Text key="Gold.Withdraw">取り出す金額  1～{0}G（空欄で全額）</Text>
   <Text key="Gold.Invalid">1～{0}Gで指定。空欄で全額。</Text>

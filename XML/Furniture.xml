@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Furniture>
+<Furniture sturdySpan="14">
   <!-- groups の中から一種の材質を選び units 個を使う。parts は別に必要な材料。 -->
   <Plan id="wall" name="壁" kind="Wall" glyph="#" color="C9AC89" groups="wood stone metal" units="2" teachers="Market Smith" />
   <Plan id="door" name="ドア" kind="Door" glyph="+" color="FFC259" groups="wood stone metal" units="2" teachers="Market Smith" />
@@ -8,6 +8,10 @@
   <!-- 床と階段は初めから使える基本工法。 -->
   <Plan id="floor" name="床" kind="Floor" glyph="." color="E1BE94" groups="wood stone metal" units="1" teachers="Market Smith" />
   <Plan id="stairs" name="階段" kind="Stairs" glyph="&lt;" color="79DFD5" groups="wood stone metal" units="2" teachers="Market Smith" />
+  <Plan id="sturdyFloor" name="頑丈な床" kind="SturdyFloor" glyph="." color="C5A772" groups="wood stone metal" units="3" teachers="Market Smith" />
+  <Plan id="lift" name="昇降機" kind="Lift" glyph="L" color="75F0F7" groups="metal" units="3" parts="oak:2" teachers="Smith" />
+  <Plan id="treeWall" name="巨樹の壁" kind="Wall" glyph="#" color="996334" groups="wood" units="4" teachers="Market Smith" />
+  <Plan id="treePillar" name="巨樹の柱" kind="Pillar" glyph="O" color="D29647" groups="wood" units="4" teachers="Market Smith" />
   <Plan id="bed" name="ベッド" kind="Bed" glyph="b" color="8DDBB2" groups="wood stone" units="2" parts="cotton:1" teachers="Market Smith" />
   <Plan id="sconce" name="星火の壁掛けたいまつ" kind="Sconce" glyph="t" color="FFB764" groups="wood metal" units="1" parts="wax:1" teachers="Market Smith Magic" />
   <Plan id="rack" name="防具立て" kind="Rack" glyph="A" color="BDD7F2" groups="wood metal stone" units="3" teachers="Market Smith" />

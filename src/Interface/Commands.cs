@@ -40,8 +40,8 @@ internal sealed partial class Adventure
     {
         switch (command)
         {
-            case Keys.PageUp: case Keys.Shift | Keys.Oemcomma: Act(() => Sim.Climb(g, 1)); break;
-            case Keys.PageDown: case Keys.Shift | Keys.OemPeriod: Act(() => Sim.Climb(g, -1)); break;
+            case Keys.PageUp: case Keys.Shift | Keys.Oemcomma: ChangeFloor(1); break;
+            case Keys.PageDown: case Keys.Shift | Keys.OemPeriod: ChangeFloor(-1); break;
             case Keys.Decimal: case Keys.OemPeriod: Act(() => { Sim.Tick(g); return true; }, false); break;
             case Keys.NumPad5: case Keys.Space: Act(() => true); break;
             case Keys.I: Pack(); break;
@@ -215,7 +215,7 @@ internal sealed partial class Adventure
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.04"), details, () => ItemSubmenu(() => PlantSeedMenu(i)), Moss));
         else if (i.Kind == Kind.Arrow)
             actions.Add(new(Loc.T("UI.FieldTools.AddArrowOptions.01"), details, () => ReadyArrows(i), Aqua));
-        else if (Smithing.IsBench(i))
+        else if (Smithing.IsBench(i) || TreeFurniture.Of(i) != null)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details, () => Act(() => Workstations.Place(g, i, P.X, P.Y)), Gold));
         else if (i.Kind == Kind.Resource)
         {
@@ -277,7 +277,7 @@ internal sealed partial class Adventure
                 () => RegisterItem(i), Aqua));
         if (P.Bag.Contains(i) && CanDrop(i))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.23"), details,
-                () => DropItem(i, () => ItemMenu(i, index)), i.Kind == Kind.Gold ? Gold : Dim));
+                () => DropItem(i, ResumeItemMenu()), i.Kind == Kind.Gold ? Gold : Dim));
         if (i.Origin.Length > 0)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.24"), details,
                 () => History(itemId: i.Id, cancel: () => ItemMenu(i, index)), Gold));
@@ -459,7 +459,7 @@ internal sealed partial class Adventure
             {
                 if (a.Role == Role.Captive) menu.Add(new(Loc.T("UI.Commands.Meet.08"), data, () => Act(() => Society.Rescue(g, a)), Aqua));
                 else if (a.Role != Role.Animal && !(a.Role == Role.Monster && Family.Child(a)))
-                    menu.Add(new(Loc.T("UI.Commands.Meet.09"), Society.ConversationHint(g, a) + "\n\n" + data,
+                    menu.Add(new(Loc.T("UI.Commands.Meet.09"), UniqueNPC.Greeting(a) + Society.ConversationHint(g, a) + "\n\n" + data,
                         () => Act(() => Society.Talk(g, a)), Aqua));
                 InformantActions(a, menu);
                 bool closed = Resanagia.Doors.ShopClosed(g, a);
@@ -491,7 +491,7 @@ internal sealed partial class Adventure
             Gear.At(P, WearSlot.OffHand) is { Durability: > 0 } left ? left : null;
         string aim = CreatureLore.Certain(g, a) ? Loc.T("UI.Commands.Meet.14", Sim.PhysicalContest(P, a, weapon).Chance) : Loc.T("UI.Commands.Meet.15");
         menu.Add(new(Loc.T("UI.Commands.Meet.16"), aim + "\n\n" + data, () => Attack(a, false), Coral));
-        Open(InteractionName(a, "   /   ") + "   " + Facilities[(int)a.Facility], menu);
+        Open(InteractionName(a, "   /   ") + "   " + FacilityLabel(a), menu);
     }
     void Attack(Actor a, bool spell, Action? cancel = null)
     {

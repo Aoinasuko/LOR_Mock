@@ -39,7 +39,7 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     public Intellect Wits;
     public Diet Diet;
     public string Title = Name, Description = "", Skill = "", Resist = "";
-    public bool Boss, Named;
+    public bool Boss, Named, AvoidFatal;
     public string BossName = "";
     public Dictionary<string, int> Affinities = [];
 
@@ -73,6 +73,7 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         a.Wounds.Clear();
         if (Skill.Length > 0) a.Skills.Add(Skill);
         a.Skills.AddRange(Abilities);
+        if (AvoidFatal) a.Skills.RemoveAll(FatalActions.Contains);
     }
 }
 
@@ -228,8 +229,8 @@ internal static class CreatureDefinitions
             {
                 Role.Player => ["diet", "weight", "goldBonus", "longEars", "gift"],
                 Role.Animal => ["diet", "territorial", "title", "boss", "bossName"],
-                Role.Monster => ["color", "skill", "resist", "tier", "archer", "arrowAttack", "title", "boss", "bossName"],
-                Role.Boss => ["color", "skill", "resist", "title", "description"],
+                Role.Monster => ["avoidFatal", "color", "skill", "resist", "tier", "archer", "arrowAttack", "title", "boss", "bossName"],
+                Role.Boss => ["id", "color", "skill", "resist", "title", "description"],
                 _ => ["color", "role", "maxHp", "maxAttack", "named", "title"]
             };
             e.Only(["name", "glyph", "body", "hp", "attack", "defense", "mp", "minTemp", "maxTemp", "flies", "affinity", "vitality", "wits", "sex", "cycle", "passives", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historySpells", "historyArts",
@@ -245,6 +246,7 @@ internal static class CreatureDefinitions
                 EcologyId = e.Attribute("ecology") == null ? null : e.Required("ecology"),
                 Juvenile = e.Flag("juvenile"),
                 PureOnly = e.Flag("pureOnly"),
+                AvoidFatal = e.Flag("avoidFatal"),
                 SpawnHalf = Family.ReadHybrids(e),
                 HalfChance = Family.Chance(e),
                 StatOffsets = Family.Offsets(e),
@@ -341,7 +343,7 @@ internal static class CreatureDefinitions
                 if (type.BossName == type.Title || type.BossName == name)
                     throw e.Error("bossName は通常個体と異なる固有名にしてください。");
             }
-            if (role == Role.Boss) type.Description = e.Required("description");
+            if (role == Role.Boss) type.Description = Loc.Xml("UniqueNPC", UniqueNPC.BossId, "description", e.Required("description"));
             if (role is Role.Beast or Role.Demon or Role.Giant)
             {
                 type.MaxHp = e.Number("maxHp", type.Hp, 999);
@@ -388,9 +390,8 @@ internal static class CreatureDefinitions
                     monsters.Add(Read(e, Role.Monster));
                     break;
                 case "Unique":
-                case "Boss":
-                    Role kind = e.Name == "Boss" ? Role.Boss : e.Choice<Role>("role");
-                    if (e.Name == "Unique" && kind is not (Role.Beast or Role.Demon or Role.Giant) ||
+                    Role kind = e.Choice<Role>("role");
+                    if (kind is not (Role.Beast or Role.Demon or Role.Giant) ||
                         !special.TryAdd(kind, Read(e, kind))) throw e.Error($"不正または重複した固有種 {kind} です。");
                     break;
                 case "Mutation":
@@ -400,6 +401,7 @@ internal static class CreatureDefinitions
                 default: throw e.Error("未定義の生物要素です。");
             }
         }
+        special.Add(Role.Boss, Read(UniqueNPC.ReadBoss(), Role.Boss));
         if (people.Count < 2 || jobs.Count != townsfolk.Length) throw root.Error("選択できる種族が二つ以上と住民の各職業が必要です。");
         foreach (var def in BiomeData.All)
             if (def.Wildlife != null && wildlife[(int)def.Key] == null)

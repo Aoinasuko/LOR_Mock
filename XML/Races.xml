@@ -142,4 +142,5 @@
   <Race name="トンボ" playable="false" ecology="insect" 筋力="11" 耐久="10" 器用="15" 知力="1" 魔力="9" 魅力="2" minAge="1" maxAge="1" life="3" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="35" heritage="素早く動く四枚の翅" />
   <Race name="ガ" playable="false" ecology="insect" 筋力="7" 耐久="10" 器用="8" 知力="3" 魔力="5" 魅力="8" minAge="1" maxAge="1" life="3" spread="1" adultDays="3" adultAge="1" halfChance="0" dominance="29" heritage="粉をまとった翅" />
   <Race name="クモ" playable="false" ecology="insect" 筋力="11" 耐久="9" 器用="13" 知力="6" 魔力="9" 魅力="7" minAge="1" maxAge="4" life="7" spread="2" adultDays="4" adultAge="1" halfChance="0" dominance="34" heritage="糸を紡ぐ器官" />
+  <Race name="異界生物" playable="false" ecology="none" 筋力="7" 耐久="10" 器用="12" 知力="15" 魔力="16" 魅力="6" minAge="12" maxAge="420" life="650" spread="80" adultDays="12" adultAge="12" halfChance="0" dominance="68" heritage="思念を感じ取る触角" />
 </Races>

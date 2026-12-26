@@ -176,6 +176,7 @@ public static partial class Sim
         foreach (var (f, itemId) in bursts)
         {
             if (!attacker.Alive || !defender.Alive) break;
+            if (FatalActions.Restricted(attacker) && FatalActions.Contains(f.Target)) continue;
             string name = f.Target == "火炎" ? "火柱" : SharedEffects.SkillName(f.Target) + "の追撃";
             if (Witnessed(g, attacker, defender)) g.Log(Loc.T("Log.Weapons.Blow.03", name));
             if (SharedEffects.Skill(f.Target, out var effect))
@@ -207,6 +208,7 @@ public static partial class Sim
         var formula = Arrows.AppliedFormula(carrier);
         string effect = carrier.Coating;
         int power = carrier.CoatPower;
+        if (FatalActions.Restricted(attacker) && (formula != null ? FatalActions.Contains(formula) : FatalActions.Contains(effect))) return;
         if (carrier.Kind == Kind.Weapon && --carrier.CoatHits == 0)
         {
             carrier.CoatFormula = null;

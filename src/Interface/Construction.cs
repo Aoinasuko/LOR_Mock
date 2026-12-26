@@ -108,10 +108,11 @@ internal sealed partial class Adventure
                 if (!last && !Construction.Stock(P, part).Any()) continue;
                 string reason = Construction.Requirements(g, plan, part, x, y);
                 int minutes = Fieldwork.BuildTime(P, plan, part) * Game.MinutesPerTurn;
-                bool down = plan.Kind == BuildingKind.Stairs && g.At(x, y, P.Z).Open;
-                string direction = plan.Kind == BuildingKind.Stairs
+                bool stairs = plan.Kind is BuildingKind.Stairs or BuildingKind.Lift;
+                bool down = stairs && g.At(x, y, P.Z).Open;
+                string direction = stairs
                     ? Loc.T(down ? "UI.Construction.StoreyRow.02" : "UI.Construction.StoreyRow.01") : "";
-                string label = $"{(down ? '>' : plan.Glyph)}   {Column(part.Material.Name + Loc.T("UI.Construction.BuildAt.04") + plan.Name, 27)}" +
+                string label = $"{(down && plan.Kind == BuildingKind.Stairs ? '>' : plan.Glyph)}   {Column(part.Material.Name + Loc.T("UI.Construction.BuildAt.04") + plan.Name, 27)}" +
                     (reason == "" ? Loc.T("UI.Construction.BuildAt.05", minutes) : Loc.T("UI.Construction.BuildAt.06"));
                 if (last) previous = entries.Count;
                 entries.Add(new(label, PlanText(plan, part) + Loc.T("UI.Construction.BuildAt.07", minutes) +
@@ -135,7 +136,8 @@ internal sealed partial class Adventure
         int z = P.Z;
         var tile = g.At(x, y, z);
         bool near = P.Distance(x, y) <= 1;
-        var (glyph, target) = tile.StairAbove != null ? ('<', Loc.T("UI.Construction.StoreyRow.01")) :
+        var (glyph, target) = tile.Lift ? (Construction.Plans["lift"].Glyph, Construction.Plans["lift"].Name) :
+            tile.StairAbove != null ? ('<', Loc.T("UI.Construction.StoreyRow.01")) :
             tile.StairBelow != null ? ('>', Loc.T("UI.Construction.StoreyRow.02")) : ('.', Loc.T("UI.Construction.StoreyRow.03"));
         string name = Storeys.Name(tile);
         string warning = WorkSite(x, y, z) + Loc.T("UI.Construction.StoreyRow.04", name) +
@@ -188,6 +190,7 @@ internal sealed partial class Adventure
 
     void FurnitureOptions(Furnishing f)
     {
+        if (TreeFurniture.Of(f.StationItem) is { } crown) { TreeFurnitureOptions(f, crown); return; }
         if (f.StationItem != null) { StationOptions(f); return; }
         List<Row> entries = [];
         if (f.Plan.Kind == BuildingKind.Bed)

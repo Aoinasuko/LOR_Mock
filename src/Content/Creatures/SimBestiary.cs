@@ -31,6 +31,7 @@ public static partial class Sim
         {
             Id = g.Id(),
             Role = s.Role,
+            UniqueNpcId = s.Role == Role.Boss ? UniqueNPC.BossId : null,
             Parents = parents, BornOn = born, AgedOn = Math.Max(0, born), Age = parents == null ? "" : "0",
             Name = s.Title,
             Description = s.Description,
@@ -156,6 +157,7 @@ public static partial class Sim
 
     public static void Spawn(Game g)
     {
+        foreach (var site in g.Sites.Where(s => s.FixedPlan != null).ToArray()) FixBuild.SpawnAll(g, site);
         var used = g.Actors.Where(a => a.Alive && a.Z == 0).Select(a => (a.X, a.Y)).ToHashSet();
         // One founder per species plus each biome's legendary beast. Seed
         // neighboring prey and predators together, without scanning the world.
@@ -299,7 +301,11 @@ public static partial class Sim
                     var guardian = Create(g, g.Pick(free.Length == 0 ? pool : free), x, y, site.Id, z);
                     site.FlasiaGuardianId = guardian.Id;
                 }
-                else if (lair) Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
+                else if (lair)
+                {
+                    if (g.SpawnedUniqueNpcs.Add(UniqueNPC.BossId))
+                        Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
+                }
                 else if (unique && z == site.EndZ)
                 {
                     bool giant = cave++ % 2 == 1;

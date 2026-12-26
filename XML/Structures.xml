@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Structures quota="81" dungeonMin="10" dungeonMax="20" dungeonDoorChance="60" lockedDoorChance="25" flasiaRolls="100" flasiaChance="60">
+  <!-- 固定都市を世界に一か所建てる。地形と配置は FixBuild.xml を参照。 -->
+  <Settlement id="specwing" name="スペクウィング" description="妖精が暮らす巨樹の街。幹を巻く木道は樹冠の露店へ続く。"
+              biome="Forest" fixBuild="specwing" residents="fairy" />
   <!-- 生成命令は各階で順番に循環。最初に基本構造を作り、必要なら部屋や通路を追加する。 -->
   <Generator id="stairs"><Floor code="Tower" /></Generator>
   <Generator id="fort"><Floor code="Maze" /></Generator>

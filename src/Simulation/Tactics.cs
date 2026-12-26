@@ -26,12 +26,12 @@ internal static class Tactics
     }
 
     static bool Poisoned(Actor a) => a.Poison > 0 || a.NervePoison > 0 || a.HiddenPoison > 0;
-    static bool BodyCursed(Actor a) => a.BodyClock is { Doom: > 0 } or { Fever: > 0 } or { Still: > 0 } or { Wither: > 0 };
+    static bool BodyCursed(Actor a) => a.BodyClock is { CurseCount: > 0 };
     static bool NeedsCare(Actor a) => Poisoned(a) || a.Burning > 0 || Hurt(a) || a.Mp < 4 || a.Stone > 0 ||
         a.Air <= 3 || a.Exposure > 0 || a.Hunger <= 35 || BodyCursed(a) || EquipmentCurse.Bound(a) ||
         a.Wounds.Exists(w => w.Bleeding);
     static bool Eligible(Actor a, Item i) => i.Identified && !Markets.Unpaid(i) &&
-        i.WonderId.Length == 0 && i.Effect is not ("白紙" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
+        i.WonderId.Length == 0 && !FatalActions.Forbidden(a, i) && i.Effect is not ("白紙" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
         {
             Kind.Potion => !PotionMixing.Failed(i) && !Arrows.Oil(i.Effect),
             Kind.Scroll => true,
@@ -113,7 +113,8 @@ internal static class Tactics
     }
 
     static int Offense(Actor a, Actor target, EffectDefinition effect, int power) =>
-        Offense(a, target, effect.IgnoresResistance ? null : effect.Element, power);
+        target.BodyClock?.Miasma != null && SharedEffects.Behavior(effect.Id) is Effect_Miasma
+            ? 0 : Offense(a, target, effect.IgnoresResistance ? null : effect.Element, power);
 
     static int Offense(Actor a, Actor target, string? element, int power)
     {
@@ -123,6 +124,7 @@ internal static class Tactics
 
     internal static int FormulaScore(Game g, Actor a, Actor? foe, Formula f, bool potion, Item? source = null)
     {
+        if (FatalActions.Forbidden(a, f, learned: !potion && source == null)) return 0;
         if (a.Wits == Intellect.低い && potion) return 1;
         var victim = f.Offensive ? foe : a;
         if (victim == null || f.Year > g.Year) return 0;
@@ -296,9 +298,10 @@ internal static class Tactics
                 if (score > best) { best = score; result = name; }
                 continue;
             }
+            if (FatalActions.ForbiddenSkill(a, name)) continue;
             var rule = EnemySkills.Get(name);
-            if (!EnemySkills.CanCast(g, a, foe, rule, requireMp)) continue;
-            if (rule.Custom) score = EnemySkills.Score(g, a, foe, rule);
+            if (!EnemySkills.CanCast(g, a, foe, rule, requireMp, out int impacts)) continue;
+            if (rule.Custom) score = EnemySkills.Score(g, a, foe, rule, impacts);
             else if (SharedEffects.Skill(name, out var trait))
                 score = SharedScore(g, a, foe, name, trait);
             else if (name is "治癒" or "治癒の歌") score = Benefit(g, a, Essence.Heal, true);

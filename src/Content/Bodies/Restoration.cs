@@ -40,13 +40,12 @@ internal static class Restoration
     static bool AtChurch(Game g)
     {
         var p = g.Player;
-        if (p.Z != 0) return false;
-        var here = g.At(p.X, p.Y, 0);
+        var here = g.At(p.X, p.Y, p.Z);
         if (g.Site(here.SiteId) is not { IsTown: true } town || Justice.Wanted(g, town.Id)) return false;
         if (here.Facility == Facility.Church) return true;
         if (here.Terrain == Terrain.Door)
             foreach (var (dx, dy) in new[] { (0, -1), (0, 1), (-1, 0), (1, 0) })
-                if (g.At(p.X + dx, p.Y + dy, 0).Facility == Facility.Church) return true;
+                if (g.At(p.X + dx, p.Y + dy, p.Z).Facility == Facility.Church) return true;
         // [T] also opens the service at an attending cleric.
         return g.Actors.Any(a => a.SiteId == town.Id && a.Facility == Facility.Church &&
             a.Alive && !a.Hostile && a.Sleep <= 0 && !a.Unconscious && a.Distance(p) <= 1);
