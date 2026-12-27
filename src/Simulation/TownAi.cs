@@ -28,37 +28,35 @@ public static partial class Sim
             Approach(guard, goal.X, goal.Y, 0);
         }
 
+        bool AtWork(Actor a, int x, int y, int z) =>
+            z == a.HomeZ && Markets.SamePlot(g, a, g.At(x, y, z));
+
+        bool ServeCustomer(Actor a)
+        {
+            if (a.Facility is Facility.None or Facility.Home ||
+                p.Distance(a.HomeX, a.HomeY, a.HomeZ) > 4 && !Markets.InsideShop(g, a) && !AtWork(a, p.X, p.Y, p.Z))
+                return false;
+            if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) == 0 || a.Distance(p) <= 1 && AtWork(a, a.X, a.Y, a.Z)) return true;
+            // A customer can be standing on the clerk's usual square.
+            if (!AtWork(a, a.X, a.Y, a.Z) && !Open(a, a.HomeX, a.HomeY, a.HomeZ))
+                foreach (var (dx, dy) in Steps)
+                {
+                    int cx = a.HomeX + dx, cy = a.HomeY + dy;
+                    if (!AtWork(a, cx, cy, a.HomeZ) || !Open(a, cx, cy, a.HomeZ)) continue;
+                    Approach(a, cx, cy, a.HomeZ);
+                    return true;
+                }
+            Approach(a, a.HomeX, a.HomeY, a.HomeZ);
+            return true;
+        }
+
         void WorkNearHome(Actor a)
         {
             bool staff = a.Facility is not (Facility.None or Facility.Home);
             int distance = a.Distance(a.HomeX, a.HomeY, a.HomeZ);
-            bool AtWork(int x, int y, int z)
-            {
-                if (z != a.HomeZ) return false;
-                var tile = g.At(x, y, z);
-                return Markets.SamePlot(g, a, tile);
-            }
-            bool serving = staff && (p.Distance(a.HomeX, a.HomeY, a.HomeZ) <= 4 ||
-                Markets.InsideShop(g, a) || AtWork(p.X, p.Y, p.Z));
-            if (serving)
-            {
-                if (distance == 0 || a.Distance(p) <= 1 && AtWork(a.X, a.Y, a.Z)) return;
-                // Swapping places at the doorway can leave the customer on the
-                // clerk's usual square. Choose another spot inside the room.
-                if (!AtWork(a.X, a.Y, a.Z) && !Open(a, a.HomeX, a.HomeY, a.HomeZ))
-                    foreach (var (dx, dy) in Steps)
-                    {
-                        int cx = a.HomeX + dx, cy = a.HomeY + dy;
-                        if (!AtWork(cx, cy, a.HomeZ) || !Open(a, cx, cy, a.HomeZ)) continue;
-                        Approach(a, cx, cy, a.HomeZ);
-                        return;
-                    }
-                Approach(a, a.HomeX, a.HomeY, a.HomeZ);
-                return;
-            }
             if (VisitStorage(a)) return;
             int radius = Math.Clamp((staff ? 2 : 4) + Personality.Change(a, TraitEffect.Wander), 1, staff ? 3 : 6);
-            if (distance > radius || staff && !AtWork(a.X, a.Y, a.Z))
+            if (distance > radius || staff && !AtWork(a, a.X, a.Y, a.Z))
             {
                 Approach(a, a.HomeX, a.HomeY, a.HomeZ);
                 return;

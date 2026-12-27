@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StructureDef>
+    <ID>TrapPlacementSettings</ID>
+    <Components>
+      <li>
+        <ID>TrapPlacement</ID>
+        <Class>TrapPlacement</Class>
+        <FloorChance>60</FloorChance>
+        <BoxChance>55</BoxChance>
+        <DoorChance>45</DoorChance>
+        <FirstFloor>true</FirstFloor>
+        <Radius>2</Radius>
+        <DoorDifficulty>7</DoorDifficulty>
+      </li>
+    </Components>
+  </StructureDef>
+</Defs>

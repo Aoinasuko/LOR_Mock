@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldGenDef>
+    <ID>World</ID>
+    <Islands>12</Islands>
+    <MinRadius>1250</MinRadius>
+    <MaxRadius>5000</MaxRadius>
+    <RiverPairs>3</RiverPairs>
+    <Spacing>8100</Spacing>
+    <CentralWidth>9</CentralWidth>
+    <OuterWidth>19</OuterWidth>
+    <Depth>5</Depth>
+    <FallPeriod>131</FallPeriod>
+    <SeaSlope>9</SeaSlope>
+    <PatchSize>900</PatchSize>
+    <StratumSpan>4</StratumSpan>
+    <MinSeaWidth>300</MinSeaWidth>
+    <MaxSeaWidth>700</MaxSeaWidth>
+    <MinLakeRadius>100</MinLakeRadius>
+    <MaxLakeRadius>200</MaxLakeRadius>
+    <LakeSpacing>2100</LakeSpacing>
+    <CrossRiver>true</CrossRiver>
+  </WorldGenDef>
+  <WorldGenDef>
+    <ID>SettlementRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>SettlementRule</ID>
+        <Class>SettlementRule</Class>
+        <MinTowns>50</MinTowns>
+        <MaxTowns>70</MaxTowns>
+        <MinSurvivingTowns>120</MinSurvivingTowns>
+        <MaxSurvivingTowns>150</MaxSurvivingTowns>
+      </li>
+    </Components>
+  </WorldGenDef>
+</Defs>

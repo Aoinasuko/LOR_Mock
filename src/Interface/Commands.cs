@@ -25,12 +25,13 @@ internal sealed partial class Adventure
         if (command == RetirementKey) command = Shortcuts.Civic;
         if (InspectKey(command)) command = Keys.X;
         if (LogKey(command)) command = Keys.L;
-        if (command != Keys.None && ActionDefinitions.All.Find(a => a.Key == command) is { } action)
+        if (command != Keys.None && !Settings.Bindings.ContainsValue(command) &&
+            ActionDefinitions.All.Find(a => a.Key == command) is { } action)
         {
             RunAction(action);
             return;
         }
-        ExecuteField(command);
+        ExecuteField(Shortcuts.Resolve(Settings.Bindings, command));
     }
 
     void ExecuteField(Keys command)

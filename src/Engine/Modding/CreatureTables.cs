@@ -19,20 +19,23 @@ internal static class CreatureTables
     {
         var creatures = tables["Creatures.xml"] = new XElement("Creatures");
         var speeds = tables["Speeds.xml"] = new XElement("Speeds");
-        foreach (var job in Rows("JobDef")) creatures.Add(Keyed(job, "Job", "role"));
-        foreach (var role in Rows("RoleSpeedDef")) speeds.Add(Keyed(role, "Role", "role"));
-        foreach (var rule in Rows("CreatureMutationDef"))
+        foreach (var job in DomainRows.For("Job")) creatures.Add(Keyed(job, "Job", "role"));
+        foreach (var role in DomainRows.For("RoleSpeed")) speeds.Add(Keyed(role, "Role", "role"));
+        foreach (var rule in DomainRows.For("CreatureMutation"))
             creatures.Add(DefinitionFields.Row(rule, "Mutation", "ID"));
 
-        var habitats = Rows("WildlifeDef").ToDictionary(e => Value(e, "ID"), e => Keyed(e, "Wildlife", "biome"));
+        var habitats = DomainRows.For("Wildlife").ToDictionary(e => Value(e, "ID"), e => Keyed(e, "Wildlife", "biome"));
         foreach (var habitat in habitats.Values) creatures.Add(habitat);
-        var catalog = Rows("CreatureDef").ToDictionary(e => Value(e, "ID"));
-        var raceTraits = Rows("RaceDef").Where(r => r.Element("Traits") != null)
+        var catalog = DomainRows.For("Creature").ToDictionary(e => Value(e, "ID"));
+        var raceTraits = DomainRows.For("Race").Where(r => r.Element("Traits") != null)
             .ToDictionary(r => Value(r, "ID"), r => DefinitionLists.Entries(r.Element("Traits")!)
-                .Select(t => DefinitionReferences.Resolve(t, "TraitDef")).ToArray());
+                .Select(t => DefinitionReferences.Resolve(t, "Trait")).ToArray());
         foreach (var (id, def) in catalog)
         {
             var role = Value(def, "Role");
+            bool random = false;
+            if (DomainRows.Definition(def).Element("IsRandomNPC") is { } flag && !bool.TryParse(flag.Value, out random))
+                throw flag.Error(Loc.T("Runtime.XmlData.Flag.01", "IsRandomNPC"));
             string tag = role switch
             {
                 "Player" => "People",
@@ -46,10 +49,10 @@ internal static class CreatureTables
                 UniqueFields(elements);
                 if (row.Attribute("affinity") != null || !elements.HasElements) throw elements.Error(Loc.Text("Runtime.CreatureTables.Build.02"));
                 row.SetAttributeValue("affinity", string.Join(' ', elements.Elements().Select(field =>
-                    DefinitionReferences.Resolve(field, "ElementDef", field.Name.LocalName) + ":" + DefinitionReferences.Text(field))));
+                    DefinitionReferences.Resolve(field, "Element", field.Name.LocalName) + ":" + DefinitionReferences.Text(field))));
             }
             string[] biomes = def.Element("Biomes") is { } areas ? DefinitionLists.Entries(areas)
-                .Select(x => DefinitionReferences.Resolve(x, "BiomeDef")).ToArray() : [];
+                .Select(x => DefinitionReferences.Resolve(x, "Biome")).ToArray() : [];
             if (biomes.Length > 0)
             {
                 if (biomes.Distinct().Count() != biomes.Length || def.Element("WildlifeID") != null)
@@ -73,6 +76,12 @@ internal static class CreatureTables
                 if (traits.Remove("RandomUnique")) row.SetAttributeValue("boss", true);
             }
             if (unique && !traits.Contains("IsUnique")) traits.Add("IsUnique");
+            if (random)
+            {
+                if (unique || tag is not ("Animal" or "Monster" or "Unique"))
+                    throw def.Error($"NPCDef / {id} / IsRandomNPC / {role}");
+                row.SetAttributeValue("isRandomNPC", true);
+            }
             if (traits.Contains("IsUnique") != unique || traits.Contains("RandomUnique") && tag != "Unique")
                 throw def.Error(Loc.T("Runtime.CreatureTables.Build.07", role));
             row.SetAttributeValue("traits", traits.Count == 0 ? null : string.Join(' ', traits));

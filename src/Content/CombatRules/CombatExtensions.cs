@@ -4,6 +4,7 @@ internal static class CombatExtensions
 {
     internal static void Load()
     {
+        StatusDefinitions.Load();
         FixedFormulas.Load();
         TrapDefinitions.Load(XmlData.Root("Traps.xml", "Traps"));
         SpawnRules.Load(XmlData.Root("Spawns.xml", "Spawns"));

@@ -11,7 +11,7 @@ public partial class Tile
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Terrain UnderBridge;
     internal Terrain Channel => BridgeMaterial == null ? Terrain : UnderBridge;
-    internal bool WaterColumn => Depth > 0 && Channel is Terrain.Water or Terrain.Sea;
+    internal bool WaterColumn => Depth > 0 && SurfaceData.Of(Channel).WaterColumn;
 }
 
 internal static class Bridges

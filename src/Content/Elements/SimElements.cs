@@ -137,7 +137,7 @@ public static partial class Sim
             if (!target.Alive) return;
         }
         // Damage was scaled before secondary effects could change a resistance or destroy equipment.
-        Harm(g, attacker, target, slot, WetDamage(target, attack.Element, actual), source, wound: wound, woundResisted: ward > 0 || spell > 0);
+        Harm(g, attacker, target, slot, StatusDefinitions.Damage(g, target, attack.Element, actual), source, wound: wound, woundResisted: ward > 0 || spell > 0);
         if (actual > 0 && target.Alive) ElementData.Impact(g, attacker, target, slot, attack, actual, magic);
         if (target.Role == Role.Guard && Immobilized(target)) Justice.ResolveRaids(g);
     }
@@ -251,7 +251,7 @@ public static partial class Sim
             int ward = Resistance(target, 1, "lightning"), spell = magic ? Resistance(target, 1, "magic") : 0;
             if (Applies(g, 20, ward, spell) && !Traits.Blocks(target, Essence.Paralysis))
                 target.Paralysis = Math.Max(2, target.Paralysis);
-            Harm(g, attacker, target, 1, WetDamage(target, "lightning", Scale(Scale(Math.Max(1, power / 2 - loss), ward), spell)), Loc.Text("Runtime.SimElements.Conduct.01"), wound: "Burn");
+            Harm(g, attacker, target, 1, StatusDefinitions.Damage(g, target, "lightning", Scale(Scale(Math.Max(1, power / 2 - loss), ward), spell)), Loc.Text("Runtime.SimElements.Conduct.01"), wound: "Burn");
         }
     }
 

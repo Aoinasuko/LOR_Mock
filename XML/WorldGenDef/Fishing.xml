@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldGenDef>
+    <ID>Pond</ID>
+    <Components>
+      <li>
+        <ID>Pond</ID>
+        <Class>Pond</Class>
+        <Biomes>
+          <li>Grass</li>
+          <li>Forest</li>
+          <li>Jungle</li>
+        </Biomes>
+        <Chance>40</Chance>
+        <Radius>6</Radius>
+      </li>
+    </Components>
+  </WorldGenDef>
+</Defs>

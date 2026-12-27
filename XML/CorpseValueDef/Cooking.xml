@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <CorpseValueDef>
-    <ID>default</ID>
-    <CorpsePrice>2</CorpsePrice>
-    <BossCorpseMultiplier>3</BossCorpseMultiplier>
-    <BossCorpsePerLevel>10</BossCorpsePerLevel>
-  </CorpseValueDef>
-</Defs>

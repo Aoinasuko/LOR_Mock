@@ -13,20 +13,13 @@ public partial class Actor
 
 public static partial class Sim
 {
-    internal static void Wet(Actor a) => a.WetTurns = Math.Min(30, a.WetTurns + 10);
-
-    static int WetDamage(Actor a, string element, int amount) => a.WetTurns <= 0 ? amount : element switch
-    {
-        "fire" => (amount + 1) / 2,
-        "lightning" => (amount * 3 + 1) / 2,
-        _ => amount
-    };
+    internal static void Wet(Game g, Actor a) => StatusDefinitions.Wet.Apply(g, a, 0);
 
     static void WaterContact(Game g, Actor a, Tile tile)
     {
         bool wet = tile.BridgeMaterial == null && tile.Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis &&
             (a.Z < 0 || !CanFly(a) && !a.Boat && !(a.Companion && g.Player.Boat && a.Z == 0));
-        if (wet) Wet(a);
+        if (wet) Wet(g, a);
         if (a.Immersed == wet) return;
         a.Immersed = wet;
         if (!wet) return;

@@ -41,7 +41,8 @@ public static partial class WorldGen
     public static void BuildLevels(Game g, Site s)
     {
         var plan = StructureCatalog.At(s.Type);
-        bool small = StructureCatalog.Definition(s.Type).Small;
+        var design = StructureCatalog.Definition(s.Type);
+        bool small = design.Small;
         int dz = s.Kind == SiteKind.Tower ? 1 : -1;
         int count = StructureCatalog.Storeys(g, s);
         if (dz > 0) s.MaxZ = count; else s.MinZ = -count;
@@ -66,6 +67,8 @@ public static partial class WorldGen
                         break;
                 }
             }
+            if (design.Behavior != null)
+                foreach (var edit in design.Behavior.Edits(g, s, level, z)) Draw(edit);
             void Draw(Carving edit)
             {
                 floor.Join(edit.X, edit.Y);

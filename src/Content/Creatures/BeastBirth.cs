@@ -24,8 +24,9 @@ public static partial class Sim
         a.Hostile = false;
         a.NaturalAttacks = [.. founder.NaturalAttacks!];
         a.Skills = founder.Skills.Where(id => founder.Schools?.ContainsKey(id) != true).ToList();
+        a.PartHpRates = [.. founder.PartHpRates!];
         for (int i = 0; i < a.Hp.Length; i++)
-            a.MaxHp[i] = a.Hp[i] = founder.MaxHp[i] - (founder.HpAdjustments?[i] ?? 0);
+            a.MaxHp[i] = a.Hp[i] = BodyDefinition.ScaleHp(a.VitalBase, a.PartHpRates[i]);
         a.HpAdjustments = null;
     }
 

@@ -15,7 +15,10 @@ internal static class XmlDefinitions
         Conflicts.Clear();
         ModHooks.RegisterTables();
         DefinitionCatalog.Read(DefinitionTables.Types.Concat(ModHooks.RegisteredTypes));
+        ComponentSystem.Reset();
+        DomainRows.Build();
         DefinitionReferences.Index();
+        ComponentSystem.IndexActions();
         DefinitionTables.Build(tables);
         CreatureTables.Build(tables);
         foreach (var root in tables.Values)
@@ -42,7 +45,7 @@ internal static class XmlDefinitions
     {
         foreach (var (file, root) in tables)
         foreach (var e in root.Descendants())
-            if (e.Annotation<ModHooks.Source>() is { } source && source.Definition.Name.LocalName.EndsWith("Def", StringComparison.Ordinal))
+            if (e.Annotation<ModHooks.Source>() is { } source && source.Definition.Element("ID") != null)
                 yield return (Path.GetFileNameWithoutExtension(file), e, source.Definition);
     }
 

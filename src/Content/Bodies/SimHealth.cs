@@ -262,7 +262,9 @@ public static partial class Sim
     static void Ailments(Game g, Actor a)
     {
         if (OrganDeath(g, a)) return;
-        if (a.WetTurns > 0) a.WetTurns--;
+        if (a.WetTurns > 0) StatusDefinitions.Wet.Tick(g, a);
+        StatusDefinitions.Tick(g, a);
+        if (!a.Alive) return;
         if (a.MindLimb > 0) a.MindLimb--;
         if (AnatomyRules.LossPerTurn(a) is > 0 and var loss)
         {
@@ -280,6 +282,8 @@ public static partial class Sim
         BodyEffects.Tick(g, a);
         if (!a.Alive) return;
         ExtraEffects.Tick(g, a);
+        if (a.Alive && ComponentSystem.Has(ComponentEvent.ActorTick))
+            ComponentSystem.Fire(new(g, ComponentEvent.ActorTick, a));
         Traits.Tick(g, a);
         if (!a.Alive) return;
         if (a.Silenced > 0) a.Silenced--;
@@ -291,8 +295,7 @@ public static partial class Sim
         if (a.Confusion > 0) a.Confusion--;
         if (a.Hallucination > 0 && --a.Hallucination == 0 && a == g.Player)
             g.Log(Loc.T("Hallucination.End"));
-        if (a.Blind > 0 && --a.Blind == 0 && a == g.Player)
-            g.Log(Loc.T("Blind.End"));
+        if (a.Blind > 0) StatusDefinitions.Blind.Tick(g, a);
         if (a.Drowsy > 0) a.Drowsy--;
         TickCharm(g, a);
         if (a.Paralysis > 0) a.Paralysis--;
@@ -331,6 +334,8 @@ public static partial class Sim
         if (a.DivineWrath > 0) text.Add(Loc.T("Faith.Wrath", a.DivineWrath));
         if (a.Hallucination > 0) text.Add(Loc.T("Hallucination.Status", a.Hallucination));
         if (a.Blind > 0) text.Add(Loc.T("Blind.Status", a.Blind));
+        if (a.TimedStatuses != null)
+            foreach (var (id, turns) in a.TimedStatuses) text.Add($"{StatusDefinitions.Of(id).Label} {turns}");
         if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(g, a)));
         if (a.MindLimb > 0) text.Add(Loc.T("Text.SimHealth.Statuses.02", a.MindLimb));
         if (AnatomyRules.Sight(a) == 1) text.Add(Loc.T("Text.SimHealth.Statuses.03"));

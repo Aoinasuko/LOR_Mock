@@ -5,7 +5,7 @@ namespace Resanagia;
 
 internal static class Program
 {
-    internal const string Release = "v0.12";
+    internal const string Release = "v0.13";
 
     [STAThread]
     internal static int Main(string[] args) => Start(args, new Store());
@@ -52,7 +52,7 @@ internal static class Program
 internal sealed class Store
 {
     // In development, bump both the file name and signature instead of migrating older saves.
-    public const string Version = "54";
+    public const string Version = "55";
     static readonly byte[] Signature = System.Text.Encoding.ASCII.GetBytes("LOR" + Version);
     public readonly string FilePath, PreferencesPath;
     static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
@@ -102,7 +102,7 @@ internal sealed class Store
     }
 }
 
-internal sealed class GameWindow : Form
+internal sealed partial class GameWindow : Form
 {
     readonly Adventure session;
     readonly Soundtrack soundtrack = new();
@@ -128,6 +128,7 @@ internal sealed class GameWindow : Form
     public GameWindow(Store store)
     {
         session = new(store);
+        session.StartLoading = RunGeneration;
         session.RestartGame = Program.RestartGame;
         Text = $"{Loc.T("Window.Title")}   {Program.Release}";
         BackColor = Color.FromArgb(9, 15, 25);
@@ -150,13 +151,14 @@ internal sealed class GameWindow : Form
         };
         timer.Tick += (_, _) =>
         {
+            if (loading != null) return;
             soundtrack.Next();
             if (playingFrame) { DrawNextFrame(); return; }
             if (session.Walking && ContainsFocus) { session.StepRoute(); Redraw(); Update(); }
         };
         stepTimer.Tick += (_, _) =>
         {
-            if (heldDirection == Keys.None || !ContainsFocus || playingFrame) StopHeld();
+            if (loading != null || heldDirection == Keys.None || !ContainsFocus || playingFrame) StopHeld();
             else WalkHeld(first: false);
         };
         // Use the current Windows sound scheme only when enabled in-game.
@@ -169,11 +171,12 @@ internal sealed class GameWindow : Form
         Deactivate += (_, _) =>
         {
             StopHeld();
-            if (session.Walking) { session.StopWalking(Loc.T("Window.FocusLost")); Redraw(); }
+            if (loading == null && session.Walking) { session.StopWalking(Loc.T("Window.FocusLost")); Redraw(); }
         };
         Resize += (_, _) => { if (WindowState != FormWindowState.Minimized) Redraw(); };
         FormClosing += (_, e) =>
         {
+            if (loading != null) { closeAfterLoading = true; e.Cancel = true; return; }
             if (!session.SaveAtExit()) { session.Exit = false; e.Cancel = true; Redraw(); }
         };
     }
@@ -217,11 +220,18 @@ internal sealed class GameWindow : Form
     }
     void Redraw()
     {
-        soundtrack.Update(session.MusicContext(), session.Settings.Music ? session.Settings.MusicVolume : 0);
-        session.NoMusic = soundtrack.NoAudio;
         int size = Math.Max(6, Math.Min(ClientSize.Width / Grid.W, ClientSize.Height / (Grid.H * 2)));
         if (display?.Size != size) { display?.Dispose(); display = new Display(size); }
         origin = new((ClientSize.Width - size * Grid.W) / 2, (ClientSize.Height - size * Grid.H * 2) / 2);
+        if (loading is { } progress)
+        {
+            progress.Draw(grid);
+            display.Render(grid);
+            Invalidate();
+            return;
+        }
+        soundtrack.Update(session.MusicContext(), session.Settings.Music ? session.Settings.MusicVolume : 0);
+        session.NoMusic = soundtrack.NoAudio;
         session.Draw(grid);
         session.BeginVisuals();
         if (session.Animating || playingFrame) DrawNextFrame();
@@ -272,6 +282,7 @@ internal sealed class GameWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keys)
     {
+        if (loading != null) return keys != (Keys.Alt | Keys.F4) || base.ProcessCmdKey(ref msg, keys);
         bool repeat = (msg.LParam.ToInt64() & (1L << 30)) != 0;
         if (!repeat) StopHeld();
         bool signature = session.IsSignature(keys);
@@ -295,6 +306,7 @@ internal sealed class GameWindow : Form
             return true;
         }
         session.Key(signature ? keys : key, (keys & Keys.Shift) != 0);
+        if (loading != null) return true;
         ApplyWindowMode();
         if (session.Exit) { Close(); return true; }
         Redraw(); return true;

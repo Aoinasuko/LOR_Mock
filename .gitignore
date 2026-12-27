@@ -7,5 +7,6 @@ Play/
 *.lor.bak
 .vs/
 /Test/
+/Docs/
 /Ref/
 /Tools/

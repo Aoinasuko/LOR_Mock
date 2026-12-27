@@ -1,99 +1,369 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="gold" name="Gold coin" />
-  <Def id="journal" name="Travel journal" />
-  <Def id="martialManual" name="Technique manual" />
-  <Def id="blankScroll" name="Blank scroll" />
-  <Def id="blankBook" name="Blank spellbook" />
-  <Def id="healing" name="Potion of Healing" />
-  <Def id="mana" name="Potion of Mana Recovery" />
-  <Def id="antidote" name="Potion of Detoxification" />
-  <Def id="balm" name="Potion of Regeneration" />
-  <Def id="mutation" name="Potion of Mutation" />
-  <Def id="fireBook" name="Spellbook of Fire Arrows" />
-  <Def id="healBook" name="Spellbook of Healing" />
-  <Def id="lightBook" name="Spellbook of Light" />
-  <Def id="loreBook" name="Spellbook of Identification" />
-  <Def id="wardBook" name="Spellbook of Warding" />
-  <Def id="recallBook" name="Spellbook of Recall" />
-  <Def id="removeCurseScroll" name="Scroll of Remove Curse" />
-  <Def id="purifyScroll" name="Scroll of Purification" />
-  <Def id="recallScroll" name="Scroll of Recall" />
-  <Def id="chargeBook" name="Spellbook of Recharge" />
-  <Def id="healScroll" name="Scroll of Healing" />
-  <Def id="lightScroll" name="Scroll of Light" />
-  <Def id="spellSmallHealBook" name="Spellbook of Minor Healing" />
-  <Def id="spellMidleHealBook" name="Spellbook of Major Healing" />
-  <Def id="spellBigHealBook" name="Spellbook of Critical Healing" />
-  <Def id="spellExHealBook" name="Spellbook of Full Healing" />
-  <Def id="spellMagicArrowBook" name="Spellbook of Magic Arrow" />
-  <Def id="spellFireArrowBook" name="Spellbook of Fire Arrow" />
-  <Def id="spellIceArrowBook" name="Spellbook of Frost Arrow" />
-  <Def id="spellLightningArrowBook" name="Spellbook of Lightning Arrow" />
-  <Def id="spellPoisonArrowBook" name="Spellbook of Poison Arrow" />
-  <Def id="spellMindArrowBook" name="Spellbook of Mind Arrow" />
-  <Def id="spellChaosArrowBook" name="Spellbook of Chaos Arrow" />
-  <Def id="spellHolyArrowBook" name="Spellbook of Holy Arrow" />
-  <Def id="spellMagicBoltBook" name="Spellbook of Magic Ray" />
-  <Def id="spellFireBoltBook" name="Spellbook of Fire Ray" />
-  <Def id="spellIceBoltBook" name="Spellbook of Frost Ray" />
-  <Def id="spellLightningBoltBook" name="Spellbook of Lightning Ray" />
-  <Def id="spellPoisonBoltBook" name="Spellbook of Poison Ray" />
-  <Def id="spellMindBoltBook" name="Spellbook of Mind Ray" />
-  <Def id="spellChaosBoltBook" name="Spellbook of Chaos Ray" />
-  <Def id="spellHolyBoltBook" name="Spellbook of Holy Ray" />
-  <Def id="spellMagicBallBook" name="Spellbook of Magic Orb" />
-  <Def id="spellFireBallBook" name="Spellbook of Fire Orb" />
-  <Def id="spellIceBallBook" name="Spellbook of Frost Orb" />
-  <Def id="spellLightningBallBook" name="Spellbook of Lightning Orb" />
-  <Def id="spellPoisonBallBook" name="Spellbook of Poison Orb" />
-  <Def id="spellMindBallBook" name="Spellbook of Mind Orb" />
-  <Def id="spellChaosBallBook" name="Spellbook of Chaos Orb" />
-  <Def id="spellHolyBallBook" name="Spellbook of Holy Orb" />
-  <Def id="spellMagicSwordBook" name="Spellbook of Magic Blade" />
-  <Def id="spellFireSwordBook" name="Spellbook of Flame Blade" />
-  <Def id="spellIceSwordBook" name="Spellbook of Frost Blade" />
-  <Def id="spellLightningSwordBook" name="Spellbook of Lightning Blade" />
-  <Def id="spellPoisonSwordBook" name="Spellbook of Poison Blade" />
-  <Def id="spellMindSwordBook" name="Spellbook of Mind Blade" />
-  <Def id="spellChaosSwordBook" name="Spellbook of Chaos Blade" />
-  <Def id="spellHolySwordBook" name="Spellbook of Holy Blade" />
-  <Def id="spellHeroBook" name="Spellbook of Heroism" />
-  <Def id="spellFrailtyBook" name="Spellbook of Frailty" />
-  <Def id="spellHasteBook" name="Spellbook of Haste" />
-  <Def id="spellSlowBook" name="Spellbook of Slow" />
-  <Def id="spellRemoveCurseBook" name="Spellbook of Purification" />
-  <Def id="spellRemoveItemCurseBook" name="Spellbook of Remove Curse" />
-  <Def id="spellShutterHexBook" name="Spellbook of Break Hex" />
-  <Def id="spellTeleportBook" name="Spellbook of Teleportation" />
-  <Def id="spellSmallHealScroll" name="Scroll of Minor Healing" />
-  <Def id="spellMidleHealScroll" name="Scroll of Major Healing" />
-  <Def id="spellBigHealScroll" name="Scroll of Critical Healing" />
-  <Def id="spellExHealScroll" name="Scroll of Full Healing" />
-  <Def id="spellHeroScroll" name="Scroll of Heroism" />
-  <Def id="spellHasteScroll" name="Scroll of Haste" />
-  <Def id="spellShutterHexScroll" name="Scroll of Break Hex" />
-  <Def id="spellTeleportScroll" name="Scroll of Teleportation" />
-  <Def id="loreScroll" name="Scroll of Identification" />
-  <Def id="wardScroll" name="Scroll of Warding" />
-  <Def id="chargeScroll" name="Scroll of Recharge" />
-  <Def id="wand" name="Wand" />
-  <Def id="fireSwordWand" name="Wand of Flame Blade" />
-  <Def id="teleportWand" name="Wand of Teleportation" />
-  <Def id="magicArrowWand" name="Wand of Magic Arrow" />
-  <Def id="smallHealWand" name="Wand of Minor Healing" />
-  <Def id="iceBoltWand" name="Wand of Frost Ray" />
-  <Def id="lightningBoltWand" name="Wand of Lightning Ray" />
-  <Def id="sign" name="Wooden Sign" />
-  <Def id="cage" name="Iron Cage" />
-  <Def id="arrow" name="Arrow" />
-  <Def id="fireOil" name="Potion of Fire" />
-  <Def id="stormOil" name="Potion of Lightning" />
-  <Def id="nerveOil" name="Potion of Paralysis" />
-  <Def id="torch" name="Torch" />
-  <Def id="moonSalt" name="Moon Salt" />
-  <Def id="redCoral" name="Red Coral" />
-  <Def id="mica" name="Mica" />
-  <Def id="ring" name="Bronze Loop" />
-  <Def id="immortal" name="Blood of Immortality" />
+  <Def id="Hat" name="Hat"/>
+  <Def id="Helmet" name="Helm"/>
+  <Def id="FairyHat" name="Fairy hat"/>
+  <Def id="BunnyEars" name="Bunny ears"/>
+  <Def id="Tunic" name="Shirt"/>
+  <Def id="Clothes" name="Clothes"/>
+  <Def id="Robe" name="Robe"/>
+  <Def id="Armor" name="Armor"/>
+  <Def id="Mail" name="Composite mail"/>
+  <Def id="Cuirass" name="Light armor"/>
+  <Def id="BunnySuit" name="Bunny suit"/>
+  <Def id="Swimsuit" name="School swimsuit"/>
+  <Def id="Gloves" name="Gloves"/>
+  <Def id="LightGloves" name="Light gloves"/>
+  <Def id="Bracer" name="Gauntlets"/>
+  <Def id="CompositeGauntlets" name="Composite gauntlets"/>
+  <Def id="Trousers" name="Pants"/>
+  <Def id="Greaves" name="Greaves"/>
+  <Def id="Chausses" name="Chausses"/>
+  <Def id="Tights" name="Tights"/>
+  <Def id="Boots" name="Boots"/>
+  <Def id="PlateBoots" name="Plate boots"/>
+  <Def id="Shoes" name="Composite shoes"/>
+  <Def id="Sandals" name="Sandals"/>
+  <Def id="Buckler" name="Buckler"/>
+  <Def id="Shield" name="Shield"/>
+  <Def id="KnightShield" name="Knight shield"/>
+  <Def id="TowerShield" name="Tower shield"/>
+  <Def id="RingGuard" name="Ring"/>
+  <Def id="CompositeRing" name="Composite ring"/>
+  <Def id="Signet" name="Ornate ring"/>
+  <Def id="Collar" name="Collar"/>
+  <Def id="Brooch" name="Brooch"/>
+  <Def id="Necklace" name="Necklace"/>
+  <Def id="Amulet" name="Amulet"/>
+  <Def id="Barding" name="Barding"/>
+  <Def id="PetVest" name="Pet vest"/>
+  <Def id="Wall" name="Wall"/>
+  <Def id="Door" name="Door"/>
+  <Def id="Pillar" name="Pillar"/>
+  <Def id="Bridge" name="Bridge"/>
+  <Def id="Floor" name="Floor"/>
+  <Def id="Stairs" name="Stairs"/>
+  <Def id="SturdyFloor" name="Reinforced floor"/>
+  <Def id="Lift" name="Lift"/>
+  <Def id="TreeWall" name="Great tree wall"/>
+  <Def id="TreePillar" name="Great tree pillar"/>
+  <Def id="Bed" name="Bed"/>
+  <Def id="Sconce" name="Starfire Sconce"/>
+  <Def id="Rack" name="Armor Stand"/>
+  <Def id="Moon" name="Moonlight Furnace"/>
+  <Def id="Purify" name="Chalice of Purity"/>
+  <Def id="Altar" name="Elder Dragon Altar"/>
+  <Def id="FaithAltar" name="Altar"/>
+  <Def id="Bag" name="Travel Bag"/>
+  <Def id="DryBag" name="Waterproof Bag"/>
+  <Def id="Box" name="Crate"/>
+  <Def id="Chest" name="Chest"/>
+  <Def id="Cooler" name="Cooler box"/>
+  <Def id="Rations" name="Rations"/>
+  <Def id="Bread" name="Rye Bread"/>
+  <Def id="Pear" name="Wild Pear"/>
+  <Def id="GrilledRiverFish" name="Grilled River Fish"/>
+  <Def id="Porridge" name="Honey Porridge"/>
+  <Def id="Stew" name="Hunter's Stew"/>
+  <Def id="Meat" name="Game Meat"/>
+  <Def id="Egg" name="Egg"/>
+  <Def id="DragonEgg" name="Dragon egg"/>
+  <Def id="ArtStatue" name="Statue"/>
+  <Def id="ArtLamp" name="Lantern"/>
+  <Def id="ArtCouch" name="Daybed"/>
+  <Def id="ArtRack" name="Armor Display"/>
+  <Def id="Gold" name="Gold coin"/>
+  <Def id="Journal" name="Travel journal"/>
+  <Def id="MartialManual" name="Technique manual"/>
+  <Def id="BlankScroll" name="Blank scroll"/>
+  <Def id="BlankBook" name="Blank spellbook"/>
+  <Def id="Healing" name="Potion of Healing"/>
+  <Def id="Mana" name="Potion of Mana Recovery"/>
+  <Def id="Antidote" name="Potion of Detoxification"/>
+  <Def id="Balm" name="Potion of Regeneration"/>
+  <Def id="Mutation" name="Potion of Mutation"/>
+  <Def id="FireBook" name="Spellbook of Fire Arrows"/>
+  <Def id="HealBook" name="Spellbook of Healing"/>
+  <Def id="LightBook" name="Spellbook of Light"/>
+  <Def id="LoreBook" name="Spellbook of Identification"/>
+  <Def id="WardBook" name="Spellbook of Warding"/>
+  <Def id="RecallBook" name="Spellbook of Recall"/>
+  <Def id="RemoveCurseScroll" name="Scroll of Remove Curse"/>
+  <Def id="PurifyScroll" name="Scroll of Purification"/>
+  <Def id="RecallScroll" name="Scroll of Recall"/>
+  <Def id="ChargeBook" name="Spellbook of Recharge"/>
+  <Def id="HealScroll" name="Scroll of Healing"/>
+  <Def id="LightScroll" name="Scroll of Light"/>
+  <Def id="SpellSmallHealBook" name="Spellbook of Minor Healing"/>
+  <Def id="SpellMidleHealBook" name="Spellbook of Major Healing"/>
+  <Def id="SpellBigHealBook" name="Spellbook of Critical Healing"/>
+  <Def id="SpellExHealBook" name="Spellbook of Full Healing"/>
+  <Def id="SpellMagicArrowBook" name="Spellbook of Magic Arrow"/>
+  <Def id="SpellFireArrowBook" name="Spellbook of Fire Arrow"/>
+  <Def id="SpellIceArrowBook" name="Spellbook of Frost Arrow"/>
+  <Def id="SpellLightningArrowBook" name="Spellbook of Lightning Arrow"/>
+  <Def id="SpellPoisonArrowBook" name="Spellbook of Poison Arrow"/>
+  <Def id="SpellMindArrowBook" name="Spellbook of Mind Arrow"/>
+  <Def id="SpellChaosArrowBook" name="Spellbook of Chaos Arrow"/>
+  <Def id="SpellHolyArrowBook" name="Spellbook of Holy Arrow"/>
+  <Def id="SpellMagicBoltBook" name="Spellbook of Magic Ray"/>
+  <Def id="SpellFireBoltBook" name="Spellbook of Fire Ray"/>
+  <Def id="SpellIceBoltBook" name="Spellbook of Frost Ray"/>
+  <Def id="SpellLightningBoltBook" name="Spellbook of Lightning Ray"/>
+  <Def id="SpellPoisonBoltBook" name="Spellbook of Poison Ray"/>
+  <Def id="SpellMindBoltBook" name="Spellbook of Mind Ray"/>
+  <Def id="SpellChaosBoltBook" name="Spellbook of Chaos Ray"/>
+  <Def id="SpellHolyBoltBook" name="Spellbook of Holy Ray"/>
+  <Def id="SpellMagicBallBook" name="Spellbook of Magic Orb"/>
+  <Def id="SpellFireBallBook" name="Spellbook of Fire Orb"/>
+  <Def id="SpellIceBallBook" name="Spellbook of Frost Orb"/>
+  <Def id="SpellLightningBallBook" name="Spellbook of Lightning Orb"/>
+  <Def id="SpellPoisonBallBook" name="Spellbook of Poison Orb"/>
+  <Def id="SpellMindBallBook" name="Spellbook of Mind Orb"/>
+  <Def id="SpellChaosBallBook" name="Spellbook of Chaos Orb"/>
+  <Def id="SpellHolyBallBook" name="Spellbook of Holy Orb"/>
+  <Def id="SpellMagicSwordBook" name="Spellbook of Magic Blade"/>
+  <Def id="SpellFireSwordBook" name="Spellbook of Flame Blade"/>
+  <Def id="SpellIceSwordBook" name="Spellbook of Frost Blade"/>
+  <Def id="SpellLightningSwordBook" name="Spellbook of Lightning Blade"/>
+  <Def id="SpellPoisonSwordBook" name="Spellbook of Poison Blade"/>
+  <Def id="SpellMindSwordBook" name="Spellbook of Mind Blade"/>
+  <Def id="SpellChaosSwordBook" name="Spellbook of Chaos Blade"/>
+  <Def id="SpellHolySwordBook" name="Spellbook of Holy Blade"/>
+  <Def id="SpellHeroBook" name="Spellbook of Heroism"/>
+  <Def id="SpellFrailtyBook" name="Spellbook of Frailty"/>
+  <Def id="SpellHasteBook" name="Spellbook of Haste"/>
+  <Def id="SpellSlowBook" name="Spellbook of Slow"/>
+  <Def id="SpellRemoveCurseBook" name="Spellbook of Purification"/>
+  <Def id="SpellRemoveItemCurseBook" name="Spellbook of Remove Curse"/>
+  <Def id="SpellShutterHexBook" name="Spellbook of Break Hex"/>
+  <Def id="SpellTeleportBook" name="Spellbook of Teleportation"/>
+  <Def id="SpellSmallHealScroll" name="Scroll of Minor Healing"/>
+  <Def id="SpellMidleHealScroll" name="Scroll of Major Healing"/>
+  <Def id="SpellBigHealScroll" name="Scroll of Critical Healing"/>
+  <Def id="SpellExHealScroll" name="Scroll of Full Healing"/>
+  <Def id="SpellHeroScroll" name="Scroll of Heroism"/>
+  <Def id="SpellHasteScroll" name="Scroll of Haste"/>
+  <Def id="SpellShutterHexScroll" name="Scroll of Break Hex"/>
+  <Def id="SpellTeleportScroll" name="Scroll of Teleportation"/>
+  <Def id="LoreScroll" name="Scroll of Identification"/>
+  <Def id="WardScroll" name="Scroll of Warding"/>
+  <Def id="ChargeScroll" name="Scroll of Recharge"/>
+  <Def id="Wand" name="Wand"/>
+  <Def id="FireSwordWand" name="Wand of Flame Blade"/>
+  <Def id="TeleportWand" name="Wand of Teleportation"/>
+  <Def id="MagicArrowWand" name="Wand of Magic Arrow"/>
+  <Def id="SmallHealWand" name="Wand of Minor Healing"/>
+  <Def id="IceBoltWand" name="Wand of Frost Ray"/>
+  <Def id="LightningBoltWand" name="Wand of Lightning Ray"/>
+  <Def id="Sign" name="Wooden Sign"/>
+  <Def id="Cage" name="Iron Cage"/>
+  <Def id="Arrow" name="Arrow"/>
+  <Def id="FireOil" name="Potion of Fire"/>
+  <Def id="StormOil" name="Potion of Lightning"/>
+  <Def id="NerveOil" name="Potion of Paralysis"/>
+  <Def id="Torch" name="Torch"/>
+  <Def id="MoonSalt" name="Moon Salt"/>
+  <Def id="RedCoral" name="Red Coral"/>
+  <Def id="Mica" name="Mica"/>
+  <Def id="Ring" name="Bronze Loop"/>
+  <Def id="Immortal" name="Blood of Immortality"/>
+  <Def id="FishingRod" name="Fishing Rod" appearance="Slender rod" description="Use with bait from the shore of a sea, river or pond."/>
+  <Def id="FishingBait" name="Fishing Bait" appearance="Packet of bait" description="Use with a fishing rod. Each cast consumes one bait, even on a miss."/>
+  <Def id="Lantern" name="Lantern" appearance="Copper lamp" description="Burns for {power} turns per 25 durability. Refill with lamp oil."/>
+  <Def id="Rope" name="Hemp rope" appearance="Coiled rope" description="Descend a nearby shaft or cliff up to {power} floors. The rope stays for return trips. If it burns, climbers fall."/>
+  <Def id="Tinderbox" name="Tinderbox" appearance="Scorched box" description="Light a cooking fire for {power} turns without a torch."/>
+  <Def id="Compass" name="Compass" appearance="Dial with a needle" description="On the surface, find the bearing and distance to the nearest other known settlement."/>
+  <Def id="Spyglass" name="Spyglass" appearance="Collapsible tube" description="Survey up to {power} map cells away from high ground by daylight."/>
+  <Def id="Bandage" name="Bandage" appearance="Roll of white cloth" description="Treat up to {power} points of the deepest cut. Single use."/>
+  <Def id="Splint" name="Splint" appearance="Cloth-bound board" description="Treat one arm or leg wound for up to {power} points. Cannot treat frostbite or missing limbs. Single use."/>
+  <Def id="Whetstone" name="Whetstone" appearance="Flat stone" description="Restore {power} durability to the most worn equipped weapon."/>
+  <Def id="SewingKit" name="Sewing kit" appearance="Needle and thread" description="Restore {power} durability to the most worn equipped cloth or hide armor."/>
+  <Def id="Waterskin" name="Waterskin" appearance="Stoppered skin" description="Douse yourself to put out flames and reduce heat stress by {power}. Single use."/>
+  <Def id="Bedroll" name="Bedroll" appearance="Thick roll of fur" description="When carried directly, sleep as well as in a bed. Sleep duration: {power} h."/>
+  <Def id="Handbell" name="Handbell" appearance="Small bell" description="Wake all sleeping creatures within {power} steps, friend or foe."/>
+  <Def id="AirBladder" name="Air bladder" appearance="Inflated skin" description="Recover up to {power} breath underwater. Single use."/>
+  <Def id="SmellingSalts" name="Smelling salts" appearance="Pungent vial" description="Reduce drowsiness and dizziness by {power} each. Single use."/>
+  <Def id="LampOil" name="Lamp oil" appearance="Vial of oil" description="Refill a lantern or oil gear and containers against water and frost. Single use."/>
+  <Def id="CharcoalTablets" name="Medicinal charcoal" appearance="Black pellets" description="Reduce poisoning by {power} points. Single use."/>
+  <Def id="HandLens" name="Hand lens" appearance="Quartz with a handle" description="Search for traps and hidden doors once with a bonus of {power}."/>
+  <Def id="TrailChalk" name="Trail chalk" appearance="White stick" description="Set your current surface location as a travel destination, replacing any previous marker."/>
+  <Def id="HandWarmer" name="Hand warmer" appearance="Warm pouch" description="Reduce cold stress by {power}. Single use."/>
+  <Def id="BaitNet" name="Bait net" appearance="Small net" description="Collect {power} pieces of bait at a fishing spot."/>
+  <Def id="LoggingAxe" name="Wood Axe"/>
+  <Def id="ButcherKnife" name="Butcher's Knife"/>
+  <Def id="Shovel" name="Shovel" description="Digs a pit beneath your feet."/>
+  <Def id="Hoe" name="Hoe" appearance="Long-handled farm tool" description="Till grass or soil underfoot. Wild plants cannot invade tilled ground."/>
+  <Def id="Pickaxe" name="Pickaxe"/>
+  <Def id="ProstheticArm" name="Prosthetic Arm"/>
+  <Def id="ProstheticLeg" name="Prosthetic Leg"/>
+  <Def id="AlchemyUrn" name="Crucible" description="Ancient vessel"/>
+  <Def id="GreatFeather" name="Flight Feather" description="Ancient vessel"/>
+  <Def id="ArtificialEye" name="Glass Eye" description="Ancient vessel"/>
+  <Def id="Flute" name="Flute" description="Ancient vessel"/>
+  <Def id="WarHorn" name="Horn" description="Ancient vessel"/>
+  <Def id="FoldingFan" name="Fan" description="Ancient vessel"/>
+  <Def id="Astrolabe" name="Astrolabe" description="Ancient vessel"/>
+  <Def id="Pendulum" name="Pendulum" description="Ancient vessel"/>
+  <Def id="Hourglass" name="Hourglass" description="Ancient vessel"/>
+  <Def id="RainChime" name="Bell" description="Ancient vessel"/>
+  <Def id="SeedPurse" name="Seed Pouch" description="Ancient vessel"/>
+  <Def id="Chalice" name="Cup" description="Ancient vessel"/>
+  <Def id="Conch" name="Conch" description="Ancient vessel"/>
+  <Def id="LinenVeil" name="Linen Cloth" description="Ancient vessel"/>
+  <Def id="Fang" name="Fang" description="Ancient vessel"/>
+  <Def id="BronzeMirror" name="Mirror" description="Ancient vessel"/>
+  <Def id="Needle" name="Needle" description="Ancient vessel"/>
+  <Def id="WardKey" name="Key" description="Ancient vessel"/>
+  <Def id="Pillow" name="Pillow" description="Ancient vessel"/>
+  <Def id="CarvedDie" name="Die" description="Ancient vessel"/>
+  <Def id="Drum" name="Drum" description="Ancient vessel"/>
+  <Def id="Stamp" name="Seal" description="Ancient vessel"/>
+  <Def id="Quill" name="Quill" description="Ancient vessel"/>
+  <Def id="WolfVisor" name="Mask" description="Ancient vessel"/>
+  <Def id="ManaCell" name="Capacitor" description="Ancient vessel"/>
+  <Def id="WorryStone" name="Polished Stone" description="Ancient vessel"/>
+  <Def id="WindChimes" name="Wind Chime" description="Ancient vessel"/>
+  <Def id="CrownSeat" name="Rainbow mushroom stool" description="Rest on a soft mushroom cap."/>
+  <Def id="CrownHerb" name="Hanging dew garden" description="Dewdrops on the leaves ease poisoning."/>
+  <Def id="CrownBed" name="Petal hammock" description="Sleep among petals to heal faster."/>
+  <Def id="CrownLamp" name="Floating firefly lamp" description="Lights up the surroundings."/>
+  <Def id="CrownScope" name="Skywatch telescope" description="Chart distant lands. Higher floors offer a wider view."/>
+  <Def id="CrownNectar" name="Nectar cask" description="Ferment nuts or vegetables into a mana-restoring drink."/>
+  <Def id="CrownDummy" name="Bough dummy" description="Practice with a weapon or bare hands."/>
+  <Def id="CrownChime" name="Lily bell" description="Its clear tone grants a protective ward."/>
+  <Def id="CrownAging" name="Wind-curing rack" description="Hang meat or fish to cure it."/>
+  <Def id="CrownHearth" name="Stump hearth" description="Warms nearby creatures and provides a cooking fire."/>
+  <Def id="CrownGrill" name="Leaf grill" description="Grill ingredients over hot coals."/>
+  <Def id="CrownRation" name="Trail press" description="Press bread, nuts, vegetables or eggs into trail rations."/>
+  <Def id="CrownWell" name="Canopy well" description="Cool water puts out flames and eases heat stress."/>
+  <Def id="CrownKiln" name="Root-clay kiln" description="Turn wood into charcoal for campfires."/>
+  <Def id="CrownCoal" name="Kiln charcoal" description="Light a campfire."/>
+  <Def id="FlaskHealA" name="Red Thread Elixir"/>
+  <Def id="FlaskManaA" name="Blue Ribbon Elixir"/>
+  <Def id="FlaskAntidoteA" name="Fire Serpent Elixir"/>
+  <Def id="FlaskMealA" name="Golden Wheat Elixir"/>
+  <Def id="FlaskLampA" name="Beacon Keeper Elixir"/>
+  <Def id="FlaskAirA" name="Seven Seas Elixir"/>
+  <Def id="FlaskWardA" name="Portcullis Elixir"/>
+  <Def id="FlaskRepairA" name="Blacksmith Elixir"/>
+  <Def id="FlaskMapA" name="Weather Vane Elixir"/>
+  <Def id="FlaskRescueA" name="Battlefield Elixir"/>
+  <Def id="FlaskShelterA" name="Brazier Elixir"/>
+  <Def id="FlaskHealB" name="Thaw Elixir"/>
+  <Def id="FlaskManaB" name="Nebula Elixir"/>
+  <Def id="FlaskAntidoteB" name="Silver Asp Elixir"/>
+  <Def id="FlaskMealB" name="White Peach Elixir"/>
+  <Def id="FlaskLampB" name="Firefly Elixir"/>
+  <Def id="FlaskAirB" name="Mermaid Elixir"/>
+  <Def id="FlaskWardB" name="Chapel Elixir"/>
+  <Def id="FlaskRepairB" name="Silver Needle Elixir"/>
+  <Def id="FlaskMapB" name="Waymark Elixir"/>
+  <Def id="FlaskRescueB" name="Mercy Elixir"/>
+  <Def id="FlaskShelterB" name="Down Elixir"/>
+  <Def id="SatchelHealA" name="Medic Satchel"/>
+  <Def id="SatchelManaA" name="Spellblade Satchel"/>
+  <Def id="SatchelAntidoteA" name="Taster Satchel"/>
+  <Def id="SatchelMealA" name="Quartermaster Satchel"/>
+  <Def id="SatchelLampA" name="Night Watch Satchel"/>
+  <Def id="SatchelAirA" name="Diver Satchel"/>
+  <Def id="SatchelWardA" name="Guardian Satchel"/>
+  <Def id="SatchelRepairA" name="Armorer Satchel"/>
+  <Def id="SatchelMapA" name="Surveyor Satchel"/>
+  <Def id="SatchelRescueA" name="Rescuer Satchel"/>
+  <Def id="SatchelShelterA" name="Polar Explorer Satchel"/>
+  <Def id="SatchelHealB" name="Pilgrim Healer Satchel"/>
+  <Def id="SatchelManaB" name="Astrologer Satchel"/>
+  <Def id="SatchelAntidoteB" name="Herbalist Satchel"/>
+  <Def id="SatchelMealB" name="Cook Satchel"/>
+  <Def id="SatchelLampB" name="Lamplighter Satchel"/>
+  <Def id="SatchelAirB" name="Ship Surgeon Satchel"/>
+  <Def id="SatchelWardB" name="Priest Satchel"/>
+  <Def id="SatchelRepairB" name="Clockmaker Satchel"/>
+  <Def id="SatchelMapB" name="Cartographer Satchel"/>
+  <Def id="SatchelRescueB" name="Patron Satchel"/>
+  <Def id="SatchelShelterB" name="Tailor Satchel"/>
+  <Def id="ScrollrationsA" name="Waybread Scroll"/>
+  <Def id="ScrollbreadA" name="Hearth Bread Scroll"/>
+  <Def id="ScrollpearA" name="Pear Grove Scroll"/>
+  <Def id="ScrollfishA" name="Good Catch Scroll"/>
+  <Def id="ScrollporridgeA" name="Morning Porridge Scroll"/>
+  <Def id="ScrollstewA" name="Simmering Pot Scroll"/>
+  <Def id="ScrollmeatA" name="Hunter Scroll"/>
+  <Def id="ScrolltorchA" name="Torchbearer Scroll"/>
+  <Def id="ScrollmoonSaltA" name="Moon Salt Scroll"/>
+  <Def id="ScrollredCoralA" name="Coral Reef Scroll"/>
+  <Def id="ScrollamberA" name="Amber Light Scroll"/>
+  <Def id="ScrollringA" name="Ring Maker Scroll"/>
+  <Def id="ScrollhealingA" name="Medicine Cabinet Scroll"/>
+  <Def id="ScrollmanaA" name="Mana Vial Scroll"/>
+  <Def id="ScrollantidoteA" name="Antivenom Scroll"/>
+  <Def id="ScrolllightScrollA" name="Copied Flame Scroll"/>
+  <Def id="ScrollloreScrollA" name="Appraiser Scroll"/>
+  <Def id="ScrollrationsB" name="Midnight Snack Scroll"/>
+  <Def id="ScrollbreadB" name="Night Bakery Scroll"/>
+  <Def id="ScrollpearB" name="Moon Pear Scroll"/>
+  <Def id="ScrollfishB" name="Night Fishing Scroll"/>
+  <Def id="ScrollporridgeB" name="Late Porridge Scroll"/>
+  <Def id="ScrollstewB" name="Deep Kettle Scroll"/>
+  <Def id="ScrollmeatB" name="Smoked Meat Scroll"/>
+  <Def id="ScrolltorchB" name="Embers Scroll"/>
+  <Def id="EndlessJournal" name="Endless Travel Journal"/>
+  <Def id="GoldUrn" name="Alchemist's Urn"/>
+  <Def id="SunTorch" name="Everlasting Torch"/>
+  <Def id="MoonLantern" name="Everlasting Lantern"/>
+  <Def id="InfiniteWand" name="Wand of Infinity"/>
+  <Def id="PhoenixFeather" name="Phoenix Feather"/>
+  <Def id="GlassEye" name="Crystal Eye"/>
+  <Def id="WindFlute" name="Wind Flute"/>
+  <Def id="OakHorn" name="King's Horn"/>
+  <Def id="SilkFan" name="Fairy Fan"/>
+  <Def id="StarCompass" name="Star Compass"/>
+  <Def id="GemRod" name="Vein Seeker"/>
+  <Def id="TimeGlass" name="Hourglass of Borrowed Time"/>
+  <Def id="RainBell" name="Rain Bell"/>
+  <Def id="SeedPouch" name="Pouch of Spring"/>
+  <Def id="FrostCup" name="Moonfrost Chalice"/>
+  <Def id="SeaShell" name="Abyssal Conch"/>
+  <Def id="SaintCloth" name="Saint's Shroud"/>
+  <Def id="SerpentFang" name="White Serpent's Fang"/>
+  <Def id="SunMirror" name="Sun Mirror"/>
+  <Def id="LoomNeedle" name="Starweaver's Needle"/>
+  <Def id="BrassKey" name="Brass Key"/>
+  <Def id="DreamPillow" name="Dreamwalker's Pillow"/>
+  <Def id="GateDie" name="Gate Die"/>
+  <Def id="ThunderDrum" name="Thunder Drum"/>
+  <Def id="SacredSeal" name="Seal of Sanctuary"/>
+  <Def id="InkQuill" name="Quill of Memory"/>
+  <Def id="WolfMask" name="Wolf Mask"/>
+  <Def id="ArcBattery" name="Arcane Battery"/>
+  <Def id="HearthStone" name="Hearthstone"/>
+  <Def id="LifeChime" name="Chime of Life"/>
+  <Def id="WinterChest" name="Coffer of Still Winter" ancientOrigin="While crossing the winter sea, the shipwright {name} sealed the cold of drifting ice inside a cedar chest to keep fruit from home fresh until landfall." siteOrigin="{name}, a keeper of the granaries of {nation}, remembered a summer of famine and built a chest lined with ice that never melted." fallOrigin="On the night {nation} fell, {name}, a cook from {town}, bound the cold of the icehouse to a small chest to save the remaining food."/>
+  <Def id="Sword" name="Sword"/>
+  <Def id="Longsword" name="Longsword"/>
+  <Def id="Greatsword" name="Greatsword"/>
+  <Def id="Katana" name="Katana"/>
+  <Def id="Dagger" name="Dagger"/>
+  <Def id="Scimitar" name="Scimitar"/>
+  <Def id="Kukri" name="Kukri"/>
+  <Def id="Cutlass" name="Cutlass"/>
+  <Def id="KitchenKnife" name="Kitchen knife"/>
+  <Def id="Staff" name="Staff"/>
+  <Def id="Mace" name="Mace"/>
+  <Def id="Hammer" name="Hammer"/>
+  <Def id="GreatHammer" name="Maul"/>
+  <Def id="Spear" name="Spear"/>
+  <Def id="Halberd" name="Halberd"/>
+  <Def id="Naginata" name="Naginata"/>
+  <Def id="Lance" name="Lance"/>
+  <Def id="Bow" name="Bow"/>
+  <Def id="Shortbow" name="Shortbow"/>
+  <Def id="Longbow" name="Longbow"/>
+  <Def id="Crossbow" name="Crossbow"/>
+  <Def id="Anvil" name="Anvil"/>
+  <Def id="Lathe" name="Woodworking bench"/>
+  <Def id="Sewing" name="Sewing table"/>
+  <Def id="Lab" name="Alchemy bench"/>
+  <Def id="Desk" name="Scribe's desk"/>
 </Language>

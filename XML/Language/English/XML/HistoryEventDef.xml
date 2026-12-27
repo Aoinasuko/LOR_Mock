@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="RelicOriginGoldUrn01" origin="The ancient potter {name} mixed gold dust into the clay. The first coin was a loose brick from the kiln."/>
+  <Def id="RelicOriginGoldUrn02" origin="In the famine, {name} turned the palace silver into coins to buy back the wheat."/>
+  <Def id="RelicOriginGoldUrn03" origin="A ledger vanished from the shop of {name} the money changer. A coin in the urn bore the crest of its cover."/>
+  <Def id="RelicOriginGoldUrn04" origin="The pirate {name} gave this urn to a crew forever fighting over the spoils."/>
+  <Def id="RelicOriginGoldUrn05" origin="Fearing revolt, the ancient king {name} fed every sword in the armory to this urn."/>
+  <Def id="RelicOriginGoldUrn06" origin="“Keep my ashes out of the urn,” wrote {name} the alchemist. The apprentices knew why."/>
+  <Def id="RelicOriginGoldUrn07" origin="Whenever the pilgrim {name} ran short of coin, a pair of worn shoes went into the urn."/>
+  <Def id="RelicOriginGoldUrn08" origin="By morning the copper patch {name} the tinker had fitted inside lay loose as a gold coin."/>
+  <Def id="RelicOriginGoldUrn09" origin="The weaver {name} saved the gold from every scrap of cloth and eventually bought the whole cloth market."/>
+  <Def id="RelicOriginGoldUrn10" origin="The gravedigger {name} found thirty-two gold coins in this urn, each bearing the shape of an ancient tooth."/>
+  <Def id="RelicOriginSunTorch01" origin="The ancient runner {name} carried this sacred flame. The stadium is forest again, but the flame burns on."/>
+  <Def id="RelicOriginSunTorch02" origin="The smith {name} is said to have held this torch up to a yawning dragon."/>
+  <Def id="RelicOriginSunTorch03" origin="For generations the family of {name} lit each bride’s hearth from this torch."/>
+  <Def id="RelicOriginSunTorch04" origin="Lost in the snow, {name} begged the sun for mercy. The dawn took root in a branch."/>
+  <Def id="RelicOriginSunTorch05" origin="Inside the royal tomb {name} saw a guard still holding this flame after a thousand years."/>
+  <Def id="RelicOriginSunTorch06" origin="A red glow dancing on the lake bed led {name} to this torch in a drowned temple."/>
+  <Def id="RelicOriginSunTorch07" origin="At the fire festival {name} lit a wick spun from a comet’s tail. The festival has never ended."/>
+  <Def id="RelicOriginSunTorch08" origin="The miner {name} held this through seven days under a cave-in. The handle bears no scorch marks."/>
+  <Def id="RelicOriginSunTorch09" origin="The keeper {name} asked a spirit for one night of rest. The spirit still tends the fire."/>
+  <Def id="RelicOriginSunTorch10" origin="To guide a lover swimming the strait, {name} planted a sun that never sets on the headland."/>
+  <Def id="RelicOriginMoonLantern01" origin="The ancient lighthouse keeper {name} laid a full moon over the flame. The oil can has long since rusted."/>
+  <Def id="RelicOriginMoonLantern02" origin="Left behind by {name} on night watch, this lamp lit the road long after the gate crumbled."/>
+  <Def id="RelicOriginMoonLantern03" origin="The glassblower {name} blew solstice moonlight into the panes. Even on cloudy nights they shine silver."/>
+  <Def id="RelicOriginMoonLantern04" origin="A firefly guided a lost child named {name} home and left this light as a parting gift."/>
+  <Def id="RelicOriginMoonLantern05" origin="{name} borrowed a lamp from the moon hare for one night. On the moon it is still that night."/>
+  <Def id="RelicOriginMoonLantern06" origin="The ancient scribe {name} copied star charts by this lamp. Stars appeared on the ceiling each night."/>
+  <Def id="RelicOriginMoonLantern07" origin="Those seeking the wreck of {name} followed a light that bobbed like a walker beneath the waves."/>
+  <Def id="RelicOriginMoonLantern08" origin="The courier {name} crossed the polar night with this lamp. Every village on the route is carved into its handle."/>
+  <Def id="RelicOriginMoonLantern09" origin="During an eclipse {name} opened an empty lantern and the missing moon fled inside."/>
+  <Def id="RelicOriginMoonLantern10" origin="When the puppet show was over, {name} packed away the screen but left the audience the light."/>
+  <Def id="RelicOriginInfiniteWand01" origin="The ancient sage {name} learned just one spell in a lifetime and carved every last detail into this wand."/>
+  <Def id="RelicOriginInfiniteWand02" origin="The last incantation of {name} the mage echoes endlessly inside the wand."/>
+  <Def id="RelicOriginInfiniteWand03" origin="{name} caught a single letter falling from heaven and sealed it in the tip. It still radiates power."/>
+  <Def id="RelicOriginInfiniteWand04" origin="A hundred mages drew lots around this wand. The great spell of {name} won."/>
+  <Def id="RelicOriginInfiniteWand05" origin="The wand maker {name} joined the end of a spell to its beginning in a ring inside the gem."/>
+  <Def id="RelicOriginInfiniteWand06" origin="The ancient examiner {name} promised to pass anyone who exhausted this wand. Nobody graduated."/>
+  <Def id="RelicOriginInfiniteWand07" origin="Expelled from the academy, {name} hid a lifetime of research in one wand before the confiscation."/>
+  <Def id="RelicOriginInfiniteWand08" origin="A captive artisan put the long incantation of the sorcerer king {name} within a flick of the wrist."/>
+  <Def id="RelicOriginInfiniteWand09" origin="{name} dipped a branch into a bottomless spring of mana. It remembers only the first spell it touched."/>
+  <Def id="RelicOriginInfiniteWand10" origin="When {name} died in the tower, every book went blank and one spell took up residence in this wand."/>
+  <Def id="RelicOriginPhoenixFeather01" origin="The one-armed archer {name} spared a phoenix. At dawn the archer picked up this feather with both hands."/>
+  <Def id="RelicOriginPhoenixFeather02" origin="When {name} the ancient physician sifted phoenix ashes, a single feather sprouted."/>
+  <Def id="RelicOriginPhoenixFeather03" origin="A hatchling rescued by {name} gave this feather in thanks. It restored a lost finger down to a scar on the nail."/>
+  <Def id="RelicOriginPhoenixFeather04" origin="The wooden leg of {name} the carver sprouted leaves. Inside was a lining of phoenix down."/>
+  <Def id="RelicOriginPhoenixFeather05" origin="Each time the bladesmith {name} lost a finger, the firebird nesting in the forge shed a feather."/>
+  <Def id="RelicOriginPhoenixFeather06" origin="After regaining a foot with this feather, {name} danced the first dance of the phoenix."/>
+  <Def id="RelicOriginPhoenixFeather07" origin="After escaping the scaffold, {name} heard wings beating all the while a severed ear grew back."/>
+  <Def id="RelicOriginPhoenixFeather08" origin="The goldsmith {name} fashioned golden wings for a maimed phoenix and received a living hand in return."/>
+  <Def id="RelicOriginPhoenixFeather09" origin="{name} found this feather on an old battlefield beside a heap of abandoned prosthetic arms."/>
+  <Def id="RelicOriginPhoenixFeather10" origin="The healer {name} used this quill to document regrowth. Even the words grew back when erased."/>
+  <Def id="RelicOriginGlassEye01" origin="The ancient scout {name} fitted crystal in an empty socket and saw the warmth of soldiers hidden in the snow."/>
+  <Def id="RelicOriginGlassEye02" origin="The glassworker {name} trapped the hottest color of the furnace in this eye. It still paints heat in colors."/>
+  <Def id="RelicOriginGlassEye03" origin="The innkeeper {name} set a place even for invisible guests. One eye was said to be crystal."/>
+  <Def id="RelicOriginGlassEye04" origin="Deep in a glacier the hunter {name} polished this eye to foil the vanishing trick of the snow fox."/>
+  <Def id="RelicOriginGlassEye05" origin="When the ancient judge {name} pointed at the empty witness stand, the hidden sorcerer surrendered."/>
+  <Def id="RelicOriginGlassEye06" origin="The smith {name} watched steel cool through this eye. One night a human glow appeared in the corner."/>
+  <Def id="RelicOriginGlassEye07" origin="Only {name} could paint the unseen monarch. The court painter left this eye in a paint box."/>
+  <Def id="RelicOriginGlassEye08" origin="A crystal dragon lent this eye to a blind friend named {name}. The dragon waits with one eye closed."/>
+  <Def id="RelicOriginGlassEye09" origin="With this eye {name} won a wager by counting the fairies hiding in the steam."/>
+  <Def id="RelicOriginGlassEye10" origin="When the gatekeeper {name} died, thieves who could vanish were the first to come for this eye."/>
+  <Def id="RelicOriginWindFlute01" origin="The piper {name} taught the tailwind the finger holes. Now the wind starts the tune first."/>
+  <Def id="RelicOriginWindFlute02" origin="The herald {name} played this flute and brought news of peace ahead of the messenger arrow."/>
+  <Def id="RelicOriginWindFlute03" origin="The shepherd {name} won this racing a child of the wind. The sheep never caught up again."/>
+  <Def id="RelicOriginWindFlute04" origin="{name} carved this from a storm-broken mast. It catches the wind even on land."/>
+  <Def id="RelicOriginWindFlute05" origin="While the wandering minstrel {name} played a single tune, the procession crossed three borders."/>
+  <Def id="RelicOriginWindFlute06" origin="{name} spent the horse money on this flute and was barred from the races the next day."/>
+  <Def id="RelicOriginWindFlute07" origin="The spirit {name} blew the first spring wind through a reed to hurry winter along."/>
+  <Def id="RelicOriginWindFlute08" origin="The tracks of {name} fleeing an avalanche double in stride where the flute began to play."/>
+  <Def id="RelicOriginWindFlute09" origin="When the ancient dancer {name} kept time on this flute, feet outpaced their shadows."/>
+  <Def id="RelicOriginWindFlute10" origin="The thief {name} sold the secret of a swift escape. The guard who paid received this flute."/>
+  <Def id="RelicOriginOakHorn01" origin="When the defeated king {name} sounded one last call, the scattered banners rallied on the hill."/>
+  <Def id="RelicOriginOakHorn02" origin="Lost in fog and parted from companions, {name} received this oak horn from the forest king."/>
+  <Def id="RelicOriginOakHorn03" origin="After each storm the fleet of {name} followed the horn home to port."/>
+  <Def id="RelicOriginOakHorn04" origin="The ancient princess {name} called seven brothers scattered across the realm to dinner with this horn."/>
+  <Def id="RelicOriginOakHorn05" origin="The hound keeper {name} took this on a royal hunt. Every dog and every attendant came back."/>
+  <Def id="RelicOriginOakHorn06" origin="To summon companions in the maze, {name} threaded a sound through the passages in place of twine."/>
+  <Def id="RelicOriginOakHorn07" origin="At the king’s funeral {name} blew this horn and the old guard mustered with the step of youth."/>
+  <Def id="RelicOriginOakHorn08" origin="{name} carved the names of comrades around the rim. Each parting added another name."/>
+  <Def id="RelicOriginOakHorn09" origin="Beneath the great oak, {name} and friends swore always to answer three calls of the horn."/>
+  <Def id="RelicOriginOakHorn10" origin="Just before the watchtower fell, {name} gathered the entire company on the far bank with this horn."/>
+  <Def id="RelicOriginSilkFan01" origin="The fairy {name} held a ball where another guest vanished with each flick of the fan."/>
+  <Def id="RelicOriginSilkFan02" origin="The spy {name} left this in the royal bedchamber. Nobody saw the spy enter."/>
+  <Def id="RelicOriginSilkFan03" origin="The weaver {name} wove in the instant when morning mist dissolves."/>
+  <Def id="RelicOriginSilkFan04" origin="Whenever the shy singer {name} took the stage, only a voice remained."/>
+  <Def id="RelicOriginSilkFan05" origin="{name} meant to hide a blush. Even the gown vanished from the mirror."/>
+  <Def id="RelicOriginSilkFan06" origin="{name} found this chasing butterflies. Even the flowers downwind were said to vanish."/>
+  <Def id="RelicOriginSilkFan07" origin="The fairies banned just one thing from the hide-and-seek games of {name}. This fan."/>
+  <Def id="RelicOriginSilkFan08" origin="On the walks of the reclusive queen {name}, only the rustle of a fan betrayed her presence."/>
+  <Def id="RelicOriginSilkFan09" origin="{name} tried to paint a fairy waving this fan. The finished painting was a landscape."/>
+  <Def id="RelicOriginSilkFan10" origin="{name} found it backstage. The curtain rose to footsteps on an empty stage."/>
+  <Def id="RelicOriginStarCompass01" origin="The captain {name} traced the shores into this compass one night when stars covered the sea."/>
+  <Def id="RelicOriginStarCompass02" origin="The mapmaker {name} asked the pole star for directions. Its reply appeared beneath the needle."/>
+  <Def id="RelicOriginStarCompass03" origin="This compass saved {name} in the desert by showing even the roads buried in sand."/>
+  <Def id="RelicOriginStarCompass04" origin="{name} fashioned the needle from a meteorite. It remembers looking down upon the world."/>
+  <Def id="RelicOriginStarCompass05" origin="The stars gave {name} this little world for returning a lost star to the sky."/>
+  <Def id="RelicOriginStarCompass06" origin="The surveyor {name} left this behind. Islands appeared overnight on a blank chart."/>
+  <Def id="RelicOriginStarCompass07" origin="Forbidden to travel, Prince {name} spun this needle in the tower to learn what lay beyond the border."/>
+  <Def id="RelicOriginStarCompass08" origin="{name} untied this from a migrating bird. It knew the way well enough to return the next year."/>
+  <Def id="RelicOriginStarCompass09" origin="The expedition of {name} reached the end of the white sea and proved the compass chart true."/>
+  <Def id="RelicOriginStarCompass10" origin="The dial of {name} the stargazer traced the rivers of earth alongside the Milky Way."/>
+  <Def id="RelicOriginGemRod01" origin="The miner {name} hung a wedding ring on a thread. It swung toward a vein of gold."/>
+  <Def id="RelicOriginGemRod02" origin="Looking for a lost silver coin, {name} found a silver mine instead."/>
+  <Def id="RelicOriginGemRod03" origin="A whisker from the dragon {name} draws this pendulum toward rock that harbors gems."/>
+  <Def id="RelicOriginGemRod04" origin="The mason {name} swung this over every paving stone. No gems remain in the road."/>
+  <Def id="RelicOriginGemRod05" origin="The foreman of {name} served meat to the miners only on days the pendulum swung."/>
+  <Def id="RelicOriginGemRod06" origin="The smith {name} made this to find iron. Its strongest pull was beneath the family forge."/>
+  <Def id="RelicOriginGemRod07" origin="The mining magnate {name} adorned its weight with gems received as tribute."/>
+  <Def id="RelicOriginGemRod08" origin="{name} fished this out of an underground lake. Even ashore the line pulled toward the cliff."/>
+  <Def id="RelicOriginGemRod09" origin="The goldsmith {name} gave this to a daughter so she could find a gold vein for her dowry."/>
+  <Def id="RelicOriginGemRod10" origin="The last wall {name} pointed to concealed a seam of the same blue stone as the pendulum."/>
+  <Def id="RelicOriginTimeGlass01" origin="The chronically late wizard {name} devised a way to borrow a little of tomorrow morning."/>
+  <Def id="RelicOriginTimeGlass02" origin="{name} turned the glass before a duel. It was over in the blink of an eye."/>
+  <Def id="RelicOriginTimeGlass03" origin="In the workshop of {name}, the other clocks fell behind only while this sand ran."/>
+  <Def id="RelicOriginTimeGlass04" origin="The midwife {name} borrowed moment after moment until a newborn took a breath."/>
+  <Def id="RelicOriginTimeGlass05" origin="To paint the setting sun, {name} saved spare minutes from noon in this glass."/>
+  <Def id="RelicOriginTimeGlass06" origin="This was the advance {name} received in a bargain with Death. Each grain bears a tiny number."/>
+  <Def id="RelicOriginTimeGlass07" origin="The orchestra of {name} played only the final bar to the beat of this hourglass."/>
+  <Def id="RelicOriginTimeGlass08" origin="When the gates shut at dawn, {name} used these sands to slip the last refugees through."/>
+  <Def id="RelicOriginTimeGlass09" origin="The scholar {name} borrowed time once spent asleep to finish a book."/>
+  <Def id="RelicOriginTimeGlass10" origin="The sand spirit {name} gathered the time travelers lost wandering off the road."/>
+  <Def id="RelicOriginRainBell01" origin="As fire reached the belfry, only the little bell rung by {name} called down rain."/>
+  <Def id="RelicOriginRainBell02" origin="The rainmaker {name} coated the first raindrop in silver and hung it inside this bell."/>
+  <Def id="RelicOriginRainBell03" origin="The spring spirit {name} saved from a forest fire swore to come at a single chime."/>
+  <Def id="RelicOriginRainBell04" origin="The firefighter {name} wore this bell at the hip. Running alone drenched the road."/>
+  <Def id="RelicOriginRainBell05" origin="In a drought {name} cast this down a dry well. The sound of rain rose from below."/>
+  <Def id="RelicOriginRainBell06" origin="{name} left this bell in a village that feared dragon fire. The scorch marks stop around it."/>
+  <Def id="RelicOriginRainBell07" origin="This bell fell from the collar of the water dragon {name}. A drop always hangs from the clapper."/>
+  <Def id="RelicOriginRainBell08" origin="The pyrotechnician {name} gave it to an apprentice. Not one firework went up that first night."/>
+  <Def id="RelicOriginRainBell09" origin="The priestess {name} rang it as the shrine burned. It was found in wet ashes."/>
+  <Def id="RelicOriginRainBell10" origin="The cloud herder {name} called the flock with this bell. The heaviest rainclouds came first."/>
+  <Def id="RelicOriginSeedPouch01" origin="Buried in winter, the gardener {name} had the only grave to bloom overnight."/>
+  <Def id="RelicOriginSeedPouch02" origin="The farmer {name} stitched the first day of spring into the bottom of the pouch."/>
+  <Def id="RelicOriginSeedPouch03" origin="The seed pouch {name} recovered from a bird held a whole southern growing season."/>
+  <Def id="RelicOriginSeedPouch04" origin="When {name} shook this pouch in a starving village, the wheat grew taller than the villagers."/>
+  <Def id="RelicOriginSeedPouch05" origin="The woodland spirit {name} tucked the growth rings of a felled forest into this pouch."/>
+  <Def id="RelicOriginSeedPouch06" origin="{name} sowed seeds before a nap and woke in time to dine in their shade."/>
+  <Def id="RelicOriginSeedPouch07" origin="The herbalist {name} told only a daughter why the garden grew back as soon as it was picked."/>
+  <Def id="RelicOriginSeedPouch08" origin="{name} borrowed this fairy pouch for one night to cover the ruined walls in ivy."/>
+  <Def id="RelicOriginSeedPouch09" origin="The hundred flowers {name} raised for a wedding had only two leaves each that morning."/>
+  <Def id="RelicOriginSeedPouch10" origin="The miller {name} hung this pouch on a sail. With every turn the grain grew taller."/>
+  <Def id="RelicOriginFrostCup01" origin="Out of mana, {name} drew water from a moonlit lake. The water and cup froze as one."/>
+  <Def id="RelicOriginFrostCup02" origin="The court mage {name} drank from this between great rites. White frost rims the lip."/>
+  <Def id="RelicOriginFrostCup03" origin="Carving moon ice, {name} recovered the mana of the final cut in one sip."/>
+  <Def id="RelicOriginFrostCup04" origin="The snow queen {name} passed this cup among the mages who lit the palace."/>
+  <Def id="RelicOriginFrostCup05" origin="Crossing the desert, {name} renewed the nightly wards on the chill of this cup alone."/>
+  <Def id="RelicOriginFrostCup06" origin="The shard of ice {name} found during an eclipse gathered drops of clear dew at the sound of spells."/>
+  <Def id="RelicOriginFrostCup07" origin="The master of {name} kept this cup on the shelf until the apprentice had spent every spell."/>
+  <Def id="RelicOriginFrostCup08" origin="{name} was disqualified from the magic games for drinking water from this cup at halftime."/>
+  <Def id="RelicOriginFrostCup09" origin="{name} found this in a glacial temple. The base reads, “For the rest of your prayer.”"/>
+  <Def id="RelicOriginFrostCup10" origin="The mage {name} kept this cup at the bedside to fuel spells even in dreams."/>
+  <Def id="RelicOriginSeaShell01" origin="Before each dive the pearl fisher {name} blew a breath of sky into this shell."/>
+  <Def id="RelicOriginSeaShell02" origin="The mermaid {name} sent this shell to a friend on land with an invitation to an undersea wedding."/>
+  <Def id="RelicOriginSeaShell03" origin="Shipwrecked, {name} held this to an ear. Fresh air came out in place of the sound of waves."/>
+  <Def id="RelicOriginSeaShell04" origin="{name} discovered this in a sea cave. A little storm rumbles deep in the spiral."/>
+  <Def id="RelicOriginSeaShell05" origin="The shipwright {name} kept this shell between the teeth while repairing the hull underwater."/>
+  <Def id="RelicOriginSeaShell06" origin="At a diving contest {name} stayed under until after sunset. The judges went home first."/>
+  <Def id="RelicOriginSeaShell07" origin="This bears the seal of {name}, courier of the sunken city. The last delivery was to a coral tower."/>
+  <Def id="RelicOriginSeaShell08" origin="After escaping a flooded cell, {name} sought whoever had slipped this shell through the bars."/>
+  <Def id="RelicOriginSeaShell09" origin="One bubble breathed by the sleeping sea dragon {name} is trapped inside."/>
+  <Def id="RelicOriginSeaShell10" origin="The fisher {name} sang shanties through this shell while mending nets underwater."/>
+  <Def id="RelicOriginSaintCloth01" origin="Saint {name} tore off a sleeve on the battlefield. Even after the last soldier stopped bleeding it was white."/>
+  <Def id="RelicOriginSaintCloth02" origin="The weaver {name} taught the threads to draw together around a bleeding wound."/>
+  <Def id="RelicOriginSaintCloth03" origin="This cloth saved the barber {name} after a close shave with the king’s throat."/>
+  <Def id="RelicOriginSaintCloth04" origin="{name} pressed this cloth to the enemy general’s wound. The bleeding and the war ended together."/>
+  <Def id="RelicOriginSaintCloth05" origin="Saint {name} wrapped a pricked finger in this cloth. Even the blood on the thorn vanished."/>
+  <Def id="RelicOriginSaintCloth06" origin="The dueling ground physician {name} tied a knot in the hem each time it stopped bleeding."/>
+  <Def id="RelicOriginSaintCloth07" origin="The pilgrim {name} bound a wolf’s wounded leg. At dawn the wolf brought the cloth back washed."/>
+  <Def id="RelicOriginSaintCloth08" origin="The penitent executioner {name} wove a thread for every drop of blood once spilled."/>
+  <Def id="RelicOriginSaintCloth09" origin="Besieging the cathedral, {name} raised this as a white flag and the cut on the hand closed."/>
+  <Def id="RelicOriginSaintCloth10" origin="The mother of {name} prayed whenever the bandage turned red. On the seventh night it learned to stop blood."/>
+  <Def id="RelicOriginSerpentFang01" origin="The royal taster {name} kept this fang beside the chopsticks at every breakfast."/>
+  <Def id="RelicOriginSerpentFang02" origin="Freed from a trap by {name}, the white snake gave a fang that drew out its own poison."/>
+  <Def id="RelicOriginSerpentFang03" origin="Grinding herbs, the apothecary {name} realized the cure was the fang used as a pestle."/>
+  <Def id="RelicOriginSerpentFang04" origin="The poisoner {name} had a change of heart and slipped a white fang into the cup."/>
+  <Def id="RelicOriginSerpentFang05" origin="On the day of the first bite, the snake charmer {name} found this fang and lived to a ripe old age."/>
+  <Def id="RelicOriginSerpentFang06" origin="As {name} crossed the venom marsh, only the root of this fang turned black."/>
+  <Def id="RelicOriginSerpentFang07" origin="The white serpent king {name} dropped a fang in a poisoned river. By dawn the fish were back."/>
+  <Def id="RelicOriginSerpentFang08" origin="The mushroom hunter {name} carried this fang at the belt. It bears the marks of many bitter bites."/>
+  <Def id="RelicOriginSerpentFang09" origin="Struck by a poisoned arrow, {name} dreamed of a white snake and woke with this fang in the wound."/>
+  <Def id="RelicOriginSerpentFang10" origin="The cook {name} served a fabled poisonous fish only to guests carrying this fang."/>
+  <Def id="RelicOriginSunMirror01" origin="When {name} reflected dawn into the stone eyes of a beloved, a single tear fell."/>
+  <Def id="RelicOriginSunMirror02" origin="The sculptor {name} used this mirror to tell petrified people from statues made by hand."/>
+  <Def id="RelicOriginSunMirror03" origin="The sun priest {name} carried its light from door to door in a petrified village."/>
+  <Def id="RelicOriginSunMirror04" origin="After slaying the snake woman, {name} showed the mirror to every garden statue before leaving."/>
+  <Def id="RelicOriginSunMirror05" origin="Polished in molten rock by {name}, the mirror shows each figure as it was before turning to stone."/>
+  <Def id="RelicOriginSunMirror06" origin="This mirror freed Queen {name} from a stone coffin. The lid bears handprints on the inside."/>
+  <Def id="RelicOriginSunMirror07" origin="As stone crept up the legs of {name}, this mirror caught the last ray of sunset and turned it downward."/>
+  <Def id="RelicOriginSunMirror08" origin="Banned from the quarry of {name} after nine miners emerged from the rock at once."/>
+  <Def id="RelicOriginSunMirror09" origin="The traveler {name} cast dawn on a stone bird. It flew away, leaving a silver feather."/>
+  <Def id="RelicOriginSunMirror10" origin="At the spring festival in the capital of {name}, this mirror freed the stone soldiers for a visit home."/>
+  <Def id="RelicOriginLoomNeedle01" origin="The star stitcher {name} dropped this needle to earth. It slips through tears in iron."/>
+  <Def id="RelicOriginLoomNeedle02" origin="The army tailor {name} mended a hundred coats of mail in a night."/>
+  <Def id="RelicOriginLoomNeedle03" origin="A seam like a constellation crosses the once broken blade of {name}."/>
+  <Def id="RelicOriginLoomNeedle04" origin="After mending the sky, {name} used the leftover stardust to patch a traveler’s armor."/>
+  <Def id="RelicOriginLoomNeedle05" origin="The seamstress {name} inherited a forge and earned a master’s name without lifting a hammer."/>
+  <Def id="RelicOriginLoomNeedle06" origin="Sailor {name} found this needle patching a sail. It could even sew up a cracked anchor."/>
+  <Def id="RelicOriginLoomNeedle07" origin="Every blow to the shield of the knight {name} added a new embroidered star."/>
+  <Def id="RelicOriginLoomNeedle08" origin="When {name} came home from war, grandmother darned the helmet along with the socks."/>
+  <Def id="RelicOriginLoomNeedle09" origin="The weaving god {name} left a clumsy apprentice a needle that could mend any mistake."/>
+  <Def id="RelicOriginLoomNeedle10" origin="{name} found it during a meteor shower. Through the eye the blade already looked whole."/>
+  <Def id="RelicOriginBrassKey01" origin="On retiring, the trap maker {name} made a key to put every old contraption to sleep."/>
+  <Def id="RelicOriginBrassKey02" origin="The thief {name} eased the springs with this key before any chest could fire an arrow."/>
+  <Def id="RelicOriginBrassKey03" origin="{name} returned from a royal tomb with a key that fit even flagstones with no keyhole."/>
+  <Def id="RelicOriginBrassKey04" origin="Before taking over the family workshop, {name} disarmed the entrance traps with this key alone."/>
+  <Def id="RelicOriginBrassKey05" origin="The clockmaker {name} cut the teeth backward and a trap about to spring wound itself down."/>
+  <Def id="RelicOriginBrassKey06" origin="The jester {name} drew this key from under the throne. Only the assassin failed to laugh."/>
+  <Def id="RelicOriginBrassKey07" origin="Each morning {name} used this key to secure the pits before sweeping the labyrinth."/>
+  <Def id="RelicOriginBrassKey08" origin="Forsaking the treasure, {name} used this key to disarm the traps for a younger brother following behind."/>
+  <Def id="RelicOriginBrassKey09" origin="After a crossbow trap took an eye, {name} made this key to silence that sound forever."/>
+  <Def id="RelicOriginBrassKey10" origin="The lid of the chest left by {name} read, “Use on the floor before opening.”"/>
+  <Def id="RelicOriginDreamPillow01" origin="The cook {name} held feasts even in dreams. Every guest woke full."/>
+  <Def id="RelicOriginDreamPillow02" origin="The starving traveler {name} stuffed this pillow with straw. In dreams it became fresh bread."/>
+  <Def id="RelicOriginDreamPillow03" origin="The innkeeper {name} charged for supper only in the room with this pillow."/>
+  <Def id="RelicOriginDreamPillow04" origin="On campaign {name} dreamed of the family table and woke with crumbs on the lips."/>
+  <Def id="RelicOriginDreamPillow05" origin="The fairy {name} stitched a hundred nut scents into the pillow. It smells sweet on hungry nights."/>
+  <Def id="RelicOriginDreamPillow06" origin="This pillow was the only provision {name} sold a caravan crossing the desert."/>
+  <Def id="RelicOriginDreamPillow07" origin="The monk {name} grew plump even while fasting. The master confiscated this pillow."/>
+  <Def id="RelicOriginDreamPillow08" origin="{name} found it in a hibernating bear’s den. The dream menu was always salmon."/>
+  <Def id="RelicOriginDreamPillow09" origin="Prince {name} pushed aside golden dishes for a simple bowl of porridge in dreams."/>
+  <Def id="RelicOriginDreamPillow10" origin="The confectioner {name} was so full after every nap that an apprentice unpicked the pillow to investigate."/>
+  <Def id="RelicOriginGateDie01" origin="With one last roll, the gambler {name} landed outside the prison."/>
+  <Def id="RelicOriginGateDie02" origin="The lone guard {name} watched six gates. Each face bears a gate’s crest."/>
+  <Def id="RelicOriginGateDie03" origin="{name} cast this die from melted hinges. Every roll opens an invisible door."/>
+  <Def id="RelicOriginGateDie04" origin="The magician {name} excelled at disappearing acts. Choosing the return spot was another matter."/>
+  <Def id="RelicOriginGateDie05" origin="The architect {name} carried this die in case the way out of the labyrinth slipped from memory."/>
+  <Def id="RelicOriginGateDie06" origin="When King {name} rolled the die, only a crown remained on the throne."/>
+  <Def id="RelicOriginGateDie07" origin="Cornered on the bridge, {name} rolled the die. Footprints already marked the far bank."/>
+  <Def id="RelicOriginGateDie08" origin="The traveler {name} let dice choose the destination. Eventually even walking became unnecessary."/>
+  <Def id="RelicOriginGateDie09" origin="{name} folded a travel circle into six pieces and sealed one in each face."/>
+  <Def id="RelicOriginGateDie10" origin="{name} found it in a room with no entrance. Only the sound of rolling dice crossed the floor."/>
+  <Def id="RelicOriginThunderDrum01" origin="The thunder god {name} beat this drum to start the evening storms."/>
+  <Def id="RelicOriginThunderDrum02" origin="When the bandmaster {name} beat the signal, lightning struck the enemy spears."/>
+  <Def id="RelicOriginThunderDrum03" origin="On a stormy night {name} stitched the drumhead with hair shed by a thunder beast."/>
+  <Def id="RelicOriginThunderDrum04" origin="With one beat {name} lit every lightning rod in the village."/>
+  <Def id="RelicOriginThunderDrum05" origin="{name} meant to trap an echo in the drum. Thunder got in instead."/>
+  <Def id="RelicOriginThunderDrum06" origin="In a besieged castle {name} beat the drum. Lightning fell from a clear sky."/>
+  <Def id="RelicOriginThunderDrum07" origin="{name} stole this from a dragon’s bed. One tap sent sparks leaping across the scales."/>
+  <Def id="RelicOriginThunderDrum08" origin="Captain {name} waited for pirates to crowd the rail before bringing down the drumstick."/>
+  <Def id="RelicOriginThunderDrum09" origin="Chasing a storm cloud, {name} heard the same thunder in pursuit from inside the drum."/>
+  <Def id="RelicOriginThunderDrum10" origin="The smith {name} reforged a bell split by lightning into a drum shell that calls lightning back."/>
+  <Def id="RelicOriginSacredSeal01" origin="The priest {name} shrank the last sanctuary into a seal small enough for one palm."/>
+  <Def id="RelicOriginSacredSeal02" origin="With this seal {name} stamped the protection of the village chapel onto a child’s shield before battle."/>
+  <Def id="RelicOriginSacredSeal03" origin="On the night the sanctuary fell, {name} cut the crest from the door and carried it away."/>
+  <Def id="RelicOriginSacredSeal04" origin="Shielded by this seal, the warrior monk {name} carried the wounded through a rain of arrows."/>
+  <Def id="RelicOriginSacredSeal05" origin="{name} cast this seal by pouring silver into the footprint of a guardian beast."/>
+  <Def id="RelicOriginSacredSeal06" origin="The traveling merchant {name} sold prayers on the road and kept the last one in this seal."/>
+  <Def id="RelicOriginSacredSeal07" origin="With no kingdom left to guard, the knight {name} turned the royal seal into a traveler’s ward."/>
+  <Def id="RelicOriginSacredSeal08" origin="Instead of castle walls, the family of {name} passed down this seal."/>
+  <Def id="RelicOriginSacredSeal09" origin="When the abbey bell cracked, {name} sealed its fading note here to keep the ward alive."/>
+  <Def id="RelicOriginSacredSeal10" origin="Bound to the temple, its guardian {name} gave pilgrims a sanctuary to carry."/>
+  <Def id="RelicOriginInkQuill01" origin="The quill of {name} the appraiser wrote down the true nature of a thing before its price."/>
+  <Def id="RelicOriginInkQuill02" origin="The forger {name} made this pen to recognize old counterfeits from the workshop."/>
+  <Def id="RelicOriginInkQuill03" origin="The forgetful clerk {name} bought a pen that now remembers more than its owner."/>
+  <Def id="RelicOriginInkQuill04" origin="At the auction of {name} this quill moved by itself and wrote a king’s name beside an unsigned blade."/>
+  <Def id="RelicOriginInkQuill05" origin="On the day the mage {name} lost every bottle label, a pet raven shed this feather."/>
+  <Def id="RelicOriginInkQuill06" origin="Cataloging a ruin, {name} enchanted this pen to let objects tell their own names."/>
+  <Def id="RelicOriginInkQuill07" origin="When the collector {name} ran this quill over a blank scroll, a hidden spell emerged."/>
+  <Def id="RelicOriginInkQuill08" origin="Asked by {name} the pawnbroker about stolen goods, the quill even recorded the seller’s lies."/>
+  <Def id="RelicOriginInkQuill09" origin="The pen left to {name} by a teacher bled red ink at every mistaken appraisal."/>
+  <Def id="RelicOriginInkQuill10" origin="{name} caught a bird that ate names and set it free in exchange for one feather."/>
+  <Def id="RelicOriginWolfMask01" origin="Wearing this mask, the hunter {name} heard the pack’s thoughts before the howl."/>
+  <Def id="RelicOriginWolfMask02" origin="Raised by wolves, {name} carved this mask to remember the voices of the pack among humans."/>
+  <Def id="RelicOriginWolfMask03" origin="Searching an avalanche for friends, {name} heard their silent pleas from inside the mask."/>
+  <Def id="RelicOriginWolfMask04" origin="The forest king {name} commissioned this mask to bring the dreams of the pack together."/>
+  <Def id="RelicOriginWolfMask05" origin="The deaf scout {name} heard the fear of soldiers hiding behind rocks."/>
+  <Def id="RelicOriginWolfMask06" origin="When {name} wore it to a masquerade, the hall filled with words no one dared speak."/>
+  <Def id="RelicOriginWolfMask07" origin="Only after donning this mask did the trainer {name} learn that wolves have names for people too."/>
+  <Def id="RelicOriginWolfMask08" origin="This was how the jailer {name} always stayed a thought ahead of escape plans."/>
+  <Def id="RelicOriginWolfMask09" origin="Even with the ears of the mask covered, {name} could sense hunger beyond the wall."/>
+  <Def id="RelicOriginWolfMask10" origin="The carver {name} left out the eyeholes. The wood already sensed nearby minds."/>
+  <Def id="RelicOriginArcBattery01" origin="The engineer {name} stored surplus mana on stormy nights and fed it into spent wands."/>
+  <Def id="RelicOriginArcBattery02" origin="This device caught every spark shed when the court mage {name} changed wands."/>
+  <Def id="RelicOriginArcBattery03" origin="In the workshop of {name} every wand met this battery before the scrap heap."/>
+  <Def id="RelicOriginArcBattery04" origin="The academy caretaker {name} is said to have refilled a hundred wands between classes."/>
+  <Def id="RelicOriginArcBattery05" origin="{name} sold lightning in the desert. Customers held out their empty wands."/>
+  <Def id="RelicOriginArcBattery06" origin="The garrison’s last wand lasted all winter on power stored by {name} in this battery."/>
+  <Def id="RelicOriginArcBattery07" origin="The coppersmith {name} coiled the wire like a snake to keep mana from slipping away."/>
+  <Def id="RelicOriginArcBattery08" origin="To sustain the spell keeping a dragon asleep, {name} gave the wand a second heart."/>
+  <Def id="RelicOriginArcBattery09" origin="{name} found this box above a thundercloud. A wand brought near it stirred distant thunder."/>
+  <Def id="RelicOriginArcBattery10" origin="The hundredth prototype by {name} was the first to send power into the wand."/>
+  <Def id="RelicOriginHearthStone01" origin="From a northern home {name} took the warmth of the hearth and the coolness of the well into this stone."/>
+  <Def id="RelicOriginHearthStone02" origin="The merchant {name} traveled through snowy mountains and deserts in the same light clothes."/>
+  <Def id="RelicOriginHearthStone03" origin="At the wedding of fire and snow spirits, {name} made this stone by joining their hands."/>
+  <Def id="RelicOriginHearthStone04" origin="{name} kept this stone beside the pillow in winter and beneath the water jug in summer."/>
+  <Def id="RelicOriginHearthStone05" origin="Where lava met a glacier, {name} found a stone as mild as spring."/>
+  <Def id="RelicOriginHearthStone06" origin="The nurse {name} stitched it into a prince’s swaddling clothes. The seasons changed and the child slept peacefully."/>
+  <Def id="RelicOriginHearthStone07" origin="The only stone the smith {name} ever drew barehanded from a blazing furnace."/>
+  <Def id="RelicOriginHearthStone08" origin="In the snow, violets bloomed only around the stone {name} found."/>
+  <Def id="RelicOriginHearthStone09" origin="The desert guide {name} clasped this stone to trade the heat of day for the chill of night."/>
+  <Def id="RelicOriginHearthStone10" origin="The household spirit {name} folded the fireplace into a pebble for a family leaving home."/>
+  <Def id="RelicOriginLifeChime01" origin="When both hands were busy, the army surgeon {name} left the other wounded comrades to this chime."/>
+  <Def id="RelicOriginLifeChime02" origin="{name} hung this by the infirmary window. Windy mornings brought more empty beds."/>
+  <Def id="RelicOriginLifeChime03" origin="To care for an injured flock, the shepherd {name} sealed a healing song in the chime."/>
+  <Def id="RelicOriginLifeChime04" origin="Walking at the rear of the pilgrims, {name} carried this healing chime on a staff."/>
+  <Def id="RelicOriginLifeChime05" origin="The musician {name} tuned it to the heartbeats of friends. The notes of the wounded ring clearest."/>
+  <Def id="RelicOriginLifeChime06" origin="{name} fanned this chime all night in a besieged fort. At dawn the garrison stood again."/>
+  <Def id="RelicOriginLifeChime07" origin="A crane rescued by {name} left its cries in the chime one by one. The third closed the companions’ wounds."/>
+  <Def id="RelicOriginLifeChime08" origin="Villagers hung it while waiting for the physician {name}. Soon the chime was healing wounds before help arrived."/>
+  <Def id="RelicOriginLifeChime09" origin="When bandits attacked the caravan of {name}, the chime rang without wind and the wounded stopped bleeding."/>
+  <Def id="RelicOriginLifeChime10" origin="The priestess {name} tied a written prayer for friends to this chime. The letters faded and the prayer became sound."/>
+  <Def id="RelicOriginWell" origin="The ancient well digger {name} sealed the last drop of a spring inside. Each time the bottle is drained, another drop wells up."/>
+  <Def id="RelicOriginPilgrim" origin="An elder who showed the ancient pilgrim {name} the way through the wilderness gave them this bottle. The pilgrim promised to pass it on once it was empty."/>
+  <Def id="RelicOriginToast" origin="The ancient brewer {name} prepared a single bottle for a toast with the envoys of a hundred islands."/>
+  <Def id="RelicOriginDew" origin="The ancient apothecary {name} etched a charm to gather morning dew on the inside of the bottle."/>
+  <Def id="RelicOriginRiver" origin="The ancient ferryman {name} pierced the base of the bottle with a tiny opening to the headwaters."/>
+  <Def id="RelicOriginContest" origin="The ancient alchemist {name} offered the workshop to whoever could count every drop. Nobody has finished counting."/>
+  <Def id="RelicOriginPearl" origin="The ancient pearl diver {name} placed a pearl that wept at high tide in the bottom of this flask."/>
+  <Def id="RelicOriginClock" origin="The ancient clockmaker {name} fitted the bottle with a mechanism that turns back time by one sip inside the glass."/>
+  <Def id="RelicOriginMirror" origin="The ancient mirror maker {name} lined the base of this bottle with a looking glass. Tilt it to drink and the potion pours out of its reflection too."/>
+  <Def id="RelicOriginWinter" origin="The ancient hunter {name} put a piece of ice in this potion that was said to take a century to melt. A century later, it was still the same size."/>
+  <Def id="RelicOriginSeam" origin="The ancient glassblower {name} joined two bottles at the base. For one of them it is still the day it was first filled."/>
+  <Def id="RelicOriginWatch" origin="The ancient sentry {name} passed this bottle along the wall for each guard to take a sip. It came back full."/>
+  <Def id="RelicOriginRain" origin="The ancient rainmaker {name} presented a tiny rain cloud to a desert king. It still rains inside the bottle."/>
+  <Def id="RelicOriginRation" origin="The ancient army surgeon {name} prayed for enough medicine to reach the last soldier in line. The line ran out first."/>
+  <Def id="RelicOriginKitchen" origin="The ancient cook {name} had a secret starter that could turn a drop of broth into a potful. Some slipped into a medicine bottle."/>
+  <Def id="RelicOriginReef" origin="The ancient pearl merchant {name} set this potion before a dragon bent on drinking the sea dry. The dragon gave up after three days."/>
+  <Def id="RelicOriginBell" origin="The ancient bell founder {name} cast this flask to resonate with a distant bell. At its toll, clear drops run down the inside."/>
+  <Def id="RelicOriginMourning" origin="The ancient widow {name} poured a measure on her husband's grave each morning. The little flower there has never faded."/>
+  <Def id="RelicOriginSeed" origin="The ancient gardener {name} grew a tiny tree inside this flask. Each fruit dissolves into a drop of potion as it ripens."/>
+  <Def id="RelicOriginAuction" origin="The ancient auctioneer {name} sold this potion by the sip. When there were no bidders left, the full bottle stayed on the block."/>
+  <Def id="RelicOriginCanvas" origin="The ancient muralist {name} filled this vial from the cup of a painted goddess. They say her cup is still pouring, though the wall has fallen."/>
+  <Def id="RelicOriginTideglass" origin="The ancient diver {name} won this bottle for reaching the sunken city on a single breath. Drink and you can hear waves deep inside."/>
+  <Def id="RelicOriginCoronation" origin="The ancient queen {name} commissioned a single potion from seven witches so that everyone at her coronation could share one cup."/>
+  <Def id="RelicOriginSerpent" origin="The ancient snake charmer {name} left a white serpent biting its own tail to guard this bottle. Each time it sheds its skin, the potion is renewed."/>
+  <Def id="RelicOriginLesson" origin="The ancient tutor {name} told an apprentice to drink just half the potion. However fine the marks on the bottle, the level never seemed to fall."/>
+  <Def id="RelicOriginList" origin="An inventory drawn up by the ancient storekeeper {name}. The last item kept arriving long after the shelves were bare."/>
+  <Def id="RelicOriginPrint" origin="The ancient printmaker {name} used an ink that gave weight to the objects it depicted."/>
+  <Def id="RelicOriginOffering" origin="The ancient priest {name} wrote a prayer to keep offerings coming to an untended shrine."/>
+  <Def id="RelicOriginOrder" origin="The ancient merchant {name} signed a standing order with a spirit. The space for the recipient is still blank."/>
+  <Def id="RelicOriginCargo" origin="The ancient captain {name} wrote a spell on the back of a chart to recover a sunken cargo piece by piece."/>
+  <Def id="RelicOriginPaper" origin="The ancient papermaker {name} made this sheet from the bark of a fruit tree. It still bears goods from time to time."/>
+  <Def id="RelicOriginDebt" origin="The ancient lender {name} drew up this contract to receive interest in goods. The original loan remains unpaid."/>
+  <Def id="RelicOriginSketch" origin="The ancient painter {name} drew a market stall. At times the shopkeeper in the picture holds out an item."/>
+  <Def id="RelicOriginStage" origin="The ancient troupe leader {name} added a spell to a play when the company ran short of props. The scroll still produces them on cue."/>
+  <Def id="RelicOriginMill" origin="The ancient miller {name} took a rubbing of a millstone that made goods with every turn. The stone cracked, but the grooves on the paper still turn."/>
+  <Def id="RelicOriginHarbor" origin="The ancient lighthouse keeper {name} received this letter from across the sea. Its sender kept sending gifts in the hope of a reply."/>
+  <Def id="RelicOriginPrize" origin="An oracle foretold a century of victories for the ancient archer {name}. The prizes arrive by way of this certificate."/>
+  <Def id="RelicOriginSiege" origin="The ancient courier {name} tied this scroll to an arrow and shot it into a besieged fort. Supplies kept coming long after the last arrow fell."/>
+  <Def id="RelicOriginFold" origin="The ancient artisan {name} folded an entire warehouse into this scroll. Every time a crease comes loose, an item tumbles out."/>
+  <Def id="RelicOriginTithe" origin="The ancient tax collector {name} added a village found on no map to the rolls. The next year its tribute began to arrive in full."/>
+  <Def id="RelicOriginLoom" origin="The ancient weaver {name} worked the wares of a dream into silk. A pattern that steps off the cloth weaves itself anew overnight."/>
+  <Def id="RelicOriginBanquet" origin="The ancient steward {name} issued this voucher to a banquet guest. The steward forgot to put an expiry date on the back."/>
+  <Def id="RelicOriginCanal" origin="The ancient lock keeper {name} caught lost goods drifting down the canal on a sheet of paper. Its edges are still wet."/>
+  <Def id="RelicOriginDice" origin="The ancient gambler {name} kept score on this sheet while playing the god of luck. Each time the god concedes a round, the stakes roll onto the paper."/>
+  <Def id="RelicOriginComb" origin="The ancient beekeeper {name} drew little hexagons in beeswax. Invisible bees still stock the cells with goods."/>
+  <Def id="RelicOriginWill" origin="The ancient notary {name} drew up a will to divide an estate among all descendants. When the line died out, the bearer became the heir."/>
+  <Def id="RelicOriginNest" origin="The ancient falconer {name} moved a messenger bird's nest onto this parchment. A flutter of wings announces a parcel still warm from the flight."/>
+  <Def id="RelicOriginCharcoal" origin="The ancient charcoal burner {name} sketched a village lost to fire. When its chimneys smoke, the neighbors leave something to share on the doorstep."/>
+  <Def id="RelicOriginOath" origin="The ancient thief {name} signed a pledge in blood to return every stolen item. The signature has faded, but restitution continues."/>
+  <Def id="RelicOriginFestival" origin="The ancient dancer {name} sealed a festival parade in a long strip of paper. Each passing float tosses a gift into the crowd."/>
+  <Def id="RelicOriginBalloon" origin="The ancient balloonist {name} stitched a bag from cloud thread to spare the cargo from being tossed overboard."/>
+  <Def id="RelicOriginScales" origin="Customs seized this bag from the ancient trader {name}. The ledger never agreed with the scales."/>
+  <Def id="RelicOriginShadow" origin="The ancient tailor {name} sewed in a lining that makes the owner's shadow share the burden."/>
+  <Def id="RelicOriginMountain" origin="The ancient climber {name} wove this bag from the wool of a goat that grew lighter near the summit."/>
+  <Def id="RelicOriginMule" origin="The ancient muleteer {name} bargained with a wind spirit for this bag to ease the load of an aging companion."/>
+  <Def id="RelicOriginFeather" origin="The ancient bird keeper {name} stitched in feathers from migrating birds. A south wind stirs when the bag opens."/>
+  <Def id="RelicOriginPulley" origin="The ancient mason {name} linked the bottom of the bag to a pulley in a distant workshop."/>
+  <Def id="RelicOriginSaddle" origin="The ancient rider {name} commissioned this saddlebag for a journey with no fresh mounts along the way."/>
+  <Def id="RelicOriginRaft" origin="The ancient raftsman {name} carved the base of this bag from driftwood that stayed afloat under any load."/>
+  <Def id="RelicOriginAnt" origin="The ancient naturalist {name} embroidered a column of giant ants on this bag. Listen closely and you can hear the patter of countless feet."/>
+  <Def id="RelicOriginStatue" origin="The ancient sculptor {name} carved a giant carrying a bag. Pack this one and the statue leans a little farther forward in a distant temple."/>
+  <Def id="RelicOriginPost" origin="The ancient post rider {name} collapsed under the weight of undelivered letters. The next morning a small child lifted the bag."/>
+  <Def id="RelicOriginAnchor" origin="The ancient shipwright {name} paired this bag with the great harbor anchor. The heavier the cargo, the deeper the anchor digs into the seabed."/>
+  <Def id="RelicOriginKite" origin="The ancient kite maker {name} tied the string of a soaring kite to the handle. The line disappears into the clouds."/>
+  <Def id="RelicOriginCourt" origin="The ancient jester {name} boasted of carrying the royal strongbox in one hand. The king lost the wager and the jester vanished, leaving this bag."/>
+  <Def id="RelicOriginSpider" origin="The ancient tightrope walker {name} wove this bag from the web of a spider that fastens its threads to the moon. The strands pull taut under a load."/>
+  <Def id="RelicOriginSutra" origin="The ancient monk {name} copied a teaching on laying down burdens onto leather. A disciple gave it practical form by sewing the leather into a bag."/>
+  <Def id="RelicOriginQuarry" origin="The ancient quarry worker {name} made a clasp from a stone found beneath a floating island. It still longs to return to the sky."/>
+  <Def id="RelicOriginTortoise" origin="The ancient island keeper {name} reinforced the back of this bag with a piece of shell given by the great turtle that bears the island."/>
+  <Def id="RelicOriginRefuge" origin="The ancient elder {name} stitched together every charm pouch in the village so that even the frailest could cross the pass on foot."/>
+  <Def id="RelicOriginReed" origin="The ancient piper {name} played a tune into the clasp that could set even luggage dancing. Rattle the clasp and it softly plays the next few notes."/>
+  <Def id="RelicOriginShell" origin="The ancient fisher {name} hauled up this bag in place of a lost cargo. Everything inside feels as light as if it were floating in water."/>
+  <Def id="RelicOriginCrane" origin="The ancient weaver {name} made this bag from a bolt of cloth given by a crane she freed from a snare. Shoulder it and you can hear wings beating."/>
+  <Def id="RelicOriginHammer" origin="The ancient smith {name} transferred the weight of this bag to a hammer. In time, no one could lift the hammer."/>
+  <Def id="RelicOriginReceipts" origin="The ancient money changer {name} deposited a little of the bag's weight at each inn along the road. The inns are gone, but the receipts remain inside."/>
+  <Def id="RelicOriginAtlas" origin="The ancient surveyor {name} bound the journal so that its last page would appear only at the edge of the world."/>
+  <Def id="RelicOriginNames" origin="The ancient grave keeper {name} crossed the world in search of endless paper to record the names of all the forgotten."/>
+  <Def id="RelicOriginTale" origin="The ancient storyteller {name} made a spine that grows blank pages for a story with no ending."/>
+  <Def id="RelicOriginSnow" origin="The ancient scribe {name} inscribed a spell on the flyleaf to turn snowflakes into paper. A fresh page appears each time the book opens."/>
+  <Def id="RelicOriginStars" origin="The ancient stargazer {name} reserved a page for each star in the night sky. No one has found the last star yet."/>
+  <Def id="RelicOriginHive" origin="The ancient librarian {name} tucked a nest of white papermaking wasps into the spine. Late at night, tiny wings can be heard."/>
+  <Def id="RelicOriginMargin" origin="The ancient commentator {name} wrote notes on notes. A margin grew into a page, complete with margins of its own."/>
+  <Def id="RelicOriginDream" origin="The ancient dream reader {name} brought back a page from each dream. Someone is still reading this journal in their sleep."/>
+  <Def id="RelicOriginCourtship" origin="On their wedding day, the ancient poet {name} vowed to list every virtue of their beloved. A grandchild is still adding to the list."/>
+  <Def id="RelicOriginVerdict" origin="The god of justice gave this book to the ancient judge {name} so that no plea would ever be turned away for lack of paper."/>
+  <Def id="RelicOriginHerbarium" origin="The ancient herbalist {name} pressed a paper-thin leaf here. Its veins took root in the binding thread and put out white shoots."/>
+  <Def id="RelicOriginRiddle" origin="The ancient riddler {name} wrote the answer on the last page. Each time a leaf is turned, a blank one slips in ahead of it."/>
+  <Def id="RelicOriginInk" origin="The ancient ink seller {name} gave these journals away to keep customers coming back for more ink. This is the last surviving copy."/>
+  <Def id="RelicOriginChoir" origin="The ancient choirmaster {name} took down a hymn from heaven, one verse at a time. The temple is in ruins, but the hymn and the pages go on."/>
+  <Def id="RelicOriginQuill" origin="The ancient copyist {name} bound this book with a phoenix feather. Reach the end and fresh paper appears with a scent of ash."/>
+  <Def id="RelicOriginBorder" origin="The ancient gatekeeper {name} recorded every traveler who passed. The gate is gone, but the road remains and the pages keep coming."/>
+  <Def id="RelicOriginPlay" origin="The ancient playwright {name} kept revising the last act to please the crown. With every new monarch, a sheaf of blank pages appeared."/>
+  <Def id="RelicOriginLibrary" origin="The ancient bookbinder {name} linked the blank leaves of every volume in the capital's library. Each new acquisition adds pages."/>
+  <Def id="RelicOriginSand" origin="The ancient caravan leader {name} asked a sand spirit for a page per grain of sand that got into those boots. Seven desert crossings followed."/>
+  <Def id="RelicOriginPenance" origin="The ancient apprentice {name} had to fill a book with apologies for a prank. The master chose this journal."/>
+  <Def id="RelicOriginAlphabet" origin="The ancient linguist {name} left a page for every word yet to be spoken."/>
+  <Def id="RelicOriginTunnel" origin="The ancient miner {name} mapped each new stretch of tunnel. Breaking through rock at the far end revealed another blank page in the journal."/>
+  <Def id="RelicOriginCaterpillar" origin="The ancient silk farmer {name} wrapped the cover in a cocoon spun by a sleepless silkworm. Inside, the thread still forms thin sheets."/>
+  <Def id="RelicOriginLabyrinth" origin="The ancient maze builder {name} folded a single sheet into an endless corridor. A tiny door can be seen in the corner of each page."/>
+  <Def id="RelicOriginTomorrow" origin="The ancient calendar maker {name} secured a promise from the god of time that there would always be a blank page for tomorrow."/>
+  <Def id="RelicOriginCommon01" origin="On the hundredth step to the shrine of {god}, the pilgrim bearing this left a final footprint."/>
+  <Def id="RelicOriginCommon02" origin="When this was set on the altar of {god}, a bell rang in the ruins of the belfry."/>
+  <Def id="RelicOriginCommon03" origin="A lost child clutched this at the festival of {god}. The woman who came to claim the child had died three years earlier."/>
+  <Def id="RelicOriginCommon04" origin="In fulfillment of a vow to {god}, a mason buried this beside a milk tooth of his own under the cornerstone."/>
+  <Def id="RelicOriginCommon05" origin="Penniless travelers could leave this as a pledge for a bed at the hospice of {god}."/>
+  <Def id="RelicOriginCommon06" origin="The oracle of {god} once made a slip of the pen. A line she failed to erase names this very object."/>
+  <Def id="RelicOriginCommon07" origin="A chest from the shrine of {god} washed ashore after a flood. Inside lay this and a perfectly dry kitten."/>
+  <Def id="RelicOriginCommon08" origin="A priest of {god} laid out seven replicas beside this. Only the blind lamplighter knew the original by its scent."/>
+  <Def id="RelicOriginCommon09" origin="An empty litter brought up the procession of {god}. At the foot of the hill, this lay inside."/>
+  <Def id="RelicOriginCommon10" origin="Each night a missing sailor's family set this on the sill and lit a candle to {god}."/>
+  <Def id="RelicOriginCommon11" origin="A white dove in the chapel of {god} brooded over this as if it were an egg."/>
+  <Def id="RelicOriginCommon12" origin="A copyist in the service of {god} doodled a self-portrait in the margin, running off with this under one arm."/>
+  <Def id="RelicOriginCommon13" origin="An old man won this at the fair of {god} and planted a tree to supply wood for the same lucky lot every year."/>
+  <Def id="RelicOriginCommon14" origin="When this was taken from the hand of a statue of {god}, tiny seashells spilled from its palm."/>
+  <Def id="RelicOriginCommon15" origin="Twin priests disputed ownership before {god}. One would own this in sunlight, the other in shade."/>
+  <Def id="RelicOriginCommon16" origin="This rewarded the boy who kept the fire alive until spring at a snowbound hermitage of {god}."/>
+  <Def id="RelicOriginCommon17" origin="A traveler prayed to {god} for a way home. Drawing this from the village well at last marked the journey's end."/>
+  <Def id="RelicOriginCommon18" origin="When the temple of {god} moved, only the cart carrying this left ruts on the old approach."/>
+  <Def id="RelicOriginCommon19" origin="This was the last treasure unearthed by an old shrine hound of {god} before it died."/>
+  <Def id="RelicOriginCommon20" origin="When the bride raised this before {god}, the distant hills repeated the couple's vows."/>
+  <Def id="RelicOriginCommon21" origin="A voiceless singer laid this across her knees and kept time for a hymn to {god}."/>
+  <Def id="RelicOriginCommon22" origin="A monk of {god} entrusted this to the last gravedigger left in a plague-stricken village."/>
+  <Def id="RelicOriginCommon23" origin="A thief sold this offering to {god}. By morning a lodger had paid him with the very same object."/>
+  <Def id="RelicOriginCommon24" origin="Two sisters dug this up at the tip of the longest evening shadow cast by the shrine of {god}."/>
+  <Def id="RelicOriginCommon25" origin="Before drawing water from the spring of {god}, one had to cast the reflection of this upon the water."/>
+  <Def id="RelicOriginCommon26" origin="A fox disguised as a priest of {god} gave this to the girl who saw through the disguise, buying her silence."/>
+  <Def id="RelicOriginCommon27" origin="The ferryman of {god} took this as passage money for an unidentified soul."/>
+  <Def id="RelicOriginCommon28" origin="On a moonless night a thief took this from the altar of {god}, leaving a shadow stranded on the flagstones."/>
+  <Def id="RelicOriginCommon29" origin="At the oratory of {god}, the cloth that wrapped this became a swaddling blanket for generations."/>
+  <Def id="RelicOriginCommon30" origin="After a fire, the faithful of {god} pawned this until they could afford to rebuild their chapel."/>
+  <Def id="RelicOriginCommon31" origin="On the island of {god}, this could be carried ashore only for one hour at low tide."/>
+  <Def id="RelicOriginCommon32" origin="An orphan learning to write penned a first letter of thanks to {god} on the paper that wrapped this."/>
+  <Def id="RelicOriginCommon33" origin="Until the royal funeral procession passed, this stood in for the crown at a humble shrine of {god}."/>
+  <Def id="RelicOriginCommon34" origin="A brother sworn to silence before {god} spoke just once, when he dropped this down a well."/>
+  <Def id="RelicOriginCommon35" origin="A devotee of {god} willed this to the first jester ever to make her laugh."/>
+  <Def id="RelicOriginCommon36" origin="Travelers sheltering at the gate of {god} invented a past for this one line at a time until dawn."/>
+  <Def id="RelicOriginCommon37" origin="A party lost in the mountains followed the tracks of {god} as seen in a dream by the bearer of this."/>
+  <Def id="RelicOriginCommon38" origin="An old weathercock pointed to the hiding place of this in the rafters of the chapel of {god}."/>
+  <Def id="RelicOriginCommon39" origin="Of a hundred gifts on the altar of {god}, only this one had no known donor."/>
+  <Def id="RelicOriginCommon40" origin="An exiled priest of {god} crossed the frontier carrying only this and a handful of native soil."/>
+  <Def id="RelicOriginCommon41" origin="The finder of this outside the shrine of {god} turned every seven steps. A child's footsteps followed close behind."/>
+  <Def id="RelicOriginCommon42" origin="For a hundred nights the temple lamp of {god} burned with a wick made from the cord that had bound this."/>
+  <Def id="RelicOriginCommon43" origin="Two villages took turns keeping this for a year. Each handover called for a play in praise of {god}."/>
+  <Def id="RelicOriginCommon44" origin="An old man had forgotten the name of {god}. At a touch of this he recited a childhood prayer without a pause."/>
+  <Def id="RelicOriginCommon45" origin="The priest of {god} taught the knot used to wrap this to just one pupil, a monkey in the treetops."/>
+  <Def id="RelicOriginCommon46" origin="On the night an earthquake tipped the altar, only the statue of {god} holding this still faced the town."/>
+  <Def id="RelicOriginCommon47" origin="The parents of the first child born on the feast day of {god} carried this offering home."/>
+  <Def id="RelicOriginCommon48" origin="Digging out the sand-buried gate of {god} revealed a trail of bare footprints leading to this."/>
+  <Def id="RelicOriginCommon49" origin="Two elderly pilgrims returning from the shrine of {god} brought this back for the friend whose bad leg had kept him at home."/>
+  <Def id="RelicOriginCommon50" origin="On the winter solstice a pilgrim received this at the shrine of {god}. From that day on, her shadow slowly returned."/>
+  <Def id="RelicOriginStrife01" origin="This was the prize in a duel sworn before {god}. Both fighters fell at once, so the referee took it home."/>
+  <Def id="RelicOriginStrife02" origin="The rear guard rallied around this after losing their weapons, singing a march to {god} until dawn."/>
+  <Def id="RelicOriginStrife03" origin="An old general who followed {god} won a surrender by shooting the enemy a letter revealing where this lay."/>
+  <Def id="RelicOriginStrife04" origin="After ten victories at the games of {god}, a one-armed boxer gave this to the first opponent."/>
+  <Def id="RelicOriginStrife05" origin="On the seventh day of a siege, a war priest of {god} wagered this on an archery match with the besiegers."/>
+  <Def id="RelicOriginStrife06" origin="The night a champion of {god} won this, the victory drums sounded once for every fallen foe."/>
+  <Def id="RelicOriginStrife07" origin="When the chariots of {god} crossed the valley, the last carried this alongside the wounded of both armies."/>
+  <Def id="RelicOriginStrife08" origin="A duelist offered this to {god} in apology for coming late. The weary rival became a lifelong friend."/>
+  <Def id="RelicOriginStrife09" origin="In the war tent of {god}, this marked the enemy camp on every battle map. A recruit had the honor of tipping it over."/>
+  <Def id="RelicOriginStrife10" origin="A mercenary broke a sword at the altar of {god}, took this in place of a last wage and left the battlefield for good."/>
+  <Def id="RelicOriginStrife11" origin="After feuding over this, two knightly orders painted each other's crests on their shields before {god}."/>
+  <Def id="RelicOriginStrife12" origin="A scout of {god} brought this back from the enemy lines. The report says only, “The dog was asleep.”"/>
+  <Def id="RelicOriginStrife13" origin="A giant breached the gates and left this as a challenge. A priest of {god} sent back a child's wooden sword."/>
+  <Def id="RelicOriginStrife14" origin="A former slave who rose to fame in the arena of {god} traded this for the freedom of old companions."/>
+  <Def id="RelicOriginStrife15" origin="A mother prayed to {god} for her son's first battle. On his return she gave him this without asking about spoils."/>
+  <Def id="RelicOriginStrife16" origin="A warrior of {god} tied a red string around this after every defeat. In time the strings hid it completely."/>
+  <Def id="RelicOriginStrife17" origin="A spearman and an enemy standard-bearer found this under an avalanche. Bound by an oath to {god}, they dug each other out."/>
+  <Def id="RelicOriginStrife18" origin="Beneath the arena of {god}, gladiators waiting their turn passed this around and named their homes."/>
+  <Def id="RelicOriginStrife19" origin="On each campaign the keeper of the banner of {god} put this in a helmet to divine whether a bridge would hold."/>
+  <Def id="RelicOriginStrife20" origin="The first dragon to concede a match before {god} laid this in the tiny hands of the victor."/>
+  <Def id="RelicOriginMagic01" origin="A mage of {god} stepped through a door that opens once a century and returned with this in a single breath."/>
+  <Def id="RelicOriginMagic02" origin="In the library of {god}, the spell for finding this escaped its book and still haunts the aisles."/>
+  <Def id="RelicOriginMagic03" origin="The first summoning circle drawn by an apprentice of {god} produced this and the master's nightshirt."/>
+  <Def id="RelicOriginMagic04" origin="At the temple of {god}, a spell froze the written word. The name of this object was the first to thaw in spring."/>
+  <Def id="RelicOriginMagic05" origin="A devotee of {god} living beyond a mirror sent this in thanks for a lesson in left and right."/>
+  <Def id="RelicOriginMagic06" origin="An astrologer of {god} erased a constellation and wrote the coordinates of a hiding place for this in the gap."/>
+  <Def id="RelicOriginMagic07" origin="When a master of {god} bottled a dream, this alone would not fit through the neck."/>
+  <Def id="RelicOriginMagic08" origin="Someone used the mysteries of {god} to live last night twice. Only on the second morning did they remember this."/>
+  <Def id="RelicOriginMagic09" origin="In a contest for the shortest spell held by the mages of {god}, the winner levitated this with a blink."/>
+  <Def id="RelicOriginMagic10" origin="With no magic left, an apprentice of {god} drew on the warmth of this to kindle the last lamp."/>
+  <Def id="RelicOriginMagic11" origin="A letter unsealed at the altar of {god} asked for the return of this. Its author was a mage yet to be born."/>
+  <Def id="RelicOriginMagic12" origin="A librarian of {god} learned the true name of this and cast a forgetting spell on his tongue to keep the secret."/>
+  <Def id="RelicOriginMagic13" origin="Familiars quarreled over an inheritance in the tower of {god}. The raven with the best penmanship won this."/>
+  <Def id="RelicOriginMagic14" origin="A mage of {god} reversed gravity during a lunar eclipse and found this in the dust on the ceiling."/>
+  <Def id="RelicOriginMagic15" origin="For the last lesson at the school of {god}, each pupil had to undo one seal on this."/>
+  <Def id="RelicOriginMagic16" origin="A medium of {god} invited a fire spirit and an ice spirit to sit together and let this cool between them."/>
+  <Def id="RelicOriginMagic17" origin="A puppeteer prayed to {god}. On waking, the first living puppet pointed at this and asked, “Whose dream is it?”"/>
+  <Def id="RelicOriginMagic18" origin="Seven witches each held one memory of this. Only under the moon of {god} did they meet to tell the whole tale."/>
+  <Def id="RelicOriginMagic19" origin="For a single instant the wards around the tower of {god} fell. Someone outside threw this in."/>
+  <Def id="RelicOriginMagic20" origin="A wizard devoted to {god} appraised this in a hundred tongues and finally added, “It belonged to my mother.”"/>
+  <Def id="RelicOriginSkill01" origin="A priest of {god} picked seven locks laid by a master with a single needle. In place of the last key lay this."/>
+  <Def id="RelicOriginSkill02" origin="Two merchants haggled over this at the fair of {god} from dawn. By dusk they had traded entire shops."/>
+  <Def id="RelicOriginSkill03" origin="A carver devoted to {god} made a flawless copy of this. Only the tremor in his own hands told him which was real."/>
+  <Def id="RelicOriginSkill04" origin="A trapmaker dedicated a puzzle to {god}. To claim this, one had to make the floor creak and wake the guard."/>
+  <Def id="RelicOriginSkill05" origin="A deaf tuner repaired the bells of {god}, feeling the notes with skilled fingertips. This was the fee."/>
+  <Def id="RelicOriginSkill06" origin="An apprentice of {god} hid this behind a secret door. Even the master failed to find it and sold the workshop with it inside."/>
+  <Def id="RelicOriginSkill07" origin="An envoy of {god} gave this to the interpreter shared by two nations. Changing one translated word averted war."/>
+  <Def id="RelicOriginSkill08" origin="A tinkerer of {god} used this to balance the pans of a crooked set of scales."/>
+  <Def id="RelicOriginSkill09" origin="At the feast of {god}, a tightrope walker balanced this on her head and bowed halfway across. The crowd fell silent."/>
+  <Def id="RelicOriginSkill10" origin="At the bottom of a pit uncovered by a devotee of {god} with bare hands, this held down a spring."/>
+  <Def id="RelicOriginSkill11" origin="A traveler asked the price of this at the gate of {god}. After three days of questions the shopkeeper handed over both the goods and the shop sign."/>
+  <Def id="RelicOriginSkill12" origin="A tailor won the contest of artisans of {god} by identifying this without tearing the wrapping paper."/>
+  <Def id="RelicOriginSkill13" origin="A burglar offered this to {god} and was put in charge of the vault. The first job was to seal the burglar's own way in."/>
+  <Def id="RelicOriginSkill14" origin="A temple carpenter of {god} built a box for this without nails. Lifting the lid reduced the whole box to planks."/>
+  <Def id="RelicOriginSkill15" origin="Two strangers with no shared language drew the sign of {god} in the sand and settled a price for this on their fingers."/>
+  <Def id="RelicOriginSkill16" origin="An acrobat in the service of {god} took an apprentice the day a boy in the audience caught this in midair."/>
+  <Def id="RelicOriginSkill17" origin="After exposing a hundred false seals, an appraiser offered this to {god} in gratitude for the one mark she could not decipher."/>
+  <Def id="RelicOriginSkill18" origin="A negotiator of {god} added a clause to the loan of this object. Neither party could insult the other until its return."/>
+  <Def id="RelicOriginSkill19" origin="A weaver of {god} hid directions to this treasure in a pattern of flowers and gave the cloth to her daughter."/>
+  <Def id="RelicOriginSkill20" origin="A locksmith of {god} opened an ancient safe, returned this to the client and signed the original lock."/>
+  <Def id="RelicOriginHarvest01" origin="In a starving village a farmer offered the last seed to {god}. Next morning the farmer put this in the arms of the scarecrow."/>
+  <Def id="RelicOriginHarvest02" origin="A child stirring the feast pot of {god} scooped this out of enough porridge to feed a hundred."/>
+  <Def id="RelicOriginHarvest03" origin="A fisher hauling in a net to a chant of {god} swore the fish had formed a circle around this."/>
+  <Def id="RelicOriginHarvest04" origin="After giving the first grain to {god}, the village kept this in the barn overnight before choosing seed for the next year."/>
+  <Def id="RelicOriginHarvest05" origin="Under a tree that blooms once a century, a gardener of {god} dug up this and a tiny wooden spoon."/>
+  <Def id="RelicOriginHarvest06" origin="The cows at a dairy dedicated to {god} followed only the cart that carried this, morning after morning."/>
+  <Def id="RelicOriginHarvest07" origin="In a drought a crab crawled out of the ground where a priestess of {god} set this down, showing where to dig a well."/>
+  <Def id="RelicOriginHarvest08" origin="On the morning of the mushroom hunt of {god}, the pickers shared out a full basket and found this at the bottom."/>
+  <Def id="RelicOriginHarvest09" origin="A miller of {god} could sing the entire ballad of this treasure in the time it took to grind one sack of grain."/>
+  <Def id="RelicOriginHarvest10" origin="A beekeeper of {god} bought this at the spring market. A swarm from the hive paid the price in honey."/>
+  <Def id="RelicOriginHarvest11" origin="In the vineyard of {god}, whoever picked the last bunch earned the right to keep this through winter."/>
+  <Def id="RelicOriginHarvest12" origin="Chasing a boar from the fields of {god}, a sister and brother found this at an old salt lick deep in the woods."/>
+  <Def id="RelicOriginHarvest13" origin="At the harvest feast of {god}, the largest pumpkin split and this tumbled out amid the seeds."/>
+  <Def id="RelicOriginHarvest14" origin="An angler who prayed to {god} all winter on a frozen lake landed this with the first cast of spring."/>
+  <Def id="RelicOriginHarvest15" origin="The family that baked bread for the temple of {god} kept this beside the first dough to rise each morning."/>
+  <Def id="RelicOriginHarvest16" origin="After the harvest a follower of {god} put down a sickle and handed this over, ending a water dispute with the next village."/>
+  <Def id="RelicOriginHarvest17" origin="An old seed sorter in the herb garden of {god} received this for tending a plant that had no name."/>
+  <Def id="RelicOriginHarvest18" origin="A brewer let the first drop of an offering to {god} fall on this. Singing rose from the vats even in winter."/>
+  <Def id="RelicOriginHarvest19" origin="When the old horse that plowed the sacred fields of {god} retired, the villagers laid this on the saddle with a garland."/>
+  <Def id="RelicOriginHarvest20" origin="A bird in the orchard of {god} laid a row of red berries beside this, one for each chick that hatched."/>
+  <Def id="RelicOriginStory01" origin="At a mountain tea house, a stranger left this with {name} to hear how a tale of the road ended."/>
+  <Def id="RelicOriginStory02" origin="When {name} set a signpost upright, a ghost lost at that corner for ten years gave this in thanks."/>
+  <Def id="RelicOriginStory03" origin="The day the forest reclaimed the old road, someone left this beside {name} on the last coach."/>
+  <Def id="RelicOriginStory04" origin="A whistling bird showed the way, and {name}, a traveling player, followed it to this discovery."/>
+  <Def id="RelicOriginStory05" origin="Builders working from opposite banks gave this to their foreman {name} when the two halves of the bridge met."/>
+  <Def id="RelicOriginStory06" origin="After guiding a party to shelter through a blizzard, {name} woke to find this beside the pillow."/>
+  <Def id="RelicOriginStory07" origin="On the hundredth mountain pass, the god of the peaks gave the porter {name} this treasure as a refund of all past tolls."/>
+  <Def id="RelicOriginStory08" origin="When a traveler shared a meal, the highway robber {name} returned this piece of plunder from ten years before."/>
+  <Def id="RelicOriginStory09" origin="The caravan ledger lists it as missing. Only the guide {name} remembered which spring they left it by."/>
+  <Def id="RelicOriginStory10" origin="Having lost a pair of shoes on the road, {name} won this on a wager by walking barefoot to the capital."/>
+  <Def id="RelicOriginStory11" origin="When nobody bid at the fair, the auctioneer {name} bought it for the price of lunch."/>
+  <Def id="RelicOriginStory12" origin="Second prize in the centennial raffle went to {name}. The pasture that took first prize now lies under a lake."/>
+  <Def id="RelicOriginStory13" origin="After the money changer {name} spotted a false coin, the king revealed his disguise and presented this reward."/>
+  <Def id="RelicOriginStory14" origin="At the close of market, {name} walked a lost child home. The parents gave this in thanks."/>
+  <Def id="RelicOriginStory15" origin="Even the shrewd bargainer {name} paid double the asking price for this. The reason went to the grave."/>
+  <Def id="RelicOriginStory16" origin="At the yearly night market, {name} paid for this by lending out a shadow until dawn."/>
+  <Def id="RelicOriginStory17" origin="The year the spice fleet was late, the merchant {name} bought this for three peppercorns."/>
+  <Def id="RelicOriginStory18" origin="On the last day of business, the antique dealer {name} took the price tag off just one treasure."/>
+  <Def id="RelicOriginStory19" origin="For a long service award, {name} of the lost property office chose this from the unclaimed goods."/>
+  <Def id="RelicOriginStory20" origin="Thirty years after the famine, a wandering knight settled a debt for bread with this gift to the baker {name}."/>
+  <Def id="RelicOriginStory21" origin="When the inheritance was divided, {name} offered house and fields in exchange for this alone."/>
+  <Def id="RelicOriginStory22" origin="Playing hide-and-seek in the attic, young {name} found this beside a portrait of an ancestor."/>
+  <Def id="RelicOriginStory23" origin="Three times it went out with the spring cleaning. Three times the family dog brought it back to {name}."/>
+  <Def id="RelicOriginStory24" origin="When {name} came of age, a grandmother handed down this heirloom and finally spoke the true family name."/>
+  <Def id="RelicOriginStory25" origin="The day the twins left for different lands, {name} took this heirloom while the younger twin took the letter telling its story."/>
+  <Def id="RelicOriginStory26" origin="Always forgetting family birthdays, {name} once gave twelve presents at the same time. This was one."/>
+  <Def id="RelicOriginStory27" origin="Both newlyweds asked for this, so their matchmaker {name} declared it their first joint possession."/>
+  <Def id="RelicOriginStory28" origin="Until a distant daughter could come home, {name} kept this at her empty place at the table."/>
+  <Def id="RelicOriginStory29" origin="Last of the family line, {name} bequeathed this heirloom to all the children of the village."/>
+  <Def id="RelicOriginStory30" origin="While rebuilding the house, {name} found this under the old threshold beside the handprint of its first owner."/>
+  <Def id="RelicOriginStory31" origin="After missing the signal for retreat and spending a night in the enemy camp, the bugler {name} somehow came home with this."/>
+  <Def id="RelicOriginStory32" origin="On a truce day when both armies shared one spring, the sentry {name} traded keepsakes with a soldier across the water."/>
+  <Def id="RelicOriginStory33" origin="As the castle fell, the royal cook {name} guarded this last piece of the crown's property."/>
+  <Def id="RelicOriginStory34" origin="The standard-bearer {name} brought this home. Asked to name the battlefield, the veteran gave a different flower each time."/>
+  <Def id="RelicOriginStory35" origin="General {name} declined a triumphal parade and dismounted just long enough to accept this gift."/>
+  <Def id="RelicOriginStory36" origin="While searching a battlefield for a brother, {name} received this from an enemy soldier who bore his name."/>
+  <Def id="RelicOriginStory37" origin="At the peace talks each king insisted the other should have it. The interpreter {name} took it into safekeeping."/>
+  <Def id="RelicOriginStory38" origin="On the last night in the fort, the garrison staked this on a board game. A recruit named {name} won."/>
+  <Def id="RelicOriginStory39" origin="The story goes that {name} arrived late for the division of spoils and picked this up in the supposedly empty hall."/>
+  <Def id="RelicOriginStory40" origin="After leaving the army, {name} parted with this to pay for repairs to the village well."/>
+  <Def id="RelicOriginStory41" origin="On an islet that rises with the ebb tide, the fisher {name} found this beside a gull's nest."/>
+  <Def id="RelicOriginStory42" origin="For reasons unknown, a survivor named {name} added this item's name to the crew list of a sunken ship."/>
+  <Def id="RelicOriginStory43" origin="During forty windless days at sea, Captain {name} offered this reward to anyone who could make the crew laugh."/>
+  <Def id="RelicOriginStory44" origin="To thank the sea turtle that towed a dismasted ship into port, {name} returned this treasure to the sea."/>
+  <Def id="RelicOriginStory45" origin="On the day of relief, the lighthouse keeper {name} passed it to the next watch. The custom outlived the tower."/>
+  <Def id="RelicOriginStory46" origin="While breaking up a ship that weathered a great storm, the shipwright {name} drew this from beneath the keel."/>
+  <Def id="RelicOriginStory47" origin="Of all the treasures buried by the pirate {name}, this alone lay where the map said it would."/>
+  <Def id="RelicOriginStory48" origin="In port, {name} sold a parrot fluent in seven tongues. In an eighth, the bird revealed where this lay hidden."/>
+  <Def id="RelicOriginStory49" origin="At a port absent from every chart, {name} bought salt and received this in place of change."/>
+  <Def id="RelicOriginStory50" origin="Counting the steps of a sunken stair, the pearl diver {name} found this on the hundredth."/>
+  <Def id="RelicOriginStory51" origin="The woodcutter {name} found this at the foot of the only oak that kept its leaves through autumn."/>
+  <Def id="RelicOriginStory52" origin="On the bed of a dry lake, the shepherd {name} discovered an old village square and this relic."/>
+  <Def id="RelicOriginStory53" origin="A bear waking from winter sleep left this for the hunter {name} in thanks for the loan of a den."/>
+  <Def id="RelicOriginStory54" origin="Deep in the forest, {name} passed the same clearing seven times. Only on the eighth visit did this catch the eye."/>
+  <Def id="RelicOriginStory55" origin="When {name} took this from a boulder split by lightning, every sleeping bird in the valley began to sing."/>
+  <Def id="RelicOriginStory56" origin="A sandstorm uncovered a paved road across the fields of {name} overnight. The road ended here, at this treasure."/>
+  <Def id="RelicOriginStory57" origin="Following an underground river, the explorer {name} found this in the one place sunlight reached."/>
+  <Def id="RelicOriginStory58" origin="When a tree flowered for the first time in a century, the forest elder {name} laid this beneath its branches."/>
+  <Def id="RelicOriginStory59" origin="When the gardener {name} shifted a single stone, this came to light along with the plans for the garden."/>
+  <Def id="RelicOriginStory60" origin="Following deer fleeing a wildfire, {name} came upon a hill where this rested among untouched blades of grass."/>
+  <Def id="RelicOriginStory61" origin="An apprentice scribe named {name}, only just literate, entered this in the royal archive's catalog."/>
+  <Def id="RelicOriginStory62" origin="Proofreading the chronicles, {name} discovered that three kings had all reported losing this in the same year."/>
+  <Def id="RelicOriginStory63" origin="The historian {name} filled nine volumes with rumors about this object. The confirmed facts fit in the preface."/>
+  <Def id="RelicOriginStory64" origin="Copying an epitaph, {name} found both the location of this treasure and a disturbing detail. The grave bore the scribe's own name."/>
+  <Def id="RelicOriginStory65" origin="A tiny map in the margin of a manuscript led the student {name} to this treasure on a lark."/>
+  <Def id="RelicOriginStory66" origin="On opening day, the curator {name} personally carried this into the museum as its very first exhibit."/>
+  <Def id="RelicOriginStory67" origin="After a fire destroyed the records, the librarian {name} told one story about this relic each night."/>
+  <Def id="RelicOriginStory68" origin="An island chief and the scholar {name} began learning each other's languages by pointing at this object."/>
+  <Def id="RelicOriginStory69" origin="The observatory log records that {name} brought this in on the night a star went missing."/>
+  <Def id="RelicOriginStory70" origin="At the end of a trial that lasted years, Judge {name} entrusted this piece of evidence to the children of both families."/>
+  <Def id="RelicOriginStory71" origin="This object appears in every portrait by {name}, from the king to the miller."/>
+  <Def id="RelicOriginStory72" origin="A lord offered this treasure to hear the singer {name} improvise a single song."/>
+  <Def id="RelicOriginStory73" origin="In the festival play this served as the great treasure. Only the stagehand {name} knew it was genuine."/>
+  <Def id="RelicOriginStory74" origin="The sculptor {name} kept this nearby as a model of courage while carving the hero in the town square."/>
+  <Def id="RelicOriginStory75" origin="The bard {name} wove this item's name into a final song. A line of it survives in a lullaby."/>
+  <Def id="RelicOriginStory76" origin="The bell founder {name} sought out the farthest house within earshot of a new bell and gave this to its occupants."/>
+  <Def id="RelicOriginStory77" origin="The riddle in the craft exam stumped every apprentice. The cleaner {name} solved it and claimed this prize."/>
+  <Def id="RelicOriginStory78" origin="An envoy from a distant court traded this for a royal banner that took the weaver {name} a year to make."/>
+  <Def id="RelicOriginStory79" origin="The city's artisans pooled their money to buy this for {name}, who first set the hands of the clock tower in motion."/>
+  <Def id="RelicOriginStory80" origin="Leaving the shop to three apprentices, {name} accepted this in payment and set out to find a fourth."/>
+  <Def id="RelicOriginStory81" origin="A single word misread by the oracle {name} led to a century of worship at the next village's temple."/>
+  <Def id="RelicOriginStory82" origin="Having borrowed this from a dragon in a dream, {name} spent every evening searching for a way back to return it."/>
+  <Def id="RelicOriginStory83" origin="The fairies gave their guest {name} this parting gift after a feast. Back in the village, every face was strange."/>
+  <Def id="RelicOriginStory84" origin="After winning this in a wager with a demon, {name} could no longer remember the stakes."/>
+  <Def id="RelicOriginStory85" origin="The king of the giants bestowed this on {name} in friendship, witnessed by ambassadors from both realms."/>
+  <Def id="RelicOriginStory86" origin="A monk named {name} slept through midnight prayers and woke in an empty chapel to find this on the altar."/>
+  <Def id="RelicOriginStory87" origin="When the priest {name} spoke a forgotten god's true name, this appeared before the idol."/>
+  <Def id="RelicOriginStory88" origin="Claiming to have returned from the land of the dead, {name} showed this as proof of a paid ferry fare."/>
+  <Def id="RelicOriginStory89" origin="At the spring of a hundred wishes, {name} spent the last wish to see the very first offering. This rose to the surface."/>
+  <Def id="RelicOriginStory90" origin="Before the mountain spirit faded, {name} swore to guard this gift until the mountain sang again."/>
+  <Def id="RelicOriginStory91" origin="In the year a day was added to the calendar, the villagers set this aside for {name}, the only child born that day."/>
+  <Def id="RelicOriginStory92" origin="The capital changed its name three times while the gatekeeper {name} put this back on the same shelf each morning."/>
+  <Def id="RelicOriginStory93" origin="After declining the crown, {name} received permission to take just this one keepsake home."/>
+  <Def id="RelicOriginStory94" origin="On the winter solstice, the longest shadow in the square belonged to {name}, who received this honor."/>
+  <Def id="RelicOriginStory95" origin="When {name} returned after a hundred days away, the feast in celebration even had a chair for this treasure."/>
+  <Def id="RelicOriginStory96" origin="On release from prison, {name} received this farewell gift from the guards in gratitude for a story every night."/>
+  <Def id="RelicOriginStory97" origin="When the council split evenly, {name} cast the deciding vote and became the custodian of this treasure."/>
+  <Def id="RelicOriginStory98" origin="Mayor for a day, {name} performed just one official act and placed this treasure on public display."/>
+  <Def id="RelicOriginStory99" origin="After disbanding a band of thieves, {name} left this with the temple. It was the only prize whose owner could never be found."/>
+  <Def id="RelicOriginStory100" origin="On a hilltop, {name} left this for a traveler a thousand years hence, with a letter of just two words. “Safe travels.”"/>
+</Language>

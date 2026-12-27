@@ -2,22 +2,25 @@
 <Defs>
   <RecipeDef>
     <ID>GroveTonic</ID>
-    <ItemID>healing</ItemID>
+    <ItemID>Healing</ItemID>
     <Label>森の秘薬</Label>
-    <Bench>lab</Bench>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>heal</Spell>
+    <Spell>Heal</Spell>
     <Parts>
       <li>
         <Choices>
-          <li>flower</li>
-          <li>herb</li>
+          <li>Flower</li>
+          <li>MedicinalHerb</li>
         </Choices>
         <Count>2</Count>
       </li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
     <Count>2</Count>
     <Class>StoneGrove.Tonic</Class>

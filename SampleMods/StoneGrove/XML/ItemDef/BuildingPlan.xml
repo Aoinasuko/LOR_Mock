@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemDef>
+    <ID>GroveShrine</ID>
+    <Label>樹霊の祭壇</Label>
+    <CategoryID>Furniture</CategoryID>
+    <Components>
+      <li>
+        <ID>BuildingPlan</ID>
+        <Class>BuildingPlan</Class>
+        <Kind>Shrine</Kind>
+        <Glyph>*</Glyph>
+        <Color>5CF3A6</Color>
+        <Groups>
+          <li>#ferrous</li>
+        </Groups>
+        <Units>2</Units>
+        <Teachers>
+          <li>Magic</li>
+        </Teachers>
+        <Supports>true</Supports>
+        <Light>4</Light>
+        <Effect>Mana</Effect>
+        <Power>6</Power>
+        <Interval>40</Interval>
+        <Handler>StoneGrove.Shrine</Handler>
+      </li>
+    </Components>
+  </ItemDef>
+</Defs>

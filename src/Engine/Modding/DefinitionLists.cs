@@ -55,10 +55,10 @@ internal static class DefinitionLists
         if (!li.HasElements) return Token(li);
         UniqueFields(li);
         string key = Value(li, "WonderID");
-        Find(li, "WonderDef", key);
+        Find(li, "Wonder", key);
         return key switch
         {
-            "Flask" => key + "/" + Value(li,"Boon") + "/" + Resolve(li,"ElementDef",Value(li,"ElementID")),
+            "Flask" => key + "/" + Value(li,"Boon") + "/" + Resolve(li,"Element",Value(li,"ElementID")),
             "Parchment" => key + "/" + Value(li,"Condition") + "/" + Value(li,"ItemID"),
             "Satchel" => key + "/" + Value(li,"Boon") + "/" + Value(li,"Kind"),
             "Journal" => key + "/" + Value(li,"Mode"),
@@ -70,7 +70,7 @@ internal static class DefinitionLists
     {
         if (li.Elements().Count() != 1) throw li.Error(Loc.Text("Runtime.DefinitionLists.Material.01"));
         var elem = li.Elements().Single();
-        if (elem.Name == "MaterialID") Find(elem,"MaterialDef",Token(elem));
+        if (elem.Name == "MaterialID") Find(elem,"Material",Token(elem));
         else if (elem.Name != "Group") throw elem.Error(Loc.Text("Runtime.DefinitionLists.Material.02"));
         return Token(elem);
     }
@@ -92,40 +92,40 @@ internal static class DefinitionLists
         string parent = owner.Name == "li" ? owner.Parent!.Name.LocalName : owner.Name.LocalName;
         return (parent,field.Name.LocalName) switch
         {
-            ("EffectDef", "Elements") => Refs("ElementDef"),
-            ("WoundDef", "Elements") => Join(x => { Find(x, "ElementDef", Token(x)); return Token(x); }),
-            ("AlchemyRuleDef", "Spells" or "Potions") => Join(Token),
-            ("CreatureDef", "Affinity") => Join(x => Pair(x,"ElementID","Value","ElementDef")),
-            ("CreatureDef", "Traits") => Refs("TraitDef"),
-            ("CreatureDef" or "JobDef", "SpawnHalf") => Join(x => Pair(x,"RaceID","Chance","RaceDef")),
-            ("CreatureDef" or "JobDef", "Proficiencies") => Join(x => Technique(x, "Level") + ":" + Value(x,"Level")),
-            ("CreatureMutationDef","FormMethods") => Refs("AttackMethodDef"),
-            ("CreatureMutationDef","Wards") => Refs("ElementDef"),
-            ("CreatureMutationDef","Skills") or ("Effects","Hit" or "Use" or "Breath") => Join(x => Technique(x)),
-            ("StructureDef","Guards") => Refs("CreatureDef"),
-            ("JobDef","Races") or ("EcologyDef","Partners") or ("DynastyDef","Species") => Refs("RaceDef"),
-            ("AttackSetDef","Methods") => Join(x => Pair(x,"MethodID","Weight","AttackMethodDef")),
-            ("BiomeDef","Cover") => Join(x => Pair(x,"Terrain","Chance")),
-            ("DepthBandDef","Bands") => Join(x => Value(x,"Weight") + ":" + Value(x,"Min") + "-" + Value(x,"Max")),
-            ("FoodDef" or "IngredientDef", "Nutrition") => Join(x => Pair(x,"Stat","Value")),
-            ("BuildingPlanDef" or "WorkbenchDef" or "RecipeDef","Parts") => Join(Part),
-            ("ItemDef" or "ArmorDef" or "WeaponDef","Materials") => Join(Material),
-            ("Floors" or "GeneratorCommandDef","Code") => Join(Command, "; "),
-            ("UniqueToolDef","Source") => Join(Source),
-            ("PlaylistDef","Scenes") => Join(Token,","),
-            ("FoodSourceDef","Names") when (string?)owner.Element("Kind") == "Inedible" => Refs("CreatureDef"),
-            ("FoodSourceDef","Names") when (string?)owner.Element("Type") == "Fish" => Join(x => Value(x,"Label"),"|"),
-            ("FoodSourceDef","Names") or ("CreatureMutationDef","Forms" or "Hides") or ("StructureVariantDef","Names")
-                or ("FaithDef","Names") or ("Names","Prefixes") or ("TechniqueStyleDef","Endings") => Join(PlainText,"|"),
-            ("ArmorCoverageDef","Regions") or ("BuildingPlanDef","Groups" or "Teachers") or
-            ("CookingRecipeDef","Types") or ("CreatureDef","StatOffsets") or
-            ("EffectDef","Sources") or ("ExposurePathDef","Triggers") or ("FaithDef","Likes" or "Items") or
-            ("FurniturePlacementDef","Items" or "Rooms") or ("JobDef","Colors" or "Stats") or
-            ("LawDef","Contraband") or ("LiquidSourceDef","Effects") or ("LootTableDef","Thresholds") or
-            ("MaterialDef","Tags") or ("PackDef","Clans") or ("PlantDef","Seasons") or
-            ("PlantDef" or "PondDef" or "ResourceDepositDef" or "StructureDef" or "LandmarkDef","Biomes") or
-            ("RecipeDef","Teachers") or ("RequestBoardDef","Distances") or
-            ("TechniqueStyleDef","Equipment") or ("UseRule","Targets" or "Uses") or ("WorkbenchDef","Shops") => Join(Token),
+            ("Effect", "Elements") => Refs("Element"),
+            ("Wound", "Elements") => Join(x => { Find(x, "Element", Token(x)); return Token(x); }),
+            ("AlchemyRule", "Spells" or "Potions") => Join(Token),
+            ("Creature", "Affinity") => Join(x => Pair(x,"ElementID","Value","Element")),
+            ("Creature", "Traits") => Refs("Trait"),
+            ("Creature" or "Job", "MixedRaces") => Join(x => Pair(x,"RaceID","Chance","Race")),
+            ("Creature" or "Job", "Proficiencies") => Join(x => Technique(x, "Level") + ":" + Value(x,"Level")),
+            ("CreatureMutation","FormMethods") => Refs("AttackMethod"),
+            ("CreatureMutation","Wards") => Refs("Element"),
+            ("CreatureMutation","Skills") or ("Effects","HitEffects" or "UseEffects" or "BreathEffects") => Join(x => Technique(x)),
+            ("Structure","Guards") => Refs("Creature"),
+            ("Job","Races") or ("Ecology","Partners") or ("Dynasty","Species") => Refs("Race"),
+            ("AttackSet","Methods") => Join(x => Pair(x,"MethodID","Weight","AttackMethod")),
+            ("Biome","Covers") => Join(x => Pair(x,"Terrain","Chance")),
+            ("DepthBand","Bands") => Join(x => Value(x,"Weight") + ":" + Value(x,"Min") + "-" + Value(x,"Max")),
+            ("Food" or "Ingredient", "Nutrients") => Join(x => Pair(x,"Stat","Value")),
+            ("BuildingPlan" or "Workbench" or "Recipe","Parts") => Join(Part),
+            ("Item" or "Armor" or "Weapon","Materials") => Join(Material),
+            ("Floors" or "GeneratorCommand","Commands") => Join(Command, "; "),
+            ("UniqueTool","PowerSources") => Join(Source),
+            ("Playlist","Scenes") => Join(Token,","),
+            ("FoodSource","Names") when (string?)owner.Element("Kind") == "Inedible" => Refs("Creature"),
+            ("FoodSource","Names") when (string?)owner.Element("Type") == "Fish" => Join(x => Value(x,"Label"),"|"),
+            ("FoodSource","Names") or ("CreatureMutation","Forms" or "Hides") or ("StructureVariant","Names")
+                or ("Faith","Names") or ("Names","Prefixes") or ("TechniqueStyle","Endings") => Join(PlainText,"|"),
+            ("ArmorCoverage","Regions") or ("BuildingPlan","Groups" or "Teachers") or
+            ("CookingRecipe","Types") or ("Creature","StatOffsets") or
+            ("Effect","Sources") or ("ExposurePath","Triggers") or ("Faith","Likes" or "Items") or
+            ("FurniturePlacement","Items" or "Rooms") or ("Job","Colors" or "Stats") or
+            ("Law","Contraband") or ("LiquidSource","Effects") or ("LootTable","Thresholds") or
+            ("Material","Tags") or ("Pack","Clans") or ("Plant","Seasons") or
+            ("Plant" or "Pond" or "ResourceDeposit" or "Structure" or "Landmark","Biomes") or
+            ("Recipe","Teachers") or ("RequestBoard","Distances") or
+            ("TechniqueStyle","EquipmentItems") or ("UseRule","Targets" or "Uses") or ("Workbench","Shops") => Join(Token),
             ("ModSettings",_) when field.HasElements && field.Elements().All(e => e.Name == "li" && !e.HasElements) => Join(Token),
             _ => null
         };

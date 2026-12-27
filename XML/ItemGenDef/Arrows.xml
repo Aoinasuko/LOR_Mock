@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemGenDef>
+    <ID>AmmunitionSettings</ID>
+    <Components>
+      <li>
+        <ID>Ammunition</ID>
+        <Class>Ammunition</Class>
+        <Size>8</Size>
+        <Shafts>
+          <li>
+            <Material>Hinoki</Material>
+          </li>
+          <li>
+            <Material>Oak</Material>
+          </li>
+          <li>
+            <Material>Iron</Material>
+          </li>
+          <li>
+            <Material>Steel</Material>
+          </li>
+          <li>
+            <Material>Obsidian</Material>
+          </li>
+          <li>
+            <Material>Silver</Material>
+          </li>
+          <li>
+            <Material>DragonScale</Material>
+          </li>
+        </Shafts>
+      </li>
+    </Components>
+  </ItemGenDef>
+</Defs>

@@ -5,19 +5,46 @@
     <Class>Resanagia.Effect_Blind</Class>
     <Label>盲目</Label>
     <ItemName>盲目</ItemName>
-    <Elements><li>magic</li><li>mental</li></Elements>
+    <Elements>
+      <li>Magic</li>
+      <li>Mental</li>
+    </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <Pool>60</Pool>
     <CastDifficulty>0</CastDifficulty>
     <Description>自分のいるマスしか見えなくなる。</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>12</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>41</Min><Max>52</Max></li>
-      <li><Source>Wand</Source><Min>34</Min><Max>43</Max></li>
-      <li><Source>Scroll</Source><Min>19</Min><Max>24</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>49</Min><Max>62</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>12</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>41</Min>
+        <Max>52</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>34</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>19</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>49</Min>
+        <Max>62</Max>
+      </li>
     </Prices>
   </EffectDef>
 </Defs>

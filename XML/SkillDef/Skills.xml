@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <SkillDef>
-    <ID>unarmed</ID>
+    <ID>Unarmed</ID>
     <Talent>Unarmed</Talent>
     <Label>格闘</Label>
     <Kind>Action</Kind>
@@ -11,140 +11,140 @@
     <Reward>5</Reward>
   </SkillDef>
   <SkillDef>
-    <ID>evasion</ID>
+    <ID>Evasion</ID>
     <Talent>Evasion</Talent>
     <Label>回避</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>lightArmor</ID>
+    <ID>LightArmor</ID>
     <Talent>LightArmor</Talent>
     <Label>軽防具</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>heavyArmor</ID>
+    <ID>HeavyArmor</ID>
     <Talent>HeavyArmor</Talent>
     <Label>重防具</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>casting</ID>
+    <ID>Casting</ID>
     <Talent>Casting</Talent>
     <Label>詠唱</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>negotiation</ID>
+    <ID>Negotiation</ID>
     <Talent>Negotiation</Talent>
     <Label>交渉</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>taming</ID>
+    <ID>Taming</ID>
     <Talent>Taming</Talent>
     <Label>調教</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>foraging</ID>
+    <ID>Foraging</ID>
     <Talent>Foraging</Talent>
     <Label>採食</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>mixing</ID>
+    <ID>Mixing</ID>
     <Talent>Mixing</Talent>
     <Label>調合</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>subdue</ID>
+    <ID>Subdue</ID>
     <Talent>Subdue</Talent>
     <Label>制圧</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>swimming</ID>
+    <ID>Swimming</ID>
     <Talent>Swimming</Talent>
     <Label>水泳</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>breakfall</ID>
+    <ID>Breakfall</ID>
     <Talent>Breakfall</Talent>
     <Label>受け身</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>cooking</ID>
+    <ID>Cooking</ID>
     <Talent>Cooking</Talent>
     <Label>料理</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>weaponSmith</ID>
+    <ID>WeaponSmith</ID>
     <Talent>WeaponSmith</Talent>
     <Label>武器鍛冶</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>armorSmith</ID>
+    <ID>ArmorSmith</ID>
     <Talent>ArmorSmith</Talent>
     <Label>防具鍛冶</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>alchemy</ID>
+    <ID>Alchemy</ID>
     <Talent>Alchemy</Talent>
     <Label>製薬</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>toolmaking</ID>
+    <ID>Toolmaking</ID>
     <Talent>Toolmaking</Talent>
     <Label>道具製作</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>binding</ID>
+    <ID>Binding</ID>
     <Talent>Binding</Talent>
     <Label>製本</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>farming</ID>
+    <ID>Farming</ID>
     <Talent>Farming</Talent>
     <Label>農業</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>felling</ID>
+    <ID>Felling</ID>
     <Talent>Felling</Talent>
     <Label>伐採</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>mining</ID>
+    <ID>Mining</ID>
     <Talent>Mining</Talent>
     <Label>採掘</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>detection</ID>
+    <ID>Detection</ID>
     <Talent>Detection</Talent>
     <Label>探知</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>reading</ID>
+    <ID>Reading</ID>
     <Talent>Reading</Talent>
     <Label>読書</Label>
     <Kind>Action</Kind>
     <Points>4</Points>
   </SkillDef>
   <SkillDef>
-    <ID>theft</ID>
+    <ID>Theft</ID>
     <Talent>Theft</Talent>
     <Label>窃盗</Label>
     <Kind>Action</Kind>
@@ -153,179 +153,189 @@
     <Reward>8</Reward>
   </SkillDef>
   <SkillDef>
-    <ID>fishing</ID>
+    <ID>Fishing</ID>
     <Kind>Action</Kind>
     <Label>釣り</Label>
     <Points>4</Points>
   </SkillDef>
   <SkillDef>
-    <ID>sword</ID>
+    <ID>Sword</ID>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>dagger</ID>
+    <ID>Dagger</ID>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>mace</ID>
+    <ID>Mace</ID>
     <Label>鈍器</Label>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>spear</ID>
+    <ID>Spear</ID>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>bow</ID>
+    <ID>Bow</ID>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>calligraphy</ID>
+    <ID>Calligraphy</ID>
     <Kind>Technique</Kind>
     <Label>書道</Label>
-    <Source>binding</Source>
+    <Source>Binding</Source>
     <Stat>Intellect</Stat>
     <Reward>10</Reward>
     <Points>5</Points>
   </SkillDef>
   <SkillDef>
-    <ID>fireArrow</ID>
+    <ID>FireArrow</ID>
     <Label>火矢</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>heal</ID>
+    <ID>Heal</ID>
     <Label>治癒</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>ward</ID>
+    <ID>Ward</ID>
     <Label>守護</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>recharge</ID>
+    <ID>Recharge</ID>
     <Label>魔力充填</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>identify</ID>
+    <ID>Identify</ID>
     <Label>鑑定</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>light</ID>
+    <ID>Light</ID>
     <Label>灯明</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>recall</ID>
+    <ID>Recall</ID>
     <Label>帰還</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>removeCurse</ID>
+    <ID>RemoveCurse</ID>
     <Label>解呪</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>purify</ID>
+    <ID>Purify</ID>
     <Label>浄化</Label>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>scorchingBreath</ID>
-    <AttackID>fire2</AttackID>
+    <ID>ScorchingBreath</ID>
+    <AttackID>Fire2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>corrosiveFlame</ID>
-    <AttackID>fire3</AttackID>
+    <ID>CorrosiveFlame</ID>
+    <AttackID>Fire3</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>frost</ID>
-    <AttackID>cold</AttackID>
+    <ID>Frost</ID>
+    <AttackID>Cold</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>freezingBreath</ID>
-    <AttackID>cold2</AttackID>
+    <ID>FreezingBreath</ID>
+    <AttackID>Cold2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>venomIceSpear</ID>
-    <AttackID>cold3</AttackID>
+    <ID>VenomIceSpear</ID>
+    <AttackID>Cold3</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>shock</ID>
-    <AttackID>lightning</AttackID>
+    <ID>Shock</ID>
+    <AttackID>Lightning</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>thunder</ID>
-    <AttackID>lightning2</AttackID>
+    <ID>Thunder</ID>
+    <AttackID>Lightning2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>poison</ID>
-    <AttackID>poison</AttackID>
+    <ID>Poison</ID>
+    <AttackID>Poison</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>leatherMist</ID>
-    <AttackID>poison2</AttackID>
+    <ID>LeatherMist</ID>
+    <AttackID>Poison2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>deadlyCurse</ID>
-    <AttackID>poison3</AttackID>
+    <ID>DeadlyCurse</ID>
+    <AttackID>Poison3</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>nerveMist</ID>
-    <AttackID>poison5</AttackID>
+    <ID>NerveMist</ID>
+    <AttackID>Poison5</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>sleepingSmoke</ID>
-    <AttackID>poison6</AttackID>
+    <ID>SleepingSmoke</ID>
+    <AttackID>Poison6</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>vertigo</ID>
-    <AttackID>mental2</AttackID>
+    <ID>Vertigo</ID>
+    <AttackID>Mental2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>petrifyingGaze</ID>
-    <AttackID>mental3</AttackID>
+    <ID>PetrifyingGaze</ID>
+    <AttackID>Mental3</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>holy</ID>
-    <AttackID>holy</AttackID>
+    <ID>Holy</ID>
+    <AttackID>Holy</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>cleansingLight</ID>
-    <AttackID>holy2</AttackID>
+    <ID>CleansingLight</ID>
+    <AttackID>Holy2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>distortion</ID>
-    <AttackID>chaos2</AttackID>
+    <ID>Distortion</ID>
+    <AttackID>Chaos2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>razorWind</ID>
-    <AttackID>physical2</AttackID>
+    <ID>RazorWind</ID>
+    <AttackID>Physical2</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>manaDrain</ID>
-    <AttackID>magic2</AttackID>
+    <ID>ManaDrain</ID>
+    <AttackID>Magic2</AttackID>
     <Kind>Spell</Kind>
+  </SkillDef>
+  <SkillDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>SkillGrowth</ID>
+        <Class>SkillGrowth</Class>
+        <Points>6</Points>
+      </li>
+    </Components>
   </SkillDef>
 </Defs>

@@ -4,8 +4,8 @@
     <ID>Cut</ID>
     <Label>切り傷</Label>
     <Elements>
-      <li>physical</li>
-      <li>magic</li>
+      <li>Physical</li>
+      <li>Magic</li>
     </Elements>
     <VitalDamage>100</VitalDamage>
     <PartDamage>100</PartDamage>
@@ -21,8 +21,8 @@
     <ID>Puncture</ID>
     <Label>刺し傷</Label>
     <Elements>
-      <li>physical</li>
-      <li>magic</li>
+      <li>Physical</li>
+      <li>Magic</li>
     </Elements>
     <VitalDamage>100</VitalDamage>
     <PartDamage>100</PartDamage>
@@ -38,8 +38,8 @@
     <ID>Bruise</ID>
     <Label>打撲痕</Label>
     <Elements>
-      <li>physical</li>
-      <li>magic</li>
+      <li>Physical</li>
+      <li>Magic</li>
     </Elements>
     <VitalDamage>100</VitalDamage>
     <PartDamage>100</PartDamage>
@@ -55,9 +55,9 @@
     <ID>Burn</ID>
     <Label>火傷</Label>
     <Elements>
-      <li>fire</li>
-      <li>lightning</li>
-      <li>holy</li>
+      <li>Fire</li>
+      <li>Lightning</li>
+      <li>Holy</li>
     </Elements>
     <VitalDamage>100</VitalDamage>
     <PartDamage>150</PartDamage>
@@ -73,7 +73,7 @@
     <ID>Frost</ID>
     <Label>凍傷</Label>
     <Elements>
-      <li>cold</li>
+      <li>Cold</li>
     </Elements>
     <VitalDamage>75</VitalDamage>
     <PartDamage>150</PartDamage>
@@ -89,7 +89,7 @@
     <ID>Phantom</ID>
     <Label>幻傷</Label>
     <Elements>
-      <li>mental</li>
+      <li>Mental</li>
     </Elements>
     <VitalDamage>200</VitalDamage>
     <PartDamage>25</PartDamage>
@@ -105,7 +105,7 @@
     <ID>Acid</ID>
     <Label>酸火傷</Label>
     <Elements>
-      <li>poison</li>
+      <li>Poison</li>
     </Elements>
     <VitalDamage>150</VitalDamage>
     <PartDamage>50</PartDamage>
@@ -121,7 +121,7 @@
     <ID>Chaos</ID>
     <Label>混沌裂傷</Label>
     <Elements>
-      <li>chaos</li>
+      <li>Chaos</li>
     </Elements>
     <VitalDamage>100</VitalDamage>
     <PartDamage>100</PartDamage>

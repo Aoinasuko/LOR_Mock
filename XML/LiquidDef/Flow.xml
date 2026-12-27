@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LiquidDef>
+    <ID>Water</ID>
+    <Interval>1</Interval>
+    <Sweep>100</Sweep>
+    <EvaporationTurns>0</EvaporationTurns>
+  </LiquidDef>
+  <LiquidDef>
+    <ID>Lava</ID>
+    <Interval>1</Interval>
+    <Sweep>100</Sweep>
+    <EvaporationTurns>0</EvaporationTurns>
+  </LiquidDef>
+</Defs>

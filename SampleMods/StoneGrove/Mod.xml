@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="StoneGrove" name="石の森の祭壇" version="2" order="80" apiVersion="2">
   <Requires>
-    <li id="Core" minVersion="45" />
+    <li id="Core" minVersion="55" />
   </Requires>
 </Mod>

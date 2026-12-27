@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <AttackMethodDef>
-    <ID>exhale</ID>
+    <ID>Exhale</ID>
     <Label>吐息</Label>
     <Active>息を吹きかけた</Active>
     <Passive>息を浴びせられた</Passive>
@@ -10,7 +10,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>shieldBash</ID>
+    <ID>ShieldBash</ID>
     <Label>盾打ち</Label>
     <Active>盾で打った</Active>
     <Passive>盾で打たれた</Passive>
@@ -19,7 +19,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>slash</ID>
+    <ID>Slash</ID>
     <Label>斬撃</Label>
     <Active>切った</Active>
     <Passive>切られた</Passive>
@@ -28,7 +28,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>thrust</ID>
+    <ID>Thrust</ID>
     <Label>刺突</Label>
     <Active>突いた</Active>
     <Passive>突かれた</Passive>
@@ -37,7 +37,7 @@
     <Percent>105</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>pommel</ID>
+    <ID>Pommel</ID>
     <Label>柄打ち</Label>
     <Active>柄で殴った</Active>
     <Passive>柄で殴られた</Passive>
@@ -49,7 +49,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>cleave</ID>
+    <ID>Cleave</ID>
     <Label>唐竹割り</Label>
     <Active>たたき切った</Active>
     <Passive>たたき切られた</Passive>
@@ -61,7 +61,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>draw</ID>
+    <ID>Draw</ID>
     <Label>引き切り</Label>
     <Active>切り裂いた</Active>
     <Passive>切り裂かれた</Passive>
@@ -73,7 +73,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>hook</ID>
+    <ID>Hook</ID>
     <Label>刈り取り</Label>
     <Active>刈り払った</Active>
     <Passive>刈り払われた</Passive>
@@ -85,7 +85,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>shaft</ID>
+    <ID>Shaft</ID>
     <Label>柄払い</Label>
     <Active>柄で払った</Active>
     <Passive>柄で払われた</Passive>
@@ -97,7 +97,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>butt</ID>
+    <ID>Butt</ID>
     <Label>石突き</Label>
     <Active>石突きで突いた</Active>
     <Passive>石突きで突かれた</Passive>
@@ -106,7 +106,7 @@
     <Percent>90</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>flat</ID>
+    <ID>Flat</ID>
     <Label>峰打ち</Label>
     <Active>峰で打った</Active>
     <Passive>峰で打たれた</Passive>
@@ -118,7 +118,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>bash</ID>
+    <ID>Bash</ID>
     <Label>打撃</Label>
     <Active>殴った</Active>
     <Passive>殴られた</Passive>
@@ -127,7 +127,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>smash</ID>
+    <ID>Smash</ID>
     <Label>振り下ろし</Label>
     <Active>打ち据えた</Active>
     <Passive>打ち据えられた</Passive>
@@ -139,7 +139,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>sweep</ID>
+    <ID>Sweep</ID>
     <Label>薙ぎ払い</Label>
     <Active>薙ぎ払った</Active>
     <Passive>薙ぎ払われた</Passive>
@@ -148,7 +148,7 @@
     <Percent>95</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>shoot</ID>
+    <ID>Shoot</ID>
     <Label>射撃</Label>
     <Active>射た</Active>
     <Passive>射られた</Passive>
@@ -157,7 +157,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>skewer</ID>
+    <ID>Skewer</ID>
     <Label>貫通射撃</Label>
     <Active>射抜いた</Active>
     <Passive>射抜かれた</Passive>
@@ -169,7 +169,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>struggle</ID>
+    <ID>Struggle</ID>
     <Label>あがき</Label>
     <Active>必死に押した</Active>
     <Passive>必死に押された</Passive>
@@ -178,7 +178,7 @@
     <Percent>45</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>punch</ID>
+    <ID>Punch</ID>
     <Label>拳打</Label>
     <Active>殴った</Active>
     <Passive>殴られた</Passive>
@@ -190,7 +190,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>kick</ID>
+    <ID>Kick</ID>
     <Label>蹴り</Label>
     <Active>蹴った</Active>
     <Passive>蹴られた</Passive>
@@ -202,7 +202,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>headbutt</ID>
+    <ID>Headbutt</ID>
     <Label>頭突き</Label>
     <Active>頭で突いた</Active>
     <Passive>頭で突かれた</Passive>
@@ -214,7 +214,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>slam</ID>
+    <ID>Slam</ID>
     <Label>体当たり</Label>
     <Active>突き飛ばした</Active>
     <Passive>突き飛ばされた</Passive>
@@ -226,7 +226,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>crush</ID>
+    <ID>Crush</ID>
     <Label>叩き潰し</Label>
     <Active>叩き潰した</Active>
     <Passive>叩き潰された</Passive>
@@ -238,7 +238,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>stomp</ID>
+    <ID>Stomp</ID>
     <Label>踏みつけ</Label>
     <Active>踏みつけた</Active>
     <Passive>踏みつけられた</Passive>
@@ -250,7 +250,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>bite</ID>
+    <ID>Bite</ID>
     <Label>噛みつき</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -262,7 +262,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>gnaw</ID>
+    <ID>Gnaw</ID>
     <Label>かじり</Label>
     <Active>かじった</Active>
     <Passive>かじられた</Passive>
@@ -271,7 +271,7 @@
     <Percent>95</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>rend</ID>
+    <ID>Rend</ID>
     <Label>食いちぎり</Label>
     <Active>食いちぎった</Active>
     <Passive>食いちぎられた</Passive>
@@ -283,7 +283,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>claw</ID>
+    <ID>Claw</ID>
     <Label>引っかき</Label>
     <Active>引っかいた</Active>
     <Passive>引っかかれた</Passive>
@@ -295,7 +295,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>swipe</ID>
+    <ID>Swipe</ID>
     <Label>前脚打ち</Label>
     <Active>前脚で打った</Active>
     <Passive>前脚で打たれた</Passive>
@@ -304,7 +304,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>talon</ID>
+    <ID>Talon</ID>
     <Label>鉤爪</Label>
     <Active>鉤爪で裂いた</Active>
     <Passive>鉤爪で裂かれた</Passive>
@@ -316,7 +316,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>gore</ID>
+    <ID>Gore</ID>
     <Label>角突き</Label>
     <Active>角で突いた</Active>
     <Passive>角で突かれた</Passive>
@@ -328,7 +328,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>tusk</ID>
+    <ID>Tusk</ID>
     <Label>牙突き</Label>
     <Active>牙で突いた</Active>
     <Passive>牙で突かれた</Passive>
@@ -340,7 +340,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>hoof</ID>
+    <ID>Hoof</ID>
     <Label>蹄蹴り</Label>
     <Active>蹄で蹴った</Active>
     <Passive>蹄で蹴られた</Passive>
@@ -352,7 +352,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>wing</ID>
+    <ID>Wing</ID>
     <Label>翼打ち</Label>
     <Active>翼で打った</Active>
     <Passive>翼で打たれた</Passive>
@@ -364,7 +364,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>wingSlash</ID>
+    <ID>WingSlash</ID>
     <Label>翼の斬撃</Label>
     <Active>翼で斬り裂いた</Active>
     <Passive>翼で斬り裂かれた</Passive>
@@ -376,7 +376,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>peck</ID>
+    <ID>Peck</ID>
     <Label>くちばし</Label>
     <Active>つついた</Active>
     <Passive>つつかれた</Passive>
@@ -385,7 +385,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>tail</ID>
+    <ID>Tail</ID>
     <Label>尾払い</Label>
     <Active>尾で払った</Active>
     <Passive>尾で払われた</Passive>
@@ -397,7 +397,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>barb</ID>
+    <ID>Barb</ID>
     <Label>毒尾</Label>
     <Active>尾で刺した</Active>
     <Passive>尾で刺された</Passive>
@@ -405,13 +405,13 @@
     <Form>Pierce</Form>
     <Percent>105</Percent>
     <Effect>
-      <AttackID>poison</AttackID>
+      <AttackID>Poison</AttackID>
     </Effect>
     <Chance>24</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>snakeBite</ID>
+    <ID>SnakeBite</ID>
     <Label>毒牙</Label>
     <Active>毒牙で噛んだ</Active>
     <Passive>毒牙で噛まれた</Passive>
@@ -419,13 +419,13 @@
     <Form>Pierce</Form>
     <Percent>105</Percent>
     <Effect>
-      <AttackID>poison</AttackID>
+      <AttackID>Poison</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>fangs</ID>
+    <ID>Fangs</ID>
     <Label>牙</Label>
     <Active>牙で噛んだ</Active>
     <Passive>牙で噛まれた</Passive>
@@ -437,7 +437,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>coil</ID>
+    <ID>Coil</ID>
     <Label>締めつけ</Label>
     <Active>締め上げた</Active>
     <Passive>締め上げられた</Passive>
@@ -449,7 +449,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>tailTip</ID>
+    <ID>TailTip</ID>
     <Label>尾撃</Label>
     <Active>尾で打った</Active>
     <Passive>尾で打たれた</Passive>
@@ -461,7 +461,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>twinTail</ID>
+    <ID>TwinTail</ID>
     <Label>双尾打ち</Label>
     <Active>尾で打った</Active>
     <Passive>尾で打たれた</Passive>
@@ -473,7 +473,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>fin</ID>
+    <ID>Fin</ID>
     <Label>鰭打ち</Label>
     <Active>鰭で打った</Active>
     <Passive>鰭で打たれた</Passive>
@@ -485,7 +485,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>shell</ID>
+    <ID>Shell</ID>
     <Label>甲羅打ち</Label>
     <Active>甲羅で弾いた</Active>
     <Passive>甲羅で弾かれた</Passive>
@@ -494,7 +494,7 @@
     <Percent>105</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>clam</ID>
+    <ID>Clam</ID>
     <Label>殻挟み</Label>
     <Active>殻で挟んだ</Active>
     <Passive>殻で挟まれた</Passive>
@@ -503,7 +503,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>whip</ID>
+    <ID>Whip</ID>
     <Label>触手打ち</Label>
     <Active>触手で打った</Active>
     <Passive>触手で打たれた</Passive>
@@ -515,7 +515,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>grip</ID>
+    <ID>Grip</ID>
     <Label>絡め取り</Label>
     <Active>絡め取った</Active>
     <Passive>絡め取られた</Passive>
@@ -527,7 +527,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>mandible</ID>
+    <ID>Mandible</ID>
     <Label>大顎</Label>
     <Active>大顎で挟んだ</Active>
     <Passive>大顎で挟まれた</Passive>
@@ -539,7 +539,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>sickle</ID>
+    <ID>Sickle</ID>
     <Label>鎌斬り</Label>
     <Active>鎌で切った</Active>
     <Passive>鎌で切られた</Passive>
@@ -551,7 +551,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>pincer</ID>
+    <ID>Pincer</ID>
     <Label>鋏</Label>
     <Active>鋏で挟んだ</Active>
     <Passive>鋏で挟まれた</Passive>
@@ -563,7 +563,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>sting</ID>
+    <ID>Sting</ID>
     <Label>毒針</Label>
     <Active>毒針で刺した</Active>
     <Passive>毒針で刺された</Passive>
@@ -571,13 +571,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>poison</AttackID>
+      <AttackID>Poison</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>venom</ID>
+    <ID>Venom</ID>
     <Label>毒噛み</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -585,13 +585,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>poison</AttackID>
+      <AttackID>Poison</AttackID>
     </Effect>
     <Chance>17</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>blob</ID>
+    <ID>Blob</ID>
     <Label>仮足打ち</Label>
     <Active>仮足で打った</Active>
     <Passive>仮足で打たれた</Passive>
@@ -600,7 +600,7 @@
     <Percent>95</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>acid</ID>
+    <ID>Acid</ID>
     <Label>酸の粘液</Label>
     <Active>酸で溶かした</Active>
     <Passive>酸で溶かされた</Passive>
@@ -614,7 +614,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>engulf</ID>
+    <ID>Engulf</ID>
     <Label>包み込み</Label>
     <Active>包み込んだ</Active>
     <Passive>包み込まれた</Passive>
@@ -626,7 +626,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>jaw</ID>
+    <ID>Jaw</ID>
     <Label>咬み砕き</Label>
     <Active>噛み砕いた</Active>
     <Passive>噛み砕かれた</Passive>
@@ -638,7 +638,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>branch</ID>
+    <ID>Branch</ID>
     <Label>枝打ち</Label>
     <Active>枝で打った</Active>
     <Passive>枝で打たれた</Passive>
@@ -647,7 +647,7 @@
     <Percent>100</Percent>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>root</ID>
+    <ID>Root</ID>
     <Label>根縛り</Label>
     <Active>根で締めた</Active>
     <Passive>根で締められた</Passive>
@@ -659,7 +659,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>spore</ID>
+    <ID>Spore</ID>
     <Label>傘打ち</Label>
     <Active>傘で打った</Active>
     <Passive>傘で打たれた</Passive>
@@ -667,13 +667,13 @@
     <Form>Blunt</Form>
     <Percent>95</Percent>
     <Effect>
-      <AttackID>poison</AttackID>
+      <AttackID>Poison</AttackID>
     </Effect>
     <Chance>14</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>hypha</ID>
+    <ID>Hypha</ID>
     <Label>菌糸縛り</Label>
     <Active>菌糸で締めた</Active>
     <Passive>菌糸で締められた</Passive>
@@ -685,7 +685,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>gaze</ID>
+    <ID>Gaze</ID>
     <Label>凝視</Label>
     <Active>睨んだ</Active>
     <Passive>睨まれた</Passive>
@@ -693,13 +693,13 @@
     <Form>Blunt</Form>
     <Percent>90</Percent>
     <Effect>
-      <AttackID>mental</AttackID>
+      <AttackID>Mental</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>glare</ID>
+    <ID>Glare</ID>
     <Label>魔眼</Label>
     <Active>見据えた</Active>
     <Passive>見据えられた</Passive>
@@ -707,13 +707,13 @@
     <Form>Blunt</Form>
     <Percent>90</Percent>
     <Effect>
-      <AttackID>mental</AttackID>
+      <AttackID>Mental</AttackID>
     </Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>haunt</ID>
+    <ID>Haunt</ID>
     <Label>霊気</Label>
     <Active>霊気で包んだ</Active>
     <Passive>霊気で包まれた</Passive>
@@ -721,13 +721,13 @@
     <Form>Blunt</Form>
     <Percent>95</Percent>
     <Effect>
-      <AttackID>magic</AttackID>
+      <AttackID>Magic</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>touch</ID>
+    <ID>Touch</ID>
     <Label>霊の手</Label>
     <Active>霊の手で打った</Active>
     <Passive>霊の手で打たれた</Passive>
@@ -735,13 +735,13 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>mental</AttackID>
+      <AttackID>Mental</AttackID>
     </Effect>
     <Chance>10</Chance>
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>doubleBite</ID>
+    <ID>DoubleBite</ID>
     <Label>双顎</Label>
     <Active>二つの口で噛んだ</Active>
     <Passive>二つの口で噛まれた</Passive>
@@ -753,7 +753,7 @@
     <Power>1</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>rock</ID>
+    <ID>Rock</ID>
     <Label>岩の突進</Label>
     <Active>弾き飛ばした</Active>
     <Passive>弾き飛ばされた</Passive>
@@ -765,7 +765,7 @@
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>fire</ID>
+    <ID>Fire</ID>
     <Label>炎拳</Label>
     <Active>炎の拳で打った</Active>
     <Passive>炎の拳で打たれた</Passive>
@@ -773,13 +773,13 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire</AttackID>
+      <AttackID>Fire</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>frost</ID>
+    <ID>Frost</ID>
     <Label>氷拳</Label>
     <Active>氷の拳で打った</Active>
     <Passive>氷の拳で打たれた</Passive>
@@ -787,13 +787,13 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold</AttackID>
+      <AttackID>Cold</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>thunder</ID>
+    <ID>Thunder</ID>
     <Label>雷拳</Label>
     <Active>雷の拳で打った</Active>
     <Passive>雷の拳で打たれた</Passive>
@@ -801,13 +801,13 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>lightning</AttackID>
+      <AttackID>Lightning</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>holy</ID>
+    <ID>Holy</ID>
     <Label>聖拳</Label>
     <Active>聖なる拳で打った</Active>
     <Passive>聖なる拳で打たれた</Passive>
@@ -815,13 +815,13 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>holy</AttackID>
+      <AttackID>Holy</AttackID>
     </Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>wind</ID>
+    <ID>Wind</ID>
     <Label>風切り</Label>
     <Active>風で切った</Active>
     <Passive>風で切られた</Passive>
@@ -829,13 +829,13 @@
     <Form>Cut</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>physical2</AttackID>
+      <AttackID>Physical2</AttackID>
     </Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>flameBite</ID>
+    <ID>FlameBite</ID>
     <Label>炎の牙</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -843,13 +843,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire</AttackID>
+      <AttackID>Fire</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>iceBite</ID>
+    <ID>IceBite</ID>
     <Label>氷の牙</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -857,13 +857,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold</AttackID>
+      <AttackID>Cold</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>boltBite</ID>
+    <ID>BoltBite</ID>
     <Label>雷の牙</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -871,13 +871,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>lightning</AttackID>
+      <AttackID>Lightning</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>holyBite</ID>
+    <ID>HolyBite</ID>
     <Label>聖なる牙</Label>
     <Active>噛んだ</Active>
     <Passive>噛まれた</Passive>
@@ -885,13 +885,13 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>holy</AttackID>
+      <AttackID>Holy</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>fireClaw</ID>
+    <ID>FireClaw</ID>
     <Label>炎の爪</Label>
     <Active>引っかいた</Active>
     <Passive>引っかかれた</Passive>
@@ -899,13 +899,13 @@
     <Form>Cut</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire</AttackID>
+      <AttackID>Fire</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>iceClaw</ID>
+    <ID>IceClaw</ID>
     <Label>氷の爪</Label>
     <Active>引っかいた</Active>
     <Passive>引っかかれた</Passive>
@@ -913,13 +913,13 @@
     <Form>Cut</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold</AttackID>
+      <AttackID>Cold</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>toxicSting</ID>
+    <ID>ToxicSting</ID>
     <Label>毒針</Label>
     <Active>毒針で刺した</Active>
     <Passive>毒針で刺された</Passive>
@@ -932,7 +932,7 @@
     <Power>3</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>agonyBite</ID>
+    <ID>AgonyBite</ID>
     <Label>激痛の噛みつき</Label>
     <Active>牙を突き立てた</Active>
     <Passive>牙を突き立てられた</Passive>
@@ -945,7 +945,7 @@
     <Power>3</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>toxicBite</ID>
+    <ID>ToxicBite</ID>
     <Label>毒噛みつき</Label>
     <Active>毒牙で噛んだ</Active>
     <Passive>毒牙で噛まれた</Passive>
@@ -958,28 +958,28 @@
     <Power>3</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>flareBite</ID>
+    <ID>FlareBite</ID>
     <Label>火炎噛みつき</Label>
     <Active>炎の牙で噛んだ</Active>
     <Passive>炎の牙で噛まれた</Passive>
     <Part>Head</Part>
     <Form>Pierce</Form>
-    <Element>fire</Element>
+    <Element>Fire</Element>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>bloodFangs</ID>
+    <ID>BloodFangs</ID>
     <Label>吸血</Label>
     <Active>血を吸った</Active>
     <Passive>血を吸われた</Passive>
     <Part>Head</Part>
     <Form>Pierce</Form>
     <OnHitEffect>Heal</OnHitEffect>
-    <OnHitElement>poison</OnHitElement>
+    <OnHitElement>Poison</OnHitElement>
     <OnHitPower>2</OnHitPower>
-    <OnHitShape>self</OnHitShape>
+    <OnHitShape>Self</OnHitShape>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>sleepTouch</ID>
+    <ID>SleepTouch</ID>
     <Label>眠りの掌</Label>
     <Active>掌で触れた</Active>
     <Passive>掌で触れられた</Passive>
@@ -992,30 +992,30 @@
     <Power>3</Power>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>fireBrawl</ID>
+    <ID>FireBrawl</ID>
     <Label>火炎格闘</Label>
     <Active>炎で打った</Active>
     <Passive>炎で打たれた</Passive>
     <Part>Core</Part>
     <Form>Blunt</Form>
-    <Element>fire</Element>
+    <Element>Fire</Element>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>coldBrawl</ID>
+    <ID>ColdBrawl</ID>
     <Label>冷気格闘</Label>
     <Active>冷気で打った</Active>
     <Passive>冷気で打たれた</Passive>
     <Part>Core</Part>
     <Form>Blunt</Form>
-    <Element>cold</Element>
+    <Element>Cold</Element>
   </AttackMethodDef>
   <AttackMethodDef>
-    <ID>poisonBrawl</ID>
+    <ID>PoisonBrawl</ID>
     <Label>毒格闘</Label>
     <Active>酸で打った</Active>
     <Passive>酸で打たれた</Passive>
     <Part>Core</Part>
     <Form>Blunt</Form>
-    <Element>poison</Element>
+    <Element>Poison</Element>
   </AttackMethodDef>
 </Defs>

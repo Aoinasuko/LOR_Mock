@@ -4,7 +4,13 @@ namespace Resanagia;
 
 // Keep the original opening even after water covers it. A flooded gallery
 // still has a solid floor, whereas a flooded shaft can keep flowing down.
-public sealed record Flood(Terrain Bed, int? Owner);
+public sealed record Flood(Terrain Bed, int? Owner)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int BedDepth { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public long EvaporatesAt { get; init; }
+}
 public readonly record struct FlowHead(int X, int Y, int Z, int? Owner)
 {
     internal long Key => Game.Index(X, Y, Z);
@@ -19,6 +25,8 @@ public partial class Tile
 public partial class Game
 {
     public Dictionary<long, FlowHead> FlowFront = [];
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public SortedDictionary<long, List<FlowHead>>? Evaporation;
 }
 
 public partial class Actor
@@ -153,7 +161,66 @@ public static partial class Sim
 
     internal static void AdvanceFlow(Game g)
     {
-        if (g.FlowFront.Count == 0) return;
+        if (g.FlowFront.Count > 0) SpreadFlow(g);
+        ExpireFloods(g);
+    }
+
+    // Only cells actually filled by a flow are scheduled. Natural seas, rivers,
+    // lakes and lava sources never enter the queue, even on distant maps.
+    internal static void ExpireFloods(Game g)
+    {
+        if (g.Evaporation is not { } schedule) return;
+        List<FlowHead>? openings = null;
+        while (schedule.Count > 0)
+        {
+            var (due, cells) = schedule.First();
+            if (due > g.Turn) break;
+            schedule.Remove(due);
+            foreach (var head in cells)
+            {
+                var tiles = head.Z == 0 ? g.Surface : g.Levels;
+                if (!tiles.TryGetValue(head.Key, out var tile) ||
+                    tile.Flood is not { } flood || flood.EvaporatesAt != due) continue;
+                tile.Flood = null;
+                if (tile.Channel is not (Terrain.Water or Terrain.Lava)) continue;
+                var rule = tile.Channel == Terrain.Lava ? FlowRules.Lava : FlowRules.Water;
+                g.FlowFront.Remove(head.Key);
+                tile.Depth = flood.BedDepth;
+                if (tile.BridgeMaterial == null) tile.Terrain = flood.Bed;
+                else tile.UnderBridge = flood.Bed;
+                if (rule.Handler is { } handler)
+                    WorldMod.Notify(g, handler, () => handler.OnEvaporated(g, head));
+                if (tile.Open) (openings ??= []).Add(head);
+            }
+        }
+        if (schedule.Count == 0) g.Evaporation = null;
+        if (openings == null) return;
+
+        // Uncover the entire shaft before testing landings. Resolve the lowest
+        // occupants first so an upper swimmer cannot displace a lower one.
+        var bottom = new Dictionary<long, int>();
+        foreach (var head in openings)
+            bottom[head.Key] = head.Z - g.DropDepth(head.X, head.Y, head.Z);
+        foreach (var item in g.Ground)
+            if (bottom.TryGetValue(Game.Index(item.X, item.Y, item.Z), out int z)) item.Z = z;
+        for (int i = 0; i < g.Corpses.Count; i++)
+        {
+            var body = g.Corpses[i];
+            if (bottom.TryGetValue(Game.Index(body.X, body.Y, body.Z), out int z))
+                g.Corpses[i] = body with { Z = z };
+        }
+        foreach (var a in g.Actors.Append(g.Player)
+            .Where(a => a.Alive && bottom.ContainsKey(Game.Index(a.X, a.Y, a.Z))).OrderBy(a => a.Z))
+        {
+            if (!a.Alive || CanFly(a) || !bottom.TryGetValue(Game.Index(a.X, a.Y, a.Z), out int z)) continue;
+            int origin = a.Z;
+            FindFallLanding(g, a, z, origin);
+            LandFall(g, a, origin - a.Z);
+        }
+    }
+
+    static void SpreadFlow(Game g)
+    {
         var active = g.FlowFront;
         g.FlowFront = [];
         // Each source fills one cell per tick. Newly filled cells cannot
@@ -170,7 +237,14 @@ public static partial class Sim
                 continue;
             }
             var t = to.Z == 0 ? g.Pin(to.X, to.Y) : g.At(to.X, to.Y, to.Z);
-            t.Flood = new(t.Terrain, from.Owner);
+            long due = rule.EvaporationTurns == 0 ? 0 : g.Turn + rule.EvaporationTurns;
+            t.Flood = new(t.Terrain, from.Owner) { BedDepth = t.Depth, EvaporatesAt = due };
+            if (due != 0)
+            {
+                var schedule = g.Evaporation ??= [];
+                if (!schedule.TryGetValue(due, out var cells)) schedule.Add(due, cells = []);
+                cells.Add(to);
+            }
             t.Terrain = lava ? Terrain.Lava : Terrain.Water;
             t.Depth = lava || to.Z > 0 ? 0 : Math.Max(1, -to.Z);
             g.Campfires.Remove(to.Key);

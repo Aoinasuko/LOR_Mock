@@ -165,6 +165,11 @@ public static partial class Society
     {
         var pool = g.Catalog.Where(i => i.Kind == kind && (effect == null || i.Effect == effect));
         if (basic) pool = pool.Where(i => Gear.Starter(i.BaseId) && !ItemDefinitions.All[i.BaseId].Rare);
+        return CopyPattern(g, pool, tier, known);
+    }
+
+    static Item CopyPattern(Game g, IEnumerable<Item> pool, int tier, bool known)
+    {
         var options = pool.Where(i => (int)i.Rarity == tier).ToArray();
         if (options.Length == 0) options = pool.OrderBy(i => Math.Abs((int)i.Rarity - tier)).Take(1).ToArray();
         var item = g.Pick(options).MakeCopy(g, known);
@@ -288,18 +293,24 @@ public static partial class Society
 
     public static void Generate(Game g) => Generate(g, postRequests: true);
 
-    internal static void Generate(Game g, bool postRequests)
+    internal static void Generate(Game g, bool postRequests, Action<GenerationProgress>? report = null)
     {
+        int done = 0, total = g.Sites.Count + 3;
+        report?.Invoke(new("Settlements", done, total));
         Workshops(g);
         Technology.Generate(g);
         Cooking.Generate(g);
+        report?.Invoke(new("Settlements", ++done, total));
         List<Site> ruins = [];
         foreach (Site site in g.Sites)
         {
-            if (site.IsTown) { PopulateTown(g, site); continue; }
-            if (site.Kind == SiteKind.Lair) continue;
-            if (site.EndZ != 0) ruins.Add(site);
-            PopulateLandmark(g, site);
+            if (site.IsTown) PopulateTown(g, site);
+            else if (site.Kind != SiteKind.Lair)
+            {
+                if (site.EndZ != 0) ruins.Add(site);
+                PopulateLandmark(g, site);
+            }
+            report?.Invoke(new("Settlements", ++done, total));
         }
         // Every legendary recipe has a surviving exemplar, including on worlds
         // where all the random drops happen to be lower grades.
@@ -312,11 +323,13 @@ public static partial class Society
         }
         Markets.Generate(g);
         Family.Generate(g);
+        report?.Invoke(new("Settlements", ++done, total));
         Roads.Generate(g);
         Guilds.Generate(g);
         foreach (var town in g.Sites.Where(s => s.IsTown)) SeatInformant(g, town);
         if (postRequests) Errands.Refresh(g);
         g.History = g.History.OrderBy(e => e.Year).ToList();
+        report?.Invoke(new("Settlements", total, total));
     }
 
     public static void StartingKit(Game g) => StartingKit(g, StartingKits.Select(g, g.Player.Species, g.Player.Background));

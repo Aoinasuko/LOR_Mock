@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StatusDef>
+    <ID>Blind</ID>
+    <Label>盲目</Label>
+    <Stacking>Longest</Stacking>
+    <PowerRate>2</PowerRate>
+    <Components>
+      <li><ID>Vision</ID><Class>Messages</Class><BeginKey>Blind.Begin</BeginKey><EndKey>Blind.End</EndKey></li>
+    </Components>
+  </StatusDef>
+  <StatusDef>
+    <ID>Wet</ID>
+    <Label>濡れ</Label>
+    <Stacking>Extend</Stacking>
+    <BaseTurns>10</BaseTurns>
+    <PowerRate>0</PowerRate>
+    <MaxTurns>30</MaxTurns>
+    <Components>
+      <li><ID>Quench</ID><Class>ElementScale</Class><ElementID>Fire</ElementID><Percent>50</Percent></li>
+      <li><ID>Conduct</ID><Class>ElementScale</Class><ElementID>Lightning</ElementID><Percent>150</Percent></li>
+    </Components>
+  </StatusDef>
+  <StatusDef>
+    <ID>Miasma</ID>
+    <Label>瘴気</Label>
+    <Stacking>PerElement</Stacking>
+    <BaseTurns>3</BaseTurns>
+    <PowerDivisor>3</PowerDivisor>
+    <Components>
+      <li><ID>Damage</ID><Class>MiasmaDamage</Class><Priority>0</Priority><PowerDivisor>6</PowerDivisor></li>
+      <li><ID>Spread</ID><Class>MiasmaSpread</Class><Priority>10</Priority><Radius>2</Radius><PowerDivisor>2</PowerDivisor></li>
+    </Components>
+  </StatusDef>
+</Defs>

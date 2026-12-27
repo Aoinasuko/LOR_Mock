@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <PanelDef>
-    <ID>Tidewatch.Status</ID>
-    <Color>85E4D3</Color>
-    <Option>Tidewatch.Meter</Option>
-    <Class>Tidewatch.Meter</Class>
-  </PanelDef>
-</Defs>

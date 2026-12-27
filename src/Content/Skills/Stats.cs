@@ -126,15 +126,32 @@ internal static class Stats
     {
         int endurance = Delta(a, Stat.Endurance);
         int hpRate = Math.Max(1, a.HpRate + a.TraitHpRate);
+        if (a.VitalBase > 0)
+        {
+            int baseline = Math.Max(1, a.VitalBase + 3 * endurance);
+            a.VitalMaximum = BodyDefinition.ScaleHp(baseline, hpRate);
+            if (a.EliteHealth) a.VitalMaximum = BodyDefinition.ScaleHp(a.VitalMaximum, 150);
+        }
         var prior = a.HpAdjustments ??= new int[a.Hp.Length];
         for (int i = 0; i < a.Hp.Length; i++)
         {
             int anatomy = a.MaxHp[i] - prior[i];
-            // Vital zones gain more staying power than small extremities.
-            int health = i == 1 ? endurance * 2 : i == 0 ? endurance : endurance / 2;
-            int max = Math.Max(1, anatomy + health);
-            max = Math.Max(1, (max * hpRate + 50) / 100);
-            if (a.EliteHealth) max = (3 * max + 1) / 2;
+            int max;
+            if (a.PartHpRates is { } rates)
+            {
+                // Use the final body budget once, even for a creature with no
+                // consciousness gauge. Keep permanent local changes separate.
+                int mutation = anatomy - BodyDefinition.ScaleHp(a.VitalBase, rates[i]);
+                max = Math.Max(1, BodyDefinition.ScaleHp(a.VitalMaximum, rates[i]) + mutation);
+            }
+            else
+            {
+                // Actors created directly by a DLL can supply absolute HP
+                // values without a BodyDef.
+                int health = i == 1 ? endurance * 2 : i == 0 ? endurance : endurance / 2;
+                max = BodyDefinition.ScaleHp(Math.Max(1, anatomy + health), hpRate);
+                if (a.EliteHealth) max = BodyDefinition.ScaleHp(max, 150);
+            }
             int missing = a.MaxHp[i] - a.Hp[i];
             // Wounds can exceed the reduced maximum. Keep their full severity
             // so swapping equipment at 1 HP cannot heal the wearer.

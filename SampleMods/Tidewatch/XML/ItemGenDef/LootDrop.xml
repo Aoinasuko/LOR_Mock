@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemGenDef>
+    <ID>TidewatchBait</ID>
+    <Components>
+      <li>
+        <ID>LootDrop</ID>
+        <Class>LootDrop</Class>
+        <Source>Floor</Source>
+        <ItemID>FishingBait</ItemID>
+        <Weight>2</Weight>
+        <Count>3</Count>
+        <MaxDepth>3</MaxDepth>
+        <Handler>Tidewatch.Bait</Handler>
+      </li>
+    </Components>
+  </ItemGenDef>
+</Defs>

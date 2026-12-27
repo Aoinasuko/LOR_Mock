@@ -45,7 +45,12 @@ public static class Loc
         words.Clear();
         // Simulation code looks up some labels by role, recipe or species. Build
         // these aliases from the resolved rows, never from translated words.
-        var bindings = new Dictionary<(string Type, string ID), (string Table,string Key)>();
+        var bindings = new Dictionary<(string Type, string ID), HashSet<(string Table,string Key)>>();
+        void Bind((string,string) reference,(string,string) name)
+        {
+            if (!bindings.TryGetValue(reference,out var group)) bindings[reference]=group=[];
+            group.Add(name);
+        }
         foreach (var (table, row, def) in XmlDefinitions.LabelSources())
         {
             string type = def.Name.LocalName;
@@ -53,7 +58,10 @@ public static class Loc
             string field = table == "Creatures" && row.Name.LocalName is not ("Boss" or "Resident")
                 ? "name" : "id";
             string key = (string?)row.Attribute(field) ?? (string?)row.Attribute("name") ?? id;
-            bindings[(type,id)] = (table == "Creatures" && row.Name.LocalName is "Boss" or "Resident" ? "UniqueNPC" : table, key);
+            var owner = DomainRows.Definition(def);
+            var address = (owner.Name.LocalName,DefinitionCatalog.Value(owner,"ID"));
+            Bind(address,(table == "Creatures" && row.Name.LocalName is "Boss" or "Resident" ? "UniqueNPC" : table, key));
+            Bind(address,(type,id));
         }
         foreach (string lang in Language == "Japanese" ? new[] { "Japanese" } : ["Japanese", Language])
             foreach (var pack in ContentPacks.Ordered)
@@ -67,13 +75,13 @@ public static class Loc
         // Keep simulation keys stable even when labels are translated or edited.
         foreach (var (table, row, def) in XmlDefinitions.LabelSources())
         {
-            if (def.Name.LocalName is not ("FormulaDef" or "AbilityDef" or "SkillDef" or "ElementDef" or "ElementAttackDef")
+            if (def.Name.LocalName is not ("Formula" or "Ability" or "Skill" or "Element" or "ElementAttack")
                 || def.Element("Label") is not { } label) continue;
             string id = DefinitionCatalog.Value(def, "ID");
             string key = def.Name.LocalName switch
             {
-                "FormulaDef" => DefinitionReferences.Formula(def),
-                "SkillDef" => DefinitionReferences.Resolve(def, "SkillDef", id),
+                "Formula" => DefinitionReferences.Formula(def),
+                "Skill" => DefinitionReferences.Resolve(def, "Skill", id),
                 _ => id
             };
             words[key] = Xml(def.Name.LocalName, id, "name", Xml(table, key, "name", label.Value));
@@ -89,14 +97,14 @@ public static class Loc
                 if (!words.TryAdd(original, value) && words[original] != value) ambiguous.Add(original);
             }
             // A slot can have different names on different bodies.
-            foreach (var body in DefinitionCatalog.Rows("BodyDef"))
+            foreach (var body in DomainRows.For("Body"))
             foreach (var part in body.Element("Parts")?.Elements("li") ?? [])
             {
                 string key = $"Body.{body.Element("ID")?.Value}.{part.Element("Slot")?.Value}";
                 if (part.Element("Label") is { } label && labels.TryGetValue(("Bodies", key, "name"), out var translated))
                     Record(label.Value, translated);
             }
-            foreach (var limb in DefinitionCatalog.Rows("BeastLimbDef"))
+            foreach (var limb in DomainRows.For("BeastLimb"))
             {
                 string key = $"BeastLimb.{limb.Element("ID")?.Value}";
                 if (limb.Element("Label") is { } label && labels.TryGetValue(("Bodies", key, "name"), out var translated))
@@ -153,7 +161,7 @@ public static class Loc
         }
     }
 
-    static void ReadLabels(string directory, Dictionary<(string Type,string ID), (string Table,string Key)> bindings)
+    static void ReadLabels(string directory, Dictionary<(string Type,string ID), HashSet<(string Table,string Key)>> bindings)
     {
         HashSet<(string, string, string)> seen = [];
         foreach (var (table, row) in Rows(directory))
@@ -168,7 +176,7 @@ public static class Loc
                     throw row.Error(Loc.T("Runtime.Loc.ReadLabels.02", attr.Name));
                 if (attr.Name == "glyph" || !seen.Add(tuple)) throw row.Error(Loc.T("Runtime.Loc.ReadLabels.03", tuple));
                 labels[tuple] = attr.Value;
-                if (bindings.TryGetValue((table,id), out var binding))
+                foreach (var binding in bindings.GetValueOrDefault((table,id)) ?? [])
                     labels[(binding.Table,binding.Key,attr.Name.LocalName)] = attr.Value;
             }
             foreach (var field in row.Elements())
@@ -179,7 +187,7 @@ public static class Loc
                     throw field.Error(Loc.T("Runtime.Loc.ReadLabels.04", table, id, name));
                 var values = LanguageList.Values(field);
                 labelLists[(table, id, key)] = values;
-                if (bindings.TryGetValue((table, id), out var binding))
+                foreach (var binding in bindings.GetValueOrDefault((table,id)) ?? [])
                     labelLists[(binding.Table, binding.Key, key)] = values;
             }
         }

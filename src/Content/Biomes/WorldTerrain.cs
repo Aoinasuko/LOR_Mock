@@ -2,7 +2,10 @@ using static Resanagia.Game;
 
 namespace Resanagia;
 
-public record Island(int X, int Y, int RadiusX, int RadiusY);
+public record Island(int X, int Y, int RadiusX, int RadiusY)
+{
+    internal readonly double Distance = Math.Sqrt(Math.Pow(X - Game.W / 2, 2) + Math.Pow(Y - Game.H / 2, 2));
+}
 public record Highway(int X1, int Y1, int X2, int Y2)
 {
     public bool Contains(int x, int y) => x >= X1 && x <= X2 && y >= Y1 && y <= Y2;
@@ -66,45 +69,50 @@ public static partial class WorldGen
         {
             double angle = (i + .5 + g.Roll(-14, 15) / 100.0) * Math.Tau / config.Islands;
             double u = Math.Cos(angle), v = Math.Sin(angle);
-            int extent = g.Roll(43_500, 45_300);
+            int limitExtent = Cx - config.MaxSeaWidth - (int)Math.Ceiling(config.MinRadius * 1.25);
+            int extent = g.Roll(43_500, Math.Min(45_300, limitExtent));
             double radius = extent / Math.Max(Math.Abs(u), Math.Abs(v));
-            int limit = (int)Math.Min((radius - 40_000) / 1.25, (49_500 - extent) / 1.25);
-            limit = Math.Min(limit, config.MaxRadius + 1);
+            int limit = (int)Math.Min((radius - 40_000) / 1.25, (Cx - config.MaxSeaWidth - extent) / 1.25);
+            limit = Math.Min(limit, config.MaxRadius) + 1;
             g.Islands.Add(new(Cx + (int)(u * radius), Cy + (int)(v * radius),
                 g.Roll(config.MinRadius, limit), g.Roll(config.MinRadius, limit)));
         }
     }
 
-    // Positive margin is dry land, negative margin measures the distance
-    // offshore along a radius, used to form a shallow continental shelf.
+    // The coast follows the outer sea band. Cut a bay through to open water
+    // for each island before adding its own shoreline back into the sea.
     static int Coast(Game g, int x, int y, out double margin)
     {
         double dx = x - Cx, dy = y - Cy;
         double r = Math.Sqrt(dx * dx + dy * dy);
-        if (r < 23_000) { margin = 4000; return 0; }
-        margin = 39_000 - r;
-        if (r < 40_500)
+        if (r < 37_000) { margin = 2000; return 0; }
+        var cfg = LandscapeSettings.Current;
+        double angle = Math.Atan2(dy, dx);
+        double wave = .5 + .26 * Math.Sin(19 * angle + Phase(g, 1))
+            + .16 * Math.Sin(59 * angle + Phase(g, 2)) + .08 * Math.Sin(291 * angle + Phase(g, 3));
+        double sea = cfg.MinSeaWidth + wave * (cfg.MaxSeaWidth - cfg.MinSeaWidth);
+        const int rounding = 6500;
+        double u = rounding - Math.Min(x, W - 1 - x), v = rounding - Math.Min(y, H - 1 - y);
+        margin = rounding - sea - (u > 0 && v > 0 ? Math.Sqrt(u * u + v * v) : Math.Max(u, v));
+        double offshore = double.NegativeInfinity;
+        for (int i = 0; i < g.Islands.Count; i++)
         {
-            double a = Math.Atan2(dy, dx);
-            double radius = 33_500 + 3070 * Math.Sin(3 * a + Phase(g, 1)) + 2140 * Math.Cos(5 * a + Phase(g, 2))
-                + 1670 * Math.Sin(8 * a + Phase(g, 3)) + 925 * Math.Sin(19 * a + Phase(g, 4))
-                + 415 * Math.Cos(41 * a + Phase(g, 5)) + 195 * Math.Sin(103 * a + Phase(g, 6))
-                + 88 * Math.Cos(257 * a + Phase(g, 7)) + 38 * Math.Sin(611 * a + Phase(g, 8));
-            margin = Math.Min(radius, 39_000) - r;
-            if (margin >= 0) return 0;
+            var a = g.Islands[i];
+            int ix = a.X - Cx, iy = a.Y - Cy;
+            if (dx * ix + dy * iy <= 0) continue;
+            double offset = Math.Abs(dx * iy - dy * ix) / a.Distance;
+            double channel = offset - Math.Max(a.RadiusX, a.RadiusY) * 1.25 - 450 - wave * 240;
+            margin = Math.Min(margin, Math.Max(39_000 - r, channel));
+            double nx = (x - a.X) / (double)a.RadiusX, ny = (y - a.Y) / (double)a.RadiusY;
+            if (Math.Abs(nx) > 2.5 || Math.Abs(ny) > 2.5) continue;
+            double t = Math.Atan2(ny, nx);
+            double edge = 1 + .13 * Math.Sin(3 * t + i) + .07 * Math.Cos(7 * t - i) + .04 * Math.Sin(15 * t + i);
+            double d = (edge - Math.Sqrt(nx * nx + ny * ny)) * Math.Min(a.RadiusX, a.RadiusY);
+            if (d >= 0) { margin = d; return i + 1; }
+            offshore = Math.Max(offshore, d);
         }
-        if (r >= 38_000)
-            for (int i = 0; i < g.Islands.Count; i++)
-            {
-                var a = g.Islands[i];
-                double u = (x - a.X) / (double)a.RadiusX, v = (y - a.Y) / (double)a.RadiusY;
-                if (Math.Abs(u) > 2.5 || Math.Abs(v) > 2.5) continue;
-                double t = Math.Atan2(v, u);
-                double edge = 1 + .13 * Math.Sin(3 * t + i) + .07 * Math.Cos(7 * t - i) + .04 * Math.Sin(15 * t + i);
-                double d = (edge - Math.Sqrt(u * u + v * v)) * Math.Min(a.RadiusX, a.RadiusY);
-                margin = Math.Max(margin, d);
-                if (d >= 0) return i + 1;
-            }
+        if (margin >= 0) return 0;
+        margin = Math.Max(margin, offshore);
         return -1;
     }
 
@@ -112,50 +120,9 @@ public static partial class WorldGen
     public static bool IsMainland(Game g, int x, int y) => Landmass(g, x, y) == 0;
     public static bool IsLand(Game g, int x, int y)
     {
-        int area = Landmass(g, x, y);
-        return area > 0 || area == 0 && RiverDepth(g, x, y) == 0;
-    }
-
-    // Meandering basins. Narrow river crossings change depth by one
-    // level per step, down to a channel several floors below the bank.
-    static int RiverX(Game g, int i, int y)
-    {
-        double dy = y - Cy;
-        int mid = Cx + 110 + i * LandscapeSettings.Current.Spacing;
-        double a = Phase(g, i + 17);
-        return mid + (int)(1180 * (Math.Sin(a + dy / 3150) - Math.Sin(a))
-            + 178 * Math.Sin(dy / 465) + 17 * Math.Sin(dy / 41) + 2 * Math.Sin(dy / 5));
-    }
-    static int HalfWidth(int i, int y) => (i == 0 ? LandscapeSettings.Current.CentralWidth : LandscapeSettings.Current.OuterWidth) + (int)(3 * Math.Sin(i + (y - Cy) / 220.0));
-    static int RiverDepth(Game g, int x, int y)
-    {
-        int col = x - Cx - 110;
-        int i = LandscapeSettings.Basin(col);
-        if (Math.Abs(i) > LandscapeSettings.Current.Pairs || Math.Abs(col - LandscapeSettings.Current.Spacing * i) > 2620) return 0;
-        return Math.Clamp(1 + HalfWidth(i, y) - Math.Abs(x - RiverX(g, i, y)), 0, LandscapeSettings.Current.Depth);
-    }
-
-    // A river may be much narrower than one map cell. Sample its centreline
-    // over the cell rather than hoping to hit one water tile at its centre.
-    public static bool RiverCrosses(Game g, int x, int y, int size)
-    {
-        if (size < 1) return false;
-        for (int i = -LandscapeSettings.Current.Pairs; i <= LandscapeSettings.Current.Pairs; i++)
-        {
-            int mid = Cx + 110 + i * LandscapeSettings.Current.Spacing;
-            if (mid < x - 2620 || mid >= x + size + 2620) continue;
-            int bottom = Math.Min(H - 1, y + size - 1);
-            int last = RiverX(g, i, y);
-            for (int row = y; row <= bottom; row += Math.Min(64, bottom - row))
-            {
-                int centre = RiverX(g, i, row), width = HalfWidth(i, row);
-                if (Math.Max(centre, last) + width >= x && Math.Min(centre, last) - width < x + size &&
-                    IsMainland(g, centre, row)) return true;
-                last = centre;
-                if (row == bottom) break;
-            }
-        }
-        return false;
+        if (!g.Inside(x, y)) return false;
+        var channel = Natural(g, x, y).Channel;
+        return channel == Terrain.Lava || SurfaceData.Of(channel).Layer != TerrainLayer.Liquid;
     }
 
     static Biome Climate(Game g, int x, int y)
@@ -166,8 +133,7 @@ public static partial class WorldGen
             + 1340 * Math.Cos(y / 1640.0 - x / 1210.0) + 115 * Math.Sin((x + y) / 62.0);
         if ((g.Seed & 1) != 0) u = -u;
         if ((g.Seed & 2) != 0) v = -v;
-        static int Zone(double d) => d < -10_000 ? 0 : d < 10_000 ? 1 : 2;
-        return BiomeData.Select(g.Seed, 3 * Zone(v) + Zone(u), x, y);
+        return BiomeData.Select(g.Seed, u, v, x, y);
     }
 
     public static Tile Natural(Game g, int x, int y)
@@ -182,7 +148,8 @@ public static partial class WorldGen
         double ridge = Math.Sin(x / 50.0 - y / 31.0 + Phase(g, 11)) + Math.Sin(y / 28.0 + x / 59.0 + Phase(g, 12))
             + .45 * Math.Cos(x * .39 + y * .41);
         int height = (int)Math.Max(0, region.Elevation + (steep ? 1.6 : .8) * ridge + (steep && ridge > 1 ? 5 : 0));
-        int depth = area == 0 ? RiverDepth(g, x, y) : 0;
+        var water = area == 0 ? InlandWater.SampleAt(g, x, y) : default;
+        int depth = water.Depth;
         int r = (int)(Sample(g.Seed, x, y) % 100);
         Terrain terrain = region.Cover[r];
         if (terrain == Terrain.Ground && ridge < region.Magma / 10.0) terrain = Terrain.Lava;
@@ -201,20 +168,18 @@ public static partial class WorldGen
         if (depth > 0)
         {
             int period = LandscapeSettings.Current.FallPeriod;
-            bool fall = steep && (y + g.Seed % period) % period == 0;
+            bool fall = !water.Lake && steep && ((water.Horizontal ? x : y) + g.Seed % period) % period == 0;
             terrain = fall ? Terrain.Fall : Terrain.Water;
             if (fall) depth = 0;
         }
         var tile = new Tile { Biome = biome, Terrain = terrain, Height = Math.Min(height, (int)(margin / 4)), Depth = depth };
-        bool river = terrain is Terrain.Water or Terrain.Fall;
-        if (g.RoadAt(x, y, river) is { } road)
+        bool wet = terrain != Terrain.Lava && tile.Surface.Layer == TerrainLayer.Liquid;
+        if (g.RoadAt(x, y, wet) is { } road)
         {
-            if (river)
+            if (wet)
             {
-                // Key the draw by river and road, never by the individual
-                // square. Every lane of a crossing uses the same material.
-                int basin = LandscapeSettings.Basin(x - Cx - 110);
-                bool wood = (Sample(g.Seed ^ basin, road.X1, road.Y1) & 1) == 0;
+                // A junction between two river channels must not split a deck.
+                bool wood = (Sample(g.Seed, road.X1, road.Y1) & 1) == 0;
                 Bridges.Cover(tile, wood ? "hinoki" : "slate");
             }
             else if (terrain == Terrain.Lava) Bridges.Cover(tile, "slate");
@@ -304,31 +269,37 @@ public static partial class WorldGen
         if (g.Year > g.HistoryYears) g.CommitTerrain();
     }
 
-    // Every settlement has a link within its own landmass. Only short river
-    // crossings are bridged. No road can fill in the sea between two islands.
+    // A failed survey must not add a town to the connected set. Try its next
+    // neighbour, keeping every route on the same landmass.
     static void Highways(Game g)
     {
         Road(g, g.Sites[0], g.Sites[1]);
         foreach (var group in g.Sites.Where(s => s.IsTown).GroupBy(s => Landmass(g, s.X, s.Y)))
         {
             var towns = group.ToList();
-            var connected = new List<Site> { towns[0] };
-            towns.RemoveAt(0);
-            while (towns.Count > 0)
+            var connected = new HashSet<int>();
+            var frontier = new PriorityQueue<(Site From, Site To), (int Length, int Order, int Index)>();
+            void Connect(Site from)
             {
-                var edge = (from a in connected from b in towns orderby Distance(a, b) select (a, b)).First();
-                Road(g, edge.a, edge.b);
-                connected.Add(edge.b);
-                towns.Remove(edge.b);
+                connected.Add(from.Id);
+                for (int i = 0; i < towns.Count; i++)
+                {
+                    var to = towns[i];
+                    if (!connected.Contains(to.Id))
+                        frontier.Enqueue((from, to), (Distance(from, to), connected.Count, i));
+                }
             }
+            Connect(towns[0]);
+            while (connected.Count < towns.Count && frontier.TryDequeue(out var edge, out _))
+                if (!connected.Contains(edge.To.Id) && Road(g, edge.From, edge.To)) Connect(edge.To);
         }
     }
 
-    static void Road(Game g, Site a, Site b)
+    static bool Road(Game g, Site a, Site b, bool surveyOnly = false)
     {
-        if (g.Ways.Any(w => w.Connects(a.Id, b.Id))) return;
+        if (g.Ways.Any(w => w.Connects(a.Id, b.Id))) return true;
         int area = Landmass(g, a.X, a.Y);
-        if (area < 0 || area != Landmass(g, b.X, b.Y)) return;
+        if (area < 0 || area != Landmass(g, b.X, b.Y)) return false;
         static Highway Line(int x, int y, int u, int v)
             => new(Math.Min(x, u), Math.Min(y, v), Math.Max(x, u), Math.Max(y, v));
         bool Clear(Highway road)
@@ -341,19 +312,22 @@ public static partial class WorldGen
             // diving. New streets may cross at the bridge itself or farther off.
             if (road.Y1 <= Cy + 3 && road.Y2 >= Cy + 1 && road.X1 <= Cx + 145 && road.X2 >= Cx + 75)
                 return false;
-            // Survey at most every 64 tiles for a headland on long roads.
-            // Ocean is also checked at tile resolution in Natural.
+            // Check every step along a shore and both ends of the segment.
             int span = road.X2 - road.X1 + road.Y2 - road.Y1;
-            for (int i = 0; i <= span; i += 64)
-                if (Landmass(g, road.X1 == road.X2 ? road.X1 : road.X1 + i,
-                                road.Y1 == road.Y2 ? road.Y1 : road.Y1 + i) != area) return false;
-            return true;
+            for (int i = 0; ; )
+            {
+                if (Coast(g, road.X1 == road.X2 ? road.X1 : road.X1 + i,
+                             road.Y1 == road.Y2 ? road.Y1 : road.Y1 + i, out double margin) != area) return false;
+                if (i == span) return true;
+                i = Math.Min(span, i + (margin < 192 ? 1 : 64));
+            }
         }
         int cx = area == 0 ? Cx : g.Islands[area - 1].X;
         int cy = area == 0 ? Cy : g.Islands[area - 1].Y;
         bool TryPath(params Highway[] path)
         {
             if (!path.All(Clear)) return false;
+            if (surveyOnly) return true;
             foreach (var r in path)
             {
                 if (r.X1 == r.X2 && r.Y1 == r.Y2 || g.Roads.Contains(r)) continue;
@@ -364,9 +338,69 @@ public static partial class WorldGen
             Roads.Link(g, a, b, path);
             return true;
         }
-        if (TryPath(Line(a.X, a.Y, b.X, a.Y), Line(b.X, a.Y, b.X, b.Y))) return;
-        if (TryPath(Line(a.X, a.Y, a.X, b.Y), Line(a.X, b.Y, b.X, b.Y))) return;
-        if (TryPath(Line(a.X, a.Y, cx, a.Y), Line(cx, a.Y, cx, b.Y), Line(cx, b.Y, b.X, b.Y))) return;
-        TryPath(Line(a.X, a.Y, a.X, cy), Line(a.X, cy, b.X, cy), Line(b.X, cy, b.X, b.Y));
+        if (TryPath(Line(a.X, a.Y, b.X, a.Y), Line(b.X, a.Y, b.X, b.Y)) ||
+            TryPath(Line(a.X, a.Y, a.X, b.Y), Line(a.X, b.Y, b.X, b.Y)) ||
+            TryPath(Line(a.X, a.Y, cx, a.Y), Line(cx, a.Y, cx, b.Y), Line(cx, b.Y, b.X, b.Y)) ||
+            TryPath(Line(a.X, a.Y, a.X, cy), Line(a.X, cy, b.X, cy), Line(b.X, cy, b.X, b.Y))) return true;
+
+        // A peninsula can have an inlet on either axis. Follow the headland
+        // inward in short orthogonal sections, then link the inland endpoints.
+        // Roads.Link records each corner so caravans follow the same detour.
+        bool Approach(Site town, out RoadPoint p, out List<Highway> path)
+        {
+            path = [];
+            p = new(town.X, town.Y);
+            int tx = cx, ty = cy;
+            if (area == 0)
+            {
+                const int inland = 37_500;
+                double x = town.X - cx, y = town.Y - cy;
+                if (x * x + y * y <= (double)inland * inland) return true;
+                // Each inlet has a nearly constant width. A radial line near
+                // its shore can run into it as the two rays converge. Aim
+                // between the neighbouring inlets, clear of both coastlines.
+                double direction = Math.Atan2(y, x);
+                double left = -Math.Tau, right = Math.Tau;
+                foreach (var island in g.Islands)
+                {
+                    double delta = Math.Atan2(island.Y - cy, island.X - cx) - direction;
+                    left = Math.Max(left, delta > 0 ? delta - Math.Tau : delta);
+                    right = Math.Min(right, delta < 0 ? delta + Math.Tau : delta);
+                }
+                double course = direction + (left + right) / 2;
+                tx += (int)Math.Round(inland * Math.Cos(course));
+                ty += (int)Math.Round(inland * Math.Sin(course));
+            }
+            while (true)
+            {
+                double dx = p.X - tx, dy = p.Y - ty;
+                double distance = Math.Sqrt(dx * dx + dy * dy);
+                if (distance < 1) return true;
+                int step = Math.Min(2048, (int)Math.Round(distance));
+                int minimum = Math.Min(step, 32);
+                for (; step >= minimum; step /= 2)
+                {
+                    var next = new RoadPoint(p.X - (int)Math.Round(dx * step / distance),
+                        p.Y - (int)Math.Round(dy * step / distance));
+                    var first = Line(p.X, p.Y, next.X, p.Y);
+                    var last = Line(next.X, p.Y, next.X, next.Y);
+                    if (!Clear(first) || !Clear(last))
+                    {
+                        first = Line(p.X, p.Y, p.X, next.Y);
+                        last = Line(p.X, next.Y, next.X, next.Y);
+                        if (!Clear(first) || !Clear(last)) continue;
+                    }
+                    if (first.X1 != first.X2 || first.Y1 != first.Y2) path.Add(first);
+                    if (last.X1 != last.X2 || last.Y1 != last.Y2) path.Add(last);
+                    p = next;
+                    break;
+                }
+                if (step < minimum) return false;
+            }
+        }
+        if (!Approach(a, out var start, out var before) || !Approach(b, out var end, out var after)) return false;
+        after.Reverse();
+        return TryPath([.. before, Line(start.X, start.Y, end.X, start.Y), Line(end.X, start.Y, end.X, end.Y), .. after]) ||
+            TryPath([.. before, Line(start.X, start.Y, start.X, end.Y), Line(start.X, end.Y, end.X, end.Y), .. after]);
     }
 }

@@ -11,7 +11,6 @@ internal sealed partial class Adventure
     enum PausePoint { None, Death, Signature, Retired }
     Question? question;
     PausePoint pausePoint;
-    long deathReadyAt;
     int warningPage;
     const int WarningLines = 6;
     bool confirming => question != null;
@@ -59,8 +58,6 @@ internal sealed partial class Adventure
         g.Retired = retired;
         pausePoint = retired ? PausePoint.Retired : PausePoint.Death;
         if (SaveAtExit()) notice = "";
-        // Saving a large world must not eat into the visible two seconds.
-        if (!retired) deathReadyAt = Environment.TickCount64 + 2000;
     }
 
     void Answer(Keys keys)
@@ -86,7 +83,7 @@ internal sealed partial class Adventure
             else if (k is Keys.Escape or Keys.N) pausePoint = PausePoint.None;
             return;
         }
-        if (keys != Keys.Enter || awaitingDeath && Environment.TickCount64 < deathReadyAt) return;
+        if (keys != Keys.Enter) return;
         bool retired = awaitingRetirement;
         pausePoint = PausePoint.None;
         notice = "";

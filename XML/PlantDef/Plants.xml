@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <PlantDef>
-    <ID>wheat</ID>
+    <ID>Wheat</ID>
     <Label>金穂麦</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -15,11 +14,12 @@
     <Spread>Seed</Spread>
     <Vigor>3</Vigor>
     <Range>2</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>millet</ID>
+    <ID>Millet</ID>
     <Label>白粒黍</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Mountain</li>
@@ -31,11 +31,12 @@
     <Spread>Seed</Spread>
     <Vigor>4</Vigor>
     <Range>2</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>yam</ID>
+    <ID>Yam</ID>
     <Label>石皮芋</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Mountain</li>
@@ -48,11 +49,12 @@
     <Spread>Runner</Spread>
     <Vigor>7</Vigor>
     <Range>1</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>sunpea</ID>
+    <ID>Sunpea</ID>
     <Label>日輪豆</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Jungle</li>
@@ -64,11 +66,12 @@
     <Spread>Burst</Spread>
     <Vigor>6</Vigor>
     <Range>5</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>rainrice</ID>
+    <ID>Rainrice</ID>
     <Label>雨音米</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Jungle</li>
@@ -80,11 +83,12 @@
     <Spread>Water</Spread>
     <Vigor>6</Vigor>
     <Range>8</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>silkroot</ID>
+    <ID>Silkroot</ID>
     <Label>絹根大根</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Snow</li>
@@ -96,11 +100,12 @@
     <Spread>Seed</Spread>
     <Vigor>4</Vigor>
     <Range>1</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>sapphire</ID>
+    <ID>Sapphire</ID>
     <Label>青玉瓜</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -112,11 +117,12 @@
     <Spread>Animal</Spread>
     <Vigor>4</Vigor>
     <Range>10</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>heron</ID>
+    <ID>Heron</ID>
     <Label>白鷺菜</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -128,11 +134,12 @@
     <Spread>Seed</Spread>
     <Vigor>3</Vigor>
     <Range>1</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>nightbean</ID>
+    <ID>Nightbean</ID>
     <Label>夜光豆</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Forest</li>
       <li>Jungle</li>
@@ -144,11 +151,12 @@
     <Spread>Burst</Spread>
     <Vigor>4</Vigor>
     <Range>4</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>orchard</ID>
+    <ID>Orchard</ID>
     <Label>鹿角南瓜</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Forest</li>
       <li>Mountain</li>
@@ -160,11 +168,12 @@
     <Spread>Animal</Spread>
     <Vigor>5</Vigor>
     <Range>9</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>pale</ID>
+    <ID>Pale</ID>
     <Label>雪さらし葱</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Snow</li>
       <li>Alpine</li>
@@ -176,11 +185,12 @@
     <Spread>Runner</Spread>
     <Vigor>7</Vigor>
     <Range>1</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>snowpear</ID>
+    <ID>Snowpear</ID>
     <Label>雪針苺</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Snow</li>
       <li>Mountain</li>
@@ -192,11 +202,12 @@
     <Spread>Animal</Spread>
     <Vigor>4</Vigor>
     <Range>13</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>sunchili</ID>
+    <ID>Sunchili</ID>
     <Label>火鳥唐辛子</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Desert</li>
       <li>Volcano</li>
@@ -204,22 +215,23 @@
     <Days>2</Days>
     <Yield>3</Yield>
     <Effect>Damage</Effect>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Power>5</Power>
     <Touch>2</Touch>
     <Spread>Animal</Spread>
     <Vigor>2</Vigor>
     <Range>10</Range>
     <Exposure>
-      <Method>sap</Method>
+      <Method>ExposurePathSap</Method>
       <Trigger>Contact</Trigger>
       <Effect>Damage</Effect>
     </Exposure>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>dewmelon</ID>
+    <ID>Dewmelon</ID>
     <Label>露だめ西瓜</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Desert</li>
     </Biomes>
@@ -230,11 +242,12 @@
     <Spread>Animal</Spread>
     <Vigor>3</Vigor>
     <Range>9</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>kingsvine</ID>
+    <ID>Kingsvine</ID>
     <Label>王冠蔓</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Jungle</li>
     </Biomes>
@@ -246,11 +259,12 @@
     <Spread>Runner</Spread>
     <Vigor>8</Vigor>
     <Range>1</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>coalgrain</ID>
+    <ID>Coalgrain</ID>
     <Label>炭焼き稗</Label>
-    <Type>Crop</Type>
     <Biomes>
       <li>Lava</li>
       <li>Volcano</li>
@@ -262,12 +276,17 @@
     <Spread>Seed</Spread>
     <Vigor>4</Vigor>
     <Range>2</Range>
+    <IsCrop>true</IsCrop>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>bleedHerb</ID>
+    <ID>BleedHerb</ID>
     <Label>ブリードハーブ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Grass</li><li>Forest</li></Biomes>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Regen</Effect>
@@ -277,12 +296,16 @@
     <Spread>Runner</Spread>
     <Vigor>10</Vigor>
     <Range>1</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>healleaf</ID>
+    <ID>Healleaf</ID>
     <Label>ヒールルート</Label>
     <Type>Herb</Type>
-    <Biomes><li>Grass</li><li>Forest</li></Biomes>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+    </Biomes>
     <Days>1</Days>
     <Yield>2</Yield>
     <Effect>Heal</Effect>
@@ -292,12 +315,16 @@
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>24</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>antidoHerb</ID>
+    <ID>AntidoHerb</ID>
     <Label>アンチドハーブ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Grass</li><li>Forest</li></Biomes>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Antidote</Effect>
@@ -307,12 +334,16 @@
     <Spread>Runner</Spread>
     <Vigor>3</Vigor>
     <Range>1</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>poisonHerb</ID>
+    <ID>PoisonHerb</ID>
     <Label>ポイズンハーブ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Grass</li><li>Forest</li></Biomes>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Poison</Effect>
@@ -321,19 +352,23 @@
     <OnEat>true</OnEat>
     <Touch>5</Touch>
     <Exposure>
-      <Method>sap</Method>
+      <Method>ExposurePathSap</Method>
       <Trigger>Contact</Trigger>
       <Effect>Poison</Effect>
     </Exposure>
     <Spread>Runner</Spread>
     <Vigor>3</Vigor>
     <Range>1</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>puffcap</ID>
+    <ID>Puffcap</ID>
     <Label>カラマッシュ</Label>
     <Type>Mushroom</Type>
-    <Biomes><li>Grass</li><li>Forest</li></Biomes>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+    </Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
     <Effect>Food</Effect>
@@ -343,12 +378,15 @@
     <Spread>Spore</Spread>
     <Vigor>4</Vigor>
     <Range>5</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>sleepMush</ID>
+    <ID>SleepMush</ID>
     <Label>スリープマッシュ</Label>
     <Type>Mushroom</Type>
-    <Biomes><li>Jungle</li></Biomes>
+    <Biomes>
+      <li>Jungle</li>
+    </Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
     <Effect>Sleep</Effect>
@@ -357,19 +395,22 @@
     <OnEat>true</OnEat>
     <Spores>6</Spores>
     <Exposure>
-      <Method>spores</Method>
+      <Method>ExposurePathSpores</Method>
       <Trigger>Inhaled</Trigger>
       <Effect>Sleep</Effect>
     </Exposure>
     <Spread>Spore</Spread>
     <Vigor>4</Vigor>
     <Range>5</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>paralyzeMush</ID>
+    <ID>ParalyzeMush</ID>
     <Label>パライズマッシュ</Label>
     <Type>Mushroom</Type>
-    <Biomes><li>Jungle</li></Biomes>
+    <Biomes>
+      <li>Jungle</li>
+    </Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
     <Effect>Paralysis</Effect>
@@ -378,19 +419,22 @@
     <OnEat>true</OnEat>
     <Spores>5</Spores>
     <Exposure>
-      <Method>spores</Method>
+      <Method>ExposurePathSpores</Method>
       <Trigger>Inhaled</Trigger>
       <Effect>Paralysis</Effect>
     </Exposure>
     <Spread>Spore</Spread>
     <Vigor>4</Vigor>
     <Range>5</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>heroAgave</ID>
+    <ID>HeroAgave</ID>
     <Label>ヒーローアガベ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Desert</li></Biomes>
+    <Biomes>
+      <li>Desert</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Hero</Effect>
@@ -400,12 +444,15 @@
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>8</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>weakAgave</ID>
+    <ID>WeakAgave</ID>
     <Label>ウィークアガベ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Desert</li></Biomes>
+    <Biomes>
+      <li>Desert</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Frailty</Effect>
@@ -415,12 +462,15 @@
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>8</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>eagleAdenium</ID>
+    <ID>EagleAdenium</ID>
     <Label>イーグルアデニウム</Label>
     <Type>Herb</Type>
-    <Biomes><li>Desert</li></Biomes>
+    <Biomes>
+      <li>Desert</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>EagleEye</Effect>
@@ -430,12 +480,15 @@
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>8</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>reliefHerb</ID>
+    <ID>ReliefHerb</ID>
     <Label>リリーフハーブ</Label>
     <Type>Herb</Type>
-    <Biomes><li>Snow</li></Biomes>
+    <Biomes>
+      <li>Snow</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Relief</Effect>
@@ -445,12 +498,15 @@
     <Spread>Runner</Spread>
     <Vigor>3</Vigor>
     <Range>1</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>manaRoot</ID>
+    <ID>ManaRoot</ID>
     <Label>マナルート</Label>
     <Type>Herb</Type>
-    <Biomes><li>Snow</li></Biomes>
+    <Biomes>
+      <li>Snow</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>ManaHeal</Effect>
@@ -460,27 +516,41 @@
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>8</Range>
+    <IsBase>true</IsBase>
   </PlantDef>
   <PlantDef>
-    <ID>freezeMoss</ID>
+    <ID>FreezeMoss</ID>
     <Label>フリーズモス</Label>
     <Type>Herb</Type>
-    <Biomes><li>Snow</li></Biomes>
+    <Biomes>
+      <li>Snow</li>
+    </Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
     <Effect>Damage</Effect>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Power>12</Power>
     <OnUse>false</OnUse>
     <OnEat>true</OnEat>
     <Touch>12</Touch>
     <Exposure>
-      <Method>sap</Method>
+      <Method>ExposurePathSap</Method>
       <Trigger>Contact</Trigger>
       <Effect>Damage</Effect>
     </Exposure>
     <Spread>Wind</Spread>
     <Vigor>3</Vigor>
     <Range>8</Range>
+    <IsBase>true</IsBase>
+  </PlantDef>
+  <PlantDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>FloraGeneration</ID>
+        <Class>FloraGeneration</Class>
+        <Generated>200</Generated>
+      </li>
+    </Components>
   </PlantDef>
 </Defs>

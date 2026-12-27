@@ -1,79 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="statStrength" itemName="Strength" />
-  <Def id="statEndurance" itemName="Endurance" />
-  <Def id="statDexterity" itemName="Dexterity" />
-  <Def id="statIntellect" itemName="Intellect" />
-  <Def id="statMagic" itemName="Magic" />
-  <Def id="statCharisma" itemName="Charisma" />
-  <Def id="bonusVitality" itemName="Vitality" />
-  <Def id="bonusMana" itemName="Mana" />
-  <Def id="resistFire" itemName="Fire" />
-  <Def id="resistCold" itemName="Cold" />
-  <Def id="resistLightning" itemName="Lightning" />
-  <Def id="resistPoison" itemName="Poison" />
-  <Def id="resistMental" itemName="Mental" />
-  <Def id="resistChaos" itemName="Chaos" />
-  <Def id="resistHoly" itemName="Holy" />
-  <Def id="resistMagic" itemName="Magic" />
-  <Def id="resistPhysical" itemName="Physical" />
-  <Def id="bonusDefense" itemName="Protection" />
-  <Def id="bonusDefenseDown" itemName="Misfortune" />
-  <Def id="skillUnarmed" itemName="Expertise" />
-  <Def id="skillEvasion" itemName="Expertise" />
-  <Def id="skillLightArmor" itemName="Expertise" />
-  <Def id="skillHeavyArmor" itemName="Expertise" />
-  <Def id="skillCasting" itemName="Expertise" />
-  <Def id="skillNegotiation" itemName="Craft" />
-  <Def id="skillTaming" itemName="Craft" />
-  <Def id="skillForaging" itemName="Craft" />
-  <Def id="skillMixing" itemName="Craft" />
-  <Def id="skillSubdue" itemName="Craft" />
-  <Def id="skillSwimming" itemName="Craft" />
-  <Def id="skillBreakfall" itemName="Craft" />
-  <Def id="skillCooking" itemName="Craft" />
-  <Def id="skillWeaponSmith" itemName="Craft" />
-  <Def id="skillArmorSmith" itemName="Craft" />
-  <Def id="skillAlchemy" itemName="Craft" />
-  <Def id="skillToolmaking" itemName="Craft" />
-  <Def id="skillBinding" itemName="Craft" />
-  <Def id="skillFarming" itemName="Craft" />
-  <Def id="skillFelling" itemName="Craft" />
-  <Def id="skillMining" itemName="Craft" />
-  <Def id="skillDetection" itemName="Craft" />
-  <Def id="skillReading" itemName="Craft" />
-  <Def id="skillTheft" itemName="Craft" />
-  <Def id="skillFishing" itemName="Craft" />
-  <Def id="skillSword" itemName="Expertise" />
-  <Def id="skillDagger" itemName="Expertise" />
-  <Def id="skillMace" itemName="Expertise" />
-  <Def id="skillSpear" itemName="Expertise" />
-  <Def id="skillBow" itemName="Expertise" />
-  <Def id="skillCalligraphy" itemName="Craft" />
-  <Def id="bonusDiceSides" itemName="Force" />
-  <Def id="bonusMagic" itemName="Sorcery" />
-  <Def id="immunityPoison" itemName="Poison Ward" />
-  <Def id="immunitySleep" itemName="Sleep Ward" />
-  <Def id="immunityParalysis" itemName="Paralysis Ward" />
-  <Def id="immunityPetrification" itemName="Petrification Ward" />
-  <Def id="immunityHallucination" itemName="Hallucination Ward" />
-  <Def id="immunityBlind" itemName="Blindness Ward" />
-  <Def id="elementalFire" itemName="Fire Strike" />
-  <Def id="elementalCold" itemName="Cold Strike" />
-  <Def id="elementalLightning" itemName="Lightning Strike" />
-  <Def id="elementalPoison" itemName="Poison Strike" />
-  <Def id="elementalMental" itemName="Mental Strike" />
-  <Def id="elementalChaos" itemName="Chaos Strike" />
-  <Def id="elementalHoly" itemName="Holy Strike" />
-  <Def id="elementalMagic" itemName="Magic Strike" />
-  <Def id="slayerHuman" itemName="Human Slaying" />
-  <Def id="slayerFairy" itemName="Fairy Slaying" />
-  <Def id="slayerUndead" itemName="Undead Slaying" />
-  <Def id="slayerDragon" itemName="Dragon Slaying" />
-  <Def id="senseInfrared" itemName="Infrared" />
-  <Def id="senseTelepathy" itemName="Telepathy" />
-  <Def id="immunityMist" itemName="Mist Ward" />
-  <Def id="bonusReflection" itemName="Reflection" />
-  <Def id="bonusLuck" itemName="Luck" />
-  <Def id="bonusLevitation" itemName="Levitation" />
+  <Def id="StatStrength" itemName="Strength"/>
+  <Def id="StatEndurance" itemName="Endurance"/>
+  <Def id="StatDexterity" itemName="Dexterity"/>
+  <Def id="StatIntellect" itemName="Intellect"/>
+  <Def id="StatMagic" itemName="Magic"/>
+  <Def id="StatCharisma" itemName="Charisma"/>
+  <Def id="BonusVitality" itemName="Vitality"/>
+  <Def id="BonusMana" itemName="Mana"/>
+  <Def id="ResistFire" itemName="Fire"/>
+  <Def id="ResistCold" itemName="Cold"/>
+  <Def id="ResistLightning" itemName="Lightning"/>
+  <Def id="ResistPoison" itemName="Poison"/>
+  <Def id="ResistMental" itemName="Mental"/>
+  <Def id="ResistChaos" itemName="Chaos"/>
+  <Def id="ResistHoly" itemName="Holy"/>
+  <Def id="ResistMagic" itemName="Magic"/>
+  <Def id="ResistPhysical" itemName="Physical"/>
+  <Def id="BonusDefense" itemName="Protection"/>
+  <Def id="BonusDefenseDown" itemName="Misfortune"/>
+  <Def id="SkillUnarmed" itemName="Expertise"/>
+  <Def id="SkillEvasion" itemName="Expertise"/>
+  <Def id="SkillLightArmor" itemName="Expertise"/>
+  <Def id="SkillHeavyArmor" itemName="Expertise"/>
+  <Def id="SkillCasting" itemName="Expertise"/>
+  <Def id="SkillNegotiation" itemName="Craft"/>
+  <Def id="SkillTaming" itemName="Craft"/>
+  <Def id="SkillForaging" itemName="Craft"/>
+  <Def id="SkillMixing" itemName="Craft"/>
+  <Def id="SkillSubdue" itemName="Craft"/>
+  <Def id="SkillSwimming" itemName="Craft"/>
+  <Def id="SkillBreakfall" itemName="Craft"/>
+  <Def id="SkillCooking" itemName="Craft"/>
+  <Def id="SkillWeaponSmith" itemName="Craft"/>
+  <Def id="SkillArmorSmith" itemName="Craft"/>
+  <Def id="SkillAlchemy" itemName="Craft"/>
+  <Def id="SkillToolmaking" itemName="Craft"/>
+  <Def id="SkillBinding" itemName="Craft"/>
+  <Def id="SkillFarming" itemName="Craft"/>
+  <Def id="SkillFelling" itemName="Craft"/>
+  <Def id="SkillMining" itemName="Craft"/>
+  <Def id="SkillDetection" itemName="Craft"/>
+  <Def id="SkillReading" itemName="Craft"/>
+  <Def id="SkillTheft" itemName="Craft"/>
+  <Def id="SkillFishing" itemName="Craft"/>
+  <Def id="SkillSword" itemName="Expertise"/>
+  <Def id="SkillDagger" itemName="Expertise"/>
+  <Def id="SkillMace" itemName="Expertise"/>
+  <Def id="SkillSpear" itemName="Expertise"/>
+  <Def id="SkillBow" itemName="Expertise"/>
+  <Def id="SkillCalligraphy" itemName="Craft"/>
+  <Def id="BonusDiceSides" itemName="Force"/>
+  <Def id="BonusMagic" itemName="Sorcery"/>
+  <Def id="ImmunityPoison" itemName="Poison Ward"/>
+  <Def id="ImmunitySleep" itemName="Sleep Ward"/>
+  <Def id="ImmunityParalysis" itemName="Paralysis Ward"/>
+  <Def id="ImmunityPetrification" itemName="Petrification Ward"/>
+  <Def id="ImmunityHallucination" itemName="Hallucination Ward"/>
+  <Def id="ImmunityBlind" itemName="Blindness Ward"/>
+  <Def id="ElementalFire" itemName="Fire Strike"/>
+  <Def id="ElementalCold" itemName="Cold Strike"/>
+  <Def id="ElementalLightning" itemName="Lightning Strike"/>
+  <Def id="ElementalPoison" itemName="Poison Strike"/>
+  <Def id="ElementalMental" itemName="Mental Strike"/>
+  <Def id="ElementalChaos" itemName="Chaos Strike"/>
+  <Def id="ElementalHoly" itemName="Holy Strike"/>
+  <Def id="ElementalMagic" itemName="Magic Strike"/>
+  <Def id="SlayerHuman" itemName="Human Slaying"/>
+  <Def id="SlayerFairy" itemName="Fairy Slaying"/>
+  <Def id="SlayerUndead" itemName="Undead Slaying"/>
+  <Def id="SlayerDragon" itemName="Dragon Slaying"/>
+  <Def id="SenseInfrared" itemName="Infrared"/>
+  <Def id="SenseTelepathy" itemName="Telepathy"/>
+  <Def id="ImmunityMist" itemName="Mist Ward"/>
+  <Def id="BonusReflection" itemName="Reflection"/>
+  <Def id="BonusLuck" itemName="Luck"/>
+  <Def id="BonusLevitation" itemName="Levitation"/>
 </Language>

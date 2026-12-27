@@ -11,4 +11,12 @@
   <Text key="Drink.Source">Drink {0}  {1}</Text>
   <Text key="Drink.Skin">You drank from your waterskin.</Text>
   <Text key="Drink.SkinInfo">Contains water.</Text>
+  <Text key="Loading.World">Generating the world…</Text>
+  <Text key="Loading.History">Generating history… ({0}/{1})</Text>
+  <Text key="Loading.Structures">Generating structures and roads…</Text>
+  <Text key="Loading.Settlements">Generating towns and villages…</Text>
+  <Text key="Loading.Creatures">Generating creatures…</Text>
+  <Text key="Loading.Departure">Preparing your journey…</Text>
+  <Text key="Loading.Succession">Generating the next generation…</Text>
+  <Text key="Loading.Failed">Generation failed. {0}</Text>
 </Language>

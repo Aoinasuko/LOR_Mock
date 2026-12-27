@@ -153,7 +153,7 @@ internal static partial class Wonders
             case Essence.Light: p.Torch = extendLight ? p.Torch + amount : Math.Max(p.Torch, amount); break;
             case Essence.Air: p.Air = Math.Min(p == g.Player ? Talents.Breath(p) : Sim.MaxAir, p.Air + amount); break;
             case Essence.Ward: Sim.Ward(p, amount); break;
-            case Essence.Shelter: p.WetTurns = Math.Max(0, p.WetTurns - amount); break;
+            case Essence.Shelter: StatusDefinitions.Wet.Shorten(g, p, amount); break;
             case Essence.Repair:
                 var worn = Society.Equipped(p).MinBy(i => i.Durability);
                 if (worn is { Durability: < 100 })

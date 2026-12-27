@@ -13,6 +13,12 @@ public partial class Item
     public bool Spoiled;
 }
 
+internal sealed class KeepFresh : GameComponent
+{
+    public override IEnumerable<ComponentEvent> Events => [ComponentEvent.AgeContents];
+    public override void Handle(ComponentContext context, ref int amount) => amount = 0;
+}
+
 internal static class Freshness
 {
     internal enum State { Stable, Fresh, Fading, Spoiled }
@@ -108,15 +114,19 @@ internal static class Freshness
     {
         if (hours <= 0) return;
         int rotten = 0, lost = 0;
-        void Age(List<Item> items, bool carried = false, bool skipEggs = false)
+        void Age(List<Item> items, bool carried = false, bool skipEggs = false, int? elapsed = null)
         {
             for (int n = items.Count - 1; n >= 0; --n)
             {
                 var item = items[n];
-                if (item.Contents.Count > 0 && !Cooled(item)) Age(item.Contents, carried, skipEggs);
+                if (item.Contents.Count > 0)
+                {
+                    int inside = ComponentSystem.Fire(new(g,ComponentEvent.AgeContents,Item:item),elapsed ?? hours);
+                    if (inside > 0) Age(item.Contents, carried, skipEggs, inside);
+                }
                 if (skipEggs && item.Egg != null) continue;
                 bool spoiled = item.Spoiled;
-                if (ExpiredAfter(item, hours))
+                if (ExpiredAfter(item, elapsed ?? hours))
                 {
                     items.RemoveAt(n);
                     if (carried) lost++;

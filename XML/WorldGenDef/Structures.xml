@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldGenDef>
+    <ID>Ruins</ID>
+    <Components>
+      <li>
+        <ID>RuinRule</ID>
+        <Class>RuinRule</Class>
+        <MinLevel>2</MinLevel>
+        <MaxLevel>14</MaxLevel>
+        <Difficulty>2</Difficulty>
+        <WallSurvival>3</WallSurvival>
+        <MinRemnants>1</MinRemnants>
+        <MaxRemnants>3</MaxRemnants>
+      </li>
+    </Components>
+  </WorldGenDef>
+  <WorldGenDef>
+    <ID>StructureRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>StructureRule</ID>
+        <Class>StructureRule</Class>
+        <Quota>81</Quota>
+        <DungeonMin>10</DungeonMin>
+        <DungeonMax>20</DungeonMax>
+        <DungeonDoorChance>60</DungeonDoorChance>
+        <LockedDoorChance>25</LockedDoorChance>
+        <FlasiaRolls>100</FlasiaRolls>
+        <FlasiaChance>60</FlasiaChance>
+      </li>
+    </Components>
+  </WorldGenDef>
+</Defs>

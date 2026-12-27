@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EffectDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>ExposureRule</ID>
+        <Class>ExposureRule</Class>
+        <Airborne>15</Airborne>
+        <Linger>25</Linger>
+        <ZoneLinger>70</ZoneLinger>
+      </li>
+    </Components>
+  </EffectDef>
+</Defs>

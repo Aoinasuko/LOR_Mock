@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <EcologyDef>
-    <ID>none</ID>
+    <ID>None</ID>
   </EcologyDef>
   <EcologyDef>
-    <ID>people</ID>
+    <ID>People</ID>
     <Household>true</Household>
   </EcologyDef>
   <EcologyDef>
-    <ID>goblin</ID>
+    <ID>Goblin</ID>
     <Hunt>true</Hunt>
     <RaidChance>20</RaidChance>
     <RaidRadius>2000</RaidRadius>
@@ -21,7 +21,7 @@
     <PopulationLimit>8</PopulationLimit>
   </EcologyDef>
   <EcologyDef>
-    <ID>orc</ID>
+    <ID>Orc</ID>
     <Hunt>true</Hunt>
     <RaidChance>15</RaidChance>
     <RaidRadius>2500</RaidRadius>
@@ -34,21 +34,21 @@
     <PopulationLimit>8</PopulationLimit>
   </EcologyDef>
   <EcologyDef>
-    <ID>dragon</ID>
+    <ID>Dragon</ID>
     <PatrolChance>20</PatrolChance>
     <NestRadius>7</NestRadius>
     <NestEggs>true</NestEggs>
-    <EggItem>dragonEgg</EggItem>
+    <EggItem>DragonEgg</EggItem>
     <EggInterval>15</EggInterval>
     <Incubation>10</Incubation>
     <Range>14</Range>
     <PopulationLimit>4</PopulationLimit>
   </EcologyDef>
   <EcologyDef>
-    <ID>nymph</ID>
+    <ID>Nymph</ID>
     <Partners>
-      <li>human</li>
-      <li>elf</li>
+      <li>Human</li>
+      <li>Elf</li>
     </Partners>
     <Courtship>true</Courtship>
     <BreedChance>8</BreedChance>
@@ -58,7 +58,7 @@
     <PopulationLimit>4</PopulationLimit>
   </EcologyDef>
   <EcologyDef>
-    <ID>grazer</ID>
+    <ID>Grazer</ID>
     <BreedChance>35</BreedChance>
     <PregnancyMin>3</PregnancyMin>
     <PregnancyMax>10</PregnancyMax>
@@ -67,7 +67,7 @@
     <SeedPairs>true</SeedPairs>
   </EcologyDef>
   <EcologyDef>
-    <ID>predator</ID>
+    <ID>Predator</ID>
     <BreedChance>18</BreedChance>
     <PregnancyMin>3</PregnancyMin>
     <PregnancyMax>10</PregnancyMax>
@@ -76,7 +76,7 @@
     <SeedPairs>true</SeedPairs>
   </EcologyDef>
   <EcologyDef>
-    <ID>bird</ID>
+    <ID>Bird</ID>
     <EggInterval>3</EggInterval>
     <Incubation>4</Incubation>
     <Range>16</Range>
@@ -84,7 +84,7 @@
     <SeedPairs>true</SeedPairs>
   </EcologyDef>
   <EcologyDef>
-    <ID>reptile</ID>
+    <ID>Reptile</ID>
     <EggInterval>7</EggInterval>
     <Incubation>6</Incubation>
     <Range>16</Range>
@@ -92,7 +92,7 @@
     <SeedPairs>true</SeedPairs>
   </EcologyDef>
   <EcologyDef>
-    <ID>fish</ID>
+    <ID>Fish</ID>
     <BreedChance>35</BreedChance>
     <PregnancyMin>3</PregnancyMin>
     <PregnancyMax>6</PregnancyMax>
@@ -101,7 +101,7 @@
     <SeedPairs>true</SeedPairs>
   </EcologyDef>
   <EcologyDef>
-    <ID>insect</ID>
+    <ID>Insect</ID>
     <BreedChance>28</BreedChance>
     <PregnancyMin>3</PregnancyMin>
     <PregnancyMax>5</PregnancyMax>

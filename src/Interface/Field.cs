@@ -20,7 +20,7 @@ internal sealed partial class Adventure
         Terrain.Stairs when t.Lift => Construction.Plans["lift"].Name,
         Terrain.Floor when t.Sturdy => Construction.Plans["sturdyFloor"].Name,
         Terrain.Stairs when !t.Up && !t.Down => Loc.T("UI.Field.TileName.01"),
-        _ => TerrainNames[(int)t.Terrain]
+        _ => (uint)t.Terrain < TerrainNames.Length ? TerrainNames[(int)t.Terrain] : Loc.Label(t.Surface.Label)
     };
     static readonly string[] Roles = [Loc.T("UI.Field.Roles.Player"), Loc.T("UI.Field.Roles.Resident"), Loc.T("UI.Field.Roles.Guard"), Loc.T("UI.Field.Roles.Merchant"), Loc.T("UI.Field.Roles.Recruit"), Loc.T("UI.Field.Roles.Captive"), Loc.T("UI.Field.Roles.Animal"), Loc.T("UI.Field.Roles.Monster"), Loc.T("UI.Field.Roles.Beast"), Loc.T("UI.Field.Roles.Demon"), Loc.T("UI.Field.Roles.Giant"), Loc.T("UI.Field.Roles.Boss")];
     static readonly string[] Rarities = [Loc.T("UI.Field.Rarities.Common"), Loc.T("UI.Field.Rarities.Uncommon"), Loc.T("UI.Field.Rarities.Rare"), Loc.T("UI.Field.Rarities.Epic"), Loc.T("UI.Field.Rarities.Legendary"), Loc.T("UI.Field.Rarities.Unique")];
@@ -32,41 +32,40 @@ internal sealed partial class Adventure
     internal static char Symbol(Item i) => TreeFurniture.Of(i)?.Plan.Glyph ??
         (Smithing.IsBench(i) ? Construction.Plans[i.BaseId].Glyph : DisplayRules.Symbols[i.Kind]);
     const int RopeColor = Moss;
-    static char StairGlyph(Tile t) => t.Up && t.Down ? '↕' : t.Up ? '<' : t.Down ? '>' : '=';
+    static TerrainSurface StairSurface(Tile t) => t.Up && t.Down ? t.Surface :
+        SurfaceData.Named(t.Up ? "StairsUp" : t.Down ? "StairsDown" : "Landing");
+    static char StairGlyph(Tile t) => StairSurface(t).Glyph;
+
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
     {
         if (t.FaithAltar != null) return (Altars.Glyph, Altars.Color);
         if (t.Rope != null && t.Terrain == Terrain.Stairs) return (StairGlyph(t), RopeColor);
-        if (t.Pillar != null) return ('O', MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : 0xd5dae9);
-        int hue = Tints[(int)t.Biome];
-        return t.Terrain switch
+        if (t.Pillar != null) return (SurfaceData.Pillar.Glyph,
+            MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : SurfaceData.Pillar.Color ?? Paper);
+        if (t.WoodFence && t.Terrain == Terrain.Wall) return (PrimitiveVillage.FenceGlyph, PrimitiveVillage.WoodColor);
+        if (t.Lift && t.Terrain == Terrain.Stairs) return (Construction.Plans["lift"].Glyph, Construction.Plans["lift"].Color);
+        if (t.FloorMaterial != null && t.Terrain == Terrain.Floor &&
+            Construction.Plans.TryGetValue(t.Sturdy ? "sturdyFloor" : "floor", out var floor)) return (floor.Glyph, floor.Color);
+
+        var surface = t.Terrain switch
         {
-            Terrain.BurntPlant or Terrain.BurntGround => ('.', 0x969696),
-            Terrain.Ground when t.Tilled => ('=', 0xd1955b),
-            Terrain.Ground when t.TowerRubble => ('%', 0xb59d85),
-            Terrain.Ground => (".,'."[hash % 4], Mix(hue, Base, .24)),
-            Terrain.Grass => ("\"',;"[hash % 4], hue),
-            Terrain.Tree => ("Y♣♠"[hash % 3], hue),
-            Terrain.Berry => (':', 0xf399a7),
-            Terrain.Rock => ('^', 0xa7acbb),
-            Terrain.Water => ('~', t.Depth > 2 ? 0x469abc : 0x74cef8),
-            Terrain.Sea => (hash % 3 == 0 ? '≈' : '~', Mix(0x78e6de, 0x336aaf, t.Depth / 36.0)),
-            Terrain.Fall => ('≈', 0xbdeafe),
-            Terrain.Oasis => ('~', Aqua),
-            Terrain.Lava => ('~', 0xff6c36),
-            Terrain.Wall when t.WoodFence => (PrimitiveVillage.FenceGlyph, PrimitiveVillage.WoodColor),
-            Terrain.Wall => ('#', t.Facility != Facility.None ? 0xa9a59a : 0x858995),
-            Terrain.Door => (t.DoorOpen ? '_' : '+', Sun),
-            Terrain.Stairs when t.Lift => (Construction.Plans["lift"].Glyph, Construction.Plans["lift"].Color),
-            Terrain.Stairs => (StairGlyph(t), t.Up ? Aqua : t.Down ? Sun : Dim),
-            Terrain.Chasm => ('○', Lilac),
-            Terrain.Cliff => ('▼', Coral),
-            Terrain.Road => ('·', 0xd3b589),
-            Terrain.Bridge => ('=', Bridges.Color(t.BridgeMaterial)),
-            Terrain.Floor when t.FloorMaterial != null && Construction.Plans.TryGetValue(t.Sturdy ? "sturdyFloor" : "floor", out var floor) => (floor.Glyph, floor.Color),
-            Terrain.Floor => ('.', t.SiteId > 0 ? 0x978975 : Dim),
-            _ => (' ', Dim)
+            Terrain.Ground when t.Tilled => SurfaceData.Named("Tilled"),
+            Terrain.Ground when t.TowerRubble => SurfaceData.Named("Rubble"),
+            Terrain.Door when t.DoorOpen => SurfaceData.Named("DoorOpen"),
+            Terrain.Stairs => StairSurface(t),
+            _ => t.Surface
         };
+        int color = surface.Color ?? Tints[(int)t.Biome];
+        return (surface.At(hash), t.Terrain switch
+        {
+            Terrain.Ground when surface.Color == null => Mix(color, Base, .24),
+            Terrain.Water when t.Depth > 2 => Mix(color, 0x184680, .5),
+            Terrain.Sea => Mix(color, 0x336aaf, t.Depth / 36.0),
+            Terrain.Wall when t.Facility != Facility.None => Mix(color, 0xcdbfab, .5),
+            Terrain.Bridge when t.BridgeMaterial != null => Bridges.Color(t.BridgeMaterial),
+            Terrain.Floor when t.SiteId > 0 => Mix(color, 0xa9723b, .5),
+            _ => color
+        });
     }
     // Sky above the forest remains open for falls and construction. Outline
     // only the edge of a walkable platform on both the field and floor chart.
@@ -75,7 +74,7 @@ internal sealed partial class Adventure
         if (!tile.Open || z <= 0 || site?.FixedPlanId == null) return TileStyle(tile, hash);
         for (int j = -1; j <= 1; j++)
             for (int i = -1; i <= 1; i++)
-                if (game.At(x + i, y + j, z).Walkable) return ('○', 0x7779A0);
+                if (game.At(x + i, y + j, z).Walkable) return (tile.Surface.Glyph, 0x7779A0);
         return (' ', Ink.Void);
     }
 
@@ -127,6 +126,19 @@ internal sealed partial class Adventure
         var mark = TerrainMark.Create(t, z, glyph, color, bg);
         g.Remember(x, y, z, t, mark);
         return mark;
+    }
+
+    static (int Foreground, int Background) CreatureColors(Actor actor, int color)
+    {
+        bool asleep = actor.Sleep > 0 || actor.Unconscious;
+        if (actor.Hostile) return (asleep ? Mix(color, Dim, .5) : color, 0x502129);
+
+        int background = actor.Companion || actor.Affinity >= 30 ? 0xb1e6b8 : 0xd3d6da;
+        // Keep the glyph's hue while limiting brightness against pale tiles.
+        int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
+        double brightness = Math.Sqrt(.2126 * r * r + .7152 * g * g + .0722 * b * b);
+        if (brightness > 80) color = Mix(0, color, 80 / brightness);
+        return (asleep ? Mix(color, background, .25) : color, background);
     }
 
     void Field(Grid c)
@@ -189,15 +201,12 @@ internal sealed partial class Adventure
                     {
                         var image = Illusion(a);
                         glyph = image?.Glyph ?? a.Glyph;
-                        fg = image?.Color ?? a.Color;
+                        (fg, bg) = CreatureColors(a, image?.Color ?? a.Color);
                         if (d > 0)
                         {
                             CreatureLore.Observe(g, a);
                             nearby.Add(a);
                         }
-                        if (a.Companion) bg = 0x174643;
-                        if (a.Sleep > 0 || a.Unconscious) fg = Mix(fg, Dim, .5);
-                        if (a.Hostile) bg = 0x502129;
                         if (a == selectedEnemy) { fg = 0x111825; bg = Aqua; }
                     }
                 }

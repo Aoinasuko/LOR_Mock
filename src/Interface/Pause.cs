@@ -236,7 +236,7 @@ internal sealed partial class Adventure
     {
         if (settingTab != SettingTab.Keys) return SplitText(Toggles()[SettingRow].Info);
         var (_, cmd) = Shortcuts.Actions[SettingRow];
-        return SplitText(string.Join("\n", Loc.T("UI.Pause.DrawShortcuts.02") + "  " + Shortcuts.Label(cmd),
+        return SplitText(string.Join("\n", Loc.T("UI.Pause.DrawShortcuts.02") + "  " + Shortcuts.Label(Shortcuts.Default(cmd)),
             Loc.T("UI.Pause.DrawShortcuts.03") + "  " + (Settings.Bindings.TryGetValue(cmd, out var added) ? Shortcuts.Label(added) : "-"),
             Loc.T("UI.Pause.DrawShortcuts.08"), Shortcuts.Allowed,
             Loc.T("UI.Pause.DrawShortcuts.09", Settings.Bindings.Count), Loc.T("UI.Pause.DrawShortcuts.10")));
@@ -261,7 +261,7 @@ internal sealed partial class Adventure
             {
                 var (label, key) = Shortcuts.Actions[i];
                 name = label;
-                value = Shortcuts.Label(key) + "  " + (Settings.Bindings.TryGetValue(key, out var extra) ? Shortcuts.Label(extra) : "-");
+                value = Shortcuts.Label(Shortcuts.Default(key)) + "  " + (Settings.Bindings.TryGetValue(key, out var extra) ? Shortcuts.Label(extra) : "-");
             }
             else (name, value, _) = values[i];
             ListLine(c, i - first, Grid.Cut(name, 35), i == SettingRow);

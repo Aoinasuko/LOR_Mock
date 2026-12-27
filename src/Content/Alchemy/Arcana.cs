@@ -258,6 +258,8 @@ internal static class Arcana
         int? slot = null, Item? chosen = null, Item? appraisal = null)
     {
         bool player = caster == g.Player;
+        if (ComponentSystem.Has(ComponentEvent.ActionCast) && f.Id.StartsWith("fixed-",StringComparison.Ordinal))
+            ComponentSystem.Cast(g,caster,aim.Targets.FirstOrDefault(),"Formula",f.Id[6..]);
         int x = aim.X, y = aim.Y;
         if (witnessed)
         {

@@ -166,7 +166,7 @@
   <Text key="Runtime.Construction.Effect.01">この家具には発動効果がありません。</Text>
   <Text key="Runtime.Construction.Read.01">Plan か Design を指定してください。</Text>
   <Text key="Runtime.Construction.Read.02">家具の ID「{0}」が重複しています。</Text>
-  <Text key="Runtime.Construction.Read.03">作業台は WorkbenchDef で定義してください。</Text>
+  <Text key="Runtime.Construction.Read.03">作業台は ItemDef の Workbench 部品で定義してください。</Text>
   <Text key="Runtime.Construction.Read.04">color は RGB ６桁で指定してください。</Text>
   <Text key="Runtime.Construction.Read.05">創作家具には Ornament、Bed、Rack のいずれかを指定してください。</Text>
   <Text key="Runtime.Construction.Read.06">祭壇の生成条件は Altar 専用です。</Text>
@@ -189,7 +189,7 @@
   <Text key="Runtime.CookingData.Load.05">種類ごとに 6 品種以上が必要です。</Text>
   <Text key="Runtime.CookingData.Load.06">食材 2 点を指定し、料理名の ID や組み合わせの重複を避けてください。</Text>
   <Text key="Runtime.CookingData.Load.07">未定義の料理要素です。</Text>
-  <Text key="Runtime.CookingData.Load.08">ToolDef にと殺用ナイフ、IngredientDef に価格 4 G 以上の生の内臓が必要です。</Text>
+  <Text key="Runtime.CookingData.Load.08">ItemDef にと殺用ナイフと価格 4 G 以上の生の内臓が必要です。</Text>
   <Text key="Runtime.CookingData.Load.09">必須食材、旅鍋、品種、製法と調味料の定義を確認してください。</Text>
   <Text key="Runtime.CreatureDefinitions.Color.01">色 {0} は 6 桁の 16 進数にしてください。</Text>
   <Text key="Runtime.CreatureDefinitions.Load.01">{0} の種族「{1}」が重複しています。</Text>
@@ -241,7 +241,7 @@
   <Text key="Runtime.CreatureLore.Observe.02">春夏秋冬</Text>
   <Text key="Runtime.CreatureLore.Observe.03">{0}年 {1}節{2}日   {3}  {4}</Text>
   <Text key="Runtime.CreatureTables.AxisEntry.01">AxisEntry に AxisID と Value を指定してください。</Text>
-  <Text key="Runtime.CreatureTables.Build.01">CreatureDef の Role「{0}」は未定義です。</Text>
+  <Text key="Runtime.CreatureTables.Build.01">NPCDef の Role「{0}」は未定義です。</Text>
   <Text key="Runtime.CreatureTables.Build.02">ElementDef に属性IDと耐性値を指定してください。</Text>
   <Text key="Runtime.CreatureTables.Build.03">Biomes の重複と WildlifeID の併記を確認してください。</Text>
   <Text key="Runtime.CreatureTables.Build.04">同じフィートが重複しています。</Text>
@@ -254,7 +254,7 @@
   <Text key="Runtime.CreatureTables.Build.11">討伐対象の固有名は Label に指定してください。</Text>
   <Text key="Runtime.CreatureTables.Build.12">Speed は動物・通常敵に指定できます。</Text>
   <Text key="Runtime.CreatureTables.Build.13">Speed に Min と Max を指定してください。</Text>
-  <Text key="Runtime.CreatureTables.Build.14">「{0}」に対応する WildlifeDef がありません。</Text>
+  <Text key="Runtime.CreatureTables.Build.14">「{0}」に対応する BiomeDef の Wildlife 部品がありません。</Text>
   <Text key="Runtime.CreatureTables.Build.15">WildlifeID は Animal 専用です。</Text>
   <Text key="Runtime.CreatureTables.Keyed.01">{0} は ID に指定してください。</Text>
   <Text key="Runtime.DefinitionCatalog.ApplyPatch.01">Type、ID または AbstractID、操作を1つずつ指定してください。</Text>
@@ -406,12 +406,12 @@
   <Text key="Runtime.FishingData.Load.04">Ponds は一つだけ指定できます。</Text>
   <Text key="Runtime.FishingData.Load.05">池のバイオーム「{0}」が不明か重複しています。</Text>
   <Text key="Runtime.FishingData.Load.06">Fish を指定してください。</Text>
-  <Text key="Runtime.FishingData.Load.07">魚「{0}」が FoodSourceDef にないか、CatchTableDef の一覧に重複しています。</Text>
+  <Text key="Runtime.FishingData.Load.07">魚「{0}」が ItemGenDef の FoodSource にないか、CatchTable の一覧に重複しています。</Text>
   <Text key="Runtime.FishingData.Load.08">水域「{0}」が重複しています。</Text>
   <Text key="Runtime.FishingData.Load.09">Delivery は一つだけ指定できます。</Text>
   <Text key="Runtime.FishingData.Load.10">未知の釣り設定です。</Text>
   <Text key="Runtime.FishingData.Load.11">Rod・Bait・Ponds・Delivery と Sea・River・Pond の Water が必要です。</Text>
-  <Text key="Runtime.FixBuild.Get.01">FixBuildDef に配置「{0}」がありません。</Text>
+  <Text key="Runtime.FixBuild.Get.01">StructurePartsDef の FixBuild に配置「{0}」がありません。</Text>
   <Text key="Runtime.FixBuild.Init.01">「{0}」に地表がありません。</Text>
   <Text key="Runtime.FixBuild.Init.02">階を飛ばして配置できません。</Text>
   <Text key="Runtime.FixBuild.Init.03">配置IDや子要素を確認してください。</Text>
@@ -427,7 +427,7 @@
   <Text key="Runtime.FixBuild.ReadLot.03">区画が重なっています。</Text>
   <Text key="Runtime.FixBuild.ReadLot.04">「{0}」の区画 ({1},{2},{3}) に床がありません。</Text>
   <Text key="Runtime.FixBuild.ReadLot.05">door は North / South / East / West です。</Text>
-  <Text key="Runtime.FixBuild.ValidateAll.01">FixBuildDef の {0} に未定義の家具「{1}」があります。</Text>
+  <Text key="Runtime.FixBuild.ValidateAll.01">StructurePartsDef の固定図面 {0} に未定義の家具「{1}」があります。</Text>
   <Text key="Runtime.FixedFormulas.Index.01">固定処方 {0} の重複または内容を確認してください。</Text>
   <Text key="Runtime.FixedFormulas.Load.01">固定処方 {0} は技名と重複するか、ItemDef に対応する品目がありません。</Text>
   <Text key="Runtime.FixedFormulas.Load.02">固定処方の射程または持続時間を確認してください。</Text>
@@ -440,7 +440,7 @@
   <Text key="Runtime.FixFloor.ReadFloor.03">{0} の z={1}、{2} 行目は {3} 文字必要です。現在 {4} 文字です。</Text>
   <Text key="Runtime.FixFloor.ReadFloor.04">{0} の z={1}、{2} 行 {3} 列の地形「{4}」は未定義です。</Text>
   <Text key="Runtime.FixFloor.ReadFloor.05">{0} の z={1} が重複しています。</Text>
-  <Text key="Runtime.FixPlacement.Build.01">FixBuildDef「{0}」の家具 {1} を ({2},{3},{4}) に配置できません。</Text>
+  <Text key="Runtime.FixPlacement.Build.01">StructurePartsDef の固定図面「{0}」の家具 {1} を ({2},{3},{4}) に配置できません。</Text>
   <Text key="Runtime.FixSpawn.ReadSpawn.01">creature と resident は片方だけ指定し、species は resident="random" にだけ指定できます。</Text>
   <Text key="Runtime.FixSpawn.ReadSpawn.02">「{0}」の ({1},{2},{3}) に複数の生物を置けません。</Text>
   <Text key="Runtime.FixSpawn.ValidateSpawns.01">「{0}」の ({1},{2},{3}) に生物を置けません。地形と設備を確認してください。</Text>
@@ -464,7 +464,7 @@
   <Text key="Runtime.FlowRules.Read.04">Water と Lava が必要です。</Text>
   <Text key="Runtime.Gear.Load.01">武器に slot は使えません。弓だけに range を指定してください。</Text>
   <Text key="Runtime.Gear.Load.02">防具の slot が不正か、武器専用の属性が含まれています。</Text>
-  <Text key="Runtime.Gear.Load.03">初期装備には WeaponDef に弓以外の武器、ArmorDef に胴防具が必要です。</Text>
+  <Text key="Runtime.Gear.Load.03">初期装備用の ItemDef に弓以外の武器と胴防具が必要です。</Text>
   <Text key="Runtime.Gear.LoadEnchantments.01">希少度が重複しているか、通常品に専用効果が指定されています。</Text>
   <Text key="Runtime.Gear.LoadEnchantments.02">個数か候補の設定が不正です。</Text>
   <Text key="Runtime.Gear.LoadEnchantments.03">全希少度の個数と付与効果の候補が必要です。</Text>
@@ -482,11 +482,11 @@
   <Text key="Runtime.Genetics.ReadHybrids.01">spawnHalf は種族名:確率の組を重複なく指定してください。</Text>
   <Text key="Runtime.Genetics.ReadHybrids.02">spawnHalf の確率の合計が 100% を超えています。</Text>
   <Text key="Runtime.Geology.Gather.01">[1] 金床で精錬すると{0}になる。</Text>
-  <Text key="Runtime.Geology.Load.01">ToolDef に道具「{0}」が必要です。</Text>
+  <Text key="Runtime.Geology.Load.01">ItemDef に道具「{0}」が必要です。</Text>
   <Text key="Runtime.Geology.Read.01">子要素は指定できません。</Text>
   <Text key="Runtime.Geology.Read.02">{0}で地層が重なります。</Text>
   <Text key="Runtime.Geology.Read.03">Layer、Ore、Gem、Rock、Tree を指定してください。</Text>
-  <Text key="Runtime.Geology.Read.04">StockMaterialDef にある {0} の材質を指定してください。</Text>
+  <Text key="Runtime.Geology.Read.04">ItemDef の StockMaterial 部品にある {0} の材質を指定してください。</Text>
   <Text key="Runtime.Geology.Read.05">未知のバイオーム「{0}」です。</Text>
   <Text key="Runtime.Geology.Read.06">color に RGB 6 桁の 16 進数を指定してください。</Text>
   <Text key="Runtime.Geology.Read.07">全域の樹木と、鉱石・宝石それぞれの定義が必要です。</Text>
@@ -568,7 +568,7 @@
 </Text>
   <Text key="Runtime.Informants.TeachTip.07">[Shift+C] で製法を確認できる。</Text>
   <Text key="Runtime.ItemDefinitions.Load.01">不明な品目か、余分な内容があります。</Text>
-  <Text key="Runtime.ItemDefinitions.Load.02">杖の術「{0}」には魔法の FormulaDef を指定してください。</Text>
+  <Text key="Runtime.ItemDefinitions.Load.02">杖の術「{0}」には魔法の ActionDef を指定してください。</Text>
   <Text key="Runtime.ItemDefinitions.Load.03">効果「{0}」は {1} に設定できません。</Text>
   <Text key="Runtime.ItemDefinitions.Load.04">Item_Usable を使用できるのは Tool / Torch / Food / Potion / Scroll です。</Text>
   <Text key="Runtime.ItemDefinitions.Load.05">品物 ID「{0}」が重複しています。</Text>
@@ -913,7 +913,7 @@
   <Text key="Runtime.Strongholds.Load.04">Clan の ID または記号が重複しています。</Text>
   <Text key="Runtime.Strongholds.Load.05">clans に重複しない Clan の ID が必要です。</Text>
   <Text key="Runtime.Strongholds.Load.06">Pack の ID が重複しています。</Text>
-  <Text key="Runtime.Strongholds.Load.07">StructureDef の Pack と洞窟の PackDef の ID が一致しません。</Text>
+  <Text key="Runtime.Strongholds.Load.07">StructureDef の Pack と群れの洞窟の ID が一致しません。</Text>
   <Text key="Runtime.Strongholds.Settle.01">群れが住める廃墟が足りません。</Text>
   <Text key="Runtime.StructureCatalog.Compile.01">生成命令は code 属性で指定してください。</Text>
   <Text key="Runtime.StructureCatalog.Compile.02">部屋の半径が範囲外です。「{0}」</Text>
@@ -987,7 +987,7 @@
   <Text key="Runtime.UniqueNPC.LoadResidents.02">住民「{0}」のIDまたは名前が重複しているか、予約語 random が使われています。</Text>
   <Text key="Runtime.UniqueNPC.LoadResidents.03">住民の種族「{0}」を指定できません。</Text>
   <Text key="Runtime.UniqueNPC.LoadResidents.04">color は6桁の16進数です。</Text>
-  <Text key="Runtime.UniqueNPC.LoadResidents.05">Abilities は AbilityDef の技を重複なしで指定してください。</Text>
+  <Text key="Runtime.UniqueNPC.LoadResidents.05">Abilities には ActionDef の術や技を重複なしで指定してください。</Text>
   <Text key="Runtime.UniqueNPC.LoadResidents.06">性格「{0}」は軸IDと -100～100 の値で指定してください。</Text>
   <Text key="Runtime.UniqueNPC.ReadBoss.01">Boss を1体だけ指定してください。</Text>
   <Text key="Runtime.UniqueNPC.ReadBoss.02">random は予約語です。</Text>
@@ -1038,7 +1038,7 @@
   <Text key="Runtime.Workshop.Load.08">作業台の材質に対応する Stock が必要です。</Text>
   <Text key="Runtime.Workshop.Load.09">作業台の主材は units にまとめてください。</Text>
   <Text key="Runtime.Workshop.Load.10">color は RGB ６桁で指定してください。</Text>
-  <Text key="Runtime.Workshop.Load.11">ItemDef の薬または ToolDef の道具の ID が必要です。</Text>
+  <Text key="Runtime.Workshop.Load.11">ItemDef の薬または道具の ID が必要です。</Text>
   <Text key="Runtime.Workshop.Load.12">呪文「{0}」が未定義です。</Text>
   <Text key="Runtime.Workshop.Load.13">製法 ID は空白、接頭辞 spell-、別の品目 ID を避けてください。</Text>
   <Text key="Runtime.Workshop.Load.14">製法が重複しています。</Text>

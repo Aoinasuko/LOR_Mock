@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="Pilgrims" name="巡礼者の便り" version="2" order="90" apiVersion="2">
   <Requires>
-    <li id="Core" minVersion="45" />
+    <li id="Core" minVersion="55" />
   </Requires>
 </Mod>

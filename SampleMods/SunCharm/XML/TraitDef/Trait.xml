@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <TraitDef>
-    <ID>SunCharm.SunTouched</ID>
+    <ID>SunCharmSunTouched</ID>
     <Label>日向の魔力</Label>
     <Desc>それは日差しを力に変える。</Desc>
     <Type>Special</Type>

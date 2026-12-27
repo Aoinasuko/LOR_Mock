@@ -153,7 +153,9 @@ internal static partial class Farming
         var counts = new Dictionary<long, int>();
         foreach (var (key, patch) in g.Colonies.ToArray())
         {
-            int lifetime = PlantHabitat.All.GetValueOrDefault(patch.PlantId)?.Lifetime ?? 12;
+            string id = PlantHabitat.All.Count == 0 ? patch.PlantId :
+                g.Plants.Find(p => p.Id == patch.PlantId)?.BasePlantId ?? patch.PlantId;
+            int lifetime = PlantHabitat.All.GetValueOrDefault(id)?.Lifetime ?? 12;
             if (patch.Ready + Day * lifetime <= now || !Soil(g.At(patch.X, patch.Y))) { g.Colonies.Remove(key); continue; }
             long sector = Sector(patch.X, patch.Y);
             counts[sector] = counts.GetValueOrDefault(sector) + 1;
@@ -174,7 +176,7 @@ internal static partial class Farming
             if (!PlantHabitat.Accepts(g, plant, x, y, day)) continue;
             uint roll = WorldGen.Sample(g.Seed ^ (int)(now / Day), x, y);
             if (plant.Spread != Spread.Runner && roll % 100 >= 15 + 6 * plant.Vigor) continue;
-            var habit = PlantHabitat.All.GetValueOrDefault(plant.Id);
+            var habit = PlantHabitat.All.GetValueOrDefault(plant.BasePlantId ?? plant.Id);
             int offspring = habit?.Offspring ?? (plant.Spread is Spread.Runner or Spread.Burst or Spread.Spore ? 2 : 1);
             foreach (var target in Targets(g, source, day, roll / 100))
             {

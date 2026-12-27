@@ -4,38 +4,86 @@
     <ID>ShatterGear</ID>
     <Label>装備破壊</Label>
     <ItemName>装備破壊</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>装備中の武具を一つ破損させる。唯一品は壊れない</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>23</Min><Max>30</Max></li>
-      <li><Source>Spell</Source><Min>78</Min><Max>102</Max></li>
-      <li><Source>Wand</Source><Min>65</Min><Max>85</Max></li>
-      <li><Source>Scroll</Source><Min>37</Min><Max>48</Max></li>
-      <li><Source>Plant</Source><Min>6</Min><Max>9</Max></li>
-      <li><Source>Skill</Source><Min>94</Min><Max>122</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>23</Min>
+        <Max>30</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>78</Min>
+        <Max>102</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>65</Min>
+        <Max>85</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>37</Min>
+        <Max>48</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>6</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>94</Min>
+        <Max>122</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>InstantHeal</ID>
     <Label>即時回復</Label>
     <ItemName>全快</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>凍傷を含む傷と全体HPを全快する。欠損は残る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>38</Min><Max>48</Max></li>
-      <li><Source>Spell</Source><Min>110</Min><Max>138</Max></li>
-      <li><Source>Wand</Source><Min>90</Min><Max>110</Max></li>
-      <li><Source>Scroll</Source><Min>55</Min><Max>69</Max></li>
-      <li><Source>Plant</Source><Min>10</Min><Max>13</Max></li>
-      <li><Source>Skill</Source><Min>135</Min><Max>165</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>38</Min>
+        <Max>48</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>110</Min>
+        <Max>138</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>90</Min>
+        <Max>110</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>55</Min>
+        <Max>69</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>10</Min>
+        <Max>13</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>135</Min>
+        <Max>165</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
@@ -43,19 +91,43 @@
     <Fatal>true</Fatal>
     <Label>即死</Label>
     <ItemName>即死</ItemName>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>耐性で防げなければ命を失う</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>49</Min><Max>60</Max></li>
-      <li><Source>Spell</Source><Min>145</Min><Max>178</Max></li>
-      <li><Source>Wand</Source><Min>120</Min><Max>145</Max></li>
-      <li><Source>Scroll</Source><Min>73</Min><Max>89</Max></li>
-      <li><Source>Plant</Source><Min>12</Min><Max>15</Max></li>
-      <li><Source>Skill</Source><Min>175</Min><Max>214</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>49</Min>
+        <Max>60</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>145</Min>
+        <Max>178</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>120</Min>
+        <Max>145</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>73</Min>
+        <Max>89</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>12</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>175</Min>
+        <Max>214</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
@@ -63,19 +135,43 @@
     <Fatal>true</Fatal>
     <Label>死の宣告</Label>
     <ItemName>死兆</ItemName>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>肉体のある生物は威力と同じターン後に死亡する。上限60。浄化で解除できる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>35</Min><Max>43</Max></li>
-      <li><Source>Spell</Source><Min>114</Min><Max>140</Max></li>
-      <li><Source>Wand</Source><Min>95</Min><Max>116</Max></li>
-      <li><Source>Scroll</Source><Min>54</Min><Max>66</Max></li>
-      <li><Source>Plant</Source><Min>9</Min><Max>12</Max></li>
-      <li><Source>Skill</Source><Min>137</Min><Max>168</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>35</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>114</Min>
+        <Max>140</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>95</Min>
+        <Max>116</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>54</Min>
+        <Max>66</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>9</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>137</Min>
+        <Max>168</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
@@ -83,26 +179,50 @@
     <Fatal>true</Fatal>
     <Label>種族消滅</Label>
     <ItemName>根絶</ItemName>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>同じ階の中心から3マス以内にいる指定種族を消滅させる。遺体は残らない</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>61</Min><Max>75</Max></li>
-      <li><Source>Spell</Source><Min>180</Min><Max>220</Max></li>
-      <li><Source>Wand</Source><Min>150</Min><Max>180</Max></li>
-      <li><Source>Scroll</Source><Min>90</Min><Max>110</Max></li>
-      <li><Source>Plant</Source><Min>14</Min><Max>18</Max></li>
-      <li><Source>Skill</Source><Min>216</Min><Max>264</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>61</Min>
+        <Max>75</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>180</Min>
+        <Max>220</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>150</Min>
+        <Max>180</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>90</Min>
+        <Max>110</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>14</Min>
+        <Max>18</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>216</Min>
+        <Max>264</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>BreakCurse</ID>
     <Label>解呪</Label>
     <ItemName>解呪</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
@@ -114,826 +234,1870 @@
     </Sources>
     <Description>装備中の品と持ち物にかかった呪いを解く。容器の中も清める</Description>
     <Prices>
-      <li><Source>Spell</Source><Min>38</Min><Max>48</Max></li>
-      <li><Source>Wand</Source><Min>32</Min><Max>40</Max></li>
-      <li><Source>Scroll</Source><Min>22</Min><Max>28</Max></li>
+      <li>
+        <Source>Spell</Source>
+        <Min>38</Min>
+        <Max>48</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>32</Min>
+        <Max>40</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Purify</ID>
     <Label>浄化</Label>
     <ItemName>浄化</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>死の宣告、瘴気、筋萎縮、熱病、再生封じをまとめて解く</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>12</Min><Max>14</Max></li>
-      <li><Source>Spell</Source><Min>40</Min><Max>50</Max></li>
-      <li><Source>Wand</Source><Min>33</Min><Max>42</Max></li>
-      <li><Source>Scroll</Source><Min>22</Min><Max>28</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>48</Min><Max>60</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>12</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>40</Min>
+        <Max>50</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>33</Min>
+        <Max>42</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>48</Min>
+        <Max>60</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Staunch</ID>
     <Label>止血縫合</Label>
     <ItemName>止血</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>傷の深さを変えずに出血を全て止める</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>23</Min><Max>30</Max></li>
-      <li><Source>Wand</Source><Min>19</Min><Max>25</Max></li>
-      <li><Source>Scroll</Source><Min>11</Min><Max>14</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>28</Min><Max>36</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>6</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>23</Min>
+        <Max>30</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>19</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>11</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>28</Min>
+        <Max>36</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>PurgeStone</ID>
     <Label>石解き</Label>
     <ItemName>石解き</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>石化を解き、残っていた時間を守護に変える</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
-      <li><Source>Spell</Source><Min>33</Min><Max>42</Max></li>
-      <li><Source>Wand</Source><Min>27</Min><Max>35</Max></li>
-      <li><Source>Scroll</Source><Min>16</Min><Max>20</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>40</Min><Max>50</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>9</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>33</Min>
+        <Max>42</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>27</Min>
+        <Max>35</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>16</Min>
+        <Max>20</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>40</Min>
+        <Max>50</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>DeepScar</ID>
     <Label>傷の凍結</Label>
     <ItemName>凍結</ItemName>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も深い自然治癒可能な傷を、治療が必要な凍傷に変える</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>11</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>38</Min><Max>51</Max></li>
-      <li><Source>Wand</Source><Min>32</Min><Max>42</Max></li>
-      <li><Source>Scroll</Source><Min>18</Min><Max>24</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>46</Min><Max>61</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>11</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>38</Min>
+        <Max>51</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>32</Min>
+        <Max>42</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>18</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>46</Min>
+        <Max>61</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>LifeDrain</ID>
     <Label>精気奪取</Label>
     <ItemName>精気吸収</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>部位を傷つけず全体HPを奪い、発生者の意識を回復させる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
-      <li><Source>Spell</Source><Min>36</Min><Max>46</Max></li>
-      <li><Source>Wand</Source><Min>30</Min><Max>38</Max></li>
-      <li><Source>Scroll</Source><Min>17</Min><Max>22</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>43</Min><Max>55</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>13</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>36</Min>
+        <Max>46</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>30</Min>
+        <Max>38</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>17</Min>
+        <Max>22</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>43</Min>
+        <Max>55</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ShareWounds</ID>
     <Label>痛み分け</Label>
     <ItemName>痛み分け</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>頭や胴の重傷を、最も余力のある手足に移す。手足には1HPを残す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
-      <li><Source>Spell</Source><Min>35</Min><Max>43</Max></li>
-      <li><Source>Wand</Source><Min>29</Min><Max>36</Max></li>
-      <li><Source>Scroll</Source><Min>16</Min><Max>20</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>42</Min><Max>52</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>35</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>29</Min>
+        <Max>36</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>16</Min>
+        <Max>20</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>42</Min>
+        <Max>52</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>VitalSurge</ID>
     <Label>蘇気</Label>
     <ItemName>蘇気</ItemName>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>傷を残したまま全体HPを全快し、意識を取り戻す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>12</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>41</Min><Max>52</Max></li>
-      <li><Source>Wand</Source><Min>34</Min><Max>43</Max></li>
-      <li><Source>Scroll</Source><Min>19</Min><Max>24</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>49</Min><Max>62</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>12</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>41</Min>
+        <Max>52</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>34</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>19</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>49</Min>
+        <Max>62</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>LastBreath</ID>
     <Label>命綱</Label>
     <ItemName>命綱</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、頭か胴が4分の1以下になると一度だけその部位を治す。死亡後は効かない</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>19</Min><Max>24</Max></li>
-      <li><Source>Spell</Source><Min>65</Min><Max>84</Max></li>
-      <li><Source>Wand</Source><Min>54</Min><Max>70</Max></li>
-      <li><Source>Scroll</Source><Min>31</Min><Max>39</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>9</Max></li>
-      <li><Source>Skill</Source><Min>78</Min><Max>101</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>19</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>65</Min>
+        <Max>84</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>54</Min>
+        <Max>70</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>31</Min>
+        <Max>39</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>78</Min>
+        <Max>101</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ManaBurn</ID>
     <Label>魔力暴発</Label>
     <ItemName>魔力暴発</ItemName>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>残っているMPを燃やし、燃えた量に応じて胴に火傷を負わせる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>18</Min><Max>23</Max></li>
-      <li><Source>Spell</Source><Min>61</Min><Max>79</Max></li>
-      <li><Source>Wand</Source><Min>51</Min><Max>66</Max></li>
-      <li><Source>Scroll</Source><Min>29</Min><Max>37</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>8</Max></li>
-      <li><Source>Skill</Source><Min>73</Min><Max>95</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>18</Min>
+        <Max>23</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>61</Min>
+        <Max>79</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>51</Min>
+        <Max>66</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>29</Min>
+        <Max>37</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>8</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>73</Min>
+        <Max>95</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ManaSiphon</ID>
     <Label>魔力漏出</Label>
     <ItemName>魔力漏出</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手持ちの杖に持ち主のMPが流れ込み、杖が満ちるまでMPを失う</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>24</Min><Max>32</Max></li>
-      <li><Source>Wand</Source><Min>20</Min><Max>27</Max></li>
-      <li><Source>Scroll</Source><Min>11</Min><Max>15</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>29</Min><Max>38</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>24</Min>
+        <Max>32</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>20</Min>
+        <Max>27</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>11</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>29</Min>
+        <Max>38</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>BloodPrice</ID>
     <Label>血の写本</Label>
     <ItemName>血書</ItemName>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>全体HPを支払い、最もストックの少ない魔法を補充する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>11</Min><Max>14</Max></li>
-      <li><Source>Spell</Source><Min>38</Min><Max>48</Max></li>
-      <li><Source>Wand</Source><Min>32</Min><Max>40</Max></li>
-      <li><Source>Scroll</Source><Min>18</Min><Max>23</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>46</Min><Max>58</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>11</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>38</Min>
+        <Max>48</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>32</Min>
+        <Max>40</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>18</Min>
+        <Max>23</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>46</Min>
+        <Max>58</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Dispel</ID>
     <Label>魔法解除</Label>
     <ItemName>魔法解除</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>守護、命綱、加速、魔力障壁、猫の目を打ち消す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
-      <li><Source>Spell</Source><Min>35</Min><Max>43</Max></li>
-      <li><Source>Wand</Source><Min>29</Min><Max>36</Max></li>
-      <li><Source>Scroll</Source><Min>16</Min><Max>20</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>42</Min><Max>52</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>35</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>29</Min>
+        <Max>36</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>16</Min>
+        <Max>20</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>42</Min>
+        <Max>52</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ToxicBloom</ID>
     <Label>毒の覚醒</Label>
     <ItemName>猛毒</ItemName>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>遅効毒を直ちに発症させ、体内の毒の量に応じて神経を麻痺させる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
-      <li><Source>Spell</Source><Min>33</Min><Max>44</Max></li>
-      <li><Source>Wand</Source><Min>27</Min><Max>37</Max></li>
-      <li><Source>Scroll</Source><Min>16</Min><Max>21</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>40</Min><Max>53</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>13</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>33</Min>
+        <Max>44</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>27</Min>
+        <Max>37</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>16</Min>
+        <Max>21</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>40</Min>
+        <Max>53</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Petrify</ID>
     <Label>石化</Label>
     <ItemName>石化</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、全身が石に変わり行動できなくなる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>19</Min><Max>25</Max></li>
-      <li><Source>Spell</Source><Min>66</Min><Max>85</Max></li>
-      <li><Source>Wand</Source><Min>55</Min><Max>71</Max></li>
-      <li><Source>Scroll</Source><Min>31</Min><Max>40</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>9</Max></li>
-      <li><Source>Skill</Source><Min>79</Min><Max>102</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>19</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>66</Min>
+        <Max>85</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>55</Min>
+        <Max>71</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>31</Min>
+        <Max>40</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>79</Min>
+        <Max>102</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Vertigo</ID>
     <Label>墜翼</Label>
     <ItemName>墜翼</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、飛行能力を失い、高所から落ちる危険が生じる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>10</Max></li>
-      <li><Source>Spell</Source><Min>25</Min><Max>33</Max></li>
-      <li><Source>Wand</Source><Min>21</Min><Max>27</Max></li>
-      <li><Source>Scroll</Source><Min>12</Min><Max>16</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>30</Min><Max>40</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>25</Min>
+        <Max>33</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>21</Min>
+        <Max>27</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>12</Min>
+        <Max>16</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>30</Min>
+        <Max>40</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Lacerate</ID>
     <Label>古傷裂き</Label>
     <ItemName>古傷裂き</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>既にある浅い傷を切り広げる。深さ6以上で出血する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
-      <li><Source>Spell</Source><Min>27</Min><Max>36</Max></li>
-      <li><Source>Wand</Source><Min>22</Min><Max>30</Max></li>
-      <li><Source>Scroll</Source><Min>13</Min><Max>17</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>32</Min><Max>43</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>8</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>27</Min>
+        <Max>36</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>22</Min>
+        <Max>30</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>13</Min>
+        <Max>17</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>32</Min>
+        <Max>43</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Knockout</ID>
     <Label>脳震盪</Label>
     <ItemName>脳震盪</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>頭に打撲を負い、頭の負傷が重いほど全体HPへの衝撃が増す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
-      <li><Source>Spell</Source><Min>46</Min><Max>60</Max></li>
-      <li><Source>Wand</Source><Min>38</Min><Max>50</Max></li>
-      <li><Source>Scroll</Source><Min>22</Min><Max>28</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>55</Min><Max>72</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>13</Min>
+        <Max>17</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>46</Min>
+        <Max>60</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>38</Min>
+        <Max>50</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>55</Min>
+        <Max>72</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>SnuffLight</ID>
     <Label>灯火吸収</Label>
     <ItemName>灯火吸収</ItemName>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>携帯する明かりを消し、残り時間に応じて発生者のMPを回復する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>6</Min><Max>8</Max></li>
-      <li><Source>Spell</Source><Min>22</Min><Max>28</Max></li>
-      <li><Source>Wand</Source><Min>18</Min><Max>23</Max></li>
-      <li><Source>Scroll</Source><Min>10</Min><Max>13</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>26</Min><Max>34</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>6</Min>
+        <Max>8</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>18</Min>
+        <Max>23</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>10</Min>
+        <Max>13</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>26</Min>
+        <Max>34</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Disarm</ID>
     <Label>武器落とし</Label>
     <ItemName>武装解除</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手にした武器を足元に落とす</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
-      <li><Source>Spell</Source><Min>46</Min><Max>59</Max></li>
-      <li><Source>Wand</Source><Min>38</Min><Max>49</Max></li>
-      <li><Source>Scroll</Source><Min>22</Min><Max>28</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>61</Min><Max>78</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>13</Min>
+        <Max>17</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>46</Min>
+        <Max>59</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>38</Min>
+        <Max>49</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>61</Min>
+        <Max>78</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>MendGear</ID>
     <Label>耐久の均衡</Label>
     <ItemName>均衡</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一番丈夫な装備から一番傷んだ装備へ耐久を分ける</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>25</Min><Max>32</Max></li>
-      <li><Source>Wand</Source><Min>21</Min><Max>27</Max></li>
-      <li><Source>Scroll</Source><Min>12</Min><Max>15</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>30</Min><Max>38</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>25</Min>
+        <Max>32</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>21</Min>
+        <Max>27</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>12</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>30</Min>
+        <Max>38</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>InvertAffix</ID>
     <Label>呪印反転</Label>
     <ItemName>呪印反転</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>武具の負の付与効果を一つ正に変える</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>23</Min><Max>29</Max></li>
-      <li><Source>Spell</Source><Min>78</Min><Max>99</Max></li>
-      <li><Source>Wand</Source><Min>65</Min><Max>82</Max></li>
-      <li><Source>Scroll</Source><Min>37</Min><Max>47</Max></li>
-      <li><Source>Plant</Source><Min>6</Min><Max>9</Max></li>
-      <li><Source>Skill</Source><Min>94</Min><Max>119</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>23</Min>
+        <Max>29</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>78</Min>
+        <Max>99</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>65</Min>
+        <Max>82</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>37</Min>
+        <Max>47</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>6</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>94</Min>
+        <Max>119</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>StripRune</ID>
     <Label>紋章剝離</Label>
     <ItemName>紋章剝離</ItemName>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
     <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>武具から有利な付与効果を一つ取り除く</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>19</Min><Max>24</Max></li>
-      <li><Source>Spell</Source><Min>66</Min><Max>83</Max></li>
-      <li><Source>Wand</Source><Min>55</Min><Max>69</Max></li>
-      <li><Source>Scroll</Source><Min>31</Min><Max>39</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>9</Max></li>
-      <li><Source>Skill</Source><Min>79</Min><Max>100</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>19</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>66</Min>
+        <Max>83</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>55</Min>
+        <Max>69</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>31</Min>
+        <Max>39</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>79</Min>
+        <Max>100</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Appraise</ID>
     <Label>銘の照合</Label>
     <ItemName>一括鑑定</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物と装備のうち、名前を覚えた品をまとめて鑑定する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>17</Min><Max>22</Max></li>
-      <li><Source>Spell</Source><Min>59</Min><Max>75</Max></li>
-      <li><Source>Wand</Source><Min>49</Min><Max>62</Max></li>
-      <li><Source>Scroll</Source><Min>28</Min><Max>35</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>8</Max></li>
-      <li><Source>Skill</Source><Min>71</Min><Max>90</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>17</Min>
+        <Max>22</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>59</Min>
+        <Max>75</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>49</Min>
+        <Max>62</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>28</Min>
+        <Max>35</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>8</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>71</Min>
+        <Max>90</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>BlankPage</ID>
     <Label>墨喰い</Label>
     <ItemName>墨喰い</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>魔法書か巻物を白紙に変え、失われた文字から発生者がMPを得る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>13</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>44</Min><Max>53</Max></li>
-      <li><Source>Wand</Source><Min>37</Min><Max>44</Max></li>
-      <li><Source>Scroll</Source><Min>21</Min><Max>25</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>53</Min><Max>64</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>13</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>44</Min>
+        <Max>53</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>37</Min>
+        <Max>44</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>21</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>53</Min>
+        <Max>64</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Dilute</ID>
     <Label>薬の希釈</Label>
     <ItemName>希釈</ItemName>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>水の届く薬の効能を残しながら威力を半減する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>22</Min><Max>30</Max></li>
-      <li><Source>Wand</Source><Min>18</Min><Max>25</Max></li>
-      <li><Source>Scroll</Source><Min>10</Min><Max>14</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>26</Min><Max>36</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>6</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>22</Min>
+        <Max>30</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>18</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>10</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>26</Min>
+        <Max>36</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>SealBag</ID>
     <Label>防水加工</Label>
     <ItemName>防水</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一つの容器に防水性を与え、中身を水から守る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>14</Max></li>
-      <li><Source>Spell</Source><Min>36</Min><Max>47</Max></li>
-      <li><Source>Wand</Source><Min>30</Min><Max>39</Max></li>
-      <li><Source>Scroll</Source><Min>17</Min><Max>22</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>43</Min><Max>56</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>36</Min>
+        <Max>47</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>30</Min>
+        <Max>39</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>17</Min>
+        <Max>22</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>43</Min>
+        <Max>56</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ScatterPack</ID>
     <Label>荷こぼれ</Label>
     <ItemName>荷こぼれ</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物から数点を足元に落とす。容器、使用中の檻、唯一品は残る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>9</Min><Max>11</Max></li>
-      <li><Source>Spell</Source><Min>31</Min><Max>39</Max></li>
-      <li><Source>Wand</Source><Min>26</Min><Max>32</Max></li>
-      <li><Source>Scroll</Source><Min>15</Min><Max>18</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>37</Min><Max>47</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>9</Min>
+        <Max>11</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>31</Min>
+        <Max>39</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>26</Min>
+        <Max>32</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>15</Min>
+        <Max>18</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>37</Min>
+        <Max>47</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>RechargeWand</ID>
     <Label>杖の共鳴</Label>
     <ItemName>共鳴</ItemName>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>残量の多い杖から空の杖へ使用回数を移す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>23</Min><Max>31</Max></li>
-      <li><Source>Wand</Source><Min>19</Min><Max>26</Max></li>
-      <li><Source>Scroll</Source><Min>11</Min><Max>15</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>28</Min><Max>37</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>23</Min>
+        <Max>31</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>19</Min>
+        <Max>26</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>11</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>28</Min>
+        <Max>37</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>DrainWand</ID>
     <Label>触媒放電</Label>
     <ItemName>杖放電</ItemName>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>杖の残り回数を放電させ、失った回数だけ持ち主を感電させる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
-      <li><Source>Spell</Source><Min>32</Min><Max>42</Max></li>
-      <li><Source>Wand</Source><Min>27</Min><Max>35</Max></li>
-      <li><Source>Scroll</Source><Min>15</Min><Max>20</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>38</Min><Max>50</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>9</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>32</Min>
+        <Max>42</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>27</Min>
+        <Max>35</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>15</Min>
+        <Max>20</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>38</Min>
+        <Max>50</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Fletching</ID>
     <Label>矢の具現</Label>
     <ItemName>矢作り</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>術ごとに決まった材質の矢を一束、足元に作る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
-      <li><Source>Spell</Source><Min>36</Min><Max>46</Max></li>
-      <li><Source>Wand</Source><Min>30</Min><Max>38</Max></li>
-      <li><Source>Scroll</Source><Min>17</Min><Max>22</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>43</Min><Max>55</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>13</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>36</Min>
+        <Max>46</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>30</Min>
+        <Max>38</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>17</Min>
+        <Max>22</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>43</Min>
+        <Max>55</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>SpoilFood</ID>
     <Label>腐敗</Label>
     <ItemName>腐敗</ItemName>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>食料一つが腐り、満腹度の回復量が半減して毒を帯びる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
-      <li><Source>Spell</Source><Min>24</Min><Max>31</Max></li>
-      <li><Source>Wand</Source><Min>20</Min><Max>26</Max></li>
-      <li><Source>Scroll</Source><Min>11</Min><Max>15</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>29</Min><Max>37</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>9</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>24</Min>
+        <Max>31</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>20</Min>
+        <Max>26</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>11</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>29</Min>
+        <Max>37</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>HoneBlade</ID>
     <Label>捨て身研ぎ</Label>
     <ItemName>研磨</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手にした刃物の耐久を5削って武器レベルを上げる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>12</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>42</Min><Max>53</Max></li>
-      <li><Source>Wand</Source><Min>35</Min><Max>44</Max></li>
-      <li><Source>Scroll</Source><Min>20</Min><Max>25</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>50</Min><Max>64</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>12</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>42</Min>
+        <Max>53</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>35</Min>
+        <Max>44</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>20</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>50</Min>
+        <Max>64</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>TemperArmor</ID>
     <Label>護符の焼き付け</Label>
     <ItemName>護符</ItemName>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>防具の部位耐性を一つ、全身を守る耐性に変える</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>24</Min><Max>31</Max></li>
-      <li><Source>Spell</Source><Min>84</Min><Max>106</Max></li>
-      <li><Source>Wand</Source><Min>70</Min><Max>88</Max></li>
-      <li><Source>Scroll</Source><Min>39</Min><Max>50</Max></li>
-      <li><Source>Plant</Source><Min>6</Min><Max>10</Max></li>
-      <li><Source>Skill</Source><Min>101</Min><Max>127</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>24</Min>
+        <Max>31</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>84</Min>
+        <Max>106</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>70</Min>
+        <Max>88</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>39</Min>
+        <Max>50</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>6</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>101</Min>
+        <Max>127</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Salvage</ID>
     <Label>残骸還元</Label>
     <ItemName>解体</ItemName>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物の鑑定済みの壊れた武具を一つ、作業台なしで素材に戻す</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>7</Min><Max>10</Max></li>
-      <li><Source>Spell</Source><Min>25</Min><Max>34</Max></li>
-      <li><Source>Wand</Source><Min>21</Min><Max>28</Max></li>
-      <li><Source>Scroll</Source><Min>12</Min><Max>16</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>30</Min><Max>41</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>7</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>25</Min>
+        <Max>34</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>21</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>12</Min>
+        <Max>16</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>30</Min>
+        <Max>41</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>NullPoison</ID>
     <Label>毒喰い</Label>
     <ItemName>毒喰い</ItemName>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>体内の毒と遅効毒を消化し、満腹度を回復する。麻痺毒は残る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>10</Min><Max>14</Max></li>
-      <li><Source>Spell</Source><Min>33</Min><Max>42</Max></li>
-      <li><Source>Wand</Source><Min>27</Min><Max>35</Max></li>
-      <li><Source>Scroll</Source><Min>16</Min><Max>20</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>40</Min><Max>50</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>10</Min>
+        <Max>14</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>33</Min>
+        <Max>42</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>27</Min>
+        <Max>35</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>16</Min>
+        <Max>20</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>40</Min>
+        <Max>50</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Awaken</ID>
     <Label>目覚めの鐘</Label>
     <ItemName>覚醒</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲2マスの敵味方を問わず、眠りと眠気を取り除く</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>6</Min><Max>8</Max></li>
-      <li><Source>Spell</Source><Min>20</Min><Max>26</Max></li>
-      <li><Source>Wand</Source><Min>17</Min><Max>22</Max></li>
-      <li><Source>Scroll</Source><Min>9</Min><Max>12</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>5</Max></li>
-      <li><Source>Skill</Source><Min>24</Min><Max>31</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>6</Min>
+        <Max>8</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>20</Min>
+        <Max>26</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>17</Min>
+        <Max>22</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>9</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>5</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>24</Min>
+        <Max>31</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Wither</ID>
     <Label>筋萎縮</Label>
     <ItemName>筋萎縮</ItemName>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、筋力が5低下する</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
-      <li><Source>Spell</Source><Min>28</Min><Max>35</Max></li>
-      <li><Source>Wand</Source><Min>23</Min><Max>29</Max></li>
-      <li><Source>Scroll</Source><Min>13</Min><Max>16</Max></li>
-      <li><Source>Plant</Source><Min>3</Min><Max>6</Max></li>
-      <li><Source>Skill</Source><Min>34</Min><Max>42</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>8</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>28</Min>
+        <Max>35</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>23</Min>
+        <Max>29</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>13</Min>
+        <Max>16</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>3</Min>
+        <Max>6</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>34</Min>
+        <Max>42</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Fever</ID>
     <Label>熱病</Label>
     <ItemName>熱病</ItemName>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>3ターンごとに頭を熱が襲う。水に入ると治まる</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
-      <li><Source>Spell</Source><Min>31</Min><Max>40</Max></li>
-      <li><Source>Wand</Source><Min>26</Min><Max>33</Max></li>
-      <li><Source>Scroll</Source><Min>15</Min><Max>19</Max></li>
-      <li><Source>Plant</Source><Min>2</Min><Max>4</Max></li>
-      <li><Source>Skill</Source><Min>37</Min><Max>48</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>9</Min>
+        <Max>12</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>31</Min>
+        <Max>40</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>26</Min>
+        <Max>33</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>15</Min>
+        <Max>19</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>2</Min>
+        <Max>4</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>37</Min>
+        <Max>48</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>StillBlood</ID>
     <Label>再生封じ</Label>
     <ItemName>再生封じ</ItemName>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、睡眠中も含めて傷の自然治癒を止める</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>12</Min><Max>16</Max></li>
-      <li><Source>Spell</Source><Min>43</Min><Max>54</Max></li>
-      <li><Source>Wand</Source><Min>36</Min><Max>45</Max></li>
-      <li><Source>Scroll</Source><Min>20</Min><Max>25</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>52</Min><Max>65</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>12</Min>
+        <Max>16</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>43</Min>
+        <Max>54</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>36</Min>
+        <Max>45</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>20</Min>
+        <Max>25</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>52</Min>
+        <Max>65</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>TrainTalent</ID>
     <Label>技の伝承</Label>
     <ItemName>伝授</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>効能ごとに決まった行動技能の経験を得る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>11</Min><Max>15</Max></li>
-      <li><Source>Spell</Source><Min>39</Min><Max>52</Max></li>
-      <li><Source>Wand</Source><Min>32</Min><Max>43</Max></li>
-      <li><Source>Scroll</Source><Min>18</Min><Max>24</Max></li>
-      <li><Source>Plant</Source><Min>5</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>47</Min><Max>62</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>11</Min>
+        <Max>15</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>39</Min>
+        <Max>52</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>32</Min>
+        <Max>43</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>18</Min>
+        <Max>24</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>5</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>47</Min>
+        <Max>62</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Amnesia</ID>
     <Label>健忘</Label>
     <ItemName>健忘</ItemName>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も訓練した行動技能から経験の一部を失う</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>14</Min><Max>17</Max></li>
-      <li><Source>Spell</Source><Min>47</Min><Max>60</Max></li>
-      <li><Source>Wand</Source><Min>39</Min><Max>50</Max></li>
-      <li><Source>Scroll</Source><Min>22</Min><Max>28</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>56</Min><Max>72</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>14</Min>
+        <Max>17</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>47</Min>
+        <Max>60</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>39</Min>
+        <Max>50</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>22</Min>
+        <Max>28</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>56</Min>
+        <Max>72</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>Growth</ID>
     <Label>潜在力開花</Label>
     <ItemName>開花</ItemName>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>基礎値が最も低い能力に経験を得る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>20</Min><Max>27</Max></li>
-      <li><Source>Spell</Source><Min>63</Min><Max>80</Max></li>
-      <li><Source>Wand</Source><Min>52</Min><Max>66</Max></li>
-      <li><Source>Scroll</Source><Min>30</Min><Max>38</Max></li>
-      <li><Source>Plant</Source><Min>7</Min><Max>10</Max></li>
-      <li><Source>Skill</Source><Min>76</Min><Max>96</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>20</Min>
+        <Max>27</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>63</Min>
+        <Max>80</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>52</Min>
+        <Max>66</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>30</Min>
+        <Max>38</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>7</Min>
+        <Max>10</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>76</Min>
+        <Max>96</Max>
+      </li>
     </Prices>
   </EffectDef>
   <EffectDef>
     <ID>ManaShield</ID>
     <Label>魔力障壁</Label>
     <ItemName>魔力障壁</ItemName>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
     <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最大10MPを消費し、一定時間、消費量と同じ段階の魔法耐性を得る</Description>
     <Prices>
-      <li><Source>Potion</Source><Min>13</Min><Max>16</Max></li>
-      <li><Source>Spell</Source><Min>44</Min><Max>55</Max></li>
-      <li><Source>Wand</Source><Min>37</Min><Max>46</Max></li>
-      <li><Source>Scroll</Source><Min>21</Min><Max>26</Max></li>
-      <li><Source>Plant</Source><Min>4</Min><Max>7</Max></li>
-      <li><Source>Skill</Source><Min>53</Min><Max>66</Max></li>
+      <li>
+        <Source>Potion</Source>
+        <Min>13</Min>
+        <Max>16</Max>
+      </li>
+      <li>
+        <Source>Spell</Source>
+        <Min>44</Min>
+        <Max>55</Max>
+      </li>
+      <li>
+        <Source>Wand</Source>
+        <Min>37</Min>
+        <Max>46</Max>
+      </li>
+      <li>
+        <Source>Scroll</Source>
+        <Min>21</Min>
+        <Max>26</Max>
+      </li>
+      <li>
+        <Source>Plant</Source>
+        <Min>4</Min>
+        <Max>7</Max>
+      </li>
+      <li>
+        <Source>Skill</Source>
+        <Min>53</Min>
+        <Max>66</Max>
+      </li>
     </Prices>
   </EffectDef>
 </Defs>

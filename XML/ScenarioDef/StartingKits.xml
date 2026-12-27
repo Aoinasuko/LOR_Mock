@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef>
+    <ID>Traveler</ID>
+    <Components>
+      <li>
+        <ID>StartingKit</ID>
+        <Class>StartingKit</Class>
+        <Gold>80</Gold>
+        <EquipmentItems>
+          <li>
+            <Slot>MainHand</Slot>
+          </li>
+          <li>
+            <Slot>Body</Slot>
+          </li>
+        </EquipmentItems>
+        <Supplies>
+          <li>
+            <ItemID>Torch</ItemID>
+            <Count>2</Count>
+          </li>
+          <li>
+            <Kind>Potion</Kind>
+            <Effect>Healing</Effect>
+          </li>
+          <li>
+            <Kind>Book</Kind>
+            <Effect>Identify</Effect>
+          </li>
+          <li>
+            <ItemID>Rations</ItemID>
+            <Count>6</Count>
+          </li>
+          <li>
+            <ItemID>Journal</ItemID>
+          </li>
+          <li>
+            <ItemID>BlankScroll</ItemID>
+          </li>
+        </Supplies>
+      </li>
+    </Components>
+  </ScenarioDef>
+</Defs>

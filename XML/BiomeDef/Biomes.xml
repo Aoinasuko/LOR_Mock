@@ -8,12 +8,32 @@
     <Glyph>.</Glyph>
     <Color>95C870</Color>
     <Elevation>3</Elevation>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>2</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>5</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>9</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>46</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>2</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>5</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>9</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>46</Chance>
+      </li>
+    </Covers>
+    <Climate>0</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>D2B582</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Forest</ID>
@@ -24,12 +44,32 @@
     <Color>52AE75</Color>
     <Elevation>5</Elevation>
     <Wet>true</Wet>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>4</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>13</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>53</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>88</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>4</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>13</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>53</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>88</Chance>
+      </li>
+    </Covers>
+    <Climate>-1</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>ADDE8B</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Jungle</ID>
@@ -40,12 +80,32 @@
     <Color>49CE9A</Color>
     <Elevation>4</Elevation>
     <Wet>true</Wet>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>4</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>13</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>69</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>88</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>4</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>13</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>69</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>88</Chance>
+      </li>
+    </Covers>
+    <Climate>2</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>E9A653</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Mountain</ID>
@@ -56,12 +116,32 @@
     <Color>B8AC9E</Color>
     <Elevation>13</Elevation>
     <Steep>true</Steep>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>17</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>23</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>26</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>33</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>17</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>23</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>26</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>33</Chance>
+      </li>
+    </Covers>
+    <Climate>-2</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>B7AA98</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Snow</ID>
@@ -71,12 +151,32 @@
     <Glyph>^</Glyph>
     <Color>C4EDFA</Color>
     <Elevation>6</Elevation>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>5</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>14</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>16</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>23</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>5</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>14</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>16</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>23</Chance>
+      </li>
+    </Covers>
+    <Climate>-4</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>E5F2FC</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Alpine</ID>
@@ -87,12 +187,32 @@
     <Color>93BEDE</Color>
     <Elevation>16</Elevation>
     <Steep>true</Steep>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>17</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>23</Chance></li>
-      <li><Terrain>Berry</Terrain><Chance>26</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>33</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>17</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>23</Chance>
+      </li>
+      <li>
+        <Terrain>Berry</Terrain>
+        <Chance>26</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>33</Chance>
+      </li>
+    </Covers>
+    <Climate>-5</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>B3CDDF</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Desert</ID>
@@ -103,11 +223,28 @@
     <Color>E8C078</Color>
     <Elevation>3</Elevation>
     <Oasis>true</Oasis>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>6</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>9</Chance></li>
-      <li><Terrain>Grass</Terrain><Chance>11</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>6</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>9</Chance>
+      </li>
+      <li>
+        <Terrain>Grass</Terrain>
+        <Chance>11</Chance>
+      </li>
+    </Covers>
+    <Climate>3</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>E9C080</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Lava</ID>
@@ -118,10 +255,24 @@
     <Color>E5643F</Color>
     <Elevation>7</Elevation>
     <Magma>-8</Magma>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>11</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>14</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>11</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>14</Chance>
+      </li>
+    </Covers>
+    <Climate>5</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>FF9675</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Volcano</ID>
@@ -133,10 +284,24 @@
     <Elevation>12</Elevation>
     <Magma>-14</Magma>
     <Steep>true</Steep>
-    <Cover>
-      <li><Terrain>Rock</Terrain><Chance>11</Chance></li>
-      <li><Terrain>Tree</Terrain><Chance>15</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Rock</Terrain>
+        <Chance>11</Chance>
+      </li>
+      <li>
+        <Terrain>Tree</Terrain>
+        <Chance>15</Chance>
+      </li>
+    </Covers>
+    <Climate>4</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>C9938E</Color>
+      </li>
+    </Components>
   </BiomeDef>
   <BiomeDef>
     <ID>Ocean</ID>
@@ -146,8 +311,19 @@
     <Glyph>~</Glyph>
     <Color>5DBEEA</Color>
     <Elevation>0</Elevation>
-    <Cover>
-      <li><Terrain>Sea</Terrain><Chance>100</Chance></li>
-    </Cover>
+    <Covers>
+      <li>
+        <Terrain>Sea</Terrain>
+        <Chance>100</Chance>
+      </li>
+    </Covers>
+    <Climate>0</Climate>
+    <Components>
+      <li>
+        <ID>Wildlife</ID>
+        <Class>Wildlife</Class>
+        <Color>7BE6EB</Color>
+      </li>
+    </Components>
   </BiomeDef>
 </Defs>

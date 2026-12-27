@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <CombatDisplayDef>
-    <ID>default</ID>
-    <StepMs>40</StepMs>
-  </CombatDisplayDef>
-</Defs>

@@ -100,7 +100,7 @@ internal static partial class Traits
                 Label("desc"), Label("effectDesc"), behavior, modifiers, wards, e.IntOr("hpRateFix", 0, -100, 1000), e.IntOr("startGold", 0, 0, 9999));
             if (!next.TryAdd(id, rule)) throw e.Error(Loc.T("Runtime.Traits.Load.07", id));
         }
-        foreach (var wound in DefinitionCatalog.Rows("WoundDef"))
+        foreach (var wound in DomainRows.For("Wound"))
         {
             string key = wound.Element("ID")!.Value;
             string label = Loc.Xml("Wounds", key, "name", wound.Element("Label")!.Value);
@@ -125,9 +125,10 @@ internal static partial class Traits
 
     // Use an independent stream for birth traits. A cap after uniform sampling
     // prevents entries near the top of the XML from crowding out the others.
-    public static void Roll(Game g, Actor a)
+    public static void Roll(Game g, Actor a, CreatureDefinition? definition = null)
     {
-        bool wild = a.Role is Role.Beast or Role.Giant or Role.Demon;
+        definition ??= CreatureDefinitions.Special.GetValueOrDefault(a.Role) ?? CreatureDefinitions.ForActor(a);
+        bool wild = definition?.IsRandomNPC == true;
         bool citizen = a.Role is Role.Resident or Role.Recruit or Role.Merchant or Role.Guard or Role.Captive;
         if ((!wild && !citizen) || maxRandom == 0) return;
         var rng = new Random(SharedEffects.Seed(g, "traits", a.Id));

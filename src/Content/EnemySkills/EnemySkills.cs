@@ -221,6 +221,8 @@ internal static partial class EnemySkills
         }
         else if (SkillDefinitions.HasSpell(r.Id))
             SkillDefinitions.Spell(r.Id).Practice(g, a);
+        if (ComponentSystem.Has(ComponentEvent.ActionCast))
+            ComponentSystem.Cast(g,a,target,"Ability",r.Id);
         if (r.Breath && r.Effect is { } breath)
         {
             Sim.Breath(g, a, foe, r, breath);

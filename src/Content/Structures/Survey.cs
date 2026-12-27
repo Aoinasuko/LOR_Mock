@@ -43,7 +43,8 @@ public static partial class WorldGen
             for (int n = 1; n <= count; n++)
                 plans.Add((start + (g.HistoryYears - start) * n / count, i, n));
         }
-        return plans.ToLookup(p => p.Year, p => (p.Form, p.Ordinal));
+        return plans.OrderByDescending(p => StructureCatalog.Forms[p.Form].Priority)
+            .ToLookup(p => p.Year, p => (p.Form, p.Ordinal));
     }
 
     static void Survey(Game g, int form, int ordinal)

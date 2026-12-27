@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <GeneratorCommandDef>
-    <ID>GroveAnnex</ID>
-    <Class>StoneGrove.Annex</Class>
-  </GeneratorCommandDef>
-</Defs>

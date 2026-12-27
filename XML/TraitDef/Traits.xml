@@ -19,9 +19,9 @@
     <Chance>0</Chance>
     <TraitClass>Trait_IsFairy</TraitClass>
     <ElementDefFix>
-      <mental>5</mental>
-      <chaos>5</chaos>
-      <magic>10</magic>
+      <Mental>5</Mental>
+      <Chaos>5</Chaos>
+      <Magic>10</Magic>
     </ElementDefFix>
   </TraitDef>
   <TraitDef>
@@ -33,8 +33,8 @@
     <RandomApply>false</RandomApply>
     <Chance>0</Chance>
     <ElementDefFix>
-      <fire>-10</fire>
-      <cold>10</cold>
+      <Fire>-10</Fire>
+      <Cold>10</Cold>
     </ElementDefFix>
   </TraitDef>
   <TraitDef>
@@ -46,8 +46,8 @@
     <RandomApply>false</RandomApply>
     <Chance>0</Chance>
     <ElementDefFix>
-      <fire>5</fire>
-      <cold>5</cold>
+      <Fire>5</Fire>
+      <Cold>5</Cold>
     </ElementDefFix>
   </TraitDef>
   <TraitDef>
@@ -379,7 +379,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>fire</Target>
+    <TargetID>Fire</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -390,7 +390,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>cold</Target>
+    <TargetID>Cold</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -401,7 +401,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>lightning</Target>
+    <TargetID>Lightning</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -412,7 +412,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>poison</Target>
+    <TargetID>Poison</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -423,7 +423,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>mental</Target>
+    <TargetID>Mental</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -434,7 +434,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>chaos</Target>
+    <TargetID>Chaos</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -445,7 +445,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>holy</Target>
+    <TargetID>Holy</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -456,7 +456,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>magic</Target>
+    <TargetID>Magic</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -467,7 +467,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>5</Chance>
-    <Target>physical</Target>
+    <TargetID>Physical</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -478,7 +478,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>fire</Target>
+    <TargetID>Fire</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -489,7 +489,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>cold</Target>
+    <TargetID>Cold</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -500,7 +500,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>lightning</Target>
+    <TargetID>Lightning</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -511,7 +511,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>poison</Target>
+    <TargetID>Poison</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -522,7 +522,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>mental</Target>
+    <TargetID>Mental</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -533,7 +533,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>chaos</Target>
+    <TargetID>Chaos</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -544,7 +544,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>holy</Target>
+    <TargetID>Holy</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -555,7 +555,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>magic</Target>
+    <TargetID>Magic</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -566,7 +566,7 @@
     <Type>Ward</Type>
     <RandomApply>true</RandomApply>
     <Chance>1</Chance>
-    <Target>physical</Target>
+    <TargetID>Physical</TargetID>
     <Amount>30</Amount>
   </TraitDef>
   <TraitDef>
@@ -577,7 +577,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>fire</Target>
+    <TargetID>Fire</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -588,7 +588,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>cold</Target>
+    <TargetID>Cold</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -599,7 +599,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>lightning</Target>
+    <TargetID>Lightning</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -610,7 +610,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>poison</Target>
+    <TargetID>Poison</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -621,7 +621,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>mental</Target>
+    <TargetID>Mental</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -632,7 +632,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>chaos</Target>
+    <TargetID>Chaos</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -643,7 +643,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>holy</Target>
+    <TargetID>Holy</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -654,7 +654,7 @@
     <Type>Counter</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>magic</Target>
+    <TargetID>Magic</TargetID>
     <Amount>5</Amount>
   </TraitDef>
   <TraitDef>
@@ -784,12 +784,22 @@
     <Chance>0</Chance>
   </TraitDef>
   <TraitDef>
-    <ID>TouchRef_Paralysis</ID>
+    <ID>TouchRefParalysis</ID>
     <Label>麻痺の体</Label>
     <Desc>それは触れた相手を麻痺させる。</Desc>
     <EffectDesc>近接攻撃を受けると、相手を麻痺させる。</EffectDesc>
     <Type>Special</Type>
     <RandomApply>false</RandomApply>
     <Chance>0</Chance>
+  </TraitDef>
+  <TraitDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>TraitRoll</ID>
+        <Class>TraitRoll</Class>
+        <MaxRandom>3</MaxRandom>
+      </li>
+    </Components>
   </TraitDef>
 </Defs>

@@ -21,16 +21,18 @@ internal sealed record PlantHabitat(string[] Seasons, Terrain? Soil, Terrain? Ho
             return null;
         var seasons = e.Attribute("seasons") == null ? Year : e.Required("seasons").Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (seasons.Any(s => !Year.Contains(s)) || seasons.Length != seasons.Distinct().Count()) throw e.Error(Loc.Text("Runtime.PlantHabitat.Read.01"));
-        Terrain? soil = e.Attribute("soil") == null ? null : e.Choice<Terrain>("soil");
-        if (soil is not (null or Terrain.Ground or Terrain.Grass)) throw e.Error(Loc.Text("Runtime.PlantHabitat.Read.02"));
-        return new(seasons, soil, e.Attribute("host") == null ? null : e.Choice<Terrain>("host"),
+        Terrain? TerrainKey(string name) => e.Attribute(name) == null ? null :
+            SurfaceData.TryParse(e.Required(name), out var t) ? t : throw e.Error(Loc.T("Runtime.XmlData.Choice.01", name, e.Required(name)));
+        Terrain? soil = TerrainKey("soil");
+        if (soil is { } soilKey && !SurfaceData.Of(soilKey).Soil) throw e.Error(Loc.Text("Runtime.PlantHabitat.Read.02"));
+        return new(seasons, soil, TerrainKey("host"),
             e.IntOr("lifetime", 12, 1, 120), e.Attribute("offspring") == null ? null : e.Number("offspring", 1, 8),
             ModHooks.Bind<Plant_Behavior>(e));
     }
 
     internal static bool Accepts(Game game, Plant plant, int x, int y, int day)
     {
-        if (All.Count == 0 || !All.TryGetValue(plant.Id, out var rule)) return true;
+        if (All.Count == 0 || !All.TryGetValue(plant.BasePlantId ?? plant.Id, out var rule)) return true;
         Tile tile = game.At(x, y);
         if (!rule.Seasons.Contains(Year[day % 120 / 30]) || rule.Soil != null && rule.Soil != tile.Terrain) return false;
         if (rule.Host != null)

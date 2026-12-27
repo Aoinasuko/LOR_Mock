@@ -1,277 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <ItemDef AbstractID="fixedBook">
+  <ItemDef AbstractID="FixedBook">
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Power>1</Power>
     <Price>32</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
-  <ItemDef AbstractID="fixedScroll">
+  <ItemDef AbstractID="FixedScroll">
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>40</Weight>
     <Power>1</Power>
     <Price>14</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellSmallHealBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellSmallHealBook</ID>
     <Label>軽傷治癒の魔法書</Label>
-    <Effect>SmallHeal</Effect>
+    <ActionID>SmallHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellSmallHealScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellSmallHealScroll</ID>
     <Label>軽傷治癒の巻物</Label>
-    <Effect>SmallHeal</Effect>
+    <ActionID>SmallHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMidleHealBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMidleHealBook</ID>
     <Label>重症治癒の魔法書</Label>
-    <Effect>MidleHeal</Effect>
+    <ActionID>MidleHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMidleHealScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellMidleHealScroll</ID>
     <Label>重症治癒の巻物</Label>
-    <Effect>MidleHeal</Effect>
+    <ActionID>MidleHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellBigHealBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellBigHealBook</ID>
     <Label>致命傷治癒の魔法書</Label>
-    <Effect>BigHeal</Effect>
+    <ActionID>BigHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellBigHealScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellBigHealScroll</ID>
     <Label>致命傷治癒の巻物</Label>
-    <Effect>BigHeal</Effect>
+    <ActionID>BigHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellExHealBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellExHealBook</ID>
     <Label>全快治癒の魔法書</Label>
-    <Effect>ExHeal</Effect>
+    <ActionID>ExHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellExHealScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellExHealScroll</ID>
     <Label>全快治癒の巻物</Label>
-    <Effect>ExHeal</Effect>
+    <ActionID>ExHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMagicArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMagicArrowBook</ID>
     <Label>魔法の矢の魔法書</Label>
-    <Effect>MagicArrow</Effect>
+    <ActionID>MagicArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellFireArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellFireArrowBook</ID>
     <Label>火炎の矢の魔法書</Label>
-    <Effect>FireArrow</Effect>
+    <ActionID>FireArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellIceArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellIceArrowBook</ID>
     <Label>冷気の矢の魔法書</Label>
-    <Effect>IceArrow</Effect>
+    <ActionID>IceArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellLightningArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellLightningArrowBook</ID>
     <Label>電撃の矢の魔法書</Label>
-    <Effect>LightningArrow</Effect>
+    <ActionID>LightningArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellPoisonArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellPoisonArrowBook</ID>
     <Label>毒の矢の魔法書</Label>
-    <Effect>PoisonArrow</Effect>
+    <ActionID>PoisonArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMindArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMindArrowBook</ID>
     <Label>精神の矢の魔法書</Label>
-    <Effect>MindArrow</Effect>
+    <ActionID>MindArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellChaosArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellChaosArrowBook</ID>
     <Label>混沌の矢の魔法書</Label>
-    <Effect>ChaosArrow</Effect>
+    <ActionID>ChaosArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHolyArrowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHolyArrowBook</ID>
     <Label>神聖の矢の魔法書</Label>
-    <Effect>HolyArrow</Effect>
+    <ActionID>HolyArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMagicBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMagicBoltBook</ID>
     <Label>魔法の光線の魔法書</Label>
-    <Effect>MagicBolt</Effect>
+    <ActionID>MagicBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellFireBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellFireBoltBook</ID>
     <Label>火炎の光線の魔法書</Label>
-    <Effect>FireBolt</Effect>
+    <ActionID>FireBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellIceBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellIceBoltBook</ID>
     <Label>冷気の光線の魔法書</Label>
-    <Effect>IceBolt</Effect>
+    <ActionID>IceBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellLightningBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellLightningBoltBook</ID>
     <Label>電撃の光線の魔法書</Label>
-    <Effect>LightningBolt</Effect>
+    <ActionID>LightningBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellPoisonBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellPoisonBoltBook</ID>
     <Label>毒の光線の魔法書</Label>
-    <Effect>PoisonBolt</Effect>
+    <ActionID>PoisonBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMindBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMindBoltBook</ID>
     <Label>精神の光線の魔法書</Label>
-    <Effect>MindBolt</Effect>
+    <ActionID>MindBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellChaosBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellChaosBoltBook</ID>
     <Label>混沌の光線の魔法書</Label>
-    <Effect>ChaosBolt</Effect>
+    <ActionID>ChaosBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHolyBoltBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHolyBoltBook</ID>
     <Label>神聖の光線の魔法書</Label>
-    <Effect>HolyBolt</Effect>
+    <ActionID>HolyBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMagicBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMagicBallBook</ID>
     <Label>魔法の球の魔法書</Label>
-    <Effect>MagicBall</Effect>
+    <ActionID>MagicBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellFireBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellFireBallBook</ID>
     <Label>火炎の球の魔法書</Label>
-    <Effect>FireBall</Effect>
+    <ActionID>FireBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellIceBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellIceBallBook</ID>
     <Label>冷気の球の魔法書</Label>
-    <Effect>IceBall</Effect>
+    <ActionID>IceBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellLightningBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellLightningBallBook</ID>
     <Label>電撃の球の魔法書</Label>
-    <Effect>LightningBall</Effect>
+    <ActionID>LightningBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellPoisonBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellPoisonBallBook</ID>
     <Label>毒の球の魔法書</Label>
-    <Effect>PoisonBall</Effect>
+    <ActionID>PoisonBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMindBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMindBallBook</ID>
     <Label>精神の球の魔法書</Label>
-    <Effect>MindBall</Effect>
+    <ActionID>MindBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellChaosBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellChaosBallBook</ID>
     <Label>混沌の球の魔法書</Label>
-    <Effect>ChaosBall</Effect>
+    <ActionID>ChaosBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHolyBallBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHolyBallBook</ID>
     <Label>神聖の球の魔法書</Label>
-    <Effect>HolyBall</Effect>
+    <ActionID>HolyBall</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMagicSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMagicSwordBook</ID>
     <Label>魔法の剣の魔法書</Label>
-    <Effect>MagicSword</Effect>
+    <ActionID>MagicSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellFireSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellFireSwordBook</ID>
     <Label>火炎の剣の魔法書</Label>
-    <Effect>FireSword</Effect>
+    <ActionID>FireSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellIceSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellIceSwordBook</ID>
     <Label>冷気の剣の魔法書</Label>
-    <Effect>IceSword</Effect>
+    <ActionID>IceSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellLightningSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellLightningSwordBook</ID>
     <Label>電撃の剣の魔法書</Label>
-    <Effect>LightningSword</Effect>
+    <ActionID>LightningSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellPoisonSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellPoisonSwordBook</ID>
     <Label>毒の剣の魔法書</Label>
-    <Effect>PoisonSword</Effect>
+    <ActionID>PoisonSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellMindSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellMindSwordBook</ID>
     <Label>精神の剣の魔法書</Label>
-    <Effect>MindSword</Effect>
+    <ActionID>MindSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellChaosSwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellChaosSwordBook</ID>
     <Label>混沌の剣の魔法書</Label>
-    <Effect>ChaosSword</Effect>
+    <ActionID>ChaosSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHolySwordBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHolySwordBook</ID>
     <Label>神聖の剣の魔法書</Label>
-    <Effect>HolySword</Effect>
+    <ActionID>HolySword</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHeroBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHeroBook</ID>
     <Label>英雄の魔法書</Label>
-    <Effect>Hero</Effect>
+    <ActionID>Hero</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHeroScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellHeroScroll</ID>
     <Label>英雄の巻物</Label>
-    <Effect>Hero</Effect>
+    <ActionID>Hero</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellFrailtyBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellFrailtyBook</ID>
     <Label>虚弱の魔法書</Label>
-    <Effect>Frailty</Effect>
+    <ActionID>Frailty</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellHasteBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellHasteBook</ID>
     <Label>加速の魔法書</Label>
-    <Effect>Haste</Effect>
+    <ActionID>Haste</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHasteScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellHasteScroll</ID>
     <Label>加速の巻物</Label>
-    <Effect>Haste</Effect>
+    <ActionID>Haste</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellSlowBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellSlowBook</ID>
     <Label>鈍足の魔法書</Label>
-    <Effect>Slow</Effect>
+    <ActionID>Slow</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellRemoveCurseBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellRemoveCurseBook</ID>
     <Label>浄化の魔法書</Label>
-    <Effect>RemoveCurse</Effect>
+    <ActionID>RemoveCurse</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellRemoveItemCurseBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellRemoveItemCurseBook</ID>
     <Label>解呪の魔法書</Label>
-    <Effect>RemoveItemCurse</Effect>
+    <ActionID>RemoveItemCurse</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellShutterHexBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellShutterHexBook</ID>
     <Label>破呪の魔法書</Label>
-    <Effect>ShutterHex</Effect>
+    <ActionID>ShutterHex</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellShutterHexScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellShutterHexScroll</ID>
     <Label>破呪の巻物</Label>
-    <Effect>ShutterHex</Effect>
+    <ActionID>ShutterHex</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedBook">
-    <ID>spellTeleportBook</ID>
+  <ItemDef Parents="FixedBook">
+    <ID>SpellTeleportBook</ID>
     <Label>テレポートの魔法書</Label>
-    <Effect>Teleport</Effect>
+    <ActionID>Teleport</ActionID>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellTeleportScroll</ID>
+  <ItemDef Parents="FixedScroll">
+    <ID>SpellTeleportScroll</ID>
     <Label>テレポートの巻物</Label>
-    <Effect>Teleport</Effect>
+    <ActionID>Teleport</ActionID>
   </ItemDef>
 </Defs>

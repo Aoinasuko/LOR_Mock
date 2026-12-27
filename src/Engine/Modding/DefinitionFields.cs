@@ -11,19 +11,22 @@ internal static class DefinitionFields
         ["Prices"]="Price", ["Tracks"]="Track", ["Parts"]="Part", ["Floors"]="Floor",
         ["Houses"]="House", ["Stalls"]="Stall", ["Fields"]="Field", ["Spawns"]="Spawn",
         ["Stairs"]="Stair", ["Lifts"]="Lift", ["Fixtures"]="Fixture", ["Decorations"]="Decor",
-        ["Equipment"]="Equip", ["Supplies"]="Supply", ["Skills"]="Skill", ["Stats"]="Stat",
-        ["Doses"]="Dose", ["FishList"]="Fish", ["Relics"]="Relic",
+        ["EquipmentItems"]="Equip", ["Supplies"]="Supply", ["Skills"]="Skill", ["Stats"]="Stat",
+        ["Doses"]="Dose", ["FishEntries"]="Fish", ["Relics"]="Relic",
         ["Origins"]="Origin", ["Aptitudes"]="Aptitude", ["Touches"]="Touch", ["Inhales"]="Inhale",
         ["Shafts"]="Shaft", ["Strikes"]="Strike", ["Products"]="Product", ["Conditions"]="When",
-        ["BoonList"]="Boon", ["CargoList"]="Cargo", ["Attacks"]="Attack", ["Abilities"]="AbilityID",
-        ["Stock"]="Entry", ["Extras"]="Entry",
-        ["KeepKinds"]="Kind", ["Generators"]="Generator", ["Workshop"]="Entry", ["Rotation"]="Entry"
+        ["Boons"]="Boon", ["CargoItems"]="Cargo", ["Attacks"]="Attack", ["Abilities"]="AbilityID",
+        ["StockEntries"]="Entry", ["Extras"]="Entry",
+        ["KeepKinds"]="Kind", ["Generators"]="Generator", ["WorkshopEntries"]="Entry", ["Rotations"]="Entry"
     };
 
     internal static bool IsList(XElement field) => field.Elements("li").Any();
 
     internal static string Attribute(string name) => name switch
     {
+        "Commands" => "code", "Covers" => "cover", "EquipmentItems" => "equipment",
+        "MixedRaces" => "spawnHalf", "PowerSources" => "source", "Nutrients" => "nutrition",
+        "BreathEffects" => "breath", "UseEffects" => "use", "HitEffects" => "hit",
         "ID" => "id", "Label" or "FishID" => "name", "HP" => "hp", "MP" => "mp", "HPRateFix" => "hpRateFix",
         "HPRate" => "hpRate", "MPRate" => "mpRate",
         "MaxHP" => "maxHp", "MaxMP" => "maxMp", "BaseAttack" => "attack",
@@ -56,19 +59,19 @@ internal static class DefinitionFields
                 if (field.HasElements) throw field.Error(Loc.Text("Runtime.DefinitionFields.Row.01"));
                 row.Add(new XText(field.Value));
             }
-            else if (def.Name == "TraitDef" && name is "StatusFix" or "ElementDefFix")
+            else if (def.Name == "Trait" && name is "StatusFix" or "ElementDefFix")
             {
                 DefinitionCatalog.UniqueFields(field);
                 var map = new XElement(name);
                 foreach (var part in field.Elements())
                 {
                     string key = part.Name.LocalName;
-                    if (name == "ElementDefFix") key = DefinitionReferences.Resolve(part, "ElementDef", key);
+                    if (name == "ElementDefFix") key = DefinitionReferences.Resolve(part, "Element", key);
                     Set(map, key, DefinitionReferences.Text(part), part);
                 }
                 row.Add(map);
             }
-            else if (def.Name == "TraitDef" && name is "TraitClass" or "label")
+            else if (def.Name == "Trait" && name is "TraitClass" or "label")
             {
                 Set(row, name == "TraitClass" ? "class" : "name", DefinitionReferences.Text(field), field);
             }
@@ -80,7 +83,7 @@ internal static class DefinitionFields
             {
                 Set(row, Attribute(name), encoded, field);
             }
-            else if (Lists.TryGetValue(name, out var entry) && !(name is "Stock" or "Workshop" && def.Name != "ShopDef"))
+            else if (Lists.TryGetValue(name, out var entry) && !(name is "StockEntries" or "WorkshopEntries" && def.Name != "Shop"))
             {
                 foreach (var child in DefinitionLists.Entries(field))
                     row.Add(Row(child, entry));

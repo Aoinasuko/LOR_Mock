@@ -5,7 +5,8 @@ public partial class Actor
     // Deficits survive equipment changes. HP rates are already included in both maxima.
     public bool HasVitality = true, Unconscious;
     public int VitalLoss;
-    public int MaxVitalHp => HasVitality ? Math.Max(1, MaxHp[0] + MaxHp[1] + Society.Bonus(this, "Vitality")) : 0;
+    public int VitalBase, VitalMaximum;
+    public int MaxVitalHp => HasVitality ? Math.Max(1, (VitalMaximum > 0 ? VitalMaximum : MaxHp[0] + MaxHp[1]) + Society.Bonus(this, "Vitality")) : 0;
     public int VitalHp => HasVitality ? MaxVitalHp - VitalLoss : 0;
     internal static int FaintThreshold(int max) => max / 5;
     internal static int WakeThreshold(int max) => (3 * max + 9) / 10;

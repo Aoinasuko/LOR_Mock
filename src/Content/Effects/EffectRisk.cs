@@ -44,7 +44,7 @@ internal class EffectRisk(Game world)
             }
     }
 
-    internal void Shared(Actor target, Essence effect, int power, int seed)
+    internal void Shared(Actor target, Essence effect, int power, int seed, string? element = null)
     {
         if (effect == Essence.Shutter)
         {
@@ -56,9 +56,11 @@ internal class EffectRisk(Game world)
         exposed.Add(target);
         if (effect == Essence.Miasma || SharedEffects.Behavior(effect) is Effect_Miasma)
         {
-            if (Effect_Miasma.Infected(target, SharedEffects.Of(effect).Element) || power < 2) return;
+            if (effect != Essence.Miasma || string.IsNullOrEmpty(element)) element = SharedEffects.Of(effect).Element;
+            if (Effect_Miasma.Infected(target, element) || StatusDefinitions.Miasma.Duration(power) < 2 ||
+                StatusDefinitions.Miasma.SpreadRadius == 0 || power < StatusDefinitions.Miasma.SpreadDivisor) return;
             causes.Add(Flora.Label(effect));
-            foreach (var ally in Effect_Miasma.Nearby(game, target, effect, SharedEffects.Of(effect).Element)) exposed.Add(ally);
+            foreach (var ally in Effect_Miasma.Nearby(game, target, effect, element)) exposed.Add(ally);
             return;
         }
         if (effect is Essence.Fire or Essence.Frost or Essence.Shock)
@@ -108,13 +110,13 @@ internal class EffectRisk(Game world)
             if (d.Chance == 0) continue;
             if (via == Encounter.Swallow && !Exposure.Enters(game, target, d, via)) continue;
             if (via == Encounter.Arrow && d.When is Trigger.Stay or Trigger.Inhaled) continue;
-            Shared(target, d.Effect, Math.Max(1, d.Power + bonus), d.Seed);
+            Shared(target, d.Effect, Math.Max(1, d.Power + bonus), d.Seed, d.Element);
             if (d.OnHit is not { } hit || HitSpells.Plan(game, d.Effect == Essence.Tick ? target : caster ?? game.Player, target, hit, d.Seed) is not { } plan) continue;
             foreach (var body in plan.Aim.Targets)
             {
                 if (Tactics.Inverted(body, hit.Effect, hit.Element)) Direct(body);
                 int strength = SpellShapes.Strength(plan.Spell.Form, hit.Power, body.Distance(plan.Aim.X, plan.Aim.Y));
-                Shared(body, hit.Effect, strength, d.Seed);
+                Shared(body, hit.Effect, strength, d.Seed, hit.Element);
             }
         }
     }

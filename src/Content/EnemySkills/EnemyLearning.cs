@@ -2,8 +2,16 @@ namespace Resanagia;
 
 internal static partial class EnemySkills
 {
-    // A power and a spell can share a Japanese name but have distinct translations.
-    internal static string Label(string name) => Loc.Xml("EnemySkills", name, "name", Loc.Label(SharedEffects.SkillName(name)));
+    internal static string Label(string name) => FixedFormulas.Is(Kind.Book, name) ? Loc.Label(name) :
+        Loc.Xml("EnemySkills", name, "name", Loc.Label(SharedEffects.SkillName(name)));
+
+    // Planning and execution both resolve a book action before consulting the world's generated names.
+    internal static Formula? SpellFor(Game game, Actor caster, string id)
+    {
+        if (FixedFormulas.Is(Kind.Book, id)) return FixedFormulas.Spell(game, id);
+        if (Custom(id) || !caster.SpellRanks.ContainsKey(id) && caster.Schools?.ContainsKey(id) != true) return null;
+        return Discipline.Spell(game, id);
+    }
 
     internal static IEnumerable<string> KnownMoves(Game g, Actor a)
     {

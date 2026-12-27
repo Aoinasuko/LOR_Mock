@@ -152,7 +152,7 @@ public sealed class Item_Expedition : Item_Usable
                 return Used("Daily.Splash");
             case Action.HandWarmer:
                 if (user.WetTurns <= 0) return Cannot();
-                user.WetTurns = Math.Max(0, user.WetTurns - power);
+                StatusDefinitions.Wet.Shorten(game, user, power);
                 return Used("Daily.Warm");
             case Action.CharcoalTablets:
                 if (user.Poison + user.NervePoison + user.HiddenPoison <= 0) return Cannot();

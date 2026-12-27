@@ -9,7 +9,8 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     int Defense, Role Role, int Color)
 {
     public string Id = "";
-    public bool IsUnique;
+    public bool IsUnique, IsRandomNPC;
+    internal CreatureDefinitions.Limb[] FrontChoices = [];
     public int[] InitialStats = [], NpcStats = [], StatOffsets = [];
     public string? EcologyId;
     public bool Juvenile, PureOnly;
@@ -192,7 +193,8 @@ internal static class CreatureDefinitions
         if (methods.Length > 0 && methods.Length != forms.Length)
             throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadMutation.01"));
         foreach (string id in methods) AttackMethods.CheckMethod(e, id);
-        var skills = Words(e, "skills").Select(s => VerifySkill(e, s)).Where(SharedEffects.SkillAllowed).Distinct().ToArray();
+        var skills = Words(e, "skills").Select(s => VerifySkill(e, s)).Where(SharedEffects.SkillAllowed)
+            .Where(s => !SharedEffects.Skill(s, out var id) || SharedEffects.Of(id).Pool > 0).Distinct().ToArray();
         if (skills.Length == 0) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadMutation.02"));
         var wards = Words(e, "wards").Select(s => VerifyResist(e, s)).ToArray();
         int min = e.Number("minPercent", 1, 500), minSkills = e.Number("minSkills", 1, skills.Length);
@@ -251,6 +253,7 @@ internal static class CreatureDefinitions
         }
         CreatureDefinition Read(XElement e, Role role, int color = 0)
         {
+            bool random = e.Flag("isRandomNPC");
             string[] extra = role switch
             {
                 Role.Player => ["diet", "weight", "longEars", "gift"],
@@ -259,7 +262,8 @@ internal static class CreatureDefinitions
                 Role.Boss => ["color", "skill", "resist", "title", "description", "background"],
                 _ => ["color", "role", "maxHp", "maxAttack", "named", "title"]
             };
-            e.Only(["id", "isUnique", "name", "glyph", "body", "hp", "attack", "defense", "mp", "weaponRate", "equipRate", "weaponID", "biomes", "flasiaOnly", "bandit", "flies", "affinity", "vitality", "wits", "sex", "cycle", "traits", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historyMagic", "historySkill",
+            if (random && role is Role.Monster or Role.Animal) extra = [..extra, "maxHp", "maxAttack", "named"];
+            e.Only(["id", "isUnique", "isRandomNPC", "name", "glyph", "body", "hp", "attack", "defense", "mp", "weaponRate", "equipRate", "weaponID", "biomes", "flasiaOnly", "bandit", "flies", "affinity", "vitality", "wits", "sex", "cycle", "traits", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historyMagic", "historySkill",
                 "lineage", "statOffsets", "halfChance", "spawnHalf", "ecology", "juvenile", "pureOnly", .. extra]);
             string name = e.Required("name"), id = e.Required("body");
             if (!names.Add((role, name))) throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.01", role, name));
@@ -271,6 +275,7 @@ internal static class CreatureDefinitions
             {
                 Id = e.Required("id"),
                 IsUnique = e.Flag("isUnique"),
+                IsRandomNPC = random,
                 EcologyId = e.Attribute("ecology") == null ? null : e.Required("ecology"),
                 Juvenile = e.Flag("juvenile"),
                 PureOnly = e.Flag("pureOnly"),
@@ -298,8 +303,8 @@ internal static class CreatureDefinitions
                 Boss = e.Flag("boss"),
                 Cycle = e.Attribute("cycle") != null ? e.Choice<ActivityCycle>("cycle") : role switch
                 {
-                    Role.Beast or Role.Giant => null,
                     Role.Demon => ActivityCycle.Tireless,
+                    _ when random => null,
                     _ => ActivityCycle.Diurnal
                 },
                 Territorial = e.Flag("territorial")
@@ -387,10 +392,20 @@ internal static class CreatureDefinitions
                 if (e.Attribute("background") != null)
                     type.Background = Loc.Xml("UniqueNPC", type.Id, "background", e.Required("background"));
             }
-            if (role is Role.Beast or Role.Demon or Role.Giant)
+            if (random || role is Role.Beast or Role.Demon or Role.Giant)
             {
-                type.MaxHp = e.Number("maxHp", type.Hp, 999);
-                type.MaxAttack = e.Number("maxAttack", type.Attack, 999);
+                type.MaxHp = e.IntOr("maxHp", type.Hp, type.Hp, 999);
+                type.MaxAttack = e.IntOr("maxAttack", type.Attack, type.Attack, 999);
+            }
+            if (random)
+            {
+                // Wings may replace free forelimbs. Never duplicate a wing pair or orphan the hands.
+                bool wingAnchors = body.Slots[2] == BodySlot.LeftWing;
+                bool keepArms = body.Armed || body.Slots.Contains(BodySlot.LeftHand) ||
+                    body.Slots.Contains(BodySlot.LeftWing) && (!body.OptionalWings || type.Flies);
+                type.FrontChoices = wingAnchors ? Front.Where(f => f.Wings).ToArray()
+                    : keepArms ? Front.Where(f => !f.Wings).ToArray() : Front;
+                if (type.FrontChoices.Length == 0) throw e.Error($"NPCDef / {type.Id} / BeastLimb");
             }
             return type;
         }

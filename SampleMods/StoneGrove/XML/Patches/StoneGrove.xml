@@ -8,7 +8,7 @@
     </Set>
   </DefPatch>
   <DefPatch>
-    <Type>LiquidFlowDef</Type>
+    <Type>LiquidDef</Type>
     <ID>Water</ID>
     <Set>
       <Class>StoneGrove.Mooring</Class>
@@ -18,14 +18,14 @@
   </DefPatch>
   <DefPatch>
     <Type>MaterialDef</Type>
-    <ID>iron</ID>
+    <ID>Iron</ID>
     <Set>
       <Class>StoneGrove.Smith</Class>
     </Set>
   </DefPatch>
   <DefPatch>
     <Type>PlantDef</Type>
-    <ID>healleaf</ID>
+    <ID>Healleaf</ID>
     <Set>
       <Class>StoneGrove.Lowland</Class>
       <Seasons>
@@ -36,12 +36,12 @@
     </Set>
   </DefPatch>
   <DefPatch>
-    <Type>FloorGeneratorDef</Type>
-    <ID>gallery</ID>
+    <Type>StructurePartsDef</Type>
+    <ID>Gallery</ID>
     <Set>
       <Floors>
         <li>
-          <Code>
+          <Commands>
             <li><Command>Maze</Command></li>
             <li><Command>GalleryWing</Command></li>
             <li>
@@ -50,10 +50,10 @@
                 <li>2</li>
               </Args>
             </li>
-          </Code>
+          </Commands>
         </li>
         <li>
-          <Code>
+          <Commands>
             <li><Command>Cavern</Command></li>
             <li>
               <Command>GroveAnnex</Command>
@@ -61,14 +61,14 @@
                 <li>1</li>
               </Args>
             </li>
-          </Code>
+          </Commands>
         </li>
       </Floors>
     </Set>
   </DefPatch>
   <DefPatch>
-    <Type>WorldTerrainDef</Type>
-    <ID>world</ID>
+    <Type>WorldGenDef</Type>
+    <ID>World</ID>
     <Set>
       <Islands>8</Islands>
       <Class>StoneGrove.Meadows</Class>

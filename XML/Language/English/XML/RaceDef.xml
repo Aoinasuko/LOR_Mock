@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="human" name="Human" heritage="An adaptable mind" />
-  <Def id="elf" name="Elf" heritage="Long ears and cold-resistant skin" />
-  <Def id="dwarf" name="Dwarf" heritage="A sturdy torso" />
-  <Def id="gnome" name="Gnome" heritage="Deep reserves of mana" />
-  <Def id="hobbit" name="Hobbit" heritage="Strong legs" />
-  <Def id="fairy" name="Fairy" heritage="Fine wings and heat-resistant skin" />
-  <Def id="goblin" name="Goblin" heritage="Large eyes adapted to darkness" />
-  <Def id="orc" name="Orc" heritage="Protruding tusks and broad shoulders" />
-  <Def id="nymph" name="Nymph" heritage="A clear singing voice" />
-  <Def id="dragon" name="Dragon" heritage="Great lungs that store breath" />
-  <Def id="deathlessDragon" name="Returning Conqueror" heritage="A life-draining breath" />
-  <Def id="mythicalBeast" name="Mythical Beast" heritage="A singular form" />
-  <Def id="giant" name="Giant" heritage="Fists that can crush stone" />
-  <Def id="demon" name="Demon" heritage="Otherworldly blood" />
-  <Def id="slime" name="Slime" heritage="An elastic body" />
-  <Def id="evilEye" name="Evil Eye" heritage="A piercing gaze" />
-  <Def id="lizardfolk" name="Lizardfolk" heritage="Overlapping scales" />
-  <Def id="werewolf" name="Werewolf" heritage="A form that changes with the moon" />
-  <Def id="wraith" name="Wraith" heritage="A translucent outline" />
-  <Def id="zombie" name="Zombie" heritage="A body numb to pain" />
-  <Def id="skeleton" name="Skeleton" heritage="Bones bound by magic" />
-  <Def id="rabbit" name="Rabbit" heritage="Long ears and a strong leap" />
-  <Def id="squirrel" name="Squirrel" heritage="Claws for gripping branches" />
-  <Def id="horse" name="Horse" heritage="Long legs and a mane" />
-  <Def id="camel" name="Camel" heritage="Long eyelashes against sand" />
-  <Def id="deer" name="Deer" heritage="Keen ears" />
-  <Def id="cattle" name="Cattle" heritage="A powerful neck" />
-  <Def id="elephant" name="Elephant" heritage="A long trunk and tusks" />
-  <Def id="rodent" name="Rodent" heritage="Ever-growing incisors" />
-  <Def id="monkey" name="Monkey" heritage="Grasping hands" />
-  <Def id="boar" name="Boar" heritage="Stout tusks" />
-  <Def id="wolf" name="Wolf" heritage="A keen tracking nose" />
-  <Def id="dog" name="Dog" heritage="A far-carrying bark" />
-  <Def id="fox" name="Fox" heritage="A bushy tail" />
-  <Def id="jackal" name="Jackal" heritage="Sharp pointed ears" />
-  <Def id="cat" name="Cat" heritage="Silent paws" />
-  <Def id="lynx" name="Lynx" heritage="Tufted ears" />
-  <Def id="leopard" name="Leopard" heritage="A flexible spine" />
-  <Def id="lion" name="Lion" heritage="A deep resonant roar" />
-  <Def id="saberToothedTiger" name="Saber-Toothed Tiger" heritage="Elongated canines" />
-  <Def id="bear" name="Bear" heritage="Powerful forelegs" />
-  <Def id="bat" name="Bat" heritage="Thin wing membranes" />
-  <Def id="chicken" name="Chicken" heritage="A hard beak" />
-  <Def id="cockatrice" name="Cockatrice" heritage="Sharp spurs" />
-  <Def id="hawk" name="Hawk" heritage="Far-reaching sight" />
-  <Def id="snake" name="Snake" heritage="A supple body" />
-  <Def id="lizard" name="Lizard" heritage="Gripping toes" />
-  <Def id="basilisk" name="Basilisk" heritage="Gleaming eyes" />
-  <Def id="ant" name="Ant" heritage="Scent-tracking antennae" />
-  <Def id="bee" name="Bee" heritage="Compound eyes that find flowers" />
-  <Def id="spider" name="Spider" heritage="Silk glands" />
-  <Def id="halfling" name="Halfling" heritage="Nimble fingers" />
-  <Def id="mindFlayer" name="Mind Flayer" heritage="Mind-bending tendrils" />
-  <Def id="moss" name="Moss" heritage="Moisture-storing roots" />
-  <Def id="weasel" name="Weasel" heritage="A flexible, slender body" />
-  <Def id="imp" name="Lesser Demon" heritage="Curved talons" />
-  <Def id="sparrow" name="Sparrow" heritage="Tiny wings" />
-  <Def id="crow" name="Crow" heritage="A dark, sturdy beak" />
-  <Def id="vulture" name="Vulture" heritage="Keen eyes" />
+  <Def id="Human" name="Human" heritage="An adaptable mind"/>
+  <Def id="Elf" name="Elf" heritage="Long ears and cold-resistant skin"/>
+  <Def id="Dwarf" name="Dwarf" heritage="A sturdy torso"/>
+  <Def id="Gnome" name="Gnome" heritage="Deep reserves of mana"/>
+  <Def id="Hobbit" name="Hobbit" heritage="Strong legs"/>
+  <Def id="Fairy" name="Fairy" heritage="Fine wings and heat-resistant skin"/>
+  <Def id="Goblin" name="Goblin" heritage="Large eyes adapted to darkness"/>
+  <Def id="Orc" name="Orc" heritage="Protruding tusks and broad shoulders"/>
+  <Def id="Nymph" name="Nymph" heritage="A clear singing voice"/>
+  <Def id="Dragon" name="Dragon" heritage="Great lungs that store breath"/>
+  <Def id="DeathlessDragon" name="Returning Conqueror" heritage="A life-draining breath"/>
+  <Def id="MythicalBeast" name="Mythical Beast" heritage="A singular form"/>
+  <Def id="Giant" name="Giant" heritage="Fists that can crush stone"/>
+  <Def id="Demon" name="Demon" heritage="Otherworldly blood"/>
+  <Def id="Slime" name="Slime" heritage="An elastic body"/>
+  <Def id="EvilEye" name="Evil Eye" heritage="A piercing gaze"/>
+  <Def id="Lizardfolk" name="Lizardfolk" heritage="Overlapping scales"/>
+  <Def id="Werewolf" name="Werewolf" heritage="A form that changes with the moon"/>
+  <Def id="Wraith" name="Wraith" heritage="A translucent outline"/>
+  <Def id="Zombie" name="Zombie" heritage="A body numb to pain"/>
+  <Def id="Skeleton" name="Skeleton" heritage="Bones bound by magic"/>
+  <Def id="Rabbit" name="Rabbit" heritage="Long ears and a strong leap"/>
+  <Def id="Squirrel" name="Squirrel" heritage="Claws for gripping branches"/>
+  <Def id="Horse" name="Horse" heritage="Long legs and a mane"/>
+  <Def id="Camel" name="Camel" heritage="Long eyelashes against sand"/>
+  <Def id="Deer" name="Deer" heritage="Keen ears"/>
+  <Def id="Cattle" name="Cattle" heritage="A powerful neck"/>
+  <Def id="Elephant" name="Elephant" heritage="A long trunk and tusks"/>
+  <Def id="Rodent" name="Rodent" heritage="Ever-growing incisors"/>
+  <Def id="Monkey" name="Monkey" heritage="Grasping hands"/>
+  <Def id="Boar" name="Boar" heritage="Stout tusks"/>
+  <Def id="Wolf" name="Wolf" heritage="A keen tracking nose"/>
+  <Def id="Dog" name="Dog" heritage="A far-carrying bark"/>
+  <Def id="Fox" name="Fox" heritage="A bushy tail"/>
+  <Def id="Jackal" name="Jackal" heritage="Sharp pointed ears"/>
+  <Def id="Cat" name="Cat" heritage="Silent paws"/>
+  <Def id="Lynx" name="Lynx" heritage="Tufted ears"/>
+  <Def id="Leopard" name="Leopard" heritage="A flexible spine"/>
+  <Def id="Lion" name="Lion" heritage="A deep resonant roar"/>
+  <Def id="SaberToothedTiger" name="Saber-Toothed Tiger" heritage="Elongated canines"/>
+  <Def id="Bear" name="Bear" heritage="Powerful forelegs"/>
+  <Def id="Bat" name="Bat" heritage="Thin wing membranes"/>
+  <Def id="Chicken" name="Chicken" heritage="A hard beak"/>
+  <Def id="Cockatrice" name="Cockatrice" heritage="Sharp spurs"/>
+  <Def id="Hawk" name="Hawk" heritage="Far-reaching sight"/>
+  <Def id="Snake" name="Snake" heritage="A supple body"/>
+  <Def id="Lizard" name="Lizard" heritage="Gripping toes"/>
+  <Def id="Basilisk" name="Basilisk" heritage="Gleaming eyes"/>
+  <Def id="Ant" name="Ant" heritage="Scent-tracking antennae"/>
+  <Def id="Bee" name="Bee" heritage="Compound eyes that find flowers"/>
+  <Def id="Spider" name="Spider" heritage="Silk glands"/>
+  <Def id="Halfling" name="Halfling" heritage="Nimble fingers"/>
+  <Def id="MindFlayer" name="Mind Flayer" heritage="Mind-bending tendrils"/>
+  <Def id="Moss" name="Moss" heritage="Moisture-storing roots"/>
+  <Def id="Weasel" name="Weasel" heritage="A flexible, slender body"/>
+  <Def id="Imp" name="Lesser Demon" heritage="Curved talons"/>
+  <Def id="Sparrow" name="Sparrow" heritage="Tiny wings"/>
+  <Def id="Crow" name="Crow" heritage="A dark, sturdy beak"/>
+  <Def id="Vulture" name="Vulture" heritage="Keen eyes"/>
 </Language>

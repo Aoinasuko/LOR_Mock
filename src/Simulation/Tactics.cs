@@ -119,10 +119,15 @@ internal static class Tactics
         return !g.Actors.Any(b => b.Alive && b != target && b.Hostile == a.Hostile && b.Distance(target) <= radius);
     }
 
-    static int Offense(Actor a, Actor target, EffectDefinition effect, int power) =>
-        a.Wits == Intellect.High && Traits.Blocks(target, effect.Id) ||
-        SharedEffects.Behavior(effect.Id) is Effect_Miasma && Effect_Miasma.Infected(target, effect.Element)
-            ? 0 : Offense(a, target, effect.IgnoresResistance ? null : effect.Element, power);
+    static int Offense(Actor a, Actor target, EffectDefinition effect, int power, string? element = null)
+    {
+        if (a.Wits == Intellect.High && Traits.Blocks(target, effect.Id)) return 0;
+        if (string.IsNullOrEmpty(element) || SharedEffects.Behavior(effect.Id) is Effect_Miasma)
+            element = effect.Element;
+        if ((effect.Id == Essence.Miasma || SharedEffects.Behavior(effect.Id) is Effect_Miasma) &&
+            Effect_Miasma.Infected(target, element)) return 0;
+        return Offense(a, target, effect.IgnoresResistance ? null : element, power);
+    }
 
     static int Offense(Actor a, Actor target, string? element, int power)
     {
@@ -157,6 +162,7 @@ internal static class Tactics
         int bonus = EffectRisk.Bonus(a, f, source);
         f = SpellAmplification.ForCast(a, f, bonus, source);
         var risk = new EffectRisk(g);
+        int targets = 1;
         if (potion)
         {
             foreach (var t in g.Actors.Append(g.Player))
@@ -172,11 +178,15 @@ internal static class Tactics
             var aim = Arcana.Trace(g, a, f, victim.X, victim.Y);
             if (aim.Error.Length > 0 || !aim.Targets.Contains(victim) ||
                 aim.Targets.Any(t => t == a || t != victim && t.Hostile == a.Hostile)) return 0;
+            targets = aim.Targets.Count;
             foreach (var t in aim.Targets) risk.Dose(t, f, encounter, bonus, a);
         }
         if (risk.Threatens(a, victim)) return 0;
-        return f.Effects.Where(d => valid(d) && Discipline.Harmful(d.Effect))
-            .Select(d => Offense(a, victim, SharedEffects.Of(d.Effect), d.Power)).DefaultIfEmpty().Max();
+        int score = f.Effects.Where(d => valid(d) && Discipline.Harmful(d.Effect))
+            .Select(d => Offense(a, victim, SharedEffects.Of(d.Effect), d.Power, d.Element)).DefaultIfEmpty().Max();
+        if (score == 0 || f.Form != Shape.Beam) return score;
+        // Prefer the narrower shot for one target, or a clear beam when it can hit several enemies.
+        return targets == 1 ? Math.Max(1, score - 1) : score + (targets - 1) * 10;
     }
 
     static int Score(Game g, Actor a, Actor? foe, Item i)
@@ -282,7 +292,7 @@ internal static class Tactics
         foreach (var name in a.Skills)
         {
             int score;
-            if (!EnemySkills.Custom(name) && (a.Schools?.ContainsKey(name) == true || FixedFormulas.Is(Kind.Book, name)) && Discipline.Spell(g, name) is { } f)
+            if (EnemySkills.SpellFor(g, a, name) is { } f)
             {
                 if (a.Silenced > 0 || requireMp && a.Mp < Faiths.Cost(a, f.Cost)) continue;
                 score = FormulaScore(g, a, foe, f, false);

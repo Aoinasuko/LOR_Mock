@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldGenDef>
+    <ID>StrongholdRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>StrongholdRule</ID>
+        <Class>StrongholdRule</Class>
+        <MinCaves>20</MinCaves>
+        <MaxCaves>30</MaxCaves>
+        <MinRuins>10</MinRuins>
+        <MaxRuins>15</MaxRuins>
+      </li>
+    </Components>
+  </WorldGenDef>
+</Defs>

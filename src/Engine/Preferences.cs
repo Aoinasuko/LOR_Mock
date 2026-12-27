@@ -77,7 +77,7 @@ internal sealed record Preferences
                     Keys.F12 => Keys.Shift | Keys.C,
                     _ => previous
                 };
-                if (command == key) continue;
+                if (Shortcuts.Default(command) == key) continue;
                 if (Shortcuts.Assign(valid, command, key) != "")
                     message = Loc.T("Text.Preferences.Load.01");
             }

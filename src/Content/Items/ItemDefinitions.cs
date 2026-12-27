@@ -87,6 +87,7 @@ internal static class ItemDefinitions
             try { handler.OnCreated(g, draft); }
             catch (Exception ex) { ModHooks.Failed(g, handler, ex); }
         }
+        if (ComponentSystem.Has(ComponentEvent.Created)) ComponentSystem.Fire(new(g,ComponentEvent.Created,Item:draft));
         return ItemKnowledge.Track(g, draft);
     }
 

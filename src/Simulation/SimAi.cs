@@ -377,11 +377,7 @@ public static partial class Sim
         {
             if (Perception.Hidden(a, target)) return;
             if (target == p) a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
-            if (NpcActions.Act(g, a, target) || Tactics.Act(g, a, target) ||
-                MartialArts.TryNpcArt(g, a, target) || Skill(g, a, target)) return;
-            if (Gear.Range(Gear.Ranged(a)) > 1 && Shoot(g, a, target)) return;
-            if (a.Distance(target) <= 1) Strike(g, a, target);
-            else Approach(a, target.X, target.Y);
+            RunTree(TreeFor(a).CombatTree ?? defaultCombat, a, target);
         }
 
         void Companion(Actor a)
@@ -401,29 +397,26 @@ public static partial class Sim
             if (a.Z == p.Z && a.Distance(p) is > 1 and <= 32) Approach(a, p.X, p.Y);
         }
 
-        void Citizen(Actor a)
+        static bool Intruder(Actor foe) => foe.Hostile && !foe.Companion &&
+            foe.Role is Role.Monster or Role.Beast or Role.Animal or Role.Giant or Role.Demon;
+
+        bool ProtectHome(Actor a)
         {
-            if (DisputeAction(a)) return;
-            static bool Intruder(Actor foe) => foe.Hostile && !foe.Companion &&
-                foe.Role is Role.Monster or Role.Beast or Role.Animal or Role.Giant or Role.Demon;
             // The canopy residents repel intruders on their own storey without
             // patrolling, responding to crimes or giving chase across stairs.
-            if (a.UniqueNpcId != null && a.Role == Role.Resident && a.Z == a.HomeZ &&
-                a.Distance(a.HomeX, a.HomeY) <= 6 &&
-                Nearest(a, EnemySkills.Reach(a, 2), Intruder) is { } intruder)
-            {
-                Fight(a, intruder);
-                return;
-            }
-            if (a.Role == Role.Guard)
-            {
-                int range = Math.Clamp(7 + Personality.Change(a, TraitEffect.Intervention), 1, 12);
-                var foe = Nearest(a, range, Intruder);
-                if (foe != null) { Fight(a, foe); return; }
-                if (VisitStorage(a)) return;
-                if ((g.Turn + a.Id) % 2 == 0 && towns.TryGetValue(a.SiteId, out var s)) Patrol(a, s);
-            }
-            else WorkNearHome(a);
+            if (a.UniqueNpcId == null || a.Z != a.HomeZ || a.Distance(a.HomeX, a.HomeY) > 6 ||
+                Nearest(a, EnemySkills.Reach(a, 2), Intruder) is not { } intruder) return false;
+            Fight(a, intruder);
+            return true;
+        }
+
+        bool Intercept(Actor a)
+        {
+            int range = Math.Clamp(7 + Personality.Change(a, TraitEffect.Intervention), 1, 12);
+            var foe = Nearest(a, range, Intruder);
+            if (foe == null) return false;
+            Fight(a, foe);
+            return true;
         }
 
         bool StayWithPack(Actor a)
@@ -488,7 +481,7 @@ public static partial class Sim
             return false;
         }
 
-        void WildlifeTurn(Actor a)
+        bool DefendTerritory(Actor a)
         {
             if (a.Territorial && a.Distance(p) <= 2 && !Perception.Hidden(a, p) && Clear(g, a.X, a.Y, p.X, p.Y, a.Z))
             {
@@ -497,8 +490,13 @@ public static partial class Sim
                 a.Alert = 6;
                 g.Log(Loc.T("Log.SimAi.WildlifeTurn.01", a.DisplayName(g)));
                 Fight(a, p);
-                return;
+                return true;
             }
+            return false;
+        }
+
+        bool AvoidPredator(Actor a)
+        {
             if (a.Diet == Diet.Herbivore && a.Alert > 0 &&
                 Nearest(a, 4, c => c.Diet == Diet.Carnivore && !c.Companion && !RelatedBeast(a, c)) is { } predator)
             {
@@ -509,11 +507,13 @@ public static partial class Sim
                     if (Open(a, x, y, a.Z) && Drop(g.At(a.X, a.Y, a.Z), g.At(x, y, a.Z)) == 0 && g.Roll(4) != 0)
                         Step(a, x, y, a.Z);
                 }
-                return;
+                return true;
             }
-            if (a.Hunger < 55 && a.HasTrait("Scavenger") && Scavenge(a)) return;
-            if (StayWithPack(a) || FeedBeast(a)) return;
-            if (RoamingBeast(a)) { Migrate(a); return; }
+            return false;
+        }
+
+        void Roam(Actor a)
+        {
             if (a.Role == Role.Beast && a.Z == a.HomeZ && a.Distance(a.HomeX, a.HomeY) > 24)
             {
                 TravelStep(a, Math.Sign(a.HomeX - a.X), Math.Sign(a.HomeY - a.Y));
@@ -583,7 +583,7 @@ public static partial class Sim
             }
             if (a.Pursuit != null && FollowTracks(a) || StayWithPack(a)) return;
             if (a.Role == Role.Monster && SpeciesAction(a)) return;
-            if (RoamingBeast(a)) { WildlifeTurn(a); return; }
+            if (RoamingBeast(a)) { RunTree(wildlifeTree, a, null); return; }
             if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 0) Approach(a, a.HomeX, a.HomeY, a.HomeZ);
             else if (a.Role == Role.Monster && (g.Turn + a.Id) % 16 == 0) Wander(a, 2);
         }
@@ -606,6 +606,7 @@ public static partial class Sim
                 a.ActionCredit %= 100;
                 for (int action = 0; action < actions && a.Alive && p.Alive; action++)
                 {
+                    continuedJob = null;
                     try
                     {
                         if (Immobilized(a)) continue;
@@ -615,21 +616,13 @@ public static partial class Sim
                         if (Controlled(a) && CharmedAction(a)) continue;
                         if (JusticeAction(a)) continue;
                         if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
-                        if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
-                            a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
-                        if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
-                        if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.Human &&
-                            BreakAlliedHex(a)) continue;
-                        if ((a.Bag.Count > 0 || a.Wits == Intellect.High && a.Schools != null) && Tactics.Act(g, a)) continue;
-                        if (RoadAction(a)) continue;
-                        if (BeastRaid(a)) continue;
-                        if (a.Companion) Companion(a);
-                        else if (a.Hostile) Hostile(a);
-                        else if (a.Role is Role.Animal or Role.Beast) WildlifeTurn(a);
-                        else if (a.Role == Role.Monster && SpeciesAction(a)) continue;
-                        else if (a.Role != Role.Captive) Citizen(a);
+                        RunTree(TreeFor(a), a, null);
                     }
-                    finally { Discipline.EndAction(g, a); }
+                    finally
+                    {
+                        Discipline.EndAction(g, a);
+                        if (a.CurrentAIJob != null && (continuedJob != a || !a.Alive)) FinishJob(g, a, true);
+                    }
                 }
                 if (distant) { g.DistantState = g.State; g.State = local; }
                 if (!p.Alive) return;

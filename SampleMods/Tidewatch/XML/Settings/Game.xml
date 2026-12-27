@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+  <Option>
+    <ID>TidewatchMeter</ID>
+    <Label>潮読みの旅の進捗</Label>
+    <Info>右下に釣りと潮読みの技能を表示します。</Info>
+    <Default>true</Default>
+  </Option>
+  <Panel>
+    <ID>TidewatchStatus</ID>
+    <Color>85E4D3</Color>
+    <Option>TidewatchMeter</Option>
+    <Class>Tidewatch.Meter</Class>
+  </Panel>
+</Settings>

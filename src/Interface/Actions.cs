@@ -15,7 +15,7 @@ internal sealed partial class Adventure
     string actionQuery = "";
     List<Choice> choicesHere = [];
     List<Choice> shownActions = [];
-    string Shortcut(Keys key) => Shortcuts.Label(Settings.Bindings.GetValueOrDefault(key, key));
+    string Shortcut(Keys key) => Shortcuts.Label(Settings.Bindings.GetValueOrDefault(key, Shortcuts.Default(key)));
 
     void ActionMenu(bool all)
     {

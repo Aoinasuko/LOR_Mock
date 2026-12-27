@@ -8,8 +8,9 @@ public sealed class Gift : GameMod
     public override void RegisterDefinitions(ModRegistry registry) =>
         registry.Table("SunCharmOfferingDef", offerings =>
         {
-            var row = offerings.Single(e => (string?)e.Element("ID") == "first");
-            itemId = (string?)row.Element("ItemID") ?? "";
+            var row = offerings.Single(e => (string?)e.Element("ID") == "First");
+            var id = (string?)row.Element("ItemID") ?? throw new InvalidDataException("ItemID");
+            itemId = ModApi.ItemKey(id);
             if (!ModApi.Items.Contains(itemId)) throw new InvalidDataException(itemId);
         });
 
@@ -31,7 +32,7 @@ public sealed class Action_Bask : Action_Behavior
     public override string Unavailable(Game game)
     {
         var p = game.Player;
-        return p.HasTrait("SunCharm.SunTouched") && game.Minute is >= 360 and < 1080 &&
+        return p.HasTrait("SunCharmSunTouched") && game.Minute is >= 360 and < 1080 &&
             p.Z == 0 && p.Mp < p.MaxMp ? "" : Loc.T("SunCharm.BaskUnavailable");
     }
 
@@ -50,10 +51,27 @@ public sealed class Item_SunCharm : Item_Usable
     public override UseResult OnUse(Game game, Actor user, Item item)
     {
         if (user == game.Player) game.Log(Loc.T("SunCharm.Use", item.Label));
-        ModApi.ApplyEffect(game, user, "SunCharm.Sunlight", item.Power, user);
-        if (ModApi.GrantTrait(user, "SunCharm.SunTouched") && user == game.Player)
-            game.Log(Loc.T("SunCharm.Learn"));
+        ModApi.ApplyEffect(game, user, "SunCharmSunlight", item.Power, user);
         return UseResult.Consume;
+    }
+}
+
+public sealed class LearnTrait : GameComponent
+{
+    public override IEnumerable<ComponentEvent> Events => [ComponentEvent.ItemUsed];
+    string trait = "";
+    string? message;
+
+    public override void Configure(System.Xml.Linq.XElement component)
+    {
+        trait = (string?)component.Element("TraitID") ?? throw new InvalidDataException("TraitID");
+        message = (string?)component.Element("MessageKey");
+    }
+
+    public override void Handle(ComponentContext context, ref int amount)
+    {
+        if (context.Target is not { } user || !ModApi.GrantTrait(user, trait)) return;
+        if (message != null && user == context.Game.Player) context.Game.Log(Loc.T(message));
     }
 }
 

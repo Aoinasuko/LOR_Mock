@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <TraitRollDef>
-    <ID>default</ID>
-    <MaxRandom>3</MaxRandom>
-  </TraitRollDef>
-</Defs>

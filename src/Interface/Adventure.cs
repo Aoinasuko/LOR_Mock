@@ -85,13 +85,6 @@ internal sealed partial class Adventure
             !(page == Page.Atlas && k == Keys.M) && !(page is Page.Aim or Page.Inspect or Page.Atlas && Direction(k) != (0, 0))) return;
         if (page == Page.List && inspectingDetails && InspectKey(k) &&
             (k != Keys.X || (listReserved.Length == 0 && LetterRow(k) < 0))) { CloseMenu(); return; }
-        if (page == Page.Play && Settings.Bindings.Count != 0)
-        {
-            var key = Shortcuts.Resolve(Settings.Bindings, k | (shift ? Keys.Shift : Keys.None));
-            k = key & Keys.KeyCode;
-            shift = key.HasFlag(Keys.Shift);
-        }
-
         if (!shift && k == Keys.F1 && page is Page.Play or Page.Title or Page.Pause) { Help(); return; }
         switch (page)
         {
@@ -172,28 +165,33 @@ internal sealed partial class Adventure
         return saved;
     }
     internal static Game Generate(int seed, string? scenario = null, int playerDamagePercent = 100,
-        int structurePercent = 100, int historyYears = 500)
+        int structurePercent = 100, int historyYears = 500, Action<GenerationProgress>? report = null)
     {
         var game = new Game
         {
             Seed = seed, ScenarioId = scenario ?? Scenarios.Default,
             PlayerDamagePercent = playerDamagePercent, StructurePercent = structurePercent, HistoryYears = historyYears
         };
-        WorldGen.Generate(game);
-        Society.Generate(game, postRequests: false);
+        WorldGen.Generate(game, report);
+        Society.Generate(game, postRequests: false, report);
+        report?.Invoke(new("Creatures", 0, 4));
         Sim.Spawn(game);
+        report?.Invoke(new("Creatures", 1, 4));
         Errands.Refresh(game);
         Society.SeedRumors(game);
         MartialArts.Stock(game);
         WorldGen.DungeonDoors(game);
         MartialArts.Bury(game);
+        report?.Invoke(new("Creatures", 2, 4));
         Flasias.Begin(game);
         Ecology.Seed(game);
+        report?.Invoke(new("Creatures", 3, 4));
         Errands.Refresh(game);
         game.History = game.History.OrderBy(e => e.Year).ToList();
         TreeFurniture.InitialStock(game);
         TownFurniture.Place(game, game.Sites);
         ModHooks.WorldCreated(game);
+        report?.Invoke(new("Creatures", 4, 4));
         return game;
     }
     public (int X, int Y, int Width, int Max, string Value, bool Numeric) InputBox =>
@@ -226,8 +224,18 @@ internal sealed partial class Adventure
     }
     void Start()
     {
-        if (!succession) g = Generate(int.Parse(Value(SeedField)), Scenarios.All[storyIndex].Id,
-            DamageSteps[choices[DamageField]], DensitySteps[choices[StructureField]], YearSteps[choices[HistoryField]]);
+        if (succession) { StartTraveler(); return; }
+        StartLoading(new("World", 0, 3), report =>
+        {
+            g = Generate(int.Parse(Value(SeedField)), Scenarios.All[storyIndex].Id,
+                DamageSteps[choices[DamageField]], DensitySteps[choices[StructureField]], YearSteps[choices[HistoryField]], report);
+            report?.Invoke(new("Departure", 0, 2));
+            StartTraveler(report);
+            report?.Invoke(new("Departure", 2, 2));
+        });
+    }
+    void StartTraveler(Action<GenerationProgress>? report = null)
+    {
         string bio = Value(BackgroundField);
         // Keep the automatic appearance available to family inheritance only while the text still contains it.
         string look = bio.StartsWith(appearance, StringComparison.Ordinal) ? appearance : "";
@@ -269,9 +277,12 @@ internal sealed partial class Adventure
         CreatureLore.ObserveVisible(g);
         g.History.Add(new(g.Year, Loc.T("Runtime.Adventure.Start.01", home.Name, g.Generation, p.Name)));
         if (Scenarios.Current(g).Welcome is { } welcome) g.Log(Loc.T(welcome, home.Name));
+        report?.Invoke(new("Departure", 1, 2));
         page = Page.Play; SaveAtExit();
     }
-    void NextGeneration()
+    void NextGeneration() => StartLoading(new("History", 0, 2), AdvanceGeneration);
+
+    void AdvanceGeneration(Action<GenerationProgress>? report)
     {
         if (g.Retired)
         {
@@ -290,10 +301,16 @@ internal sealed partial class Adventure
         g.BattleUntil = 0;
         g.StudyNotes.Clear();
         Freshness.Advance(g, 2 * Game.TurnsPerYear / Game.TurnsPerHour);
-        for (int n = 0; n < 2; n++) WorldGen.AdvanceYear(g);
+        for (int n = 0; n < 2; n++)
+        {
+            WorldGen.AdvanceYear(g);
+            report?.Invoke(new("History", n + 1, 2));
+        }
+        report?.Invoke(new("Succession", 0, 4));
         Markets.Day(g);
         Guilds.Advance(g);
         g.Turn += 2L * Game.TurnsPerYear;
+        Sim.ExpireFloods(g);
         g.Fires.Clear();
         for (int day = 0; day < 240 && g.Ash.Count > 0; day++)
         {
@@ -302,7 +319,9 @@ internal sealed partial class Adventure
             if (count == g.Ash.Count) break;
         }
         Farming.CatchUp(g);
+        report?.Invoke(new("Succession", 1, 4));
         Flasias.Renew(g, silent: true);
+        report?.Invoke(new("Succession", 2, 4));
         Errands.Refresh(g);
         Discipline.Tick(g);
         foreach (var a in g.Actors.Where(a => a.Alive))
@@ -315,6 +334,8 @@ internal sealed partial class Adventure
             a.Affinity = a.Role is Role.Animal or Role.Beast ? 0 : Personality.FirstContact(a, g.Roll(-5, 16));
         }
         g.Messages.Clear(); g.Log(Loc.T("Log.Adventure.NextGeneration.01", g.Year));
+        report?.Invoke(new("Succession", 3, 4));
         SaveAtExit(); SelectHeir();
+        report?.Invoke(new("Succession", 4, 4));
     }
 }

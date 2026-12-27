@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef>
+    <ID>Standard</ID>
+    <Components>
+      <li>
+        <ID>Difficulty</ID>
+        <Class>Difficulty</Class>
+        <Slots>27</Slots>
+        <FreeGrams>30000</FreeGrams>
+        <Penalty>200</Penalty>
+        <SkillRate>100</SkillRate>
+        <StatRate>100</StatRate>
+        <ActionTime>100</ActionTime>
+      </li>
+    </Components>
+  </ScenarioDef>
+</Defs>

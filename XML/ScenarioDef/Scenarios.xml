@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ScenarioDef>
-    <ID>resanagia</ID>
+    <ID>Resanagia</ID>
     <Label>リザナギアの伝説</Label>
     <Glyph>D</Glyph>
     <Goal>Boss</Goal>
-    <Reward>immortal</Reward>
+    <Reward>Immortal</Reward>
     <Background>UI.Adventure.options.27</Background>
     <Title>UI.Screens.Draw.03</Title>
     <Speech>UI.Screens.Draw.05</Speech>

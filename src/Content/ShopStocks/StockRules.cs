@@ -22,7 +22,7 @@ internal static class StockRules
         entries.Clear();
         foreach (var shop in ShopProfiles.All)
         {
-            var stock = shop.Entries("Stock").Select(Read).ToArray();
+            var stock = shop.Entries("StockEntries").Select(Read).ToArray();
             var extras = shop.Entries("Extras").Select(Read).ToArray();
             if (stock.Select(e => e.Id).Intersect(extras.Select(e => e.Id)).Any())
                 throw shop.Source.Error(Loc.Text("Runtime.StockRules.Load.01"));
@@ -98,7 +98,7 @@ internal static class StockRules
             shop.Supplies.Clear();
             shop.Rotation.Clear();
             var fixedParts = new HashSet<WorkshopPart>();
-            foreach (var row in shop.Entries("Workshop"))
+            foreach (var row in shop.Entries("WorkshopEntries"))
             {
                 row.Only("id", "benchID", "part", "count");
                 bool bench = row.Attribute("benchID") != null;
@@ -108,7 +108,7 @@ internal static class StockRules
                 shop.Supplies.Add(new(part, row.Number("count", 1, 99)));
             }
             var groups = new HashSet<string>();
-            foreach (var row in shop.Entries("Rotation"))
+            foreach (var row in shop.Entries("Rotations"))
             {
                 row.Only("id", "materialGroup", "count");
                 var group = row.Required("materialGroup");

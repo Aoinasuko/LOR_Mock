@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ShopDef>
+    <ID>RiverFairBait</ID>
+    <Components>
+      <li>
+        <ID>TradeDemand</ID>
+        <Class>TradeDemand</Class>
+        <ItemID>FishingBait</ItemID>
+        <Town>Town</Town>
+        <Shop>Tavern</Shop>
+        <Priority>6</Priority>
+      </li>
+    </Components>
+  </ShopDef>
+</Defs>

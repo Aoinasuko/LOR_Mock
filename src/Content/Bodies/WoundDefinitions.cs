@@ -42,7 +42,7 @@ internal static class WoundDefinitions
         }
         foreach (var id in new[] { "Cut", "Puncture", "Bruise", "Burn", "Frost", "Phantom", "Acid", "Chaos", "Soul" })
             if (!rules.ContainsKey(id)) throw root.Error(Loc.T("Runtime.WoundDefinitions.Load.03", id));
-        foreach (var e in DefinitionCatalog.Rows("ElementDef"))
+        foreach (var e in DomainRows.For("Element"))
         {
             string id = e.Element("ID")!.Value, label = e.Element("Label")!.Value;
             var ids = rules.Values.Where(r => r.Elements.Contains(id)).Select(r => r.Id).ToArray();

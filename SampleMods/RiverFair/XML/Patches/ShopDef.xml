@@ -4,9 +4,9 @@
     <Type>ShopDef</Type>
     <ID>Tavern</ID>
     <Append>
-      <Stock>
-        <li><ID>RiverFair.Basket</ID><TownKind>Town</TownKind><MinYear>500</MinYear><ItemID>fishingBait</ItemID><Count>3</Count></li>
-      </Stock>
+      <StockEntries>
+        <li><ID>RiverFairBasket</ID><TownKind>Town</TownKind><MinYear>500</MinYear><ItemID>FishingBait</ItemID><Count>3</Count></li>
+      </StockEntries>
     </Append>
   </DefPatch>
 </DefPatches>

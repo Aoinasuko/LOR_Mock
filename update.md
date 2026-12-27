@@ -1,5 +1,23 @@
 # アップデート履歴
 
+## v0.13
+
+**新しい世界から始めてください。** 保存形式を55に更新しました。v0.12のセーブは残ります。
+
+### 冒険と世界
+
+- 新しい世界を作るときと、ゲームオーバー後に歴史が進むときに、処理中の内容と進み具合を表示します。歴史の生成中は経過年数も確認できます。
+- 死亡の通知が出たら、すぐに **Enter** で墓碑へ進めます。
+- フィールドで見える生物の背景を、敵対は赤、中立は薄い灰色、仲間・ペットや友好度30以上の相手は薄緑で表示します。
+- 大陸を横切る川と湖を設け、外周の海と気候の分布を調整しました。湾や海峡を避けて街道を通すようにしました。
+- NPCの「電撃の矢」「電撃の光線」「毒の剣」は魔法書と同じ術を使います。
+
+### データとMOD
+
+- 本体のXMLを46種類のDefに整理しました。継承や差分指定で複数の機能を組み合わせ、DLLで発動時の処理を追加できます。
+- NPCの仕事と行動順、継続状態、地形と液体、部位HPの倍率、戦利品のカテゴリ、既定キーをXMLで設定できます。
+- [MOD製作資料](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/Docs_Public/README.md)と[サンプルMOD](https://github.com/Aoinasuko/LegendsofResanagia/tree/v0.13/SampleMods)を更新しました。旧版のMODを使う場合は[移行表](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/Docs_Public/XML/Migration.md)をご覧ください。
+
 ## v0.12
 
 **新しい世界から始めてください。** 保存形式を54に更新しました。v0.11のセーブは残ります。
@@ -29,7 +47,6 @@
 ### データとMOD
 
 - 武具の性能、素材固有の効果、エンチャントの定義を更新しました。種族と生物のフィートは同じIDを一度だけ適用します。
-- [武具の定義](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/XML/Equipment.md)　｜　[フィートの割当](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/NewSystems/TraitAssignments.md)
 
 ## v0.11
 

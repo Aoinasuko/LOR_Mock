@@ -13,16 +13,16 @@ internal static class DefinitionReferences
     internal static void Index()
     {
         index.Clear();
-        foreach (var type in DefinitionTables.Types)
-            foreach (var row in Rows(type))
+        foreach (var type in DomainRows.Domains)
+            foreach (var row in DomainRows.For(type))
                 index.Add((type, Value(row, "ID")), row);
-        foreach (var wound in Rows("WoundDef"))
+        foreach (var wound in DomainRows.For("Wound"))
         {
             string id = WoundDefinitions.TraitId(Value(wound, "ID"));
-            if (!index.TryAdd(("TraitDef", id), new XElement("TraitDef", new XElement("ID", id))))
+            if (!index.TryAdd(("Trait", id), new XElement("Trait", new XElement("ID", id))))
                 throw wound.Error(Loc.T("Runtime.DefinitionReferences.Index.01", id));
         }
-        foreach (var source in Rows("FoodSourceDef").Where(r => (string?)r.Element("Type") == "Fish"))
+        foreach (var source in DomainRows.For("FoodSource").Where(r => (string?)r.Element("Type") == "Fish"))
         {
             if (source.Element("Names") is not { } names) throw source.Error(Loc.Text("Runtime.DefinitionReferences.Index.02"));
             foreach (var fish in DefinitionLists.Entries(names))
@@ -46,11 +46,11 @@ internal static class DefinitionReferences
         var row = Find(source, type, id ?? Text(source));
         return type switch
         {
-            "SpellShapeDef" => Value(row, "Form"),
-            "ExposurePathDef" => Value(row, "Method"),
-            "CoatingDef" => Value(row, "Effect"),
-            "SkillDef" => Skill(row),
-            "EffectDef" or "TraitDef" or "BiomeDef" or "AttackMethodDef" or "AbilityDef" or "ElementDef" or "ElementAttackDef" => Value(row, "ID"),
+            "SpellShape" => Value(row, "Form"),
+            "ExposurePath" => Value(row, "Method"),
+            "Coating" => Value(row, "Effect"),
+            "Skill" => Skill(row),
+            "Effect" or "Trait" or "Biome" or "AttackMethod" or "Ability" or "Element" or "ElementAttack" => Value(row, "ID"),
             _ => Value(row, "Label")
         };
     }
@@ -65,16 +65,16 @@ internal static class DefinitionReferences
     static string Skill(XElement row)
     {
         if (row.Element("Talent") is { } action) return Text(action);
-        if (row.Element("AttackID") is { } attack) return Resolve(attack, "ElementAttackDef");
+        if (row.Element("AttackID") is { } attack) return Resolve(attack, "ElementAttack");
         return Value(row, "ID");
     }
 
-    internal static string Formula(XElement row) => row.Element("SkillID") is { } skill ? Resolve(skill, "SkillDef") :
+    internal static string Formula(XElement row) => row.Element("SkillID") is { } skill ? Resolve(skill, "Skill") :
         Value(row, "ID");
 
     static string QualifiedSkill(XElement field)
     {
-        var row = Find(field, "SkillDef", Text(field));
+        var row = Find(field, "Skill", Text(field));
         return Value(row, "Kind") + ":" + Skill(row);
     }
 
@@ -88,11 +88,11 @@ internal static class DefinitionReferences
         var key = keys[0];
         return key.Name.LocalName switch
         {
-            "AbilityID" => Resolve(key, "AbilityDef"),
-            "FormulaID" => Formula(Find(key, "FormulaDef", Text(key))),
-            "AttackID" => Resolve(key, "ElementAttackDef"),
-            "EffectID" => "Effect:" + Resolve(key, "EffectDef"),
-            "SkillID" => Resolve(key, "SkillDef"),
+            "AbilityID" => Resolve(key, "Ability"),
+            "FormulaID" => Formula(Find(key, "Formula", Text(key))),
+            "AttackID" => Resolve(key, "ElementAttack"),
+            "EffectID" => "Effect:" + Resolve(key, "Effect"),
+            "SkillID" => Resolve(key, "Skill"),
             "Builtin" => Text(key) switch
             {
                 "Tremor" => "Tremor", "HealingSong" => "HealingSong",
@@ -104,10 +104,10 @@ internal static class DefinitionReferences
 
     internal static bool Skip(XElement row, string field) => row.Name.LocalName switch
     {
-        "SkillDef" => field is "Talent" or "AttackID",
-        "FormulaDef" => field is "SkillID" or "Label",
-        "AbilityDef" => field == "Label",
-        "CombatStyleDef" => field is "AbilityID" or "AttackID" or "SkillID" or "Builtin",
+        "Skill" => field is "Talent" or "AttackID",
+        "Formula" => field is "SkillID" or "Label",
+        "Ability" => field == "Label",
+        "CombatStyle" => field is "AbilityID" or "AttackID" or "SkillID" or "Builtin",
         _ => false
     };
 
@@ -115,45 +115,45 @@ internal static class DefinitionReferences
     {
         string type = row.Name == "li" ? row.Parent!.Name.LocalName : row.Name.LocalName;
         string name = field.Name.LocalName;
-        if (field.HasElements && (type,name) is not ("CreatureDef","Skill") and not ("AttackMethodDef","Effect"))
+        if (field.HasElements && (type,name) is not ("Creature","Skill") and not ("AttackMethod","Effect"))
             throw field.Error(Loc.T("Runtime.DefinitionReferences.Scalar.01", name));
         return (type, name) switch
         {
-            ("CreatureDef", "Lineage" or "Species") => Resolve(field, "RaceDef"),
-            ("CreatureDef", "Skill") => Technique(field),
-            ("AttackMethodDef","Effect") when field.HasElements => Technique(field),
-            ("FishList","FishID") => Resolve(field,"Fish"),
-            ("CoatingDef","Attack") when index.ContainsKey(("EffectDef",field.Value)) => "Effect:" + Resolve(field,"EffectDef"),
-            ("AbilityDef" or "TrapDef" or "CoatingDef", "Attack") or ("CreatureDef","ArrowAttack")
-                => Resolve(field, "ElementAttackDef"),
-            ("ElementDef" or "ElementAttackDef","Label") => Value(row, "ID"),
-            ("SkillDef","ID") => Skill(row),
-            ("SkillDef","Source") or ("Aptitudes","Skill") => QualifiedSkill(field),
-            ("Skills","ID") when row.Parent!.Parent!.Name == "FaithDef" => QualifiedSkill(field),
-            ("RecipeDef","Spell") => Resolve(field,"SkillDef"),
-            ("FormulaDef","ID") => Formula(row),
-            ("EncounterDef","Monster") or ("NpcActionDef" or "LootDropDef" or "CombatRuleDef","Species") => Resolve(field,"CreatureDef"),
-            ("CombatRuleDef" or "Doses" or "PlantDef" or "AbilityDef" or "AttackMethodDef","Element") => Resolve(field,"ElementDef"),
-            ("Doses" or "AbilityDef" or "AttackMethodDef", "OnHitElement") => Resolve(field,"ElementDef"),
-            ("Doses" or "AbilityDef" or "AttackMethodDef", "OnHitEffect") => Resolve(field,"EffectDef"),
-            ("Doses" or "AbilityDef" or "AttackMethodDef", "Wound" or "OnHitWound") => Find(field,"WoundDef", Text(field)).Element("ID")!.Value,
-            ("SpellShapeDef","School") => Resolve(field,"SkillDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Skill" => QualifiedSkill(field),
-            ("CombatStyleDef","ID") when row.Elements().Any(x => Skip(row, x.Name.LocalName))
+            ("Creature", "Lineage" or "Species") => Resolve(field, "Race"),
+            ("Creature", "Skill") => Technique(field),
+            ("AttackMethod","Effect") when field.HasElements => Technique(field),
+            ("FishEntries","FishID") => Resolve(field,"Fish"),
+            ("Coating","Attack") when index.ContainsKey(("Effect",field.Value)) => "Effect:" + Resolve(field,"Effect"),
+            ("Ability" or "Trap" or "Coating", "Attack") or ("Creature","ArrowAttack")
+                => Resolve(field, "ElementAttack"),
+            ("Element" or "ElementAttack","Label") => Value(row, "ID"),
+            ("Skill","ID") => Skill(row),
+            ("Skill","Source") or ("Aptitudes","Skill") => QualifiedSkill(field),
+            ("Skills","ID") when row.Parent!.Parent!.Name == "Faith" => QualifiedSkill(field),
+            ("Recipe","Spell") => Resolve(field,"Skill"),
+            ("Formula","ID") => Formula(row),
+            ("Encounter","Monster") or ("NpcAction" or "LootDrop" or "CombatRule","Species") => Resolve(field,"Creature"),
+            ("CombatRule" or "Doses" or "Plant" or "Ability" or "AttackMethod","Element") => Resolve(field,"Element"),
+            ("Doses" or "Ability" or "AttackMethod", "OnHitElement") => Resolve(field,"Element"),
+            ("Doses" or "Ability" or "AttackMethod", "OnHitEffect") => Resolve(field,"Effect"),
+            ("Doses" or "Ability" or "AttackMethod", "Wound" or "OnHitWound") => Find(field,"Wound", Text(field)).Element("ID")!.Value,
+            ("SpellShape","School") => Resolve(field,"Skill"),
+            ("Enchantment","Target") when (string?)row.Element("Kind") == "Skill" => QualifiedSkill(field),
+            ("CombatStyle","ID") when row.Elements().Any(x => Skip(row, x.Name.LocalName))
                 => Technique(row, "ID", "Mode", "Color"),
-            ("Prices","Shape") => Resolve(field,"SpellShapeDef"),
-            ("Exposure" or "Doses","Method") => Resolve(field, "ExposurePathDef"),
-            ("MutationDef" or "EffectDef" or "Strikes","Element") => Resolve(field, "ElementDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Burst" && index.ContainsKey(("EffectDef",field.Value)) => "Effect:" + Resolve(field,"EffectDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") is "Resist" or "Burst" or "Elemental" => Resolve(field, "ElementDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Slayer" && !Gear.SlayerFlag(field.Value) => Resolve(field, index.ContainsKey(("RaceDef",field.Value)) ? "RaceDef" : "CreatureDef"),
-            ("TraitDef","Target") when index.ContainsKey(("ElementDef", field.Value)) => Resolve(field, "ElementDef"),
-            ("ItemDef" or "Supplies","Effect") when (string?)row.Element("Kind") is "Book" or "Scroll"
-                && field.Value != "Blank" && !index.ContainsKey(("FormulaDef",field.Value)) => Resolve(field,"SkillDef"),
-            ("ItemDef" or "Supplies","Effect") when index.TryGetValue(("FormulaDef",field.Value),out var formula)
+            ("Prices","Shape") => Resolve(field,"SpellShape"),
+            ("Exposure" or "Doses","Method") => Resolve(field, "ExposurePath"),
+            ("Mutation" or "Effect" or "Strikes","Element") => Resolve(field, "Element"),
+            ("Enchantment","Target") when (string?)row.Element("Kind") == "Burst" && index.ContainsKey(("Effect",field.Value)) => "Effect:" + Resolve(field,"Effect"),
+            ("Enchantment","Target") when (string?)row.Element("Kind") is "Resist" or "Burst" or "Elemental" => Resolve(field, "Element"),
+            ("Enchantment","Target") when (string?)row.Element("Kind") == "Slayer" && !Gear.SlayerFlag(field.Value) => Resolve(field, index.ContainsKey(("Race",field.Value)) ? "Race" : "Creature"),
+            ("Trait","Target") when index.ContainsKey(("Element", field.Value)) => Resolve(field, "Element"),
+            ("Item" or "Supplies","Effect") when (string?)row.Element("Kind") is "Book" or "Scroll"
+                && field.Value != "Blank" && !index.ContainsKey(("Formula",field.Value)) => Resolve(field,"Skill"),
+            ("Item" or "Supplies","Effect") when index.TryGetValue(("Formula",field.Value),out var formula)
                 => Formula(formula),
-            ("ItemDef" or "Supplies","Effect") when (string?)row.Element("Kind") == "Potion"
-                && index.ContainsKey(("CoatingDef", field.Value)) => Resolve(field,"CoatingDef"),
+            ("Item" or "Supplies","Effect") when (string?)row.Element("Kind") == "Potion"
+                && index.ContainsKey(("Coating", field.Value)) => Resolve(field,"Coating"),
             _ => field.Value
         };
     }

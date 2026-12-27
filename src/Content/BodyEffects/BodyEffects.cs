@@ -98,13 +98,13 @@ internal static class BodyEffects
         b.Grounded = 0;
     }
 
-    internal static void ClearCurses(Actor a, bool restoreFlight = false)
+    internal static void ClearCurses(Game g, Actor a, bool restoreFlight = false)
     {
         if (a.BodyClock is not { } b) return;
         if (b.Wither > 0) Stats.Mutate(a, Stat.Strength, 5);
         b.Doom = b.Still = b.Fever = b.Wither = 0;
         b.DoomSource = b.FeverSource = null;
-        b.Miasmas.Clear();
+        StatusDefinitions.Miasma.Clear(g, a);
         b.DoomPower = 0;
         if (b.Auras.RemoveAll(x => Auras.Curse(x.Effect)) > 0) Stats.Refresh(a);
         if (restoreFlight && b.Grounded > 0) RestoreFlight(a, b);
@@ -257,7 +257,7 @@ internal static class BodyEffects
                 EquipmentCurse.Remove(g, a);
                 break;
             case Essence.Purify:
-                ClearCurses(a);
+                ClearCurses(g, a);
                 break;
             case Essence.Staunch:
                 Sim.StopBleeding(a);

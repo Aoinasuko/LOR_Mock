@@ -1,81 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="IsHuman" name="Human" desc="It is human." effectDesc="Its corpse yields human flesh." />
-  <Def id="IsFairy" name="Fairy" desc="It is a fairy." effectDesc="Cannot equip weapons or armor weighing 1.0 kg or more. Mind and chaos resistance +5, magic resistance +10." />
-  <Def id="IsUndead" name="Undead" desc="It is undead." effectDesc="Holy healing causes damage. Immune to sleep and bodily curses. Fire resistance -10, cold resistance +10." />
-  <Def id="IsDragon" name="Dragon" desc="It is a dragon." effectDesc="Fire and cold resistance +5." />
-  <Def id="IsGoblin" name="Goblin" desc="It is a goblin." effectDesc="Counts as a goblin." />
-  <Def id="IsWildlife" name="Wildlife" desc="It is a wild animal." effectDesc="Counts as wildlife." />
-  <Def id="Toughness1" name="Toughness 1" desc="It is fairly tough." effectDesc="Takes 75% of normal damage to overall HP and body parts." />
-  <Def id="Toughness2" name="Toughness 2" desc="It is tough." effectDesc="Takes 50% of normal damage to overall HP and body parts." />
-  <Def id="Toughness3" name="Toughness 3" desc="It is extremely tough." effectDesc="Takes 25% of normal damage to overall HP and body parts." />
-  <Def id="Critical1" name="Critical strike 1" desc="It occasionally lands critical hits." effectDesc="Physical attacks have a 10% chance to deal 1.5 times the damage." />
-  <Def id="Critical2" name="Critical strike 2" desc="It sometimes lands critical hits." effectDesc="Physical attacks have a 15% chance to deal 1.5 times the damage." />
-  <Def id="Critical3" name="Critical strike 3" desc="It often lands critical hits." effectDesc="Physical attacks have a 20% chance to deal 1.5 times the damage." />
-  <Def id="GrowthStrength" name="Strength growth" desc="Its strength improves rapidly." effectDesc="Strength experience +50%." />
-  <Def id="GrowthEndurance" name="Endurance growth" desc="Its endurance improves rapidly." effectDesc="Endurance experience +50%." />
-  <Def id="GrowthDexterity" name="Dexterity growth" desc="Its dexterity improves rapidly." effectDesc="Dexterity experience +50%." />
-  <Def id="GrowthIntellect" name="Intellect growth" desc="Its intellect improves rapidly." effectDesc="Intellect experience +50%." />
-  <Def id="GrowthMagic" name="Magic growth" desc="Its magic improves rapidly." effectDesc="Magic experience +50%." />
-  <Def id="GrowthCharisma" name="Charisma growth" desc="Its charisma improves rapidly." effectDesc="Charisma experience +50%." />
-  <Def id="SureHit1" name="Sure strike 1" desc="It strikes accurately." effectDesc="Physical attacks have a 10% chance to hit regardless of accuracy." />
-  <Def id="SureHit2" name="Sure strike 2" desc="It strikes with great accuracy." effectDesc="Physical attacks have a 20% chance to hit regardless of accuracy." />
-  <Def id="SureHit3" name="Sure strike 3" desc="It strikes with extraordinary accuracy." effectDesc="Physical attacks have a 30% chance to hit regardless of accuracy." />
-  <Def id="SpellPower1" name="Spell power 1" desc="It casts powerful spells." effectDesc="Spell power +25%. Casting success is unchanged." />
-  <Def id="SpellPower2" name="Spell power 2" desc="It casts very powerful spells." effectDesc="Spell power +50%. Casting success is unchanged." />
-  <Def id="SpellPower3" name="Spell power 3" desc="It casts exceptionally powerful spells." effectDesc="Spell power +75%. Casting success is unchanged." />
-  <Def id="PoisonDef" name="Poisoning immunity" desc="It is immune to poisoning." effectDesc="Prevents poisoning." />
-  <Def id="SleepDef" name="Sleep immunity" desc="It is immune to sleep." effectDesc="Prevents sleep." />
-  <Def id="ParalysisDef" name="Paralysis immunity" desc="It is immune to paralysis." effectDesc="Prevents paralysis." />
-  <Def id="StoneDef" name="Petrification immunity" desc="It is immune to petrification." effectDesc="Prevents petrification." />
-  <Def id="HallucinationDef" name="Hallucinations immunity" desc="It is immune to hallucinations." effectDesc="Prevents hallucinations." />
-  <Def id="BlindDef" name="Blindness immunity" desc="It is immune to blindness." effectDesc="Prevents blindness." />
-  <Def id="DeathDef" name="Instant death immunity" desc="It is immune to instant death." effectDesc="Prevents instant death." />
-  <Def id="CurseDef" name="Bodily curses immunity" desc="It is immune to bodily curses." effectDesc="Prevents bodily curses." />
-  <Def id="Unyielding" name="Unyielding" desc="It fights on despite its wounds." effectDesc="Remains conscious until overall HP runs out." />
-  <Def id="Breathless" name="Breathless" desc="It does not breathe." effectDesc="Does not inhale mist or spores." />
-  <Def id="Painless" name="Painless" desc="It feels no pain." effectDesc="Suffers no penalties from pain." />
-  <Def id="Bloodless" name="Bloodless" desc="It does not bleed." effectDesc="Prevents bleeding." />
-  <Def id="Reflect" name="Spell reflection" desc="It reflects certain spells." effectDesc="Reflects bolt, ray and touch spells." />
-  <Def id="WardFire" name="Fire resistance" desc="It has resistance to fire damage." effectDesc="Fire resistance +5." />
-  <Def id="WardCold" name="Cold resistance" desc="It has resistance to cold damage." effectDesc="Cold resistance +5." />
-  <Def id="WardLightning" name="Lightning resistance" desc="It has resistance to lightning damage." effectDesc="Lightning resistance +5." />
-  <Def id="WardPoison" name="Poison resistance" desc="It has resistance to poison damage." effectDesc="Poison resistance +5." />
-  <Def id="WardMental" name="Mind resistance" desc="It has resistance to mind damage." effectDesc="Mind resistance +5." />
-  <Def id="WardChaos" name="Chaos resistance" desc="It has resistance to chaos damage." effectDesc="Chaos resistance +5." />
-  <Def id="WardHoly" name="Holy resistance" desc="It has resistance to holy damage." effectDesc="Holy resistance +5." />
-  <Def id="WardMagic" name="Magic resistance" desc="It has resistance to magic damage." effectDesc="Magic resistance +5." />
-  <Def id="WardPhysical" name="Physical resistance" desc="It has resistance to physical damage." effectDesc="Physical resistance +5." />
-  <Def id="ImmuneFire" name="Fire immunity" desc="It has immunity to fire damage." effectDesc="Fire resistance +30." />
-  <Def id="ImmuneCold" name="Cold immunity" desc="It has immunity to cold damage." effectDesc="Cold resistance +30." />
-  <Def id="ImmuneLightning" name="Lightning immunity" desc="It has immunity to lightning damage." effectDesc="Lightning resistance +30." />
-  <Def id="ImmunePoison" name="Poison immunity" desc="It has immunity to poison damage." effectDesc="Poison resistance +30." />
-  <Def id="ImmuneMental" name="Mind immunity" desc="It has immunity to mind damage." effectDesc="Mind resistance +30." />
-  <Def id="ImmuneChaos" name="Chaos immunity" desc="It has immunity to chaos damage." effectDesc="Chaos resistance +30." />
-  <Def id="ImmuneHoly" name="Holy immunity" desc="It has immunity to holy damage." effectDesc="Holy resistance +30." />
-  <Def id="ImmuneMagic" name="Magic immunity" desc="It has immunity to magic damage." effectDesc="Magic resistance +30." />
-  <Def id="ImmunePhysical" name="Physical immunity" desc="It has immunity to physical damage." effectDesc="Physical resistance +30." />
-  <Def id="CounterFire" name="Fire counter" desc="It counters melee attacks with fire damage." effectDesc="Melee attackers take fire damage." />
-  <Def id="CounterCold" name="Cold counter" desc="It counters melee attacks with cold damage." effectDesc="Melee attackers take cold damage." />
-  <Def id="CounterLightning" name="Lightning counter" desc="It counters melee attacks with lightning damage." effectDesc="Melee attackers take lightning damage." />
-  <Def id="CounterPoison" name="Poison counter" desc="It counters melee attacks with poison damage." effectDesc="Melee attackers take poison damage." />
-  <Def id="CounterMental" name="Mind counter" desc="It counters melee attacks with mind damage." effectDesc="Melee attackers take mind damage." />
-  <Def id="CounterChaos" name="Chaos counter" desc="It counters melee attacks with chaos damage." effectDesc="Melee attackers take chaos damage." />
-  <Def id="CounterHoly" name="Holy counter" desc="It counters melee attacks with holy damage." effectDesc="Melee attackers take holy damage." />
-  <Def id="CounterMagic" name="Magic counter" desc="It counters melee attacks with magic damage." effectDesc="Melee attackers take magic damage." />
-  <Def id="Floating" name="Levitation" desc="It always floats." effectDesc="Levitates continuously." />
-  <Def id="Infrared" name="Infravision" desc="It has infravision." effectDesc="Sees heat at all times." />
-  <Def id="Telepathy" name="Telepathy" desc="It has telepathy." effectDesc="Senses minds at all times." />
-  <Def id="Regeneration" name="Regeneration" desc="Its wounds heal rapidly." effectDesc="Heals each wound and restores 1 overall HP every 3 turns." />
-  <Def id="IsUnique" name="Unique" desc="It is one of a kind." effectDesc="Does not spawn naturally." />
-  <Def id="RandomUnique" name="Random unique" desc="It is a rare individual." effectDesc="A named individual encountered in the wild." />
-  <Def id="IsDevil" name="Demon" desc="It is a demon." effectDesc="Counts as a demon." />
-  <Def id="HeadOnly" name="Deathless remains" desc="It keeps moving until its head is shattered." effectDesc="Ignores instant death and fatal damage outside the head." />
-  <Def id="IsStealth" name="Stealth" desc="It is hidden from sight." effectDesc="Remains invisible." />
-  <Def id="HasMoney" name="Money carrier" desc="It drops gold." effectDesc="Carries gold coins." />
-  <Def id="NoNeedFood" name="No appetite" desc="It does not eat." effectDesc="Requires no food." />
-  <Def id="CantMove" name="Immobile" desc="It stays in place." effectDesc="Cannot walk on its own." />
-  <Def id="SmallPack" name="Small pack" desc="It travels in a small pack." effectDesc="Appears with a few companions." />
-  <Def id="Scavenger" name="Scavenger" desc="It scavenges carrion." effectDesc="Eats corpses when hungry." />
-  <Def id="TouchRef_Paralysis" name="Paralyzing body" desc="Its touch causes paralysis." effectDesc="Can paralyze melee attackers." />
+  <Def id="IsHuman" name="Human" desc="It is human." effectDesc="Its corpse yields human flesh."/>
+  <Def id="IsFairy" name="Fairy" desc="It is a fairy." effectDesc="Cannot equip weapons or armor weighing 1.0 kg or more. Mind and chaos resistance +5, magic resistance +10."/>
+  <Def id="IsUndead" name="Undead" desc="It is undead." effectDesc="Holy healing causes damage. Immune to sleep and bodily curses. Fire resistance -10, cold resistance +10."/>
+  <Def id="IsDragon" name="Dragon" desc="It is a dragon." effectDesc="Fire and cold resistance +5."/>
+  <Def id="IsGoblin" name="Goblin" desc="It is a goblin." effectDesc="Counts as a goblin."/>
+  <Def id="IsWildlife" name="Wildlife" desc="It is a wild animal." effectDesc="Counts as wildlife."/>
+  <Def id="Toughness1" name="Toughness 1" desc="It is fairly tough." effectDesc="Takes 75% of normal damage to overall HP and body parts."/>
+  <Def id="Toughness2" name="Toughness 2" desc="It is tough." effectDesc="Takes 50% of normal damage to overall HP and body parts."/>
+  <Def id="Toughness3" name="Toughness 3" desc="It is extremely tough." effectDesc="Takes 25% of normal damage to overall HP and body parts."/>
+  <Def id="Critical1" name="Critical strike 1" desc="It occasionally lands critical hits." effectDesc="Physical attacks have a 10% chance to deal 1.5 times the damage."/>
+  <Def id="Critical2" name="Critical strike 2" desc="It sometimes lands critical hits." effectDesc="Physical attacks have a 15% chance to deal 1.5 times the damage."/>
+  <Def id="Critical3" name="Critical strike 3" desc="It often lands critical hits." effectDesc="Physical attacks have a 20% chance to deal 1.5 times the damage."/>
+  <Def id="GrowthStrength" name="Strength growth" desc="Its strength improves rapidly." effectDesc="Strength experience +50%."/>
+  <Def id="GrowthEndurance" name="Endurance growth" desc="Its endurance improves rapidly." effectDesc="Endurance experience +50%."/>
+  <Def id="GrowthDexterity" name="Dexterity growth" desc="Its dexterity improves rapidly." effectDesc="Dexterity experience +50%."/>
+  <Def id="GrowthIntellect" name="Intellect growth" desc="Its intellect improves rapidly." effectDesc="Intellect experience +50%."/>
+  <Def id="GrowthMagic" name="Magic growth" desc="Its magic improves rapidly." effectDesc="Magic experience +50%."/>
+  <Def id="GrowthCharisma" name="Charisma growth" desc="Its charisma improves rapidly." effectDesc="Charisma experience +50%."/>
+  <Def id="SureHit1" name="Sure strike 1" desc="It strikes accurately." effectDesc="Physical attacks have a 10% chance to hit regardless of accuracy."/>
+  <Def id="SureHit2" name="Sure strike 2" desc="It strikes with great accuracy." effectDesc="Physical attacks have a 20% chance to hit regardless of accuracy."/>
+  <Def id="SureHit3" name="Sure strike 3" desc="It strikes with extraordinary accuracy." effectDesc="Physical attacks have a 30% chance to hit regardless of accuracy."/>
+  <Def id="SpellPower1" name="Spell power 1" desc="It casts powerful spells." effectDesc="Spell power +25%. Casting success is unchanged."/>
+  <Def id="SpellPower2" name="Spell power 2" desc="It casts very powerful spells." effectDesc="Spell power +50%. Casting success is unchanged."/>
+  <Def id="SpellPower3" name="Spell power 3" desc="It casts exceptionally powerful spells." effectDesc="Spell power +75%. Casting success is unchanged."/>
+  <Def id="PoisonDef" name="Poisoning immunity" desc="It is immune to poisoning." effectDesc="Prevents poisoning."/>
+  <Def id="SleepDef" name="Sleep immunity" desc="It is immune to sleep." effectDesc="Prevents sleep."/>
+  <Def id="ParalysisDef" name="Paralysis immunity" desc="It is immune to paralysis." effectDesc="Prevents paralysis."/>
+  <Def id="StoneDef" name="Petrification immunity" desc="It is immune to petrification." effectDesc="Prevents petrification."/>
+  <Def id="HallucinationDef" name="Hallucinations immunity" desc="It is immune to hallucinations." effectDesc="Prevents hallucinations."/>
+  <Def id="BlindDef" name="Blindness immunity" desc="It is immune to blindness." effectDesc="Prevents blindness."/>
+  <Def id="DeathDef" name="Instant death immunity" desc="It is immune to instant death." effectDesc="Prevents instant death."/>
+  <Def id="CurseDef" name="Bodily curses immunity" desc="It is immune to bodily curses." effectDesc="Prevents bodily curses."/>
+  <Def id="Unyielding" name="Unyielding" desc="It fights on despite its wounds." effectDesc="Remains conscious until overall HP runs out."/>
+  <Def id="Breathless" name="Breathless" desc="It does not breathe." effectDesc="Does not inhale mist or spores."/>
+  <Def id="Painless" name="Painless" desc="It feels no pain." effectDesc="Suffers no penalties from pain."/>
+  <Def id="Bloodless" name="Bloodless" desc="It does not bleed." effectDesc="Prevents bleeding."/>
+  <Def id="Reflect" name="Spell reflection" desc="It reflects certain spells." effectDesc="Reflects bolt, ray and touch spells."/>
+  <Def id="WardFire" name="Fire resistance" desc="It has resistance to fire damage." effectDesc="Fire resistance +5."/>
+  <Def id="WardCold" name="Cold resistance" desc="It has resistance to cold damage." effectDesc="Cold resistance +5."/>
+  <Def id="WardLightning" name="Lightning resistance" desc="It has resistance to lightning damage." effectDesc="Lightning resistance +5."/>
+  <Def id="WardPoison" name="Poison resistance" desc="It has resistance to poison damage." effectDesc="Poison resistance +5."/>
+  <Def id="WardMental" name="Mind resistance" desc="It has resistance to mind damage." effectDesc="Mind resistance +5."/>
+  <Def id="WardChaos" name="Chaos resistance" desc="It has resistance to chaos damage." effectDesc="Chaos resistance +5."/>
+  <Def id="WardHoly" name="Holy resistance" desc="It has resistance to holy damage." effectDesc="Holy resistance +5."/>
+  <Def id="WardMagic" name="Magic resistance" desc="It has resistance to magic damage." effectDesc="Magic resistance +5."/>
+  <Def id="WardPhysical" name="Physical resistance" desc="It has resistance to physical damage." effectDesc="Physical resistance +5."/>
+  <Def id="ImmuneFire" name="Fire immunity" desc="It has immunity to fire damage." effectDesc="Fire resistance +30."/>
+  <Def id="ImmuneCold" name="Cold immunity" desc="It has immunity to cold damage." effectDesc="Cold resistance +30."/>
+  <Def id="ImmuneLightning" name="Lightning immunity" desc="It has immunity to lightning damage." effectDesc="Lightning resistance +30."/>
+  <Def id="ImmunePoison" name="Poison immunity" desc="It has immunity to poison damage." effectDesc="Poison resistance +30."/>
+  <Def id="ImmuneMental" name="Mind immunity" desc="It has immunity to mind damage." effectDesc="Mind resistance +30."/>
+  <Def id="ImmuneChaos" name="Chaos immunity" desc="It has immunity to chaos damage." effectDesc="Chaos resistance +30."/>
+  <Def id="ImmuneHoly" name="Holy immunity" desc="It has immunity to holy damage." effectDesc="Holy resistance +30."/>
+  <Def id="ImmuneMagic" name="Magic immunity" desc="It has immunity to magic damage." effectDesc="Magic resistance +30."/>
+  <Def id="ImmunePhysical" name="Physical immunity" desc="It has immunity to physical damage." effectDesc="Physical resistance +30."/>
+  <Def id="CounterFire" name="Fire counter" desc="It counters melee attacks with fire damage." effectDesc="Melee attackers take fire damage."/>
+  <Def id="CounterCold" name="Cold counter" desc="It counters melee attacks with cold damage." effectDesc="Melee attackers take cold damage."/>
+  <Def id="CounterLightning" name="Lightning counter" desc="It counters melee attacks with lightning damage." effectDesc="Melee attackers take lightning damage."/>
+  <Def id="CounterPoison" name="Poison counter" desc="It counters melee attacks with poison damage." effectDesc="Melee attackers take poison damage."/>
+  <Def id="CounterMental" name="Mind counter" desc="It counters melee attacks with mind damage." effectDesc="Melee attackers take mind damage."/>
+  <Def id="CounterChaos" name="Chaos counter" desc="It counters melee attacks with chaos damage." effectDesc="Melee attackers take chaos damage."/>
+  <Def id="CounterHoly" name="Holy counter" desc="It counters melee attacks with holy damage." effectDesc="Melee attackers take holy damage."/>
+  <Def id="CounterMagic" name="Magic counter" desc="It counters melee attacks with magic damage." effectDesc="Melee attackers take magic damage."/>
+  <Def id="Floating" name="Levitation" desc="It always floats." effectDesc="Levitates continuously."/>
+  <Def id="Infrared" name="Infravision" desc="It has infravision." effectDesc="Sees heat at all times."/>
+  <Def id="Telepathy" name="Telepathy" desc="It has telepathy." effectDesc="Senses minds at all times."/>
+  <Def id="Regeneration" name="Regeneration" desc="Its wounds heal rapidly." effectDesc="Heals each wound and restores 1 overall HP every 3 turns."/>
+  <Def id="IsUnique" name="Unique" desc="It is one of a kind." effectDesc="Does not spawn naturally."/>
+  <Def id="RandomUnique" name="Random unique" desc="It is a rare individual." effectDesc="A named individual encountered in the wild."/>
+  <Def id="IsDevil" name="Demon" desc="It is a demon." effectDesc="Counts as a demon."/>
+  <Def id="HeadOnly" name="Deathless remains" desc="It keeps moving until its head is shattered." effectDesc="Ignores instant death and fatal damage outside the head."/>
+  <Def id="IsStealth" name="Stealth" desc="It is hidden from sight." effectDesc="Remains invisible."/>
+  <Def id="HasMoney" name="Money carrier" desc="It drops gold." effectDesc="Carries gold coins."/>
+  <Def id="NoNeedFood" name="No appetite" desc="It does not eat." effectDesc="Requires no food."/>
+  <Def id="CantMove" name="Immobile" desc="It stays in place." effectDesc="Cannot walk on its own."/>
+  <Def id="SmallPack" name="Small pack" desc="It travels in a small pack." effectDesc="Appears with a few companions."/>
+  <Def id="Scavenger" name="Scavenger" desc="It scavenges carrion." effectDesc="Eats corpses when hungry."/>
+  <Def id="TouchRefParalysis" name="Paralyzing body" desc="Its touch causes paralysis." effectDesc="Can paralyze melee attackers."/>
 </Language>

@@ -5,9 +5,9 @@
     <Label>潮読みの旅</Label>
     <Glyph>~</Glyph>
     <Goal>Skill</Goal>
-    <Target>fishing</Target>
+    <Target>Fishing</Target>
     <Count>6</Count>
-    <Reward>bag</Reward>
+    <Reward>Bag</Reward>
     <Background>Tide.Born</Background>
     <Welcome>Tide.Welcome</Welcome>
     <Title>Tide.Title</Title>

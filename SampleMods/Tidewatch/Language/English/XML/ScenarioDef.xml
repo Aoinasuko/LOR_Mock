@@ -1,1 +1,4 @@
-<Language><Def id="Tidewatch" name="Tidewatch"/></Language>
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Tidewatch" name="Tidewatch"/>
+</Language>

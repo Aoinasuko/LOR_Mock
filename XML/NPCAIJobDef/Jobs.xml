@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <NPCAIJobDef><ID>FollowParent</ID><JobClass>FollowParent</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>ChooseAction</ID><JobClass>ChooseAction</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>CleanseAlly</ID><JobClass>CleanseAlly</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>UseSupplies</ID><JobClass>UseSupplies</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>TravelRoad</ID><JobClass>TravelRoad</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Raid</ID><JobClass>Raid</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Companion</ID><JobClass>Companion</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Hostile</ID><JobClass>Hostile</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Species</ID><JobClass>Species</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>SettleDispute</ID><JobClass>SettleDispute</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>ProtectHome</ID><JobClass>ProtectHome</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Intercept</ID><JobClass>Intercept</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>VisitStorage</ID><JobClass>VisitStorage</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Patrol</ID><JobClass>Patrol</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Serve</ID><JobClass>Serve</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Work</ID><JobClass>Work</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>DefendTerritory</ID><JobClass>DefendTerritory</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>AvoidPredator</ID><JobClass>AvoidPredator</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Scavenge</ID><JobClass>Scavenge</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>StayWithPack</ID><JobClass>StayWithPack</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Feed</ID><JobClass>Feed</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Migrate</ID><JobClass>Migrate</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Roam</ID><JobClass>Roam</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>ChooseCombatAction</ID><JobClass>ChooseCombatAction</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>UseCombatSupplies</ID><JobClass>UseCombatSupplies</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>MartialArt</ID><JobClass>MartialArt</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Skill</ID><JobClass>Skill</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Shoot</ID><JobClass>Shoot</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Melee</ID><JobClass>Melee</JobClass></NPCAIJobDef>
+  <NPCAIJobDef><ID>Pursue</ID><JobClass>Pursue</JobClass></NPCAIJobDef>
+</Defs>

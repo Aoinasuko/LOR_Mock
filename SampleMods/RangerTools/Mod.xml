@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="RangerTools" name="山守の道具" version="2" order="20">
   <Requires>
-    <li id="Core" minVersion="45" />
+    <li id="Core" minVersion="55" />
   </Requires>
 </Mod>

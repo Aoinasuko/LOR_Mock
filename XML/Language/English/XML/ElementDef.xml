@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="fire" name="Fire" />
-  <Def id="cold" name="Cold" />
-  <Def id="lightning" name="Lightning" />
-  <Def id="poison" name="Poison" />
-  <Def id="mental" name="Mental" />
-  <Def id="holy" name="Holy" />
-  <Def id="chaos" name="Chaos" />
-  <Def id="physical" name="Physical" />
-  <Def id="magic" name="Magic" />
+  <Def id="Fire" name="Fire"/>
+  <Def id="Cold" name="Cold"/>
+  <Def id="Lightning" name="Lightning"/>
+  <Def id="Poison" name="Poison"/>
+  <Def id="Mental" name="Mental"/>
+  <Def id="Holy" name="Holy"/>
+  <Def id="Chaos" name="Chaos"/>
+  <Def id="Physical" name="Physical"/>
+  <Def id="Magic" name="Magic"/>
 </Language>

@@ -37,7 +37,7 @@ internal static partial class Farming
             merchant.Bag.Add(Flora.Seed(g, plant));
     }
 
-    static bool Soil(Tile tile) => tile.Terrain is Terrain.Grass or Terrain.Ground &&
+    static bool Soil(Tile tile) => tile.Surface.Soil && tile.Pillar == null &&
         tile.Facility == Facility.None && tile.ShelfId == 0 && tile.BandId == 0 && !tile.Up && !tile.Down;
 
     // Recover the natural species from the coordinates and world seed.

@@ -10,6 +10,9 @@ public sealed partial record Plant(string Id, string Name, string Type, Biome[] 
     int Days, int Yield, Essence Effect, int Power,
     int Touch, int Spores, bool Detox, bool Fixed, Spread Spread = Spread.Seed, int Vigor = 3, int Range = 2)
 {
+    public bool IsBase { get; init; }
+    public string? BasePlantId { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore] public bool IsCrop => Type == "Crop";
     public bool OnEat { get; init; } = true;
     public bool OnUse { get; init; }
     public string Element { get; init; } = "";
@@ -41,10 +44,17 @@ internal static partial class Flora
     internal static void Load(XElement root)
     {
         root.Only("generated");
-        int count = root.Number("generated", 1, 1000);
+        int count = root.Number("generated", 0, 1000);
         List<Plant> definitions = [];
         HashSet<string> ids = [], names = [];
         var habitats = new Dictionary<string, PlantHabitat>();
+        var bases = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var definition in DefinitionCatalog.Rows("PlantDef"))
+        {
+            if (definition.Element("IsBase") is not { } flag) continue;
+            if (!bool.TryParse(flag.Value, out bool enabled)) throw flag.Error(Loc.T("Runtime.XmlData.Flag.01", "IsBase"));
+            if (enabled) bases.Add(DomainRows.Key("Plant", DefinitionCatalog.Value(definition, "ID")));
+        }
         foreach (var e in root.Elements())
         {
             if (e.Name != "Plant" || e.HasElements) throw e.Error(Loc.Text("Runtime.Flora.Load.01"));
@@ -75,6 +85,7 @@ internal static partial class Flora
             definitions.Add(new(id, name, type, biomes.ToArray(), e.Number("days", 1, 120), e.Number("yield", 1, 10),
                 effect, e.Number("power", 1, 12), touch, spores, detox, true, spread, e.Number("vigor", 1, 10), range)
             {
+                IsBase = bases.Contains(id),
                 OnUse = e.Flag("onUse"), OnEat = e.Attribute("onEat") == null || e.Flag("onEat"),
                 Element = (string?)e.Attribute("element") ?? ""
             });
@@ -82,6 +93,8 @@ internal static partial class Flora
         foreach (var (id, type) in new[] { ("wheat", "Crop"), ("healleaf", "Herb"), ("puffcap", "Mushroom") })
             if (!definitions.Any(p => p.Id == id && p.Type == type && p.Biomes.Contains(Biome.Grass) && p.Touch == 0 && p.Spores == 0 && p.Effect == (id == "healleaf" ? Essence.Heal : Essence.Food)))
                 throw root.Error(Loc.T("Runtime.Flora.Load.08", type, id));
+        if (count > 0 && !definitions.Any(p => p.IsBase))
+            throw root.Error("PlantDef: IsBase=true");
         founders.Clear();
         founders.AddRange(definitions);
         PlantHabitat.All = habitats;
@@ -132,6 +145,12 @@ internal static partial class Flora
 
         var biomes = BiomeData.All.Select(row => row.Key).Where(b => b != Biome.Ocean).ToArray();
         rng.Shuffle(biomes);
+        // Select a viable habitat first. A strain can diverge in its effects
+        // and dispersal, but never starts outside its parent's biome list.
+        var homes = types.Select(type => biomes.Select(home => (
+            Home: home, Parents: founders.Where(p => p.IsBase && p.Type == type && p.Biomes.Contains(home)).ToArray()
+        )).Where(h => h.Parents.Length != 0).ToArray()).ToArray();
+        var active = Enumerable.Range(0, types.Length).Where(t => homes[t].Length != 0).ToArray();
         bool Preferred(Essence id) => SharedEffects.Allows(id, EffectSource.Plant) &&
             (SharedEffects.Of(id).Pool == 100 || SharedEffects.Admitted(id, rng.Next(100)));
         // Shuffled decks avoid exhausting the name pool or retrying forever.
@@ -139,15 +158,17 @@ internal static partial class Flora
         {
             var deck = roots.SelectMany(root => suffixes.Select(s => root + s)).ToArray();
             rng.Shuffle(deck);
-            return new Queue<string>(deck);
+            return deck;
         }).ToArray();
-        for (int index = 0; index < wildCount; index++)
+        int[] next = new int[types.Length];
+        for (int index = 0; index < wildCount && active.Length != 0; index++)
         {
-            int type = index % types.Length;
-            string proposed = decks[type].Dequeue();
+            int type = active[index % active.Length];
+            string proposed = decks[type][next[type]++ % decks[type].Length];
             string name = proposed;
             for (int n = 2; !names.Add(name); n++) name = $"{proposed}〈{n}〉";
-            var home = biomes[(index / 3 + type * 3) % biomes.Length];
+            var (home, parents) = homes[type][(index / active.Length + type * 3) % homes[type].Length];
+            var ancestor = parents[WorldGen.Sample(g.Seed ^ 41721, index, (int)home) % parents.Length];
             var effect = type switch
             {
                 0 when rng.Next(3) != 0 && Preferred(Essence.Food) => Essence.Food,
@@ -159,9 +180,10 @@ internal static partial class Flora
             int touch = rng.Next(100) < (type == 0 ? 4 : 16) ? rng.Next(2, 9) : 0;
             int spores = type == 2 && rng.Next(8) == 0 ? rng.Next(22, 37) : 0;
             var spread = Strategy(ecology, type, home, spores > 0);
-            g.Plants.Add(new("wild-" + index, name, types[type], [home],
-                rng.Next(1, 7), rng.Next(1, 4), effect, rng.Next(2, 13), touch, spores, detox, false,
-                spread.Mode, spread.Vigor, spread.Range));
+            g.Plants.Add(new("wild-" + index, name, ancestor.Type, [home],
+                Math.Clamp(ancestor.Days + rng.Next(-2, 4), 1, 120), Math.Clamp(ancestor.Yield + rng.Next(-1, 2), 1, 10),
+                effect, rng.Next(2, 13), touch, spores, detox, false,
+                spread.Mode, spread.Vigor, spread.Range) { BasePlantId = ancestor.Id });
         }
         Exposure.Assign(g);
     }

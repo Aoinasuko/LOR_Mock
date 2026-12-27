@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Language>
-  <Def id="bag" name="Travel Bag" />
-  <Def id="dryBag" name="Waterproof Bag" />
-  <Def id="box" name="Crate" />
-  <Def id="chest" name="Chest" />
-  <Def id="cooler" name="Cooler box" />
-</Language>

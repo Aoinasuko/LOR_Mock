@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemCategoryDef>
+    <ID>Equipment</ID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>Furniture</ID>
+    <ParentCategoryID>Tool</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>Bed</ID>
+    <ParentCategoryID>Furniture</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>Ornament</ID>
+    <ParentCategoryID>Furniture</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>Rack</ID>
+    <ParentCategoryID>Furniture</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>WeaponBow</ID>
+    <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>WeaponDagger</ID>
+    <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>WeaponMace</ID>
+    <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>WeaponSword</ID>
+    <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>WeaponSpear</ID>
+    <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+</Defs>

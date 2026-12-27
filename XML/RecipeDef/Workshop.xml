@@ -1,278 +1,410 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <RecipeDef>
-    <ID>healing</ID>
-    <ItemID>healing</ItemID>
-    <Bench>lab</Bench>
+    <ID>Healing</ID>
+    <ItemID>Healing</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Market</li>
       <li>Magic</li>
     </Teachers>
-    <Spell>heal</Spell>
+    <Spell>Heal</Spell>
     <Parts>
-      <li><ID>herb</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>MedicinalHerb</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>mana</ID>
-    <ItemID>mana</ItemID>
-    <Bench>lab</Bench>
+    <ID>Mana</ID>
+    <ItemID>Mana</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>manaDrain</Spell>
+    <Spell>ManaDrain</Spell>
     <Parts>
-      <li><ID>flower</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Flower</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>antidote</ID>
-    <ItemID>antidote</ItemID>
-    <Bench>lab</Bench>
+    <ID>Antidote</ID>
+    <ItemID>Antidote</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Market</li>
       <li>Magic</li>
     </Teachers>
-    <Spell>cleansingLight</Spell>
+    <Spell>CleansingLight</Spell>
     <Parts>
-      <li><ID>herb</ID><Count>2</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>MedicinalHerb</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>balm</ID>
-    <ItemID>balm</ItemID>
-    <Bench>lab</Bench>
+    <ID>Balm</ID>
+    <ItemID>Balm</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>holy</Spell>
+    <Spell>Holy</Spell>
     <Parts>
-      <li><ID>herb</ID><Count>1</Count></li>
-      <li><ID>flower</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>MedicinalHerb</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Flower</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>mutation</ID>
-    <ItemID>mutation</ItemID>
-    <Bench>lab</Bench>
+    <ID>Mutation</ID>
+    <ItemID>Mutation</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>distortion</Spell>
+    <Spell>Distortion</Spell>
     <Parts>
-      <li><ID>flower</ID><Count>1</Count></li>
-      <li><ID>venom</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Flower</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Venom</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>fireOil</ID>
-    <ItemID>fireOil</ItemID>
-    <Bench>lab</Bench>
+    <ID>FireOil</ID>
+    <ItemID>FireOil</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>fireArrow</Spell>
+    <Spell>FireArrow</Spell>
     <Parts>
-      <li><ID>wax</ID><Count>1</Count></li>
-      <li><ID>flower</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Wax</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Flower</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>stormOil</ID>
-    <ItemID>stormOil</ItemID>
-    <Bench>lab</Bench>
+    <ID>StormOil</ID>
+    <ItemID>StormOil</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>shock</Spell>
+    <Spell>Shock</Spell>
     <Parts>
-      <li><ID>quartz</ID><Count>1</Count></li>
-      <li><ID>wax</ID><Count>1</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Quartz</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Wax</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>nerveOil</ID>
-    <ItemID>nerveOil</ItemID>
-    <Bench>lab</Bench>
+    <ID>NerveOil</ID>
+    <ItemID>NerveOil</ItemID>
+    <Bench>Lab</Bench>
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>nerveMist</Spell>
+    <Spell>NerveMist</Spell>
     <Parts>
-      <li><ID>venom</ID><Count>2</Count></li>
-      <li><ID>water</ID><Count>1</Count></li>
+      <li>
+        <ID>Venom</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Water</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>bag</ID>
-    <ItemID>bag</ItemID>
+    <ID>Bag</ID>
+    <ItemID>Bag</ItemID>
     <Label>簡易バッグ</Label>
     <Power>5</Power>
-    <Bench>sewing</Bench>
+    <Bench>Sewing</Bench>
     <Teachers>
       <li>Market</li>
       <li>Smith</li>
     </Teachers>
-    <Spell>ward</Spell>
+    <Spell>Ward</Spell>
     <Parts>
-      <li><ID>leather</ID><Count>1</Count></li>
-      <li><ID>cotton</ID><Count>1</Count></li>
+      <li>
+        <ID>Leather</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Cotton</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>dryBag</ID>
-    <ItemID>dryBag</ItemID>
-    <Bench>sewing</Bench>
+    <ID>DryBag</ID>
+    <ItemID>DryBag</ItemID>
+    <Bench>Sewing</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>frost</Spell>
+    <Spell>Frost</Spell>
     <Parts>
-      <li><ID>leather</ID><Count>2</Count></li>
-      <li><ID>cotton</ID><Count>1</Count></li>
+      <li>
+        <ID>Leather</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Cotton</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>box</ID>
-    <ItemID>box</ItemID>
-    <Bench>lathe</Bench>
+    <ID>Box</ID>
+    <ItemID>Box</ItemID>
+    <Bench>Lathe</Bench>
     <Teachers>
       <li>Market</li>
       <li>Smith</li>
     </Teachers>
-    <Spell>petrifyingGaze</Spell>
+    <Spell>PetrifyingGaze</Spell>
     <Parts>
-      <li><ID>hinoki</ID><Count>3</Count></li>
+      <li>
+        <ID>Hinoki</ID>
+        <Count>3</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>chest</ID>
-    <ItemID>chest</ItemID>
-    <Bench>lathe</Bench>
+    <ID>Chest</ID>
+    <ItemID>Chest</ItemID>
+    <Bench>Lathe</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>identify</Spell>
+    <Spell>Identify</Spell>
     <Parts>
-      <li><ID>oak</ID><Count>4</Count></li>
-      <li><ID>iron</ID><Count>2</Count></li>
+      <li>
+        <ID>Oak</ID>
+        <Count>4</Count>
+      </li>
+      <li>
+        <ID>Iron</ID>
+        <Count>2</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>torch</ID>
-    <ItemID>torch</ItemID>
-    <Bench>lathe</Bench>
+    <ID>Torch</ID>
+    <ItemID>Torch</ItemID>
+    <Bench>Lathe</Bench>
     <Teachers>
       <li>Market</li>
     </Teachers>
-    <Spell>light</Spell>
+    <Spell>Light</Spell>
     <Parts>
-      <li><ID>hinoki</ID><Count>1</Count></li>
-      <li><ID>wax</ID><Count>1</Count></li>
+      <li>
+        <ID>Hinoki</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Wax</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>sign</ID>
-    <ItemID>sign</ItemID>
-    <Bench>lathe</Bench>
+    <ID>Sign</ID>
+    <ItemID>Sign</ItemID>
+    <Bench>Lathe</Bench>
     <Teachers>
       <li>Market</li>
     </Teachers>
-    <Spell>razorWind</Spell>
+    <Spell>RazorWind</Spell>
     <Parts>
-      <li><ID>hinoki</ID><Count>1</Count></li>
+      <li>
+        <ID>Hinoki</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>cage</ID>
-    <ItemID>cage</ItemID>
-    <Bench>anvil</Bench>
+    <ID>Cage</ID>
+    <ItemID>Cage</ItemID>
+    <Bench>Anvil</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>thunder</Spell>
+    <Spell>Thunder</Spell>
     <Parts>
-      <li><ID>iron</ID><Count>4</Count></li>
+      <li>
+        <ID>Iron</ID>
+        <Count>4</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>loggingAxe</ID>
-    <ItemID>loggingAxe</ItemID>
-    <Bench>anvil</Bench>
+    <ID>LoggingAxe</ID>
+    <ItemID>LoggingAxe</ItemID>
+    <Bench>Anvil</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>razorWind</Spell>
+    <Spell>RazorWind</Spell>
     <Parts>
-      <li><ID>iron</ID><Count>2</Count></li>
-      <li><ID>hinoki</ID><Count>1</Count></li>
+      <li>
+        <ID>Iron</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Hinoki</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>shovel</ID>
-    <ItemID>shovel</ItemID>
-    <Bench>anvil</Bench>
+    <ID>Shovel</ID>
+    <ItemID>Shovel</ItemID>
+    <Bench>Anvil</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>frost</Spell>
+    <Spell>Frost</Spell>
     <Parts>
-      <li><ID>iron</ID><Count>1</Count></li>
-      <li><ID>oak</ID><Count>1</Count></li>
+      <li>
+        <ID>Iron</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Oak</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>hoe</ID>
-    <ItemID>hoe</ItemID>
-    <Bench>anvil</Bench>
+    <ID>Hoe</ID>
+    <ItemID>Hoe</ItemID>
+    <Bench>Anvil</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>frost</Spell>
+    <Spell>Frost</Spell>
     <Parts>
-      <li><ID>iron</ID><Count>1</Count></li>
-      <li><ID>hinoki</ID><Count>1</Count></li>
+      <li>
+        <ID>Iron</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Hinoki</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
-    <ID>pickaxe</ID>
-    <ItemID>pickaxe</ItemID>
-    <Bench>anvil</Bench>
+    <ID>Pickaxe</ID>
+    <ItemID>Pickaxe</ItemID>
+    <Bench>Anvil</Bench>
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>thunder</Spell>
+    <Spell>Thunder</Spell>
     <Parts>
-      <li><ID>steel</ID><Count>2</Count></li>
-      <li><ID>oak</ID><Count>1</Count></li>
+      <li>
+        <ID>Steel</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Oak</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
     <ID>Book</ID>
     <Binding>true</Binding>
     <Kind>Book</Kind>
-    <Bench>desk</Bench>
+    <Bench>Desk</Bench>
     <Parts>
-      <li><ID>paper</ID><Count>3</Count></li>
-      <li><ID>ink</ID><Count>2</Count></li>
-      <li><ID>cotton</ID><Count>1</Count></li>
+      <li>
+        <ID>Paper</ID>
+        <Count>3</Count>
+      </li>
+      <li>
+        <ID>Ink</ID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Cotton</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
   <RecipeDef>
     <ID>Scroll</ID>
     <Binding>true</Binding>
     <Kind>Scroll</Kind>
-    <Bench>desk</Bench>
+    <Bench>Desk</Bench>
     <Parts>
-      <li><ID>paper</ID><Count>1</Count></li>
-      <li><ID>ink</ID><Count>1</Count></li>
+      <li>
+        <ID>Paper</ID>
+        <Count>1</Count>
+      </li>
+      <li>
+        <ID>Ink</ID>
+        <Count>1</Count>
+      </li>
     </Parts>
   </RecipeDef>
 </Defs>

@@ -108,6 +108,25 @@ public static partial class Sim
         return true;
     }
 
+    // A vanished rope or evaporated pool can expose several climbers at once.
+    // An occupied landing leaves the next ledge or the rim as a fallback.
+    static void FindFallLanding(Game g, Actor a, int bottom, int top)
+    {
+        int x = a.X, y = a.Y, origin = a.Z;
+        for (int level = bottom; level <= top; ++level)
+        {
+            var space = LandingArea(g, x, y, level, Stability.Radius, leaveHazard: true)
+                .FirstOrDefault(c => g.At(c.X, c.Y, level).Walkable &&
+                    (!g.Player.Alive || g.Player.Distance(c.X, c.Y, level) != 0) &&
+                    g.Occupant(c.X, c.Y, level) == null, (X: -1, Y: -1));
+            if (space.X < 0) continue;
+            (a.X, a.Y, a.Z) = (space.X, space.Y, level);
+            g.PositionsChanged = true;
+            if (a == g.Player && origin != a.Z) WitnessTransition(g, x, y, origin);
+            break;
+        }
+    }
+
     static void LandFall(Game g, Actor a, int levels)
     {
         FallDamage(g, a, levels * 4 - 2);

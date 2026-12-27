@@ -18,13 +18,13 @@ public partial class Tile
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public Terrain Terrain;
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int Height;
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public int Depth;
-    public bool Aquatic => Depth > 0 && Terrain is Terrain.Sea or Terrain.Water;
+    public bool Aquatic => Depth > 0 && Surface.WaterColumn;
     public int SiteId; // 0 = wilderness
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public Facility Facility;
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool Seen;
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool Up, Down;
-    public bool Open => Terrain is Terrain.Chasm or Terrain.Cliff;
-    public bool Walkable => !Open && Terrain is not (Terrain.Wall or Terrain.Rock or Terrain.Fall);
+    public bool Open => Surface.Open;
+    public bool Walkable => Surface.Walkable && (Pillar == null || SurfaceData.Pillar.Walkable);
 }
 public partial class Site
 {

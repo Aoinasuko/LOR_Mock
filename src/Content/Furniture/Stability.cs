@@ -20,7 +20,7 @@ internal static partial class Stability
         if (!g.Inside(x, y)) return true;
         if (z > 0 && !g.Inside(x, y, z)) return false; // sky, not the fallback rock
         var t = g.At(x, y, z);
-        return t.Terrain is Terrain.Rock or Terrain.Wall || t.Pillar != null || t.StairAbove != null ||
+        return t.Surface.Bearing || t.Pillar != null && SurfaceData.Pillar.Bearing || t.StairAbove != null ||
             Construction.At(g, x, y, z)?.Plan.Bearing == true;
     }
 

@@ -27,7 +27,7 @@ internal static partial class ModHooks
     static readonly List<PackContext> contexts = [];
     static readonly List<GameMod> mods = [];
     static readonly HashSet<object> disabled = new(ReferenceEqualityComparer.Instance);
-    internal static bool Active => mods.Count != 0;
+    internal static bool Active => mods.Count != 0 || ComponentSystem.Active;
     internal static bool Enabled(object behavior) => !disabled.Contains(behavior);
 
     static void Register(Type type)
@@ -43,8 +43,10 @@ internal static partial class ModHooks
         disabled.Clear();
         foreach (var old in contexts) old.Unload();
         contexts.Clear();
+        Register(typeof(KeepFresh));
         Register(typeof(Item_Torch));
         Register(typeof(Item_Hoe));
+        Register(typeof(Structure_Mountain));
         Register(typeof(Faith_Strife));
         Register(typeof(Faith_Magic));
         Register(typeof(Faith_Skill));
@@ -113,7 +115,13 @@ internal static partial class ModHooks
             var source = e.Annotation<Source>();
             // Built-in handlers query the simulation tables by their domain key.
             // A DLL receives the canonical ID and the resolved XML it belongs to.
-            if (type.Assembly == typeof(DefinitionBehavior).Assembly)
+            if (instance is GameComponent component && source != null)
+            {
+                component.ComponentID = DefinitionCatalog.Value(source.Definition,"ID");
+                component.Id = e.Required("id");
+                component.Configure(new XElement(source.Definition));
+            }
+            else if (type.Assembly == typeof(DefinitionBehavior).Assembly)
             {
                 instance.Id = e.Attribute("id")?.Value ?? source?.Definition.Element("ID")?.Value.Trim()
                     ?? throw e.Error(Loc.Text("Runtime.ModHooks.Bind.02"));
@@ -121,8 +129,9 @@ internal static partial class ModHooks
             }
             else if (source != null)
             {
-                instance.Id = DefinitionCatalog.Value(source.Definition, "ID");
-                instance.Configure(new XElement(source.Definition));
+                var definition = DomainRows.Definition(source.Definition);
+                instance.Id = DefinitionCatalog.Value(definition, "ID");
+                instance.Configure(new XElement(definition));
             }
             else
                 throw e.Error(Loc.T("Runtime.ModHooks.Bind.03", name));
@@ -160,9 +169,21 @@ internal static partial class ModHooks
     public static void HeroStarted(Game g) => Notify(g, static (m, world) => m.OnHeroStarted(world));
     public static void Saving(Game g) => Notify(g, static (m, world) => m.OnSaving(world));
     public static void Loaded(Game g) => Notify(g, static (m, world) => m.OnLoaded(world));
-    public static void Start(Game g) => Notify(g, static (m, world) => m.OnTurnStarted(world));
-    public static void End(Game g) => Notify(g, static (m, world) => m.OnTurnEnded(world));
-    public static void Day(Game g) => Notify(g, static (m, world) => m.OnDayStarted(world));
+    public static void Start(Game g)
+    {
+        if (ComponentSystem.Has(ComponentEvent.TurnStarted)) ComponentSystem.Fire(new(g, ComponentEvent.TurnStarted));
+        Notify(g, static (m, world) => m.OnTurnStarted(world));
+    }
+    public static void End(Game g)
+    {
+        if (ComponentSystem.Has(ComponentEvent.TurnEnded)) ComponentSystem.Fire(new(g, ComponentEvent.TurnEnded));
+        Notify(g, static (m, world) => m.OnTurnEnded(world));
+    }
+    public static void Day(Game g)
+    {
+        if (ComponentSystem.Has(ComponentEvent.DayStarted)) ComponentSystem.Fire(new(g, ComponentEvent.DayStarted));
+        Notify(g, static (m, world) => m.OnDayStarted(world));
+    }
 
     public static void Damage(Game g, Actor? attacker, Actor target, int index, ref int damage)
     {
@@ -170,6 +191,8 @@ internal static partial class ModHooks
         g.InDamageHook = true;
         try
         {
+            if (ComponentSystem.Has(ComponentEvent.Damage))
+                damage = ComponentSystem.Fire(new(g,ComponentEvent.Damage,target,attacker,Part:index),damage);
             foreach (var mod in mods)
             {
                 if (!Enabled(mod)) continue;
@@ -181,11 +204,17 @@ internal static partial class ModHooks
         finally { g.InDamageHook = false; }
     }
 
-    public static void Death(Game g, Actor? killer, Actor target) =>
+    public static void Death(Game g, Actor? killer, Actor target)
+    {
+        if(ComponentSystem.Has(ComponentEvent.Death)) ComponentSystem.Fire(new(g,ComponentEvent.Death,target,killer));
         Notify(g, (m, world) => m.OnDeath(world, killer, target));
+    }
 
-    public static void Used(Game g, Actor user, Item item) =>
+    public static void Used(Game g, Actor user, Item item)
+    {
+        if(ComponentSystem.Has(ComponentEvent.ItemUsed)) ComponentSystem.Fire(new(g,ComponentEvent.ItemUsed,user,user,item));
         Notify(g, (m, world) => m.OnItemUsed(world, user, item));
+    }
 
     public static bool Use(Game g, Actor user, Item item, Item_Usable handler, Actor? foe = null)
     {
@@ -201,6 +230,8 @@ internal static partial class ModHooks
 
     public static void Effect(Game g, Actor? source, Actor target, Essence effect, ref int power)
     {
+        if(ComponentSystem.Has(ComponentEvent.Effect))
+            power = ComponentSystem.Fire(new(g,ComponentEvent.Effect,target,source,EffectID:SharedEffects.Key(effect)),power);
         foreach (var mod in mods)
         {
             if (!Enabled(mod)) continue;
@@ -212,6 +243,8 @@ internal static partial class ModHooks
 
     public static void Equipment(Game g, Actor wearer, Item item, WearSlot slot, bool equipped)
     {
+        var when = equipped ? ComponentEvent.Equipped : ComponentEvent.Unequipped;
+        if(ComponentSystem.Has(when)) ComponentSystem.Fire(new(g,when,wearer,wearer,item,Slot:slot));
         if (ItemDefinitions.Behavior(item) is not { } behavior || !Enabled(behavior)) return;
         try
         {

@@ -61,19 +61,23 @@ public abstract class Effect_Behavior : DefinitionBehavior
 public static partial class ModApi
 {
     public const int Version = 2;
+    public static string ItemKey(string id) => DomainRows.Key("Supply",id);
     public static IEnumerable<string> Items => ItemDefinitions.All.Keys;
     public static IEnumerable<string> Traits => Resanagia.Traits.All.Select(p => p.Id);
     public static IEnumerable<string> Effects => SharedEffects.All.Select(SharedEffects.Key);
     public static bool AllowsEffect(string id, EffectSource source) => source != 0 &&
         SharedEffects.TryResolve(id, out var effect) && SharedEffects.Allows(effect, source);
 
-    public static string ItemName(string id) => ItemDefinitions.All[id].Name;
+    public static string ItemName(string id) => ItemCategories.Name(id);
     public static string TraitName(string id) => Resanagia.Traits.Of(id).Name;
     public static bool IsFatalEffect(string id) => SharedEffects.Of(Effect(id)).Fatal;
     public static string EffectName(string id) => Flora.Label(Effect(id));
 
     public static Item CreateItem(Game game, string id, string? materialId = null)
     {
+        if (ItemCategories.TryIngredient(id, out var ingredient)) return Cooking.Create(game, ingredient);
+        id = ItemKey(id);
+        if (materialId != null) materialId = DomainRows.Key("Material",materialId);
         var def = ItemDefinitions.All[id];
         if (materialId == null && (def.Materials.Length == 1 || def.Kind == Kind.Wand))
             return ItemDefinitions.Supply(game, id);

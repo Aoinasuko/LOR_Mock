@@ -24,8 +24,7 @@ public static partial class Sim
         g.Fires.Count != 0 && g.Fires.ContainsKey(Game.Index(x, y, z));
 
     static bool Vegetation(Game g, Tile tile, int x, int y, int z) =>
-        tile.Terrain is Terrain.Tree or Terrain.Grass or Terrain.Berry ||
-        tile.Terrain == Terrain.Ground && Farming.At(g, x, y, z) != null;
+        tile.Surface.Vegetation || tile.Surface.Soil && Farming.At(g, x, y, z) != null;
 
     static bool Tinder(Item i) => i.Rarity != Rarity.Unique && MaterialDefinitions.Of(i)?.Burns == true;
     internal static bool Fuel(Game g, int x, int y, int z, HashSet<long>? loose = null)
@@ -63,7 +62,7 @@ public static partial class Sim
         Tile t = g.At(x, y, z);
         if (Vegetation(g, t, x, y, z))
         {
-            bool plant = t.Terrain is Terrain.Tree or Terrain.Berry || Farming.At(g, x, y, z) != null;
+            bool plant = t.Surface.Layer == TerrainLayer.Object || Farming.At(g, x, y, z) != null;
             if (z == 0) t = g.Pin(x, y);
             t.Terrain = plant ? Terrain.BurntPlant : Terrain.BurntGround;
             t.VillageCrop = null;

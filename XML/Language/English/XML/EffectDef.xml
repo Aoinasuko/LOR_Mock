@@ -1,248 +1,248 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="ShatterGear" itemName="Sundering" />
-  <Def id="InstantHeal" itemName="Full Healing" />
-  <Def id="InstantDeath" itemName="Instant Death" />
-  <Def id="DeathClock" itemName="Doom" />
-  <Def id="EraseSpecies" itemName="Eradication" />
-  <Def id="BreakCurse" name="Remove Curse" itemName="Curse Removal" description="Lift curses from equipped items and possessions, including items inside containers." />
-  <Def id="Purify" name="Purification" itemName="Purification" description="Cleanse doom, miasma, wasting, fever and suppressed regeneration." />
-  <Def id="Staunch" itemName="Clotting" />
-  <Def id="PurgeStone" itemName="Stonebreaking" />
-  <Def id="DeepScar" itemName="Frozen Wounds" />
-  <Def id="LifeDrain" itemName="Life Drain" />
-  <Def id="ShareWounds" itemName="Shared Pain" />
-  <Def id="VitalSurge" itemName="Revival" />
-  <Def id="LastBreath" itemName="Last Chances" />
-  <Def id="ManaBurn" itemName="Mana Burn" />
-  <Def id="ManaSiphon" itemName="Mana Leakage" />
-  <Def id="BloodPrice" itemName="Blood Magic" />
-  <Def id="Dispel" itemName="Dispelling" />
-  <Def id="ToxicBloom" itemName="Venom Release" />
-  <Def id="Petrify" itemName="Petrification" />
-  <Def id="Vertigo" itemName="Grounding" />
-  <Def id="Lacerate" itemName="Laceration" />
-  <Def id="Knockout" itemName="Concussion" />
-  <Def id="SnuffLight" itemName="Light Drain" />
-  <Def id="Disarm" itemName="Disarming" />
-  <Def id="MendGear" itemName="Balance" />
-  <Def id="InvertAffix" itemName="Curse Reversal" />
-  <Def id="StripRune" itemName="Rune Removal" />
-  <Def id="Appraise" itemName="Appraisal" />
-  <Def id="BlankPage" itemName="Erasure" />
-  <Def id="Dilute" itemName="Dilution" />
-  <Def id="SealBag" itemName="Waterproofing" />
-  <Def id="ScatterPack" itemName="Spillage" />
-  <Def id="RechargeWand" itemName="Wand Resonance" />
-  <Def id="DrainWand" itemName="Wand Discharge" />
-  <Def id="Fletching" itemName="Fletching" />
-  <Def id="SpoilFood" itemName="Rot" />
-  <Def id="HoneBlade" itemName="Honing" />
-  <Def id="TemperArmor" itemName="Greater Warding" />
-  <Def id="Salvage" itemName="Salvage" />
-  <Def id="NullPoison" itemName="Venom Eating" />
-  <Def id="Awaken" itemName="Awakening" />
-  <Def id="Wither" itemName="Wasting" />
-  <Def id="Fever" itemName="Fever" />
-  <Def id="StillBlood" itemName="Stasis" />
-  <Def id="TrainTalent" itemName="Training" />
-  <Def id="Amnesia" itemName="Amnesia" />
-  <Def id="Growth" itemName="Growth" />
-  <Def id="ManaShield" itemName="Mana Shields" />
-  <Def id="Mana" itemName="Mana" />
-  <Def id="Ward" itemName="Warding" />
-  <Def id="Food" itemName="Nourishment" />
-  <Def id="Fire" itemName="Fire" />
-  <Def id="Frost" itemName="Frost" />
-  <Def id="Shock" itemName="Lightning" />
-  <Def id="Mutation" itemName="Mutation" />
-  <Def id="Ignite" itemName="Burning" />
-  <Def id="Blast" itemName="Blasting" />
-  <Def id="Drowsy" itemName="Drowsiness" />
-  <Def id="Air" itemName="Breath" />
-  <Def id="Repair" itemName="Repair" />
-  <Def id="Map" itemName="Ruin Finding" />
-  <Def id="Rescue" itemName="Aid" />
-  <Def id="Shelter" name="Drying" itemName="Drying" />
-  <Def id="Scorch" itemName="Scorching" />
-  <Def id="BurnPaper" itemName="Book Burning" />
-  <Def id="Acid" itemName="Corrosion" />
-  <Def id="Choke" itemName="Choking" />
-  <Def id="Soak" itemName="Drenching" />
-  <Def id="Taint" itemName="Taint" />
-  <Def id="Frostbite" itemName="Frostbite" />
-  <Def id="Conduct" itemName="Conduction" />
-  <Def id="Shatter" itemName="Gem Breaking" />
-  <Def id="Stun" itemName="Electrocution" />
-  <Def id="SlowPoison" itemName="Slow Poison" />
-  <Def id="Dizzy" itemName="Dazing" />
-  <Def id="HolyBurn" itemName="Holy Fire" />
-  <Def id="Cut" itemName="Wounding" />
-  <Def id="Drain" itemName="Mana Drain" />
-  <Def id="Quake" itemName="Tremors" />
-  <Def id="Vampire" itemName="Blood Drinking" />
-  <Def id="SoulBurn" name="SoulBurn" itemName="SoulBurn" description="Damages the struck body part regardless of resistance" />
-  <Def id="Douse" itemName="Quenching" />
-  <Def id="Pillar" itemName="Fire Pillars" />
-  <Def id="Spill" itemName="Pools" />
-  <Def id="Nova" itemName="Arcing" />
-  <Def id="Briar" itemName="Thorns" />
-  <Def id="Rime" itemName="Rime" />
-  <Def id="Mine" itemName="Lightning Traps" />
-  <Def id="Spring" itemName="Healing Springs" />
-  <Def id="Refuge" itemName="Barriers" />
-  <Def id="Glitter" itemName="Stardust" />
-  <Def id="Teleport" name="Teleport" itemName="Teleportation" description="Teleport to an unoccupied tile on this floor. Power increases the maximum distance." />
-  <Def id="Blink" itemName="Blinking" />
-  <Def id="Exchange" itemName="Swapping" />
-  <Def id="Shove" itemName="Repulsion" />
-  <Def id="Reel" itemName="Pulling" />
-  <Def id="Vortex" itemName="Vortices" />
-  <Def id="Scatter" itemName="Scattering" />
-  <Def id="Rally" itemName="Rallying" />
-  <Def id="Escape" itemName="Escape" />
-  <Def id="StairCall" itemName="Stair Travel" />
-  <Def id="Ambush" itemName="Ambush" />
-  <Def id="Chain" itemName="Chain Lightning" />
-  <Def id="Cinder" itemName="Spreading Fire" />
-  <Def id="Steam" itemName="Steam" />
-  <Def id="Thunder" itemName="Thunder" />
-  <Def id="Solar" itemName="Sunlight" />
-  <Def id="Lunar" itemName="Moonlight" />
-  <Def id="Avalanche" itemName="Rockfall" />
-  <Def id="Caltrops" itemName="Caltrops" />
-  <Def id="Aftershock" itemName="Aftershocks" />
-  <Def id="Lure" itemName="Beacon Fires" />
-  <Def id="Ripen" itemName="Plenty" />
-  <Def id="Blight" itemName="Blight" />
-  <Def id="SeedRain" itemName="Sowing" />
-  <Def id="WildGift" itemName="Foraging" />
-  <Def id="Thaw" itemName="Thawing" />
-  <Def id="StillAir" itemName="Clear Skies" />
-  <Def id="WashAway" itemName="Cleansing" />
-  <Def id="Feast" itemName="Feasting" />
-  <Def id="Famine" itemName="Famine" />
-  <Def id="FloodLungs" itemName="Drowning" />
-  <Def id="Foresight" itemName="Revelation" />
-  <Def id="DispelTraps" itemName="Trap Removal" />
-  <Def id="Alarm" itemName="Alarm" />
-  <Def id="Silence" itemName="Silence" />
-  <Def id="Confuse" itemName="Confusion" />
-  <Def id="Veil" itemName="Darkness" />
-  <Def id="Echo" itemName="Echoes" />
-  <Def id="MirrorPool" itemName="Reflection" />
-  <Def id="Offering" itemName="Offerings" />
-  <Def id="Infrared" itemName="Heat Vision" />
-  <Def id="Telepathy" itemName="Telepathy" />
-  <Def id="Invisibility" itemName="Invisibility" />
-  <Def id="SensoryShock" itemName="Numbness" />
-  <Def id="Survey" itemName="Surveying" />
-  <Def id="Dowsing" itemName="Dowsing" />
-  <Def id="TreasureHunt" itemName="Treasure Seeking" />
-  <Def id="TrapSense" itemName="Chest Sight" />
-  <Def id="Heritage" itemName="Memories" />
-  <Def id="Trail" itemName="Guidance" />
-  <Def id="Anchor" itemName="Return" />
-  <Def id="Tripwire" itemName="Shadow Binding" />
-  <Def id="Snare" itemName="Quicksand" />
-  <Def id="FaminePact" itemName="Hunger" />
-  <Def id="Deadeye" itemName="Marksmanship" />
-  <Def id="EvasionDance" itemName="Evasion" />
-  <Def id="BorrowedTime" itemName="Pendulums" />
-  <Def id="ManaDebt" itemName="Mana Debt" />
-  <Def id="Sanctuary" itemName="Fasting" />
-  <Def id="Nightmare" itemName="Nightmares" />
-  <Def id="Reprieve" itemName="Reprieve" />
-  <Def id="BurningWill" itemName="Fortitude" />
-  <Def id="Crystallize" itemName="Crystallization" />
-  <Def id="Molt" itemName="Molting" />
-  <Def id="Panic" itemName="Panic" />
-  <Def id="TransmutePain" itemName="Pain Conversion" />
-  <Def id="MindOverBody" itemName="Phantom Limbs" />
-  <Def id="Catalysis" itemName="Catalysis" />
-  <Def id="Shiver" itemName="Chills" />
-  <Def id="Afterglow" itemName="Afterglow" />
-  <Def id="Execution" itemName="Execution" />
-  <Def id="Mercy" itemName="Mercy" />
-  <Def id="Shackle" itemName="Crushing" />
-  <Def id="MirrorStrike" itemName="Shield Breaking" />
-  <Def id="CoinShot" itemName="Coin Shot" />
-  <Def id="DreamFeast" itemName="Dream Eating" />
-  <Def id="NullStrike" itemName="Emptiness" />
-  <Def id="PackStrike" itemName="Isolation" />
-  <Def id="WallPin" itemName="Entrapment" />
-  <Def id="FrostShock" itemName="Flash Freezing" />
-  <Def id="Rescribe" itemName="Bookbinding" />
-  <Def id="SpellTrade" itemName="Spell Transfer" />
-  <Def id="Unbind" itemName="Unbinding" />
-  <Def id="Temper" itemName="Smelting" />
-  <Def id="Featherweight" itemName="Featherweight" />
-  <Def id="BrittleWand" itemName="Wand Cracking" />
-  <Def id="CollectTithe" itemName="Tithes" />
-  <Def id="DryRation" itemName="Drying" />
-  <Def id="Germinate" itemName="Sprouting" />
-  <Def id="Distill" itemName="Distillation" />
-  <Def id="TreasureTax" itemName="Alchemy" />
-  <Def id="Kindling" itemName="Kindling" />
-  <Def id="Fumigate" itemName="Weed Control" />
-  <Def id="Pollinate" itemName="Pollination" />
-  <Def id="Mildew" itemName="Mildew" />
-  <Def id="FallFruit" itemName="Fruit Renewal" />
-  <Def id="Prolong" itemName="Lingering" />
-  <Def id="Inversion" itemName="Trap Seizure" />
-  <Def id="Discharge" itemName="Early Release" />
-  <Def id="Deflection" itemName="Substitution" />
-  <Def id="RestoreParts" name="Regrowth" itemName="Regrowth" description="Restore all missing body parts. Power determines their starting health." />
-  <Def id="Enhance" itemName="Enhancement" />
-  <Def id="Charm" name="Charm" itemName="Charm" description="Tame an animal or monster. Townsfolk and unique creatures are immune. On yourself, lose control of your actions." />
-  <Def id="Hallucination" name="Hallucination" itemName="Hallucination" description="Creatures and plants appear in different guises. Others stagger at random." />
-  <Def id="Blind" name="Blindness" itemName="Blindness" description="Only your own tile is visible." />
-  <Def id="ShockMiasma" name="Lightning Miasma" itemName="Lightning Miasma" description="Deals lightning damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
-  <Def id="PoisonMiasma" name="Venomous Miasma" itemName="Venomous Miasma" description="Deals poison damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
-  <Def id="FireMiasma" name="Flame Miasma" itemName="Flame Miasma" description="Deals fire damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
-  <Def id="FrostMiasma" name="Frost Miasma" itemName="Frost Miasma" description="Deals frost damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
-  <Def id="Heal" name="Healing" itemName="Healing" description="Restore vitality and heal one body part." />
-  <Def id="Regen" name="Regeneration" itemName="Regeneration" description="Stop bleeding and accelerate recovery on one part." />
-  <Def id="AllHeal" name="Full Healing" itemName="Full Healing" description="Restore vitality and heal every part." />
-  <Def id="Damage" name="Injury" itemName="Injury" description="Injure the part struck." />
-  <Def id="Poison" name="Poison" itemName="Poison" description="Poison builds up in the body." />
-  <Def id="Sleep" name="Sleep" itemName="Sleep" description="Put living targets to sleep." />
-  <Def id="Paralysis" name="Paralysis" itemName="Paralysis" description="Prevent movement." />
-  <Def id="Stone" name="Petrification" itemName="Petrification" description="Halt bleeding but double incoming damage." />
-  <Def id="Antidote" name="Antidote" itemName="Antidote" description="Reduce accumulated poison." />
-  <Def id="Light" name="Light" itemName="Light" description="Illuminate the surroundings." />
-  <Def id="Shield" name="Protection" itemName="Protection" description="Raise defense." />
-  <Def id="Vulnerable" name="Vulnerability" itemName="Vulnerability" description="Lower defense." />
-  <Def id="ElementShield" name="Elemental Ward" itemName="Elemental Ward" description="Raise all resistances." />
-  <Def id="ElementScar" name="Elemental Scar" itemName="Elemental Scar" description="Lower all resistances." />
-  <Def id="Hero" name="Heroism" itemName="Heroism" description="Raise strength and endurance." />
-  <Def id="Frailty" name="Frailty" itemName="Frailty" description="Lower strength and endurance." />
-  <Def id="Lucid" name="Clarity" itemName="Clarity" description="Raise intellect and magic." />
-  <Def id="Dementia" name="Confusion" itemName="Confusion" description="Lower intellect and magic." />
-  <Def id="EagleEye" name="Eagle Eye" itemName="Eagle Eye" description="Raise dexterity and perception." />
-  <Def id="Numbness" name="Numbness" itemName="Numbness" description="Lower dexterity and perception." />
-  <Def id="Haste" name="Haste" itemName="Haste" description="Increase speed." />
-  <Def id="Slow" name="Slowness" itemName="Slowness" description="Reduce speed." />
-  <Def id="Pain" name="Pain" itemName="Pain" description="Intensify pain." />
-  <Def id="Relief" name="Pain Relief" itemName="Pain Relief" description="Ease pain." />
-  <Def id="Miasma" name="Miasma" itemName="Miasma" description="Damage a random part and infect those nearby." />
-  <Def id="DeathSentence" name="Doom" itemName="Doom" description="Kill after ten turns." />
-  <Def id="Death" name="Death" itemName="Death" description="Kill instantly." />
-  <Def id="HolyVeil" name="Holy Veil" itemName="Holy Veil" description="Block bodily curses." />
-  <Def id="ItemCurse" name="Curse" itemName="Curse" description="Bind an item and halve its combat power." />
-  <Def id="RemoveCurse" name="Purification" itemName="Purification" description="Lift bodily curses." />
-  <Def id="RemoveItemCurse" name="Unbinding" itemName="Unbinding" description="Lift a curse from equipment." />
-  <Def id="TurnUndead" name="Turn Undead" itemName="Turn Undead" description="Lay an undead target to rest." />
-  <Def id="ManaHeal" name="Mana Recovery" itemName="Mana Recovery" description="Restore MP." />
-  <Def id="ManaLost" name="Mana Drain" itemName="Mana Drain" description="Drain MP and inflict damage for any shortfall." />
-  <Def id="EquipBreak" name="Sundering" itemName="Sundering" description="Damage equipment and break weaker pieces." />
-  <Def id="Magnet" name="Magnetism" itemName="Magnetism" description="Pull items toward the caster." />
-  <Def id="HolyShield" name="Holy Aegis" itemName="Holy Aegis" description="Raise defense and resistances and halve incoming damage." />
-  <Def id="Reforge" name="Reforging" itemName="Reforging" description="Enhance equipment." />
-  <Def id="Charge" name="Charging" itemName="Charging" description="Repair equipment or recharge a wand." />
-  <Def id="Identify" name="Identification" itemName="Identification" description="Identify an item or a creature." />
-  <Def id="Sword" name="Blade" itemName="Blade" description="Cut through resistance and deal elemental damage." />
-  <Def id="ShutterHex" name="Hex Burst" itemName="Hex Burst" description="Release one sacred blast per bodily curse." />
-  <Def id="Shutter" name="Barrier" itemName="Barrier" description="Strike all adjacent creatures with magical force after each action." />
-  <Def id="Tick" name="Delay" itemName="Delay" description="The target casts a spell on itself after 5–10 turns." />
+  <Def id="ShatterGear" itemName="Sundering"/>
+  <Def id="InstantHeal" itemName="Full Healing"/>
+  <Def id="InstantDeath" itemName="Instant Death"/>
+  <Def id="DeathClock" itemName="Doom"/>
+  <Def id="EraseSpecies" itemName="Eradication"/>
+  <Def id="BreakCurse" name="Remove Curse" itemName="Curse Removal" description="Lift curses from equipped items and possessions, including items inside containers."/>
+  <Def id="Purify" name="Purification" itemName="Purification" description="Cleanse doom, miasma, wasting, fever and suppressed regeneration."/>
+  <Def id="Staunch" itemName="Clotting"/>
+  <Def id="PurgeStone" itemName="Stonebreaking"/>
+  <Def id="DeepScar" itemName="Frozen Wounds"/>
+  <Def id="LifeDrain" itemName="Life Drain"/>
+  <Def id="ShareWounds" itemName="Shared Pain"/>
+  <Def id="VitalSurge" itemName="Revival"/>
+  <Def id="LastBreath" itemName="Last Chances"/>
+  <Def id="ManaBurn" itemName="Mana Burn"/>
+  <Def id="ManaSiphon" itemName="Mana Leakage"/>
+  <Def id="BloodPrice" itemName="Blood Magic"/>
+  <Def id="Dispel" itemName="Dispelling"/>
+  <Def id="ToxicBloom" itemName="Venom Release"/>
+  <Def id="Petrify" itemName="Petrification"/>
+  <Def id="Vertigo" itemName="Grounding"/>
+  <Def id="Lacerate" itemName="Laceration"/>
+  <Def id="Knockout" itemName="Concussion"/>
+  <Def id="SnuffLight" itemName="Light Drain"/>
+  <Def id="Disarm" itemName="Disarming"/>
+  <Def id="MendGear" itemName="Balance"/>
+  <Def id="InvertAffix" itemName="Curse Reversal"/>
+  <Def id="StripRune" itemName="Rune Removal"/>
+  <Def id="Appraise" itemName="Appraisal"/>
+  <Def id="BlankPage" itemName="Erasure"/>
+  <Def id="Dilute" itemName="Dilution"/>
+  <Def id="SealBag" itemName="Waterproofing"/>
+  <Def id="ScatterPack" itemName="Spillage"/>
+  <Def id="RechargeWand" itemName="Wand Resonance"/>
+  <Def id="DrainWand" itemName="Wand Discharge"/>
+  <Def id="Fletching" itemName="Fletching"/>
+  <Def id="SpoilFood" itemName="Rot"/>
+  <Def id="HoneBlade" itemName="Honing"/>
+  <Def id="TemperArmor" itemName="Greater Warding"/>
+  <Def id="Salvage" itemName="Salvage"/>
+  <Def id="NullPoison" itemName="Venom Eating"/>
+  <Def id="Awaken" itemName="Awakening"/>
+  <Def id="Wither" itemName="Wasting"/>
+  <Def id="Fever" itemName="Fever"/>
+  <Def id="StillBlood" itemName="Stasis"/>
+  <Def id="TrainTalent" itemName="Training"/>
+  <Def id="Amnesia" itemName="Amnesia"/>
+  <Def id="Growth" itemName="Growth"/>
+  <Def id="ManaShield" itemName="Mana Shields"/>
+  <Def id="Mana" itemName="Mana"/>
+  <Def id="Ward" itemName="Warding"/>
+  <Def id="Food" itemName="Nourishment"/>
+  <Def id="Fire" itemName="Fire"/>
+  <Def id="Frost" itemName="Frost"/>
+  <Def id="Shock" itemName="Lightning"/>
+  <Def id="Mutation" itemName="Mutation"/>
+  <Def id="Ignite" itemName="Burning"/>
+  <Def id="Blast" itemName="Blasting"/>
+  <Def id="Drowsy" itemName="Drowsiness"/>
+  <Def id="Air" itemName="Breath"/>
+  <Def id="Repair" itemName="Repair"/>
+  <Def id="Map" itemName="Ruin Finding"/>
+  <Def id="Rescue" itemName="Aid"/>
+  <Def id="Shelter" name="Drying" itemName="Drying"/>
+  <Def id="Scorch" itemName="Scorching"/>
+  <Def id="BurnPaper" itemName="Book Burning"/>
+  <Def id="Acid" itemName="Corrosion"/>
+  <Def id="Choke" itemName="Choking"/>
+  <Def id="Soak" itemName="Drenching"/>
+  <Def id="Taint" itemName="Taint"/>
+  <Def id="Frostbite" itemName="Frostbite"/>
+  <Def id="Conduct" itemName="Conduction"/>
+  <Def id="Shatter" itemName="Gem Breaking"/>
+  <Def id="Stun" itemName="Electrocution"/>
+  <Def id="SlowPoison" itemName="Slow Poison"/>
+  <Def id="Dizzy" itemName="Dazing"/>
+  <Def id="HolyBurn" itemName="Holy Fire"/>
+  <Def id="Cut" itemName="Wounding"/>
+  <Def id="Drain" itemName="Mana Drain"/>
+  <Def id="Quake" itemName="Tremors"/>
+  <Def id="Vampire" itemName="Blood Drinking"/>
+  <Def id="SoulBurn" name="SoulBurn" itemName="SoulBurn" description="Damages the struck body part regardless of resistance"/>
+  <Def id="Douse" itemName="Quenching"/>
+  <Def id="Pillar" itemName="Fire Pillars"/>
+  <Def id="Spill" itemName="Pools"/>
+  <Def id="Nova" itemName="Arcing"/>
+  <Def id="Briar" itemName="Thorns"/>
+  <Def id="Rime" itemName="Rime"/>
+  <Def id="Mine" itemName="Lightning Traps"/>
+  <Def id="Spring" itemName="Healing Springs"/>
+  <Def id="Refuge" itemName="Barriers"/>
+  <Def id="Glitter" itemName="Stardust"/>
+  <Def id="Teleport" name="Teleport" itemName="Teleportation" description="Teleport to an unoccupied tile on this floor. Power increases the maximum distance."/>
+  <Def id="Blink" itemName="Blinking"/>
+  <Def id="Exchange" itemName="Swapping"/>
+  <Def id="Shove" itemName="Repulsion"/>
+  <Def id="Reel" itemName="Pulling"/>
+  <Def id="Vortex" itemName="Vortices"/>
+  <Def id="Scatter" itemName="Scattering"/>
+  <Def id="Rally" itemName="Rallying"/>
+  <Def id="Escape" itemName="Escape"/>
+  <Def id="StairCall" itemName="Stair Travel"/>
+  <Def id="Ambush" itemName="Ambush"/>
+  <Def id="Chain" itemName="Chain Lightning"/>
+  <Def id="Cinder" itemName="Spreading Fire"/>
+  <Def id="Steam" itemName="Steam"/>
+  <Def id="Thunder" itemName="Thunder"/>
+  <Def id="Solar" itemName="Sunlight"/>
+  <Def id="Lunar" itemName="Moonlight"/>
+  <Def id="Avalanche" itemName="Rockfall"/>
+  <Def id="Caltrops" itemName="Caltrops"/>
+  <Def id="Aftershock" itemName="Aftershocks"/>
+  <Def id="Lure" itemName="Beacon Fires"/>
+  <Def id="Ripen" itemName="Plenty"/>
+  <Def id="Blight" itemName="Blight"/>
+  <Def id="SeedRain" itemName="Sowing"/>
+  <Def id="WildGift" itemName="Foraging"/>
+  <Def id="Thaw" itemName="Thawing"/>
+  <Def id="StillAir" itemName="Clear Skies"/>
+  <Def id="WashAway" itemName="Cleansing"/>
+  <Def id="Feast" itemName="Feasting"/>
+  <Def id="Famine" itemName="Famine"/>
+  <Def id="FloodLungs" itemName="Drowning"/>
+  <Def id="Foresight" itemName="Revelation"/>
+  <Def id="DispelTraps" itemName="Trap Removal"/>
+  <Def id="Alarm" itemName="Alarm"/>
+  <Def id="Silence" itemName="Silence"/>
+  <Def id="Confuse" itemName="Confusion"/>
+  <Def id="Veil" itemName="Darkness"/>
+  <Def id="Echo" itemName="Echoes"/>
+  <Def id="MirrorPool" itemName="Reflection"/>
+  <Def id="Offering" itemName="Offerings"/>
+  <Def id="Infrared" itemName="Heat Vision"/>
+  <Def id="Telepathy" itemName="Telepathy"/>
+  <Def id="Invisibility" itemName="Invisibility"/>
+  <Def id="SensoryShock" itemName="Numbness"/>
+  <Def id="Survey" itemName="Surveying"/>
+  <Def id="Dowsing" itemName="Dowsing"/>
+  <Def id="TreasureHunt" itemName="Treasure Seeking"/>
+  <Def id="TrapSense" itemName="Chest Sight"/>
+  <Def id="Heritage" itemName="Memories"/>
+  <Def id="Trail" itemName="Guidance"/>
+  <Def id="Anchor" itemName="Return"/>
+  <Def id="Tripwire" itemName="Shadow Binding"/>
+  <Def id="Snare" itemName="Quicksand"/>
+  <Def id="FaminePact" itemName="Hunger"/>
+  <Def id="Deadeye" itemName="Marksmanship"/>
+  <Def id="EvasionDance" itemName="Evasion"/>
+  <Def id="BorrowedTime" itemName="Pendulums"/>
+  <Def id="ManaDebt" itemName="Mana Debt"/>
+  <Def id="Sanctuary" itemName="Fasting"/>
+  <Def id="Nightmare" itemName="Nightmares"/>
+  <Def id="Reprieve" itemName="Reprieve"/>
+  <Def id="BurningWill" itemName="Fortitude"/>
+  <Def id="Crystallize" itemName="Crystallization"/>
+  <Def id="Molt" itemName="Molting"/>
+  <Def id="Panic" itemName="Panic"/>
+  <Def id="TransmutePain" itemName="Pain Conversion"/>
+  <Def id="MindOverBody" itemName="Phantom Limbs"/>
+  <Def id="Catalysis" itemName="Catalysis"/>
+  <Def id="Shiver" itemName="Chills"/>
+  <Def id="Afterglow" itemName="Afterglow"/>
+  <Def id="Execution" itemName="Execution"/>
+  <Def id="Mercy" itemName="Mercy"/>
+  <Def id="Shackle" itemName="Crushing"/>
+  <Def id="MirrorStrike" itemName="Shield Breaking"/>
+  <Def id="CoinShot" itemName="Coin Shot"/>
+  <Def id="DreamFeast" itemName="Dream Eating"/>
+  <Def id="NullStrike" itemName="Emptiness"/>
+  <Def id="PackStrike" itemName="Isolation"/>
+  <Def id="WallPin" itemName="Entrapment"/>
+  <Def id="FrostShock" itemName="Flash Freezing"/>
+  <Def id="Rescribe" itemName="Bookbinding"/>
+  <Def id="SpellTrade" itemName="Spell Transfer"/>
+  <Def id="Unbind" itemName="Unbinding"/>
+  <Def id="Temper" itemName="Smelting"/>
+  <Def id="Featherweight" itemName="Featherweight"/>
+  <Def id="BrittleWand" itemName="Wand Cracking"/>
+  <Def id="CollectTithe" itemName="Tithes"/>
+  <Def id="DryRation" itemName="Drying"/>
+  <Def id="Germinate" itemName="Sprouting"/>
+  <Def id="Distill" itemName="Distillation"/>
+  <Def id="TreasureTax" itemName="Alchemy"/>
+  <Def id="Kindling" itemName="Kindling"/>
+  <Def id="Fumigate" itemName="Weed Control"/>
+  <Def id="Pollinate" itemName="Pollination"/>
+  <Def id="Mildew" itemName="Mildew"/>
+  <Def id="FallFruit" itemName="Fruit Renewal"/>
+  <Def id="Prolong" itemName="Lingering"/>
+  <Def id="Inversion" itemName="Trap Seizure"/>
+  <Def id="Discharge" itemName="Early Release"/>
+  <Def id="Deflection" itemName="Substitution"/>
+  <Def id="RestoreParts" name="Regrowth" itemName="Regrowth" description="Restore all missing body parts. Power determines their starting health."/>
+  <Def id="Enhance" itemName="Enhancement"/>
+  <Def id="Charm" name="Charm" itemName="Charm" description="Tame an animal or monster. Townsfolk and unique creatures are immune. On yourself, lose control of your actions."/>
+  <Def id="Hallucination" name="Hallucination" itemName="Hallucination" description="Creatures and plants appear in different guises. Others stagger at random."/>
+  <Def id="Blind" name="Blindness" itemName="Blindness" description="Only your own tile is visible."/>
+  <Def id="ShockMiasma" name="Lightning Miasma" itemName="Lightning Miasma" description="Deals lightning damage each turn and spreads to allies within two tiles. Purification lifts the curse."/>
+  <Def id="PoisonMiasma" name="Venomous Miasma" itemName="Venomous Miasma" description="Deals poison damage each turn and spreads to allies within two tiles. Purification lifts the curse."/>
+  <Def id="FireMiasma" name="Flame Miasma" itemName="Flame Miasma" description="Deals fire damage each turn and spreads to allies within two tiles. Purification lifts the curse."/>
+  <Def id="FrostMiasma" name="Frost Miasma" itemName="Frost Miasma" description="Deals frost damage each turn and spreads to allies within two tiles. Purification lifts the curse."/>
+  <Def id="Heal" name="Healing" itemName="Healing" description="Restore vitality and heal one body part."/>
+  <Def id="Regen" name="Regeneration" itemName="Regeneration" description="Stop bleeding and accelerate recovery on one part."/>
+  <Def id="AllHeal" name="Full Healing" itemName="Full Healing" description="Restore vitality and heal every part."/>
+  <Def id="Damage" name="Injury" itemName="Injury" description="Injure the part struck."/>
+  <Def id="Poison" name="Poison" itemName="Poison" description="Poison builds up in the body."/>
+  <Def id="Sleep" name="Sleep" itemName="Sleep" description="Put living targets to sleep."/>
+  <Def id="Paralysis" name="Paralysis" itemName="Paralysis" description="Prevent movement."/>
+  <Def id="Stone" name="Petrification" itemName="Petrification" description="Halt bleeding but double incoming damage."/>
+  <Def id="Antidote" name="Antidote" itemName="Antidote" description="Reduce accumulated poison."/>
+  <Def id="Light" name="Light" itemName="Light" description="Illuminate the surroundings."/>
+  <Def id="Shield" name="Protection" itemName="Protection" description="Raise defense."/>
+  <Def id="Vulnerable" name="Vulnerability" itemName="Vulnerability" description="Lower defense."/>
+  <Def id="ElementShield" name="Elemental Ward" itemName="Elemental Ward" description="Raise all resistances."/>
+  <Def id="ElementScar" name="Elemental Scar" itemName="Elemental Scar" description="Lower all resistances."/>
+  <Def id="Hero" name="Heroism" itemName="Heroism" description="Raise strength and endurance."/>
+  <Def id="Frailty" name="Frailty" itemName="Frailty" description="Lower strength and endurance."/>
+  <Def id="Lucid" name="Clarity" itemName="Clarity" description="Raise intellect and magic."/>
+  <Def id="Dementia" name="Confusion" itemName="Confusion" description="Lower intellect and magic."/>
+  <Def id="EagleEye" name="Eagle Eye" itemName="Eagle Eye" description="Raise dexterity and perception."/>
+  <Def id="Numbness" name="Numbness" itemName="Numbness" description="Lower dexterity and perception."/>
+  <Def id="Haste" name="Haste" itemName="Haste" description="Increase speed."/>
+  <Def id="Slow" name="Slowness" itemName="Slowness" description="Reduce speed."/>
+  <Def id="Pain" name="Pain" itemName="Pain" description="Intensify pain."/>
+  <Def id="Relief" name="Pain Relief" itemName="Pain Relief" description="Ease pain."/>
+  <Def id="Miasma" name="Miasma" itemName="Miasma" description="Damage a random part and infect those nearby."/>
+  <Def id="DeathSentence" name="Doom" itemName="Doom" description="Kill after ten turns."/>
+  <Def id="Death" name="Death" itemName="Death" description="Kill instantly."/>
+  <Def id="HolyVeil" name="Holy Veil" itemName="Holy Veil" description="Block bodily curses."/>
+  <Def id="ItemCurse" name="Curse" itemName="Curse" description="Bind an item and halve its combat power."/>
+  <Def id="RemoveCurse" name="Purification" itemName="Purification" description="Lift bodily curses."/>
+  <Def id="RemoveItemCurse" name="Unbinding" itemName="Unbinding" description="Lift a curse from equipment."/>
+  <Def id="TurnUndead" name="Turn Undead" itemName="Turn Undead" description="Lay an undead target to rest."/>
+  <Def id="ManaHeal" name="Mana Recovery" itemName="Mana Recovery" description="Restore MP."/>
+  <Def id="ManaLost" name="Mana Drain" itemName="Mana Drain" description="Drain MP and inflict damage for any shortfall."/>
+  <Def id="EquipBreak" name="Sundering" itemName="Sundering" description="Damage equipment and break weaker pieces."/>
+  <Def id="Magnet" name="Magnetism" itemName="Magnetism" description="Pull items toward the caster."/>
+  <Def id="HolyShield" name="Holy Aegis" itemName="Holy Aegis" description="Raise defense and resistances and halve incoming damage."/>
+  <Def id="Reforge" name="Reforging" itemName="Reforging" description="Enhance equipment."/>
+  <Def id="Charge" name="Charging" itemName="Charging" description="Repair equipment or recharge a wand."/>
+  <Def id="Identify" name="Identification" itemName="Identification" description="Identify an item or a creature."/>
+  <Def id="Sword" name="Blade" itemName="Blade" description="Cut through resistance and deal elemental damage."/>
+  <Def id="ShutterHex" name="Hex Burst" itemName="Hex Burst" description="Release one sacred blast per bodily curse."/>
+  <Def id="Shutter" name="Barrier" itemName="Barrier" description="Strike all adjacent creatures with magical force after each action."/>
+  <Def id="Tick" name="Delay" itemName="Delay" description="The target casts a spell on itself after 5–10 turns."/>
 </Language>

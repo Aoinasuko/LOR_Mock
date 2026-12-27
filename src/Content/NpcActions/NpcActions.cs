@@ -19,6 +19,7 @@ internal static class NpcActions
     internal static void Load(XElement root)
     {
         root.Only();
+        Sim.LoadNpcAI();
         rules.Clear();
         HashSet<string> ids = [];
         foreach (var e in root.Elements())

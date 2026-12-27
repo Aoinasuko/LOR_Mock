@@ -42,7 +42,7 @@ internal static partial class Farming
 
     internal static void VillageField(Game g, Site site, int x, int y, int width, int height)
     {
-        var crops = g.Plants.Where(p => p.Fixed && p.Type == "Crop" && p.Touch == 0 && !p.Airborne &&
+        var crops = g.Plants.Where(p => p.Fixed && p.IsCrop && p.Touch == 0 && !p.Airborne &&
             p.Effect is Essence.Food or Essence.Ward or Essence.Heal or Essence.Antidote or Essence.Mana or Essence.Light).ToArray();
         if (crops.Length == 0) return;
         var biome = g.At(site.X, site.Y).Biome;

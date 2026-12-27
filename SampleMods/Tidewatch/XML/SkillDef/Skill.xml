@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <SkillDef>
+    <ID>TideWatch</ID>
     <Kind>Action</Kind>
-    <ID>tideWatch</ID>
     <Label>潮読み</Label>
     <Points>2</Points>
     <Step>1</Step>

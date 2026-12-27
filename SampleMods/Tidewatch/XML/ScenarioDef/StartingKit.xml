@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef>
+    <ID>TidewatchPupil</ID>
+    <Components>
+      <li>
+        <ID>StartingKit</ID>
+        <Class>StartingKit</Class>
+        <Scenario>Tidewatch</Scenario>
+        <Priority>20</Priority>
+        <Home>Village</Home>
+        <Gold>24</Gold>
+        <Handler>Tidewatch.Pupil</Handler>
+        <EquipmentItems>
+          <li>
+            <Slot>MainHand</Slot>
+          </li>
+          <li>
+            <Slot>Body</Slot>
+          </li>
+        </EquipmentItems>
+        <Supplies>
+          <li>
+            <ItemID>FishingRod</ItemID>
+          </li>
+          <li>
+            <ItemID>FishingBait</ItemID>
+            <Count>20</Count>
+          </li>
+          <li>
+            <ItemID>Rations</ItemID>
+            <Count>4</Count>
+          </li>
+        </Supplies>
+        <Skills>
+          <li>
+            <ID>TideWatch</ID>
+            <Points>2</Points>
+          </li>
+        </Skills>
+      </li>
+    </Components>
+  </ScenarioDef>
+</Defs>

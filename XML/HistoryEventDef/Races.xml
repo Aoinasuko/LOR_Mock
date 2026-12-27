@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HistoryEventDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>Dynasty</ID>
+        <Class>Dynasty</Class>
+        <HeirChance>100</HeirChance>
+        <HeirAge>0</HeirAge>
+        <MaxResidents>22</MaxResidents>
+        <MaxChildren>2</MaxChildren>
+        <BirthOneIn>6</BirthOneIn>
+      </li>
+    </Components>
+  </HistoryEventDef>
+</Defs>

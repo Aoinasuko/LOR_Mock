@@ -62,10 +62,10 @@ public static partial class Sim
         Family.Wild(g, a, s);
         if (s.Role == Role.Animal)
             a.Description = (s.Diet == Diet.Carnivore ? Loc.Text("Runtime.SimBestiary.Create.02") : Loc.Text("Runtime.SimBestiary.Create.03")) + (s.Territorial ? Loc.Text("Runtime.SimBestiary.Create.04") : "");
-        if (kindred != null) InheritBeastType(a, kindred);
-        else if (s.Role is Role.Beast or Role.Giant or Role.Demon)
+        if (s.IsRandomNPC && kindred != null) InheritBeastType(a, kindred);
+        else if (s.IsRandomNPC)
         {
-            var front = g.Pick(CreatureDefinitions.Front);
+            var front = g.Pick(s.FrontChoices);
             var rear = g.Pick(CreatureDefinitions.Rear);
             var mutation = CreatureDefinitions.Mutations;
             a.Wits = WorldGen.Sample(g.Seed ^ 0x51C3, a.Id, (int)a.Role) % 2 == 0 ? Intellect.Human : Intellect.High;
@@ -79,8 +79,12 @@ public static partial class Sim
             a.WingFlight = front.Wings;
             if (front.Wings) { a.Parts![2] = BodySlot.LeftWing; a.Parts[3] = BodySlot.RightWing; }
             for (int i = 0; i < anatomy.Length; i++)
-                a.Hp[i] = a.MaxHp[i] = Math.Max(1, (a.MaxHp[i] - (a.HpAdjustments?[i] ?? 0)) * (i < 6 ? g.Roll(mutation.MinPercent, mutation.MaxPercent + 1) :
-                    mutation.MinPercent + (int)(WorldGen.Sample(g.Seed, a.Id, i) % (uint)(mutation.MaxPercent - mutation.MinPercent + 1))) / 100);
+            {
+                int scale = i < 6 ? g.Roll(mutation.MinPercent, mutation.MaxPercent + 1) :
+                    mutation.MinPercent + (int)(WorldGen.Sample(g.Seed, a.Id, i) % (uint)(mutation.MaxPercent - mutation.MinPercent + 1));
+                a.PartHpRates![i] *= scale / 100.0;
+                a.Hp[i] = a.MaxHp[i] = BodyDefinition.ScaleHp(a.VitalBase, a.PartHpRates[i]);
+            }
             a.HpAdjustments = null;
             a.Resist = g.Pick(mutation.Wards);
             // Vary resistance strengths without perturbing the procedural anatomy sequence.
@@ -96,6 +100,7 @@ public static partial class Sim
             a.Description = Loc.T("Runtime.SimBestiary.Create.07", mutation.Forms[form], g.Pick(mutation.Hides), front.Name, rear.Name);
             a.Attack = g.Roll(s.Attack, s.MaxAttack + 1) + front.Bonus;
             a.Defense += rear.Bonus;
+            int inherited = a.Skills.Count;
             int count = g.Roll(mutation.MinSkills, mutation.MaxSkills + 1);
             bool usesPool = mutation.Skills.Any(s => SharedEffects.Skill(s, out _));
             while (a.Skills.Count < count)
@@ -106,7 +111,7 @@ public static partial class Sim
                 if (!a.Skills.Contains(skill)) a.Skills.Add(skill);
             }
             // Keep the 2–3 move limit and leave the anatomy RNG untouched.
-            if (a.Skills.Count > s.Abilities.Length && random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool, EffectSource.Skill) is { } effect &&
+            if (a.Skills.Count > inherited && random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool, EffectSource.Skill) is { } effect &&
                 !a.Skills.Contains($"Effect:{SharedEffects.Key(effect)}"))
             {
                 a.Skills[^1] = $"Effect:{SharedEffects.Key(effect)}";
@@ -128,7 +133,7 @@ public static partial class Sim
             if (SharedEffects.Skill(skill, out var trait))
                 Sim.Payload(g, trait, SharedEffects.Seed(g, skill, a.Id));
         if (s.InitialStats.Length == 0) Stats.Wild(a);
-        if (kindred == null) Traits.Roll(g, a);
+        if (kindred == null) Traits.Roll(g, a, s);
         boss?.Apply(a);
         ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && (s.Body.Armed || s.WeaponRate > 0 || s.EquipRate > 0), s, packBaseLevel);
         if (g.WildWorld) Tactics.Supply(g, a);

@@ -8,7 +8,8 @@ internal enum Layout { Keep, Tower, Hall, Cave, Maze, Mine, Court, Palace }
 internal enum Feature { Rubble, Flood, Roots, Rift, Fire }
 
 internal sealed record DepthBand(int Weight, int Min, int Max);
-internal sealed record FixedSettlement(string Id, string Name, string Description, Biome Biome, string FixBuild, string? Residents);
+internal sealed record FixedSettlement(string Id, string Name, string Description, Biome Biome, string FixBuild, string? Residents,
+    int Priority, Structure_Behavior? Behavior);
 internal sealed record Carving(string Op, int X = 0, int Y = 0, int W = 0, int H = 0)
 {
     internal Carving_Behavior? Behavior { get; init; }
@@ -36,7 +37,11 @@ internal sealed record Design(string Id, string Name, Layout Layout, int Motif, 
     internal int MinCount { get; init; }
     internal int MaxCount { get; init; }
     internal string Pack { get; init; } = "";
+    internal int Priority { get; init; }
+    internal Structure_Behavior? Behavior { get; init; }
     public bool Allows(Biome b) => Biomes == null || Biomes.Contains(b);
+    public bool Allows(Game g, int x, int y, Tile ground) =>
+        Allows(ground.Biome) && (Behavior?.Accepts(g, x, y, ground) ?? true);
 }
 public readonly record struct StructurePlan(string Title, int Layout, int Motif, int Hazard, int Severity, int Difficulty);
 
@@ -142,7 +147,7 @@ public static class StructureCatalog
 
     static void Settlement(XElement e)
     {
-        e.Only("id", "name", "description", "biome", "fixBuild", "residents");
+        e.Only("id", "name", "description", "biome", "fixBuild", "residents", "priority", "class");
         string id = e.Required("id"), planId = e.Required("fixBuild");
         string Label(string field) => Loc.Xml("Structures", id, field, e.Required(field));
         string name = Label("name");
@@ -154,7 +159,8 @@ public static class StructureCatalog
         if (residents is not (null or "fairy"))
             throw e.Error(Loc.Text("Runtime.StructureCatalog.Settlement.03"), "residents");
         FixedPlan(e, planId);
-        settlements.Add(new(id, name, Label("description"), biome, planId, residents));
+        settlements.Add(new(id, name, Label("description"), biome, planId, residents,
+            e.IntOr("priority", 0, -10000, 10000), ModHooks.Bind<Structure_Behavior>(e)));
     }
 
     static void Validate(XElement e, Design d)
@@ -236,7 +242,7 @@ public static class StructureCatalog
             foreach (var f in e.Elements())
             {
                 if (f.Name != "Form" || f.HasElements) throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.07"));
-                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia", "fixBuild");
+                f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia", "fixBuild", "priority", "class");
                 string? fixBuild = f.Attribute("fixBuild") == null ? null : f.Required("fixBuild");
                 var flasia = f.Attribute("flasia") == null ? FlasiaKind.None : f.Choice<FlasiaKind>("flasia");
                 bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null && flasia == FlasiaKind.None;
@@ -251,6 +257,8 @@ public static class StructureCatalog
                     f.Attribute("biomes") == null ? biomes : Habitats(f), f.Flag("wizard"), f.Flag("memorial"))
                     {
                         FixBuild = fixBuild,
+                        Priority = f.IntOr("priority", 0, -10000, 10000),
+                        Behavior = ModHooks.Bind<Structure_Behavior>(f),
                         Guards = ((string?)f.Attribute("guards") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries),
                         Flasia = flasia,
                         Mountainside = f.Attribute("mountainside") == null ? MountainDen.None : f.Choice<MountainDen>("mountainside"),
@@ -347,10 +355,10 @@ public static class StructureCatalog
     internal static int Pick(Game g, Project project, int family, ref int x, ref int y,
         Func<Design, (int X, int Y)?> relocate, string pack = "")
     {
-        var biome = g.At(x, y).Biome;
+        var ground = g.At(x, y);
         if (reserved.TryGetValue(project, out var special))
         {
-            if (!special.Design.Allows(biome))
+            if (!special.Design.Allows(g, x, y, ground))
             {
                 if (relocate(special.Design) is not { } place) return -1;
                 (x, y) = place;
@@ -362,14 +370,14 @@ public static class StructureCatalog
         int start = g.Roll(pool.Length);
         var candidates = pool.Skip(start).Concat(pool.Take(start)).Where(k => !specials.ContainsKey(k));
         var existing = g.Sites.Where(s => !s.IsTown && s.Kind != SiteKind.Ruin).Select(s => s.Type);
-        foreach (int key in Available(g, candidates, existing))
+        foreach (int key in Available(g, candidates, existing).OrderByDescending(k => Definition(k).Priority))
         {
             var d = Definition(key);
             if (g.Year <= g.HistoryYears && d.MaxCount > 0 &&
                 g.Sites.Count(s => s.DesignId == d.Id && s.Kind == d.Kind) >= g.StructureCount(d.MaxCount)) continue;
             // The preliminary lot was checked for a standard keep. A fixed
             // plan needs a new clearance check over its actual footprint.
-            if (d.FixBuild != null || !d.Allows(biome))
+            if (d.FixBuild != null || !d.Allows(g, x, y, ground))
             {
                 if (relocate(d) is not { } place) continue;
                 (x, y) = place;

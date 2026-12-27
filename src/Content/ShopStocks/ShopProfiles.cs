@@ -26,7 +26,7 @@ internal sealed class ShopProfile
     internal ShopProfile(XElement row)
     {
         Source = row;
-        var h = DefinitionFields.Row(row, "Shop", "Generators", "KeepKinds", "Stock", "Extras", "Workshop", "Rotation");
+        var h = DefinitionFields.Row(row, "Shop", "Generators", "KeepKinds", "StockEntries", "Extras", "WorkshopEntries", "Rotations");
         if (h.HasElements) throw row.Error(Loc.Text("Runtime.ShopProfiles.Init.01"));
         h.Only("id", "name", "facilityID", "default", "wizardTower", "openMinute", "closeMinute",
             "minDays", "maxDays", "unidentifiedPercent", "treeFurniture", "openingBook");
@@ -112,7 +112,7 @@ internal static class ShopProfiles
         profiles.Clear();
         defaults.Clear();
         ShopProfile? wizard = null;
-        foreach (var row in DefinitionCatalog.Rows("ShopDef"))
+        foreach (var row in DomainRows.For("Shop"))
         {
             var shop = new ShopProfile(row);
             if (shop.Facility is not (Facility.Market or Facility.Magic or Facility.Smith or Facility.Tavern))

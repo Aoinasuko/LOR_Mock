@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemGenDef>
+    <ID>WandRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>WandRule</ID>
+        <Class>WandRule</Class>
+        <BaseMin>3</BaseMin>
+        <BaseMax>6</BaseMax>
+        <GemWeight>35</GemWeight>
+        <Fee>3</Fee>
+        <ChestChance>35</ChestChance>
+      </li>
+    </Components>
+  </ItemGenDef>
+</Defs>

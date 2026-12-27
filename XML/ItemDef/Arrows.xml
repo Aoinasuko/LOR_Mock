@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemDef>
+    <ID>WaterCoating</ID>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Water</Effect>
+        <Attack>Cold</Attack>
+        <PowerPercent>30</PowerPercent>
+      </li>
+    </Components>
+  </ItemDef>
+  <ItemDef>
+    <ID>VenomCoating</ID>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Venom</Effect>
+        <Attack>Poison</Attack>
+        <PowerPercent>60</PowerPercent>
+      </li>
+    </Components>
+  </ItemDef>
+</Defs>

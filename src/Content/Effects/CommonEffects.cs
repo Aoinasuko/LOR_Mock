@@ -169,7 +169,7 @@ internal static class CommonEffects
                 Sim.KillByVitality(g, source, target, def.Name);
                 break;
             case Essence.RemoveCurse:
-                Auras.Purify(target, power);
+                Auras.Purify(g, target, power);
                 break;
             case Essence.ManaHeal:
                 target.Mp = Math.Min(target.MaxMp, target.Mp + power);

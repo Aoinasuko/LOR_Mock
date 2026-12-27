@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="SunCharm.SunTouched" name="Sun Touched" desc="It draws strength from sunlight." effectDesc="Recover 1 MP every 12 turns outdoors in daylight." />
+  <Def id="SunCharmSunTouched" name="Sun Touched" desc="It draws strength from sunlight." effectDesc="Recover 1 MP every 12 turns outdoors in daylight."/>
 </Language>

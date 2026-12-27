@@ -122,7 +122,7 @@ public static partial class Sim
         if (wound.Length == 0) wound = ElementData.Attacks.GetValueOrDefault(element)?.Wound ?? "Bruise";
         WoundRule injury = continuing?.Rule ?? WoundDefinitions.Get(wound);
         if (rule != DamageRule.Fatal)
-            damage = g.IncomingDamage(target, WetDamage(target, element, damage));
+            damage = g.IncomingDamage(target, StatusDefinitions.Damage(g, target, element, damage));
         int local = continuing == null ? WoundRule.Scale(damage, injury.PartDamage) : damage;
         // A wound resistance protects the struck part without halving the vital hit.
         if (rule != DamageRule.Fatal && target.HasTrait(injury.Trait))
@@ -227,6 +227,7 @@ public static partial class Sim
     {
         if (target.Dead) return;
         target.Dead = true;
+        if (target.CurrentAIJob != null) Neighborhood.FinishJob(g, target, true);
         target.Unconscious = false;
         if (visible) g.Log(Loc.T(target.HasTrait("IsUndead") ? "Wound.Destroyed" : organFailure ? "Log.SimCombat.OrganDeath.01" : "Log.SimCombat.Die.01", Who(g, target)), Ally(target) ? LogTone.Danger : LogTone.Normal);
         if (target.Role == Role.Animal && attacker != null && (attacker.Diet == Diet.Carnivore ||
@@ -399,8 +400,7 @@ public static partial class Sim
         if (charged == null && !boss && !tactical && EnemySkills.Skip != 0 && g.Roll(EnemySkills.Skip) == 0) return false;
         string? known = charged ?? (tactical ? Tactics.BestSkill(g, caster, target, true) : g.Pick(caster.Skills));
         if (known == null) return false;
-        if (!EnemySkills.Custom(known) && (caster.SpellRanks.ContainsKey(known) || FixedFormulas.Is(Kind.Book, known)) &&
-            Discipline.Spell(g, known) is { } formula)
+        if (EnemySkills.SpellFor(g, caster, known) is { } formula)
         {
             if (caster.Silenced > 0 || caster.Mp < Faiths.Cost(caster, formula.Cost)) return false;
             if (caster.Wits >= Intellect.Human && Tactics.FormulaScore(g, caster, target, formula, false) <= 0) return false;

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <HitDistributionDef>
-    <ID>default</ID>
-    <Head>14</Head>
-    <Core>34</Core>
-    <Additional>22</Additional>
-  </HitDistributionDef>
-</Defs>

@@ -56,7 +56,12 @@ internal static class DefinitionCatalog
             if (!seen.Add(field.Name)) throw field.Error(Loc.T("Runtime.DefinitionCatalog.UniqueFields.01", field.Name));
     }
 
-    // A list, including an explicitly empty one, replaces the inherited list.
+    internal static readonly List<XElement> Configuration = [];
+
+    // Lists of records have a local identity. Plain lists replace the inherited value.
+    static bool Keyed(XElement field) => field.Name == "Components" ||
+        field.Element("li") != null && field.Elements("li").All(x => x.Element("ID") != null);
+
     // Nested objects inherit individual properties. The caller owns 'result'.
     internal static void Overlay(XElement result, XElement changes, bool patch = false)
     {
@@ -64,7 +69,41 @@ internal static class DefinitionCatalog
         foreach (var field in changes.Elements())
         {
             var previous = result.Element(field.Name);
+            if (previous == null && Keyed(field) && field.HasElements)
+            {
+                previous = new XElement(field.Name);
+                CopyOrigin(field,previous);
+                result.Add(previous);
+            }
             if (previous == null) { result.Add(Clone(field)); continue; }
+            if (Keyed(field) && field.HasElements && (!previous.HasElements || Keyed(previous)))
+            {
+                HashSet<string> ids = new(StringComparer.Ordinal);
+                foreach (var entry in DefinitionLists.Entries(field))
+                {
+                    UniqueFields(entry);
+                    string id = Value(entry, "ID");
+                    if (!ids.Add(id)) throw entry.Error($"Duplicate {field.Name} / {id}");
+                    var target = previous.Elements("li").SingleOrDefault(e=>Value(e, "ID")==id);
+                    if (entry.Element("Remove") is { } remove)
+                    {
+                        if (entry.Elements().Count() != 2 || !remove.IsEmpty)
+                            throw entry.Error($"Invalid removal {field.Name} / {id}");
+                        if (patch && result.AncestorsAndSelf().Any(x => x.Attribute("Parents") != null))
+                        {
+                            // Keep a tombstone until the abstract parent's entries are available.
+                            if (target == null) previous.Add(Clone(entry));
+                            else target.ReplaceWith(Clone(entry));
+                        }
+                        else if (target != null) target.Remove();
+                        else throw entry.Error($"Unknown {field.Name} / {id}");
+                    }
+                    else if (target == null) previous.Add(Clone(entry));
+                    else if (target.Element("Remove") != null) target.ReplaceWith(Clone(entry));
+                    else Overlay(target, entry, patch);
+                }
+                continue;
+            }
             if (field.HasElements && previous.HasElements && !DefinitionFields.IsList(field) && !DefinitionFields.IsList(previous))
             {
                 Overlay(previous, field, patch);
@@ -98,11 +137,21 @@ internal static class DefinitionCatalog
                 if (path.Contains(key)) throw row.Error(Loc.T("Runtime.DefinitionCatalog.Expand.02", string.Join(" → ", path.Append(key))));
                 if (path.Count > 256) throw row.Error(Loc.Text("Runtime.DefinitionCatalog.Expand.03"));
                 foreach (var f in Resolve(key).Elements())
-                    if (row.Element(f.Name) == null || f.HasElements && !DefinitionFields.IsList(f))
+                    if (Keyed(f) || row.Element(f.Name) == null || f.HasElements && !DefinitionFields.IsList(f))
                         kid.Add(Clone(f));
                 path.RemoveAt(path.Count - 1);
             }
             Overlay(kid, row);
+            foreach (var list in kid.Descendants().Where(Keyed))
+            {
+                HashSet<string> ids = [];
+                foreach(var entry in DefinitionLists.Entries(list))
+                {
+                    string key = Value(entry, "ID");
+                    if (!ids.Add(key)) throw entry.Error($"Duplicate {list.Name} / {key}");
+                    if (list.Name == "Components" && row.Attribute("AbstractID") == null) Value(entry, "Class");
+                }
+            }
             cache.Add(id, kid);
             return kid;
         }
@@ -143,6 +192,7 @@ internal static class DefinitionCatalog
     public static void Read(IEnumerable<string> types)
     {
         resolved.Clear();
+        Configuration.Clear();
         Dictionary<string, Dictionary<string, XElement>> tables = new(StringComparer.Ordinal);
         foreach (var type in types)
             if (!type.EndsWith("Def", StringComparison.Ordinal) || !tables.TryAdd(type, []))
@@ -157,6 +207,16 @@ internal static class DefinitionCatalog
                 string folder = Path.GetRelativePath(directory, path).Split(Path.DirectorySeparatorChar)[0];
                 var root = XmlData.ReadFile(path);
                 Mark(root, pack.Id, path);
+                if (folder=="Settings" && root.Name=="Settings")
+                {
+                    music=false;
+                    foreach (var option in root.Elements())
+                    {
+                        if(!DomainRows.Settings.Contains(option.Name.LocalName)) throw option.Error($"Unknown setting {option.Name}");
+                        Configuration.Add(option);
+                    }
+                    continue;
+                }
                 if (folder == "Patches" && root.Name == "DefPatches")
                 {
                     foreach (var patch in root.Elements())
@@ -169,7 +229,7 @@ internal static class DefinitionCatalog
                 if (root.Name != "Defs" || !tables.TryGetValue(folder, out var entries))
                     throw root.Error(Loc.Text("Runtime.DefinitionCatalog.Read.03"));
                 found = true;
-                music &= folder is "AudioRuleDef" or "PlaylistDef";
+                music &= folder == "BGMDef";
                 foreach (var row in root.Elements())
                 {
                     if (row.Name != folder) throw row.Error(Loc.T("Runtime.DefinitionCatalog.Read.04", folder));
@@ -185,7 +245,7 @@ internal static class DefinitionCatalog
                 string type = Value(patch, "Type");
                 if (!tables.TryGetValue(type, out var rows)) throw patch.Error(Loc.T("Runtime.DefinitionCatalog.Read.07", type));
                 found = true;
-                music &= type is "AudioRuleDef" or "PlaylistDef";
+                music &= type == "BGMDef";
                 ApplyPatch(rows, patch);
             }
             pack.MusicOnly = found && music;

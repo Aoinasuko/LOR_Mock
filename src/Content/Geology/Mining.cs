@@ -208,7 +208,7 @@ internal static partial class Mining
         }
         else
         {
-            tile.Terrain = z == 0 ? Terrain.Ground : Terrain.Floor;
+            tile.Terrain = z == 0 ? tile.Surface.Underlying ?? Terrain.Ground : Terrain.Floor;
             if (z == 0)
             {
                 // Leave cleared land immediately available for planting.

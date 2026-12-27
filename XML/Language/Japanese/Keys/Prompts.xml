@@ -11,4 +11,12 @@
   <Text key="Drink.Source">{0}を飲む  {1}</Text>
   <Text key="Drink.Skin">水袋の水を飲んだ。</Text>
   <Text key="Drink.SkinInfo">水が入っている。</Text>
+  <Text key="Loading.World">世界を生成中…</Text>
+  <Text key="Loading.History">歴史を生成中…({0}/{1})</Text>
+  <Text key="Loading.Structures">建造物と街道を生成中…</Text>
+  <Text key="Loading.Settlements">街と村を生成中…</Text>
+  <Text key="Loading.Creatures">生物を生成中…</Text>
+  <Text key="Loading.Departure">旅立ちの準備中…</Text>
+  <Text key="Loading.Succession">次の世代を生成中…</Text>
+  <Text key="Loading.Failed">生成できませんでした。{0}</Text>
 </Language>

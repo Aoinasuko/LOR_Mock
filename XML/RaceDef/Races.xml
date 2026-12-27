@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <RaceDef>
-    <ID>human</ID>
+    <ID>Human</ID>
     <Traits>
       <li>IsHuman</li>
       <li>GrowthStrength</li>
@@ -10,7 +10,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>10</Dexterity>
@@ -27,17 +27,43 @@
     <Dominance>50</Dominance>
     <Heritage>柔軟な心</Heritage>
     <Aptitudes>
-      <li><Skill>felling</Skill><Start>3</Start><Rate>125</Rate></li>
-      <li><Skill>subdue</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>sword</Skill><Start>3</Start><Rate>135</Rate></li>
-      <li><Skill>cleansingLight</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>venomIceSpear</Skill><Rate>80</Rate></li>
-      <li><Skill>spear</Skill><Rate>85</Rate></li>
-      <li><Skill>heavyArmor</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Felling</Skill>
+        <Start>3</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>Subdue</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Sword</Skill>
+        <Start>3</Start>
+        <Rate>135</Rate>
+      </li>
+      <li>
+        <Skill>CleansingLight</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>VenomIceSpear</Skill>
+        <Rate>80</Rate>
+      </li>
+      <li>
+        <Skill>Spear</Skill>
+        <Rate>85</Rate>
+      </li>
+      <li>
+        <Skill>HeavyArmor</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>elf</ID>
+    <ID>Elf</ID>
     <Traits>
       <li>GrowthIntellect</li>
       <li>WardCold</li>
@@ -46,7 +72,7 @@
     <HPRate>80</HPRate>
     <MPRate>120</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>8</Strength>
     <Endurance>8</Endurance>
     <Dexterity>12</Dexterity>
@@ -63,24 +89,77 @@
     <Dominance>52</Dominance>
     <Heritage>長い耳と寒さに強い肌</Heritage>
     <Aptitudes>
-      <li><Skill>fishing</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>reading</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>detection</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>farming</Skill><Start>3</Start><Rate>125</Rate></li>
-      <li><Skill>bow</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>sword</Skill><Start>3</Start><Rate>125</Rate></li>
-      <li><Skill>taming</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>alchemy</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>heal</Skill><Start>3</Start><Rate>140</Rate></li>
-      <li><Skill>frost</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>mace</Skill><Rate>70</Rate></li>
-      <li><Skill>armorSmith</Skill><Rate>75</Rate></li>
-      <li><Skill>scorchingBreath</Skill><Rate>85</Rate></li>
-      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Fishing</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Reading</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Detection</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Farming</Skill>
+        <Start>3</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>Bow</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Sword</Skill>
+        <Start>3</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>Taming</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Alchemy</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Heal</Skill>
+        <Start>3</Start>
+        <Rate>140</Rate>
+      </li>
+      <li>
+        <Skill>Frost</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Mace</Skill>
+        <Rate>70</Rate>
+      </li>
+      <li>
+        <Skill>ArmorSmith</Skill>
+        <Rate>75</Rate>
+      </li>
+      <li>
+        <Skill>ScorchingBreath</Skill>
+        <Rate>85</Rate>
+      </li>
+      <li>
+        <Skill>Casting</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>dwarf</ID>
+    <ID>Dwarf</ID>
     <Traits>
       <li>GrowthEndurance</li>
       <li>WardFire</li>
@@ -89,7 +168,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>13</Strength>
     <Endurance>13</Endurance>
     <Dexterity>10</Dexterity>
@@ -106,24 +185,75 @@
     <Dominance>59</Dominance>
     <Heritage>頑強な胴</Heritage>
     <Aptitudes>
-      <li><Skill>theft</Skill><Rate>85</Rate></li>
-      <li><Skill>fishing</Skill><Rate>90</Rate></li>
-      <li><Skill>reading</Skill><Start>1</Start><Rate>80</Rate></li>
-      <li><Skill>detection</Skill><Start>2</Start><Rate>115</Rate></li>
-      <li><Skill>mining</Skill><Start>5</Start><Rate>150</Rate></li>
-      <li><Skill>weaponSmith</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>armorSmith</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>toolmaking</Skill><Start>3</Start><Rate>125</Rate></li>
-      <li><Skill>mace</Skill><Start>4</Start><Rate>145</Rate></li>
-      <li><Skill>scorchingBreath</Skill><Start>2</Start><Rate>115</Rate></li>
-      <li><Skill>swimming</Skill><Rate>70</Rate></li>
-      <li><Skill>bow</Skill><Rate>80</Rate></li>
-      <li><Skill>thunder</Skill><Rate>70</Rate></li>
-      <li><Skill>heavyArmor</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Theft</Skill>
+        <Rate>85</Rate>
+      </li>
+      <li>
+        <Skill>Fishing</Skill>
+        <Rate>90</Rate>
+      </li>
+      <li>
+        <Skill>Reading</Skill>
+        <Start>1</Start>
+        <Rate>80</Rate>
+      </li>
+      <li>
+        <Skill>Detection</Skill>
+        <Start>2</Start>
+        <Rate>115</Rate>
+      </li>
+      <li>
+        <Skill>Mining</Skill>
+        <Start>5</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>WeaponSmith</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>ArmorSmith</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Toolmaking</Skill>
+        <Start>3</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>Mace</Skill>
+        <Start>4</Start>
+        <Rate>145</Rate>
+      </li>
+      <li>
+        <Skill>ScorchingBreath</Skill>
+        <Start>2</Start>
+        <Rate>115</Rate>
+      </li>
+      <li>
+        <Skill>Swimming</Skill>
+        <Rate>70</Rate>
+      </li>
+      <li>
+        <Skill>Bow</Skill>
+        <Rate>80</Rate>
+      </li>
+      <li>
+        <Skill>Thunder</Skill>
+        <Rate>70</Rate>
+      </li>
+      <li>
+        <Skill>HeavyArmor</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>gnome</ID>
+    <ID>Gnome</ID>
     <Traits>
       <li>GrowthMagic</li>
       <li>WardLightning</li>
@@ -132,7 +262,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>7</Strength>
     <Endurance>9</Endurance>
     <Dexterity>11</Dexterity>
@@ -149,23 +279,73 @@
     <Dominance>54</Dominance>
     <Heritage>豊かな魔力</Heritage>
     <Aptitudes>
-      <li><Skill>reading</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>detection</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>mining</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>alchemy</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>toolmaking</Skill><Start>4</Start><Rate>145</Rate></li>
-      <li><Skill>binding</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>mixing</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>mace</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>identify</Skill><Start>4</Start><Rate>140</Rate></li>
-      <li><Skill>calligraphy</Skill><Start>2</Start><Rate>125</Rate></li>
-      <li><Skill>sword</Skill><Rate>65</Rate></li>
-      <li><Skill>subdue</Skill><Rate>75</Rate></li>
-      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Reading</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Detection</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Mining</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Alchemy</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Toolmaking</Skill>
+        <Start>4</Start>
+        <Rate>145</Rate>
+      </li>
+      <li>
+        <Skill>Binding</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Mixing</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Mace</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Identify</Skill>
+        <Start>4</Start>
+        <Rate>140</Rate>
+      </li>
+      <li>
+        <Skill>Calligraphy</Skill>
+        <Start>2</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>Sword</Skill>
+        <Rate>65</Rate>
+      </li>
+      <li>
+        <Skill>Subdue</Skill>
+        <Rate>75</Rate>
+      </li>
+      <li>
+        <Skill>Casting</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>hobbit</ID>
+    <ID>Hobbit</ID>
     <Traits>
       <li>GrowthDexterity</li>
       <li>WardPoison</li>
@@ -174,7 +354,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>9</Strength>
     <Endurance>11</Endurance>
     <Dexterity>13</Dexterity>
@@ -191,23 +371,72 @@
     <Dominance>48</Dominance>
     <Heritage>丈夫な脚</Heritage>
     <Aptitudes>
-      <li><Skill>theft</Skill><Start>3</Start><Rate>135</Rate></li>
-      <li><Skill>fishing</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>detection</Skill><Start>4</Start><Rate>145</Rate></li>
-      <li><Skill>farming</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>cooking</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>foraging</Skill><Start>3</Start><Rate>140</Rate></li>
-      <li><Skill>negotiation</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>dagger</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>light</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>weaponSmith</Skill><Rate>80</Rate></li>
-      <li><Skill>spear</Skill><Rate>65</Rate></li>
-      <li><Skill>shock</Skill><Rate>75</Rate></li>
-      <li><Skill>lightArmor</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Theft</Skill>
+        <Start>3</Start>
+        <Rate>135</Rate>
+      </li>
+      <li>
+        <Skill>Fishing</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Detection</Skill>
+        <Start>4</Start>
+        <Rate>145</Rate>
+      </li>
+      <li>
+        <Skill>Farming</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Cooking</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Foraging</Skill>
+        <Start>3</Start>
+        <Rate>140</Rate>
+      </li>
+      <li>
+        <Skill>Negotiation</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Dagger</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Light</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>WeaponSmith</Skill>
+        <Rate>80</Rate>
+      </li>
+      <li>
+        <Skill>Spear</Skill>
+        <Rate>65</Rate>
+      </li>
+      <li>
+        <Skill>Shock</Skill>
+        <Rate>75</Rate>
+      </li>
+      <li>
+        <Skill>LightArmor</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>fairy</ID>
+    <ID>Fairy</ID>
     <Traits>
       <li>IsFairy</li>
       <li>GrowthCharisma</li>
@@ -216,7 +445,7 @@
     <HPRate>50</HPRate>
     <MPRate>200</MPRate>
     <Playable>true</Playable>
-    <Ecology>people</Ecology>
+    <Ecology>People</Ecology>
     <Strength>5</Strength>
     <Endurance>7</Endurance>
     <Dexterity>11</Dexterity>
@@ -233,27 +462,70 @@
     <Dominance>46</Dominance>
     <Heritage>薄い翅と熱に強い肌</Heritage>
     <Aptitudes>
-      <li><Skill>theft</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>mining</Skill><Rate>75</Rate></li>
-      <li><Skill>felling</Skill><Rate>80</Rate></li>
-      <li><Skill>ward</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>thunder</Skill><Start>3</Start><Rate>145</Rate></li>
-      <li><Skill>binding</Skill><Start>3</Start><Rate>135</Rate></li>
-      <li><Skill>taming</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>mace</Skill><Start>2</Start><Rate>125</Rate></li>
-      <li><Skill>weaponSmith</Skill><Rate>60</Rate></li>
-      <li><Skill>armorSmith</Skill><Rate>65</Rate></li>
-      <li><Skill>leatherMist</Skill><Rate>75</Rate></li>
-      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li>
+        <Skill>Theft</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
+      <li>
+        <Skill>Mining</Skill>
+        <Rate>75</Rate>
+      </li>
+      <li>
+        <Skill>Felling</Skill>
+        <Rate>80</Rate>
+      </li>
+      <li>
+        <Skill>Ward</Skill>
+        <Start>4</Start>
+        <Rate>150</Rate>
+      </li>
+      <li>
+        <Skill>Thunder</Skill>
+        <Start>3</Start>
+        <Rate>145</Rate>
+      </li>
+      <li>
+        <Skill>Binding</Skill>
+        <Start>3</Start>
+        <Rate>135</Rate>
+      </li>
+      <li>
+        <Skill>Taming</Skill>
+        <Start>3</Start>
+        <Rate>130</Rate>
+      </li>
+      <li>
+        <Skill>Mace</Skill>
+        <Start>2</Start>
+        <Rate>125</Rate>
+      </li>
+      <li>
+        <Skill>WeaponSmith</Skill>
+        <Rate>60</Rate>
+      </li>
+      <li>
+        <Skill>ArmorSmith</Skill>
+        <Rate>65</Rate>
+      </li>
+      <li>
+        <Skill>LeatherMist</Skill>
+        <Rate>75</Rate>
+      </li>
+      <li>
+        <Skill>Casting</Skill>
+        <Start>2</Start>
+        <Rate>120</Rate>
+      </li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
-    <ID>goblin</ID>
+    <ID>Goblin</ID>
     <Label>ゴブリン</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>goblin</Ecology>
+    <Ecology>Goblin</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>13</Dexterity>
@@ -275,7 +547,7 @@
     </Traits>
   </RaceDef>
   <RaceDef>
-    <ID>orc</ID>
+    <ID>Orc</ID>
     <Traits>
       <li>GrowthStrength</li>
     </Traits>
@@ -283,7 +555,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>orc</Ecology>
+    <Ecology>Orc</Ecology>
     <Strength>13</Strength>
     <Endurance>11</Endurance>
     <Dexterity>11</Dexterity>
@@ -301,7 +573,7 @@
     <Heritage>突き出た牙と厚い肩</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>nymph</ID>
+    <ID>Nymph</ID>
     <Traits>
       <li>GrowthCharisma</li>
     </Traits>
@@ -309,7 +581,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>nymph</Ecology>
+    <Ecology>Nymph</Ecology>
     <Strength>9</Strength>
     <Endurance>10</Endurance>
     <Dexterity>10</Dexterity>
@@ -327,7 +599,7 @@
     <Heritage>澄んだ歌声</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>dragon</ID>
+    <ID>Dragon</ID>
     <Traits>
       <li>IsDragon</li>
     </Traits>
@@ -335,7 +607,7 @@
     <HPRate>300</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>dragon</Ecology>
+    <Ecology>Dragon</Ecology>
     <Strength>17</Strength>
     <Endurance>14</Endurance>
     <Dexterity>12</Dexterity>
@@ -353,7 +625,7 @@
     <Heritage>息を蓄える大きな肺</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>deathlessDragon</ID>
+    <ID>DeathlessDragon</ID>
     <Traits>
       <li>IsDragon</li>
     </Traits>
@@ -361,7 +633,7 @@
     <HPRate>300</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>25</Strength>
     <Endurance>25</Endurance>
     <Dexterity>20</Dexterity>
@@ -379,12 +651,12 @@
     <Heritage>命を奪う吐息</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>mythicalBeast</ID>
+    <ID>MythicalBeast</ID>
     <Label>幻獣</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>14</Strength>
     <Endurance>14</Endurance>
     <Dexterity>13</Dexterity>
@@ -402,7 +674,7 @@
     <Heritage>二つとない姿</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>giant</ID>
+    <ID>Giant</ID>
     <Traits>
       <li>GrowthStrength</li>
       <li>Toughness1</li>
@@ -411,7 +683,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>17</Strength>
     <Endurance>14</Endurance>
     <Dexterity>11</Dexterity>
@@ -429,7 +701,7 @@
     <Heritage>岩をも砕く拳</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>demon</ID>
+    <ID>Demon</ID>
     <Traits>
       <li>IsDevil</li>
     </Traits>
@@ -437,7 +709,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>11</Strength>
     <Endurance>11</Endurance>
     <Dexterity>14</Dexterity>
@@ -455,12 +727,12 @@
     <Heritage>異界の血</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>slime</ID>
+    <ID>Slime</ID>
     <Label>スライム</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>11</Strength>
     <Endurance>13</Endurance>
     <Dexterity>9</Dexterity>
@@ -484,7 +756,7 @@
     </Traits>
   </RaceDef>
   <RaceDef>
-    <ID>evilEye</ID>
+    <ID>EvilEye</ID>
     <Traits>
       <li>Floating</li>
       <li>NoNeedFood</li>
@@ -493,7 +765,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>9</Strength>
     <Endurance>11</Endurance>
     <Dexterity>10</Dexterity>
@@ -511,12 +783,12 @@
     <Heritage>鋭い凝視</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>lizardfolk</ID>
+    <ID>Lizardfolk</ID>
     <Label>リザードマン</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>11</Strength>
     <Endurance>10</Endurance>
     <Dexterity>11</Dexterity>
@@ -534,12 +806,12 @@
     <Heritage>重なる鱗</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>werewolf</ID>
+    <ID>Werewolf</ID>
     <Label>人狼</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>13</Strength>
     <Endurance>10</Endurance>
     <Dexterity>15</Dexterity>
@@ -557,7 +829,7 @@
     <Heritage>月に応じて変わる姿</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>wraith</ID>
+    <ID>Wraith</ID>
     <Traits>
       <li>IsUndead</li>
       <li>Breathless</li>
@@ -570,7 +842,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>9</Strength>
     <Endurance>11</Endurance>
     <Dexterity>13</Dexterity>
@@ -588,7 +860,7 @@
     <Heritage>透き通る輪郭</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>zombie</ID>
+    <ID>Zombie</ID>
     <Traits>
       <li>IsUndead</li>
       <li>Breathless</li>
@@ -599,7 +871,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>10</Strength>
     <Endurance>12</Endurance>
     <Dexterity>9</Dexterity>
@@ -617,7 +889,7 @@
     <Heritage>痛みを感じない肉体</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>skeleton</ID>
+    <ID>Skeleton</ID>
     <Traits>
       <li>IsUndead</li>
       <li>Breathless</li>
@@ -628,7 +900,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>11</Strength>
     <Endurance>13</Endurance>
     <Dexterity>11</Dexterity>
@@ -646,12 +918,12 @@
     <Heritage>魔力でつながる骨</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>rabbit</ID>
+    <ID>Rabbit</ID>
     <Label>ウサギ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>6</Strength>
     <Endurance>9</Endurance>
     <Dexterity>11</Dexterity>
@@ -669,12 +941,12 @@
     <Heritage>長い耳と跳躍力</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>squirrel</ID>
+    <ID>Squirrel</ID>
     <Label>リス</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>6</Strength>
     <Endurance>9</Endurance>
     <Dexterity>12</Dexterity>
@@ -692,12 +964,12 @@
     <Heritage>枝をつかむ爪</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>horse</ID>
+    <ID>Horse</ID>
     <Label>ウマ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>11</Dexterity>
@@ -715,12 +987,12 @@
     <Heritage>長い脚とたてがみ</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>camel</ID>
+    <ID>Camel</ID>
     <Label>ラクダ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>9</Dexterity>
@@ -738,12 +1010,12 @@
     <Heritage>砂をよける長いまつ毛</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>deer</ID>
+    <ID>Deer</ID>
     <Label>シカ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>9</Strength>
     <Endurance>10</Endurance>
     <Dexterity>11</Dexterity>
@@ -761,12 +1033,12 @@
     <Heritage>物音を拾う耳</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>cattle</ID>
+    <ID>Cattle</ID>
     <Label>ウシ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>13</Strength>
     <Endurance>12</Endurance>
     <Dexterity>8</Dexterity>
@@ -784,7 +1056,7 @@
     <Heritage>強い首筋</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>elephant</ID>
+    <ID>Elephant</ID>
     <Traits>
       <li>Toughness1</li>
     </Traits>
@@ -792,7 +1064,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>16</Strength>
     <Endurance>12</Endurance>
     <Dexterity>10</Dexterity>
@@ -810,12 +1082,12 @@
     <Heritage>長い鼻と象牙</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>rodent</ID>
+    <ID>Rodent</ID>
     <Label>ネズミ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>6</Strength>
     <Endurance>9</Endurance>
     <Dexterity>11</Dexterity>
@@ -833,12 +1105,12 @@
     <Heritage>伸び続ける前歯</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>monkey</ID>
+    <ID>Monkey</ID>
     <Label>サル</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>8</Strength>
     <Endurance>10</Endurance>
     <Dexterity>9</Dexterity>
@@ -856,12 +1128,12 @@
     <Heritage>枝をつかむ手</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>boar</ID>
+    <ID>Boar</ID>
     <Label>イノシシ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>grazer</Ecology>
+    <Ecology>Grazer</Ecology>
     <Strength>11</Strength>
     <Endurance>11</Endurance>
     <Dexterity>10</Dexterity>
@@ -879,12 +1151,12 @@
     <Heritage>太い牙</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>wolf</ID>
+    <ID>Wolf</ID>
     <Label>オオカミ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>11</Strength>
     <Endurance>10</Endurance>
     <Dexterity>11</Dexterity>
@@ -902,12 +1174,12 @@
     <Heritage>獲物を追う嗅覚</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>dog</ID>
+    <ID>Dog</ID>
     <Label>イヌ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>11</Strength>
     <Endurance>9</Endurance>
     <Dexterity>14</Dexterity>
@@ -925,12 +1197,12 @@
     <Heritage>遠くまで届く吠え声</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>fox</ID>
+    <ID>Fox</ID>
     <Label>キツネ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>14</Dexterity>
@@ -948,12 +1220,12 @@
     <Heritage>房のような尾</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>jackal</ID>
+    <ID>Jackal</ID>
     <Label>ジャッカル</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>13</Strength>
     <Endurance>11</Endurance>
     <Dexterity>15</Dexterity>
@@ -971,12 +1243,12 @@
     <Heritage>鋭く尖った耳</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>cat</ID>
+    <ID>Cat</ID>
     <Label>ネコ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>12</Dexterity>
@@ -994,12 +1266,12 @@
     <Heritage>足音を消す肉球</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>lynx</ID>
+    <ID>Lynx</ID>
     <Label>ヤマネコ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>12</Dexterity>
@@ -1017,12 +1289,12 @@
     <Heritage>耳先の飾り毛</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>leopard</ID>
+    <ID>Leopard</ID>
     <Label>ヒョウ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>12</Strength>
     <Endurance>12</Endurance>
     <Dexterity>14</Dexterity>
@@ -1040,12 +1312,12 @@
     <Heritage>しなやかな背骨</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>lion</ID>
+    <ID>Lion</ID>
     <Label>ライオン</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>11</Strength>
     <Endurance>9</Endurance>
     <Dexterity>13</Dexterity>
@@ -1063,12 +1335,12 @@
     <Heritage>低く響く咆哮</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>saberToothedTiger</ID>
+    <ID>SaberToothedTiger</ID>
     <Label>サーベルタイガー</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>13</Strength>
     <Endurance>10</Endurance>
     <Dexterity>16</Dexterity>
@@ -1086,12 +1358,12 @@
     <Heritage>長く伸びた犬歯</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>bear</ID>
+    <ID>Bear</ID>
     <Label>クマ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>15</Strength>
     <Endurance>12</Endurance>
     <Dexterity>8</Dexterity>
@@ -1109,7 +1381,7 @@
     <Heritage>太い前脚</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>bat</ID>
+    <ID>Bat</ID>
     <Traits>
       <li>BlindDef</li>
     </Traits>
@@ -1117,7 +1389,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>11</Strength>
     <Endurance>10</Endurance>
     <Dexterity>15</Dexterity>
@@ -1135,12 +1407,12 @@
     <Heritage>薄い飛膜</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>chicken</ID>
+    <ID>Chicken</ID>
     <Label>ニワトリ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>10</Strength>
     <Endurance>8</Endurance>
     <Dexterity>11</Dexterity>
@@ -1158,12 +1430,12 @@
     <Heritage>硬いくちばし</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>cockatrice</ID>
+    <ID>Cockatrice</ID>
     <Label>コカトリス</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>13</Strength>
     <Endurance>11</Endurance>
     <Dexterity>14</Dexterity>
@@ -1181,12 +1453,12 @@
     <Heritage>鋭い蹴爪</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>hawk</ID>
+    <ID>Hawk</ID>
     <Label>タカ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>14</Dexterity>
@@ -1204,12 +1476,12 @@
     <Heritage>遠くを見通す目</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>snake</ID>
+    <ID>Snake</ID>
     <Label>ヘビ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>reptile</Ecology>
+    <Ecology>Reptile</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>9</Dexterity>
@@ -1227,12 +1499,12 @@
     <Heritage>自在に曲がる胴</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>lizard</ID>
+    <ID>Lizard</ID>
     <Label>トカゲ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>reptile</Ecology>
+    <Ecology>Reptile</Ecology>
     <Strength>7</Strength>
     <Endurance>10</Endurance>
     <Dexterity>11</Dexterity>
@@ -1250,12 +1522,12 @@
     <Heritage>地面を捉える指</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>basilisk</ID>
+    <ID>Basilisk</ID>
     <Label>バジリスク</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>reptile</Ecology>
+    <Ecology>Reptile</Ecology>
     <Strength>14</Strength>
     <Endurance>11</Endurance>
     <Dexterity>13</Dexterity>
@@ -1273,12 +1545,12 @@
     <Heritage>光る瞳</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>ant</ID>
+    <ID>Ant</ID>
     <Label>アリ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>insect</Ecology>
+    <Ecology>Insect</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>10</Dexterity>
@@ -1296,12 +1568,12 @@
     <Heritage>匂いを辿る触角</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>bee</ID>
+    <ID>Bee</ID>
     <Label>ハチ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>insect</Ecology>
+    <Ecology>Insect</Ecology>
     <Strength>9</Strength>
     <Endurance>9</Endurance>
     <Dexterity>14</Dexterity>
@@ -1319,12 +1591,12 @@
     <Heritage>花を探す複眼</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>spider</ID>
+    <ID>Spider</ID>
     <Label>クモ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>insect</Ecology>
+    <Ecology>Insect</Ecology>
     <Strength>11</Strength>
     <Endurance>9</Endurance>
     <Dexterity>13</Dexterity>
@@ -1342,12 +1614,12 @@
     <Heritage>糸を紡ぐ器官</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>halfling</ID>
+    <ID>Halfling</ID>
     <Label>ハーフリング</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>9</Strength>
     <Endurance>11</Endurance>
     <Dexterity>13</Dexterity>
@@ -1368,7 +1640,7 @@
     </Traits>
   </RaceDef>
   <RaceDef>
-    <ID>mindFlayer</ID>
+    <ID>MindFlayer</ID>
     <Traits>
       <li>Telepathy</li>
       <li>HallucinationDef</li>
@@ -1377,7 +1649,7 @@
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>7</Strength>
     <Endurance>10</Endurance>
     <Dexterity>12</Dexterity>
@@ -1395,12 +1667,12 @@
     <Heritage>精神を揺さぶる触手</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>moss</ID>
+    <ID>Moss</ID>
     <Label>苔</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>10</Strength>
     <Endurance>12</Endurance>
     <Dexterity>7</Dexterity>
@@ -1424,12 +1696,12 @@
     </Traits>
   </RaceDef>
   <RaceDef>
-    <ID>weasel</ID>
+    <ID>Weasel</ID>
     <Label>イタチ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>predator</Ecology>
+    <Ecology>Predator</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>12</Dexterity>
@@ -1447,12 +1719,12 @@
     <Heritage>しなやかで細長い胴</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>imp</ID>
+    <ID>Imp</ID>
     <Label>小悪魔</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>none</Ecology>
+    <Ecology>None</Ecology>
     <Strength>11</Strength>
     <Endurance>11</Endurance>
     <Dexterity>14</Dexterity>
@@ -1470,12 +1742,12 @@
     <Heritage>曲がった鉤爪</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>sparrow</ID>
+    <ID>Sparrow</ID>
     <Label>スズメ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>6</Strength>
     <Endurance>9</Endurance>
     <Dexterity>10</Dexterity>
@@ -1493,12 +1765,12 @@
     <Heritage>小さな翼</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>crow</ID>
+    <ID>Crow</ID>
     <Label>カラス</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>14</Dexterity>
@@ -1516,12 +1788,12 @@
     <Heritage>硬く黒い嘴</Heritage>
   </RaceDef>
   <RaceDef>
-    <ID>vulture</ID>
+    <ID>Vulture</ID>
     <Label>ハゲワシ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
     <Playable>false</Playable>
-    <Ecology>bird</Ecology>
+    <Ecology>Bird</Ecology>
     <Strength>10</Strength>
     <Endurance>10</Endurance>
     <Dexterity>14</Dexterity>
@@ -1537,5 +1809,18 @@
     <HalfChance>0</HalfChance>
     <Dominance>55</Dominance>
     <Heritage>獲物を見渡す鋭い目</Heritage>
+  </RaceDef>
+  <RaceDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>FamilyRule</ID>
+        <Class>FamilyRule</Class>
+        <Marriage>90</Marriage>
+        <Gestation>45</Gestation>
+        <Infancy>15</Infancy>
+        <Youth>60</Youth>
+      </li>
+    </Components>
   </RaceDef>
 </Defs>

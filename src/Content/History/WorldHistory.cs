@@ -319,15 +319,19 @@ public static partial class WorldGen
         SurveyTradeRoute(g);
     }
 
-    public static void Generate(Game g)
+    public static void Generate(Game g) => Generate(g, null);
+
+    internal static void Generate(Game g, Action<GenerationProgress>? report)
     {
         g.State = unchecked((uint)g.Seed * 2654435761u + 0x9E3779B9u);
         if (g.State == 0) g.State = 1;
         g.Name = Name(g);
         Faiths.Initialize(g);
         Landscape(g);
+        report?.Invoke(new("World", 1, 3));
         Flora.Generate(g);
         Discipline.Start(g);
+        report?.Invoke(new("World", 2, 3));
         var capital = Settle(g, Cx, Cy, SiteKind.Town, null);
         // The ancient trading route crosses the river east of the capital.
         // Its bridge remains even if the far settlement is later destroyed.
@@ -357,6 +361,8 @@ public static partial class WorldGen
         int settlements = Strongholds.Ruins(g).Length;
         var frontier = new List<(Site Village, int Year)>();
         int nextCave = 0;
+        report?.Invoke(new("World", 3, 3));
+        report?.Invoke(new("History", 0, g.HistoryYears));
         for (g.Year = 1; g.Year <= g.HistoryYears; g.Year++)
         {
             if (ModHooks.Active) ModHooks.Year(g, true, true);
@@ -408,11 +414,16 @@ public static partial class WorldGen
             SocialHistory.Year(g, true);
             MartialArts.Year(g);
             if (ModHooks.Active) ModHooks.Year(g, true, false);
+            report?.Invoke(new("History", g.Year, g.HistoryYears));
         }
+        report?.Invoke(new("Structures", 0, 4));
         BuildRavines(g);
+        report?.Invoke(new("Structures", 1, 4));
         Highways(g);
+        report?.Invoke(new("Structures", 2, 4));
         g.CommitTerrain();
         relics.PlaceAntiquities(g);
+        report?.Invoke(new("Structures", 3, 4));
         if (nextCave != occupiedCaves.Length)
             throw new InvalidDataException(Loc.Text("Runtime.WorldHistory.Generate.03"));
         Strongholds.Settle(g);
@@ -420,6 +431,7 @@ public static partial class WorldGen
         // Publish schools after all their founding years have been simulated.
         foreach (var art in g.Arts) g.History.Add(new(art.Year, art.Origin, art.SiteId));
         g.History = g.History.OrderBy(c => c.Year).ToList();
+        report?.Invoke(new("Structures", 4, 4));
     }
 
     public static void AdvanceYear(Game g)

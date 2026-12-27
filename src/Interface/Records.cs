@@ -204,7 +204,7 @@ internal sealed partial class Adventure
         {
             if (i >= Shortcuts.Actions.Length) return "";
             var (name, command) = Shortcuts.Actions[i];
-            string key = Shortcuts.Label(Settings.Bindings.GetValueOrDefault(command, command));
+            string key = Shortcuts.Label(Settings.Bindings.GetValueOrDefault(command, Shortcuts.Default(command)));
             return $"{key,-8} {name}";
         }
         var lines = new List<string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <GuildDef>
-    <ID>fighters</ID>
+    <ID>Fighters</ID>
     <Label>戦士ギルド</Label>
     <Service>Training</Service>
     <Chance>72</Chance>
@@ -9,7 +9,7 @@
     <Turns>720</Turns>
   </GuildDef>
   <GuildDef>
-    <ID>mages</ID>
+    <ID>Mages</ID>
     <Label>魔術師ギルド</Label>
     <Service>Magic</Service>
     <Chance>60</Chance>
@@ -18,7 +18,7 @@
     <ReservationLimit>3</ReservationLimit>
   </GuildDef>
   <GuildDef>
-    <ID>thieves</ID>
+    <ID>Thieves</ID>
     <Label>盗賊ギルド</Label>
     <Service>Fence</Service>
     <Chance>38</Chance>

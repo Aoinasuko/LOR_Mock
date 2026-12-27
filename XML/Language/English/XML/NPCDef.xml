@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Human" name="Human" gift="Well balanced. Start with 25 extra G."/>
+  <Def id="Elf" name="Elf" gift="+12 base MP. Resists cold."/>
+  <Def id="Dwarf" name="Dwarf" gift="+2 base attack, +1 defense and +10 base torso HP."/>
+  <Def id="Gnome" name="Gnome" gift="+8 base MP and +1 defense."/>
+  <Def id="Hobbit" name="Hobbit" gift="Light on your feet. +10 base HP per leg and +1 defense."/>
+  <Def id="Fairy" name="Fairy" gift="Magic +3. Cannot equip weapons or armor weighing 1 kg or more."/>
+  <Def id="MythicalBeast" name="Mythical Beast"/>
+  <Def id="Giant" name="Giant"/>
+  <Def id="Demon" name="Demon"/>
+  <Def id="Resanagia" title="Resanagia" description="Her deep indigo scales glow pale blue at the breast. An ivory horn curves down between eyes of white fire. Two sickle blades gleam on each silver-grey wing. Her stout legs end in golden claws." background="They say she was once a Resurreviewy, the subject of human experiments. A wish born of her hatred for humanity transformed her into an immortal dragon. She could rout an army. Her wounds closed in moments, and even death could not hold her. Time and again she broke free of the seals that bound her. Her travels took her through countless worlds before she came to this one."/>
+  <Def id="FairyNanasu" name="Nanasu the Little Adventurer" description="A purple-winged fairy with a little map tucked into her coat." background="She explores ruins and loves cheering on friends setting out on journeys." greeting="“You’re an adventurer too? Tell me where you’ve been!”"/>
+  <Def id="FairyRaina" name="Raina the Sky Piercer" description="Blue sparks spring between the fingers of this golden-winged fairy." background="A wizard who wields lightning. She enjoys exercise and talking about romance." greeting="“What do you want with me? Keep it short.”"/>
+  <Def id="FairyPoina" name="Poina the Venomous Hand" description="Small vials hang from the belt of this grey-winged fairy." background="A hunter skilled in poisons and pharmacy. She likes caring for animals." greeting="“…Do you like animals? I… I do too.”"/>
+  <Def id="Spider" name="Spider"/>
+  <Def id="Ant" name="Ant"/>
+  <Def id="GiantSpider" name="Giant Spider"/>
+  <Def id="GiantAshSpider" name="Giant Ash Spider"/>
+  <Def id="GiantAnt" name="Giant Ant"/>
+  <Def id="GiantRedAnt" name="Giant Red Ant"/>
+  <Def id="GiantFireAnt" name="Giant Fire Ant"/>
+  <Def id="Honeybee" name="Honeybee"/>
+  <Def id="KillerBee" name="Killer Bee"/>
+  <Def id="GenoBee" name="Geno Bee"/>
+  <Def id="RagnaBee" name="Ragna Bee"/>
+  <Def id="Bat" name="Bat"/>
+  <Def id="GiantBat" name="Giant Bat"/>
+  <Def id="DragonBat" name="Dragon Bat"/>
+  <Def id="VampireFamiliar" name="Vampire Familiar"/>
+  <Def id="Chicken" name="Chicken"/>
+  <Def id="Pyrolisk" name="Pyrolisk"/>
+  <Def id="Basilisk" name="Basilisk"/>
+  <Def id="Cockatrice" name="Cockatrice"/>
+  <Def id="Jackal" name="Jackal"/>
+  <Def id="Dog" name="Dog"/>
+  <Def id="Wolf" name="Wolf"/>
+  <Def id="Warg" name="Warg"/>
+  <Def id="SilverWolf" name="Silver Wolf"/>
+  <Def id="Shiva" name="Shiva"/>
+  <Def id="Werewolf" name="Werewolf"/>
+  <Def id="FireHound" name="Fire Hound"/>
+  <Def id="IceHound" name="Ice Hound"/>
+  <Def id="LightningHound" name="Lightning Hound"/>
+  <Def id="PoisonHound" name="Poison Hound"/>
+  <Def id="MindHound" name="Mind Hound"/>
+  <Def id="ChaosHound" name="Chaos Hound"/>
+  <Def id="FloatingEye" name="Floating Eye"/>
+  <Def id="IceEye" name="Ice Eye"/>
+  <Def id="ChaosEye" name="Chaos Eye"/>
+  <Def id="ReflectEye" name="Reflecting Eye"/>
+  <Def id="Cat" name="Cat"/>
+  <Def id="Fox" name="Fox"/>
+  <Def id="Lynx" name="Lynx"/>
+  <Def id="Panther" name="Panther"/>
+  <Def id="Jaguar" name="Jaguar"/>
+  <Def id="SaberToothedTiger" name="Saber-toothed Tiger"/>
+  <Def id="Lion" name="Lion"/>
+  <Def id="FireFox" name="Fire Fox"/>
+  <Def id="Goblin" name="Goblin"/>
+  <Def id="GoblinWarrior" name="Goblin Warrior"/>
+  <Def id="GoblinMage" name="Goblin Mage"/>
+  <Def id="GoblinFencer" name="Goblin Fencer"/>
+  <Def id="Hobgoblin" name="Hobgoblin"/>
+  <Def id="Halfling" name="Halfling"/>
+  <Def id="HalflingWarrior" name="Halfling Warrior"/>
+  <Def id="HalflingMage" name="Halfling Mage"/>
+  <Def id="Lizardfolk" name="Lizardman"/>
+  <Def id="MindFlayer" name="Mind Flayer"/>
+  <Def id="Moss" name="Moss"/>
+  <Def id="RedMoss" name="Red Moss"/>
+  <Def id="BlueMoss" name="Blue Moss"/>
+  <Def id="Slime" name="Slime"/>
+  <Def id="AcidSlime" name="Acid Slime"/>
+  <Def id="GelatinousCube" name="Gelatinous Cube"/>
+  <Def id="Nymph" name="Nymph"/>
+  <Def id="WaterNymph" name="Water Nymph"/>
+  <Def id="WindNymph" name="Wind Nymph"/>
+  <Def id="Orc" name="Orc"/>
+  <Def id="OrcWarrior" name="Orc Warrior"/>
+  <Def id="OrcMage" name="Orc Mage"/>
+  <Def id="OrcBerserker" name="Orc Berserker"/>
+  <Def id="Rat" name="Rat"/>
+  <Def id="Rabbit" name="Rabbit"/>
+  <Def id="Squirrel" name="Squirrel"/>
+  <Def id="Deer" name="Deer"/>
+  <Def id="Boar" name="Boar"/>
+  <Def id="Weasel" name="Weasel"/>
+  <Def id="Monkey" name="Monkey"/>
+  <Def id="Marmot" name="Marmot"/>
+  <Def id="Lizard" name="Lizard"/>
+  <Def id="Ermine" name="Ermine"/>
+  <Def id="Fennec" name="Fennec"/>
+  <Def id="Gundi" name="Gundi"/>
+  <Def id="Snake" name="Snake"/>
+  <Def id="VenomousSnake" name="Venomous Snake"/>
+  <Def id="FlareSnake" name="Flare Snake"/>
+  <Def id="Imp" name="Imp"/>
+  <Def id="Gremlin" name="Gremlin"/>
+  <Def id="Tengu" name="Tengu"/>
+  <Def id="Gargoyle" name="Gargoyle"/>
+  <Def id="Sparrow" name="Sparrow"/>
+  <Def id="Crow" name="Crow"/>
+  <Def id="Hawk" name="Hawk"/>
+  <Def id="Vulture" name="Vulture"/>
+  <Def id="RedDragon" name="Red Dragon"/>
+  <Def id="IceDragon" name="Ice Dragon"/>
+  <Def id="LightningDragon" name="Lightning Dragon"/>
+  <Def id="PoisonDragon" name="Poison Dragon"/>
+  <Def id="ChaosDragon" name="Chaos Dragon"/>
+  <Def id="Fae" name="Fairy"/>
+  <Def id="FireFairy" name="Fire Fairy"/>
+  <Def id="IceFairy" name="Ice Fairy"/>
+  <Def id="FairyWarrior" name="Fairy Warrior"/>
+  <Def id="Buffalo" name="Buffalo"/>
+  <Def id="Elephant" name="Elephant"/>
+  <Def id="Camel" name="Camel"/>
+  <Def id="Bear" name="Bear"/>
+  <Def id="RedBear" name="Red Bear"/>
+  <Def id="Horse" name="Horse"/>
+  <Def id="Succubus" name="Succubus"/>
+  <Def id="Incubus" name="Incubus"/>
+  <Def id="LesserDemon" name="Lesser Demon"/>
+  <Def id="GreaterDemon" name="Greater Demon"/>
+  <Def id="HumanZombie" name="Human Zombie"/>
+  <Def id="ElfZombie" name="Elf Zombie"/>
+  <Def id="DwarfZombie" name="Dwarf Zombie"/>
+  <Def id="Skeleton" name="Skeleton"/>
+  <Def id="SkeletonWarrior" name="Skeleton Warrior"/>
+  <Def id="Ghost" name="Ghost"/>
+  <Def id="Stray" name="Stray"/>
+  <Def id="LittleSister" name="Little Sister"/>
+  <Def id="BanditHuman" name="Human bandit"/>
+  <Def id="BanditHobbit" name="Hobbit bandit"/>
+  <Def id="BanditFairy" name="Fairy bandit"/>
+</Language>

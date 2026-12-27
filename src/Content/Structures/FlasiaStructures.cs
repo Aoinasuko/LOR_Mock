@@ -61,7 +61,7 @@ public static partial class WorldGen
             int y = near == null ? g.Roll(Game.H) : near.Y + g.Roll(-900, 901);
             if (near != null && Math.Max(Math.Abs(x - near.X), Math.Abs(y - near.Y)) < 120) continue;
             if (!g.Inside(x - KeepX - 2, y - KeepY - 2) || !g.Inside(x + KeepX + 2, y + KeepY + 2) ||
-                g.Player.Distance(x, y) < clearance || !design.Allows(g.At(x, y).Biome)) continue;
+                g.Player.Distance(x, y) < clearance || !design.Allows(g, x, y, g.At(x, y))) continue;
             if (g.Sites.Any(s => Math.Abs(s.X - x) <= clearance + KeepX + s.RadiusX &&
                 Math.Abs(s.Y - y) <= clearance + KeepY + s.RadiusY)) continue;
             if (g.Camps.Any(c => !c.Destroyed && Math.Abs(c.X - x) <= clearance + KeepX + 5 &&

@@ -107,7 +107,7 @@ internal static class Auras
     }
 
     // Always lift at least one curse. Spare power can lift additional weaker curses.
-    internal static void Purify(Actor a, int power)
+    internal static void Purify(Game g, Actor a, int power)
     {
         if (a.BodyClock is not { } b) return;
         while (b.CurseCount > 0 && power > 0)
@@ -122,7 +122,7 @@ internal static class Auras
             {
                 var curse = b.Miasmas.MinBy(m => m.Power)!;
                 power -= curse.Power;
-                b.Miasmas.Remove(curse);
+                StatusDefinitions.Miasma.LiftInfection(g, a, curse);
             }
             else if (b.Auras.Where(x => Curse(x.Effect)).MinBy(x => x.Power) is { } harm)
             {

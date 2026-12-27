@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <NPCGenDef>
+    <ID>BeastGenerationSettings</ID>
+    <Components>
+      <li>
+        <ID>BeastGeneration</ID>
+        <Class>BeastGeneration</Class>
+        <FlasiaBeastChance>6</FlasiaBeastChance>
+        <NestWeight>40</NestWeight>
+        <RaiderWeight>10</RaiderWeight>
+        <HerdWeight>25</HerdWeight>
+        <NomadWeight>25</NomadWeight>
+        <HerdMin>3</HerdMin>
+        <HerdMax>5</HerdMax>
+      </li>
+    </Components>
+  </NPCGenDef>
+  <NPCGenDef>
+    <ID>SpawnRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>SpawnRule</ID>
+        <Class>SpawnRule</Class>
+        <FloorsPerTier>4</FloorsPerTier>
+        <CaveGuardians>6</CaveGuardians>
+        <DefaultWeight>100</DefaultWeight>
+      </li>
+    </Components>
+  </NPCGenDef>
+</Defs>

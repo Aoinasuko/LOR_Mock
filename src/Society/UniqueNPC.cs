@@ -67,7 +67,8 @@ internal static class UniqueNPC
             if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.AllowHexSpecifier,
                 CultureInfo.InvariantCulture, out int color)) throw row.Error(Loc.Text("Runtime.UniqueNPC.LoadResidents.04"));
             var skills = ((string?)row.Attribute("skills") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (skills.Distinct().Count() != skills.Length || skills.Any(s => !EnemySkills.Names.Contains(s)))
+            if (skills.Distinct().Count() != skills.Length ||
+                skills.Any(s => !EnemySkills.Names.Contains(s) && !FixedFormulas.Is(Kind.Book, s)))
                 throw row.Error(Loc.Text("Runtime.UniqueNPC.LoadResidents.05"));
             Dictionary<string, int> personalityValues = [];
             foreach (var part in ((string?)row.Attribute("personalityValues") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))

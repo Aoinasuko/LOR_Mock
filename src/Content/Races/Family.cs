@@ -239,14 +239,17 @@ internal static partial class Family
             anatomy = parents.Blood.Keys.Select(key => Races[key].Body).First(r => r.Flies == baby.Flies);
             anatomy.Body.Build(baby, anatomy.Hp, baby.Flies);
         }
+        baby.VitalBase = Blend(r => BodyDefinition.ScaleHp(r.Body.Hp, r.Body.Body.VitalRate));
         for (int i = 0; i < baby.Hp.Length; i++)
         {
             var part = AnatomyRules.Kind(baby, i);
-            baby.MaxHp[i] = baby.Hp[i] = Blend(r =>
+            baby.PartHpRates![i] = parents.Blood.Sum(p =>
             {
-                int slot = Array.IndexOf(r.Body.Body.Slots, part);
-                return slot < 0 ? baby.MaxHp[i] : r.Body.Body.BaseHealth(r.Body.Hp, slot);
+                var body = Races[p.Key].Body.Body;
+                int slot = Array.IndexOf(body.Slots, part);
+                return p.Value * (slot < 0 ? baby.PartHpRates[i] : body.HPRates[slot]);
             });
+            baby.MaxHp[i] = baby.Hp[i] = BodyDefinition.ScaleHp(baby.VitalBase, baby.PartHpRates[i]);
         }
         baby.Mp = baby.MaxMp = Blend(r => r.Body.Mp);
         Stats.Initialize(baby, Stats.All.Select(s => Blend(r => r.Stats[(int)s])).ToArray());

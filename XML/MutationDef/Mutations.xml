@@ -1,752 +1,752 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <MutationDef>
-    <ID>mutation001</ID>
+    <ID>Mutation001</ID>
     <Label>骨の冠を備えている</Label>
     <Stat>HP</Stat>
     <Slot>0</Slot>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation002</ID>
+    <ID>Mutation002</ID>
     <Label>頭蓋が二重になった</Label>
     <Stat>HP</Stat>
     <Slot>0</Slot>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation003</ID>
+    <ID>Mutation003</ID>
     <Label>こめかみの骨が薄い</Label>
     <Stat>HP</Stat>
     <Slot>0</Slot>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation004</ID>
+    <ID>Mutation004</ID>
     <Label>頭蓋に細かな亀裂がある</Label>
     <Stat>HP</Stat>
     <Slot>0</Slot>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation005</ID>
+    <ID>Mutation005</ID>
     <Label>肋骨が多い</Label>
     <Stat>HP</Stat>
     <Slot>1</Slot>
     <Amount>6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation006</ID>
+    <ID>Mutation006</ID>
     <Label>第二の心臓が脈打つ</Label>
     <Stat>HP</Stat>
     <Slot>1</Slot>
     <Amount>12</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation007</ID>
+    <ID>Mutation007</ID>
     <Label>胸郭が狭い</Label>
     <Stat>HP</Stat>
     <Slot>1</Slot>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation008</ID>
+    <ID>Mutation008</ID>
     <Label>胸の骨が脆い</Label>
     <Stat>HP</Stat>
     <Slot>1</Slot>
     <Amount>-9</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation009</ID>
+    <ID>Mutation009</ID>
     <Label>左腕に節が増えた</Label>
     <Stat>HP</Stat>
     <Slot>2</Slot>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation010</ID>
+    <ID>Mutation010</ID>
     <Label>左肩に硬い殻がある</Label>
     <Stat>HP</Stat>
     <Slot>2</Slot>
     <Amount>7</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation011</ID>
+    <ID>Mutation011</ID>
     <Label>左肘が外れやすい</Label>
     <Stat>HP</Stat>
     <Slot>2</Slot>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation012</ID>
+    <ID>Mutation012</ID>
     <Label>左腕の筋が退化した</Label>
     <Stat>HP</Stat>
     <Slot>2</Slot>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation013</ID>
+    <ID>Mutation013</ID>
     <Label>右腕に太い腱がある</Label>
     <Stat>HP</Stat>
     <Slot>3</Slot>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation014</ID>
+    <ID>Mutation014</ID>
     <Label>右肩が角質に覆われた</Label>
     <Stat>HP</Stat>
     <Slot>3</Slot>
     <Amount>7</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation015</ID>
+    <ID>Mutation015</ID>
     <Label>右手の骨が細い</Label>
     <Stat>HP</Stat>
     <Slot>3</Slot>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation016</ID>
+    <ID>Mutation016</ID>
     <Label>右腕の筋が裂けやすい</Label>
     <Stat>HP</Stat>
     <Slot>3</Slot>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation017</ID>
+    <ID>Mutation017</ID>
     <Label>左膝に鱗が生えた</Label>
     <Stat>HP</Stat>
     <Slot>4</Slot>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation018</ID>
+    <ID>Mutation018</ID>
     <Label>左の脛が鉄のように硬い</Label>
     <Stat>HP</Stat>
     <Slot>4</Slot>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation019</ID>
+    <ID>Mutation019</ID>
     <Label>左の足首が弱い</Label>
     <Stat>HP</Stat>
     <Slot>4</Slot>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation020</ID>
+    <ID>Mutation020</ID>
     <Label>左脚の関節が弱い</Label>
     <Stat>HP</Stat>
     <Slot>4</Slot>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation021</ID>
+    <ID>Mutation021</ID>
     <Label>右踵の骨が厚い</Label>
     <Stat>HP</Stat>
     <Slot>5</Slot>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation022</ID>
+    <ID>Mutation022</ID>
     <Label>右の腿に鎧のような皮がある</Label>
     <Stat>HP</Stat>
     <Slot>5</Slot>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation023</ID>
+    <ID>Mutation023</ID>
     <Label>右の土踏まずが浅い</Label>
     <Stat>HP</Stat>
     <Slot>5</Slot>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation024</ID>
+    <ID>Mutation024</ID>
     <Label>右脚の骨がもろい</Label>
     <Stat>HP</Stat>
     <Slot>5</Slot>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation025</ID>
+    <ID>Mutation025</ID>
     <Label>皮膚の下に薄い甲羅がある</Label>
     <Stat>HP</Stat>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation026</ID>
+    <ID>Mutation026</ID>
     <Label>骨格すべてが硬化した</Label>
     <Stat>HP</Stat>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation027</ID>
+    <ID>Mutation027</ID>
     <Label>皮下組織が薄い</Label>
     <Stat>HP</Stat>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation028</ID>
+    <ID>Mutation028</ID>
     <Label>全身に脆い硝子の骨を持つ</Label>
     <Stat>HP</Stat>
     <Amount>-4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation029</ID>
+    <ID>Mutation029</ID>
     <Label>魔力を蓄える結晶を宿す</Label>
     <Stat>MP</Stat>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation030</ID>
+    <ID>Mutation030</ID>
     <Label>胸に星の光を宿す</Label>
     <Stat>MP</Stat>
     <Amount>10</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation031</ID>
+    <ID>Mutation031</ID>
     <Label>魔力が漏れやすい</Label>
     <Stat>MP</Stat>
     <Amount>-4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation032</ID>
+    <ID>Mutation032</ID>
     <Label>魔力を食う虫が棲みついた</Label>
     <Stat>MP</Stat>
     <Amount>-8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation033</ID>
+    <ID>Mutation033</ID>
     <Label>腱が強くしなる</Label>
     <Stat>Attack</Stat>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation034</ID>
+    <ID>Mutation034</ID>
     <Label>鬼のような筋力を持つ</Label>
     <Stat>Attack</Stat>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation035</ID>
+    <ID>Mutation035</ID>
     <Label>筋に力が入りにくい</Label>
     <Stat>Attack</Stat>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation036</ID>
+    <ID>Mutation036</ID>
     <Label>小枝のようにか細い</Label>
     <Stat>Attack</Stat>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation037</ID>
+    <ID>Mutation037</ID>
     <Label>弾力のある皮膚を持つ</Label>
     <Stat>Defense</Stat>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation038</ID>
+    <ID>Mutation038</ID>
     <Label>骨板に覆われた</Label>
     <Stat>Defense</Stat>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation039</ID>
+    <ID>Mutation039</ID>
     <Label>痣ができやすい</Label>
     <Stat>Defense</Stat>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation040</ID>
+    <ID>Mutation040</ID>
     <Label>毛細血管が傷つきやすい</Label>
     <Stat>Defense</Stat>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation041</ID>
+    <ID>Mutation041</ID>
     <Label>弾むような足取りだ</Label>
     <Stat>Speed</Stat>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation042</ID>
+    <ID>Mutation042</ID>
     <Label>風のように軽い</Label>
     <Stat>Speed</Stat>
     <Amount>20</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation043</ID>
+    <ID>Mutation043</ID>
     <Label>足取りが重い</Label>
     <Stat>Speed</Stat>
     <Amount>-8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation044</ID>
+    <ID>Mutation044</ID>
     <Label>鉛のように重い</Label>
     <Stat>Speed</Stat>
     <Amount>-20</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation045</ID>
+    <ID>Mutation045</ID>
     <Label>遠くの輪郭まで見分ける</Label>
     <Stat>Accuracy</Stat>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation046</ID>
+    <ID>Mutation046</ID>
     <Label>額に第三の眼を持つ</Label>
     <Stat>Accuracy</Stat>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation047</ID>
+    <ID>Mutation047</ID>
     <Label>物が二重に映る</Label>
     <Stat>Accuracy</Stat>
     <Amount>-4</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation048</ID>
+    <ID>Mutation048</ID>
     <Label>指先が常に震える</Label>
     <Stat>Accuracy</Stat>
     <Amount>-8</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation049</ID>
+    <ID>Mutation049</ID>
     <Label>猫のようにしなやかだ</Label>
     <Stat>Evasion</Stat>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation050</ID>
+    <ID>Mutation050</ID>
     <Label>危険を察知するひげを持つ</Label>
     <Stat>Evasion</Stat>
     <Amount>6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation051</ID>
+    <ID>Mutation051</ID>
     <Label>重心が偏っている</Label>
     <Stat>Evasion</Stat>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation052</ID>
+    <ID>Mutation052</ID>
     <Label>関節が硬直気味だ</Label>
     <Stat>Evasion</Stat>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation053</ID>
+    <ID>Mutation053</ID>
     <Label>傷口が早く閉じる</Label>
     <Stat>Regen</Stat>
     <Amount>25</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation054</ID>
+    <ID>Mutation054</ID>
     <Label>再生芽がすぐ伸びる</Label>
     <Stat>Regen</Stat>
     <Amount>65</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation055</ID>
+    <ID>Mutation055</ID>
     <Label>血が固まりにくい</Label>
     <Stat>Regen</Stat>
     <Amount>-25</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation056</ID>
+    <ID>Mutation056</ID>
     <Label>細胞の生まれ変わりが遅い</Label>
     <Stat>Regen</Stat>
     <Amount>-60</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation057</ID>
+    <ID>Mutation057</ID>
     <Label>短い産毛に覆われた</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation058</ID>
+    <ID>Mutation058</ID>
     <Label>厚い冬毛を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation059</ID>
+    <ID>Mutation059</ID>
     <Label>体温が逃げやすい</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation060</ID>
+    <ID>Mutation060</ID>
     <Label>霜にひどく弱い</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation061</ID>
+    <ID>Mutation061</ID>
     <Label>汗を素早く蒸発させる</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation062</ID>
+    <ID>Mutation062</ID>
     <Label>熱を放つひれがある</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation063</ID>
+    <ID>Mutation063</ID>
     <Label>汗腺が少ない</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation064</ID>
+    <ID>Mutation064</ID>
     <Label>熱を溜め込みやすい</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation065</ID>
+    <ID>Mutation065</ID>
     <Label>赤銅色の鱗を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation066</ID>
+    <ID>Mutation066</ID>
     <Label>炎をはじく皮膜を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation067</ID>
+    <ID>Mutation067</ID>
     <Label>毛先に火が移りやすい</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation068</ID>
+    <ID>Mutation068</ID>
     <Label>油を分泌する皮膚を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>fire</Element>
+    <Element>Fire</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation069</ID>
+    <ID>Mutation069</ID>
     <Label>凍りにくい血が流れる</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation070</ID>
+    <ID>Mutation070</ID>
     <Label>氷晶を砕く鱗を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation071</ID>
+    <ID>Mutation071</ID>
     <Label>指が凍えやすい</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation072</ID>
+    <ID>Mutation072</ID>
     <Label>体液が凍りやすい</Label>
     <Stat>Resist</Stat>
-    <Element>cold</Element>
+    <Element>Cold</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation073</ID>
+    <ID>Mutation073</ID>
     <Label>電気を逃がす角がある</Label>
     <Stat>Resist</Stat>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation074</ID>
+    <ID>Mutation074</ID>
     <Label>絶縁する樹皮に覆われる</Label>
     <Stat>Resist</Stat>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation075</ID>
+    <ID>Mutation075</ID>
     <Label>汗に塩分が多い</Label>
     <Stat>Resist</Stat>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation076</ID>
+    <ID>Mutation076</ID>
     <Label>神経が帯電しやすい</Label>
     <Stat>Resist</Stat>
-    <Element>lightning</Element>
+    <Element>Lightning</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation077</ID>
+    <ID>Mutation077</ID>
     <Label>苦味のある血が流れる</Label>
     <Stat>Resist</Stat>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation078</ID>
+    <ID>Mutation078</ID>
     <Label>毒を分解する臓器を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation079</ID>
+    <ID>Mutation079</ID>
     <Label>毒が回りやすい</Label>
     <Stat>Resist</Stat>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation080</ID>
+    <ID>Mutation080</ID>
     <Label>毒を濃縮する腺を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>poison</Element>
+    <Element>Poison</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation081</ID>
+    <ID>Mutation081</ID>
     <Label>心が静かに澄んでいる</Label>
     <Stat>Resist</Stat>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation082</ID>
+    <ID>Mutation082</ID>
     <Label>意識を守る殻がある</Label>
     <Stat>Resist</Stat>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation083</ID>
+    <ID>Mutation083</ID>
     <Label>幻聴に悩まされる</Label>
     <Stat>Resist</Stat>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation084</ID>
+    <ID>Mutation084</ID>
     <Label>他人の意思に染まりやすい</Label>
     <Stat>Resist</Stat>
-    <Element>mental</Element>
+    <Element>Mental</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation085</ID>
+    <ID>Mutation085</ID>
     <Label>祈りを吸う紋様がある</Label>
     <Stat>Resist</Stat>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation086</ID>
+    <ID>Mutation086</ID>
     <Label>聖水をはじく肌を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation087</ID>
+    <ID>Mutation087</ID>
     <Label>聖印に触れると痛む</Label>
     <Stat>Resist</Stat>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation088</ID>
+    <ID>Mutation088</ID>
     <Label>祝福の光で皮膚が爛れる</Label>
     <Stat>Resist</Stat>
-    <Element>holy</Element>
+    <Element>Holy</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation089</ID>
+    <ID>Mutation089</ID>
     <Label>左右が完全に対称だ</Label>
     <Stat>Resist</Stat>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation090</ID>
+    <ID>Mutation090</ID>
     <Label>姿を留める刻印を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation091</ID>
+    <ID>Mutation091</ID>
     <Label>影が不規則に揺れる</Label>
     <Stat>Resist</Stat>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation092</ID>
+    <ID>Mutation092</ID>
     <Label>異界と強く共鳴している</Label>
     <Stat>Resist</Stat>
-    <Element>chaos</Element>
+    <Element>Chaos</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation093</ID>
+    <ID>Mutation093</ID>
     <Label>打たれると硬くなる</Label>
     <Stat>Resist</Stat>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation094</ID>
+    <ID>Mutation094</ID>
     <Label>衝撃を吸う軟骨が育った</Label>
     <Stat>Resist</Stat>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation095</ID>
+    <ID>Mutation095</ID>
     <Label>皮膚が裂けやすい</Label>
     <Stat>Resist</Stat>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation096</ID>
+    <ID>Mutation096</ID>
     <Label>衝撃が骨まで響きやすい</Label>
     <Stat>Resist</Stat>
-    <Element>physical</Element>
+    <Element>Physical</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation097</ID>
+    <ID>Mutation097</ID>
     <Label>魔力を逸らす角を持つ</Label>
     <Stat>Resist</Stat>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation098</ID>
+    <ID>Mutation098</ID>
     <Label>呪文を吸い込む空洞がある</Label>
     <Stat>Resist</Stat>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Amount>5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation099</ID>
+    <ID>Mutation099</ID>
     <Label>魔力に過敏だ</Label>
     <Stat>Resist</Stat>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation100</ID>
+    <ID>Mutation100</ID>
     <Label>呪文を増幅する痣がある</Label>
     <Stat>Resist</Stat>
-    <Element>magic</Element>
+    <Element>Magic</Element>
     <Amount>-5</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation101</ID>
+    <ID>Mutation101</ID>
     <Label>鋼のような筋繊維を持つ</Label>
     <Stat>Ability</Stat>
     <Target>Strength</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation102</ID>
+    <ID>Mutation102</ID>
     <Label>筋肉が痩せ細っている</Label>
     <Stat>Ability</Stat>
     <Target>Strength</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation103</ID>
+    <ID>Mutation103</ID>
     <Label>しなやかで丈夫な骨を持つ</Label>
     <Stat>Ability</Stat>
     <Target>Endurance</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation104</ID>
+    <ID>Mutation104</ID>
     <Label>骨の内側が空洞だ</Label>
     <Stat>Ability</Stat>
     <Target>Endurance</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation105</ID>
+    <ID>Mutation105</ID>
     <Label>指先の感覚が鋭い</Label>
     <Stat>Ability</Stat>
     <Target>Dexterity</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation106</ID>
+    <ID>Mutation106</ID>
     <Label>小刻みに震えている</Label>
     <Stat>Ability</Stat>
     <Target>Dexterity</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation107</ID>
+    <ID>Mutation107</ID>
     <Label>記憶を蓄える第二の脳を持つ</Label>
     <Stat>Ability</Stat>
     <Target>Intellect</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation108</ID>
+    <ID>Mutation108</ID>
     <Label>思考に霧がかかりやすい</Label>
     <Stat>Ability</Stat>
     <Target>Intellect</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation109</ID>
+    <ID>Mutation109</ID>
     <Label>魔力を蓄える結晶を宿している</Label>
     <Stat>Ability</Stat>
     <Target>Magic</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation110</ID>
+    <ID>Mutation110</ID>
     <Label>指先から魔力が漏れている</Label>
     <Stat>Ability</Stat>
     <Target>Magic</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation111</ID>
+    <ID>Mutation111</ID>
     <Label>心を和ませる香りを放つ</Label>
     <Stat>Ability</Stat>
     <Target>Charisma</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
-    <ID>mutation112</ID>
+    <ID>Mutation112</ID>
     <Label>周囲を不安にさせる唸りを発する</Label>
     <Stat>Ability</Stat>
     <Target>Charisma</Target>

@@ -52,16 +52,12 @@ public static partial class WorldGen
         // river. Keep the footprint and the landings clear all the way down.
         int land = Coast(g, x, y, out double margin);
         if (land < 0) return false;
-        int river = LandscapeSettings.Basin(x - Cx - 110);
-        bool checkRiver = land == 0 && Math.Abs(river) <= LandscapeSettings.Current.Pairs &&
-            Math.Abs(Cx + 110 + LandscapeSettings.Current.Spacing * river - x) < 2650;
-        if (margin > 300 && !checkRiver) return true;
+        if (land == 0 && InlandWater.Intersects(g, x - rx - 1, y - ry - 1, x + rx + 1, y + ry + 1)) return false;
+        if (margin > 300) return true;
         for (int v = y - ry - 1; v <= y + ry + 1; v++)
         {
-            if (checkRiver && Math.Abs(RiverX(g, river, v) - x) <= HalfWidth(river, v) + rx + 1) return false;
-            if (margin <= 300)
-                for (int u = x - rx - 1; u <= x + rx + 1; u++)
-                    if (Landmass(g, u, v) != land) return false;
+            for (int u = x - rx - 1; u <= x + rx + 1; u++)
+                if (Landmass(g, u, v) != land) return false;
         }
         return true;
     }
@@ -100,7 +96,7 @@ public static partial class WorldGen
             }
             if (!Vacant(g, x, y, town, plan: plan)) continue;
             var ground = Natural(g, x, y);
-            if (ground.Terrain is Terrain.Lava || design != null && !design.Allows(ground.Biome)) continue;
+            if (ground.Terrain is Terrain.Lava || design != null && !design.Allows(g, x, y, ground)) continue;
             return (x, y);
         }
         return null;

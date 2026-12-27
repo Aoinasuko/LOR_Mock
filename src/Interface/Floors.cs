@@ -187,8 +187,15 @@ internal sealed partial class Adventure
             if (z == P.Z) c.Center(left + 1, 24, 38, Loc.T("UI.Floors.DrawFloors.06"), Aqua);
         }
         var lift = Construction.Plans.GetValueOrDefault("lift");
-        string legend = Loc.T("UI.Floors.DrawFloors.07") + (lift == null ? "" : $"  {lift.Glyph} {lift.Name}");
-        string ropeLegend = "< > ↕ " + Loc.T("UI.Rope.Name");
+        char up = SurfaceData.Named("StairsUp").Glyph, down = SurfaceData.Named("StairsDown").Glyph;
+        char both = SurfaceData.Of(Terrain.Stairs).Glyph;
+        string legend = new string(Loc.T("UI.Floors.DrawFloors.07").Select(ch => ch switch
+        {
+            '<' => up, '>' => down, '↕' => both, '○' => SurfaceData.Of(Terrain.Chasm).Glyph,
+            '▼' => SurfaceData.Of(Terrain.Cliff).Glyph, 'O' => SurfaceData.Pillar.Glyph,
+            '=' => SurfaceData.Of(Terrain.Bridge).Glyph, _ => ch
+        }).ToArray()) + (lift == null ? "" : $"  {lift.Glyph} {lift.Name}");
+        string ropeLegend = $"{up} {down} {both} " + Loc.T("UI.Rope.Name");
         string altarLegend = Altars.Glyph + " " + Loc.T("Altars.Legend");
         int leftEdge = (Grid.W - Grid.Width(legend) - Grid.Width(ropeLegend) - Grid.Width(altarLegend) - 6) / 2;
         c.Print(leftEdge, 28, legend, Dim);

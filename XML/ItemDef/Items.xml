@@ -1,411 +1,569 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ItemDef>
-    <ID>gold</ID>
+    <ID>Gold</ID>
+    <CategoryID>Gold</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Gold</Kind>
     <Label>金貨</Label>
     <Power>1</Power>
     <Price>1</Price>
-    <Material>gold</Material>
+    <Material>Gold</Material>
     <Weight>1</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>journal</ID>
+    <ID>Journal</ID>
+    <CategoryID>Journal</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Journal</Kind>
     <Label>旅の手帳</Label>
     <Power>1</Power>
     <Price>16</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
     <Weight>240</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>martialManual</ID>
+    <ID>MartialManual</ID>
+    <CategoryID>Manual</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Manual</Kind>
     <Label>技能書</Label>
     <Power>1</Power>
     <Price>36</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
     <Weight>320</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>blankScroll</ID>
+    <ID>BlankScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Label>白紙の巻物</Label>
     <Effect>Blank</Effect>
     <Power>1</Power>
     <Price>5</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
     <Weight>80</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>healing</ID>
+    <ID>Healing</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
     <Label>治癒のポーション</Label>
-    <Effect>healing</Effect>
+    <MixtureID>Healing</MixtureID>
     <Power>6</Power>
     <Price>7</Price>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Heal</Effect>
+        <Attack>Holy</Attack>
+        <PowerPercent>75</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>mana</ID>
+    <ID>Mana</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
     <Label>魔復のポーション</Label>
-    <Effect>mana</Effect>
+    <MixtureID>Mana</MixtureID>
     <Power>6</Power>
     <Price>7</Price>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Mana</Effect>
+        <Attack>Magic2</Attack>
+        <PowerPercent>60</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>antidote</ID>
+    <ID>Antidote</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
     <Label>解毒のポーション</Label>
-    <Effect>antidote</Effect>
+    <MixtureID>Antidote</MixtureID>
     <Power>6</Power>
     <Price>7</Price>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Antidote</Effect>
+        <Attack>Cold</Attack>
+        <PowerPercent>65</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>balm</ID>
+    <ID>Balm</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
     <Label>自治のポーション</Label>
-    <Effect>Regen</Effect>
+    <EffectID>Regen</EffectID>
     <Power>9</Power>
     <Price>9</Price>
-    <Material>water</Material>
+    <Material>Water</Material>
   </ItemDef>
   <ItemDef>
-    <ID>mutation</ID>
+    <ID>Mutation</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
     <Label>突然変異のポーション</Label>
-    <Effect>mutation</Effect>
+    <MixtureID>Mutation</MixtureID>
     <Power>1</Power>
     <Price>16</Price>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>Mutation</Effect>
+        <Attack>Chaos2</Attack>
+        <PowerPercent>80</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>fireBook</ID>
+    <ID>FireBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>火矢の魔法書</Label>
-    <Effect>fireArrow</Effect>
+    <SkillID>FireArrow</SkillID>
     <Power>1</Power>
     <Price>28</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>healBook</ID>
+    <ID>HealBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>治癒の魔法書</Label>
-    <Effect>heal</Effect>
+    <SkillID>Heal</SkillID>
     <Power>1</Power>
     <Price>28</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>lightBook</ID>
+    <ID>LightBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>灯明の魔法書</Label>
-    <Effect>light</Effect>
+    <SkillID>Light</SkillID>
     <Power>1</Power>
     <Price>28</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>loreBook</ID>
+    <ID>LoreBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>鑑定の魔法書</Label>
-    <Effect>Identify</Effect>
+    <ActionID>Identify</ActionID>
     <Power>1</Power>
     <Price>28</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>wardBook</ID>
+    <ID>WardBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>守護の魔法書</Label>
-    <Effect>ward</Effect>
+    <SkillID>Ward</SkillID>
     <Power>1</Power>
     <Price>32</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>recallBook</ID>
+    <ID>RecallBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>帰還の魔法書</Label>
-    <Effect>recall</Effect>
+    <SkillID>Recall</SkillID>
     <Power>1</Power>
     <Price>42</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>chargeBook</ID>
+    <ID>ChargeBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>魔力充填の魔法書</Label>
-    <Effect>recharge</Effect>
+    <SkillID>Recharge</SkillID>
     <Power>1</Power>
     <Price>26</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>blankBook</ID>
+    <ID>BlankBook</ID>
+    <CategoryID>Book</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Book</Kind>
     <Label>白紙の魔法書</Label>
     <Effect>Blank</Effect>
     <Power>1</Power>
     <Price>1</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
     <Weight>450</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>healScroll</ID>
+    <ID>HealScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>治癒の巻物</Label>
-    <Effect>heal</Effect>
+    <SkillID>Heal</SkillID>
     <Power>1</Power>
     <Price>14</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>lightScroll</ID>
+    <ID>LightScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>灯明の巻物</Label>
-    <Effect>light</Effect>
+    <SkillID>Light</SkillID>
     <Power>1</Power>
     <Price>14</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>loreScroll</ID>
+    <ID>LoreScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>鑑定の巻物</Label>
-    <Effect>Identify</Effect>
+    <ActionID>Identify</ActionID>
     <Power>1</Power>
     <Price>14</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>wardScroll</ID>
+    <ID>WardScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>守護の巻物</Label>
-    <Effect>ward</Effect>
+    <SkillID>Ward</SkillID>
     <Power>1</Power>
     <Price>16</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>removeCurseScroll</ID>
+    <ID>RemoveCurseScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>解呪の巻物</Label>
-    <Effect>RemoveItemCurse</Effect>
+    <ActionID>RemoveItemCurse</ActionID>
     <Power>1</Power>
     <Price>25</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>purifyScroll</ID>
+    <ID>PurifyScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>浄化の巻物</Label>
-    <Effect>RemoveCurse</Effect>
+    <ActionID>RemoveCurse</ActionID>
     <Power>1</Power>
     <Price>25</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>recallScroll</ID>
+    <ID>RecallScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>帰還の巻物</Label>
-    <Effect>recall</Effect>
+    <SkillID>Recall</SkillID>
     <Power>1</Power>
     <Price>18</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>chargeScroll</ID>
+    <ID>ChargeScroll</ID>
+    <CategoryID>Scroll</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>魔力充填の巻物</Label>
-    <Effect>recharge</Effect>
+    <SkillID>Recharge</SkillID>
     <Power>1</Power>
     <Price>11</Price>
-    <Material>paper</Material>
+    <Material>Paper</Material>
   </ItemDef>
-  <ItemDef AbstractID="wandBase">
+  <ItemDef AbstractID="WandBase">
+    <CategoryID>Wand</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Wand</Kind>
     <Weight>340</Weight>
     <Power>1</Power>
     <Price>23</Price>
     <Materials>
-      <li><Group>wood</Group></li>
+      <li>
+        <Group>Wood</Group>
+      </li>
     </Materials>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>wand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>Wand</ID>
     <Label>魔法杖</Label>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>fireSwordWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>FireSwordWand</ID>
     <Label>火炎の剣の魔法杖</Label>
-    <Effect>FireSword</Effect>
+    <ActionID>FireSword</ActionID>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>teleportWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>TeleportWand</ID>
     <Label>テレポートの魔法杖</Label>
-    <Effect>Teleport</Effect>
+    <ActionID>Teleport</ActionID>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>magicArrowWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>MagicArrowWand</ID>
     <Label>魔法の矢の魔法杖</Label>
-    <Effect>MagicArrow</Effect>
+    <ActionID>MagicArrow</ActionID>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>smallHealWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>SmallHealWand</ID>
     <Label>軽傷治癒の魔法杖</Label>
-    <Effect>SmallHeal</Effect>
+    <ActionID>SmallHeal</ActionID>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>iceBoltWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>IceBoltWand</ID>
     <Label>冷気の光線の魔法杖</Label>
-    <Effect>IceBolt</Effect>
+    <ActionID>IceBolt</ActionID>
   </ItemDef>
-  <ItemDef Parents="wandBase">
-    <ID>lightningBoltWand</ID>
+  <ItemDef Parents="WandBase">
+    <ID>LightningBoltWand</ID>
     <Label>電撃の光線の魔法杖</Label>
-    <Effect>LightningBolt</Effect>
+    <ActionID>LightningBolt</ActionID>
   </ItemDef>
   <ItemDef>
-    <ID>sign</ID>
+    <ID>Sign</ID>
+    <CategoryID>Sign</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Sign</Kind>
     <Label>木の看板</Label>
     <Power>1</Power>
     <Price>3</Price>
-    <Material>hinoki</Material>
+    <Material>Hinoki</Material>
     <Weight>340</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>cage</ID>
+    <ID>Cage</ID>
+    <CategoryID>Cage</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Cage</Kind>
     <Label>鉄の檻</Label>
     <Power>1</Power>
     <Price>24</Price>
-    <Material>iron</Material>
+    <Material>Iron</Material>
     <Weight>6800</Weight>
   </ItemDef>
   <ItemDef>
-    <ID>arrow</ID>
+    <ID>Arrow</ID>
+    <CategoryID>Arrow</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Arrow</Kind>
     <Label>矢</Label>
     <Power>2</Power>
     <Price>1</Price>
     <Weight>40</Weight>
     <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>metal</Group></li>
-      <li><MaterialID>obsidian</MaterialID></li>
-      <li><MaterialID>dragonScale</MaterialID></li>
+      <li>
+        <Group>Wood</Group>
+      </li>
+      <li>
+        <Group>Metal</Group>
+      </li>
+      <li>
+        <MaterialID>Obsidian</MaterialID>
+      </li>
+      <li>
+        <MaterialID>DragonScale</MaterialID>
+      </li>
     </Materials>
   </ItemDef>
   <ItemDef>
-    <ID>fireOil</ID>
+    <ID>FireOil</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Label>火炎のポーション</Label>
-    <Effect>fireOil</Effect>
+    <MixtureID>FireOil</MixtureID>
     <Power>10</Power>
     <Price>12</Price>
     <Weight>120</Weight>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>FireOil</Effect>
+        <Attack>Fire</Attack>
+        <PowerPercent>100</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>stormOil</ID>
+    <ID>StormOil</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Label>電撃のポーション</Label>
-    <Effect>stormOil</Effect>
+    <MixtureID>StormOil</MixtureID>
     <Power>9</Power>
     <Price>15</Price>
     <Weight>120</Weight>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>StormOil</Effect>
+        <Attack>Lightning</Attack>
+        <PowerPercent>100</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>nerveOil</ID>
+    <ID>NerveOil</ID>
+    <CategoryID>Potion</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Potion</Kind>
     <Label>麻痺のポーション</Label>
-    <Effect>nerveOil</Effect>
+    <MixtureID>NerveOil</MixtureID>
     <Power>4</Power>
     <Price>16</Price>
     <Weight>120</Weight>
-    <Material>water</Material>
+    <Material>Water</Material>
+    <Components>
+      <li>
+        <ID>Coating</ID>
+        <Class>Coating</Class>
+        <Effect>NerveOil</Effect>
+        <Attack>Poison4</Attack>
+        <PowerPercent>100</PowerPercent>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>torch</ID>
+    <ID>Torch</ID>
+    <CategoryID>Torch</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Torch</Kind>
     <Class>Resanagia.Item_Torch</Class>
     <Weight>400</Weight>
     <Label>松明</Label>
     <Power>120</Power>
     <Price>6</Price>
-    <Material>wax</Material>
+    <Material>Wax</Material>
   </ItemDef>
   <ItemDef>
-    <ID>moonSalt</ID>
+    <ID>MoonSalt</ID>
+    <CategoryID>Material</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Material</Kind>
     <Weight>120</Weight>
     <Label>月塩</Label>
     <Power>1</Power>
     <Price>15</Price>
-    <Material>salt</Material>
+    <Material>Salt</Material>
   </ItemDef>
   <ItemDef>
-    <ID>redCoral</ID>
+    <ID>RedCoral</ID>
+    <CategoryID>Material</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Material</Kind>
     <Weight>120</Weight>
     <Label>赤珊瑚</Label>
     <Power>1</Power>
     <Price>15</Price>
-    <Material>coral</Material>
+    <Material>Coral</Material>
   </ItemDef>
   <ItemDef>
-    <ID>mica</ID>
+    <ID>Mica</ID>
+    <CategoryID>Material</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Material</Kind>
     <Weight>120</Weight>
     <Label>ミカ</Label>
     <Power>1</Power>
     <Price>15</Price>
-    <Material>mica</Material>
+    <Material>Mica</Material>
+    <Components>
+      <li>
+        <ID>Catalyst</ID>
+        <Class>Catalyst</Class>
+        <Material>Mica</Material>
+        <Charges>2</Charges>
+        <Power>0</Power>
+      </li>
+    </Components>
   </ItemDef>
   <ItemDef>
-    <ID>ring</ID>
+    <ID>Ring</ID>
+    <CategoryID>Material</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Material</Kind>
     <Weight>120</Weight>
     <Label>銅環</Label>
     <Power>1</Power>
     <Price>15</Price>
-    <Material>copper</Material>
+    <Material>Copper</Material>
   </ItemDef>
   <ItemDef>
-    <ID>immortal</ID>
+    <ID>Immortal</ID>
+    <CategoryID>Blood</CategoryID>
+    <IsBase>true</IsBase>
     <Kind>Blood</Kind>
     <Weight>50</Weight>
     <Label>不老不死の血</Label>
     <Appearance>水色の雫</Appearance>
     <Power>1</Power>
     <Price>0</Price>
-    <Material>blood</Material>
+    <Material>Blood</Material>
   </ItemDef>
 </Defs>

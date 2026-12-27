@@ -4,9 +4,9 @@
     <Type>ShopDef</Type>
     <ID>Smith</ID>
     <Append>
-      <Stock>
-        <li><ID>rangerAxe</ID><ItemID>rangerAxe</ItemID><Count>1</Count></li>
-      </Stock>
+      <StockEntries>
+        <li><ID>RangerAxe</ID><ItemID>RangerAxe</ItemID><Count>1</Count></li>
+      </StockEntries>
     </Append>
   </DefPatch>
 </DefPatches>

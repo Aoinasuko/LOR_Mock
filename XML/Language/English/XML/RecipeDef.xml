@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Omelet" name="Vegetable omelet"/>
+  <Def id="EggStew" name="Meat and egg stew"/>
+  <Def id="EggCustard" name="Steamed fish custard"/>
+  <Def id="EggSandwich" name="Egg sandwich"/>
+  <Def id="EggCake" name="Nut omelet"/>
+</Language>

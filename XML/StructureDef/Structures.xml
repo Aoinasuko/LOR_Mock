@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <StructureDef AbstractID="keepFamily">
+  <StructureDef AbstractID="KeepFamily">
     <Layout>Keep</Layout>
     <Kind>Fort</Kind>
-    <GeneratorID>fort</GeneratorID>
-    <DepthBandID>fort</DepthBandID>
+    <GeneratorID>Fort</GeneratorID>
+    <DepthBandID>Fort</DepthBandID>
     <MinLevel>2</MinLevel>
     <MaxLevel>38</MaxLevel>
     <Biomes>
@@ -13,36 +13,36 @@
     <MinCount>10</MinCount>
     <MaxCount>20</MaxCount>
   </StructureDef>
-  <StructureDef Parents="keepFamily">
-    <ID>keep0</ID>
+  <StructureDef Parents="KeepFamily">
+    <ID>Keep0</ID>
     <Label>山砦</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="keepFamily">
-    <ID>keep1</ID>
+  <StructureDef Parents="KeepFamily">
+    <ID>Keep1</ID>
     <Label>監獄</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="keepFamily">
-    <ID>keep2</ID>
+  <StructureDef Parents="KeepFamily">
+    <ID>Keep2</ID>
     <Label>軍港跡</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="keepFamily">
-    <ID>keep3</ID>
+  <StructureDef Parents="KeepFamily">
+    <ID>Keep3</ID>
     <Label>関所</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="keepFamily">
-    <ID>keep4</ID>
+  <StructureDef Parents="KeepFamily">
+    <ID>Keep4</ID>
     <Label>城塞</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="towerFamily">
+  <StructureDef AbstractID="TowerFamily">
     <Layout>Tower</Layout>
     <Kind>Tower</Kind>
-    <GeneratorID>stairs</GeneratorID>
-    <DepthBandID>tower</DepthBandID>
+    <GeneratorID>Stairs</GeneratorID>
+    <DepthBandID>Tower</DepthBandID>
     <MinLevel>2</MinLevel>
     <MaxLevel>130</MaxLevel>
     <Biomes>
@@ -51,161 +51,161 @@
     <MinCount>10</MinCount>
     <MaxCount>20</MaxCount>
   </StructureDef>
-  <StructureDef Parents="towerFamily">
-    <ID>tower0</ID>
+  <StructureDef Parents="TowerFamily">
+    <ID>Tower0</ID>
     <Label>魔術師の塔</Label>
     <Motif>0</Motif>
     <Wizard>true</Wizard>
   </StructureDef>
-  <StructureDef Parents="towerFamily">
-    <ID>tower1</ID>
+  <StructureDef Parents="TowerFamily">
+    <ID>Tower1</ID>
     <Label>天文台</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="towerFamily">
-    <ID>tower2</ID>
+  <StructureDef Parents="TowerFamily">
+    <ID>Tower2</ID>
     <Label>灯台</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="towerFamily">
-    <ID>tower3</ID>
+  <StructureDef Parents="TowerFamily">
+    <ID>Tower3</ID>
     <Label>鐘楼</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="towerFamily">
-    <ID>tower4</ID>
+  <StructureDef Parents="TowerFamily">
+    <ID>Tower4</ID>
     <Label>狼煙台</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="hallFamily">
+  <StructureDef AbstractID="HallFamily">
     <Layout>Hall</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>fort</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Fort</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>3</MinLevel>
     <MaxLevel>155</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="hallFamily">
-    <ID>hall0</ID>
+  <StructureDef Parents="HallFamily">
+    <ID>Hall0</ID>
     <Label>大聖堂</Label>
     <Motif>0</Motif>
     <Memorial>true</Memorial>
   </StructureDef>
-  <StructureDef Parents="hallFamily">
-    <ID>hall1</ID>
+  <StructureDef Parents="HallFamily">
+    <ID>Hall1</ID>
     <Label>祭殿</Label>
     <Motif>1</Motif>
     <Memorial>true</Memorial>
   </StructureDef>
-  <StructureDef Parents="hallFamily">
-    <ID>hall2</ID>
+  <StructureDef Parents="HallFamily">
+    <ID>Hall2</ID>
     <Label>礼拝堂</Label>
     <Motif>2</Motif>
     <Memorial>true</Memorial>
   </StructureDef>
-  <StructureDef Parents="hallFamily">
-    <ID>hall3</ID>
+  <StructureDef Parents="HallFamily">
+    <ID>Hall3</ID>
     <Label>大図書館</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="hallFamily">
-    <ID>hall4</ID>
+  <StructureDef Parents="HallFamily">
+    <ID>Hall4</ID>
     <Label>謁見殿</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="caveFamily">
+  <StructureDef AbstractID="CaveFamily">
     <Layout>Cave</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>natural</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Natural</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>180</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="caveFamily">
-    <ID>cave0</ID>
+  <StructureDef Parents="CaveFamily">
+    <ID>Cave0</ID>
     <Label>鍾乳洞</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="caveFamily">
-    <ID>cave1</ID>
+  <StructureDef Parents="CaveFamily">
+    <ID>Cave1</ID>
     <Label>岩窟</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="caveFamily">
-    <ID>cave2</ID>
+  <StructureDef Parents="CaveFamily">
+    <ID>Cave2</ID>
     <Label>竜穴</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="caveFamily">
-    <ID>cave3</ID>
+  <StructureDef Parents="CaveFamily">
+    <ID>Cave3</ID>
     <Label>風穴</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="caveFamily">
-    <ID>cave4</ID>
+  <StructureDef Parents="CaveFamily">
+    <ID>Cave4</ID>
     <Label>地下水脈</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="mazeFamily">
+  <StructureDef AbstractID="MazeFamily">
     <Layout>Maze</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>vault</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Vault</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>4</MinLevel>
     <MaxLevel>175</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="mazeFamily">
-    <ID>maze0</ID>
+  <StructureDef Parents="MazeFamily">
+    <ID>Maze0</ID>
     <Label>地下墓地</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="mazeFamily">
-    <ID>maze1</ID>
+  <StructureDef Parents="MazeFamily">
+    <ID>Maze1</ID>
     <Label>迷宮</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="mazeFamily">
-    <ID>maze2</ID>
+  <StructureDef Parents="MazeFamily">
+    <ID>Maze2</ID>
     <Label>地下牢</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="mazeFamily">
-    <ID>maze3</ID>
+  <StructureDef Parents="MazeFamily">
+    <ID>Maze3</ID>
     <Label>試練場</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="mazeFamily">
-    <ID>maze4</ID>
+  <StructureDef Parents="MazeFamily">
+    <ID>Maze4</ID>
     <Label>隠し金庫</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="mineFamily">
+  <StructureDef AbstractID="MineFamily">
     <Layout>Mine</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>fort</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Fort</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>2</MinLevel>
     <MaxLevel>165</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="mineFamily">
-    <ID>mine0</ID>
+  <StructureDef Parents="MineFamily">
+    <ID>Mine0</ID>
     <Label>廃鉱</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="mineFamily">
-    <ID>mine1</ID>
+  <StructureDef Parents="MineFamily">
+    <ID>Mine1</ID>
     <Label>塩坑</Label>
     <Motif>1</Motif>
     <Biomes>
@@ -214,200 +214,287 @@
       <li>Snow</li>
       <li>Alpine</li>
     </Biomes>
-    <GeneratorID>gallery</GeneratorID>
+    <GeneratorID>Gallery</GeneratorID>
   </StructureDef>
-  <StructureDef Parents="mineFamily">
-    <ID>mine2</ID>
+  <StructureDef Parents="MineFamily">
+    <ID>Mine2</ID>
     <Label>宝石鉱床</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="mineFamily">
-    <ID>mine3</ID>
+  <StructureDef Parents="MineFamily">
+    <ID>Mine3</ID>
     <Label>採石場</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="mineFamily">
-    <ID>mine4</ID>
+  <StructureDef Parents="MineFamily">
+    <ID>Mine4</ID>
     <Label>熔鉱炉跡</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="courtFamily">
+  <StructureDef AbstractID="CourtFamily">
     <Layout>Court</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>fort</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Fort</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>120</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="courtFamily">
-    <ID>court0</ID>
+  <StructureDef Parents="CourtFamily">
+    <ID>Court0</ID>
     <Label>円形闘技場</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="courtFamily">
-    <ID>court1</ID>
+  <StructureDef Parents="CourtFamily">
+    <ID>Court1</ID>
     <Label>石舞台</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="courtFamily">
-    <ID>court2</ID>
+  <StructureDef Parents="CourtFamily">
+    <ID>Court2</ID>
     <Label>環状列石</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="courtFamily">
-    <ID>court3</ID>
+  <StructureDef Parents="CourtFamily">
+    <ID>Court3</ID>
     <Label>決闘場</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="courtFamily">
-    <ID>court4</ID>
+  <StructureDef Parents="CourtFamily">
+    <ID>Court4</ID>
     <Label>剣塚</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="palaceFamily">
+  <StructureDef AbstractID="PalaceFamily">
     <Layout>Palace</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>fort</GeneratorID>
-    <DepthBandID>dungeon</DepthBandID>
+    <GeneratorID>Fort</GeneratorID>
+    <DepthBandID>Dungeon</DepthBandID>
     <MinLevel>3</MinLevel>
     <MaxLevel>168</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="palaceFamily">
-    <ID>palace0</ID>
+  <StructureDef Parents="PalaceFamily">
+    <ID>Palace0</ID>
     <Label>大浴場跡</Label>
     <Motif>0</Motif>
   </StructureDef>
-  <StructureDef Parents="palaceFamily">
-    <ID>palace1</ID>
+  <StructureDef Parents="PalaceFamily">
+    <ID>Palace1</ID>
     <Label>王宮跡</Label>
     <Motif>1</Motif>
   </StructureDef>
-  <StructureDef Parents="palaceFamily">
-    <ID>palace2</ID>
+  <StructureDef Parents="PalaceFamily">
+    <ID>Palace2</ID>
     <Label>修道院跡</Label>
     <Motif>2</Motif>
   </StructureDef>
-  <StructureDef Parents="palaceFamily">
-    <ID>palace3</ID>
+  <StructureDef Parents="PalaceFamily">
+    <ID>Palace3</ID>
     <Label>水道橋跡</Label>
     <Motif>3</Motif>
   </StructureDef>
-  <StructureDef Parents="palaceFamily">
-    <ID>palace4</ID>
+  <StructureDef Parents="PalaceFamily">
+    <ID>Palace4</ID>
     <Label>離宮跡</Label>
     <Motif>4</Motif>
   </StructureDef>
-  <StructureDef AbstractID="twinFangsFamily">
+  <StructureDef AbstractID="TwinFangsFamily">
     <Layout>Cave</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>pairedDens</GeneratorID>
-    <DepthBandID>den</DepthBandID>
+    <GeneratorID>PairedDens</GeneratorID>
+    <DepthBandID>Den</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>32</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="twinFangsFamily">
-    <ID>twinFangs</ID>
+  <StructureDef Parents="TwinFangsFamily">
+    <ID>TwinFangs</ID>
     <Label>二つ牙の岩屋</Label>
     <Motif>0</Motif>
-    <Pack>twinFangs</Pack>
+    <Pack>TwinFangs</Pack>
+    <Components>
+      <li>
+        <ID>Pack</ID>
+        <Class>Pack</Class>
+        <Label>二つ牙の岩屋</Label>
+        <Kind>Cave</Kind>
+        <Clans>
+          <li>Orc</li>
+          <li>Goblin</li>
+          <li>Dog</li>
+        </Clans>
+        <Min>3</Min>
+        <Max>5</Max>
+        <Story>白い岩が牙のように突き出た二つの穴に、別々の道から獲物が運び込まれた。</Story>
+      </li>
+    </Components>
   </StructureDef>
-  <StructureDef Parents="twinFangsFamily">
-    <ID>whistleHole</ID>
+  <StructureDef Parents="TwinFangsFamily">
+    <ID>WhistleHole</ID>
     <Label>口笛の風穴</Label>
     <Motif>1</Motif>
-    <Pack>whistleHole</Pack>
-    <GeneratorID>windPipes</GeneratorID>
+    <Pack>WhistleHole</Pack>
+    <GeneratorID>WindPipes</GeneratorID>
+    <Components>
+      <li>
+        <ID>Pack</ID>
+        <Class>Pack</Class>
+        <Label>口笛の風穴</Label>
+        <Kind>Cave</Kind>
+        <Clans>
+          <li>Dog</li>
+          <li>Bat</li>
+          <li>Feline</li>
+          <li>Goblin</li>
+        </Clans>
+        <Min>3</Min>
+        <Max>5</Max>
+        <Story>日暮れに岩の隙間がひゅうと鳴ると、奥からいくつもの声が応えた。</Story>
+      </li>
+    </Components>
   </StructureDef>
-  <StructureDef Parents="twinFangsFamily">
-    <ID>silkWell</ID>
+  <StructureDef Parents="TwinFangsFamily">
+    <ID>SilkWell</ID>
     <Label>銀糸の縦穴</Label>
     <Motif>2</Motif>
-    <Pack>silkWell</Pack>
-    <GeneratorID>silverLedges</GeneratorID>
-    <DepthBandID>shaft</DepthBandID>
+    <Pack>SilkWell</Pack>
+    <GeneratorID>SilverLedges</GeneratorID>
+    <DepthBandID>Shaft</DepthBandID>
+    <Components>
+      <li>
+        <ID>Pack</ID>
+        <Class>Pack</Class>
+        <Label>銀糸の縦穴</Label>
+        <Kind>Cave</Kind>
+        <Clans>
+          <li>Harpies</li>
+          <li>Serpent</li>
+          <li>Insect</li>
+          <li>Raiders</li>
+          <li>Goblin</li>
+        </Clans>
+        <Min>3</Min>
+        <Max>5</Max>
+        <Story>岩肌の銀の筋を追って降りた鉱夫のうち、地上に戻れたのは一人だけだった。</Story>
+      </li>
+    </Components>
   </StructureDef>
-  <StructureDef Parents="twinFangsFamily">
-    <ID>drumVault</ID>
+  <StructureDef Parents="TwinFangsFamily">
+    <ID>DrumVault</ID>
     <Label>鳴り石の洞</Label>
     <Motif>3</Motif>
-    <Pack>drumVault</Pack>
-    <GeneratorID>echoChamber</GeneratorID>
-    <DepthBandID>shaft</DepthBandID>
+    <Pack>DrumVault</Pack>
+    <GeneratorID>EchoChamber</GeneratorID>
+    <DepthBandID>Shaft</DepthBandID>
+    <Components>
+      <li>
+        <ID>Pack</ID>
+        <Class>Pack</Class>
+        <Label>鳴り石の洞</Label>
+        <Kind>Cave</Kind>
+        <Clans>
+          <li>Orc</li>
+          <li>Goblin</li>
+          <li>Fairy</li>
+          <li>Nymph</li>
+          <li>Imp</li>
+        </Clans>
+        <Min>3</Min>
+        <Max>4</Max>
+        <Story>空洞を抱えた大岩が、足音を太鼓のように谷じゅうに響かせた。</Story>
+      </li>
+    </Components>
   </StructureDef>
-  <StructureDef Parents="twinFangsFamily">
-    <ID>moonPool</ID>
+  <StructureDef Parents="TwinFangsFamily">
+    <ID>MoonPool</ID>
     <Label>月映えの水窟</Label>
     <Motif>4</Motif>
-    <Pack>moonPool</Pack>
-    <GeneratorID>poolBanks</GeneratorID>
+    <Pack>MoonPool</Pack>
+    <GeneratorID>PoolBanks</GeneratorID>
+    <Components>
+      <li>
+        <ID>Pack</ID>
+        <Class>Pack</Class>
+        <Label>月映えの水窟</Label>
+        <Kind>Cave</Kind>
+        <Clans>
+          <li>Slime</li>
+          <li>Serpent</li>
+          <li>Eye</li>
+          <li>Bat</li>
+          <li>Dog</li>
+        </Clans>
+        <Min>3</Min>
+        <Max>4</Max>
+        <Story>天井の裂け目から月がのぞく晩には、水を飲みに来る獣が一頭ずつ消えた。</Story>
+      </li>
+    </Components>
   </StructureDef>
-  <StructureDef AbstractID="watchtowerFamily">
+  <StructureDef AbstractID="WatchtowerFamily">
     <Layout>Tower</Layout>
     <Kind>Tower</Kind>
-    <GeneratorID>stairs</GeneratorID>
-    <DepthBandID>small</DepthBandID>
+    <GeneratorID>Stairs</GeneratorID>
+    <DepthBandID>Small</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>15</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="watchtowerFamily">
-    <ID>watchtower</ID>
+  <StructureDef Parents="WatchtowerFamily">
+    <ID>Watchtower</ID>
     <Label>物見やぐら</Label>
     <Motif>2</Motif>
     <Small>true</Small>
     <MinCount>10</MinCount>
     <MaxCount>20</MaxCount>
   </StructureDef>
-  <StructureDef AbstractID="relicRuinFamily">
+  <StructureDef AbstractID="RelicRuinFamily">
     <Layout>Maze</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>vault</GeneratorID>
-    <DepthBandID>small</DepthBandID>
+    <GeneratorID>Vault</GeneratorID>
+    <DepthBandID>Small</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>22</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="relicRuinFamily">
-    <ID>relicRuin</ID>
+  <StructureDef Parents="RelicRuinFamily">
+    <ID>RelicRuin</ID>
     <Label>小さな遺跡</Label>
     <Motif>0</Motif>
     <Small>true</Small>
   </StructureDef>
-  <StructureDef AbstractID="hillShrineFamily">
+  <StructureDef AbstractID="HillShrineFamily">
     <Layout>Hall</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>stairs</GeneratorID>
-    <DepthBandID>small</DepthBandID>
+    <GeneratorID>Stairs</GeneratorID>
+    <DepthBandID>Small</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>20</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="hillShrineFamily">
-    <ID>hillShrine</ID>
+  <StructureDef Parents="HillShrineFamily">
+    <ID>HillShrine</ID>
     <Label>丘の祠</Label>
     <Motif>2</Motif>
     <Small>true</Small>
   </StructureDef>
-  <StructureDef AbstractID="breezeCavernFamily">
+  <StructureDef AbstractID="BreezeCavernFamily">
     <Layout>Cave</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>breezeTubes</GeneratorID>
-    <DepthBandID>den</DepthBandID>
+    <GeneratorID>BreezeTubes</GeneratorID>
+    <DepthBandID>Den</DepthBandID>
     <MinLevel>2</MinLevel>
     <MaxLevel>45</MaxLevel>
     <Biomes>
@@ -415,138 +502,566 @@
       <li>Alpine</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>breezeCavern</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>BreezeCavern</ID>
     <Label>風抜けの横穴</Label>
     <Motif>0</Motif>
     <Mountainside>Cave</Mountainside>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>frostVein</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>FrostVein</ID>
     <Label>氷柱の岩窟</Label>
     <Motif>1</Motif>
     <Mountainside>Cave</Mountainside>
     <Biomes>
       <li>Alpine</li>
     </Biomes>
-    <GeneratorID>frostVeins</GeneratorID>
-    <DepthBandID>shaft</DepthBandID>
+    <GeneratorID>FrostVeins</GeneratorID>
+    <DepthBandID>Shaft</DepthBandID>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>goblinWarren</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>GoblinWarren</ID>
     <Label>ゴブリンの隠れ里</Label>
     <Motif>2</Motif>
     <Mountainside>Goblin</Mountainside>
     <Guards>
-      <li>goblin</li>
-      <li>goblinWarrior</li>
-      <li>goblinFencer</li>
+      <li>Goblin</li>
+      <li>GoblinWarrior</li>
+      <li>GoblinFencer</li>
     </Guards>
-    <GeneratorID>burrows</GeneratorID>
+    <GeneratorID>Burrows</GeneratorID>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>goblinForge</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>GoblinForge</ID>
     <Label>ゴブリンの鍛冶場</Label>
     <Motif>3</Motif>
     <Mountainside>Goblin</Mountainside>
     <Guards>
-      <li>goblinMage</li>
-      <li>goblinFencer</li>
-      <li>goblinWarrior</li>
+      <li>GoblinMage</li>
+      <li>GoblinFencer</li>
+      <li>GoblinWarrior</li>
     </Guards>
-    <GeneratorID>forgeHalls</GeneratorID>
-    <DepthBandID>shaft</DepthBandID>
+    <GeneratorID>ForgeHalls</GeneratorID>
+    <DepthBandID>Shaft</DepthBandID>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>thievesVault</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>ThievesVault</ID>
     <Label>盗賊の隠し蔵</Label>
     <Motif>4</Motif>
     <Mountainside>Bandit</Mountainside>
     <Guards>
-      <li>banditHuman</li>
-      <li>banditHobbit</li>
+      <li>BanditHuman</li>
+      <li>BanditHobbit</li>
     </Guards>
-    <GeneratorID>cacheVaults</GeneratorID>
+    <GeneratorID>CacheVaults</GeneratorID>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef Parents="breezeCavernFamily">
-    <ID>banditGrotto</ID>
+  <StructureDef Parents="BreezeCavernFamily">
+    <ID>BanditGrotto</ID>
     <Label>山賊の岩屋</Label>
     <Motif>0</Motif>
     <Mountainside>Bandit</Mountainside>
     <Guards>
-      <li>banditHuman</li>
-      <li>banditHobbit</li>
-      <li>banditFairy</li>
+      <li>BanditHuman</li>
+      <li>BanditHobbit</li>
+      <li>BanditFairy</li>
     </Guards>
-    <GeneratorID>banditRooms</GeneratorID>
-    <DepthBandID>shaft</DepthBandID>
+    <GeneratorID>BanditRooms</GeneratorID>
+    <DepthBandID>Shaft</DepthBandID>
+    <Priority>10</Priority>
+    <StructureClass>Resanagia.Structure_Mountain</StructureClass>
   </StructureDef>
-  <StructureDef AbstractID="flasiaCaveFamily">
+  <StructureDef AbstractID="FlasiaCaveFamily">
     <Layout>Cave</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>flasiaFissure</GeneratorID>
-    <DepthBandID>flasiaBelow</DepthBandID>
+    <GeneratorID>FlasiaFissure</GeneratorID>
+    <DepthBandID>FlasiaBelow</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>200</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="flasiaCaveFamily">
-    <ID>flasiaCave</ID>
+  <StructureDef Parents="FlasiaCaveFamily">
+    <ID>FlasiaCave</ID>
     <Label>裂け目の洞窟</Label>
     <Motif>3</Motif>
     <Flasia>Cave</Flasia>
   </StructureDef>
-  <StructureDef AbstractID="flasiaRuinFamily">
+  <StructureDef AbstractID="FlasiaRuinFamily">
     <Layout>Hall</Layout>
     <Kind>Dungeon</Kind>
-    <GeneratorID>flasiaOratory</GeneratorID>
-    <DepthBandID>flasiaBelow</DepthBandID>
+    <GeneratorID>FlasiaOratory</GeneratorID>
+    <DepthBandID>FlasiaBelow</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>200</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="flasiaRuinFamily">
-    <ID>flasiaRuin</ID>
+  <StructureDef Parents="FlasiaRuinFamily">
+    <ID>FlasiaRuin</ID>
     <Label>祈りの遺跡</Label>
     <Motif>1</Motif>
     <Flasia>Ruin</Flasia>
   </StructureDef>
-  <StructureDef AbstractID="flasiaTowerFamily">
+  <StructureDef AbstractID="FlasiaTowerFamily">
     <Layout>Tower</Layout>
     <Kind>Tower</Kind>
-    <GeneratorID>flasiaSpire</GeneratorID>
-    <DepthBandID>flasiaAbove</DepthBandID>
+    <GeneratorID>FlasiaSpire</GeneratorID>
+    <DepthBandID>FlasiaAbove</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>200</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="flasiaTowerFamily">
-    <ID>flasiaTower</ID>
+  <StructureDef Parents="FlasiaTowerFamily">
+    <ID>FlasiaTower</ID>
     <Label>螺旋の塔</Label>
     <Motif>4</Motif>
     <Flasia>Tower</Flasia>
   </StructureDef>
-  <StructureDef AbstractID="flasiaFortFamily">
+  <StructureDef AbstractID="FlasiaFortFamily">
     <Layout>Keep</Layout>
     <Kind>Fort</Kind>
-    <GeneratorID>flasiaRedoubt</GeneratorID>
-    <DepthBandID>flasiaBelow</DepthBandID>
+    <GeneratorID>FlasiaRedoubt</GeneratorID>
+    <DepthBandID>FlasiaBelow</DepthBandID>
     <MinLevel>1</MinLevel>
     <MaxLevel>200</MaxLevel>
     <Biomes>
       <li>*</li>
     </Biomes>
   </StructureDef>
-  <StructureDef Parents="flasiaFortFamily">
-    <ID>flasiaFort</ID>
+  <StructureDef Parents="FlasiaFortFamily">
+    <ID>FlasiaFort</ID>
     <Label>四隅の砦</Label>
     <Motif>2</Motif>
     <Flasia>Fort</Flasia>
+  </StructureDef>
+  <StructureDef>
+    <ID>Small</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>2</Min>
+            <Max>3</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Fort</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>3</Min>
+            <Max>6</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Tower</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>12</Min>
+            <Max>40</Max>
+          </li>
+          <li>
+            <Weight>9</Weight>
+            <Min>2</Min>
+            <Max>9</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Dungeon</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>48</Weight>
+            <Min>3</Min>
+            <Max>5</Max>
+          </li>
+          <li>
+            <Weight>30</Weight>
+            <Min>6</Min>
+            <Max>12</Max>
+          </li>
+          <li>
+            <Weight>14</Weight>
+            <Min>13</Min>
+            <Max>30</Max>
+          </li>
+          <li>
+            <Weight>8</Weight>
+            <Min>31</Min>
+            <Max>50</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Dragon</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>4</Min>
+            <Max>4</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Study</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>2</Min>
+            <Max>5</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Observatory</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>100</Min>
+            <Max>100</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Deep</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>50</Min>
+            <Max>50</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Den</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>3</Weight>
+            <Min>3</Min>
+            <Max>4</Max>
+          </li>
+          <li>
+            <Weight>1</Weight>
+            <Min>5</Min>
+            <Max>6</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Shaft</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>1</Weight>
+            <Min>3</Min>
+            <Max>4</Max>
+          </li>
+          <li>
+            <Weight>3</Weight>
+            <Min>5</Min>
+            <Max>6</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>FlasiaBelow</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>6</Weight>
+            <Min>3</Min>
+            <Max>4</Max>
+          </li>
+          <li>
+            <Weight>3</Weight>
+            <Min>5</Min>
+            <Max>6</Max>
+          </li>
+          <li>
+            <Weight>1</Weight>
+            <Min>7</Min>
+            <Max>9</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>FlasiaAbove</ID>
+    <Components>
+      <li>
+        <ID>DepthBand</ID>
+        <Class>DepthBand</Class>
+        <Bands>
+          <li>
+            <Weight>6</Weight>
+            <Min>3</Min>
+            <Max>5</Max>
+          </li>
+          <li>
+            <Weight>3</Weight>
+            <Min>6</Min>
+            <Max>7</Max>
+          </li>
+          <li>
+            <Weight>1</Weight>
+            <Min>8</Min>
+            <Max>10</Max>
+          </li>
+        </Bands>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Specwing</ID>
+    <Label>スペクウィング</Label>
+    <Components>
+      <li>
+        <ID>Settlement</ID>
+        <Class>Settlement</Class>
+        <Description>妖精が暮らす巨樹の街。幹を巻く木道は樹冠の露店へ続く。</Description>
+        <Biome>Forest</Biome>
+        <FixBuildID>Specwing</FixBuildID>
+        <Residents>Fairy</Residents>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect001</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Rubble</Hazard>
+        <Hint>崩れた石壁</Hint>
+        <Names>
+          <li>未踏の</li>
+          <li>封印された</li>
+          <li>忘却の</li>
+          <li>崩落した</li>
+          <li>瓦礫に埋もれた</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect002</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Flood</Hazard>
+        <Hint>水に沈んだ床</Hint>
+        <Names>
+          <li>露に濡れた</li>
+          <li>湧泉の</li>
+          <li>水没した</li>
+          <li>奔流の</li>
+          <li>飛瀑の</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect003</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Roots</Hazard>
+        <Hint>繁茂する樹木</Hint>
+        <Names>
+          <li>苔むした</li>
+          <li>常緑の</li>
+          <li>樹根に覆われた</li>
+          <li>棘の</li>
+          <li>密林に沈んだ</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect004</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Rift</Hazard>
+        <Hint>落差のある床</Hint>
+        <Names>
+          <li>風化した</li>
+          <li>段丘の</li>
+          <li>断層の</li>
+          <li>険崖の</li>
+          <li>大断裂の</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect005</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Fire</Hazard>
+        <Hint>溶岩の流れ</Hint>
+        <Names>
+          <li>煤けた</li>
+          <li>燻る</li>
+          <li>燐火の</li>
+          <li>灼熱の</li>
+          <li>溶岩に呑まれた</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect006</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Rubble</Hazard>
+        <Hint>崩れた天井</Hint>
+        <Names>
+          <li>亀裂の走る</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect007</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Flood</Hazard>
+        <Hint>足元の湧き水</Hint>
+        <Names>
+          <li>滴る雫の</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect008</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Roots</Hazard>
+        <Hint>床を覆う根</Hint>
+        <Names>
+          <li>蔦の絡む</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect009</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Rift</Hazard>
+        <Hint>切れ落ちた岩棚</Hint>
+        <Names>
+          <li>風鳴りの</li>
+        </Names>
+      </li>
+    </Components>
+  </StructureDef>
+  <StructureDef>
+    <ID>Aspect010</ID>
+    <Components>
+      <li>
+        <ID>StructureVariant</ID>
+        <Class>StructureVariant</Class>
+        <Hazard>Fire</Hazard>
+        <Hint>熱を帯びた岩</Hint>
+        <Names>
+          <li>灰に覆われた</li>
+        </Names>
+      </li>
+    </Components>
   </StructureDef>
 </Defs>

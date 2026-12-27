@@ -1,18 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <ShopDef Parents="marketBase">
-    <ID>bakery</ID>
+  <ShopDef Parents="MarketBase">
+    <ID>Bakery</ID>
     <Label>パン屋</Label>
-    <Stock>
-      <li><ID>bread</ID><ItemID>bread</ItemID><Count>12</Count></li>
-      <li><ID>rations</ID><ItemID>rations</ItemID><Count>3</Count></li>
-      <li><ID>porridge</ID><ItemID>porridge</ItemID><Count>3</Count></li>
-      <li><ID>pear</ID><ItemID>pear</ItemID><Count>4</Count></li>
-      <li><ID>egg</ID><ItemID>egg</ItemID><Count>3</Count></li>
-    </Stock>
+    <StockEntries>
+      <li>
+        <ID>Bread</ID>
+        <ItemID>Bread</ItemID>
+        <Count>12</Count>
+      </li>
+      <li>
+        <ID>Rations</ID>
+        <ItemID>Rations</ItemID>
+        <Count>3</Count>
+      </li>
+      <li>
+        <ID>Porridge</ID>
+        <ItemID>Porridge</ItemID>
+        <Count>3</Count>
+      </li>
+      <li>
+        <ID>Pear</ID>
+        <ItemID>Pear</ItemID>
+        <Count>4</Count>
+      </li>
+      <li>
+        <ID>Egg</ID>
+        <ItemID>Egg</ItemID>
+        <Count>3</Count>
+      </li>
+    </StockEntries>
   </ShopDef>
-  <ShopDef Parents="magicBase">
-    <ID>bookshop</ID>
+  <ShopDef Parents="MagicBase">
+    <ID>Bookshop</ID>
     <Label>書店</Label>
     <KeepKinds>
       <li>Book</li>
@@ -21,29 +41,61 @@
       <li>Journal</li>
     </KeepKinds>
     <Extras>
-      <li><ID>blankBook</ID><ItemID>blankBook</ItemID><Count>2</Count></li>
-      <li><ID>journal</ID><ItemID>journal</ItemID><Count>2</Count></li>
+      <li>
+        <ID>BlankBook</ID>
+        <ItemID>BlankBook</ItemID>
+        <Count>2</Count>
+      </li>
+      <li>
+        <ID>Journal</ID>
+        <ItemID>Journal</ItemID>
+        <Count>2</Count>
+      </li>
     </Extras>
   </ShopDef>
-  <ShopDef Parents="marketBase">
-    <ID>drinks</ID>
+  <ShopDef Parents="MarketBase">
+    <ID>Drinks</ID>
     <Label>飲み物と軽食</Label>
-    <Stock>
-      <li><ID>waterskin</ID><ItemID>waterskin</ItemID><Count>6</Count></li>
-      <li><ID>balm</ID><ItemID>balm</ItemID><Count>4</Count></li>
-      <li><ID>mana</ID><ItemID>mana</ItemID><Count>3</Count></li>
-      <li><ID>bread</ID><ItemID>bread</ItemID><Count>4</Count></li>
-      <li><ID>fish</ID><ItemID>fish</ItemID><Count>3</Count></li>
-      <li><ID>pear</ID><ItemID>pear</ItemID><Count>3</Count></li>
-    </Stock>
+    <StockEntries>
+      <li>
+        <ID>Waterskin</ID>
+        <ItemID>Waterskin</ItemID>
+        <Count>6</Count>
+      </li>
+      <li>
+        <ID>Balm</ID>
+        <ItemID>Balm</ItemID>
+        <Count>4</Count>
+      </li>
+      <li>
+        <ID>Mana</ID>
+        <ItemID>Mana</ItemID>
+        <Count>3</Count>
+      </li>
+      <li>
+        <ID>Bread</ID>
+        <ItemID>Bread</ItemID>
+        <Count>4</Count>
+      </li>
+      <li>
+        <ID>Fish</ID>
+        <ItemID>GrilledRiverFish</ItemID>
+        <Count>3</Count>
+      </li>
+      <li>
+        <ID>Pear</ID>
+        <ItemID>Pear</ItemID>
+        <Count>3</Count>
+      </li>
+    </StockEntries>
   </ShopDef>
-  <ShopDef Parents="generalStoreBase">
-    <ID>specwingGoods</ID>
+  <ShopDef Parents="GeneralStoreBase">
+    <ID>SpecwingGoods</ID>
     <Label>雑貨店</Label>
     <TreeFurniture>1</TreeFurniture>
   </ShopDef>
-  <ShopDef Parents="magicBase">
-    <ID>towerMage</ID>
+  <ShopDef Parents="MagicBase">
+    <ID>TowerMage</ID>
     <Label>塔の魔術師</Label>
     <WizardTower>true</WizardTower>
     <OpeningBook>Legendary</OpeningBook>

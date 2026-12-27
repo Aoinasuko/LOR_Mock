@@ -18,18 +18,48 @@
     </Likes>
     <Description>近接・射撃が命中すると5％で会心。物理ダメージが2倍になる。</Description>
     <Stats>
-      <li><ID>Strength</ID><Every>15</Every></li>
-      <li><ID>Endurance</ID><Every>20</Every></li>
-      <li><ID>Dexterity</ID><Every>35</Every></li>
-      <li><ID>Charisma</ID><Every>45</Every></li>
-      <li><ID>Intellect</ID><Every>60</Every></li>
+      <li>
+        <ID>Strength</ID>
+        <Every>15</Every>
+      </li>
+      <li>
+        <ID>Endurance</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Dexterity</ID>
+        <Every>35</Every>
+      </li>
+      <li>
+        <ID>Charisma</ID>
+        <Every>45</Every>
+      </li>
+      <li>
+        <ID>Intellect</ID>
+        <Every>60</Every>
+      </li>
     </Stats>
     <Skills>
-      <li><ID>unarmed</ID><Every>10</Every></li>
-      <li><ID>evasion</ID><Every>12</Every></li>
-      <li><ID>sword</ID><Every>20</Every></li>
-      <li><ID>bow</ID><Every>25</Every></li>
-      <li><ID>breakfall</ID><Every>30</Every></li>
+      <li>
+        <ID>Unarmed</ID>
+        <Every>10</Every>
+      </li>
+      <li>
+        <ID>Evasion</ID>
+        <Every>12</Every>
+      </li>
+      <li>
+        <ID>Sword</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Bow</ID>
+        <Every>25</Every>
+      </li>
+      <li>
+        <ID>Breakfall</ID>
+        <Every>30</Every>
+      </li>
     </Skills>
   </FaithDef>
   <FaithDef>
@@ -50,18 +80,48 @@
     </Likes>
     <Description>自分で唱える魔法の消費MPを半減する。端数切り上げ。</Description>
     <Stats>
-      <li><ID>Magic</ID><Every>15</Every></li>
-      <li><ID>Intellect</ID><Every>20</Every></li>
-      <li><ID>Dexterity</ID><Every>35</Every></li>
-      <li><ID>Endurance</ID><Every>45</Every></li>
-      <li><ID>Charisma</ID><Every>60</Every></li>
+      <li>
+        <ID>Magic</ID>
+        <Every>15</Every>
+      </li>
+      <li>
+        <ID>Intellect</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Dexterity</ID>
+        <Every>35</Every>
+      </li>
+      <li>
+        <ID>Endurance</ID>
+        <Every>45</Every>
+      </li>
+      <li>
+        <ID>Charisma</ID>
+        <Every>60</Every>
+      </li>
     </Stats>
     <Skills>
-      <li><ID>reading</ID><Every>10</Every></li>
-      <li><ID>binding</ID><Every>12</Every></li>
-      <li><ID>fireArrow</ID><Every>20</Every></li>
-      <li><ID>heal</ID><Every>25</Every></li>
-      <li><ID>identify</ID><Every>30</Every></li>
+      <li>
+        <ID>Reading</ID>
+        <Every>10</Every>
+      </li>
+      <li>
+        <ID>Binding</ID>
+        <Every>12</Every>
+      </li>
+      <li>
+        <ID>FireArrow</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Heal</ID>
+        <Every>25</Every>
+      </li>
+      <li>
+        <ID>Identify</ID>
+        <Every>30</Every>
+      </li>
     </Skills>
   </FaithDef>
   <FaithDef>
@@ -82,18 +142,48 @@
     </Likes>
     <Description>商店や行商人との取引で、時折さらに2割引きになる。</Description>
     <Stats>
-      <li><ID>Dexterity</ID><Every>15</Every></li>
-      <li><ID>Charisma</ID><Every>20</Every></li>
-      <li><ID>Intellect</ID><Every>35</Every></li>
-      <li><ID>Strength</ID><Every>45</Every></li>
-      <li><ID>Endurance</ID><Every>60</Every></li>
+      <li>
+        <ID>Dexterity</ID>
+        <Every>15</Every>
+      </li>
+      <li>
+        <ID>Charisma</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Intellect</ID>
+        <Every>35</Every>
+      </li>
+      <li>
+        <ID>Strength</ID>
+        <Every>45</Every>
+      </li>
+      <li>
+        <ID>Endurance</ID>
+        <Every>60</Every>
+      </li>
     </Stats>
     <Skills>
-      <li><ID>detection</ID><Every>10</Every></li>
-      <li><ID>negotiation</ID><Every>12</Every></li>
-      <li><ID>theft</ID><Every>20</Every></li>
-      <li><ID>toolmaking</ID><Every>25</Every></li>
-      <li><ID>mixing</ID><Every>30</Every></li>
+      <li>
+        <ID>Detection</ID>
+        <Every>10</Every>
+      </li>
+      <li>
+        <ID>Negotiation</ID>
+        <Every>12</Every>
+      </li>
+      <li>
+        <ID>Theft</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Toolmaking</ID>
+        <Every>25</Every>
+      </li>
+      <li>
+        <ID>Mixing</ID>
+        <Every>30</Every>
+      </li>
     </Skills>
   </FaithDef>
   <FaithDef>
@@ -114,18 +204,48 @@
     </Likes>
     <Description>釣りと野外採取が成功しやすくなり、畑の収穫が1個増える。</Description>
     <Stats>
-      <li><ID>Endurance</ID><Every>15</Every></li>
-      <li><ID>Dexterity</ID><Every>20</Every></li>
-      <li><ID>Intellect</ID><Every>35</Every></li>
-      <li><ID>Strength</ID><Every>45</Every></li>
-      <li><ID>Charisma</ID><Every>60</Every></li>
+      <li>
+        <ID>Endurance</ID>
+        <Every>15</Every>
+      </li>
+      <li>
+        <ID>Dexterity</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Intellect</ID>
+        <Every>35</Every>
+      </li>
+      <li>
+        <ID>Strength</ID>
+        <Every>45</Every>
+      </li>
+      <li>
+        <ID>Charisma</ID>
+        <Every>60</Every>
+      </li>
     </Stats>
     <Skills>
-      <li><ID>farming</ID><Every>10</Every></li>
-      <li><ID>fishing</ID><Every>12</Every></li>
-      <li><ID>foraging</ID><Every>20</Every></li>
-      <li><ID>cooking</ID><Every>25</Every></li>
-      <li><ID>alchemy</ID><Every>30</Every></li>
+      <li>
+        <ID>Farming</ID>
+        <Every>10</Every>
+      </li>
+      <li>
+        <ID>Fishing</ID>
+        <Every>12</Every>
+      </li>
+      <li>
+        <ID>Foraging</ID>
+        <Every>20</Every>
+      </li>
+      <li>
+        <ID>Cooking</ID>
+        <Every>25</Every>
+      </li>
+      <li>
+        <ID>Alchemy</ID>
+        <Every>30</Every>
+      </li>
     </Skills>
   </FaithDef>
 </Defs>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <StructureDef>
+    <ID>StarLoftWatchtower</ID>
     <Layout>Tower</Layout>
     <Kind>Tower</Kind>
     <MinLevel>1</MinLevel>
@@ -8,12 +9,11 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <ID>StarLoft.watchtower</ID>
     <Label>星見やぐら</Label>
     <Motif>2</Motif>
     <Small>true</Small>
     <MinCount>2</MinCount>
     <MaxCount>4</MaxCount>
-    <FixBuildID>StarLoft.loft</FixBuildID>
+    <FixBuildID>StarLoftLoft</FixBuildID>
   </StructureDef>
 </Defs>

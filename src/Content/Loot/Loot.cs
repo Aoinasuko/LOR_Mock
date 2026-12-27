@@ -12,7 +12,7 @@ public abstract class Loot_Behavior : DefinitionBehavior
 
 internal static class LootData
 {
-    internal sealed record Drop(string Id, LootSource Source, Kind? Category, string? Item, int Weight, int Count, int Min, int Max,
+    internal sealed record Drop(string Id, LootSource Source, ItemCategories.Group? Category, ItemCategories.Entry? Item, int Weight, int Count, int Min, int Max,
         int Danger, int MaxDanger, Role? Role, string? Species, SiteKind? Location, Rarity? Grade, Loot_Behavior? Behavior);
     static readonly List<Drop> rows = [];
     internal static int ChestEvery, TradeEvery, EnemyTradeEvery, MonsterEvery, KnownEvery;
@@ -23,6 +23,7 @@ internal static class LootData
 
     internal static void Load()
     {
+        ItemCategories.Load();
         var root = XmlData.Root("Loot.xml", "Loot");
         root.Only("chestEvery", "tradeEvery", "enemyTradeEvery", "monsterEvery", "knownEvery", "chest", "provision",
             "dangerBonus", "maxDanger", "thresholds");
@@ -45,20 +46,21 @@ internal static class LootData
         rows.Clear();
         foreach (var e in root.Elements())
         {
-            e.Only("id", "source", "kind", "item", "none", "weight", "count", "minDepth", "maxDepth", "minDanger",
+            e.Only("id", "source", "categoryID", "item", "none", "weight", "count", "minDepth", "maxDepth", "minDanger",
                 "maxDanger", "role", "species", "site", "rarity", "class");
             var id = e.Required("id");
-            Kind? kind = e.Attribute("kind") == null ? null : e.Choice<Kind>("kind");
-            string? item = Optional(e, "item");
+            string? categoryID = Optional(e, "categoryID"), itemID = Optional(e, "item");
+            var category = categoryID != null ? ItemCategories.Find(categoryID) : null;
+            var item = itemID != null ? ItemCategories.Item(itemID) : null;
             Rarity? rarity = e.Attribute("rarity") == null ? null : e.Choice<Rarity>("rarity");
             if (e.Name != "Drop" || e.HasElements || rows.Any(r => r.Id == id) ||
-                (kind.HasValue ? 1 : 0) + (item == null ? 0 : 1) + (e.Flag("none") ? 1 : 0) != 1 ||
-                kind is > Kind.Scroll || rarity == Rarity.Unique ||
-                item != null && (!ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind == Kind.Blood))
+                (categoryID == null ? 0 : 1) + (itemID == null ? 0 : 1) + (e.Flag("none") ? 1 : 0) != 1 ||
+                categoryID != null && category is not { Drops.Count: > 0 } || rarity == Rarity.Unique ||
+                itemID != null && (item == null || item.Definition?.Kind == Kind.Blood))
                 throw e.Error(Loc.T("Runtime.Loot.Load.04", id));
             int min = e.IntOr("minDepth", 0, 0, 100), danger = e.IntOr("minDanger", 0, 0, 1000);
             rows.Add(new(id, e.Attribute("source") == null ? LootSource.Both : e.Choice<LootSource>("source"),
-                kind, item, e.Number("weight", 0, 100000), e.IntOr("count", 1, 1, 32), min, e.IntOr("maxDepth", 100, min, 100),
+                category, item, e.Number("weight", 0, 100000), e.IntOr("count", 1, 1, 32), min, e.IntOr("maxDepth", 100, min, 100),
                 danger, e.IntOr("maxDanger", 1000, danger, 1000),
                 e.Attribute("role") == null ? null : e.Choice<Role>("role"), Optional(e, "species"),
                 e.Attribute("site") == null ? null : e.Choice<SiteKind>("site"), rarity, ModHooks.Bind<Loot_Behavior>(e)));
@@ -101,6 +103,35 @@ internal static class LootData
 
 public static partial class Society
 {
+    static Item DrawBase(Game g, ItemCategories.Entry entry, int tier, bool known, Rarity? grade, bool fromGroup = false)
+    {
+        var item = entry.Definition is { Kind: <= Kind.Scroll } def &&
+            (fromGroup || grade != null || def.Kind is Kind.Weapon or Kind.Armor)
+            ? Design(g, def, (Rarity)tier, g.Year) : ModApi.CreateItem(g, entry.Id);
+        if (item.Kind is <= Kind.Scroll or Kind.Wand) item.Identified = known;
+        if (grade is { } rarity) item.Rarity = rarity;
+        return item;
+    }
+
+    static Item DrawCategory(Game g, ItemCategories.Group group, int tier, bool known, Rarity? grade)
+    {
+        // Keep historical designs and their order. A narrower category may have
+        // no local workshop yet, and mixed categories can also supply raw items.
+        if (group.WorkshopKeys.Count == group.Drops.Count)
+        {
+            var patterns = g.Catalog.Where(i => i.Rarity != Rarity.Unique && group.WorkshopKeys.Contains(i.BaseId)).ToArray();
+            if (patterns.Length != 0)
+            {
+                if (grade is not { } exact || patterns.Any(i => i.Rarity == exact))
+                    return CopyPattern(g, patterns, tier, known);
+                var item = Design(g, ItemDefinitions.All[g.Pick(patterns).BaseId], exact, g.Year);
+                item.Identified = known;
+                return item;
+            }
+        }
+        return DrawBase(g, g.Pick(group.Drops), tier, known, grade, fromGroup: true);
+    }
+
     internal static List<Item> Treasure(Game g, LootContext context)
     {
         int tier = LootData.Tier(g, context.Danger);
@@ -111,26 +142,8 @@ public static partial class Society
         for (int n = 0; n < r.Count; n++)
         {
             bool known = LootData.Chance(g, LootData.KnownEvery);
-            Item item;
-            if (r.Category is { } kind)
-            {
-                if (r.Grade is { } exact && !g.Catalog.Any(i => i.Kind == kind && i.Rarity == exact))
-                {
-                    // Build at the requested grade when the local workshops had no such discovery.
-                    var pattern = g.Pick(g.Catalog.Where(i => i.Kind == kind).ToArray());
-                    item = Design(g, ItemDefinitions.All[pattern.BaseId], exact, g.Year);
-                    item.Identified = known;
-                }
-                else item = Copy(g, kind, tier, known);
-            }
-            else
-            {
-                var def = ItemDefinitions.All[r.Item!];
-                item = def.Kind is Kind.Weapon or Kind.Armor || r.Grade != null && def.Kind <= Kind.Scroll
-                    ? Design(g, def, (Rarity)tier, g.Year) : ModApi.CreateItem(g, def.Id);
-                if (def.Kind is <= Kind.Scroll or Kind.Wand) item.Identified = known;
-                if (r.Grade is { } rarity) item.Rarity = rarity;
-            }
+            Item item = r.Category is { } group ? DrawCategory(g, group, tier, known, r.Grade)
+                : DrawBase(g, r.Item!, tier, known, r.Grade);
             ItemLevels.Apply(item, context.Level);
             if (r.Behavior is { } b && ModHooks.Enabled(b))
                 try { b.OnGenerated(g, context, item); }

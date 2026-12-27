@@ -86,7 +86,7 @@ internal static partial class Discipline
         var f = field.Formula;
         using var impact = new ItemGuard.Impact(g);
         bool entering = field.Entered.TryAdd(target.Id, g.Turn);
-        if (entering && !f.Spell && f.Form is Shape.Pool or Shape.Splash or Shape.Coat) Sim.Wet(target);
+        if (entering && !f.Spell && f.Form is Shape.Pool or Shape.Splash or Shape.Coat) Sim.Wet(g, target);
         if (entering && field.Corrosion > 0) Sim.Corrode(g, target, field.Corrosion);
         if (field.Repeating)
         {

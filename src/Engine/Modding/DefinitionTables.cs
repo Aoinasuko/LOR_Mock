@@ -6,42 +6,7 @@ namespace Resanagia;
 
 internal static partial class DefinitionTables
 {
-    internal static readonly string[] Types =
-    [
-        "AbilityDef", "AbilityRuleDef", "ActionDef", "AlchemyRuleDef",
-        "AmmunitionDef", "AncientRelicDef", "ArmorCoverageDef", "ArmorDef",
-        "AttackMethodDef", "AttackSetDef", "AudioRuleDef", "BeastGenerationDef",
-        "BeastLimbDef", "BiomeDef", "BodyDef", "BodyPartDef",
-        "BuildingPlanDef", "CaravanDef", "CatalystDef", "CatchTableDef",
-        "ClanDef", "CoatingDef", "CombatDisplayDef", "CombatRuleDef",
-        "CombatStyleDef", "ContainerDef", "CookingRecipeDef", "CorpseValueDef",
-        "CreatureDef", "CreatureMutationDef", "DecayRuleDef", "DepthBandDef",
-        "DialogueLineDef", "DifficultyDef", "DynastyDef", "EcologyDef",
-        "EffectDef", "ElementAttackDef", "ElementDef", "EnchantmentDef",
-        "EncounterDef", "ExposurePathDef", "ExposureRuleDef", "FacilityDef",
-        "FaithDef", "FamilyRuleDef", "FishingRuleDef", "FixBuildDef",
-        "FloorGeneratorDef", "FloraGenerationDef", "FoodDef", "FoodSourceDef",
-        "FormulaDef", "FurnitureDesignDef", "FurniturePlacementDef", "GameDefaultsDef",
-        "GeneratorCommandDef", "GuildDef", "HUDDef", "HistoryEventDef",
-        "HitDistributionDef", "InformantDef", "IngredientDef", "ItemDef",
-        "ItemKindDef", "JobDef", "LandmarkDef", "LawDef",
-        "LiquidFlowDef", "LiquidSourceDef", "LootDropDef", "LootTableDef",
-        "MaterialDef", "MutationDef", "NpcActionDef", "OptionDef",
-        "PackDef", "PanelDef", "TraitDef", "TraitRollDef",
-        "PersonalityAxisDef", "PlantDef", "PlaylistDef", "PondDef",
-        "RaceDef", "RarityDef", "RecipeDef", "RelicEventDef",
-        "RelicIncidentDef", "RelicOriginDef", "RelicRuleDef", "RelicWonderDef",
-        "RequestBoardDef", "RequestDef", "ResourceDepositDef", "RoleSpeedDef",
-        "RuinRuleDef", "ScenarioDef", "SecretDef", "ServiceDef",
-        "SettlementDef", "SettlementRuleDef", "SettlementVariantDef", "ShopDef",
-        "SkillDef", "SkillGrowthDef", "SpawnRuleDef", "SpellShapeDef",
-        "StartingKitDef", "StockMaterialDef", "StratumDef", "StrongholdRuleDef",
-        "StructureDef", "StructureRuleDef", "StructureVariantDef", "TechniqueGenerationDef",
-        "TechniqueStyleDef", "ToolDef", "TradeDemandDef", "TrapDef",
-        "TrapPlacementDef", "UniqueToolDef", "WandRuleDef", "WeaponDef",
-        "WildlifeDef", "WonderDef", "WorkbenchDef", "WorkshopSupplyDef",
-        "WorldTerrainDef", "WoundDef",
-    ];
+    internal static readonly string[] Types = DomainRows.Schemas.Keys.ToArray();
 
     internal static void Build(Dictionary<string, XElement> tables)
     {
@@ -118,7 +83,7 @@ internal static partial class DefinitionTables
         void Add(string type, string file, string tag, bool keepId = true)
         {
             var target = tables[file + ".xml"];
-            foreach (var row in Rows(type)) target.Add(keepId ? Row(row, tag) : Row(row, tag, "ID"));
+            foreach (var row in DomainRows.For(type)) target.Add(keepId ? Row(row, tag) : Row(row, tag, "ID"));
         }
         void Settings(string type, string file, params string[] extra)
         {
@@ -129,104 +94,104 @@ internal static partial class DefinitionTables
             target.Add(source.Elements());
         }
 
-        Settings("AbilityRuleDef", "EnemySkills");
-        Settings("AlchemyRuleDef", "Alchemy");
-        Settings("AmmunitionDef", "Arrows");
-        Settings("AudioRuleDef", "Bgm");
-        Settings("BeastGenerationDef", "Spawns");
-        Settings("CaravanDef", "Trade");
-        Settings("CombatDisplayDef", "CombatVisuals");
-        Settings("CorpseValueDef", "Cooking");
-        Settings("DecayRuleDef", "Cooking");
-        Settings("ExposureRuleDef", "Reactions");
-        Settings("FamilyRuleDef", "Races");
-        Settings("FishingRuleDef", "Fishing", "RodID", "BaitID");
-        Settings("FloraGenerationDef", "Plants");
-        Settings("HUDDef", "Display");
-        Settings("HitDistributionDef", "Anatomy");
-        Settings("InformantDef", "Services", "SecretFee");
-        Settings("LootTableDef", "Loot");
-        Settings("TraitRollDef", "Traits");
-        Settings("RequestBoardDef", "Requests");
-        Settings("SettlementVariantDef", "PrimitiveVillage");
-        Settings("SkillGrowthDef", "Skills");
-        Settings("SpawnRuleDef", "Spawns");
-        Settings("StrongholdRuleDef", "Strongholds");
-        Settings("StructureRuleDef", "Structures");
-        Settings("TechniqueGenerationDef", "MartialArts", "Names", "Effects");
-        Settings("TrapPlacementDef", "Traps");
-        Settings("WandRuleDef", "Wands");
+        Settings("AbilityRule", "EnemySkills");
+        Settings("AlchemyRule", "Alchemy");
+        Settings("Ammunition", "Arrows");
+        Settings("AudioRule", "Bgm");
+        Settings("BeastGeneration", "Spawns");
+        Settings("Caravan", "Trade");
+        Settings("CombatDisplay", "CombatVisuals");
+        Settings("CorpseValue", "Cooking");
+        Settings("DecayRule", "Cooking");
+        Settings("ExposureRule", "Reactions");
+        Settings("FamilyRule", "Races");
+        Settings("FishingRule", "Fishing", "RodID", "BaitID");
+        Settings("FloraGeneration", "Plants");
+        Settings("HUD", "Display");
+        Settings("HitDistribution", "Anatomy");
+        Settings("Informant", "Services", "SecretFee");
+        Settings("LootTable", "Loot");
+        Settings("TraitRoll", "Traits");
+        Settings("RequestBoard", "Requests");
+        Settings("SettlementVariant", "PrimitiveVillage");
+        Settings("SkillGrowth", "Skills");
+        Settings("SpawnRule", "Spawns");
+        Settings("StrongholdRule", "Strongholds");
+        Settings("StructureRule", "Structures");
+        Settings("TechniqueGeneration", "MartialArts", "Names", "Effects");
+        Settings("TrapPlacement", "Traps");
+        Settings("WandRule", "Wands");
 
-        Add("WoundDef", "Wounds", "Wound");
-        Add("ActionDef", "Actions", "Action");
-        Add("AncientRelicDef", "Relics", "Ancient");
-        Add("ArmorDef", "Armor", "Armor");
-        Add("ArmorCoverageDef", "Anatomy", "Cover");
-        Add("AttackMethodDef", "AttackMethods", "Method");
-        Add("AttackSetDef", "AttackMethods", "Set");
-        Add("BiomeDef", "Biomes", "Biome");
-        Add("BodyDef", "Bodies", "Body");
-        Add("BodyPartDef", "Anatomy", "Part");
-        Add("CatalystDef", "Wands", "Catalyst", false);
-        Add("CatchTableDef", "Fishing", "Water");
-        Add("ClanDef", "Strongholds", "Clan");
-        Add("CoatingDef", "Arrows", "Coat", false);
-        Add("CombatRuleDef", "CombatRules", "Rule");
-        Add("CombatStyleDef", "CombatVisuals", "Style");
-        Add("CookingRecipeDef", "Cooking", "Recipe");
-        Add("DepthBandDef", "Structures", "Depth");
-        Add("DialogueLineDef", "SmallTalk", "Line");
-        Add("DifficultyDef", "Difficulty", "Preset");
-        Add("DynastyDef", "Races", "Dynasty");
-        Add("EcologyDef", "Ecology", "Rule");
-        Add("EncounterDef", "Spawns", "Spawn");
-        Add("ExposurePathDef", "Reactions", "Path", false);
-        Add("FaithDef", "Faiths", "God");
-        Add("FixBuildDef", "FixBuild", "Build");
-        Add("FloorGeneratorDef", "Structures", "Generator");
-        Add("FormulaDef", "FixedFormulas", "Formula");
-        Add("FurnitureDesignDef", "Furniture", "Design");
-        Add("FurniturePlacementDef", "TownFurniture", "Place");
-        Add("GeneratorCommandDef", "Structures", "Command");
-        Add("HistoryEventDef", "HistoryEvents", "Event");
-        Add("IngredientDef", "Cooking", "Supply");
-        Add("ItemKindDef", "Display", "Kind");
-        Add("LandmarkDef", "Structures", "Landmark", false);
-        Add("LawDef", "Justice", "Law");
-        Add("LiquidFlowDef", "Flow", "Liquid");
-        Add("LiquidSourceDef", "Alchemy", "Liquid");
-        Add("LootDropDef", "Loot", "Drop");
-        Add("MaterialDef", "Materials", "Material");
-        Add("MutationDef", "Mutations", "Mutation", false);
-        Add("NpcActionDef", "NpcActions", "Choice");
-        Add("OptionDef", "Display", "Option");
-        Add("PackDef", "Strongholds", "Pack");
-        Add("PanelDef", "Display", "Panel");
-        Add("TraitDef", "Traits", "Trait");
-        Add("PersonalityAxisDef", "Personality", "Axis");
-        Add("PlaylistDef", "Bgm", "Playlist");
-        Add("PondDef", "Fishing", "Ponds", false);
-        Add("RelicEventDef", "Relics", "Event", false);
-        Add("RelicIncidentDef", "RelicIncidents", "Event");
-        Add("RelicWonderDef", "Relics", "Wonder", false);
-        Add("RuinRuleDef", "Structures", "Ruin", false);
-        Add("ScenarioDef", "Scenarios", "Scenario");
-        Add("SecretDef", "WorldSecrets", "Secret");
-        Add("ServiceDef", "Services", "Service");
-        Add("SettlementDef", "Structures", "Settlement");
-        Add("SpellShapeDef", "SpellShapes", "Shape");
-        Add("StartingKitDef", "StartingKits", "Kit");
-        Add("StockMaterialDef", "Workshop", "Stock", false);
-        Add("StructureVariantDef", "Structures", "Aspect", false);
-        Add("TechniqueStyleDef", "MartialArts", "Style");
-        Add("TradeDemandDef", "Trade", "Demand");
-        Add("TrapDef", "Traps", "Trap");
-        Add("UniqueToolDef", "UniqueTools", "Tool");
-        Add("WeaponDef", "Weapons", "Weapon");
-        Add("WorkbenchDef", "Workshop", "Bench");
-        Add("WorkshopSupplyDef", "Workshop", "Supply");
-        Add("EffectDef", "Effects", "Effect");
-        Add("AbilityDef", "EnemySkills", "Skill");
+        Add("Wound", "Wounds", "Wound");
+        Add("Action", "Actions", "Action");
+        Add("AncientRelic", "Relics", "Ancient");
+        Add("Armor", "Armor", "Armor");
+        Add("ArmorCoverage", "Anatomy", "Cover");
+        Add("AttackMethod", "AttackMethods", "Method");
+        Add("AttackSet", "AttackMethods", "Set");
+        Add("Biome", "Biomes", "Biome");
+        Add("Body", "Bodies", "Body");
+        Add("BodyPart", "Anatomy", "Part");
+        Add("Catalyst", "Wands", "Catalyst", false);
+        Add("CatchTable", "Fishing", "Water");
+        Add("Clan", "Strongholds", "Clan");
+        Add("Coating", "Arrows", "Coat", false);
+        Add("CombatRule", "CombatRules", "Rule");
+        Add("CombatStyle", "CombatVisuals", "Style");
+        Add("CookingRecipe", "Cooking", "Recipe");
+        Add("DepthBand", "Structures", "Depth");
+        Add("DialogueLine", "SmallTalk", "Line");
+        Add("Difficulty", "Difficulty", "Preset");
+        Add("Dynasty", "Races", "Dynasty");
+        Add("Ecology", "Ecology", "Rule");
+        Add("Encounter", "Spawns", "Spawn");
+        Add("ExposurePath", "Reactions", "Path", false);
+        Add("Faith", "Faiths", "God");
+        Add("FixBuild", "FixBuild", "Build");
+        Add("FloorGenerator", "Structures", "Generator");
+        Add("Formula", "FixedFormulas", "Formula");
+        Add("FurnitureDesign", "Furniture", "Design");
+        Add("FurniturePlacement", "TownFurniture", "Place");
+        Add("GeneratorCommand", "Structures", "Command");
+        Add("HistoryEvent", "HistoryEvents", "Event");
+        Add("Ingredient", "Cooking", "Supply");
+        Add("ItemKind", "Display", "Kind");
+        Add("Landmark", "Structures", "Landmark", false);
+        Add("Law", "Justice", "Law");
+        Add("LiquidFlow", "Flow", "Liquid");
+        Add("LiquidSource", "Alchemy", "Liquid");
+        Add("LootDrop", "Loot", "Drop");
+        Add("Material", "Materials", "Material");
+        Add("Mutation", "Mutations", "Mutation", false);
+        Add("NpcAction", "NpcActions", "Choice");
+        Add("Option", "Display", "Option");
+        Add("Pack", "Strongholds", "Pack");
+        Add("Panel", "Display", "Panel");
+        Add("Trait", "Traits", "Trait");
+        Add("PersonalityAxis", "Personality", "Axis");
+        Add("Playlist", "Bgm", "Playlist");
+        Add("Pond", "Fishing", "Ponds", false);
+        Add("RelicEvent", "Relics", "Event", false);
+        Add("RelicIncident", "RelicIncidents", "Event");
+        Add("RelicWonder", "Relics", "Wonder", false);
+        Add("RuinRule", "Structures", "Ruin", false);
+        Add("Scenario", "Scenarios", "Scenario");
+        Add("Secret", "WorldSecrets", "Secret");
+        Add("Service", "Services", "Service");
+        Add("Settlement", "Structures", "Settlement");
+        Add("SpellShape", "SpellShapes", "Shape");
+        Add("StartingKit", "StartingKits", "Kit");
+        Add("StockMaterial", "Workshop", "Stock", false);
+        Add("StructureVariant", "Structures", "Aspect", false);
+        Add("TechniqueStyle", "MartialArts", "Style");
+        Add("TradeDemand", "Trade", "Demand");
+        Add("Trap", "Traps", "Trap");
+        Add("UniqueTool", "UniqueTools", "Tool");
+        Add("Weapon", "Weapons", "Weapon");
+        Add("Workbench", "Workshop", "Bench");
+        Add("WorkshopSupply", "Workshop", "Supply");
+        Add("Effect", "Effects", "Effect");
+        Add("Ability", "EnemySkills", "Skill");
         Join(tables);
     }
 }

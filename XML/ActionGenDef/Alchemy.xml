@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ActionGenDef>
+    <ID>AlchemyRuleSettings</ID>
+    <Components>
+      <li>
+        <ID>AlchemyRule</ID>
+        <Class>AlchemyRule</Class>
+        <Interval>5</Interval>
+        <DoubleSpell>30</DoubleSpell>
+        <TripleSpell>10</TripleSpell>
+        <OnHitChance>3</OnHitChance>
+        <Spells>
+          <li>Sigil</li>
+          <li>Breath</li>
+          <li>Ring</li>
+          <li>Ball</li>
+          <li>Projectile</li>
+          <li>Gaze</li>
+          <li>Touch</li>
+          <li>Beam</li>
+          <li>Self</li>
+          <li>Mist</li>
+        </Spells>
+        <Potions>
+          <li>Mist</li>
+          <li>Splash</li>
+          <li>Pool</li>
+          <li>Coat</li>
+        </Potions>
+      </li>
+    </Components>
+  </ActionGenDef>
+</Defs>

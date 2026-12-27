@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="StarLoft" name="鷹の星見やぐら" version="2" order="95">
   <Requires>
-    <li id="Core" minVersion="45" />
+    <li id="Core" minVersion="55" />
   </Requires>
 </Mod>

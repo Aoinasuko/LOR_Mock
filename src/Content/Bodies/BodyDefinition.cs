@@ -14,23 +14,26 @@ public partial class Actor
 {
     // Indices refer to this individual's HP array. Surface parts have no parent.
     public int[]? PartParents, PartChances;
+    // The individual may be a hybrid or have procedurally sized limbs.
+    public double[]? PartHpRates;
 }
 
-internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed, BodySlot[] Slots, bool OptionalWings,
+internal sealed record BodyDefinition(string[] Names, double[] HPRates, bool Armed, BodySlot[] Slots, bool OptionalWings,
     int[] Parents, int[] Chances)
 {
+    public double VitalRate { get; init; } = 380;
     public string Attacks { get; init; } = "unarmed";
 
     // The first six regions anchor armor coverage and the old injury actions.
     // Additional parts have independent HP. Only the final wing pair can be optional.
     public static BodyDefinition Read(XElement body)
     {
-        body.Only("id", "armed", "optionalWings", "attacks");
+        body.Only("id", "armed", "optionalWings", "attacks", "vitalRate");
         var parts = new Dictionary<BodySlot, XElement>();
         foreach (var part in body.Elements())
         {
             if (part.Name != "Part" || part.HasElements) throw part.Error(Loc.Text("Runtime.BodyDefinition.Read.01"));
-            part.Only("slot", "name", "percent", "inside", "chance");
+            part.Only("slot", "name", "hpRate", "inside", "chance");
             var slot = part.Choice<BodySlot>("slot");
             if (!parts.TryAdd(slot, part))
                 throw part.Error(Loc.T("Runtime.BodyDefinition.Read.02", slot));
@@ -68,17 +71,16 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
             parents[i] = Array.IndexOf(slots, outer);
             chances[i] = part.Number("chance", 1, 100);
         }
-        return new(slots.Select(s => parts[s].Required("name")).ToArray(), slots.Select(s => parts[s].Number("percent", 1, 500)).ToArray(),
-            body.Flag("armed"), slots, optional, parents, chances) { Attacks = AttackMethods.SetId(body, "unarmed") };
+        return new(slots.Select(s => parts[s].Required("name")).ToArray(), slots.Select(s => Rate(parts[s], "hpRate")).ToArray(),
+            body.Flag("armed"), slots, optional, parents, chances) { VitalRate = body.Attribute("vitalRate")==null ? 380 : Rate(body,"vitalRate"), Attacks = AttackMethods.SetId(body, "unarmed") };
     }
 
-    // Scale the anatomical base before endurance and race modifiers. A small
-    // creature's head and organs remain correspondingly small.
-    internal int BaseHealth(int hp, int index)
-    {
-        int scale = index switch { 0 => 140, 1 => 150, _ => 125 };
-        return Math.Max(1, (int)(((long)hp * Percent[index] * scale + 5000) / 10000));
-    }
+    static double Rate(XElement node,string field) => double.TryParse(node.Required(field),
+        System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture,
+        out double value) && value is > 0 and <= 10000 ? value : throw node.Error(field);
+
+    internal static int ScaleHp(int value, double percent) =>
+        (int)Math.Clamp(Math.Round(value * percent / 100, MidpointRounding.AwayFromZero), 1, int.MaxValue);
 
     public void Build(Actor a, int hp, bool flies)
     {
@@ -89,12 +91,14 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
         a.PartChances = Chances[..n];
         a.BrainSlot = Array.IndexOf(a.Parts, BodySlot.Brain);
         a.NeckSlot = Array.IndexOf(a.Parts, BodySlot.Neck);
+        a.VitalMaximum = a.VitalBase = ScaleHp(hp, VitalRate);
+        a.PartHpRates = HPRates[..n];
         a.Hp = new int[n];
         a.MaxHp = new int[n];
         a.HpAdjustments = null;
         a.Prostheses = 0;
         a.OrganSource = null;
         a.MindLimb = 0;
-        for (int i = 0; i < n; i++) a.Hp[i] = a.MaxHp[i] = BaseHealth(hp, i);
+        for (int i = 0; i < n; i++) a.Hp[i] = a.MaxHp[i] = ScaleHp(a.VitalBase, a.PartHpRates[i]);
     }
 }

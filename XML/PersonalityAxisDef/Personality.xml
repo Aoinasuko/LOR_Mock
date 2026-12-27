@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <PersonalityAxisDef>
-    <ID>order</ID>
+    <ID>Order</ID>
     <Left>秩序</Left>
     <Right>混沌</Right>
     <Weight>3</Weight>
@@ -9,7 +9,7 @@
     <Amount>-6</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>diligence</ID>
+    <ID>Diligence</ID>
     <Left>真面目</Left>
     <Right>適当</Right>
     <Weight>2</Weight>
@@ -17,7 +17,7 @@
     <Amount>1</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>courage</ID>
+    <ID>Courage</ID>
     <Left>臆病</Left>
     <Right>勇敢</Right>
     <Weight>2</Weight>
@@ -25,7 +25,7 @@
     <Amount>2</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>patience</ID>
+    <ID>Patience</ID>
     <Left>我慢強い</Left>
     <Right>怒りやすい</Right>
     <Weight>2</Weight>
@@ -33,7 +33,7 @@
     <Amount>7</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>sociability</ID>
+    <ID>Sociability</ID>
     <Left>社交的</Left>
     <Right>遠慮がち</Right>
     <Weight>2</Weight>
@@ -41,7 +41,7 @@
     <Amount>-1</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>assertion</ID>
+    <ID>Assertion</ID>
     <Left>自己主張が強い</Left>
     <Right>自己主張が控えめ</Right>
     <Weight>2</Weight>
@@ -50,7 +50,7 @@
     <Amount>-2</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>generosity</ID>
+    <ID>Generosity</ID>
     <Left>寛大</Left>
     <Right>倹約家</Right>
     <Weight>1</Weight>
@@ -58,7 +58,7 @@
     <Amount>-20</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>curiosity</ID>
+    <ID>Curiosity</ID>
     <Left>好奇心旺盛</Left>
     <Right>慎重</Right>
     <Weight>1</Weight>
@@ -66,7 +66,7 @@
     <Amount>-2</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>kindness</ID>
+    <ID>Kindness</ID>
     <Left>親切</Left>
     <Right>冷淡</Right>
     <Weight>2</Weight>
@@ -74,7 +74,7 @@
     <Amount>-4</Amount>
   </PersonalityAxisDef>
   <PersonalityAxisDef>
-    <ID>optimism</ID>
+    <ID>Optimism</ID>
     <Left>楽観的</Left>
     <Right>悲観的</Right>
     <Weight>1</Weight>

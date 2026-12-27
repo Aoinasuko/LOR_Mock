@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="Tidewatch" name="潮読みの旅" version="2" order="70" apiVersion="2">
   <Requires>
-    <li id="Core" minVersion="45" />
+    <li id="Core" minVersion="55" />
   </Requires>
 </Mod>

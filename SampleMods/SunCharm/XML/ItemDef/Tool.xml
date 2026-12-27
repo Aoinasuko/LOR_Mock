@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ItemDef>
+    <ID>SunCharm</ID>
+    <Label>日だまりのお守り</Label>
+    <CategoryID>Tool</CategoryID>
+    <IsBase>true</IsBase>
+    <Components>
+      <li>
+        <ID>Tool</ID>
+        <Class>Tool</Class>
+        <Handler>SunCharm.Item_SunCharm</Handler>
+        <Appearance>小さな木彫り</Appearance>
+        <Material>Oak</Material>
+        <Power>4</Power>
+        <Weight>60</Weight>
+        <Price>25</Price>
+        <Description>一度使うと MP を回復し、日向で魔力を得るようになる。</Description>
+      </li>
+      <li>
+        <ID>LearnSunTouched</ID>
+        <Class>SunCharm.LearnTrait</Class>
+        <TraitID>SunCharmSunTouched</TraitID>
+        <MessageKey>SunCharm.Learn</MessageKey>
+      </li>
+    </Components>
+  </ItemDef>
+</Defs>

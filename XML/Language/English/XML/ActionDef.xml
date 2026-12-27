@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="FireBreath" name="Fire Breath"/>
+  <Def id="ColdBreath" name="Cold Breath"/>
+  <Def id="LightningBreath" name="Lightning Breath"/>
+  <Def id="PoisonBreath" name="Poison Breath"/>
+  <Def id="MentalBreath" name="Psychic Breath"/>
+  <Def id="ChaosBreath" name="Chaos Breath"/>
+  <Def id="MagicBreath" name="Arcane Breath"/>
+  <Def id="SleepBreath" name="Sleep Breath"/>
+  <Def id="ParalysisBreath" name="Paralyzing Breath"/>
+  <Def id="StoneBreath" name="Petrifying Breath"/>
+  <Def id="FireGaze" name="Fire Gaze"/>
+  <Def id="ColdGaze" name="Cold Gaze"/>
+  <Def id="LightningGaze" name="Lightning Gaze"/>
+  <Def id="PoisonGaze" name="Poison Gaze"/>
+  <Def id="MentalGaze" name="Psychic Gaze"/>
+  <Def id="ChaosGaze" name="Chaos Gaze"/>
+  <Def id="MagicGaze" name="Arcane Gaze"/>
+  <Def id="SleepGaze" name="Sleep Gaze"/>
+  <Def id="ParalysisGaze" name="Paralyzing Gaze"/>
+  <Def id="StoneGaze" name="Petrifying Gaze"/>
+  <Def id="DeathSentence" name="Death Sentence"/>
+  <Def id="DeathTouch" name="Finger of Death"/>
+  <Def id="Swarm" name="Swarm"/>
+  <Def id="DoubleStrike" name="Double Strike"/>
+  <Def id="FightingSpirit" name="Fighting Spirit"/>
+  <Def id="DefensiveStance" name="Defensive Stance"/>
+  <Def id="Focus" name="Second Wind"/>
+  <Def id="TurnUndead" name="Turn Undead"/>
+  <Def id="Needle" name="Needle"/>
+  <Def id="PoisonNeedle" name="Poison Needle"/>
+  <Def id="StealGold" name="Steal Gold"/>
+  <Def id="Vampirism" name="Vampiric Bite"/>
+  <Def id="SoulBurnBreath" name="SoulBurn Breath"/>
+  <Def id="CatsEye" name="Cat's Eye"/>
+  <Def id="CurseBreak" name="Prayer of Cleansing"/>
+  <Def id="SleepTouch" name="Touch of Sleep"/>
+  <Def id="LightningMiasma" name="Lightning Miasma"/>
+  <Def id="PoisonMiasma" name="Venomous Miasma"/>
+  <Def id="SlowWeb" name="Slowing Web"/>
+  <Def id="VampireMist" name="Vampiric Mist"/>
+  <Def id="Charm" name="Charm"/>
+  <Def id="SmallHeal" name="Minor Healing"/>
+  <Def id="MidleHeal" name="Major Healing"/>
+  <Def id="BigHeal" name="Critical Healing"/>
+  <Def id="ExHeal" name="Full Healing"/>
+  <Def id="MagicArrow" name="Magic Arrow"/>
+  <Def id="FireArrow" name="Fire Arrow"/>
+  <Def id="IceArrow" name="Frost Arrow"/>
+  <Def id="LightningArrow" name="Lightning Arrow"/>
+  <Def id="PoisonArrow" name="Poison Arrow"/>
+  <Def id="MindArrow" name="Mind Arrow"/>
+  <Def id="ChaosArrow" name="Chaos Arrow"/>
+  <Def id="HolyArrow" name="Holy Arrow"/>
+  <Def id="MagicBolt" name="Magic Ray"/>
+  <Def id="FireBolt" name="Fire Ray"/>
+  <Def id="IceBolt" name="Frost Ray"/>
+  <Def id="LightningBolt" name="Lightning Ray"/>
+  <Def id="PoisonBolt" name="Poison Ray"/>
+  <Def id="MindBolt" name="Mind Ray"/>
+  <Def id="ChaosBolt" name="Chaos Ray"/>
+  <Def id="HolyBolt" name="Holy Ray"/>
+  <Def id="MagicBall" name="Magic Orb"/>
+  <Def id="FireBall" name="Fire Orb"/>
+  <Def id="IceBall" name="Frost Orb"/>
+  <Def id="LightningBall" name="Lightning Orb"/>
+  <Def id="PoisonBall" name="Poison Orb"/>
+  <Def id="MindBall" name="Mind Orb"/>
+  <Def id="ChaosBall" name="Chaos Orb"/>
+  <Def id="HolyBall" name="Holy Orb"/>
+  <Def id="MagicSword" name="Magic Blade"/>
+  <Def id="FireSword" name="Flame Blade"/>
+  <Def id="IceSword" name="Frost Blade"/>
+  <Def id="LightningSword" name="Lightning Blade"/>
+  <Def id="PoisonSword" name="Poison Blade"/>
+  <Def id="MindSword" name="Mind Blade"/>
+  <Def id="ChaosSword" name="Chaos Blade"/>
+  <Def id="HolySword" name="Holy Blade"/>
+  <Def id="Identify" name="Identify"/>
+  <Def id="Hero" name="Heroism"/>
+  <Def id="Frailty" name="Frailty"/>
+  <Def id="Haste" name="Haste"/>
+  <Def id="Slow" name="Slow"/>
+  <Def id="RemoveCurse" name="Purification"/>
+  <Def id="RemoveItemCurse" name="Remove Curse"/>
+  <Def id="ShutterHex" name="Break Hex"/>
+  <Def id="Teleport" name="Teleportation"/>
+</Language>

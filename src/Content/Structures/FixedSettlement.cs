@@ -4,7 +4,7 @@ public static partial class WorldGen
 {
     static void FoundFixedTowns(Game g)
     {
-        foreach (var town in StructureCatalog.Settlements)
+        foreach (var town in StructureCatalog.Settlements.OrderByDescending(s => s.Priority))
         {
             var plan = FixBuild.Get(town.FixBuild);
             var rng = ModApi.RandomFor(g, "Core.FixedTown." + town.Id, 0, 0);
@@ -31,8 +31,11 @@ public static partial class WorldGen
             {
                 int x = rng.Next(TownX + 2, Game.W - TownX - 2);
                 int y = rng.Next(TownY + 2, Game.H - TownY - 2);
-                if (!IsMainland(g, x, y) || Climate(g, x, y) != town.Biome || !Vacant(g, x, y, true)) continue;
-                if (Directions.All(d => Climate(g, x + d.Item1 * TownX, y + d.Item2 * TownY) == town.Biome))
+                if (!IsMainland(g, x, y) || Climate(g, x, y) != town.Biome ||
+                    !Vacant(g, x, y, true, plan: FixBuild.Get(town.FixBuild)) ||
+                    town.Behavior?.Accepts(g, x, y, Natural(g, x, y)) == false) continue;
+                if (Directions.All(d => Climate(g, x + d.Item1 * TownX, y + d.Item2 * TownY) == town.Biome) &&
+                    Road(g, g.Sites[0], new Site { Id = -1, X = x, Y = y }, surveyOnly: true))
                     return (x, y);
             }
             throw new InvalidDataException(Loc.T("Runtime.FixedSettlement.FoundFixedTowns.01", town.Id, town.Biome));

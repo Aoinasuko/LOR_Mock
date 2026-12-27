@@ -12,7 +12,7 @@ public partial class Tile
     // must instead consider whether the passage is clear at this instant.
     [JsonIgnore] public bool ClosedDoor => Terrain == Terrain.Door && !DoorOpen;
     [JsonIgnore] public bool Passable => Walkable && !ClosedDoor;
-    [JsonIgnore] public bool Opaque => Terrain is Terrain.Wall or Terrain.Rock || ClosedDoor;
+    [JsonIgnore] public bool Opaque => Surface.Opaque || ClosedDoor || Pillar != null && SurfaceData.Pillar.Opaque;
 }
 
 internal static partial class Doors

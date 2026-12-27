@@ -113,8 +113,9 @@ internal static class XmlData
         e.Attribute(name)?.Value.Trim() is { Length: > 0 } s ? s : throw e.Error(Loc.T("Runtime.XmlData.Required.01", name), name);
 
     // The same mark must fit a single cell even in the compact world map.
-    public static char Glyph(this XElement e) =>
-        e.Attribute("glyph")?.Value is { Length: 1 } s && s[0] is >= '!' and <= '~'
+    public static char Glyph(this XElement e, bool terrain = false) =>
+        e.Attribute("glyph")?.Value is { Length: 1 } s && (s[0] is >= '!' and <= '~' ||
+            terrain && s[0] is '↕' or '○' or '▼' or '≈' or '♣' or '♠' or '·')
             ? s[0] : throw e.Error(Loc.Text("Runtime.XmlData.Glyph.01"), "glyph");
 
     public static int IntOr(this XElement e, string name, int fallback, int min, int max) =>

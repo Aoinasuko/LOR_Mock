@@ -2,7 +2,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
-internal sealed record BiomeDefinition(Biome Key, string Id, string Name, int Zone, int Weight,
+internal sealed record BiomeDefinition(Biome Key, string Id, string Name, int Zone, int Weight, int Climate,
     char Glyph, int Color, int Elevation,
     bool Wet, bool Steep, bool Oasis, int Magma, string? Wildlife, Terrain[] Cover);
 
@@ -12,7 +12,10 @@ internal static class BiomeData
     // entries occupy contiguous numeric slots and need no C# enum member.
     public static BiomeDefinition[] All { get; private set; } = [];
     static Dictionary<string, Biome> index = [];
-    static BiomeDefinition[][] zones = [];
+    static ClimateBand[] bands = [];
+    static int[] anchors = [];
+    static readonly int[] climateDefaults = [-5, -4, -1, -2, 0, 2, 4, 5, 3];
+    sealed record ClimateBand(int Value, BiomeDefinition[] Choices, long Weight, double Lower);
     static int patchSize;
     public static BiomeDefinition Of(Biome key) => All[(int)key];
     public static Biome Parse(string id) => index.TryGetValue(id, out var key) ? key :
@@ -21,6 +24,7 @@ internal static class BiomeData
 
     public static void Load()
     {
+        SurfaceData.Load();
         Read(XmlData.Root("Biomes.xml", "Biomes"));
         LandscapeSettings.Read(XmlData.Root("WorldTerrain.xml", "WorldTerrain"));
     }
@@ -35,7 +39,7 @@ internal static class BiomeData
         foreach (var e in root.Elements())
         {
             if (e.Name != "Biome" || e.HasElements) throw e.Error(Loc.Text("Runtime.BiomeData.Read.01"));
-            e.Only("id", "name", "zone", "weight", "glyph", "color", "elevation",
+            e.Only("id", "name", "zone", "weight", "climate", "glyph", "color", "elevation",
                 "wet", "steep", "oasis", "magma", "wildlife", "cover");
             string id = e.Required("id"), color = e.Required("color");
             char glyph = e.Glyph();
@@ -52,16 +56,17 @@ internal static class BiomeData
             foreach (string entry in e.Required("cover").Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
                 var pair = entry.Split(':');
-                if (pair.Length != 2 || !Enum.TryParse<Terrain>(pair[0], out var t) || t.ToString() != pair[0] ||
-                    (zone == -1 ? t != Terrain.Sea : t is not (Terrain.Ground or Terrain.Rock or Terrain.Tree or Terrain.Berry or Terrain.Grass or Terrain.Lava or Terrain.Oasis)) ||
+                if (pair.Length != 2 || !SurfaceData.TryParse(pair[0], out var t) ||
+                    (zone == -1 ? t != Terrain.Sea : !SurfaceData.Of(t).Natural) ||
                     !int.TryParse(pair[1], out int upTo) || upTo <= used || upTo > 100)
                     throw e.Error(Loc.T("Runtime.BiomeData.Read.05", entry));
                 Array.Fill(terrain, t, used, upTo - used);
                 used = upTo;
             }
-            if (zone != -1 && terrain.All(t => t is Terrain.Rock or Terrain.Lava))
+            if (zone != -1 && terrain.All(t => !SurfaceData.Of(t).Walkable || t == Terrain.Lava))
                 throw e.Error(Loc.Text("Runtime.BiomeData.Read.06"));
-            rows.Add(new(key, id, e.Required("name"), zone, e.Number("weight", 1, 10000), glyph, rgb,
+            rows.Add(new(key, id, e.Required("name"), zone, e.Number("weight", 1, 10000),
+                e.IntOr("climate", zone < 0 ? 0 : climateDefaults[zone], -5, 5), glyph, rgb,
                 e.Number("elevation", 0, 90), e.Flag("wet"), e.Flag("steep"),
                 e.Flag("oasis"), e.Attribute("magma") == null ? -30 : e.Number("magma", -25, 0),
                 (string?)e.Attribute("wildlife"), terrain));
@@ -70,22 +75,48 @@ internal static class BiomeData
         var groups = Enumerable.Range(0, 9).Select(n => rows.Where(r => r.Zone == n).ToArray()).ToArray();
         if (groups.Any(r => r.Length == 0)) throw root.Error(Loc.Text("Runtime.BiomeData.Read.08"));
         if (rows.Any(r => r.Wildlife != null && !ids.ContainsKey(r.Wildlife))) throw root.Error(Loc.Text("Runtime.BiomeData.Read.09"));
-        index = ids; zones = groups; patchSize = patch;
+        // A narrow transitional band must still span multiple world tiles. A
+        // weight changes its area, but can never remove a required neighbour.
+        var climates = new List<ClimateBand>();
+        foreach (var group in rows.Where(b => b.Zone >= 0).GroupBy(b => b.Climate).OrderBy(c => c.Key))
+        {
+            long weight = group.Sum(c => (long)c.Weight);
+            double lower = double.NegativeInfinity;
+            if (climates.Count > 0)
+            {
+                var prev = climates[^1];
+                int gap = group.Key - prev.Value;
+                if (gap > 2) throw root.Error($"Climate {prev.Value} → {group.Key} (Δ > 2)");
+                lower = prev.Value + gap * Math.Clamp((double)prev.Weight / (prev.Weight + weight), .2, .8);
+            }
+            climates.Add(new(group.Key, group.ToArray(), weight, lower));
+        }
+        anchors = groups.Select(group => group.MinBy(r => (int)r.Key)!.Climate).ToArray();
+        anchors[4] = rows.Single(r => r.Key == Biome.Grass).Climate;
+        index = ids; bands = climates.ToArray(); patchSize = patch;
         All = rows.OrderBy(r => (int)r.Key).ToArray();
     }
 
-    public static Biome Select(int seed, int zone, int x, int y)
+    public static Biome Select(int seed, double east, double south, int x, int y)
     {
-        var choices = zones[zone];
-        if (choices.Length == 1) return choices[0].Key;
+        // Interpolate the climate, not biome IDs. Crossing a zone boundary
+        // samples all intermediate climates even if a polar zone faces lava.
+        int dx = east < 0 ? -1 : 1, dy = south < 0 ? -3 : 3;
+        double tx = Math.Clamp((Math.Abs(east) - 6000) / 11000, 0, 1);
+        double ty = Math.Clamp((Math.Abs(south) - 6000) / 11000, 0, 1);
+        double Row(int i) => anchors[i] + tx * (anchors[i + dx] - anchors[i]);
+        double centre = Row(4);
+        double value = centre + ty * (Row(4 + dy) - centre);
+        int n = bands.Length - 1;
+        while (value < bands[n].Lower) n--;
+        var band = bands[n];
+        if (band.Choices.Length == 1) return band.Choices[0].Key;
         if (Math.Max(Math.Abs(x - Game.W / 2), Math.Abs(y - Game.H / 2)) < 80) return Biome.Grass;
         // Warped patch boundaries keep adjacent tiles in continuous habitats.
         int u = (int)(x + patchSize * .17 * Math.Sin(y * 6.0 / patchSize));
         int v = (int)(y + patchSize * .16 * Math.Cos(x * 5.0 / patchSize));
-        long total = 0;
-        foreach (var row in choices) total += row.Weight;
-        long pick = WorldGen.Sample(seed ^ 17437, u / patchSize, v / patchSize) % total;
-        foreach (var row in choices) if ((pick -= row.Weight) < 0) return row.Key;
+        long pick = WorldGen.Sample(seed ^ 17437, u / patchSize, v / patchSize) % band.Weight;
+        foreach (var row in band.Choices) if ((pick -= row.Weight) < 0) return row.Key;
         throw new InvalidOperationException();
     }
 }

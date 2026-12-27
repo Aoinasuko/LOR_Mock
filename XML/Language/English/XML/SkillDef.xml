@@ -1,58 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="fishing" name="Fishing" />
-  <Def id="unarmed" name="Unarmed Combat" />
-  <Def id="evasion" name="Dodge" />
-  <Def id="lightArmor" name="Light Armor" />
-  <Def id="heavyArmor" name="Heavy Armor" />
-  <Def id="casting" name="Casting" />
-  <Def id="mace" name="Blunt Weapons" />
-  <Def id="negotiation" name="Negotiation" />
-  <Def id="taming" name="Taming" />
-  <Def id="foraging" name="Foraging" />
-  <Def id="mixing" name="Mixing" />
-  <Def id="subdue" name="Subdual" />
-  <Def id="swimming" name="Swimming" />
-  <Def id="breakfall" name="Breakfall" />
-  <Def id="cooking" name="Cooking" />
-  <Def id="weaponSmith" name="Weaponsmithing" />
-  <Def id="armorSmith" name="Armorsmithing" />
-  <Def id="alchemy" name="Brewing" />
-  <Def id="toolmaking" name="Toolmaking" />
-  <Def id="binding" name="Bookbinding" />
-  <Def id="farming" name="Farming" />
-  <Def id="felling" name="Logging" />
-  <Def id="mining" name="Mining" />
-  <Def id="detection" name="Detection" />
-  <Def id="reading" name="Reading" />
-  <Def id="theft" name="Theft" />
-  <Def id="fireArrow" name="Fire Arrow" />
-  <Def id="heal" name="Healing" />
-  <Def id="ward" name="Ward" />
-  <Def id="recharge" name="Recharge" />
-  <Def id="identify" name="Identify" />
-  <Def id="light" name="Light" />
-  <Def id="recall" name="Recall" />
-  <Def id="removeCurse" name="Remove Curse" />
-  <Def id="purify" name="Purification" />
-  <Def id="scorchingBreath" name="Searing Breath" />
-  <Def id="corrosiveFlame" name="Corrosive Flame" />
-  <Def id="frost" name="Frost" />
-  <Def id="freezingBreath" name="Freezing Breath" />
-  <Def id="venomIceSpear" name="Toxic Ice Spear" />
-  <Def id="shock" name="Shock" />
-  <Def id="thunder" name="Lightning" />
-  <Def id="poison" name="Poison" />
-  <Def id="leatherMist" name="Hide-Eating Mist" />
-  <Def id="deadlyCurse" name="Deadly Curse" />
-  <Def id="nerveMist" name="Numbing Mist" />
-  <Def id="sleepingSmoke" name="Sleep Fumes" />
-  <Def id="vertigo" name="Dizzy Spell" />
-  <Def id="petrifyingGaze" name="Petrifying Gaze" />
-  <Def id="holy" name="Holy" />
-  <Def id="cleansingLight" name="Purifying Light" />
-  <Def id="distortion" name="Warp Curse" />
-  <Def id="razorWind" name="Gale Breath" />
-  <Def id="manaDrain" name="Mana Drain" />
-  <Def id="calligraphy" name="Calligraphy" />
+  <Def id="Fishing" name="Fishing"/>
+  <Def id="Unarmed" name="Unarmed Combat"/>
+  <Def id="Evasion" name="Dodge"/>
+  <Def id="LightArmor" name="Light Armor"/>
+  <Def id="HeavyArmor" name="Heavy Armor"/>
+  <Def id="Casting" name="Casting"/>
+  <Def id="Mace" name="Blunt Weapons"/>
+  <Def id="Negotiation" name="Negotiation"/>
+  <Def id="Taming" name="Taming"/>
+  <Def id="Foraging" name="Foraging"/>
+  <Def id="Mixing" name="Mixing"/>
+  <Def id="Subdue" name="Subdual"/>
+  <Def id="Swimming" name="Swimming"/>
+  <Def id="Breakfall" name="Breakfall"/>
+  <Def id="Cooking" name="Cooking"/>
+  <Def id="WeaponSmith" name="Weaponsmithing"/>
+  <Def id="ArmorSmith" name="Armorsmithing"/>
+  <Def id="Alchemy" name="Brewing"/>
+  <Def id="Toolmaking" name="Toolmaking"/>
+  <Def id="Binding" name="Bookbinding"/>
+  <Def id="Farming" name="Farming"/>
+  <Def id="Felling" name="Logging"/>
+  <Def id="Mining" name="Mining"/>
+  <Def id="Detection" name="Detection"/>
+  <Def id="Reading" name="Reading"/>
+  <Def id="Theft" name="Theft"/>
+  <Def id="FireArrow" name="Fire Arrow"/>
+  <Def id="Heal" name="Healing"/>
+  <Def id="Ward" name="Ward"/>
+  <Def id="Recharge" name="Recharge"/>
+  <Def id="Identify" name="Identify"/>
+  <Def id="Light" name="Light"/>
+  <Def id="Recall" name="Recall"/>
+  <Def id="RemoveCurse" name="Remove Curse"/>
+  <Def id="Purify" name="Purification"/>
+  <Def id="ScorchingBreath" name="Searing Breath"/>
+  <Def id="CorrosiveFlame" name="Corrosive Flame"/>
+  <Def id="Frost" name="Frost"/>
+  <Def id="FreezingBreath" name="Freezing Breath"/>
+  <Def id="VenomIceSpear" name="Toxic Ice Spear"/>
+  <Def id="Shock" name="Shock"/>
+  <Def id="Thunder" name="Lightning"/>
+  <Def id="Poison" name="Poison"/>
+  <Def id="LeatherMist" name="Hide-Eating Mist"/>
+  <Def id="DeadlyCurse" name="Deadly Curse"/>
+  <Def id="NerveMist" name="Numbing Mist"/>
+  <Def id="SleepingSmoke" name="Sleep Fumes"/>
+  <Def id="Vertigo" name="Dizzy Spell"/>
+  <Def id="PetrifyingGaze" name="Petrifying Gaze"/>
+  <Def id="Holy" name="Holy"/>
+  <Def id="CleansingLight" name="Purifying Light"/>
+  <Def id="Distortion" name="Warp Curse"/>
+  <Def id="RazorWind" name="Gale Breath"/>
+  <Def id="ManaDrain" name="Mana Drain"/>
+  <Def id="Calligraphy" name="Calligraphy"/>
 </Language>

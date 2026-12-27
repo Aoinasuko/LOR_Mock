@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CommandDef>
+    <ID>SunCharmBask</ID>
+    <Group>Explore</Group>
+    <Nearby>true</Nearby>
+    <Label>日光浴</Label>
+    <Info>日向の魔力を覚えた後、地表の昼間に光を集めて MP を 1 回復する。</Info>
+    <Class>SunCharm.Action_Bask</Class>
+  </CommandDef>
+</Defs>

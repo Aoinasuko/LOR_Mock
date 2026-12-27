@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="bakery" name="Bakery" />
-  <Def id="bookshop" name="Bookshop" />
-  <Def id="drinks" name="Drinks and snacks" />
-  <Def id="Market" name="General store" />
-  <Def id="Magic" name="Magic shop" />
-  <Def id="Smith" name="Smithy" />
-  <Def id="Tavern" name="Tavern" />
-  <Def id="towerMage" name="Tower mage" />
-  <Def id="specwingGoods" name="General store" />
+  <Def id="Bakery" name="Bakery"/>
+  <Def id="Bookshop" name="Bookshop"/>
+  <Def id="Drinks" name="Drinks and snacks"/>
+  <Def id="Market" name="General store"/>
+  <Def id="Magic" name="Magic shop"/>
+  <Def id="Smith" name="Smithy"/>
+  <Def id="Tavern" name="Tavern"/>
+  <Def id="TowerMage" name="Tower mage"/>
+  <Def id="SpecwingGoods" name="General store"/>
 </Language>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ServiceDef>
-    <ID>RiverFair.Knot</ID>
-    <Guild>RiverFair.Anglers</Guild>
+    <ID>RiverFairKnot</ID>
+    <Guild>RiverFairAnglers</Guild>
     <Label>釣り糸の結び方</Label>
     <Info>漁師と一緒に針を結び、釣りの経験を積む。</Info>
-    <Skill>fishing</Skill>
+    <Skill>Fishing</Skill>
   </ServiceDef>
   <ServiceDef>
-    <ID>RiverFair.Tale</ID>
+    <ID>RiverFairTale</ID>
     <Broker>true</Broker>
     <Label>川開きの祭りの話</Label>
     <Fee>2</Fee>

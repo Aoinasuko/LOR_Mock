@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CommandDef>
+    <ID>Default</ID>
+    <Components>
+      <li>
+        <ID>FishingRule</ID>
+        <Class>FishingRule</Class>
+        <Skill>Fishing</Skill>
+        <MinTiles>12</MinTiles>
+        <PerLevel>2</PerLevel>
+        <PerDexterity>2</PerDexterity>
+        <MinChance>5</MinChance>
+        <MaxChance>95</MaxChance>
+        <RodID>FishingRod</RodID>
+        <BaitID>FishingBait</BaitID>
+      </li>
+    </Components>
+  </CommandDef>
+</Defs>

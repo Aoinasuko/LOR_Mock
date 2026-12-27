@@ -34,7 +34,7 @@ internal static partial class Fishing
         if (tile.Flood != null || !countChannel && tile.BridgeMaterial != null) return null;
         return tile.Channel switch
         {
-            Terrain.Water => FishingWater.River,
+            Terrain.Water => WorldGen.InlandWater.SampleAt(g, x, y).Lake ? FishingWater.Pond : FishingWater.River,
             Terrain.Sea => FishingWater.Sea,
             Terrain.Oasis => FishingWater.Pond,
             _ => null

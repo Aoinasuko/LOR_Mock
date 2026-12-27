@@ -107,22 +107,9 @@ public static partial class Sim
 
     static void FallFromRope(Game g, Actor a, RopeSegment rope)
     {
-        int x = a.X, y = a.Y, origin = a.Z;
+        int origin = a.Z;
         bool seen = Witnessed(g, null, a);
-        // In a one-cell shaft even the lower ledges may be occupied. Try
-        // the rim last rather than leaving a stranded climber in midair.
-        for (int level = rope.Bottom; level <= rope.Top; ++level)
-        {
-            var space = LandingArea(g, x, y, level, Stability.Radius, leaveHazard: true)
-                .FirstOrDefault(c => g.At(c.X, c.Y, level).Walkable &&
-                    (!g.Player.Alive || g.Player.Distance(c.X, c.Y, level) != 0) &&
-                    g.Occupant(c.X, c.Y, level) == null, (X: -1, Y: -1));
-            if (space.X < 0) continue;
-            (a.X, a.Y, a.Z) = (space.X, space.Y, level);
-            g.PositionsChanged = true;
-            break;
-        }
-        if (a == g.Player && origin != a.Z) WitnessTransition(g, x, y, origin);
+        FindFallLanding(g, a, rope.Bottom, rope.Top);
         if (seen || Witnessed(g, null, a))
             g.Log(Loc.T(a.Z < origin ? "Daily.RopeFall" : "Daily.RopeLedge", Who(g, a), Game.LevelName(a.Z)));
         LandFall(g, a, Math.Max(0, origin - a.Z));

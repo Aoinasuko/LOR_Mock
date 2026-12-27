@@ -66,9 +66,11 @@ internal static class ActionDefinitions
     {
         var root = XmlData.Root("Actions.xml", "Actions");
         root.Only();
+        Shortcuts.Load(root);
         All.Clear();
         foreach (var e in root.Elements())
         {
+            if (e.Flag("builtin")) continue;
             e.Only("id", "name", "info", "group", "nearby", "class", "key", "confirm", "cost", "target", "range", "skill", "level", "training");
             string id = e.Required("id");
             if (e.Name != "Action" || e.HasElements || All.Any(r => r.Id == id))

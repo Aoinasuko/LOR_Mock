@@ -9,7 +9,7 @@ public sealed class Pupil : Kit_Behavior
 
 public sealed class Bait : Loot_Behavior
 {
-    public override int Weight(Game game, LootContext context, int weight) => game.ScenarioId == "Tidewatch" ? weight : 0;
+    public override int Weight(Game game, LootContext context, int weight) => game.ScenarioId == "tidewatch" ? weight : 0;
     public override void OnGenerated(Game game, LootContext context, Item item) =>
         (item.ModData ??= [])["Tidewatch.Depth"] = Math.Abs(context.Z).ToString();
 }
@@ -21,7 +21,7 @@ public sealed class Trial : Scenario_Behavior
 
 public sealed class TideSkill : Skill_Behavior
 {
-    public override bool CanLearn(Game game, Actor actor) => game.ScenarioId == "Tidewatch";
+    public override bool CanLearn(Game game, Actor actor) => game.ScenarioId == "tidewatch";
     public override int Training(Game game, Actor actor, int hundredths) => hundredths + 100;
 }
 
@@ -39,6 +39,6 @@ public sealed class Observe : Action_Behavior
 
 public sealed class Meter : Panel_Behavior
 {
-    public override string Status(Game game) => game.ScenarioId == "Tidewatch" && !game.Won
+    public override string Status(Game game) => game.ScenarioId == "tidewatch" && !game.Won
         ? Loc.T("Tide.Status", ModApi.ActionSkillLevel(game.Player, "fishing"), ModApi.ActionSkillLevel(game.Player, "tideWatch")) : "";
 }

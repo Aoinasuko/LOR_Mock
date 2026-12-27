@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StructureDef>
+    <ID>SettlementVariantSettings</ID>
+    <Components>
+      <li>
+        <ID>SettlementVariant</ID>
+        <Class>SettlementVariant</Class>
+        <Chance>5</Chance>
+        <Glyph>|</Glyph>
+      </li>
+    </Components>
+  </StructureDef>
+</Defs>

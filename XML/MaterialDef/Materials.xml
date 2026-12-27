@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <MaterialDef AbstractID="woodBase">
-    <Group>wood</Group>
+  <MaterialDef AbstractID="WoodBase">
+    <Group>Wood</Group>
   </MaterialDef>
-  <MaterialDef AbstractID="clothBase">
-    <Group>cloth</Group>
+  <MaterialDef AbstractID="ClothBase">
+    <Group>Cloth</Group>
   </MaterialDef>
-  <MaterialDef AbstractID="hideBase">
-    <Group>hide</Group>
+  <MaterialDef AbstractID="HideBase">
+    <Group>Hide</Group>
   </MaterialDef>
-  <MaterialDef AbstractID="stoneBase">
-    <Group>stone</Group>
+  <MaterialDef AbstractID="StoneBase">
+    <Group>Stone</Group>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef AbstractID="gemBase">
-    <Group>gem</Group>
+  <MaterialDef AbstractID="GemBase">
+    <Group>Gem</Group>
   </MaterialDef>
-  <MaterialDef AbstractID="metalBase">
-    <Group>metal</Group>
+  <MaterialDef AbstractID="MetalBase">
+    <Group>Metal</Group>
     <Conductive>true</Conductive>
   </MaterialDef>
-  <MaterialDef AbstractID="otherBase">
-    <Group>other</Group>
+  <MaterialDef AbstractID="OtherBase">
+    <Group>Other</Group>
     <WeightPercent>100</WeightPercent>
     <AttackPercent>100</AttackPercent>
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>100</EvasionPercent>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>cactus</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Cactus</ID>
     <WeightPercent>45</WeightPercent>
     <Label>サボテン</Label>
     <Kana>カクタス</Kana>
@@ -37,12 +37,12 @@
     <DefensePercent>90</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>110</EvasionPercent>
-    <InnateEnchant>bonusVitality</InnateEnchant>
+    <InnateEnchant>BonusVitality</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>hinoki</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Hinoki</ID>
     <WeightPercent>50</WeightPercent>
     <Label>ヒノキ</Label>
     <Kana>ヒノキ</Kana>
@@ -50,12 +50,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>110</EvasionPercent>
-    <InnateEnchant>skillAlchemy</InnateEnchant>
+    <InnateEnchant>SkillAlchemy</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>birch</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Birch</ID>
     <WeightPercent>65</WeightPercent>
     <Label>白樺</Label>
     <Kana>バーチ</Kana>
@@ -63,12 +63,12 @@
     <DefensePercent>90</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>skillLightArmor</InnateEnchant>
+    <InnateEnchant>SkillLightArmor</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>ashwood</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Ashwood</ID>
     <WeightPercent>78</WeightPercent>
     <Label>アッシュウッド</Label>
     <Kana>アッシュウッド</Kana>
@@ -76,11 +76,11 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>115</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>skillBow</InnateEnchant>
+    <InnateEnchant>SkillBow</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>oak</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Oak</ID>
     <WeightPercent>80</WeightPercent>
     <Label>オーク</Label>
     <Kana>オーク</Kana>
@@ -88,12 +88,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>statEndurance</InnateEnchant>
+    <InnateEnchant>StatEndurance</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>mangrove</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Mangrove</ID>
     <WeightPercent>86</WeightPercent>
     <Label>マングローブ</Label>
     <Kana>マングローブ</Kana>
@@ -101,12 +101,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>skillFishing</InnateEnchant>
+    <InnateEnchant>SkillFishing</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>rosewood</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Rosewood</ID>
     <WeightPercent>90</WeightPercent>
     <Label>ローズウッド</Label>
     <Kana>ローズウッド</Kana>
@@ -114,12 +114,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>statCharisma</InnateEnchant>
+    <InnateEnchant>StatCharisma</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="woodBase">
-    <ID>feywood</ID>
+  <MaterialDef Parents="WoodBase">
+    <ID>Feywood</ID>
     <WeightPercent>30</WeightPercent>
     <Label>フェイウッド</Label>
     <Kana>フェイウッド</Kana>
@@ -127,11 +127,11 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>120</AccuracyPercent>
     <EvasionPercent>130</EvasionPercent>
-    <InnateEnchant>bonusMagic</InnateEnchant>
+    <InnateEnchant>BonusMagic</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="clothBase">
-    <ID>hemp</ID>
+  <MaterialDef Parents="ClothBase">
+    <ID>Hemp</ID>
     <WeightPercent>35</WeightPercent>
     <Label>麻布</Label>
     <Kana>ヘンプ</Kana>
@@ -139,12 +139,12 @@
     <DefensePercent>90</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>115</EvasionPercent>
-    <InnateEnchant>skillFarming</InnateEnchant>
+    <InnateEnchant>SkillFarming</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="clothBase">
-    <ID>cotton</ID>
+  <MaterialDef Parents="ClothBase">
+    <ID>Cotton</ID>
     <WeightPercent>30</WeightPercent>
     <Label>木綿</Label>
     <Kana>コットン</Kana>
@@ -152,12 +152,12 @@
     <DefensePercent>90</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>120</EvasionPercent>
-    <InnateEnchant>statEndurance</InnateEnchant>
+    <InnateEnchant>StatEndurance</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="clothBase">
-    <ID>wool</ID>
+  <MaterialDef Parents="ClothBase">
+    <ID>Wool</ID>
     <WeightPercent>46</WeightPercent>
     <Label>羊毛</Label>
     <Kana>ウール</Kana>
@@ -165,12 +165,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>110</EvasionPercent>
-    <InnateEnchant>resistCold</InnateEnchant>
+    <InnateEnchant>ResistCold</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="clothBase">
-    <ID>silk</ID>
+  <MaterialDef Parents="ClothBase">
+    <ID>Silk</ID>
     <WeightPercent>22</WeightPercent>
     <Label>絹</Label>
     <Kana>シルク</Kana>
@@ -178,12 +178,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>130</EvasionPercent>
-    <InnateEnchant>statCharisma</InnateEnchant>
+    <InnateEnchant>StatCharisma</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="clothBase">
-    <ID>spiritCloth</ID>
+  <MaterialDef Parents="ClothBase">
+    <ID>SpiritCloth</ID>
     <WeightPercent>20</WeightPercent>
     <Label>霊布</Label>
     <Kana>スピリットクロス</Kana>
@@ -191,11 +191,11 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>115</AccuracyPercent>
     <EvasionPercent>140</EvasionPercent>
-    <InnateEnchant>resistMagic</InnateEnchant>
+    <InnateEnchant>ResistMagic</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="hideBase">
-    <ID>leather</ID>
+  <MaterialDef Parents="HideBase">
+    <ID>Leather</ID>
     <WeightPercent>70</WeightPercent>
     <Label>革</Label>
     <Kana>レザー</Kana>
@@ -203,13 +203,13 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>110</EvasionPercent>
-    <InnateEnchant>statDexterity</InnateEnchant>
+    <InnateEnchant>StatDexterity</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Burns>true</Burns>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="hideBase">
-    <ID>dragonScale</ID>
+  <MaterialDef Parents="HideBase">
+    <ID>DragonScale</ID>
     <WeightPercent>70</WeightPercent>
     <Label>竜鱗</Label>
     <Kana>ドラゴンスケイル</Kana>
@@ -217,11 +217,11 @@
     <DefensePercent>130</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>115</EvasionPercent>
-    <InnateEnchant>resistFire</InnateEnchant>
+    <InnateEnchant>ResistFire</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>slate</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Slate</ID>
     <WeightPercent>125</WeightPercent>
     <Label>粘板岩</Label>
     <Kana>スレート</Kana>
@@ -229,11 +229,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>90</AccuracyPercent>
     <EvasionPercent>90</EvasionPercent>
-    <InnateEnchant>skillMining</InnateEnchant>
+    <InnateEnchant>SkillMining</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>limestone</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Limestone</ID>
     <WeightPercent>110</WeightPercent>
     <Label>石灰岩</Label>
     <Kana>ライムストーン</Kana>
@@ -241,12 +241,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>resistPoison</InnateEnchant>
+    <InnateEnchant>ResistPoison</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>sandstone</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Sandstone</ID>
     <WeightPercent>115</WeightPercent>
     <Label>砂岩</Label>
     <Kana>サンドストーン</Kana>
@@ -254,11 +254,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>resistFire</InnateEnchant>
+    <InnateEnchant>ResistFire</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>pumice</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Pumice</ID>
     <WeightPercent>45</WeightPercent>
     <Label>軽石</Label>
     <Kana>パミス</Kana>
@@ -266,11 +266,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>120</EvasionPercent>
-    <InnateEnchant>skillEvasion</InnateEnchant>
+    <InnateEnchant>SkillEvasion</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>granite</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Granite</ID>
     <WeightPercent>150</WeightPercent>
     <Label>花崗岩</Label>
     <Kana>グラナイト</Kana>
@@ -278,11 +278,11 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>85</AccuracyPercent>
     <EvasionPercent>80</EvasionPercent>
-    <InnateEnchant>bonusDefense</InnateEnchant>
+    <InnateEnchant>BonusDefense</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>marble</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Marble</ID>
     <WeightPercent>145</WeightPercent>
     <Label>大理石</Label>
     <Kana>マーブル</Kana>
@@ -290,12 +290,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>90</AccuracyPercent>
     <EvasionPercent>85</EvasionPercent>
-    <InnateEnchant>resistHoly</InnateEnchant>
+    <InnateEnchant>ResistHoly</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>flint</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Flint</ID>
     <WeightPercent>120</WeightPercent>
     <Label>火打石</Label>
     <Kana>フリント</Kana>
@@ -303,11 +303,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>90</EvasionPercent>
-    <InnateEnchant>bonusDiceSides</InnateEnchant>
+    <InnateEnchant>BonusDiceSides</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>basalt</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Basalt</ID>
     <WeightPercent>155</WeightPercent>
     <Label>玄武岩</Label>
     <Kana>バサルト</Kana>
@@ -315,11 +315,11 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>85</AccuracyPercent>
     <EvasionPercent>80</EvasionPercent>
-    <InnateEnchant>resistFire</InnateEnchant>
+    <InnateEnchant>ResistFire</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="stoneBase">
-    <ID>obsidian</ID>
+  <MaterialDef Parents="StoneBase">
+    <ID>Obsidian</ID>
     <WeightPercent>115</WeightPercent>
     <Label>黒曜石</Label>
     <Kana>オブシディアン</Kana>
@@ -327,11 +327,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>bonusDiceSides</InnateEnchant>
+    <InnateEnchant>BonusDiceSides</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>mica</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Mica</ID>
     <WeightPercent>52</WeightPercent>
     <Label>ミカ</Label>
     <Kana>ミカ</Kana>
@@ -339,12 +339,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>115</EvasionPercent>
-    <InnateEnchant>resistLightning</InnateEnchant>
+    <InnateEnchant>ResistLightning</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>quartz</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Quartz</ID>
     <WeightPercent>110</WeightPercent>
     <Label>クリスタル</Label>
     <Kana>クリスタル</Kana>
@@ -352,12 +352,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>100</EvasionPercent>
-    <InnateEnchant>bonusMana</InnateEnchant>
+    <InnateEnchant>BonusMana</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>amethyst</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Amethyst</ID>
     <WeightPercent>105</WeightPercent>
     <Label>アメジスト</Label>
     <Kana>アメジスト</Kana>
@@ -365,12 +365,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>100</EvasionPercent>
-    <InnateEnchant>resistMental</InnateEnchant>
+    <InnateEnchant>ResistMental</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>lupinus</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Lupinus</ID>
     <WeightPercent>100</WeightPercent>
     <Label>ルピナス</Label>
     <Kana>ルピナス</Kana>
@@ -378,12 +378,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>100</EvasionPercent>
-    <InnateEnchant>resistHoly</InnateEnchant>
+    <InnateEnchant>ResistHoly</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>opal</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Opal</ID>
     <WeightPercent>90</WeightPercent>
     <Label>オパール</Label>
     <Kana>オパール</Kana>
@@ -391,12 +391,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>110</AccuracyPercent>
     <EvasionPercent>110</EvasionPercent>
-    <InnateEnchant>resistChaos</InnateEnchant>
+    <InnateEnchant>ResistChaos</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>lapis</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Lapis</ID>
     <WeightPercent>110</WeightPercent>
     <Label>ラピス</Label>
     <Kana>ラピス</Kana>
@@ -404,11 +404,11 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>resistCold</InnateEnchant>
+    <InnateEnchant>ResistCold</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>emerald</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Emerald</ID>
     <WeightPercent>95</WeightPercent>
     <Label>エメラルド</Label>
     <Kana>エメラルド</Kana>
@@ -416,12 +416,12 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>105</EvasionPercent>
-    <InnateEnchant>resistLightning</InnateEnchant>
+    <InnateEnchant>ResistLightning</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="gemBase">
-    <ID>diamond</ID>
+  <MaterialDef Parents="GemBase">
+    <ID>Diamond</ID>
     <WeightPercent>125</WeightPercent>
     <Label>ダイアモンド</Label>
     <Kana>ダイアモンド</Kana>
@@ -429,12 +429,12 @@
     <DefensePercent>130</DefensePercent>
     <AccuracyPercent>115</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>resistPhysical</InnateEnchant>
+    <InnateEnchant>ResistPhysical</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>copper</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Copper</ID>
     <WeightPercent>145</WeightPercent>
     <Label>銅</Label>
     <Kana>カッパー</Kana>
@@ -442,12 +442,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>85</EvasionPercent>
-    <InnateEnchant>skillWeaponSmith</InnateEnchant>
+    <InnateEnchant>SkillWeaponSmith</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>ether</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Ether</ID>
     <WeightPercent>38</WeightPercent>
     <Label>エーテル</Label>
     <Kana>エーテル</Kana>
@@ -455,11 +455,11 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>125</AccuracyPercent>
     <EvasionPercent>135</EvasionPercent>
-    <InnateEnchant>bonusMana</InnateEnchant>
+    <InnateEnchant>BonusMana</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>iron</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Iron</ID>
     <Tags>
       <li>ferrous</li>
     </Tags>
@@ -470,12 +470,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>statEndurance</InnateEnchant>
+    <InnateEnchant>StatEndurance</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>steel</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Steel</ID>
     <Tags>
       <li>ferrous</li>
     </Tags>
@@ -486,12 +486,12 @@
     <DefensePercent>110</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>95</EvasionPercent>
-    <InnateEnchant>statStrength</InnateEnchant>
+    <InnateEnchant>StatStrength</InnateEnchant>
     <InnateValue>1</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>silver</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Silver</ID>
     <WeightPercent>155</WeightPercent>
     <Label>銀</Label>
     <Kana>シルバー</Kana>
@@ -499,12 +499,12 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>100</AccuracyPercent>
     <EvasionPercent>85</EvasionPercent>
-    <InnateEnchant>resistHoly</InnateEnchant>
+    <InnateEnchant>ResistHoly</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>gold</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Gold</ID>
     <WeightPercent>220</WeightPercent>
     <Label>金</Label>
     <Kana>ゴールド</Kana>
@@ -512,11 +512,11 @@
     <DefensePercent>100</DefensePercent>
     <AccuracyPercent>80</AccuracyPercent>
     <EvasionPercent>65</EvasionPercent>
-    <InnateEnchant>statStrength</InnateEnchant>
+    <InnateEnchant>StatStrength</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>cobalt</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Cobalt</ID>
     <WeightPercent>130</WeightPercent>
     <Label>コバルト</Label>
     <Kana>コバルト</Kana>
@@ -524,11 +524,11 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>90</EvasionPercent>
-    <InnateEnchant>resistCold</InnateEnchant>
+    <InnateEnchant>ResistCold</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>orichalcum</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Orichalcum</ID>
     <WeightPercent>135</WeightPercent>
     <Label>オリハルコン</Label>
     <Kana>オリハルコン</Kana>
@@ -536,12 +536,12 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>105</AccuracyPercent>
     <EvasionPercent>90</EvasionPercent>
-    <InnateEnchant>bonusMagic</InnateEnchant>
+    <InnateEnchant>BonusMagic</InnateEnchant>
     <InnateValue>2</InnateValue>
     <Corrodes>true</Corrodes>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>mithril</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Mithril</ID>
     <WeightPercent>65</WeightPercent>
     <Label>ミスリル</Label>
     <Kana>ミスリル</Kana>
@@ -549,11 +549,11 @@
     <DefensePercent>120</DefensePercent>
     <AccuracyPercent>120</AccuracyPercent>
     <EvasionPercent>120</EvasionPercent>
-    <InnateEnchant>statIntellect</InnateEnchant>
+    <InnateEnchant>StatIntellect</InnateEnchant>
     <InnateValue>1</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="metalBase">
-    <ID>adamant</ID>
+  <MaterialDef Parents="MetalBase">
+    <ID>Adamant</ID>
     <WeightPercent>145</WeightPercent>
     <Label>アダマンタイト</Label>
     <Kana>アダマンタイト</Kana>
@@ -561,54 +561,54 @@
     <DefensePercent>130</DefensePercent>
     <AccuracyPercent>95</AccuracyPercent>
     <EvasionPercent>80</EvasionPercent>
-    <InnateEnchant>bonusDefense</InnateEnchant>
+    <InnateEnchant>BonusDefense</InnateEnchant>
     <InnateValue>2</InnateValue>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>water</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Water</ID>
     <Conductive>true</Conductive>
     <WaterWeak>true</WaterWeak>
     <Label>水</Label>
     <Kana>ウォーター</Kana>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>paper</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Paper</ID>
     <WaterWeak>true</WaterWeak>
     <Label>紙</Label>
     <Kana>ペーパー</Kana>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>raw</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Raw</ID>
     <Label>生もの</Label>
     <Kana>ロウ</Kana>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>grain</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Grain</ID>
     <Label>穀物</Label>
     <Kana>グレイン</Kana>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>wax</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Wax</ID>
     <Label>蝋</Label>
     <Kana>ワックス</Kana>
     <Burns>true</Burns>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>salt</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Salt</ID>
     <Label>塩</Label>
     <Kana>ソルト</Kana>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>coral</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Coral</ID>
     <Label>珊瑚</Label>
     <Kana>コーラル</Kana>
     <Brittle>true</Brittle>
   </MaterialDef>
-  <MaterialDef Parents="otherBase">
-    <ID>blood</ID>
+  <MaterialDef Parents="OtherBase">
+    <ID>Blood</ID>
     <Conductive>true</Conductive>
     <Label>血液</Label>
     <Kana>ブラッド</Kana>

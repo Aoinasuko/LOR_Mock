@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Orc" name="Orcs"/>
+  <Def id="Goblin" name="Goblins"/>
+  <Def id="Dog" name="Hounds"/>
+  <Def id="Insect" name="Insects"/>
+  <Def id="Serpent" name="Snakes"/>
+  <Def id="Bat" name="Bats"/>
+  <Def id="Undead" name="Undead"/>
+  <Def id="Slime" name="Slimes"/>
+  <Def id="Imp" name="Lesser demons"/>
+  <Def id="Feline" name="Felines"/>
+  <Def id="Eye" name="Evil eyes"/>
+  <Def id="Fairy" name="Fairies"/>
+  <Def id="Harpies" name="Monstrous birds"/>
+  <Def id="Nymph" name="Nymphs"/>
+  <Def id="Raiders" name="Raiders"/>
+</Language>
