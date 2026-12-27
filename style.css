@@ -128,6 +128,14 @@ summary:hover, #updates summary:hover { color:var(--teal); text-decoration:under
 .steps li::marker { color:var(--gold); font:17px var(--mono); }
 code { font: 1em var(--mono); color:var(--cream); overflow-wrap:anywhere; }
 kbd { font: .95em var(--mono); background:#111e30; padding:.06em .35em; border:1px solid #4d5d72; border-bottom-width:2px; border-radius:3px; }
+.docs-head { display:flex; align-items:center; justify-content:space-between; gap:.75em 1.5em; flex-wrap:wrap; }
+#docs .icon { width:1.05em; }
+.docs-links { display:grid; grid-template-columns:1fr 1fr; column-gap:5%; margin:1.4em 0 0; padding:0; list-style:none; }
+.docs-links li { border-top:1px solid var(--line); }
+.docs-links a { display:block; font-weight:600; font-size:clamp(16px,1.4cqw,20px); padding:1em 0; }
+.docs-links .icon { margin-left:.35em; }
+.docs-links span { display:block; font-weight:400; font-size:.9em; line-height:1.6; color:var(--text); }
+.docs-links a:is(:hover,:focus-visible) span { color:var(--cream); }
 .guide { color:var(--dim); margin:-1em 0 2em; }
 .gallery { display:grid; grid-template-columns:1fr 1fr; gap:36px 3%; }
 .gallery figcaption { color:var(--text); font-size:16px; }
@@ -181,14 +189,17 @@ html:has(dialog[open]) { overflow:hidden; }
   .intro { padding-top:38px; }
   .hero { min-height:365px; }
   .subtitle { font-size:15px; letter-spacing:.1em; }
+  .docs-links { grid-template-columns:1fr; }
   .gallery { grid-template-columns:1fr; gap:26px; }
   footer { gap:14px; flex-wrap:wrap; padding-block:20px; }
   footer span { width:100%; }
 }
-@media(max-width:590px) {
+@media(max-width:650px) {
   .brand { display:none; }
-  nav a { font-size:13px; gap:4px; }
-  nav .icon { width:1.15em; }
+  nav a { flex-direction:column; font-size:13px; padding:9px 2px; gap:4px; line-height:1.5; }
+  nav .icon { width:1.3em; }
+}
+@media(max-width:590px) {
   .install { display:block; }
   .install .get { margin-top:1.2em; }
   #updates summary { font-size:16px; gap:.7em; }
@@ -207,11 +218,9 @@ html:has(dialog[open]) { overflow:hidden; }
   .viewer-head h3,.viewer-head a,.viewer-foot p { font-size:13px; }
   #count { font-size:12px; }
 }
-@media(max-width:510px) {
-  nav { display:grid; grid-template-columns:1fr 1fr; }
-  nav a { padding:9px 0; gap:7px; justify-content:center; }
-  nav a::before { width:85%; }
-  section { scroll-margin-top:90px; }
+@media(max-width:490px) {
+  nav .nav-extra { display:none; }
+  nav a { min-width:15%; }
   h2 { letter-spacing:.06em; }
 }
 @media(max-height:550px) {

@@ -11,17 +11,18 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="Legends of Resanagia | リザナギアの伝説">
   <meta property="og:description" content="数百年の歴史がランダムに積み重なって生まれた世界を旅し、水色のDで示されるリザナギアを撃破するローグライク。魔物の能力から薬の効能まで、ほぼすべてがランダムに決まるため、理不尽な死に遭うこともあります。">
-  <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/river.png?v=0.12">
+  <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/river.png?v=0.13">
   <meta property="og:url" content="https://aoinasuko.github.io/LegendsofResanagia/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.12">
-  <script src="page.js?v=0.12" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.13">
+  <script src="page.js?v=0.13" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2Zm0 0v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
     <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><path d="M7 3h9l5 5v12H7ZM16 3v5h5M3 7v16h14M11 12h6m-6 4h6"/></symbol>
     <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
@@ -36,14 +37,15 @@
       <span>リザナギアの伝説</span>
     </a>
     <nav aria-label="ページ内メニュー">
-      <a href="#about" aria-current="location"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>ゲームの説明</a>
+      <a href="#about" aria-current="location"><svg aria-hidden="true" class="icon"><use href="#book"/></svg><span><span class="nav-extra">ゲームの</span>説明</span></a>
       <a href="#download"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
-      <a href="#updates"><svg aria-hidden="true" class="icon"><use href="#history"/></svg>アップデート履歴</a>
-      <a href="#gallery"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</a>
+      <a href="#updates"><svg aria-hidden="true" class="icon"><use href="#history"/></svg><span><span class="nav-extra">アップデート</span>履歴</span></a>
+      <a href="#docs"><svg aria-hidden="true" class="icon"><use href="#files"/></svg>資料</a>
+      <a href="#gallery"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg><span><span class="nav-extra">プレビュー</span>画像</span></a>
     </nav>
     <div class="aside-end">
       <a href="https://github.com/Aoinasuko/LegendsofResanagia" class="repo"><span aria-hidden="true">&lt;/&gt;</span> GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
-      <small>Legends of Resanagia<br>v0.12</small>
+      <small>Legends of Resanagia<br>v0.13</small>
     </div>
   </aside>
   <main id="main">
@@ -90,8 +92,8 @@
         <div class="mast">
           <h1 id="name" lang="en"><span>Legends <i>of</i></span> Resanagia</h1>
           <div class="subtitle"><span>リザナギアの伝説</span></div>
-          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.12/LegendsOfResanagia-v0.12-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
-          <div class="version">Windows 64bit <b>◆</b> v0.12 <b>◆</b> ZIP 45.6 MiB</div>
+          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.13/LegendsOfResanagia-v0.13-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
+          <div class="version">Windows 64bit <b>◆</b> v0.13 <b>◆</b> ZIP 45.7 MiB</div>
         </div>
       </header>
       <div class="wrap intro">
@@ -105,8 +107,8 @@
             <p>あなたが死んでも世界の歴史は続きます。2年後、自分の子に旅を継がせたり、新たな旅人として同じ世界を歩いたりできます。</p>
           </div>
           <figure>
-            <a href="screens/river.png?v=0.12" class="frame feature" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
-              <img src="screens/river.png?v=0.12" width="1360" height="880" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
+            <a href="screens/river.png?v=0.13" class="frame feature" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
+              <img src="screens/river.png?v=0.13" width="1360" height="880" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
               <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
             </a>
             <figcaption>草原の大橋と水深5層の川 <a href="#gallery">画像をもっと見る <svg aria-hidden="true" class="icon"><use href="#next"/></svg></a></figcaption>
@@ -121,7 +123,7 @@
             <li>矢印キーかテンキーで移動します。<kbd>;</kbd> で周囲を調べられます。<kbd>Shift</kbd> + <kbd>I</kbd> を押して隣の住民のいる方向を選び、竜の噂を聞いてみましょう。</li>
             <li><kbd>Enter</kbd> で行動一覧、<kbd>F1</kbd> で手引きを開けます。魔法・技能は <kbd>m</kbd>、世界地図は <kbd>Shift</kbd> + <kbd>M</kbd>。依頼掲示板は広場の <code>?</code> のそばで <kbd>Shift</kbd> + <kbd>J</kbd> です。</li>
           </ol>
-          <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/README.md">旅の手引きを読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/README.md">基本操作と保存方法を確認する <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </details>
       </div>
     </section>
@@ -130,22 +132,34 @@
       <div class="install">
         <div>
           <h3>Windows 64ビット版</h3>
-          <p>v0.12　/　ZIP 45.6 MiB　/　.NET 同梱</p>
-          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.12">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <p>v0.13　/　ZIP 45.7 MiB　/　.NET 同梱</p>
+          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.13">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
-        <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.12/LegendsOfResanagia-v0.12-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
+        <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.13/LegendsOfResanagia-v0.13-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
       </div>
     </section>
     <section class="wrap" id="updates" aria-labelledby="updates-title">
       <h2 id="updates-title"><svg aria-hidden="true" class="icon"><use href="#history"/></svg>アップデート履歴</h2>
       <details open>
+        <summary><span>v0.13</span>世界の生成とMOD製作</summary>
+        <p>v0.13 は新しい世界から始めてください。以前のセーブは残るので、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.12">v0.12</a> で旅を続けられます。</p>
+        <ul>
+          <li>新しい世界を作るときや、冒険を終えて次の時代へ進むときに、生成中の内容と進み具合を表示します。</li>
+          <li>死亡時の待ち時間をなくしました。死亡の知らせが出たら、すぐに <kbd>Enter</kbd> で次へ進めます。</li>
+          <li>生き物の背景色で関係が分かります。敵対する相手は赤、中立なら薄い灰色、仲間やペット、友好的な相手は薄緑です。</li>
+          <li>大陸を横切る川や湖が現れるようになり、海岸と気候の分布も変わりました。</li>
+          <li>NPCの「電撃の矢」「電撃の光線」「毒の剣」は、魔法書から覚える術と同じ効果を持ちます。</li>
+          <li>XMLの定義を46種類に整理しました。部品を組み合わせて品物に機能を持たせたり、NPCの行動順を変えたりできます。<a href="#docs">MOD製作資料とサンプル</a>も公開しました。</li>
+        </ul>
+      </details>
+      <details>
         <summary><span>v0.12</span>武器の熟練と生き物のフィート</summary>
         <p>v0.12 は新しい世界から始めてください。以前のセーブは残るので、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.11">v0.11</a> で旅を続けられます。</p>
         <ul>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/NewSystems/BattleReport.md">戦闘と武具</a>を一新しました。剣・短剣・鈍器・槍・弓の系統ごとに熟練度を共有します。左右に重い武器を持つと命中率が下がり、弓は隣の敵を殴るのにも使えます。</li>
+          <li>戦闘と武具を一新しました。剣・短剣・鈍器・槍・弓の系統ごとに熟練度を共有します。左右に重い武器を持つと命中率が下がり、弓は隣の敵を殴るのにも使えます。</li>
           <li>軽防具・重防具・詠唱の技能を追加し、部位と全体のHP、魔法の威力と成功率を調整しました。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/Equipment.md">装備のエンチャント</a>と<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/Materials.md">素材の固有効果</a>を一新しました。鍛冶で素材を選ぶときに、完成品に付く効果を確認できます。</li>
-          <li>種族や生き物が持つ<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.12/Docs/Traits.md">フィート</a>で、能力の育ち方や傷の治り方が変わります。近接攻撃に冷気で反撃するドラゴンや、手・矢・光線の魔法を反射する魔物もいます。</li>
+          <li>装備のエンチャントと素材の固有効果を一新しました。鍛冶で素材を選ぶときに、完成品に付く効果を確認できます。</li>
+          <li>種族や生き物が持つフィートで、能力の育ち方や傷の治り方が変わります。近接攻撃に冷気で反撃するドラゴンや、手・矢・光線の魔法を反射する魔物もいます。</li>
           <li>見通せない場所には最後に見た地形が暗く残り、未探索の場所は空白になります。盲目になると足元だけが見えます。</li>
           <li>ランダムな巻物には自発の術、魔法杖には手・矢・光線の術が宿ります。魔法や魔法道具の名前を短くし、詳しい働きを「効能概要」にまとめました。</li>
         </ul>
@@ -154,25 +168,25 @@
         <summary><span>v0.11</span>巻物と杖、薬の使い分け</summary>
         <p>v0.11 は新しい世界から始めてください。以前のセーブは残るので、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.10">v0.10</a> で旅を続けられます。</p>
         <ul>
-          <li><kbd>r</kbd> で<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/Reading.md">魔法書</a>を読むと元の術を覚えます。同じ術を<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/Scrolls.md">巻物</a>に写して読むと、読んだ本人に一度だけ発動します。鑑定の巻物なら、自分の持ち物や装備から1点選べます。</li>
-          <li><kbd>z</kbd> で振る<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/Wands.md">魔法杖</a>には、手・矢・光線のいずれかの術が宿ります。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/Potions.md">ポーション</a>は <kbd>q</kbd> で飲むとランダムな内臓に、<kbd>t</kbd> で手当てすると選んだ部位に効きます。<kbd>Shift</kbd> + <kbd>F</kbd> で投げると瓶が割れ、地面に薬液の水たまりが残ります。生物に直撃すると、その部位に効きます。</li>
+          <li><kbd>r</kbd> で魔法書を読むと元の術を覚えます。同じ術を巻物に写して読むと、読んだ本人に一度だけ発動します。鑑定の巻物なら、自分の持ち物や装備から1点選べます。</li>
+          <li><kbd>z</kbd> で振る魔法杖には、手・矢・光線のいずれかの術が宿ります。</li>
+          <li>ポーションは <kbd>q</kbd> で飲むとランダムな内臓に、<kbd>t</kbd> で手当てすると選んだ部位に効きます。<kbd>Shift</kbd> + <kbd>F</kbd> で投げると瓶が割れ、地面に薬液の水たまりが残ります。生物に直撃すると、その部位に効きます。</li>
           <li>固定品の名前を「軽傷治癒の魔法書」「鑑定の巻物」「治癒のポーション」「冷気の光線の魔法杖」のように、魔法名や効能名から始まる形にそろえました。</li>
-          <li>コードの識別子と<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/XML/EnglishIDs.md">XML定義の参照ID</a>を英語に統一し、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/Docs/UnusedCode.md">使われなくなった処理</a>を整理しました。</li>
+          <li>コードの識別子とXML定義の参照IDを英語に統一し、使われなくなった処理を整理しました。</li>
         </ul>
       </details>
       <details>
         <summary><span>v0.10</span>妖精の街スペクウィングと森の延焼</summary>
         <p>v0.10 は新しい世界から始めてください。以前のセーブは残るので、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.09">v0.09</a> で旅を続けられます。</p>
         <ul>
-          <li>世界に一本だけ、妖精の街<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/TreeCity.md">スペクウィング</a>を抱く巨樹が森に現れます。木道を登るか、昇降機 <code>L</code> に乗って、9階の露店街を訪ねましょう。</li>
-          <li>露店でも、商品を取ったら売り場の中で店主に話しかけて支払います。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Guilds.md">魔術師ギルド</a>では、支部ごとに異なる10の呪文から3種類まで予約できます。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Bestiary.md">生き物と種族</a>を一新しました。通常の魔物は悪魔 <code>U</code> 4種を含む79種、野生動物は38種。幻獣・悪魔・巨人には、世界ごとに姿や技の異なる個体も現れます。</li>
+          <li>世界に一本だけ、妖精の街スペクウィングを抱く巨樹が森に現れます。木道を登るか、昇降機 <code>L</code> に乗って、9階の露店街を訪ねましょう。</li>
+          <li>露店でも、商品を取ったら売り場の中で店主に話しかけて支払います。魔術師ギルドでは、支部ごとに異なる10の呪文から3種類まで予約できます。</li>
+          <li>生き物と種族を一新しました。通常の魔物は悪魔 <code>U</code> 4種を含む79種、野生動物は38種。幻獣・悪魔・巨人には、世界ごとに姿や技の異なる個体も現れます。</li>
           <li>サキュバスとインキュバスは魅了を使い、レッサーデーモンとグレーターデーモンは火山・溶岩地帯に現れます。小型悪魔のインプ・グレムリン・ガーゴイルにも悪魔フィートを付けました。</li>
-          <li>目が合うと届く「視線」や、命中すると別の呪文が発動する魔法が加わりました。森で火炎の矢を放つと、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Elements.md#延焼">火柱が周囲の草木に燃え移ります</a>。焼け跡には隣の草地から少しずつ草が戻ります。</li>
+          <li>目が合うと届く「視線」や、命中すると別の呪文が発動する魔法が加わりました。森で火炎の矢を放つと、火柱が周囲の草木に燃え移ります。焼け跡には隣の草地から少しずつ草が戻ります。</li>
           <li><kbd>h</kbd> で傷や痛み、出血を確認し、<kbd>t</kbd> で部位を選んで手当てできます。濡れている間は火炎に強く、電撃に弱くなります。気温による体調の変化はなくなりました。</li>
-          <li>武具や道具に使う<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Materials.md">素材50種</a>と産地を見直しました。<kbd>Shift</kbd> + <kbd>C</kbd> で製作、<kbd>Shift</kbd> + <kbd>F</kbd> で投げます。<kbd>g</kbd> で拾うときと <kbd>d</kbd> で置くときは個数を指定できます。</li>
-          <li>MOD用の<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/XML/README.md">XML定義</a>を種類ごとに整理しました。共通設定を継承したり、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/FixBuild.md">図面</a>に階ごとの施設や住民の配置を指定したりできます。</li>
+          <li>武具や道具に使う素材50種と産地を見直しました。<kbd>Shift</kbd> + <kbd>C</kbd> で製作、<kbd>Shift</kbd> + <kbd>F</kbd> で投げます。<kbd>g</kbd> で拾うときと <kbd>d</kbd> で置くときは個数を指定できます。</li>
+          <li>MOD用のXML定義を種類ごとに整理しました。共通設定を継承したり、図面に階ごとの施設や住民の配置を指定したりできます。</li>
         </ul>
       </details>
       <details>
@@ -182,44 +196,44 @@
           <li><kbd>r</kbd> で魔法書・技術書・巻物を読む一覧を開きます。これらは「使う」の一覧から外れ、持ち物からも直接読めます。休憩は <kbd>Shift</kbd> + <kbd>R</kbd> です。</li>
           <li><kbd>d</kbd> で持ち物を足元に置きます。金貨は枚数を指定できます。混合・塗布は <kbd>Shift</kbd> + <kbd>B</kbd>、施設の利用・開村は <kbd>@</kbd> です。</li>
           <li>治癒薬を飲むと、部位を選ばずに全体HPと全身の傷が回復します。切傷と凍傷が同じ腕にあれば、どちらの傷にも効きます。</li>
-          <li>接触で発動した<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.09/Docs/Elements.md">治癒</a>は触れた部位だけに効きます。基本の治癒呪文や治癒の巻物、神殿では治す範囲を選べます。</li>
-          <li>同じレアリティの魔法書でも強力な術ほど高価になります。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.09/Docs/EffectPrices.md">効能ごとの基礎価格</a>は、用途や発動形態に合わせて XML で調整できます。</li>
+          <li>接触で発動した治癒は触れた部位だけに効きます。基本の治癒呪文や治癒の巻物、神殿では治す範囲を選べます。</li>
+          <li>同じレアリティの魔法書でも強力な術ほど高価になります。効能ごとの基礎価格は、用途や発動形態に合わせて XML で調整できます。</li>
         </ul>
         <p>v0.08 のセーブデータで旅を続けられます。</p>
       </details>
       <details>
         <summary><span>v0.08</span>十五日で崩れる迷宮と、野生の生き物たち</summary>
         <ul>
-          <li>15日ごとの地殻変動で、洞窟・遺跡・塔・砦の形をした迷宮<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/Flasias.md">「フラシア」</a>が出現します。酒場の情報屋に15 Gを払うと、近くの入口が地図に載ります。守り手を倒し、次の地殻変動で崩れる前に依頼人のもとへ戻りましょう。</li>
-          <li>野生の生物が産んだ<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/Eggs.md">有精卵</a>を持ち歩くと、孵った子があなたを親だと思ってついてきます。ドラゴンの卵も探してみてください。店で売っている卵は無精卵です。卵を使う料理5種類と納品依頼も加わりました。</li>
-          <li>旅人、住民、魔物、動物に共通の<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/RaceCatalog.md">114種族の設定</a>を用意しました。異なる種族の血を引く子が生まれることもあります。ゴブリンやオークは集団で村を襲い、幻獣には群れを作って旅をする種族もいます。</li>
-          <li>通常の敵を60種類追加し、計310種類になりました。武器や生物が複数の攻撃方法を持ち、素手の攻撃には格闘技能が役立ちます。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/MartialArts.md">技術書</a>を読むと、MPを使わずに繰り出せる武技を覚えます。</li>
-          <li>薬を混ぜたり武器に塗ったりするには <kbd>d</kbd>、魔法杖を振るには <kbd>z</kbd>、採掘・伐採には <kbd>Shift</kbd> + <kbd>D</kbd> を使います。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/WaterExposure.md">水濡れ</a>で本が白紙になることも。川を渡る前に鞄に油を塗っておきましょう。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/Traps.md">罠</a>は落とし穴や装備を呪う罠など全15種類。<kbd>s</kbd> で探し、<kbd>c</kbd> で扉の開閉や罠の解除ができます。装備の呪いは「解呪」、体にかかった呪いは「浄化」で取り除けます。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.08/Docs/Registration.md">世界設定</a>で歴史の長さや建築物の数、旅人とペットの被ダメージ倍率を選べます。持ち物は <kbd>Shift</kbd> + <kbd>S</kbd> で並べ替え、装備を選んで <kbd>X</kbd> を押すと詳しい比較が開きます。</li>
+          <li>15日ごとの地殻変動で、洞窟・遺跡・塔・砦の形をした迷宮「フラシア」が出現します。酒場の情報屋に15 Gを払うと、近くの入口が地図に載ります。守り手を倒し、次の地殻変動で崩れる前に依頼人のもとへ戻りましょう。</li>
+          <li>野生の生物が産んだ有精卵を持ち歩くと、孵った子があなたを親だと思ってついてきます。ドラゴンの卵も探してみてください。店で売っている卵は無精卵です。卵を使う料理5種類と納品依頼も加わりました。</li>
+          <li>旅人、住民、魔物、動物に共通の114種族の設定を用意しました。異なる種族の血を引く子が生まれることもあります。ゴブリンやオークは集団で村を襲い、幻獣には群れを作って旅をする種族もいます。</li>
+          <li>通常の敵を60種類追加し、計310種類になりました。武器や生物が複数の攻撃方法を持ち、素手の攻撃には格闘技能が役立ちます。技術書を読むと、MPを使わずに繰り出せる武技を覚えます。</li>
+          <li>薬を混ぜたり武器に塗ったりするには <kbd>d</kbd>、魔法杖を振るには <kbd>z</kbd>、採掘・伐採には <kbd>Shift</kbd> + <kbd>D</kbd> を使います。水濡れで本が白紙になることも。川を渡る前に鞄に油を塗っておきましょう。</li>
+          <li>罠は落とし穴や装備を呪う罠など全15種類。<kbd>s</kbd> で探し、<kbd>c</kbd> で扉の開閉や罠の解除ができます。装備の呪いは「解呪」、体にかかった呪いは「浄化」で取り除けます。</li>
+          <li>世界設定で歴史の長さや建築物の数、旅人とペットの被ダメージ倍率を選べます。持ち物は <kbd>Shift</kbd> + <kbd>S</kbd> で並べ替え、装備を選んで <kbd>X</kbd> を押すと詳しい比較が開きます。</li>
         </ul>
         <p>v0.08 は新しい世界から始まります。保存先は <code>world-41.lor</code>。以前の <code>world-31.lor</code> は残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.07">v0.07</a> で冒険を続けられます。</p>
       </details>
       <details>
         <summary><span>v0.07</span>四柱の神と祈り、旅先で作る工房</summary>
         <ul>
-          <li>旅立ちの前に <kbd>K</kbd> で<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Faiths.md">闘争・魔法・技量・豊穣の神</a>から一柱を選べます。人間並み以上の知性を持つ住民や魔物も神を信じています。品物の来歴に神々の逸話を130話追加しました。XML と DLL で新たな神や加護も作れます。</li>
+          <li>旅立ちの前に <kbd>K</kbd> で闘争・魔法・技量・豊穣の神から一柱を選べます。人間並み以上の知性を持つ住民や魔物も神を信じています。品物の来歴に神々の逸話を130話追加しました。XML と DLL で新たな神や加護も作れます。</li>
           <li>祭壇の外で <kbd>p</kbd> を押すと、1日1回、祈りで傷や状態異常を治せます。失った部位はHP1で再生します。その後、再生した部位も含めて最大HPの30～50％を回復します。次の祈りまでに自分の神に供物を捧げましょう。一行や家系の管理は <kbd>Shift</kbd> + <kbd>P</kbd> に移りました。</li>
-          <li>教会や一部のダンジョン・遺跡にある<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Altars.md">金色の祭壇 <code>A</code></a> に立ち、<kbd>p</kbd> で奉納できます。神の好物や死体を捧げて信仰度を上げると、能力や技能が伸びます。別の神の祭壇で改宗すると魔法効果を一つ受け、神罰で1000ターンの間、防御力が半減します。</li>
-          <li>歴史の中で生まれる<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Arcana.md">魔法</a>の30％は二つ、10％は三つの効能を持ちます。装備の「詠唱増幅」で、自分が唱える魔法の威力が上がります。</li>
-          <li>生肉や薬草、死体などは時間とともに傷みます。腐った食べ物は食中毒のもと。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Inventory.md#食べ物の鮮度と保冷">鮮度を保つ</a>には、雑貨屋のクーラーボックスやユニーク品「時留めの氷櫃」が役立ちます。</li>
-          <li><kbd>b</kbd> を押して方向を選ぶと、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Construction.md">地形と家具</a>の一覧が開きます。<kbd>←</kbd> <kbd>→</kbd> や <kbd>Tab</kbd> で切り替え、建築・利用・解体ができます。金床や調薬台など<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.07/Docs/Workshop.md#作業台と持ち物">5種類の作業台</a>も家具になりました。店主に教わるか、購入や窃盗で現物を入手すると「家具を創作」で作れます。</li>
+          <li>教会や一部のダンジョン・遺跡にある金色の祭壇 <code>A</code> に立ち、<kbd>p</kbd> で奉納できます。神の好物や死体を捧げて信仰度を上げると、能力や技能が伸びます。別の神の祭壇で改宗すると魔法効果を一つ受け、神罰で1000ターンの間、防御力が半減します。</li>
+          <li>歴史の中で生まれる魔法の30％は二つ、10％は三つの効能を持ちます。装備の「詠唱増幅」で、自分が唱える魔法の威力が上がります。</li>
+          <li>生肉や薬草、死体などは時間とともに傷みます。腐った食べ物は食中毒のもと。鮮度を保つには、雑貨屋のクーラーボックスやユニーク品「時留めの氷櫃」が役立ちます。</li>
+          <li><kbd>b</kbd> を押して方向を選ぶと、地形と家具の一覧が開きます。<kbd>←</kbd> <kbd>→</kbd> や <kbd>Tab</kbd> で切り替え、建築・利用・解体ができます。金床や調薬台など5種類の作業台も家具になりました。店主に教わるか、購入や窃盗で現物を入手すると「家具を創作」で作れます。</li>
         </ul>
         <p>v0.07 は新しい世界から始まります。保存先は <code>world-31.lor</code>。以前の <code>world-30.lor</code> は残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.06">v0.06</a> で冒険を続けられます。</p>
       </details>
       <details>
         <summary><span>v0.06</span>山腹の横穴と、旅先を教えてくれる依頼</summary>
         <ul>
-          <li>500年の歴史を経た世界に120～150の集落が残ります。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/MountainSettlements.md">山腹の横穴</a>には洞窟、ゴブリンの隠れ里、盗賊の隠し蔵など6種類。横から入って奥の階段を下りてみましょう。各種類10～20か所です。</li>
-          <li>広場の <code>?</code> で <kbd>Shift</kbd> + <kbd>J</kbd> を押すと、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/Errands.md">運送や調査の依頼</a>を探せます。別の街の住民へ荷物を手渡したり、名指しのダンジョンの最深階まで行ったりして報酬を受け取りましょう。近くの行き先を優先し、受注すると地図に印が付きます。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/ModSociety.md">XML と DLL</a> で依頼を追加できます。</li>
-          <li><kbd>m</kbd> で魔法・技能一覧、<kbd>Tab</kbd> で分類を切り替えます。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/Skills.md#窃盗">窃盗</a>で盗める重さは筋力次第。腕を磨くと見つかりにくくなります。発覚すると持ち主や目撃者の好感度が下がり、街では衛兵が追ってきます。</li>
-          <li>世界地図は <kbd>Shift</kbd> + <kbd>M</kbd>。渡りの術を廃止し、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/Recall.md">帰還の巻物と魔法書</a>を追加しました。訪れた街やダンジョンへ5ターンで戻れます。効能「テレポート」は同じ階の空きマスに移動し、強いほど遠くまで届きます。</li>
-          <li>街や村にはさまざまな形の通りと共同畑ができ、木柵で囲まれた村もまれに現れます。くわで自分の畑を耕せます。物見やぐらや小さな遺跡を追加し、群れの洞窟や占拠された廃墟も増やしました。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.06/Docs/StructureCounts.md">100ワールドの集計と生成例</a>を公開しています。</li>
+          <li>500年の歴史を経た世界に120～150の集落が残ります。山腹の横穴には洞窟、ゴブリンの隠れ里、盗賊の隠し蔵など6種類。横から入って奥の階段を下りてみましょう。各種類10～20か所です。</li>
+          <li>広場の <code>?</code> で <kbd>Shift</kbd> + <kbd>J</kbd> を押すと、運送や調査の依頼を探せます。別の街の住民へ荷物を手渡したり、名指しのダンジョンの最深階まで行ったりして報酬を受け取りましょう。近くの行き先を優先し、受注すると地図に印が付きます。XML と DLL で依頼を追加できます。</li>
+          <li><kbd>m</kbd> で魔法・技能一覧、<kbd>Tab</kbd> で分類を切り替えます。窃盗で盗める重さは筋力次第。腕を磨くと見つかりにくくなります。発覚すると持ち主や目撃者の好感度が下がり、街では衛兵が追ってきます。</li>
+          <li>世界地図は <kbd>Shift</kbd> + <kbd>M</kbd>。渡りの術を廃止し、帰還の巻物と魔法書を追加しました。訪れた街やダンジョンへ5ターンで戻れます。効能「テレポート」は同じ階の空きマスに移動し、強いほど遠くまで届きます。</li>
+          <li>街や村にはさまざまな形の通りと共同畑ができ、木柵で囲まれた村もまれに現れます。くわで自分の畑を耕せます。物見やぐらや小さな遺跡を追加し、群れの洞窟や占拠された廃墟も増やしました。100ワールドの集計と生成例を公開しています。</li>
           <li>麻ロープは繰り返し上り下りできますが、燃えると足場を失います。飲むときは <kbd>q</kbd>、斜め移動はテンキーです。確認はログ欄で <kbd>y</kbd> / <kbd>n</kbd>、引退は <kbd>Shift</kbd> + <kbd>Q</kbd>。死亡時には墓碑を出す前に最後のログを読めます。</li>
         </ul>
         <p>v0.06 は新しい世界から始まります。保存先は <code>world-30.lor</code>。従来の <code>world-27.lor</code> は残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.05">v0.05</a> で冒険を続けられます。</p>
@@ -227,12 +241,12 @@
       <details>
         <summary><span>v0.05</span>街の暮らしと竜の手掛かり</summary>
         <ul>
-          <li>住民は持ち場の周りを歩き、店主はお客が来ると店内で待ちます。衛兵は昼夜交代で街路を巡回します。世界を旅する<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.05/Docs/Roads.md">行商隊</a>は20～30組。数が減ると翌日、交易のある集落から新しい隊商が出発します。</li>
+          <li>住民は持ち場の周りを歩き、店主はお客が来ると店内で待ちます。衛兵は昼夜交代で街路を巡回します。世界を旅する行商隊は20～30組。数が減ると翌日、交易のある集落から新しい隊商が出発します。</li>
           <li>竜の手掛かりは、最初の聞き込み、旅立ちから10日後、同じ集落で依頼を3件報告した後の順に深まります。最後の手掛かりは、助けた集落の住民に聞いてみましょう。</li>
-          <li>普段の<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.05/Docs/TownGossip.md">噂話</a>は人ごとに2日で変わり、品物・魔法・植物・生物のいずれかの知識が一段階進みます。酒場の情報屋が教える<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.05/Docs/WorldSecrets.md">「世界の秘密」</a>は全50件。1件10 Gで、世代をまたいでも同じ話は出ません。<kbd>J</kbd> の後に <kbd>Tab</kbd> を2回押すと読み返せます。</li>
-          <li>友好的な相手のいる方向に進むと位置を入れ替えます。<kbd>Shift</kbd> + <kbd>I</kbd> の後に方向を選ぶと、会話・攻撃・<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.05/Docs/Interaction.md">ペットの命名</a>ができます。気絶は通常の攻撃で全体HPが尽きたときに起こります。食事は <kbd>e</kbd>、右上への移動はテンキーの <kbd>9</kbd> です。</li>
+          <li>普段の噂話は人ごとに2日で変わり、品物・魔法・植物・生物のいずれかの知識が一段階進みます。酒場の情報屋が教える「世界の秘密」は全50件。1件10 Gで、世代をまたいでも同じ話は出ません。<kbd>J</kbd> の後に <kbd>Tab</kbd> を2回押すと読み返せます。</li>
+          <li>友好的な相手のいる方向に進むと位置を入れ替えます。<kbd>Shift</kbd> + <kbd>I</kbd> の後に方向を選ぶと、会話・攻撃・ペットの命名ができます。気絶は通常の攻撃で全体HPが尽きたときに起こります。食事は <kbd>e</kbd>、右上への移動はテンキーの <kbd>9</kbd> です。</li>
           <li>「魅了」と「幻覚」を追加しました。魅了の薬を投げると獣や魔物を仲間にできます。幻覚にかかると、生き物や地面の品が別の姿に見えます。</li>
-          <li>通常の野生動物や魔物は種名で表示します。標準設定では9種の生物に固有名のボスが誕生します。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.05/Docs/Errands.md">討伐依頼</a>は名指しされた個体が対象です。遺骸は高く売れます。</li>
+          <li>通常の野生動物や魔物は種名で表示します。標準設定では9種の生物に固有名のボスが誕生します。討伐依頼は名指しされた個体が対象です。遺骸は高く売れます。</li>
           <li>装備のステータス補正、局所耐性、全体耐性を分けて表示します。ユニーク専用効果の行から★を外しました。</li>
         </ul>
         <p>v0.05 は新しい世界から始まります。セーブの保存先は <code>world-27.lor</code> です。以前の <code>world-26.lor</code> は残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.04">v0.04</a> で冒険を続けられます。</p>
@@ -242,7 +256,7 @@
         <ul>
           <li>速度100で1ターンが2分になりました。満腹度は20分ごとに1減り、疲れゲージは16時間で尽きます。</li>
           <li>未知の植物は食べると効能が分かります。鑑定を頼むと、どのように増えるかも分かります。</li>
-          <li><kbd>I</kbd> で<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.04/Docs/Inventory.md">持ち物</a>を開き、<kbd>←</kbd> <kbd>→</kbd> で性能、効果、製法、来歴を読めます。魔法書には残りの回数、手帳には記録数を表示します。白紙の巻物に件数が付くのは書き込んだ後です。</li>
+          <li><kbd>I</kbd> で持ち物を開き、<kbd>←</kbd> <kbd>→</kbd> で性能、効果、製法、来歴を読めます。魔法書には残りの回数、手帳には記録数を表示します。白紙の巻物に件数が付くのは書き込んだ後です。</li>
           <li><kbd>g</kbd> で足元の品を拾ったり、周囲の作物や薬草を採ったりできます。弓は <kbd>Shift</kbd> + <kbd>O</kbd> で矢を準備し、<kbd>f</kbd> で射撃します。</li>
         </ul>
         <p>v0.04 は新しい世界から始まります。以前のセーブは残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.03">v0.03</a> で冒険を続けられます。</p>
@@ -250,9 +264,9 @@
       <details>
         <summary><span>v0.03</span>疲れと睡眠、群れの棲みか</summary>
         <ul>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Rest.md">疲れゲージ</a>を追加しました。16時間起きているとその場で眠り込みます。<kbd>R</kbd> で休息を取りましょう。ベッドや寝袋、宿屋なら早く回復します。</li>
+          <li>疲れゲージを追加しました。16時間起きているとその場で眠り込みます。<kbd>R</kbd> で休息を取りましょう。ベッドや寝袋、宿屋なら早く回復します。</li>
           <li>住民は空き寝台を探し、野生の生物は巣へ戻ります。生物ごとに「昼行性」「夜行性」「疲れない」を設定できます。悪魔やアンデッドは疲れません。</li>
-          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.03/Docs/Strongholds.md">群れが棲む洞窟と廃墟</a>を各5種類追加しました。1種類につき洞窟は3～5か所、廃墟は0～2か所。オーク <code>o</code>、ゴブリン <code>g</code>、犬 <code>d</code> など17系統のうち、どの群れが棲みついたかが年代記に残ります。</li>
+          <li>群れが棲む洞窟と廃墟を各5種類追加しました。1種類につき洞窟は3～5か所、廃墟は0～2か所。オーク <code>o</code>、ゴブリン <code>g</code>、犬 <code>d</code> など17系統のうち、どの群れが棲みついたかが年代記に残ります。</li>
         </ul>
         <p>v0.03 は新しい世界から始まります。以前のセーブは残り、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.02">v0.02</a> で冒険を続けられます。</p>
       </details>
@@ -276,83 +290,98 @@
       </details>
       <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/update.md">更新履歴の全文を読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
     </section>
+    <section class="wrap" id="docs" aria-labelledby="docs-title">
+      <h2 id="docs-title"><svg aria-hidden="true" class="icon"><use href="#files"/></svg>資料</h2>
+      <div class="docs-head">
+        <h3>MOD製作者の方へ</h3>
+        <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/README.md">製作ガイドの目次 <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      </div>
+      <ul class="docs-links">
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/GettingStarted.md">初めてのMOD製作 <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>XMLで酒場の品ぞろえに「旅人の焼き菓子」を加える</span></a></li>
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/XML/Catalog.md">46種類の定義一覧 <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>追加したい要素からXMLの編集先を探す</span></a></li>
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/XML/Components.md">コンポーネント <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>収納や保冷などの機能をひとつの品に持たせる</span></a></li>
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/ModHooks.md">DLLによる拡張 <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>C#で使えるクラスと処理の呼び出し方</span></a></li>
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/XML/Mods.md">サンプルMOD <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>7つの作例と導入・ビルドの手順</span></a></li>
+        <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/main/Docs_Public/XML/Migration.md">旧MODの移行表 <svg aria-hidden="true" class="icon"><use href="#external"/></svg><span>v0.12のファイル名から新しい定義を調べる</span></a></li>
+      </ul>
+    </section>
     <section class="wrap" id="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</h2>
       <p class="guide">プレイ画面は全10枚。画像を選ぶと拡大できます。</p>
       <div class="gallery">
         <figure>
-          <a href="screens/arrival.png?v=0.12" class="frame" data-shot="0" aria-label="ヘメノア市で始まる旅を拡大">
-            <img src="screens/arrival.png?v=0.12" width="1360" height="880" loading="lazy" alt="春節の朝、旅人がヘメノア市に到着。壁の向こうや、まだ見ていない場所は空白になっている。">
+          <a href="screens/arrival.png?v=0.13" class="frame" data-shot="0" aria-label="ヘメノア市の仲間と敵を拡大">
+            <img src="screens/arrival.png?v=0.13" width="1360" height="880" loading="lazy" alt="金色の @ が旅人。左にいる犬の背景は薄緑、街の住民は薄い灰色、右のゴブリンの魔法使いは赤。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>01</span>ヘメノア市で始まる旅</figcaption>
+          <figcaption><span>01</span>ヘメノア市の仲間と敵</figcaption>
         </figure>
         <figure>
-          <a href="screens/inventory.png?v=0.12" class="frame" data-shot="1" aria-label="竜特攻と火炎追撃の黒曜石の剣を拡大">
-            <img src="screens/inventory.png?v=0.12" width="1360" height="880" loading="lazy" alt="右手に剣を持った場合の攻撃力や命中の変化を比較。黒曜石には物理ダイスの面数を増やす固有効果がある。">
+          <a href="screens/inventory.png?v=0.13" class="frame" data-shot="1" aria-label="アダマンタイトスタッフの装備比較を拡大">
+            <img src="screens/inventory.png?v=0.13" width="1360" height="880" loading="lazy" alt="持ち物からユニークな杖を選択。右手に装備すると攻撃力が30上がるが、火炎耐性が2下がる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>02</span>竜特攻と火炎追撃の黒曜石の剣</figcaption>
+          <figcaption><span>02</span>アダマンタイトスタッフの装備比較</figcaption>
         </figure>
         <figure>
-          <a href="screens/ray.png?v=0.12" class="frame" data-shot="2" aria-label="街道を走る光線を拡大">
-            <img src="screens/ray.png?v=0.12" width="1360" height="880" loading="lazy" alt="ヘメノア市でオークに照準を合わせた旅人。金色の @ から北東へ光線が伸びる。">
+          <a href="screens/ray.png?v=0.13" class="frame" data-shot="2" aria-label="街道を走る光線を拡大">
+            <img src="screens/ray.png?v=0.13" width="1360" height="880" loading="lazy" alt="ヘメノア市でオークに照準を合わせた旅人。金色の @ から北東へ光線が伸びる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>03</span>街道を走る光線</figcaption>
         </figure>
         <figure>
-          <a href="screens/forge.png?v=0.12" class="frame" data-shot="3" aria-label="鍛冶屋の金床で選ぶ剣の素材を拡大">
-            <img src="screens/forge.png?v=0.12" width="1360" height="880" loading="lazy" alt="鉄、銅、ミスリルなど、剣に使える素材を一覧で比較。鉄の地金が3個そろい、耐久が上がる鉄の剣を作れる。">
+          <a href="screens/forge.png?v=0.13" class="frame" data-shot="3" aria-label="鍛冶屋の金床で選ぶ剣の素材を拡大">
+            <img src="screens/forge.png?v=0.13" width="1360" height="880" loading="lazy" alt="鉄、銅、ミスリルなど、剣に使える素材を一覧で比較。鉄の地金が3個そろい、耐久が上がる鉄の剣を作れる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>04</span>鍛冶屋の金床で選ぶ剣の素材</figcaption>
         </figure>
         <figure>
-          <a href="screens/river.png?v=0.12" class="frame" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
-            <img src="screens/river.png?v=0.12" width="1360" height="880" loading="lazy" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
+          <a href="screens/river.png?v=0.13" class="frame" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
+            <img src="screens/river.png?v=0.13" width="1360" height="880" loading="lazy" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>05</span>草原の大橋と水深5層の川</figcaption>
         </figure>
         <figure>
-          <a href="screens/icedragon.png?v=0.12" class="frame" data-shot="5" aria-label="アイスドラゴンのフィートを拡大">
-            <img src="screens/icedragon.png?v=0.12" width="1360" height="880" loading="lazy" alt="噛みつきや翼打ちのほか、冷気への免疫と近接攻撃に対する冷気反撃が判明。">
+          <a href="screens/goblinmage.png?v=0.13" class="frame" data-shot="5" aria-label="ゴブリンの魔法使いのフィートと呪文を拡大">
+            <img src="screens/goblinmage.png?v=0.13" width="1360" height="880" loading="lazy" alt="生物の情報一覧からゴブリンの魔法使いを調査。赤外線視と魔法威力のフィートがあり、魔法の矢を使える。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>06</span>アイスドラゴンのフィート</figcaption>
+          <figcaption><span>06</span>ゴブリンの魔法使いのフィートと呪文</figcaption>
         </figure>
         <figure>
-          <a href="screens/anatomy.png?v=0.12" class="frame" data-shot="6" aria-label="出血と臓器の損傷を拡大">
-            <img src="screens/anatomy.png?v=0.12" width="1360" height="880" loading="lazy" alt="体調と負傷の一覧。左腕からは出血が続き、心臓を失って臓器不全に陥っている。">
+          <a href="screens/anatomy.png?v=0.13" class="frame" data-shot="6" aria-label="出血と臓器の損傷を拡大">
+            <img src="screens/anatomy.png?v=0.13" width="1360" height="880" loading="lazy" alt="体調と負傷の一覧。左腕からは出血が続き、心臓を失って臓器不全に陥っている。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>07</span>出血と臓器の損傷</figcaption>
         </figure>
         <figure>
-          <a href="screens/traps.png?v=0.12" class="frame" data-shot="7" aria-label="隠し扉の前で見つけた罠を拡大">
-            <img src="screens/traps.png?v=0.12" width="1360" height="880" loading="lazy" alt="地下1階で、東の床に仕掛け矢、西の宝箱に腐食薬の罠、北の壁に隠し扉を見つけた。">
+          <a href="screens/traps.png?v=0.13" class="frame" data-shot="7" aria-label="隠し扉の前で見つけた罠を拡大">
+            <img src="screens/traps.png?v=0.13" width="1360" height="880" loading="lazy" alt="地下1階で、東の床に仕掛け矢、西の宝箱に腐食薬の罠、北の壁に隠し扉を見つけた。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>08</span>隠し扉の前で見つけた罠</figcaption>
         </figure>
         <figure>
-          <a href="screens/arcana.png?v=0.12" class="frame" data-shot="8" aria-label="「涙のうた」が呼ぶ毒の霧を拡大">
-            <img src="screens/arcana.png?v=0.12" width="1360" height="880" loading="lazy" alt="魔法・技能一覧で「涙のうた」を選択。毒の霧が届く範囲、持続時間、詠唱成功率を確認できる。">
+          <a href="screens/arcana.png?v=0.13" class="frame" data-shot="8" aria-label="麻痺の霧を放つ呪文を拡大">
+            <img src="screens/arcana.png?v=0.13" width="1360" height="880" loading="lazy" alt="魔法・技能一覧で「目覚めたらやっぱり子羊」を選択。麻痺の霧が届く範囲、持続時間、詠唱成功率を確認できる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>09</span>「涙のうた」が呼ぶ毒の霧</figcaption>
+          <figcaption><span>09</span>麻痺の霧を放つ呪文</figcaption>
         </figure>
         <figure>
-          <a href="screens/dragon.png?v=0.12" class="frame" data-shot="9" aria-label="不老不死の竜の住処を拡大">
-            <img src="screens/dragon.png?v=0.12" width="1360" height="880" loading="lazy" alt="地下4階の暗い部屋。階段を下りてきた旅人の左下に、水色の D で示される復征竜『リザナギア』がいる。">
+          <a href="screens/dragon.png?v=0.13" class="frame" data-shot="9" aria-label="不老不死の竜の住処を拡大">
+            <img src="screens/dragon.png?v=0.13" width="1360" height="880" loading="lazy" alt="地下4階、旅人の左上に水色の D が見える。復征竜『リザナギア』が「生滅のブレス」を吐いた。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>10</span>不老不死の竜の住処</figcaption>
         </figure>
       </div>
     </section>
-    <footer><span>Legends of Resanagia　v0.12</span><a href="https://github.com/Aoinasuko/LegendsofResanagia">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a href="#about">ページの先頭へ ↑</a></footer>
+    <footer><span>Legends of Resanagia　v0.13</span><a href="https://github.com/Aoinasuko/LegendsofResanagia">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a href="#about">ページの先頭へ ↑</a></footer>
   </main>
   <dialog aria-labelledby="slide-title" aria-describedby="caption">
     <div class="viewer">
