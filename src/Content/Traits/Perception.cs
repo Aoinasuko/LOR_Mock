@@ -42,7 +42,7 @@ internal static class Perception
     {
         if (infrared ? observer.Infrared > 0 || observer.HasTrait("Infrared")
             : observer.Telepathy > 0 || observer.HasTrait("Telepathy")) return 20;
-        string key = infrared ? "赤外線" : "テレパシー";
+        string key = infrared ? "Infrared" : "Telepathy";
         int range = 0;
         foreach (var item in Gear.Equipped(observer))
             if (item.Durability > 0)
@@ -64,7 +64,7 @@ internal static class Perception
         if (observer.BodyClock is { CatsEye: > 0 }) return false;
         bool warm = target.Burning > 0 || !target.ColdBlooded && !target.HasTrait("IsUndead") && Cooking.HasFlesh(target);
         if (warm && Range(observer, true) >= Math.Max(1, distance)) return false;
-        return target.Wits == Intellect.無し || Range(observer, false) < Math.Max(1, distance);
+        return target.Wits == Intellect.None || Range(observer, false) < Math.Max(1, distance);
     }
 
     // A sense does not reveal someone through a wall or in an unlit room.
@@ -77,15 +77,15 @@ internal static class Perception
 
     internal static void Status(Actor a, List<string> lines)
     {
-        if (Invisible(a)) lines.Add(a.HasTrait("Invisible") || a.HasTrait("IsStealth") ? "透明" : "透明" + a.Invisibility);
+        if (Invisible(a)) lines.Add(a.HasTrait("Invisible") || a.HasTrait("IsStealth") ? Loc.Text("Runtime.Perception.Status.01") : Loc.Text("Runtime.Perception.Status.01") + a.Invisibility);
         void Add(bool infrared, string label, int turns)
         {
             if (a.HasTrait(infrared ? "Infrared" : "Telepathy")) lines.Add(label);
             else if (turns > 0) lines.Add(label + turns);
-            else if (Range(a, infrared) is > 0 and var radius) lines.Add($"{label}({radius}歩)");
+            else if (Range(a, infrared) is > 0 and var radius) lines.Add(Loc.T("Runtime.Perception.Status.02", label, radius));
         }
-        Add(true, "赤外線", a.Infrared);
-        Add(false, "テレパシー", a.Telepathy);
+        Add(true, "Infrared", a.Infrared);
+        Add(false, "Telepathy", a.Telepathy);
     }
 }
 

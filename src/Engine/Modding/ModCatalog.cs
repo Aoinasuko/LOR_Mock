@@ -57,13 +57,13 @@ internal sealed class ModCatalog
         string mods = ContentPacks.ModsPath(root);
         path = Path.Combine(mods, "ModList.xml");
         settings = File.Exists(path) ? XmlData.ReadFile(path) : new XElement("Mods");
-        if (settings.Name != "Mods") throw settings.Error("ルート要素は Mods です。");
+        if (settings.Name != "Mods") throw settings.Error(Loc.Text("Runtime.ModCatalog.Init.01"));
         settings.Only();
         var overrides = new Dictionary<string, XElement>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in Rows(settings))
         {
             row.Only("id", "enabled", "order", "code");
-            if (!overrides.TryAdd(row.Required("id"), row)) throw row.Error("MOD ID が重複しています。");
+            if (!overrides.TryAdd(row.Required("id"), row)) throw row.Error(Loc.Text("Runtime.ModCatalog.Init.02"));
         }
         if (!Directory.Exists(mods)) return;
 
@@ -73,24 +73,24 @@ internal sealed class ModCatalog
             string file = Path.Combine(folder, "Mod.xml");
             if (!File.Exists(file)) continue;
             var entry = XmlData.ReadFile(file);
-            if (entry.Name != "Mod") throw entry.Error("ルート要素は Mod です。");
+            if (entry.Name != "Mod") throw entry.Error(Loc.Text("Runtime.ModCatalog.Init.03"));
             entry.Only("id", "order", "enabled", "version", "name", "apiVersion");
             string id = entry.Required("id");
             if (!id.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-') || !ids.Add(id))
-                throw entry.Error($"不正または重複した MOD ID「{id}」です。");
+                throw entry.Error(Loc.T("Runtime.ModCatalog.Init.04", id));
             var item = new Entry(folder, entry, overrides.GetValueOrDefault(id));
             HashSet<XName> sections = [];
             foreach (var section in entry.Elements())
             {
                 if (section.Name != "Requires" && section.Name != "Conflicts")
-                    throw section.Error("Requires または Conflicts を指定してください。");
-                if (!sections.Add(section.Name)) throw section.Error($"{section.Name} は1件にまとめてください。");
+                    throw section.Error(Loc.Text("Runtime.ModCatalog.Init.05"));
+                if (!sections.Add(section.Name)) throw section.Error(Loc.T("Runtime.ModCatalog.Init.06", section.Name));
                 section.Only();
                 HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
                 foreach (var req in Rows(section))
                 {
                     var target = req.Required("id");
-                    if (!seen.Add(target)) throw req.Error($"MOD ID「{target}」が重複しています。");
+                    if (!seen.Add(target)) throw req.Error(Loc.T("Runtime.ModCatalog.Init.07", target));
                     if (section.Name == "Conflicts")
                     {
                         req.Only("id");
@@ -100,7 +100,7 @@ internal sealed class ModCatalog
                     req.Only("id", "minVersion");
                     Version? minimum = null;
                     if (req.Attribute("minVersion") != null)
-                        minimum = ParseVersion(req.Required("minVersion")) ?? throw req.Error("minVersion は 1 または 1.2.3 などの数値を指定してください。");
+                        minimum = ParseVersion(req.Required("minVersion")) ?? throw req.Error(Loc.Text("Runtime.ModCatalog.Init.08"));
                     item.Requires.Add(new(target, minimum));
                 }
             }
@@ -124,7 +124,7 @@ internal sealed class ModCatalog
     {
         foreach (var row in list.Elements())
         {
-            if (row.Name != "li" || row.HasElements) throw row.Error($"{list.Name} の項目は li で指定してください。");
+            if (row.Name != "li" || row.HasElements) throw row.Error(Loc.T("Runtime.ModCatalog.Rows.01", list.Name));
             yield return row;
         }
     }
@@ -132,26 +132,26 @@ internal sealed class ModCatalog
     internal List<ContentPack> Resolve()
     {
         string xml = Path.Combine(core, "XML");
-        if (!Directory.Exists(xml)) throw new InvalidDataException($"XML がありません。 {xml}");
+        if (!Directory.Exists(xml)) throw new InvalidDataException(Loc.T("Runtime.ModCatalog.Resolve.01", xml));
         var active = Entries.Where(m => m.Enabled).ToList();
         var versions = active.ToDictionary(m => m.Id, m => m.Revision, StringComparer.OrdinalIgnoreCase);
         versions.Add("Core", Store.Version);
         foreach (var mod in active)
         {
             if (mod.Api is int api && api != ModApi.Version)
-                throw Error("BadApi", "{0} の必要 API は {1} です。本体の API は {2} です。", mod.Id, api, ModApi.Version);
+                throw Error("BadApi", Loc.Text("Runtime.ModCatalog.Resolve.02"), mod.Id, api, ModApi.Version);
             if (!mod.Allowed && mod.WithCode)
-                throw Error("Untrusted", "{0} の DLL は未許可です。無効にするか、信頼できる場合のみ許可してください。", mod.Id);
+                throw Error("Untrusted", Loc.Text("Runtime.ModCatalog.Resolve.03"), mod.Id);
             foreach (var req in mod.Requires)
             {
                 if (!versions.TryGetValue(req.Id, out string? revision))
-                    throw Error("Missing", "{0} には {1} が必要です。インストールして有効にしてください。", mod.Id, req.Id);
+                    throw Error("Missing", Loc.Text("Runtime.ModCatalog.Resolve.04"), mod.Id, req.Id);
                 if (req.Minimum != null && (ParseVersion(revision) is not { } v || v < req.Minimum))
-                    throw Error("TooOld", "{0} には {1} が必要です。現在は {2} です。", mod.Id, req.ToString(), revision);
+                    throw Error("TooOld", Loc.Text("Runtime.ModCatalog.Resolve.05"), mod.Id, req.ToString(), revision);
             }
             foreach (var incompatible in mod.Conflicts)
                 if (versions.ContainsKey(incompatible))
-                    throw Error("Conflict", "{0} と {1} は競合します。片方を無効にしてください。", mod.Id, incompatible);
+                    throw Error("Conflict", Loc.Text("Runtime.ModCatalog.Resolve.06"), mod.Id, incompatible);
         }
 
         List<ContentPack> result = [new("Core", core, false)];
@@ -161,7 +161,7 @@ internal sealed class ModCatalog
         {
             int index = active.FindIndex(m => m.Requires.All(r => loaded.Contains(r.Id)));
             if (index < 0)
-                throw Error("Cycle", "前提 MOD の循環により読み込めません。{0}", string.Join(", ", active.Select(m => m.Id)));
+                throw Error("Cycle", Loc.Text("Runtime.ModCatalog.Resolve.07"), string.Join(", ", active.Select(m => m.Id)));
             result.Add(active[index].Pack);
             loaded.Add(active[index].Id);
             active.RemoveAt(index);
@@ -175,7 +175,7 @@ internal sealed class ModCatalog
         if (!Dirty) return;
         var xml = new XElement(settings);
         if (!XNode.DeepEquals(settings, File.Exists(path) ? XmlData.ReadFile(path) : new XElement("Mods")))
-            throw Error("Changed", "設定が別の場所で変更されました。一覧を開き直してください。");
+            throw Error("Changed", Loc.Text("Runtime.ModCatalog.Save.01"));
         foreach (var item in Entries.Where(m => m.Changed))
         {
             var row = xml.Elements("li").FirstOrDefault(e => string.Equals(e.Required("id"), item.Id, StringComparison.OrdinalIgnoreCase));

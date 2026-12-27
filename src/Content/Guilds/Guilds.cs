@@ -37,7 +37,7 @@ internal static class Guilds
         root.Only();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Guild" || e.HasElements) throw e.Error("GuildDef を指定してください。");
+            if (e.Name != "Guild" || e.HasElements) throw e.Error(Loc.Text("Runtime.Guilds.Load.01"));
             e.Only("id", "name", "service", "fee", "chance", "turns", "stock", "reservationLimit");
             var id = e.Required("id");
             var service = e.Choice<GuildService>("service");
@@ -45,9 +45,9 @@ internal static class Guilds
             int stock = service == GuildService.Magic ? e.Number("stock", 1, 100) : 0;
             int limit = service == GuildService.Magic ? e.Number("reservationLimit", 1, stock) : 0;
             if (!Rules.TryAdd(id, new(id, Loc.Xml("Guilds", id, "name", e.Required("name")), service, e.Number("chance", 0, 100),
-                e.Number("fee", 0, 10000), turns, stock, limit))) throw e.Error("ギルド ID が重複しています。");
+                e.Number("fee", 0, 10000), turns, stock, limit))) throw e.Error(Loc.Text("Runtime.Guilds.Load.02"));
         }
-        if (Rules.Count == 0) throw root.Error("ギルドの定義が必要です。");
+        if (Rules.Count == 0) throw root.Error(Loc.Text("Runtime.Guilds.Load.03"));
     }
 
     public static IEnumerable<Branch> Branches(Game g, Site s) =>
@@ -229,7 +229,7 @@ public static partial class Society
             Description = Loc.T("Gen.Guild", g.Pick(Skin), g.Pick(AppearanceDetails)),
             Age = Family.Age(g, race.Name),
             Color = Ink.Dim,
-            Background = "盗賊ギルドに身柄を売られた。"
+            Background = Loc.Text("Runtime.Guilds.GuildCaptive.01")
         };
         race.Apply(a);
         Speeds.Assign(g, a);

@@ -8,11 +8,11 @@ internal sealed partial class Adventure
     {
         if (part.Id.StartsWith("plant-")) return Loc.T("UI.Research.SupplyPlace.01");
         if (g.Liquids.Find(l => l.Id == part.Id && l.Id != "water") is { } liquid)
-            return Loc.T("UI.Research.SupplyPlace.02", liquid.Source);
+            return Loc.T("UI.Research.SupplyPlace.02", Loc.Label(liquid.Source));
         return string.Join(Loc.T("UI.Crafting.Workshops.01"), Workshop.Suppliers(part));
     }
 
-    static string SourceName(Liquid sample) => sample.Source == "草地" ? Loc.T("UI.Research.SourceName.01") : sample.Source;
+    static string SourceName(Liquid sample) => sample.Source == "Grass" ? Loc.T("UI.Research.SourceName.01") : Loc.Label(sample.Source);
 
     void GatherLiquids()
     {
@@ -42,7 +42,7 @@ internal sealed partial class Adventure
 
     void Herbarium(int tab = 0, int selected = 0)
     {
-        string[] types = ["作物", "薬草", "キノコ"];
+        string[] types = ["Crop", "Herb", "Mushroom"];
         string[] names = [Loc.T("UI.Research.Herbarium.01"), Loc.T("UI.Research.Herbarium.02"), Loc.T("UI.Plant.Herb"), Loc.T("UI.Plant.Mushroom"), Loc.T("UI.Research.Herbarium.03"), Loc.T("UI.Research.Herbarium.04"), Loc.T("UI.Research.Herbarium.05")];
         var held = P.Bag.Where(i => !Markets.Unpaid(i) && i.PlantId != "").ToLookup(i => i.PlantId);
         var research = g.Formulas.ToLookup(f => f.PlantId);
@@ -64,7 +64,7 @@ internal sealed partial class Adventure
             string extra = ArcLines(Loc.T("UI.Research.Herbarium.08", count, inventory.Count(i => i.Kind == Kind.Food)),
                 known ? Loc.T("UI.Research.Herbarium.09", research[p.Id].Count(f => !f.Spell), research[p.Id].Count(f => f.Spell)) : "");
             return new Row(label, PlantPages(p, extra), !known || !research.Contains(p.Id) ? null : () => PlantResearch(p, tab, n),
-                known && (p.Touch > 0 || p.Airborne) ? Coral : p.Type == "キノコ" ? Sun : Moss, PageNames: PlantPageNames(), DetailName: p.Display(P));
+                known && (p.Touch > 0 || p.Airborne) ? Coral : p.Type == "Mushroom" ? Sun : Moss, PageNames: PlantPageNames(), DetailName: p.Display(P));
         }), CraftMenu, selected, Loc.T("UI.Research.Herbarium.11"), () => Herbarium(Cycle(tab + TabStep, names.Length)));
     }
 

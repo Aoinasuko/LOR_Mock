@@ -45,7 +45,7 @@ internal static class Mana
         {
             SpellKnowledge.Reveal(g, spell);
             if (SpellStock.Remaining(caster, spell) is > 0 && --caster.SpellStocks[spell] == 0)
-                g.Log(Loc.T("Log.Mana.Reserve.01", spell));
+                g.Log(Loc.T("Log.Mana.Reserve.01", Loc.Label(spell)));
         }
         return loss;
     }

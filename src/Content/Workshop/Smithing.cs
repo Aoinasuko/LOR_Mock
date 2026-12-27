@@ -54,13 +54,13 @@ internal static class Smithing
         {
             if (!Teaches(a, plan) || Knows(g.Player, plan)) return false;
             lesson = plan.Lesson;
-            name = plan.Binding ? plan.Spell + "の写し方" : plan.Name + "の製法";
+            name = plan.Binding ? Loc.Label(plan.Spell) + Loc.Text("Runtime.Smithing.Learn.01") : plan.Name + Loc.Text("Runtime.Smithing.Learn.02");
         }
         else
         {
             if (a.Facility != Facility.Smith || !g.Catalog.Any(i => i.BaseId == id &&
                 i.Kind is Kind.Weapon or Kind.Armor && i.Year <= g.Year && i.Rarity != Rarity.Unique)) return false;
-            name = ItemDefinitions.All[id].Name + "の製法";
+            name = ItemDefinitions.All[id].Name + Loc.Text("Runtime.Smithing.Learn.02");
         }
         if (!g.Player.Blueprints.Add(lesson)) return false;
         g.Log(Loc.T("Log.Smithing.Learn.01", a.DisplayName(g), name));
@@ -128,10 +128,10 @@ internal static class Smithing
         Talents.Train(g, p, skill);
         Stats.Gain(g, p, skill switch
         {
-            Talent.武器鍛冶 => Stat.筋力,
-            Talent.防具鍛冶 or Talent.道具製作 => Stat.器用,
-            Talent.製本 => Stat.魔力,
-            _ => Stat.知力
+            Talent.WeaponSmith => Stat.Strength,
+            Talent.ArmorSmith or Talent.Toolmaking => Stat.Dexterity,
+            Talent.Binding => Stat.Magic,
+            _ => Stat.Intellect
         }, 5);
         g.Log(Loc.T("Log.Smithing.Make.03", skill, output.Label + (count > 1 ? $" × {count}" : ""), output.Level));
         return true;
@@ -145,7 +145,7 @@ internal static class Smithing
         var def = ItemDefinitions.All[pattern.BaseId];
         if (!def.Materials.Contains(mat)) return Fail(g, Loc.T("Log.Smithing.Forge.02"));
         var part = Workshop.Parts[mat.Id];
-        var skill = def.Kind == Kind.Weapon ? Talent.武器鍛冶 : Talent.防具鍛冶;
+        var skill = def.Kind == Kind.Weapon ? Talent.WeaponSmith : Talent.ArmorSmith;
         int level = Talents.Level(p, skill);
         var range = Range(level);
         return Make(g, Workshop.Benches[part.Bench], [new(part, Units(def))], skill, new Item { Kind = def.Kind }, () =>
@@ -208,7 +208,7 @@ internal static class Smithing
             item.Power = plan.Power ?? def.Power;
             item.Power += item.Kind switch
             {
-                Kind.Potion when item.Effect != "変異" => (skill - 1) / 6,
+                Kind.Potion when item.Effect != "mutation" => (skill - 1) / 6,
                 Kind.Container => (skill - 1) / 10,
                 Kind.Torch => 3 * (skill - 1),
                 _ => 0
@@ -218,9 +218,9 @@ internal static class Smithing
         }
         item.Year = year;
         item.Level = Range(skill).Min;
-        item.Recipe = $"{maker.Name}の{plan.Skill}・{plan.Name}";
+        item.Recipe = Loc.T("Runtime.Smithing.Product.01", maker.Name, plan.Skill, plan.Name);
         if (plan.Research is { } research)
-            item.Recipe += $"  {research.Year}年の研究" + (plan.Binding ? "" : "  " + string.Join(" ＋ ", plan.Costs.Select(c => c.Part.Name)));
+            item.Recipe += Loc.T("Runtime.Smithing.Product.02", research.Year) + (plan.Binding ? "" : "  " + string.Join(" ＋ ", plan.Costs.Select(c => c.Part.Name)));
         return item;
     }
 

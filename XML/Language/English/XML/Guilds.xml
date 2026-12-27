@@ -2,29 +2,29 @@
   <Def id="fighters" name="Warriors' Guild" />
   <Def id="mages" name="Mages' Guild" />
   <Def id="thieves" name="Thieves' Guild" />
-  <Def id="火矢" name="Fire Arrow" />
-  <Def id="治癒" name="Healing" />
-  <Def id="守護" name="Ward" />
-  <Def id="魔力充填" name="Recharge" />
-  <Def id="鑑定" name="Identify" />
-  <Def id="灯明" name="Light" />
-  <Def id="灼熱の息" name="Searing Breath" />
-  <Def id="腐炎" name="Corrosive Flame" />
-  <Def id="冷気" name="Frost" />
-  <Def id="凍傷の息" name="Freezing Breath" />
-  <Def id="毒氷の槍" name="Toxic Ice Spear" />
-  <Def id="電撃" name="Shock" />
-  <Def id="雷光" name="Lightning" />
-  <Def id="毒" name="Poison" />
-  <Def id="革を蝕む霧" name="Hide-Eating Mist" />
-  <Def id="致死毒の呪い" name="Deadly Curse" />
-  <Def id="神経毒の霧" name="Numbing Mist" />
-  <Def id="眠れる毒煙" name="Sleep Fumes" />
-  <Def id="目眩の呪文" name="Dizzy Spell" />
-  <Def id="石化の視線" name="Petrifying Gaze" />
-  <Def id="神聖" name="Holy" />
-  <Def id="浄化の光" name="Purifying Light" />
-  <Def id="歪みの呪い" name="Warp Curse" />
-  <Def id="風切りの息" name="Gale Breath" />
-  <Def id="魔力吸収" name="Mana Drain" />
+  <Def id="fireArrow" name="Fire Arrow" />
+  <Def id="heal" name="Healing" />
+  <Def id="ward" name="Ward" />
+  <Def id="recharge" name="Recharge" />
+  <Def id="identify" name="Identify" />
+  <Def id="light" name="Light" />
+  <Def id="fire2" name="Searing Breath" />
+  <Def id="fire3" name="Corrosive Flame" />
+  <Def id="cold" name="Frost" />
+  <Def id="cold2" name="Freezing Breath" />
+  <Def id="cold3" name="Toxic Ice Spear" />
+  <Def id="lightning" name="Shock" />
+  <Def id="lightning2" name="Lightning" />
+  <Def id="poison" name="Poison" />
+  <Def id="poison2" name="Hide-Eating Mist" />
+  <Def id="poison3" name="Deadly Curse" />
+  <Def id="poison5" name="Numbing Mist" />
+  <Def id="poison6" name="Sleep Fumes" />
+  <Def id="mental2" name="Dizzy Spell" />
+  <Def id="mental3" name="Petrifying Gaze" />
+  <Def id="holy" name="Holy" />
+  <Def id="holy2" name="Purifying Light" />
+  <Def id="chaos2" name="Warp Curse" />
+  <Def id="physical2" name="Gale Breath" />
+  <Def id="magic2" name="Mana Drain" />
 </Language>

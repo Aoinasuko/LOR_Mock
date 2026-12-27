@@ -108,7 +108,7 @@ internal sealed partial class Adventure
             warnings += Loc.T("UI.Travel.InspectText.12");
         return $"{TileName(t)}   {altitude}\n" + (feature.Length == 0 ? "" : feature + "\n") +
             warnings +
-            (Discipline.At(g, lookX, lookY, P.Z) is { } field ? Loc.T("UI.Travel.InspectText.13", field.Symbol, field.Formula.Name, field.End - g.Turn) : "") +
+            (Discipline.At(g, lookX, lookY, P.Z) is { } field ? Loc.T("UI.Travel.InspectText.13", field.Symbol, Loc.Label(field.Formula.Name), field.End - g.Turn) : "") +
             (Errands.Board(g, t) != null ? Loc.T("UI.Travel.InspectText.14") : "") +
             (t.BridgeMaterial != null ? Bridges.Name(t) + Loc.T("UI.Travel.InspectText.15") : "") +
             (Construction.At(g, lookX, lookY, P.Z) is { } work ? work.Name + Loc.T("UI.Travel.InspectText.16") : "") +
@@ -173,10 +173,10 @@ internal sealed partial class Adventure
                 string targets = !f.Spell ? Loc.T("UI.Travel.LookKey.10") :
                     Discipline.Affects(g, f, field.Party, field.Hostile, P) ? Loc.T("UI.Travel.LookKey.11") : Loc.T("UI.Travel.LookKey.12");
                 string dwell = "";
-                if (f.Effects.Any(d => d.When == Trigger.滞在) && field.Entered.TryGetValue(P.Id, out long entered))
+                if (f.Effects.Any(d => d.When == Trigger.Stay) && field.Entered.TryGetValue(P.Id, out long entered))
                     dwell = entered < 0 ? Loc.T("UI.Travel.LookKey.13") :
                         Loc.T("UI.Travel.LookKey.14", Math.Max(0, 2 - (g.Turn - entered)));
-                detail.Insert(0, new($"{field.Symbol}  {f.Name}", Loc.T("UI.Travel.LookKey.15", state, field.End - g.Turn, targets, dwell) +
+                detail.Insert(0, new($"{field.Symbol}  {Loc.Label(f.Name)}", Loc.T("UI.Travel.LookKey.15", state, field.End - g.Turn, targets, dwell) +
                     Discipline.Describe(f, field.Bonus), null, f.Effects.Any(d => Discipline.Harmful(d.Effect)) ? Coral : Aqua));
             }
             if (g.Site(g.At(lookX, lookY, P.Z).SiteId) is { } s) detail.Add(new(s.Name, SiteInfo(s)));

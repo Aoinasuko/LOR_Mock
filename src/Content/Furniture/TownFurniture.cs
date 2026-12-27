@@ -18,14 +18,14 @@ internal static class TownFurniture
         {
             e.Only("id", "service", "rooms", "items", "chance");
             if (e.Name != "Place" || e.HasElements || !ids.Add(e.Required("id")))
-                throw e.Error("家具の配置IDが重複しているか、要素が不正です。");
+                throw e.Error(Loc.Text("Runtime.TownFurniture.Load.01"));
             string[] Values(string key) => e.Required(key).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             var rooms = Values("rooms").Select(s => Enum.TryParse<Facility>(s, out var room) &&
-                Enum.IsDefined(room) && room.ToString() == s ? room : throw e.Error($"不明な施設「{s}」です。")).ToArray();
+                Enum.IsDefined(room) && room.ToString() == s ? room : throw e.Error(Loc.T("Runtime.TownFurniture.Load.02", s))).ToArray();
             string[] items = Values("items");
             if (rooms.Length == 0 || items.Length == 0 || rooms.Distinct().Count() != rooms.Length ||
                 items.Any(id => ItemDefinitions.All.GetValueOrDefault(id)?.Behavior is not Item_TreeFurniture))
-                throw e.Error("配置先と家具のベースアイテムIDを確認してください。");
+                throw e.Error(Loc.Text("Runtime.TownFurniture.Load.03"));
             rules.Add(new(rooms, e.Attribute("service") == null ? null : e.Choice<GuildService>("service"),
                 items, e.IntOr("chance", 100, 0, 100)));
         }

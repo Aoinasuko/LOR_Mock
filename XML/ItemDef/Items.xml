@@ -31,7 +31,7 @@
     <ID>blankScroll</ID>
     <Kind>Scroll</Kind>
     <Label>白紙の巻物</Label>
-    <Effect>白紙</Effect>
+    <Effect>Blank</Effect>
     <Power>1</Power>
     <Price>5</Price>
     <Material>paper</Material>
@@ -41,7 +41,7 @@
     <ID>healing</ID>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
-    <Label>治癒薬</Label>
+    <Label>治癒のポーション</Label>
     <Effect>healing</Effect>
     <Power>6</Power>
     <Price>7</Price>
@@ -51,7 +51,7 @@
     <ID>mana</ID>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
-    <Label>魔力薬</Label>
+    <Label>魔復のポーション</Label>
     <Effect>mana</Effect>
     <Power>6</Power>
     <Price>7</Price>
@@ -61,7 +61,7 @@
     <ID>antidote</ID>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
-    <Label>解毒薬</Label>
+    <Label>解毒のポーション</Label>
     <Effect>antidote</Effect>
     <Power>6</Power>
     <Price>7</Price>
@@ -71,8 +71,8 @@
     <ID>balm</ID>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
-    <Label>滋養の霊薬</Label>
-    <Effect>healing</Effect>
+    <Label>自治のポーション</Label>
+    <Effect>Regen</Effect>
     <Power>9</Power>
     <Price>9</Price>
     <Material>water</Material>
@@ -81,7 +81,7 @@
     <ID>mutation</ID>
     <Kind>Potion</Kind>
     <Weight>250</Weight>
-    <Label>変異薬</Label>
+    <Label>突然変異のポーション</Label>
     <Effect>mutation</Effect>
     <Power>1</Power>
     <Price>16</Price>
@@ -161,21 +161,11 @@
     <ID>blankBook</ID>
     <Kind>Book</Kind>
     <Label>白紙の魔法書</Label>
-    <Effect>白紙</Effect>
+    <Effect>Blank</Effect>
     <Power>1</Power>
     <Price>1</Price>
     <Material>paper</Material>
     <Weight>450</Weight>
-  </ItemDef>
-  <ItemDef>
-    <ID>fireScroll</ID>
-    <Kind>Scroll</Kind>
-    <Weight>80</Weight>
-    <Label>火矢の巻物</Label>
-    <Effect>fireArrow</Effect>
-    <Power>1</Power>
-    <Price>14</Price>
-    <Material>paper</Material>
   </ItemDef>
   <ItemDef>
     <ID>healScroll</ID>
@@ -257,16 +247,48 @@
     <Price>11</Price>
     <Material>paper</Material>
   </ItemDef>
-  <ItemDef>
-    <ID>wand</ID>
+  <ItemDef AbstractID="wandBase">
     <Kind>Wand</Kind>
-    <Label>魔法杖</Label>
     <Weight>340</Weight>
     <Power>1</Power>
     <Price>23</Price>
     <Materials>
       <li><Group>wood</Group></li>
     </Materials>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>wand</ID>
+    <Label>魔法杖</Label>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>fireSwordWand</ID>
+    <Label>火炎の剣の魔法杖</Label>
+    <Effect>FireSword</Effect>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>teleportWand</ID>
+    <Label>テレポートの魔法杖</Label>
+    <Effect>Teleport</Effect>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>magicArrowWand</ID>
+    <Label>魔法の矢の魔法杖</Label>
+    <Effect>MagicArrow</Effect>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>smallHealWand</ID>
+    <Label>軽傷治癒の魔法杖</Label>
+    <Effect>SmallHeal</Effect>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>iceBoltWand</ID>
+    <Label>冷気の光線の魔法杖</Label>
+    <Effect>IceBolt</Effect>
+  </ItemDef>
+  <ItemDef Parents="wandBase">
+    <ID>lightningBoltWand</ID>
+    <Label>電撃の光線の魔法杖</Label>
+    <Effect>LightningBolt</Effect>
   </ItemDef>
   <ItemDef>
     <ID>sign</ID>
@@ -303,7 +325,7 @@
   <ItemDef>
     <ID>fireOil</ID>
     <Kind>Potion</Kind>
-    <Label>焔の火油</Label>
+    <Label>火炎のポーション</Label>
     <Effect>fireOil</Effect>
     <Power>10</Power>
     <Price>12</Price>
@@ -313,7 +335,7 @@
   <ItemDef>
     <ID>stormOil</ID>
     <Kind>Potion</Kind>
-    <Label>嵐の雷油</Label>
+    <Label>電撃のポーション</Label>
     <Effect>stormOil</Effect>
     <Power>9</Power>
     <Price>15</Price>
@@ -323,7 +345,7 @@
   <ItemDef>
     <ID>nerveOil</ID>
     <Kind>Potion</Kind>
-    <Label>神経毒の小瓶</Label>
+    <Label>麻痺のポーション</Label>
     <Effect>nerveOil</Effect>
     <Power>4</Power>
     <Price>16</Price>

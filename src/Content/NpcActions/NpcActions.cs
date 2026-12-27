@@ -33,9 +33,9 @@ internal static class NpcActions
                 action == Mode.Custom && handler == null || !combat && (action is Mode.Melee or Mode.Shoot or Mode.Skill ||
                     e.Attribute("minTargetLevel") != null || e.Attribute("maxTargetLevel") != null) ||
                 trait != null && !Personality.Axes.Any(a => a.Id == trait))
-                throw e.Error("Choice の ID、行動、戦闘条件、性格、class を確認してください。");
+                throw e.Error(Loc.Text("Runtime.NpcActions.Load.01"));
             rules.Add(new(action, combat, e.Attribute("role") == null ? null : e.Choice<Role>("role"),
-                (string?)e.Attribute("species"), e.Attribute("mind") == null ? Intellect.無し : e.Choice<Intellect>("mind"),
+                (string?)e.Attribute("species"), e.Attribute("mind") == null ? Intellect.None : e.Choice<Intellect>("mind"),
                 e.Attribute("hurt") == null ? null : e.Flag("hurt"), trait,
                 e.IntOr("traitMin", 0, -100, 100), e.IntOr("maxHunger", 100, 0, 1000),
                 e.IntOr("range", 20, 1, 20), level, e.IntOr("maxTargetLevel", ItemLevels.MaxLevel, level, ItemLevels.MaxLevel),

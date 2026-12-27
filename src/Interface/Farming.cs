@@ -10,8 +10,8 @@ internal sealed partial class Adventure
         if (!stand.Mature(g)) return ('v', stand.Plot?.Watered == true ? Aqua : Moss);
         var (glyph, tint) = stand.Plot != null ? ('V', Gold) : stand.Species.Type switch
         {
-            "キノコ" => ('m', Lilac),
-            "薬草" => ('h', Aqua),
+            "Mushroom" => ('m', Lilac),
+            "Herb" => ('h', Aqua),
             _ => ('w', Sun)
         };
         if (stand.Species.ColorIndex >= 0) return (glyph, plantInks[stand.Species.ColorIndex]);
@@ -86,7 +86,7 @@ internal sealed partial class Adventure
 
     void FarmingMenu()
     {
-        int level = Talents.Level(P, Talent.農業);
+        int level = Talents.Level(P, Talent.Farming);
         int seeds = P.Bag.Count(i => i.Kind == Kind.Seed && !Markets.Unpaid(i));
         List<Row> entries =
         [
@@ -158,7 +158,7 @@ internal sealed partial class Adventure
                 ? Loc.T("Flora.Parent", Game.BearingFrom(c.FromX, c.FromY, c.X, c.Y)) + "\n" + Flora.Habit(plant)
                 : Loc.T("Flora.UnknownHabit");
             return new Row(Column(plant.Display(P), 23) + Bearing(c.X, c.Y), RecordText(c.Text) + "\n" + habit,
-                () => Mark(c.X, c.Y, plant.Display(P) + Loc.T("UI.Farming.SpreadHistory.02")), c.Text.Contains("侵食") ? Coral : Moss);
+                () => Mark(c.X, c.Y, plant.Display(P) + Loc.T("UI.Farming.SpreadHistory.02")), c.Text.Contains(Loc.Text("Runtime.Farming.SpreadHistory.01")) ? Coral : Moss);
         }).ToList();
         if (entries.Count == 0) entries.Add(new(Loc.T("UI.Farming.SpreadHistory.03"), Loc.T("UI.Farming.SpreadHistory.04"), FarmingMenu, Dim));
         Open(Loc.T("UI.Farming.SpreadHistory.05"), entries, FarmingMenu);
@@ -213,7 +213,7 @@ internal sealed partial class Adventure
     {
         var plant = Farming.FromSeed(g, seed)!;
         bool fits = Farming.CanGrow(g, plant, x, y);
-        int level = Talents.Level(P, Talent.農業);
+        int level = Talents.Level(P, Talent.Farming);
         string forecast = fits ? Loc.T("UI.Farming.PlantSeedMenu.01") + FarmDate(Farming.Forecast(g, plant, x, y, g.Turn, Farming.GrowthHours(plant, level), false)) +
             Loc.T("UI.Farming.PlantSeedMenu.02", Farming.Yield(plant, level)) : Loc.T("UI.Farming.PlantSeedMenu.03");
         string text = ArcLines(Bearing(x, y), forecast, PlantPages(plant));

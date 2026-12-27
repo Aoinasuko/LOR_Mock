@@ -60,7 +60,7 @@ MOD の `XML/ToolDef/LongRope.xml` で長い麻ロープを追加する例。
     <Weight>3000</Weight>
     <Power>10</Power>
     <Price>19</Price>
-    <Effect>隣の穴や崖に設置し、{power}階下まで往復する。炎で燃え尽きる。</Effect>
+    <Description>隣の穴や崖に設置し、{power}階下まで往復する。炎で燃え尽きる。</Description>
     <ModSettings>
       <Use>Rope</Use>
     </ModSettings>

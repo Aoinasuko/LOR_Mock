@@ -2,7 +2,7 @@ namespace Resanagia;
 
 internal static class Recall
 {
-    internal const string Spell = "帰還";
+    internal const string Spell = "recall";
     internal const int Turns = 5;
     internal static bool IsScroll(Item item) => item.Kind == Kind.Scroll && item.Effect == Spell &&
         item.WonderId.Length == 0 && item.Formula == null;
@@ -35,7 +35,7 @@ internal static class Recall
         }
         else if (!p.Bag.Contains(scroll) || !IsScroll(scroll)) return false;
 
-        Actor[] Party() => g.Actors.Where(a => a.Alive && a.Companion && a.Z == p.Z && p.Distance(a) <= 5).Prepend(p).ToArray();
+        Actor[] Party() => scroll != null ? [p] : g.Actors.Where(a => a.Alive && a.Companion && a.Z == p.Z && p.Distance(a) <= 5).Prepend(p).ToArray();
         int count = Party().Length;
         if (Landings(g, destination, count).Length < count) return Fail("Recall.Blocked");
         int loss = 0;

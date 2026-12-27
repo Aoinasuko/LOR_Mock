@@ -22,16 +22,17 @@ internal static partial class Wonders
 
     internal static Item Create(Game g, Rule rule, int year)
     {
-        if (rule.AncientOnly && year != 0) throw new InvalidOperationException("古代限定の道具は後世に作れません。");
+        if (rule.AncientOnly && year != 0) throw new InvalidOperationException(Loc.Text("Runtime.Wonders.Create.01"));
         var item = rule.Basis.Kind == Kind.Wand ? rule.Basis.Create(g, g.Pick(rule.Basis.Materials)) :
             ItemDefinitions.Supply(g, rule.Basis.Id);
         item.WonderId = rule.Id;
         item.Year = year;
         item.Name = ItemNames.Unique(g, item, rule.Tool?.Name ?? rule.Basis.Label);
         item.Recipe = rule.Title;
-        item.Appearance = item.Kind switch { Kind.Journal => rule.Title, Kind.Potion => "泡立つ薬瓶",
-            Kind.Container => rule.Basis.Preserve ? rule.Basis.Label : "刺繍のある鞄", Kind.Scroll => "金縁の巻物", _ => rule.Basis.Label };
-        item.Effect = "奇跡";
+        item.Appearance = item.Kind switch { Kind.Journal => rule.Title, Kind.Potion => Loc.Text("Runtime.Wonders.Create.02"),
+            Kind.Container => rule.Basis.Preserve ? rule.Basis.Label : Loc.Text("Runtime.Wonders.Create.03"), Kind.Scroll => Loc.Text("Runtime.Wonders.Create.04"), _ => rule.Basis.Label };
+        item.Effect = "Miracle";
+        item.Formula = null; // The relic provides its own powers independently of the base item.
         item.Price = 450;
         item.Rarity = Rarity.Unique;
         if (item.Kind == Kind.Container) item.Power = slots;
@@ -81,7 +82,7 @@ internal static partial class Wonders
         return item.Kind switch
         {
             Kind.Journal => Journals.Count(item),
-            Kind.Potion => Loc.T("Text.Wonders.Describe.06", Flask(item, rule.Boon!).Text, range, rule.Element, flaskDamage + item.Enhancement),
+            Kind.Potion => Loc.T("Text.Wonders.Describe.06", Flask(item, rule.Boon!).Text, range, Loc.Label(rule.Element), flaskDamage + item.Enhancement),
             Kind.Container => Loc.T("Text.Wonders.Describe.07", capacity, normal, CargoName(rule.Favored!.Value), favored) +
                 Loc.T("Text.Wonders.Describe.08", blessingInterval, rule.Boon!.Text),
             _ => Loc.T("Text.Wonders.Describe.09", ConditionName(rule.When), productionInterval, rule.Product!.Name) +

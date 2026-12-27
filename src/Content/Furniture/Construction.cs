@@ -54,7 +54,7 @@ internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, c
         BuildingKind.Mana => Essence.Mana,
         BuildingKind.Antidote => Essence.Antidote,
         BuildingKind.Ward => Essence.Ward,
-        _ => throw new InvalidOperationException("この家具には発動効果がありません。")
+        _ => throw new InvalidOperationException(Loc.Text("Runtime.Construction.Effect.01"))
     };
 }
 
@@ -138,21 +138,21 @@ internal static class Construction
         foreach (var e in root.Elements())
         {
             if (e.Name != "Plan" && e.Name != "Design" || e.HasElements || !string.IsNullOrWhiteSpace(e.Value))
-                throw e.Error("Plan か Design を指定してください。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.01"));
             var id = e.Required("id");
-            if (recipes.ContainsKey(id) || styles.ContainsKey(id)) throw e.Error($"家具の ID「{id}」が重複しています。");
+            if (recipes.ContainsKey(id) || styles.ContainsKey(id)) throw e.Error(Loc.T("Runtime.Construction.Read.02", id));
             var kind = e.Choice<BuildingKind>("kind");
-            if (kind == BuildingKind.Workstation) throw e.Error("作業台は WorkbenchDef で定義してください。");
+            if (kind == BuildingKind.Workstation) throw e.Error(Loc.Text("Runtime.Construction.Read.03"));
             char symbol = e.Glyph();
             string color = e.Required("color");
             if (color.Length != 6 ||
                 !int.TryParse(color, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb))
-                throw e.Error("color は RGB ６桁で指定してください。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.04"));
             if (e.Name == "Design")
             {
                 e.Only("id", "name", "kind", "glyph", "color", "light", "class");
                 if (kind is not (BuildingKind.Ornament or BuildingKind.Bed or BuildingKind.Rack))
-                    throw e.Error("創作家具には Ornament、Bed、Rack のいずれかを指定してください。");
+                    throw e.Error(Loc.Text("Runtime.Construction.Read.05"));
                 styles.Add(id, new(id, e.Required("name"), kind, symbol, rgb, [], 1, [], [], 0, 0)
                 {
                     Light = e.IntOr("light", 0, 0, 24),
@@ -163,12 +163,12 @@ internal static class Construction
             e.Only("id", "name", "kind", "glyph", "color", "groups", "units", "parts", "teachers", "power", "interval",
                 "effect", "light", "supports", "class", "naturalMaterial", "dungeonChance", "ruinChance");
             if (kind != BuildingKind.Altar && e.Attributes().Any(a => a.Name.LocalName is "dungeonChance" or "ruinChance" or "naturalMaterial"))
-                throw e.Error("祭壇の生成条件は Altar 専用です。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.06"));
             var choices = new List<WorkshopPart>();
             foreach (string group in e.Required("groups").Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
                 var parts = Workshop.Parts.Values.Where(p => p.Material.Matches(group) && p.Id == p.Material.Id && p.Bench != "").ToArray();
-                if (parts.Length == 0 || parts.Any(choices.Contains)) throw e.Error($"不明または重複した材質系統 {group} です。");
+                if (parts.Length == 0 || parts.Any(choices.Contains)) throw e.Error(Loc.T("Runtime.Construction.Read.07", group));
                 choices.AddRange(parts);
             }
             var extras = new List<PartCost>();
@@ -178,7 +178,7 @@ internal static class Construction
                 if (fields.Length != 2 || !Workshop.Parts.TryGetValue(fields[0], out var part) ||
                     !int.TryParse(fields[1], out int amount) || amount is < 1 or > 99 ||
                     extras.Any(c => c.Part == part) || choices.Contains(part))
-                    throw e.Error($"追加材料 {entry} が不正か、ほかの材料と重複しています。");
+                    throw e.Error(Loc.T("Runtime.Construction.Read.08", entry));
                 extras.Add(new(part, amount));
             }
             var teachers = new List<Facility>();
@@ -186,19 +186,19 @@ internal static class Construction
             {
                 if (!Enum.TryParse<Facility>(name, out var shop) || shop.ToString() != name ||
                     shop is not (Facility.Market or Facility.Smith or Facility.Magic) || teachers.Contains(shop))
-                    throw e.Error($"工法を教える店 {name} が不正か重複しています。");
+                    throw e.Error(Loc.T("Runtime.Construction.Read.09", name));
                 teachers.Add(shop);
             }
             if (kind != BuildingKind.Shrine && e.Attribute("effect") != null)
-                throw e.Error("effect は Shrine 専用です。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.10"));
             if (kind is BuildingKind.Floor or BuildingKind.SturdyFloor or BuildingKind.Stairs or BuildingKind.Lift or BuildingKind.Bridge &&
                 (e.Attribute("light") != null || e.Attribute("supports") != null || e.Attribute("class") != null))
-                throw e.Error("床・階段・橋には家具の属性を指定できません。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.11"));
             if (kind is BuildingKind.Wall or BuildingKind.Door or BuildingKind.Sconce && e.Attribute("supports") != null)
-                throw e.Error("壁・扉・壁灯の支えは変更できません。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.12"));
             bool magic = kind is BuildingKind.Shrine or BuildingKind.Mana or BuildingKind.Antidote or BuildingKind.Ward;
             if (!magic && (e.Attribute("power") != null || e.Attribute("interval") != null))
-                throw e.Error("power と interval は魔法家具専用です。");
+                throw e.Error(Loc.Text("Runtime.Construction.Read.13"));
             var plan = new BuildingPlan(id, Loc.Xml("Furniture", id, "name", e.Required("name")), kind, symbol, rgb, [.. choices],
                 e.Number("units", 1, 99), [.. extras], [.. teachers], magic ? e.Number("power", 1, 35) : 0,
                 magic ? e.Number("interval", 1, 34560) : 0)
@@ -210,12 +210,12 @@ internal static class Construction
             };
             recipes.Add(id, plan);
         }
-        if (recipes.Count == 0) throw root.Error("工法がありません。");
+        if (recipes.Count == 0) throw root.Error(Loc.Text("Runtime.Construction.Read.14"));
         foreach (var plan in Workshop.Fixtures)
             if (styles.ContainsKey(plan.Id) || !recipes.TryAdd(plan.Id, plan))
-                throw root.Error($"家具の ID「{plan.Id}」は作業台と重複しています。");
+                throw root.Error(Loc.T("Runtime.Construction.Read.15", plan.Id));
         var altars = recipes.Values.Where(p => p.Kind == BuildingKind.Altar).ToArray();
-        if (altars.Length != 1) throw root.Error("信仰用の祭壇を1種類指定してください。");
+        if (altars.Length != 1) throw root.Error(Loc.Text("Runtime.Construction.Read.16"));
         Altars.Configure(altars[0], root.Elements("Plan").Single(e => e.Required("id") == altars[0].Id));
         Stability.Radius = radius;
         Stability.SturdySpan = Math.Max(radius - 1, sturdySpan);
@@ -231,7 +231,7 @@ internal static class Construction
         g.Furnishings.Values.Any(f => f.Z == 0 && Math.Abs(f.X - x) <= rx && Math.Abs(f.Y - y) <= ry);
 
     internal static bool BedAt(Game g, int x, int y, int z) =>
-        g.Inside(x, y) && (Heritage.At(g, x, y, z)?.Kind == DecorKind.寝台 ||
+        g.Inside(x, y) && (Heritage.At(g, x, y, z)?.Kind == DecorKind.Bed ||
             g.Furnishings.Count != 0 && At(g, x, y, z)?.Plan.Kind == BuildingKind.Bed);
 
     public static bool Bed(Game g, Actor a)
@@ -351,7 +351,7 @@ internal static class Construction
         if (plan.IsStorey)
         {
             Storeys.Build(g, plan, part, x, y);
-            Talents.Train(g, p, Talent.道具製作);
+            Talents.Train(g, p, Talent.Toolmaking);
             return true;
         }
 
@@ -392,7 +392,7 @@ internal static class Construction
             g.UpdateLight(key);
             if (plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnBuilt(g, work));
         }
-        Talents.Train(g, p, Talent.道具製作);
+        Talents.Train(g, p, Talent.Toolmaking);
         g.Log(Loc.T("Log.Construction.Build.02", work.Name));
         if (plan.Bearing || plan.Kind is BuildingKind.Wall or BuildingKind.Pillar or BuildingKind.Bridge)
             Stability.Changed(g, x, y, p.Z);

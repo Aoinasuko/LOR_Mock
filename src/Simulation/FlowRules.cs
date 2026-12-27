@@ -32,20 +32,20 @@ internal static class FlowRules
         foreach (var e in root.Elements())
         {
             if (e.Name != "Liquid" || e.HasElements || !string.IsNullOrWhiteSpace(e.Value))
-                throw e.Error("Liquid を指定してください。");
+                throw e.Error(Loc.Text("Runtime.FlowRules.Read.01"));
             e.Only("id", "interval", "sweep", "contact", "power", "mix", "mixPower", "class");
             string id = e.Required("id");
             if (id is not ("Lava" or "Water") || entries.ContainsKey(id))
-                throw e.Error("未知または重複した液体です。");
+                throw e.Error(Loc.Text("Runtime.FlowRules.Read.02"));
             if ((e.Attribute("contact") == null) != (e.Attribute("power") == null) ||
                 (e.Attribute("mix") == null) != (e.Attribute("mixPower") == null))
-                throw e.Error("接触・混合の効能と強度は対で指定してください。");
+                throw e.Error(Loc.Text("Runtime.FlowRules.Read.03"));
             entries.Add(id, new(e.Number("interval", 1, 120), e.Number("sweep", 0, 100),
                 e.Attribute("contact") == null ? null : e.Choice<Essence>("contact"),
                 e.IntOr("power", 0, 1, 100), e.Attribute("mix") == null ? null : e.Choice<Essence>("mix"),
                 e.IntOr("mixPower", 0, 1, 100), ModHooks.Bind<Liquid_Behavior>(e)));
         }
-        if (entries.Count != 2) throw root.Error("Water と Lava が必要です。");
+        if (entries.Count != 2) throw root.Error(Loc.Text("Runtime.FlowRules.Read.04"));
         Water = entries["Water"];
         Lava = entries["Lava"];
     }

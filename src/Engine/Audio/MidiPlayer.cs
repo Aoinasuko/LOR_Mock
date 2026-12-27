@@ -23,7 +23,6 @@ internal sealed class MidiPlayer : IDisposable
 
     public bool Finished => latest?.Done ?? true;
     public string? Error => latest?.Error;
-    internal static TimeSpan Duration(string path) => new MidiSequence(path).Duration;
 
     public void Play(string? path, int volume, int fadeMs)
     {

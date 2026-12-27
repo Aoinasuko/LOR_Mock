@@ -19,7 +19,7 @@ internal sealed record ElementAttack(string Name, string Element, string Wound, 
 
 internal static partial class ElementData
 {
-    static readonly string[] defaults = ["火炎", "冷気", "電撃", "毒", "精神", "神聖", "混沌", "物理", "魔法"];
+    static readonly string[] defaults = ["fire", "cold", "lightning", "poison", "mental", "holy", "chaos", "physical", "magic"];
     public static string[] Names { get; private set; } = defaults;
     static readonly Dictionary<string, Element_Behavior> handlers = [];
     public static void Index() => Index(XmlData.Root("Elements.xml", "Elements"));
@@ -30,9 +30,9 @@ internal static partial class ElementData
         {
             string name = e.Required("name");
             if (e.Name != "Element" || name.Any(char.IsWhiteSpace) || !names.Add(name))
-                throw e.Error($"不正または重複した属性 {name}");
+                throw e.Error(Loc.T("Runtime.ElementData.Index.01", name));
         }
-        if (defaults.Except(names).Any()) throw root.Error("九つの基本属性が必要です。");
+        if (defaults.Except(names).Any()) throw root.Error(Loc.Text("Runtime.ElementData.Index.02"));
         // Preserve the original roll order regardless of how overlays are sorted.
         Names = defaults.Concat(names.Except(defaults)).ToArray();
     }
@@ -52,30 +52,30 @@ internal static partial class ElementData
 
     static ElementAttack ReadAttack(XElement e, string element, string wound)
     {
-        if (e.Name != "Attack") throw e.Error("Attack を指定してください。");
+        if (e.Name != "Attack") throw e.Error(Loc.Text("Runtime.ElementData.ReadAttack.01"));
         e.Only("name", "magic", "cloud", "radius", "turns", "gaze");
         List<EffectRule> touch = [], inhale = [];
         foreach (var rule in e.Elements())
         {
             if (rule.Name != "Touch" && rule.Name != "Inhale" || rule.HasElements)
-                throw rule.Error("Touch または Inhale を指定してください。");
+                throw rule.Error(Loc.Text("Runtime.ElementData.ReadAttack.02"));
             rule.Only("op", "effect", "chance", "amount", "threshold", "unguarded");
             Essence? shared = rule.Attribute("effect") != null ? rule.Choice<Essence>("effect") : null;
-            if ((rule.Attribute("op") == null) != shared.HasValue) throw rule.Error("op か effect の一方を指定してください。");
+            if ((rule.Attribute("op") == null) != shared.HasValue) throw rule.Error(Loc.Text("Runtime.ElementData.ReadAttack.03"));
             EffectOp op = shared.HasValue ? EffectOp.Shared : rule.Choice<EffectOp>("op");
-            if (op == EffectOp.Shared && shared == null) throw rule.Error("共通効能には effect を指定してください。");
+            if (op == EffectOp.Shared && shared == null) throw rule.Error(Loc.Text("Runtime.ElementData.ReadAttack.04"));
             if (rule.Name == "Touch" && op == EffectOp.Choke)
-                throw rule.Error("Choke は吸入時専用です。");
+                throw rule.Error(Loc.Text("Runtime.ElementData.ReadAttack.05"));
             if (rule.Name == "Inhale" && op is not (EffectOp.Shared or EffectOp.Choke or EffectOp.Dizzy or EffectOp.Stun or EffectOp.SlowPoison
                 or EffectOp.Venom or EffectOp.Nerve or EffectOp.Petrify or EffectOp.Mutate or EffectOp.Drain))
-                throw rule.Error($"{op} は接触時専用です。");
+                throw rule.Error(Loc.T("Runtime.ElementData.ReadAttack.06", op));
             var target = rule.Name == "Touch" ? touch : inhale;
             target.Add(new(op, Optional(rule, "chance", 0, 100, 100), Optional(rule, "amount", 1, 1000, 1),
                 Optional(rule, "threshold", 0, 9999, 0), rule.Flag("unguarded"), shared));
         }
         bool gas = inhale.Count > 0;
         if (!gas && (e.Attribute("cloud") != null || e.Attribute("radius") != null || e.Attribute("turns") != null))
-            throw e.Error("煙・蒸気には Inhale が必要です。");
+            throw e.Error(Loc.Text("Runtime.ElementData.ReadAttack.07"));
         return new(e.Required("name"), element, wound, e.Flag("magic"), gas ? e.Required("cloud") : "",
             gas ? e.Number("radius", 0, 8) : 0, gas ? e.Number("turns", 1, 24) : 0,
             touch.ToArray(), inhale.ToArray(), e.Flag("gaze"));
@@ -93,18 +93,18 @@ internal static partial class ElementData
             e.Only("name", "wound", "id", "class");
             string name = e.Required("name");
             if (e.Name != "Element" || !Names.Contains(name) || !seen.Add(name))
-                throw e.Error($"不明または重複した属性「{name}」です。");
-            if (e.Attribute("id") != null && e.Required("id") != name) throw e.Error("属性の id と name は同じ識別子を指定してください。");
+                throw e.Error(Loc.T("Runtime.ElementData.Load.01", name));
+            if (e.Attribute("id") != null && e.Required("id") != name) throw e.Error(Loc.Text("Runtime.ElementData.Load.02"));
             if (ModHooks.Bind<Element_Behavior>(e) is { } handler) handlers.Add(name, handler);
             foreach (var child in e.Elements())
             {
                 var effect = ReadAttack(child, name, e.Required("wound"));
-                if (!effects.TryAdd(effect.Name, effect)) throw child.Error($"効能「{effect.Name}」が重複しています。");
+                if (!effects.TryAdd(effect.Name, effect)) throw child.Error(Loc.T("Runtime.ElementData.Load.03", effect.Name));
             }
             if (!effects.TryGetValue(name, out var standard) || standard.Element != name)
-                throw e.Error($"標準の Attack「{name}」がありません。");
+                throw e.Error(Loc.T("Runtime.ElementData.Load.04", name));
         }
-        if (seen.Count != Names.Length) throw root.Error("九つの属性を指定してください。");
+        if (seen.Count != Names.Length) throw root.Error(Loc.Text("Runtime.ElementData.Load.05"));
         Attacks = effects;
 
         LoadMutations();

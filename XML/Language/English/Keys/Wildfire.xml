@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="ArcPage.Shape.視線">Gaze</Text>
+  <Text key="ArcPage.Shape.Gaze">Gaze</Text>
   <Text key="Aim.Gaze">Requires eye contact.</Text>
   <Text key="Aim.NoEyes">Your eyes cannot meet.</Text>
   <Text key="Fire.Ground">Scorched ground</Text>

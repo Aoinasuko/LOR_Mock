@@ -41,7 +41,7 @@ internal static class SocialHistory
         foreach (var e in root.Elements())
         {
             var ev = Read(e);
-            if (Rules.Any(r => r.Id == ev.Id)) throw e.Error($"事件 {ev.Id} が重複しています。");
+            if (Rules.Any(r => r.Id == ev.Id)) throw e.Error(Loc.T("Runtime.SocialHistory.Load.01", ev.Id));
             Rules.Add(ev);
         }
     }
@@ -65,7 +65,7 @@ internal static class SocialHistory
             trigger == Trigger.Drink && plan?.Basis.Kind != Kind.Potion ||
             effect != null && (!SharedEffects.TryResolve(effect, out _) || blessEvery == 0) ||
             blessEvery != 0 && (item == null && wonder == null || effect == null && handler == null))
-            throw e.Error($"事件 {id} の品目・恩恵・発動間隔を確認してください。");
+            throw e.Error(Loc.T("Runtime.SocialHistory.Read.01", id));
         return new(id, Loc.Xml("HistoryEvents", id, "story", e.Required("story")), e.Optional<SiteKind>("site"),
             e.IfPresent("polity"), first, e.IntOr("last", 1000000, first, 1000000), e.Number("chance", 0, 100),
             e.IntOr("interval", 1, 1, 1000000), e.IntOr("limit", 1, 1, item != null || wonder != null ? 1 : 1000000),

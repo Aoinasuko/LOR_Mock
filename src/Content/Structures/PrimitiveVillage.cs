@@ -10,7 +10,7 @@ internal static class PrimitiveVillage
     {
         var rule = XmlData.Root("PrimitiveVillage.xml", "PrimitiveVillage");
         rule.Only("chance", "glyph");
-        if (rule.HasElements) throw rule.Error("PrimitiveVillage に子要素は指定できません。");
+        if (rule.HasElements) throw rule.Error(Loc.Text("Runtime.PrimitiveVillage.Load.01"));
         Chance = rule.Number("chance", 0, 100);
         FenceGlyph = rule.Glyph();
     }

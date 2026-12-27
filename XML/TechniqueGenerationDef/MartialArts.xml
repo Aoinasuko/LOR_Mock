@@ -87,12 +87,12 @@
         <li><EffectID>Antidote</EffectID></li>
       </Use>
       <Hit>
-        <li><AttackID>fire1</AttackID></li>
-        <li><AttackID>cold1</AttackID></li>
-        <li><AttackID>lightning1</AttackID></li>
-        <li><AttackID>poison1</AttackID></li>
-        <li><AttackID>holy1</AttackID></li>
-        <li><AttackID>mental1</AttackID></li>
+        <li><AttackID>fire</AttackID></li>
+        <li><AttackID>cold</AttackID></li>
+        <li><AttackID>lightning</AttackID></li>
+        <li><AttackID>poison</AttackID></li>
+        <li><AttackID>holy</AttackID></li>
+        <li><AttackID>mental</AttackID></li>
         <li><EffectID>Pain</EffectID></li>
         <li><EffectID>Paralysis</EffectID></li>
         <li><EffectID>Sleep</EffectID></li>
@@ -101,11 +101,11 @@
         <li><EffectID>Stone</EffectID></li>
       </Hit>
       <Breath>
-        <li><AttackID>fire1</AttackID></li>
-        <li><AttackID>cold1</AttackID></li>
-        <li><AttackID>lightning1</AttackID></li>
-        <li><AttackID>poison1</AttackID></li>
-        <li><AttackID>holy1</AttackID></li>
+        <li><AttackID>fire</AttackID></li>
+        <li><AttackID>cold</AttackID></li>
+        <li><AttackID>lightning</AttackID></li>
+        <li><AttackID>poison</AttackID></li>
+        <li><AttackID>holy</AttackID></li>
       </Breath>
     </Effects>
   </TechniqueGenerationDef>

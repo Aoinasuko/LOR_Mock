@@ -18,7 +18,7 @@ public partial class Tile
 internal static partial class Doors
 {
     internal static int LockChance(Actor a) =>
-        Math.Clamp(30 + Talents.Level(a, Talent.窃盗) + 2 * Stats.Delta(a, Stat.器用), 5, 100);
+        Math.Clamp(30 + Talents.Level(a, Talent.Theft) + 2 * Stats.Delta(a, Stat.Dexterity), 5, 100);
 
     static bool Inside(Game g, Tile tile, Actor actor) => tile.DoorShopId != 0 &&
         g.Actors.Find(a => a.Id == tile.DoorShopId) is { } owner &&
@@ -52,8 +52,8 @@ internal static partial class Doors
             if (tile.DoorShopId != 0) return Reject("DoorState.LockedShop");
             if (!picking) return Reject("DoorState.Locked");
             bool unlocked = g.Roll(100) < LockChance(p);
-            Talents.Train(g, p, Talent.窃盗);
-            Stats.Gain(g, p, Stat.器用, 2);
+            Talents.Train(g, p, Talent.Theft);
+            Stats.Gain(g, p, Stat.Dexterity, 2);
             if (!unlocked) { g.Log(Loc.T("DoorState.Fail")); return true; }
         }
         OpenPassage(g, tile, p);
@@ -62,14 +62,14 @@ internal static partial class Doors
     }
 
     internal static bool CanOpen(Game g, Actor actor, Tile tile) =>
-        actor.Wits != Intellect.無し && !LockedFor(g, tile, actor);
+        actor.Wits != Intellect.None && !LockedFor(g, tile, actor);
 
     // A closed door costs the actor a whole action, so opening it can reveal
     // an enemy before either side is able to cross the threshold.
     internal static void OpenFor(Game g, Actor actor, int x, int y, Tile tile)
     {
         if (!CanOpen(g, actor, tile) || actor.Distance(x, y) != 1) return;
-        if (actor.Wits == Intellect.低い && g.Roll(3) != 0) return;
+        if (actor.Wits == Intellect.Low && g.Roll(3) != 0) return;
         OpenPassage(g, tile, actor);
         if (g.Player.Distance(x, y, actor.Z) > 20) return;
         if (Sim.CanSee(g, actor)) g.Log(Loc.T("DoorState.Actor", actor.DisplayName(g)));

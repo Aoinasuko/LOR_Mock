@@ -19,11 +19,11 @@ public static partial class Society
         {
             row.Only("id", "tool", "origin");
             if (!stories.TryGetValue(row.Required("tool"), out var choices))
-                throw row.Error("古代限定の道具 ID を指定してください。");
+                throw row.Error(Loc.Text("Runtime.AncientRelics.LoadToolStories.01"));
             choices.Add(Story(row, "AncientToolOrigins"));
         }
         foreach (var (id, list) in stories)
-            if (list.Count == 0) throw root.Error($"古代の道具「{id}」の来歴がありません。");
+            if (list.Count == 0) throw root.Error(Loc.T("Runtime.AncientRelics.LoadToolStories.02", id));
         artifactStories = stories.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray());
 
         root = XmlData.Root("ToolOrigins.xml", "ToolOrigins");
@@ -35,15 +35,15 @@ public static partial class Society
             row.Only("id", "origin");
             return Story(row, "ToolOrigins");
         }).ToArray();
-        if (commonStories.Length == 0) throw root.Error("汎用の来歴が必要です。");
+        if (commonStories.Length == 0) throw root.Error(Loc.Text("Runtime.AncientRelics.LoadToolStories.03"));
 
         string Story(System.Xml.Linq.XElement row, string table)
         {
             string id = row.Required("id");
-            if (row.Name != "Origin" || row.HasElements || !ids.Add(id)) throw row.Error($"来歴 ID「{id}」が重複または不正です。");
+            if (row.Name != "Origin" || row.HasElements || !ids.Add(id)) throw row.Error(Loc.T("Runtime.AncientRelics.LoadToolStories.04", id));
             string text = Loc.Xml(table, id, "origin", row.Required("origin"));
             if (text.Replace("{name}", "").IndexOfAny(['{', '}']) >= 0)
-                throw row.Error("来歴に使える置換語は {name} です。");
+                throw row.Error(Loc.T("Runtime.AncientRelics.LoadToolStories.05"));
             return text;
         }
     }
@@ -59,19 +59,19 @@ public static partial class Society
             .ToDictionary(kind => kind, _ => new List<string>());
         foreach (var row in root.Elements())
         {
-            if (row.Name != "Origin" || row.HasElements) throw row.Error("Origin の属性で来歴を指定してください。");
+            if (row.Name != "Origin" || row.HasElements) throw row.Error(Loc.Text("Runtime.AncientRelics.LoadAncientWonders.01"));
             row.Only("id", "kind", "origin");
             string id = row.Required("id");
-            if (!ids.Add(id)) throw row.Error($"古代の道具の来歴 {id} が重複しています。");
+            if (!ids.Add(id)) throw row.Error(Loc.T("Runtime.AncientRelics.LoadAncientWonders.02", id));
             Kind kind = row.Choice<Kind>("kind");
-            if (!origins.TryGetValue(kind, out var list)) throw row.Error($"{kind} に対応する唯一品がありません。");
+            if (!origins.TryGetValue(kind, out var list)) throw row.Error(Loc.T("Runtime.AncientRelics.LoadAncientWonders.03", kind));
             string origin = Loc.Xml("AncientWonders", id, "origin", row.Required("origin"));
             if (origin.Replace("{name}", "").IndexOfAny(['{', '}']) >= 0)
-                throw row.Error("古代の来歴に使える置換語は {name} です。");
+                throw row.Error(Loc.T("Runtime.AncientRelics.LoadAncientWonders.04"));
             list.Add(origin);
         }
         foreach (var (kind, list) in origins)
-            if (list.Count == 0) throw root.Error($"{kind} の来歴を一つ以上登録してください。");
+            if (list.Count == 0) throw root.Error(Loc.T("Runtime.AncientRelics.LoadAncientWonders.05", kind));
         ancientWonderChance = chance;
         ancientWonderOrigins = origins.ToDictionary(kv => kv.Key, kv => kv.Value.ToArray());
     }
@@ -161,7 +161,7 @@ public static partial class Society
             var occupied = g.History.Where(e => e.ItemId != 0 && e.SiteId != 0).Select(e => e.SiteId).ToHashSet();
             var sites = g.Sites.Where(s => relicEvents.ContainsKey(s.Project))
                 .OrderBy(s => occupied.Contains(s.Id)).ThenBy(_ => g.Roll(int.MaxValue)).ToList();
-            if (sites.Count == 0) throw new InvalidOperationException("古代の唯一品を配置できる建造物がありません。");
+            if (sites.Count == 0) throw new InvalidOperationException(Loc.Text("Runtime.AncientRelics.PlaceAntiquities.01"));
             // Bind the legend to one real, recoverable relic without changing the world RNG.
             if (ancient.Count > 0 && StructureCatalog.FlasiaForms.Length != 0 &&
                 StructureCatalog.FlasiaRolls > 0 && StructureCatalog.FlasiaChance > 0)

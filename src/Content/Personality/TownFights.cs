@@ -46,9 +46,9 @@ public static partial class Sim
             guards++;
         }
         if (guards == 0) town.MurdererId = 0;
-        string news = $"{town.Name}で争いが起き、{killer.DisplayName(g)}が{dead.DisplayName(g)}を殺した。" +
-            (guards == 0 ? "" : $"衛兵が{killer.DisplayName(g)}の鎮圧に向かった。");
-        WorldGen.Record(g, "の決闘", news, town.Id);
+        string news = Loc.T("Runtime.TownFights.OnCitizenDeath.01", town.Name, killer.DisplayName(g), dead.DisplayName(g)) +
+            (guards == 0 ? "" : Loc.T("Runtime.TownFights.OnCitizenDeath.02", killer.DisplayName(g)));
+        WorldGen.Record(g, Loc.Text("Runtime.TownFights.OnCitizenDeath.03"), news, town.Id);
         if (Witnessed(g, killer, dead)) g.Log(news);
     }
 

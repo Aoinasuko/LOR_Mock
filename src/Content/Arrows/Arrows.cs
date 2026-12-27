@@ -20,7 +20,7 @@ internal static class Arrows
     static readonly List<MaterialDef> shafts = [];
     static readonly Dictionary<string, (string Effect, int Percent)> recipes = [];
     static ItemDef Arrow => ItemDefinitions.All["arrow"];
-    public static bool Oil(string effect) => effect is "火油" or "雷油" or "神経毒";
+    public static bool Oil(string effect) => effect is "fireOil" or "stormOil" or "nerveOil";
     public static void Load() => Load(XmlData.Root("Arrows.xml", "Arrows"));
 
     internal static void Load(System.Xml.Linq.XElement root)
@@ -31,12 +31,12 @@ internal static class Arrows
         recipes.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("矢の設定に子要素は使えません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.Arrows.Load.01"));
             if (e.Name == "Shaft")
             {
                 e.Only("material");
                 var m = Arrow.Materials.FirstOrDefault(m => m.Id == e.Required("material"));
-                if (m == null || shafts.Contains(m)) throw e.Error("矢に使えない材質か重複です。");
+                if (m == null || shafts.Contains(m)) throw e.Error(Loc.Text("Runtime.Arrows.Load.02"));
                 shafts.Add(m);
             }
             else if (e.Name == "Coat")
@@ -45,12 +45,12 @@ internal static class Arrows
                 string attack = e.Required("attack"), effect = e.Required("effect");
                 if ((!ElementData.Attacks.ContainsKey(attack) && !SharedEffects.Skill(attack, out _)) ||
                     !recipes.TryAdd(effect, (attack, e.Number("powerPercent", 1, 200))))
-                    throw e.Error("未知の技か塗布の重複です。");
+                    throw e.Error(Loc.Text("Runtime.Arrows.Load.03"));
             }
-            else throw e.Error("Shaft か Coat を指定してください。");
+            else throw e.Error(Loc.Text("Runtime.Arrows.Load.04"));
         }
         if (shafts.Count == 0 || ItemDefinitions.All.Values.Any(d => d.Kind == Kind.Potion && !FixedFormulas.Has(d.Effect) && !recipes.ContainsKey(d.Effect)))
-            throw root.Error("矢の材質と各薬の塗布効果が必要です。");
+            throw root.Error(Loc.Text("Runtime.Arrows.Load.05"));
     }
 
     static void Update(Item arrow)
@@ -58,8 +58,8 @@ internal static class Arrows
         var material = MaterialDefinitions.All[arrow.MaterialId];
         arrow.Weight = Math.Max(1, Arrow.Weight * material.WeightPercent / 100) * arrow.ArrowCount;
         arrow.Price = (Arrow.Price + Math.Max(0, material.Attack)) * arrow.ArrowCount;
-        arrow.Name = (arrow.Coating == "" ? "" : "〈" + SharedEffects.SkillName(arrow.Coating) + "〉") +
-            material.Name + "の矢 " + arrow.ArrowCount + "本";
+        arrow.Name = (arrow.Coating == "" ? "" : "〈" + CoatingName(arrow.Coating) + "〉") +
+            material.Name + Loc.Text("Runtime.Arrows.Update.01") + arrow.ArrowCount + Loc.Text("Runtime.Arrows.Update.02");
     }
 
     public static Item Make(Game g, int index, string attack = "")
@@ -92,7 +92,7 @@ internal static class Arrows
         Loc.T("Text.Arrows.Describe.01", arrow.ArrowCount, Inventory.Kg(arrow.Weight / arrow.ArrowCount)) +
         Loc.T("Text.Arrows.Describe.02", arrow.Power, arrow.MaterialBonus) +
         (arrow.Coating == "" ? Loc.T("Text.Arrows.Describe.03") :
-            Loc.T("Text.Arrows.Describe.04", SharedEffects.SkillName(arrow.Coating), arrow.CoatPower));
+            Loc.T("Text.Arrows.Describe.04", CoatingName(arrow.Coating), arrow.CoatPower));
 
     public static bool HasRecipe(Item vial) => vial.Kind == Kind.Potion && vial.Rarity != Rarity.Unique &&
         (vial.Formula is { Spell: false } f ? !Effect_Enhance.Targeted(f) : recipes.ContainsKey(vial.Effect));
@@ -114,8 +114,8 @@ internal static class Arrows
 
     public static string CoatingName(string effect) => effect switch
     {
-        "麻痺毒の矢" => Loc.T("Coat.Nerve"),
-        "冷気" => Loc.T("ItemPage.Cold"),
+        "poison4" => Loc.T("Coat.Nerve"),
+        "cold" => Loc.T("ItemPage.Cold"),
         _ when ElementData.Names.Contains(effect) => Loc.Xml("Elements", effect, "name", effect),
         _ => Loc.Label(SharedEffects.SkillName(effect))
     };
@@ -133,7 +133,7 @@ internal static class Arrows
         var (effect, power) = CoatRecipe(vial, user);
         if (vial.Formula is { Spell: false } formula)
         {
-            var doses = formula.Effects.Where(d => d.When is not (Trigger.滞在 or Trigger.吸入))
+            var doses = formula.Effects.Where(d => d.When is not (Trigger.Stay or Trigger.Inhaled))
                 .Select(d => Exposure.Description(d, power - formula.Effects[0].Power));
             return string.Join("\n", doses.DefaultIfEmpty(Loc.T("Coat.NoContact")));
         }
@@ -149,7 +149,7 @@ internal static class Arrows
         var liquid = Discipline.Contents(g, vial);
         (string Effect, int Power) recipe;
         if (liquid != null && PotionMixing.CanMix(g, vial))
-            recipe = ("効能・" + SharedEffects.Key(liquid.Effect), Math.Max(1, liquid.Power + Talents.Coating(p)));
+            recipe = ("Effect:" + SharedEffects.Key(liquid.Effect), Math.Max(1, liquid.Power + Talents.Coating(p)));
         else if (CanCoat(vial)) recipe = CoatRecipe(vial, p);
         else { g.Log(Loc.T("Coat.Invalid")); return false; }
         if (target.Kind == Kind.Arrow)
@@ -175,9 +175,9 @@ internal static class Arrows
         p.Bag.Remove(vial);
         ItemKnowledge.Learn(g, vial);
         if (ModHooks.Active) ModHooks.Coated(g, target, vial);
-        Talents.Train(g, p, Talent.調合);
-        Stats.Gain(g, p, Stat.器用, 6);
-        Stats.Gain(g, p, Stat.知力, 4);
+        Talents.Train(g, p, Talent.Mixing);
+        Stats.Gain(g, p, Stat.Dexterity, 6);
+        Stats.Gain(g, p, Stat.Intellect, 4);
         g.Log(target.Kind == Kind.Arrow ? Loc.T("Log.Arrows.Coat.02", vial.Label, target.Label) :
             Loc.T("Coat.Done", target.Label, vial.Label, target.CoatHits));
         return true;

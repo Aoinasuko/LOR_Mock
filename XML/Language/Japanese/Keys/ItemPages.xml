@@ -70,15 +70,13 @@
   <Text key="ItemPage.Burn">【燃えた時】</Text>
   <Text key="ItemPage.RopeBurns">ロープが消え、つかまっていた生物は落下する。</Text>
   <Text key="ItemPage.Potion">【薬の性質】</Text>
-  <Text key="ItemPage.Thrown">投擲時は自分・仲間も対象。</Text>
+  <Text key="ItemPage.Thrown">投げると命中部位に効き、薬液が残る。</Text>
   <Text key="Identify.Failed">正体はわからなかった。</Text>
   <Text key="ItemPage.Healing">全体HP +{0}
 ランダムな一部位の傷を{1}癒す。</Text>
+  <Text key="Potion.InternalHeal">全体HP +{0}&#10;飲むと内臓の一つ、手当てなら選んだ部位の傷を{1}癒す。</Text>
   <Text key="ItemPage.ContactHealing">全体HP +{1}
 触れた部位の傷を{0}癒す。</Text>
-  <Text key="ItemPage.Cleanse">体内の毒を最大{0}減らす。残った毒は消えない。</Text>
-  <Text key="ItemPage.AntidoteHeal">治癒  強度{0}&#10;全体HPを{1}回復し、傷を癒す。</Text>
-  <Text key="ItemPage.Mana">自分のMPを{0}回復する。</Text>
   <Text key="ItemPage.Poison">毒への耐性に応じて体内の毒が{0}増える。</Text>
   <Text key="ItemPage.Impact">命中した相手に{0}属性の追加攻撃を与える。</Text>
   <Text key="ItemPage.CoatHits">塗布  残り{0}回</Text>

@@ -2,115 +2,136 @@
 <Defs>
   <SkillDef>
     <ID>unarmed</ID>
-    <Talent>格闘</Talent>
+    <Talent>Unarmed</Talent>
+    <Label>格闘</Label>
     <Kind>Action</Kind>
     <Start>1</Start>
     <Points>6</Points>
-    <Stat>筋力</Stat>
+    <Stat>Strength</Stat>
     <Reward>5</Reward>
   </SkillDef>
   <SkillDef>
     <ID>evasion</ID>
-    <Talent>回避</Talent>
+    <Talent>Evasion</Talent>
+    <Label>回避</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>negotiation</ID>
-    <Talent>交渉</Talent>
+    <Talent>Negotiation</Talent>
+    <Label>交渉</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>taming</ID>
-    <Talent>調教</Talent>
+    <Talent>Taming</Talent>
+    <Label>調教</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>foraging</ID>
-    <Talent>採食</Talent>
+    <Talent>Foraging</Talent>
+    <Label>採食</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>mixing</ID>
-    <Talent>調合</Talent>
+    <Talent>Mixing</Talent>
+    <Label>調合</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>subdue</ID>
-    <Talent>制圧</Talent>
+    <Talent>Subdue</Talent>
+    <Label>制圧</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>swimming</ID>
-    <Talent>水泳</Talent>
+    <Talent>Swimming</Talent>
+    <Label>水泳</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>breakfall</ID>
-    <Talent>受け身</Talent>
+    <Talent>Breakfall</Talent>
+    <Label>受け身</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>cooking</ID>
-    <Talent>料理</Talent>
+    <Talent>Cooking</Talent>
+    <Label>料理</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>weaponSmith</ID>
-    <Talent>武器鍛冶</Talent>
+    <Talent>WeaponSmith</Talent>
+    <Label>武器鍛冶</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>armorSmith</ID>
-    <Talent>防具鍛冶</Talent>
+    <Talent>ArmorSmith</Talent>
+    <Label>防具鍛冶</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>alchemy</ID>
-    <Talent>製薬</Talent>
+    <Talent>Alchemy</Talent>
+    <Label>製薬</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>toolmaking</ID>
-    <Talent>道具製作</Talent>
+    <Talent>Toolmaking</Talent>
+    <Label>道具製作</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>binding</ID>
-    <Talent>製本</Talent>
+    <Talent>Binding</Talent>
+    <Label>製本</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>farming</ID>
-    <Talent>農業</Talent>
+    <Talent>Farming</Talent>
+    <Label>農業</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>felling</ID>
-    <Talent>伐採</Talent>
+    <Talent>Felling</Talent>
+    <Label>伐採</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>mining</ID>
-    <Talent>採掘</Talent>
+    <Talent>Mining</Talent>
+    <Label>採掘</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>detection</ID>
-    <Talent>探知</Talent>
+    <Talent>Detection</Talent>
+    <Label>探知</Label>
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
     <ID>reading</ID>
-    <Talent>読書</Talent>
+    <Talent>Reading</Talent>
+    <Label>読書</Label>
     <Kind>Action</Kind>
     <Points>4</Points>
   </SkillDef>
   <SkillDef>
     <ID>theft</ID>
-    <Talent>窃盗</Talent>
+    <Talent>Theft</Talent>
+    <Label>窃盗</Label>
     <Kind>Action</Kind>
     <Points>5</Points>
-    <Stat>器用</Stat>
+    <Stat>Dexterity</Stat>
     <Reward>8</Reward>
   </SkillDef>
   <SkillDef>
@@ -188,7 +209,7 @@
     <Kind>Technique</Kind>
     <Label>書道</Label>
     <Source>binding</Source>
-    <Stat>知力</Stat>
+    <Stat>Intellect</Stat>
     <Reward>10</Reward>
     <Points>5</Points>
   </SkillDef>
@@ -249,7 +270,7 @@
   </SkillDef>
   <SkillDef>
     <ID>frost</ID>
-    <AttackID>cold1</AttackID>
+    <AttackID>cold</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
@@ -264,7 +285,7 @@
   </SkillDef>
   <SkillDef>
     <ID>shock</ID>
-    <AttackID>lightning1</AttackID>
+    <AttackID>lightning</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
@@ -274,7 +295,7 @@
   </SkillDef>
   <SkillDef>
     <ID>poison</ID>
-    <AttackID>poison1</AttackID>
+    <AttackID>poison</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>
@@ -309,7 +330,7 @@
   </SkillDef>
   <SkillDef>
     <ID>holy</ID>
-    <AttackID>holy1</AttackID>
+    <AttackID>holy</AttackID>
     <Kind>Spell</Kind>
   </SkillDef>
   <SkillDef>

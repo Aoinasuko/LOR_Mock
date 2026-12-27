@@ -49,14 +49,14 @@ internal static class ItemLevels
         if (item.Level < 10) return (default, 0);
         Stat stat = Gear.Slot(item) switch
         {
-            WearSlot.MainHand when item.BaseId == "staff" => Stat.魔力,
-            WearSlot.MainHand when item.BaseId == "dagger" || Gear.Bow(item) => Stat.器用,
-            WearSlot.MainHand => Stat.筋力,
-            WearSlot.Arms or WearSlot.Feet => Stat.器用,
-            WearSlot.Head => Stat.知力,
-            WearSlot.Ring => Stat.魔力,
-            WearSlot.Neck => Stat.魅力,
-            _ => Stat.耐久
+            WearSlot.MainHand when item.BaseId == "staff" => Stat.Magic,
+            WearSlot.MainHand when item.BaseId == "dagger" || Gear.Bow(item) => Stat.Dexterity,
+            WearSlot.MainHand => Stat.Strength,
+            WearSlot.Arms or WearSlot.Feet => Stat.Dexterity,
+            WearSlot.Head => Stat.Intellect,
+            WearSlot.Ring => Stat.Magic,
+            WearSlot.Neck => Stat.Charisma,
+            _ => Stat.Endurance
         };
         return (stat, 1 + (item.Level - 10) / 40);
     }

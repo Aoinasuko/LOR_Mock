@@ -27,14 +27,14 @@
   <TrapDef>
     <ID>Firebolt</ID>
     <Weight>1</Weight>
-    <Attack>fire1</Attack>
+    <Attack>fire</Attack>
     <Magic>true</Magic>
     <Message>Traps.Bolt</Message>
   </TrapDef>
   <TrapDef>
     <ID>Frostbolt</ID>
     <Weight>1</Weight>
-    <Attack>cold1</Attack>
+    <Attack>cold</Attack>
     <Magic>true</Magic>
     <Message>Traps.Bolt</Message>
   </TrapDef>

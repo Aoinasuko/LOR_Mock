@@ -66,7 +66,7 @@ internal static class GearComparison
     {
         foreach (var element in ElementData.Names)
         {
-            string name = element == "冷気" ? Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element);
+            string name = element == "cold" ? Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element);
             int initial = Sim.Resistance(before, -1, element), final = Sim.Resistance(after, -1, element);
             if (initial != final) yield return new(name, initial, final);
             int oldGlobal = Society.Resistance(before, -1, element), newGlobal = Society.Resistance(after, -1, element);
@@ -88,14 +88,14 @@ internal static class GearComparison
     static IEnumerable<GearChange> Modifiers(Actor before, Actor after)
     {
         foreach (var stat in Stats.All)
-            yield return new(stat == Stat.知力 ? Loc.T("ItemPage.Intellect") : Stats.Label(stat),
+            yield return new(stat == Stat.Intellect ? Loc.T("ItemPage.Intellect") : Stats.Label(stat),
                 Stats.Value(before, stat), Stats.Value(after, stat));
 
         var effects = Active(before).Concat(Active(after)).SelectMany(i => i.Affixes)
             .Select(f => (f.Kind, f.Target)).Distinct();
         foreach (var (kind, target) in effects)
         {
-            if (kind == AffixKind.Bonus && target is not ("攻撃" or "防御"))
+            if (kind == AffixKind.Bonus && target is not ("Attack" or "Defense"))
                 yield return new(Gear.BonusLabel(target), Society.Bonus(before, target), Society.Bonus(after, target),
                     Unit: target == SpellAmplification.Target ? "%" : "");
             if (kind == AffixKind.Skill && SkillDefinitions.All.FirstOrDefault(d => d.Key == target) is { } skill)
@@ -107,7 +107,7 @@ internal static class GearComparison
     {
         foreach (bool infrared in new[] { true, false })
         {
-            string key = infrared ? "赤外線" : "テレパシー";
+            string key = infrared ? "Infrared" : "Telepathy";
             int Range(Actor a) => Math.Min(20, Active(a).SelectMany(i => i.Affixes)
                 .Where(f => f.Kind == AffixKind.Sense && f.Target == key).Sum(f => f.Value));
             int oldRange = Range(before), newRange = Range(after);
@@ -133,7 +133,7 @@ internal static class GearComparison
                 if (effect.Kind is not (AffixKind.Slayer or AffixKind.Burst)) continue;
                 string label = effect.Kind == AffixKind.Slayer
                     ? Loc.T("Gear.Slayer", Loc.Label(effect.Target))
-                    : effect.Target == "火炎" ? Loc.T("ItemPage.Pillar") : Loc.Label(SharedEffects.SkillName(effect.Target));
+                    : effect.Target == "fire" ? Loc.T("ItemPage.Pillar") : Loc.Label(SharedEffects.SkillName(effect.Target));
                 yield return (label, Gear.StrikeText(effect));
             }
             if (item.Kind == Kind.Weapon && item.CoatHits > 0 && item.Coating.Length > 0)

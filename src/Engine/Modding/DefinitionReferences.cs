@@ -20,17 +20,17 @@ internal static class DefinitionReferences
         {
             string id = WoundDefinitions.TraitId(Value(wound, "ID"));
             if (!index.TryAdd(("TraitDef", id), new XElement("TraitDef", new XElement("ID", id))))
-                throw wound.Error($"傷の耐性フィート {id} が重複しています。");
+                throw wound.Error(Loc.T("Runtime.DefinitionReferences.Index.01", id));
         }
-        foreach (var source in Rows("FoodSourceDef").Where(r => (string?)r.Element("Type") == "魚"))
+        foreach (var source in Rows("FoodSourceDef").Where(r => (string?)r.Element("Type") == "Fish"))
         {
-            if (source.Element("Names") is not { } names) throw source.Error("魚種一覧 Names が必要です。");
+            if (source.Element("Names") is not { } names) throw source.Error(Loc.Text("Runtime.DefinitionReferences.Index.02"));
             foreach (var fish in DefinitionLists.Entries(names))
             {
                 UniqueFields(fish);
                 string id = Value(fish, "ID");
                 if (fish.Elements().Count() != 2 || !index.TryAdd(("Fish", id), fish))
-                    throw fish.Error($"魚種の ID が重複しているか ID・Label 以外の項目があります。{id}");
+                    throw fish.Error(Loc.T("Runtime.DefinitionReferences.Index.03", id));
             }
         }
     }
@@ -38,7 +38,7 @@ internal static class DefinitionReferences
     internal static XElement Find(XElement source, string type, string id)
     {
         if (index.TryGetValue((type, id), out var row)) return row;
-        throw source.Error($"{source.Name} が参照する {type} の ID「{id}」は存在しません。");
+        throw source.Error(Loc.T("Runtime.DefinitionReferences.Find.01", source.Name, type, id));
     }
 
     internal static string Resolve(XElement source, string type, string? id = null)
@@ -50,7 +50,7 @@ internal static class DefinitionReferences
             "ExposurePathDef" => Value(row, "Method"),
             "CoatingDef" => Value(row, "Effect"),
             "SkillDef" => Skill(row),
-            "EffectDef" or "TraitDef" or "BiomeDef" or "AttackMethodDef" => Value(row, "ID"),
+            "EffectDef" or "TraitDef" or "BiomeDef" or "AttackMethodDef" or "AbilityDef" or "ElementDef" or "ElementAttackDef" => Value(row, "ID"),
             _ => Value(row, "Label")
         };
     }
@@ -58,7 +58,7 @@ internal static class DefinitionReferences
     internal static string Text(XElement source)
     {
         if (source.HasElements || source.Value.Trim() is not { Length: > 0 } text)
-            throw source.Error($"{source.Name} に値を1つ指定してください。");
+            throw source.Error(Loc.T("Runtime.DefinitionReferences.Text.01", source.Name));
         return text;
     }
 
@@ -66,12 +66,11 @@ internal static class DefinitionReferences
     {
         if (row.Element("Talent") is { } action) return Text(action);
         if (row.Element("AttackID") is { } attack) return Resolve(attack, "ElementAttackDef");
-        if (Value(row, "Kind") == "Spell" && row.Element("Label") is { } spell) return Text(spell);
         return Value(row, "ID");
     }
 
-    static string Formula(XElement row) => row.Element("SkillID") is { } skill ? Resolve(skill, "SkillDef") :
-        row.Element("Label") is { } label ? Text(label) : Value(row, "ID");
+    internal static string Formula(XElement row) => row.Element("SkillID") is { } skill ? Resolve(skill, "SkillDef") :
+        Value(row, "ID");
 
     static string QualifiedSkill(XElement field)
     {
@@ -85,21 +84,21 @@ internal static class DefinitionReferences
     {
         var keys = source.Elements().Where(x => !otherFields.Contains(x.Name.LocalName)).ToArray();
         if (keys.Length != 1 || !string.IsNullOrWhiteSpace(source.Nodes().OfType<XText>().FirstOrDefault()?.Value))
-            throw source.Error("技の参照を1つ指定してください。");
+            throw source.Error(Loc.Text("Runtime.DefinitionReferences.Technique.01"));
         var key = keys[0];
         return key.Name.LocalName switch
         {
             "AbilityID" => Resolve(key, "AbilityDef"),
             "FormulaID" => Formula(Find(key, "FormulaDef", Text(key))),
             "AttackID" => Resolve(key, "ElementAttackDef"),
-            "EffectID" => "効能・" + Resolve(key, "EffectDef"),
+            "EffectID" => "Effect:" + Resolve(key, "EffectDef"),
             "SkillID" => Resolve(key, "SkillDef"),
             "Builtin" => Text(key) switch
             {
-                "Tremor" => "地響き", "HealingSong" => "治癒の歌",
-                "Explosion" => "爆発", _ => throw key.Error("未定義の組み込み技です。")
+                "Tremor" => "Tremor", "HealingSong" => "HealingSong",
+                "Explosion" => "Explosion", _ => throw key.Error(Loc.Text("Runtime.DefinitionReferences.Technique.02"))
             },
-            _ => throw key.Error($"技の参照先 {key.Name} は未定義です。")
+            _ => throw key.Error(Loc.T("Runtime.DefinitionReferences.Technique.03", key.Name))
         };
     }
 
@@ -117,17 +116,17 @@ internal static class DefinitionReferences
         string type = row.Name == "li" ? row.Parent!.Name.LocalName : row.Name.LocalName;
         string name = field.Name.LocalName;
         if (field.HasElements && (type,name) is not ("CreatureDef","Skill") and not ("AttackMethodDef","Effect"))
-            throw field.Error($"不明な複合項目 {name} です。");
+            throw field.Error(Loc.T("Runtime.DefinitionReferences.Scalar.01", name));
         return (type, name) switch
         {
             ("CreatureDef", "Lineage" or "Species") => Resolve(field, "RaceDef"),
             ("CreatureDef", "Skill") => Technique(field),
             ("AttackMethodDef","Effect") when field.HasElements => Technique(field),
             ("FishList","FishID") => Resolve(field,"Fish"),
-            ("CoatingDef","Attack") when index.ContainsKey(("EffectDef",field.Value)) => "効能・" + Resolve(field,"EffectDef"),
+            ("CoatingDef","Attack") when index.ContainsKey(("EffectDef",field.Value)) => "Effect:" + Resolve(field,"EffectDef"),
             ("AbilityDef" or "TrapDef" or "CoatingDef", "Attack") or ("CreatureDef","ArrowAttack")
                 => Resolve(field, "ElementAttackDef"),
-            ("AbilityDef","ID") when row.Element("Label") != null => Value(row,"Label"),
+            ("ElementDef" or "ElementAttackDef","Label") => Value(row, "ID"),
             ("SkillDef","ID") => Skill(row),
             ("SkillDef","Source") or ("Aptitudes","Skill") => QualifiedSkill(field),
             ("Skills","ID") when row.Parent!.Parent!.Name == "FaithDef" => QualifiedSkill(field),
@@ -145,12 +144,12 @@ internal static class DefinitionReferences
             ("Prices","Shape") => Resolve(field,"SpellShapeDef"),
             ("Exposure" or "Doses","Method") => Resolve(field, "ExposurePathDef"),
             ("MutationDef" or "EffectDef" or "Strikes","Element") => Resolve(field, "ElementDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Burst" && index.ContainsKey(("EffectDef",field.Value)) => "効能・" + Resolve(field,"EffectDef"),
+            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Burst" && index.ContainsKey(("EffectDef",field.Value)) => "Effect:" + Resolve(field,"EffectDef"),
             ("EnchantmentDef","Target") when (string?)row.Element("Kind") is "Resist" or "Burst" => Resolve(field, "ElementDef"),
             ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Slayer" => Resolve(field, index.ContainsKey(("RaceDef",field.Value)) ? "RaceDef" : "CreatureDef"),
             ("TraitDef","Target") when index.ContainsKey(("ElementDef", field.Value)) => Resolve(field, "ElementDef"),
             ("ItemDef" or "Supplies","Effect") when (string?)row.Element("Kind") is "Book" or "Scroll"
-                && field.Value != "白紙" && !index.ContainsKey(("FormulaDef",field.Value)) => Resolve(field,"SkillDef"),
+                && field.Value != "Blank" && !index.ContainsKey(("FormulaDef",field.Value)) => Resolve(field,"SkillDef"),
             ("ItemDef" or "Supplies","Effect") when index.TryGetValue(("FormulaDef",field.Value),out var formula)
                 => Formula(formula),
             ("ItemDef" or "Supplies","Effect") when (string?)row.Element("Kind") == "Potion"

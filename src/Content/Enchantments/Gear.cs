@@ -29,7 +29,7 @@ internal static class Gear
     static readonly Dictionary<string, Shape> shapes = [];
     static readonly Dictionary<Rarity, Count> counts = [];
     static Pattern[] normal = [], special = [];
-    static readonly string[] bonuses = ["攻撃", "防御", "命中", "回避", "速度", "再生", "魔力", SpellAmplification.Target];
+    static readonly string[] bonuses = ["Attack", "Defense", "Accuracy", "Evasion", "Speed", "Regeneration", "Magic", SpellAmplification.Target];
 
     public static void Load()
     {
@@ -40,7 +40,7 @@ internal static class Gear
             int hands = e.Number("hands", 1, 2);
             if (e.Attribute("slot") != null || (style == WeaponStyle.Bow && hands != 2) ||
                 (style != WeaponStyle.Bow && e.Attribute("range") != null))
-                throw e.Error("武器に slot は使えません。弓だけに range を指定し、両手持ちにしてください。");
+                throw e.Error(Loc.Text("Runtime.Gear.Load.01"));
             shapes.Add(e.Required("id"), new(WearSlot.MainHand, hands, style,
                 style == WeaponStyle.Bow ? e.Number("range", 2, 20) : 1));
         }
@@ -49,12 +49,12 @@ internal static class Gear
             var slot = e.Choice<WearSlot>("slot");
             if (slot is WearSlot.MainHand or WearSlot.OffHand or WearSlot.LeftRing ||
                 e.Attribute("style") != null || e.Attribute("hands") != null || e.Attribute("range") != null)
-                throw e.Error("防具の slot が不正か、武器専用の属性が含まれています。");
+                throw e.Error(Loc.Text("Runtime.Gear.Load.02"));
             shapes.Add(e.Required("id"), new(slot, 0, WeaponStyle.Blunt, 0));
         }
         if (!shapes.Values.Any(s => s.Slot == WearSlot.MainHand && s.Style != WeaponStyle.Bow) ||
             !shapes.Values.Any(s => s.Slot == WearSlot.Body))
-            throw new InvalidDataException("初期装備には WeaponDef に弓以外の武器、ArmorDef に胴防具が必要です。");
+            throw new InvalidDataException(Loc.Text("Runtime.Gear.Load.03"));
         LoadEnchantments(XmlData.Root("Enchantments.xml", "Enchantments"));
     }
 
@@ -73,14 +73,14 @@ internal static class Gear
                 int min = e.Number("normalMin", 1, 20), specialMin = e.Number("specialMin", rarity == Rarity.Unique ? 1 : 0, 10);
                 var count = new Count(min, e.Number("normalMax", min, 20), specialMin, e.Number("specialMax", specialMin, 10));
                 if ((rarity != Rarity.Unique && count.SpecialMax > 0) || !counts.TryAdd(rarity, count))
-                    throw e.Error("希少度が重複しているか、通常品に専用効果が指定されています。");
+                    throw e.Error(Loc.Text("Runtime.Gear.LoadEnchantments.01"));
             }
             else if (e.Name == "Normal" && normal.Length == 0) normal = ReadPool(e, ids);
             else if (e.Name == "Special" && special.Length == 0) special = ReadPool(e, ids);
-            else throw e.Error("Count、Normal、Special 以外の要素か、重複する設定です。");
+            else throw e.Error(Loc.Text("Runtime.Gear.LoadEnchantments.02"));
         }
         if (counts.Count != Enum.GetValues<Rarity>().Length || normal.Length == 0 || special.Length == 0)
-            throw root.Error("全希少度の個数と通常・専用効果の候補が必要です。");
+            throw root.Error(Loc.Text("Runtime.Gear.LoadEnchantments.03"));
     }
 
     static Pattern[] ReadPool(XElement pool, HashSet<string> ids)
@@ -90,21 +90,21 @@ internal static class Gear
         foreach (var e in pool.Elements())
         {
             if (e.HasElements || !Enum.TryParse<AffixKind>(e.Name.ToString(), out var kind))
-                throw e.Error("未知の付与効果です。");
+                throw e.Error(Loc.Text("Runtime.Gear.ReadPool.01"));
             e.Only("target", "min", "max", "weight", "chance", "whole", "id", "itemName");
             string? itemName = e.IfPresent("itemName");
             if (e.IfPresent("id") is { } key)
             {
-                if (!ids.Add(key)) throw e.Error($"付与効果の ID「{key}」が重複しています。", "id");
+                if (!ids.Add(key)) throw e.Error(Loc.T("Runtime.Gear.ReadPool.02", key), "id");
                 if (itemName != null) itemName = Loc.Xml("Enchantments", key, "itemName", itemName);
             }
             string target = e.Required("target");
             Essence? shared = kind == AffixKind.Burst && SharedEffects.Skill(target, out var id) ? id : null;
             int min = e.Number("min", -100, 100), max = e.Number("max", min, 100);
             if ((min <= 0 && max >= 0) || (kind is AffixKind.Burst or AffixKind.Slayer && min < 1))
-                throw e.Error("値を正か負のどちらかに揃えてください。追加攻撃は正の値に限ります。");
-            if (kind == AffixKind.Sense && (target is not ("赤外線" or "テレパシー") || min < 1 || max > 20))
-                throw e.Error("Sense は赤外線かテレパシーを指定し、看破距離を 1～20 歩にしてください。");
+                throw e.Error(Loc.Text("Runtime.Gear.ReadPool.03"));
+            if (kind == AffixKind.Sense && (target is not ("Infrared" or "Telepathy") || min < 1 || max > 20))
+                throw e.Error(Loc.Text("Runtime.Gear.ReadPool.04"));
             if (kind == AffixKind.Bonus && !bonuses.Contains(target) ||
                 kind == AffixKind.Stat && !Enum.IsDefined(typeof(Stat), target) ||
                 kind == AffixKind.Skill && !SkillDefinitions.Has(target) ||
@@ -112,16 +112,16 @@ internal static class Gear
                 kind == AffixKind.Slayer && !CreatureDefinitions.Enemies.Any(c => c.Name == target) &&
                     !Family.HasRace(target) &&
                     !CreatureDefinitions.Wildlife.SelectMany(row => row).Any(c => c.Name == target))
-                throw e.Error($"未定義の対象「{target}」です。");
+                throw e.Error(Loc.T("Runtime.Gear.ReadPool.05", target));
             if ((kind != AffixKind.Resist && e.Attribute("whole") != null) ||
                 (kind != AffixKind.Burst && e.Attribute("chance") != null) ||
                 (kind == AffixKind.Resist && (min < -20 || max > 20)))
-                throw e.Error("whole は耐性のみ、chance は追加発動のみです。耐性は −20 ～ 20 です。");
+                throw e.Error(Loc.Text("Runtime.Gear.ReadPool.06"));
             if (shared is { } effect && (SharedEffects.Of(effect).Pool == 0 || !SharedEffects.Allows(effect, EffectSource.Other))) continue;
             result.Add(new(kind, target, min, max, e.Number("weight", 1, 1000), e.Flag("whole"),
                 kind == AffixKind.Burst ? e.Number("chance", 1, 100) : 0, shared, itemName));
         }
-        if (!result.Any(p => p.Min > 0)) throw pool.Error("正の付与効果が必要です。");
+        if (!result.Any(p => p.Min > 0)) throw pool.Error(Loc.Text("Runtime.Gear.ReadPool.07"));
         return result.ToArray();
     }
 
@@ -274,58 +274,11 @@ internal static class Gear
         foreach (var item in a.OtherGear.Values) yield return item;
     }
 
-    public static string Details(Item item, bool includeStrikes = true)
-    {
-        if (!item.Identified || item.Kind is not (Kind.Weapon or Kind.Armor)) return "";
-        string usage = item.Kind == Kind.Weapon && shapes.TryGetValue(item.BaseId, out var shape)
-            ? (shape.Hands == 2 ? Loc.T("Text.Gear.Details.01") : Loc.T("Text.Gear.Details.02")) + (shape.Style switch
-            {
-                WeaponStyle.Bow => Loc.T("Text.Gear.Details.03", shape.Range),
-                WeaponStyle.Blade => Loc.T("Text.Gear.Details.04"),
-                _ => Loc.T("Text.Gear.Details.05")
-            })
-            : Slot(item) == WearSlot.Ring ? Loc.T("Text.Gear.Details.06") : Label(Slot(item));
-        int specials = item.Affixes.Count(f => f.Special);
-        List<string> lines = [Loc.T("Text.Gear.Details.07", usage, item.Affixes.Length - specials) + (specials == 0 ? "" : Loc.T("Text.Gear.Details.08", specials))];
-        var (stat, amount) = ItemLevels.Attribute(item);
-        if (amount > 0)
-            lines.Add(Loc.T("Gear.LevelBonus", BonusLabel(item.Kind == Kind.Weapon ? "攻撃" : "防御"),
-                ItemLevels.PowerBonus(item), Stats.Label(stat), amount));
-        foreach (var sense in item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
-            lines.Add(Loc.T("Gear.Detection", Loc.T(sense.Key == "赤外線" ? "Gear.Infrared" : "Gear.Telepathy"),
-                Math.Min(20, sense.Sum(f => f.Value))));
-
-        // The same target can mean spell power (Bonus) or the magic attribute (Stat).
-        // Likewise, show only the local contribution here, not local + whole body.
-        var modifiers = item.Affixes.Where(f => f.Kind is AffixKind.Bonus or AffixKind.Stat)
-            .GroupBy(f => (f.Kind, f.Target))
-            .OrderBy(g => g.Key.Kind == AffixKind.Bonus ? Array.IndexOf(bonuses, g.Key.Target) : bonuses.Length)
-            .ToArray();
-        if (modifiers.Length > 0) lines.Add(Loc.T("Gear.Modifiers"));
-        foreach (var group in modifiers)
-        {
-            var (kind, target) = group.Key;
-            string name = kind == AffixKind.Stat && Enum.TryParse<Stat>(target, out var attribute)
-                ? Stats.Label(attribute) : BonusLabel(target);
-            string unit = target == SpellAmplification.Target ? "%" : "";
-            lines.Add($"{name} {group.Sum(f => f.Value):+0;-0;±0}{unit}");
-        }
-        foreach (var scope in item.Affixes.Where(f => f.Kind == AffixKind.Resist).GroupBy(f => f.Whole).OrderBy(g => g.Key))
-        {
-            lines.Add(Loc.T(scope.Key ? "Gear.WholeResist" : "Gear.LocalResist"));
-            foreach (var group in scope.GroupBy(f => f.Target))
-                lines.Add($"{Loc.Xml("Elements", group.Key, "name", group.Key)} {group.Sum(f => f.Value):+0;-0;±0}");
-        }
-        if (includeStrikes)
-            lines.AddRange(item.Affixes.Where(f => f.Kind is AffixKind.Slayer or AffixKind.Burst).Select(StrikeText));
-        return string.Join("\n", lines);
-    }
-
     internal static string StrikeText(GearEffect effect)
     {
         if (effect.Kind == AffixKind.Slayer)
             return Loc.T("ItemPage.Slayer", Loc.Label(effect.Target), effect.Value);
-        string name = effect.Target == "火炎" ? Loc.T("ItemPage.Pillar") : SharedEffects.SkillName(effect.Target);
+        string name = effect.Target == "fire" ? Loc.T("ItemPage.Pillar") : SharedEffects.SkillName(effect.Target);
         return Loc.T("ItemPage.Burst", Loc.T("ItemPage.Power", effect.Value, Loc.Label(name)), effect.Chance);
     }
 
@@ -350,13 +303,13 @@ internal static class Gear
 
     internal static string BonusLabel(string target) => target switch
     {
-        "攻撃" => Loc.T("Text.Gear.Details.09"),
-        "防御" => Loc.T("Text.Gear.Details.10"),
-        "命中" => Loc.T("Gear.Accuracy"),
-        "回避" => Loc.T("Gear.Evasion"),
-        "速度" => Loc.T("UI.Sidebar.Speed"),
-        "再生" => Loc.T("Gear.Regen"),
-        "魔力" => Loc.T("Gear.SpellPower"),
+        "Attack" => Loc.T("Text.Gear.Details.09"),
+        "Defense" => Loc.T("Text.Gear.Details.10"),
+        "Accuracy" => Loc.T("Gear.Accuracy"),
+        "Evasion" => Loc.T("Gear.Evasion"),
+        "Speed" => Loc.T("UI.Sidebar.Speed"),
+        "Regeneration" => Loc.T("Gear.Regen"),
+        "Magic" => Loc.T("Gear.SpellPower"),
         SpellAmplification.Target => Loc.T("Gear.CastAmplification"),
         _ => Loc.Label(target)
     };

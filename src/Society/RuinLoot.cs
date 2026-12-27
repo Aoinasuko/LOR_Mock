@@ -64,7 +64,7 @@ internal static partial class Markets
         {
             Facility.Smith => i.Kind is Kind.Weapon or Kind.Armor,
             Facility.Magic => i.Kind is Kind.Book or Kind.Scroll,
-            Facility.Market => i.Kind == Kind.Potion && (i.Effect is "治癒" or "解毒" || i.Formula is { Spell: false }),
+            Facility.Market => i.Kind == Kind.Potion && (i.Effect is "heal" or "antidote" || i.Formula is { Spell: false }),
             Facility.Tavern => i.Kind == Kind.Potion,
             _ => false
         })).ToArray();

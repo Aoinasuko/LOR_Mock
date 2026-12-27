@@ -37,12 +37,12 @@ internal sealed partial class Adventure
             string via = Loc.Label(d.Method.ToString());
             string heading = d.When switch
             {
-                Trigger.吸入 => ArcText("Inhale", via),
-                Trigger.傷口 => ArcText("Wound", via),
-                Trigger.高温 => ArcText("Hot", via),
-                Trigger.水濡れ => ArcText("Wet", via),
-                Trigger.体内 when d.Method == Delivery.分泌液 => ArcText("Wound", via),
-                Trigger.体内 => ArcText("Internal", via),
+                Trigger.Inhaled => ArcText("Inhale", via),
+                Trigger.Wound => ArcText("Wound", via),
+                Trigger.Heat => ArcText("Hot", via),
+                Trigger.Wet => ArcText("Wet", via),
+                Trigger.Internal when d.Method == Delivery.Sap => ArcText("Wound", via),
+                Trigger.Internal => ArcText("Internal", via),
                 _ when Exposure.Air(d.Method) => ArcText("TouchAir", via),
                 _ => ArcText("Handle")
             };

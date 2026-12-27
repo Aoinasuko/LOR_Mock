@@ -48,9 +48,9 @@ internal static class Auras
 
     internal static int Attribute(Actor a, Stat stat) => a.BodyClock == null ? 0 : stat switch
     {
-        Stat.筋力 or Stat.耐久 => Shift(a, Essence.Hero, Essence.Frailty),
-        Stat.知力 or Stat.魔力 => Shift(a, Essence.Lucid, Essence.Dementia),
-        Stat.器用 => Perception(a),
+        Stat.Strength or Stat.Endurance => Shift(a, Essence.Hero, Essence.Frailty),
+        Stat.Intellect or Stat.Magic => Shift(a, Essence.Lucid, Essence.Dementia),
+        Stat.Dexterity => Perception(a),
         _ => 0
     };
 
@@ -80,7 +80,7 @@ internal static class Auras
         foreach (var victim in Adjacent(g, bearer).ToArray())
         {
             if (!bearer.Alive) break;
-            Flora.Apply(g, victim, Essence.Damage, power, bearer, true, element: "魔法", wound: "Bruise",
+            Flora.Apply(g, victim, Essence.Damage, power, bearer, true, element: "magic", wound: "Bruise",
                 contactSlot: Sim.HitLocation(g, victim), reflectable: false);
         }
     }
@@ -135,7 +135,7 @@ internal static class Auras
             {
                 power -= b.Wither;
                 b.Wither = 0;
-                Stats.Mutate(a, Stat.筋力, 5);
+                Stats.Mutate(a, Stat.Strength, 5);
             }
             else if (b.Still > 0) { power -= b.Still; b.Still = 0; }
             else if (b.Fever > 0) { power -= b.Fever; b.Fever = 0; b.FeverSource = null; }

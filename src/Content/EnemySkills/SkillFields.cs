@@ -2,7 +2,7 @@ namespace Resanagia;
 
 internal static partial class EnemySkills
 {
-    internal static Dose Contact(Game g, Actor a, Technique r, int power, Delivery method = Delivery.直接)
+    internal static Dose Contact(Game g, Actor a, Technique r, int power, Delivery method = Delivery.Direct)
     {
         var effect = r.Effect!.Value;
         return new Dose(effect, power, r.Chance, method)
@@ -13,8 +13,8 @@ internal static partial class EnemySkills
     }
 
     internal static bool Fiery(Technique r) =>
-        r.Attack != null && ElementData.Attacks[r.Attack].Element == "火炎" ||
-        r.Effect is { } effect && (r.Element == "火炎" || r.Element == "" && SharedEffects.Of(effect).Element == "火炎");
+        r.Attack != null && ElementData.Attacks[r.Attack].Element == "fire" ||
+        r.Effect is { } effect && (r.Element == "fire" || r.Element == "" && SharedEffects.Of(effect).Element == "fire");
 
     // Preserve the contact effects of the source skill on every flammable square in the footprint.
     static void Ignite(Game g, Actor a, int z, Technique r, Arcana.Aim aim, int power)
@@ -39,7 +39,7 @@ internal static partial class EnemySkills
     {
         // Physical mists use the same drift, end-of-action and source attribution as spells.
         var field = new Formula("skill-" + name, name, 0, 0, "", "", [contact], "", magic, true,
-            0, 6, 2, Shape.霧) { Profile = "mist" };
+            0, 6, 2, Shape.Mist) { Profile = "mist" };
         Discipline.Spread(g, field, 0, caster, target.X, target.Y, target.Z);
     }
 }

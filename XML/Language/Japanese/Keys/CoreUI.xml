@@ -243,7 +243,6 @@
   <Text key="UI.ArcaneAim.AimKey.03">を投げる</Text>
   <Text key="UI.ArcaneAim.DrawAim.01">投擲</Text>
   <Text key="UI.ArcaneAim.DrawAim.02">魔法杖  {0}/{1}</Text>
-  <Text key="UI.ArcaneAim.DrawAim.03">巻物</Text>
   <Text key="UI.ArcaneAim.DrawAim.04">詠唱  {0}</Text>
   <Text key="UI.ArcaneAim.DrawAim.05">詠唱</Text>
   <Text key="UI.ArcaneAim.DrawAim.06">投げる</Text>
@@ -1870,10 +1869,6 @@ v 生育中  V 収穫期
 
 </Text>
   <Text key="UI.Progression.AptitudeRow.11">血統による初期Lvと経験倍率。訓練などの一時効果を除く。</Text>
-  <Text key="UI.Progression.ScrollPreview.01">
-
-使用時の効果
-</Text>
   <Text key="UI.Progression.SpellSummary.01">名前と効果は不明。一度唱えると判明。</Text>
   <Text key="UI.Progression.SpellSummary.02">命中率 {0}%
 </Text>

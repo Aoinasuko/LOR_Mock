@@ -140,7 +140,7 @@ public static partial class Sim
     internal static void NaturalHeal(Actor a)
     {
         if (!a.Alive || a.BodyClock?.Still > 0) return;
-        a.RegenReserve += Math.Clamp(100 + a.Regen + Society.Bonus(a, "再生") * 10, 0, 500);
+        a.RegenReserve += Math.Clamp(100 + a.Regen + Society.Bonus(a, "Regeneration") * 10, 0, 500);
         int amount = a.RegenReserve / 100;
         a.RegenReserve %= 100;
         RestoreVitality(a, amount * 2);
@@ -187,13 +187,27 @@ public static partial class Sim
     public static void Drink(Game g, Item item, Actor? drinker = null)
     {
         var p = drinker ?? g.Player;
+        if (!p.Alive) return;
+        if (item.Formula is { Spell: false } potion)
+        {
+            Discipline.Apply(g, p, potion, Discipline.Bonus(item));
+            return;
+        }
         switch (item.Effect)
         {
-            case "変異": Mutate(g, p); break;
-            case "水": Extinguish(g, p); break;
-            case "毒液":
-                if (Applies(g, 100, Resistance(p, 1, "毒"))) AddPoison(p, Math.Max(3, item.EffectivePower));
+            case "water": Extinguish(g, p); break;
+            case "venom":
+                if (Applies(g, 100, Resistance(p, 1, "poison"))) AddPoison(p, Math.Max(3, item.EffectivePower));
                 break;
+            default:
+            {
+                if (PotionMixing.FixedIngredient(item.Effect) == null) return;
+                using var impact = new ItemGuard.Impact(g);
+                int slot = CommonEffects.InternalPart(g, p);
+                foreach (var dose in PotionMixing.FixedDoses(item))
+                    if (p.Alive) PotionMixing.Apply(g, p, dose, p, slot);
+                break;
+            }
         }
     }
 
@@ -259,7 +273,7 @@ public static partial class Sim
                 SyncVitality(a);
                 if (OrganDeath(g, a)) return;
             }
-            else Harm(g, Originator(g, a.OrganSource), a, 1, loss, "臓器不全", impact: false);
+            else Harm(g, Originator(g, a.OrganSource), a, 1, loss, Loc.Text("Runtime.SimHealth.Ailments.01"), impact: false);
             if (!a.Alive) return;
         }
         BodyEffects.Tick(g, a);
@@ -296,7 +310,7 @@ public static partial class Sim
             {
                 var (x, y, z) = (a.X, a.Y, a.Z);
                 a.Burning--;
-                Harm(g, Originator(g, a.IgnitedBy), a, a.BurnSlot, 2, "燃焼", "火炎", impact: false);
+                Harm(g, Originator(g, a.IgnitedBy), a, a.BurnSlot, 2, Loc.Text("Runtime.SimHealth.Ailments.02"), "fire", impact: false);
                 if (a.Burning == 0) a.IgnitedBy = null;
                 if (t.Rope != null) FlameContact(g, x, y, z);
             }
@@ -340,7 +354,7 @@ public static partial class Sim
     public static string HealthSummary(Actor a)
     {
         var wards = ElementData.Names.Select(e => (Name: e, Value: Resistance(a, -1, e)))
-            .Where(p => p.Value != 0).Select(p => $"{p.Name}{p.Value:+0;-0;0}").ToArray();
+            .Where(p => p.Value != 0).Select(p => $"{Loc.Label(p.Name)}{p.Value:+0;-0;0}").ToArray();
         return Loc.T("Text.SimHealth.HealthSummary.01") + (wards.Length == 0 ? Loc.T("Text.SimHealth.HealthSummary.02") : string.Join("  ", wards))
             + Loc.T("Text.SimHealth.HealthSummary.03", a.Wounds.Count, a.Mutations.Count);
     }

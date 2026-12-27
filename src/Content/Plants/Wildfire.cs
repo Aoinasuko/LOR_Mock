@@ -53,7 +53,7 @@ public static partial class Sim
             return;
         }
         if (!Fuel(g, x, y, z)) return;
-        if (contact.Length == 0) contact = [new(Essence.Damage, 3, 100) { Element = "火炎", Wound = "Burn" }];
+        if (contact.Length == 0) contact = [new(Essence.Damage, 3, 100) { Element = "fire", Wound = "Burn" }];
         Kindle(g, x, y, z, source?.Id, contact, magic, 0);
     }
 
@@ -79,7 +79,7 @@ public static partial class Sim
     internal static void IgniteFormula(Game g, int x, int y, int z, Actor? source, Formula f, int bonus = 0)
     {
         if (!Discipline.ContactFire(f)) return;
-        var doses = f.Effects.Where(d => d.When == Trigger.接触)
+        var doses = f.Effects.Where(d => d.When == Trigger.Contact)
             .Select(d => d with { Power = Math.Clamp(d.Power + bonus, 1, 35) }).ToArray();
         Ignite(g, x, y, z, source, doses, f.Spell);
     }

@@ -5,7 +5,7 @@ public partial class Item
     // Shop copies, crafted volumes and historical editions acquire their final
     // rank at different stages. Derive the limit from the finished volume.
     public int ReadCount;
-    public int MaxReads => Kind == Kind.Book && WonderId.Length == 0 && Effect != "白紙" ? Reading.Limit(this) : 0;
+    public int MaxReads => Kind == Kind.Book && WonderId.Length == 0 && Effect != "Blank" ? Reading.Limit(this) : 0;
     public int ReadsLeft => Math.Max(0, MaxReads - ReadCount);
 }
 
@@ -25,14 +25,14 @@ internal static class Reading
 
     public static int Chance(Actor actor, Item book)
     {
-        int understanding = (2 * Stats.Value(actor, Stat.知力) + Stats.Value(actor, Stat.魔力)) / 3 +
-            (Talents.Level(actor, Talent.読書) - 1) / 2;
+        int understanding = (2 * Stats.Value(actor, Stat.Intellect) + Stats.Value(actor, Stat.Magic)) / 3 +
+            (Talents.Level(actor, Talent.Reading) - 1) / 2;
         return Math.Clamp(100 - 8 * (Difficulty(book) - understanding), 5, 100);
     }
 
     public static (int Min, int Max) StockRange(Actor actor, Item book)
     {
-        int focus = Stats.Value(actor, Stat.知力) + (Talents.Level(actor, Talent.読書) - 1) / 3;
+        int focus = Stats.Value(actor, Stat.Intellect) + (Talents.Level(actor, Talent.Reading) - 1) / 3;
         int min = Math.Clamp(8 + focus - Difficulty(book), 5, 25);
         return (min, Math.Min(30, min + 4 + focus / 6));
     }
@@ -54,7 +54,7 @@ internal static class Reading
         book.ReadCount++;
         bool last = book.ReadsLeft == 0;
         if (last) p.Bag.Remove(book);
-        Talents.Train(g, p, Talent.読書);
+        Talents.Train(g, p, Talent.Reading);
         if (success) Learn(g, book, range);
         else
         {
@@ -77,11 +77,11 @@ internal static class Reading
         string spell = book.Effect;
         if (book.Formula is { } formula) Arcana.Study(p, formula);
         p.SpellRanks[spell] = Math.Max(book.Power, p.SpellRanks.GetValueOrDefault(spell));
-        Stats.Gain(g, p, Stat.知力, 12);
+        Stats.Gain(g, p, Stat.Intellect, 12);
         if (!p.Skills.Contains(spell))
         {
             var plans = Discipline.Plans(g).Where(r => r.Spell == spell && !Smithing.Knows(p, r))
-                .Select(r => r.Binding ? "製本" : r.Name).Distinct().ToArray();
+                .Select(r => r.Binding ? Loc.Text("Runtime.Reading.Learn.01") : r.Name).Distinct().ToArray();
             p.Skills.Add(spell);
             p.SpellStocks[spell] = 0;
             if (!book.Identified) p.UntriedSpells.Add(spell, ++p.LastUntriedSpell);
@@ -94,11 +94,11 @@ internal static class Reading
             var rng = new Random(unchecked(g.Seed * 997 + book.Id * 337 + book.ReadCount));
             int gain = rng.Next(range.Min, range.Max + 1);
             p.SpellStocks[spell] = previous + gain;
-            note = $" ストック +{gain}（計 {previous + gain} 回）";
+            note = Loc.T("Runtime.Reading.Learn.02", gain, previous + gain);
         }
         g.Log(SpellKnowledge.Unknown(p, spell)
             ? Loc.T("Log.Reading.Learn.02", SpellKnowledge.Label(p, spell), note)
-            : Loc.T("Log.Reading.Learn.03", spell, p.SpellRanks[spell], note));
+            : Loc.T("Log.Reading.Learn.03", Loc.Label(spell), p.SpellRanks[spell], note));
     }
 
     // A book discharges its own magic. It never invokes the player's learned
@@ -113,7 +113,7 @@ internal static class Reading
         // still-untried spell through its name in a trap or mist message.
         var formula = book.Formula;
         if (formula != null && (!book.Identified || SpellKnowledge.Unknown(p, formula.Name)))
-            formula = formula with { Name = "魔法書の暴走" };
+            formula = formula with { Name = Loc.Text("Runtime.Reading.Surge.01") };
         string spell = book.Effect;
         int power = book.Power;
         var bodies = g.Actors.Where(a => a.Alive && a.Distance(p) <= 3 &&
@@ -125,7 +125,7 @@ internal static class Reading
             if (!target.Alive) target = p;
             if (formula is { } f)
             {
-                if (f.Form == Shape.視線 && !Sim.GazeHits(g, p, target)) continue;
+                if (f.Form == Shape.Gaze && !Sim.GazeHits(g, p, target)) continue;
                 if (Arcana.Ground(f))
                 {
                     // Scatter traps and mists instead of replacing one at the reader's feet.
@@ -162,17 +162,17 @@ internal static class Reading
     static void Discharge(Game g, Item book, string spell, int power, Actor target)
     {
         var p = g.Player;
-        if (spell == "火矢" || Spellcraft.Attack(spell))
+        if (spell == "fireArrow" || Spellcraft.Attack(spell))
         {
-            if (spell != "火矢" && ElementData.Attacks[spell].Gaze && !Sim.GazeHits(g, p, target)) return;
+            if (spell != "fireArrow" && ElementData.Attacks[spell].Gaze && !Sim.GazeHits(g, p, target)) return;
             if (target != p) Sim.Provoke(g, target);
-            Sim.ElementHit(g, p, target, 1, spell == "火矢" ? 9 + power : 7 + power * 2,
-                spell == "火矢" ? "火炎" : spell, "魔法書の暴走", true);
+            Sim.ElementHit(g, p, target, 1, spell == "fireArrow" ? 9 + power : 7 + power * 2,
+                spell == "fireArrow" ? "fire" : spell, Loc.Text("Runtime.Reading.Discharge.01"), true);
         }
-        else if (spell == "治癒") Sim.Heal(g, target, 8 + power * 2, g.Player);
-        else if (spell == "守護") Sim.Ward(target, 30 + power * 5);
-        else if (spell == "灯明") target.Torch += 120 + 15 * power;
-        else if (spell == "鑑定")
+        else if (spell == "heal") Sim.Heal(g, target, 8 + power * 2, g.Player);
+        else if (spell == "ward") Sim.Ward(target, 30 + power * 5);
+        else if (spell == "light") target.Torch += 120 + 15 * power;
+        else if (spell == "identify")
         {
             var unknown = p.Bag.Concat(Society.Equipped(p)).Concat(g.Ground.Where(i => p.Distance(i.X, i.Y, i.Z) <= 3))
                 .FirstOrDefault(i => i != book && !Markets.Unpaid(i) && PlantKnowledge.NeedsAppraisal(g, i));

@@ -30,11 +30,11 @@ internal static class DisplayRules
         Facilities.Clear(); Symbols.Clear(); Colors.Clear(); panels.Clear(); Options.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("表示設定の子要素が不正です。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.DisplayRules.Load.01"));
             string id = e.Required("id");
             int Color() => e.Required("color") is { Length: 6 } s &&
                 int.TryParse(s, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int rgb)
-                ? rgb : throw e.Error("color に RGB を 6 桁で指定してください。");
+                ? rgb : throw e.Error(Loc.Text("Runtime.DisplayRules.Load.02"));
             bool accepted;
             switch (e.Name.LocalName)
             {
@@ -61,16 +61,16 @@ internal static class DisplayRules
                 case "Panel":
                     e.Only("id", "class", "color", "option");
                     accepted = !panels.Any(p => p.Handler.Id == id);
-                    panels.Add((ModHooks.Bind<Panel_Behavior>(e) ?? throw e.Error("Panel に class が必要です。"),
+                    panels.Add((ModHooks.Bind<Panel_Behavior>(e) ?? throw e.Error(Loc.Text("Runtime.DisplayRules.Load.03")),
                         Color(), (string?)e.Attribute("option")));
                     break;
-                default: throw e.Error("未対応の表示設定です。");
+                default: throw e.Error(Loc.Text("Runtime.DisplayRules.Load.04"));
             }
-            if (!accepted) throw e.Error($"表示定義 {id} または施設の記号が重複しています。");
+            if (!accepted) throw e.Error(Loc.T("Runtime.DisplayRules.Load.05", id));
         }
         if (Facilities.Count != Enum.GetValues<Facility>().Length - 1 || Symbols.Count != Enum.GetValues<Kind>().Length ||
             Colors.Count != Enum.GetValues<Rarity>().Length || panels.Any(p => p.Option != null && !Options.Any(o => o.Id == p.Option)))
-            throw root.Error("施設・品種・希少度・オプションの対応が不足しています。");
+            throw root.Error(Loc.Text("Runtime.DisplayRules.Load.06"));
     }
 
     internal static IEnumerable<(string Text, int Tint)> Lines(Game game, Actor? inspected = null)

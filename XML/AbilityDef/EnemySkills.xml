@@ -77,7 +77,7 @@
     <Label>雷の矢</Label>
     <Shape>Projectile</Shape>
     <Range>7</Range>
-    <Attack>lightning1</Attack>
+    <Attack>lightning</Attack>
     <Power>6</Power>
     <Magic>true</Magic>
     <Cost>3</Cost>
@@ -107,7 +107,7 @@
     <ID>poisonSword</ID>
     <Label>毒の剣</Label>
     <Range>1</Range>
-    <Attack>poison1</Attack>
+    <Attack>poison</Attack>
     <WeaponSkill>sword</WeaponSkill>
     <Power>6</Power>
     <Magic>true</Magic>

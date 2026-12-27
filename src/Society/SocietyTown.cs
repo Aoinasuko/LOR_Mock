@@ -21,8 +21,8 @@ public static partial class Society
 
     // Keep the usual race draw so the next villager's name doesn't change.
     internal static CreatureDefinition ResidentType(Site? site, CreatureDefinitions.People roll) =>
-        site is { TreeCity: true, IsTown: true } ? CreatureDefinitions.Find("フェアリー")! :
-        site is { Primitive: true, IsTown: true } ? CreatureDefinitions.Find("人間") ?? roll.Type : roll.Type;
+        site is { TreeCity: true, IsTown: true } ? CreatureDefinitions.Reference("fairy")! :
+        site is { Primitive: true, IsTown: true } ? CreatureDefinitions.Reference("human") ?? roll.Type : roll.Type;
 
     internal static Actor Person(Game g, Site s, int x, int y, Role role, Facility facility, int z = 0,
         UniqueNPC.Profile? profile = null, CreatureDefinition? species = null)
@@ -131,10 +131,10 @@ public static partial class Society
                 }
                 stock.Add(Copy(g, Kind.Book, g.Roll(2, 4)));
                 break;
-            case ShopProduct.MagicPotion: stock.Add(Copy(g, Kind.Potion, effect: "魔力")); break;
-            case ShopProduct.MutationPotion: stock.Add(Copy(g, Kind.Potion, effect: "変異")); break;
-            case ShopProduct.Healing: stock.Add(Copy(g, Kind.Potion, effect: "治癒")); break;
-            case ShopProduct.Antidote: stock.Add(Copy(g, Kind.Potion, effect: "解毒")); break;
+            case ShopProduct.MagicPotion: stock.Add(Copy(g, Kind.Potion, effect: "mana")); break;
+            case ShopProduct.MutationPotion: stock.Add(Copy(g, Kind.Potion, effect: "mutation")); break;
+            case ShopProduct.Healing: stock.Add(Copy(g, Kind.Potion, effect: "heal")); break;
+            case ShopProduct.Antidote: stock.Add(Copy(g, Kind.Potion, effect: "antidote")); break;
             case ShopProduct.RandomPotion: stock.Add(Copy(g, Kind.Potion, g.Roll(1, 4))); break;
             case ShopProduct.Tributes:
                 stock.AddRange(ItemDefinitions.Tributes.Select(t => ItemDefinitions.Supply(g, t.Id)));
@@ -272,8 +272,8 @@ public static partial class Society
         Nutrition.Eat(g, a, food, fill: true, source: g.Player);
         if (!a.Alive || a.Companion) return true;
         a.Affinity += g.Roll(15, 31) + Talents.Taming(g.Player);
-        Talents.Train(g, g.Player, Talent.調教);
-        Stats.Gain(g, g.Player, Stat.魅力, 7);
+        Talents.Train(g, g.Player, Talent.Taming);
+        Stats.Gain(g, g.Player, Stat.Charisma, 7);
         if (a.Affinity < Talents.TameThreshold(a))
         {
             g.Log(Loc.T("Log.SocietyTown.Tame.02", a.DisplayName(g)));
@@ -300,8 +300,8 @@ public static partial class Society
     static string Tribute(Game g, Actor npc) => npc.CaravanId != 0 ? "" : g.Site(npc.SiteId)?.Tribute ?? "";
     static void PractiseTrade(Game g)
     {
-        Talents.Train(g, g.Player, Talent.交渉);
-        Stats.Gain(g, g.Player, Stat.魅力, 5);
+        Talents.Train(g, g.Player, Talent.Negotiation);
+        Stats.Gain(g, g.Player, Stat.Charisma, 5);
     }
     static int Price(Game g, Actor a, Item i)
     {

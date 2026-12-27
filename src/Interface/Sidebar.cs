@@ -37,7 +37,7 @@ internal sealed partial class Adventure
         else if (g.Ground.FirstOrDefault(i => AtFeet(i) && i.Trap is { Found: true }) is { } chest)
             c.Print(SidebarX, 4, Grid.Cut(Loc.T("UI.Sidebar.DrawSidebar.06") + (Illusion(chest)?.Name ?? chest.Label), SidebarWidth), Coral);
         else if (Discipline.At(g, P.X, P.Y, P.Z) is { } field)
-            SidebarPair(c, 4, field.Formula.Name, Lilac, Loc.T("UI.Sidebar.DrawSidebar.07", field.End - g.Turn), Dim);
+            SidebarPair(c, 4, Loc.Label(field.Formula.Name), Lilac, Loc.T("UI.Sidebar.DrawSidebar.07", field.End - g.Turn), Dim);
         else if (g.MarkX >= 0 && P.Z == 0)
             SidebarPair(c, 4, terrain, terrainColor, "* " + Bearing(g.MarkX, g.MarkY), Gold);
         else c.Print(SidebarX, 4, Grid.Cut(terrain, SidebarWidth), terrainColor);

@@ -18,11 +18,11 @@
     </Likes>
     <Description>近接・射撃が命中すると5％で会心。物理ダメージが2倍になる。</Description>
     <Stats>
-      <li><ID>筋力</ID><Every>15</Every></li>
-      <li><ID>耐久</ID><Every>20</Every></li>
-      <li><ID>器用</ID><Every>35</Every></li>
-      <li><ID>魅力</ID><Every>45</Every></li>
-      <li><ID>知力</ID><Every>60</Every></li>
+      <li><ID>Strength</ID><Every>15</Every></li>
+      <li><ID>Endurance</ID><Every>20</Every></li>
+      <li><ID>Dexterity</ID><Every>35</Every></li>
+      <li><ID>Charisma</ID><Every>45</Every></li>
+      <li><ID>Intellect</ID><Every>60</Every></li>
     </Stats>
     <Skills>
       <li><ID>unarmed</ID><Every>10</Every></li>
@@ -50,11 +50,11 @@
     </Likes>
     <Description>自分で唱える魔法の消費MPを半減する。端数切り上げ。</Description>
     <Stats>
-      <li><ID>魔力</ID><Every>15</Every></li>
-      <li><ID>知力</ID><Every>20</Every></li>
-      <li><ID>器用</ID><Every>35</Every></li>
-      <li><ID>耐久</ID><Every>45</Every></li>
-      <li><ID>魅力</ID><Every>60</Every></li>
+      <li><ID>Magic</ID><Every>15</Every></li>
+      <li><ID>Intellect</ID><Every>20</Every></li>
+      <li><ID>Dexterity</ID><Every>35</Every></li>
+      <li><ID>Endurance</ID><Every>45</Every></li>
+      <li><ID>Charisma</ID><Every>60</Every></li>
     </Stats>
     <Skills>
       <li><ID>reading</ID><Every>10</Every></li>
@@ -82,11 +82,11 @@
     </Likes>
     <Description>商店や行商人との取引で、時折さらに2割引きになる。</Description>
     <Stats>
-      <li><ID>器用</ID><Every>15</Every></li>
-      <li><ID>魅力</ID><Every>20</Every></li>
-      <li><ID>知力</ID><Every>35</Every></li>
-      <li><ID>筋力</ID><Every>45</Every></li>
-      <li><ID>耐久</ID><Every>60</Every></li>
+      <li><ID>Dexterity</ID><Every>15</Every></li>
+      <li><ID>Charisma</ID><Every>20</Every></li>
+      <li><ID>Intellect</ID><Every>35</Every></li>
+      <li><ID>Strength</ID><Every>45</Every></li>
+      <li><ID>Endurance</ID><Every>60</Every></li>
     </Stats>
     <Skills>
       <li><ID>detection</ID><Every>10</Every></li>
@@ -114,11 +114,11 @@
     </Likes>
     <Description>釣りと野外採取が成功しやすくなり、畑の収穫が1個増える。</Description>
     <Stats>
-      <li><ID>耐久</ID><Every>15</Every></li>
-      <li><ID>器用</ID><Every>20</Every></li>
-      <li><ID>知力</ID><Every>35</Every></li>
-      <li><ID>筋力</ID><Every>45</Every></li>
-      <li><ID>魅力</ID><Every>60</Every></li>
+      <li><ID>Endurance</ID><Every>15</Every></li>
+      <li><ID>Dexterity</ID><Every>20</Every></li>
+      <li><ID>Intellect</ID><Every>35</Every></li>
+      <li><ID>Strength</ID><Every>45</Every></li>
+      <li><ID>Charisma</ID><Every>60</Every></li>
     </Stats>
     <Skills>
       <li><ID>farming</ID><Every>10</Every></li>

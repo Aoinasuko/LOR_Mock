@@ -158,9 +158,9 @@ internal static partial class Roads
             Id = g.Id(), Way = index, Next = start.Next, Direction = start.Direction,
             RestUntil = g.Turn + g.Caravans.Count(c => c.Way == index) * Game.TurnsPerHour
         };
-        var merchant = Wanderer(g, start.Merchant, Role.Merchant, "行商人", w.Name + "で各地の品を仕入れている。", caravan: party.Id);
-        var guard = Wanderer(g, start.Guard, Role.Resident, "隊商の護衛", merchant.Name + "に雇われた。", caravan: party.Id);
-        var horse = Wanderer(g, start.Horse, Role.Animal, "荷馬", merchant.Name + "の交易品を運んでいる。", caravan: party.Id);
+        var merchant = Wanderer(g, start.Merchant, Role.Merchant, Loc.Text("Runtime.Caravans.Send.01"), w.Name + Loc.Text("Runtime.Caravans.Send.02"), caravan: party.Id);
+        var guard = Wanderer(g, start.Guard, Role.Resident, Loc.Text("Runtime.Caravans.Send.03"), merchant.Name + Loc.Text("Runtime.Caravans.Send.04"), caravan: party.Id);
+        var horse = Wanderer(g, start.Horse, Role.Animal, Loc.Text("Runtime.Caravans.Send.05"), merchant.Name + Loc.Text("Runtime.Caravans.Send.06"), caravan: party.Id);
         party.MerchantId = merchant.Id;
         party.GuardId = guard.Id;
         party.HorseId = horse.Id;
@@ -230,7 +230,7 @@ internal static partial class Roads
             if (g.Site(id) is not { IsTown: true } town) continue;
             town.Discovered = true;
             string place = g.At(p.X, p.Y).SiteId == town.Id || p.Distance(town.X, town.Y) == 0
-                ? $"ここが{town.Name}だ" : $"{town.Name}はここから{Game.BearingFrom(p.X, p.Y, town.X, town.Y)}ほどだ";
+                ? Loc.T("Runtime.Caravans.Discuss.01", town.Name) : Loc.T("Runtime.Caravans.Discuss.02", town.Name, Game.BearingFrom(p.X, p.Y, town.X, town.Y));
             g.Log(Loc.T("Log.Caravans.Discuss.01", a.DisplayName(g), place));
         }
         c.RestUntil = Math.Max(c.RestUntil, g.Turn + 4);

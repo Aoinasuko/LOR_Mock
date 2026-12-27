@@ -88,49 +88,49 @@ internal static class XmlData
             });
             return XElement.Load(reader, LoadOptions.SetLineInfo | LoadOptions.SetBaseUri | LoadOptions.PreserveWhitespace);
         }
-        catch (XmlException ex) { throw new InvalidDataException($"{file} {ex.LineNumber}行目  {ex.Message}"); }
+        catch (XmlException ex) { throw new InvalidDataException(Loc.T("Runtime.XmlData.ReadFile.01", file, ex.LineNumber, ex.Message)); }
     }
 
     public static InvalidDataException Error(this XElement e, string message, string? attribute = null)
     {
         if (((attribute == null ? null : e.Attribute(attribute)?.Annotation<XmlDefinitions.Origin>()) ??
             e.Annotation<XmlDefinitions.Origin>()) is { } origin)
-            return new InvalidDataException($"MOD {origin.Pack} / {origin.File} {origin.Line}行目  <{e.Name}> {message}");
+            return new InvalidDataException(Loc.T("Runtime.XmlData.Error.01", origin.Pack, origin.File, origin.Line, e.Name, message));
         var file = Uri.TryCreate(e.BaseUri, UriKind.Absolute, out var uri) && uri.IsFile ? uri.LocalPath : e.BaseUri;
-        return new InvalidDataException($"{file} {((IXmlLineInfo)e).LineNumber}行目  <{e.Name}> {message}");
+        return new InvalidDataException(Loc.T("Runtime.XmlData.Error.02", file, ((IXmlLineInfo)e).LineNumber, e.Name, message));
     }
 
     public static void Only(this XElement e, params string[] attributes)
     {
         if (e.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value)))
-            throw e.Error("値は属性に記入してください。");
+            throw e.Error(Loc.Text("Runtime.XmlData.Only.01"));
         foreach (var a in e.Attributes())
-            if (!attributes.Contains(a.Name.ToString())) throw e.Error($"未定義の属性 {a.Name} があります。", a.Name.LocalName);
+            if (!attributes.Contains(a.Name.ToString())) throw e.Error(Loc.T("Runtime.XmlData.Only.02", a.Name), a.Name.LocalName);
     }
 
     public static string Required(this XElement e, string name) =>
-        e.Attribute(name)?.Value.Trim() is { Length: > 0 } s ? s : throw e.Error($"属性 {name} が必要です。", name);
+        e.Attribute(name)?.Value.Trim() is { Length: > 0 } s ? s : throw e.Error(Loc.T("Runtime.XmlData.Required.01", name), name);
 
     // The same mark must fit a single cell even in the compact world map.
     public static char Glyph(this XElement e) =>
         e.Attribute("glyph")?.Value is { Length: 1 } s && s[0] is >= '!' and <= '~'
-            ? s[0] : throw e.Error("glyph は空白を除く半角英数字または記号 1 文字で指定してください。", "glyph");
+            ? s[0] : throw e.Error(Loc.Text("Runtime.XmlData.Glyph.01"), "glyph");
 
     public static int IntOr(this XElement e, string name, int fallback, int min, int max) =>
         e.Attribute(name) == null ? fallback : e.Number(name, min, max);
 
     public static int Number(this XElement e, string name, int min, int max) =>
         int.TryParse(e.Required(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) && n >= min && n <= max
-        ? n : throw e.Error($"{name} は {min} ～ {max} の整数にしてください。", name);
+        ? n : throw e.Error(Loc.T("Runtime.XmlData.Number.01", name, min, max), name);
 
     public static bool Flag(this XElement e, string name) => e.Attribute(name) == null ? false :
-        bool.TryParse(e.Required(name), out bool flag) ? flag : throw e.Error($"{name} は true または false にしてください。");
+        bool.TryParse(e.Required(name), out bool flag) ? flag : throw e.Error(Loc.T("Runtime.XmlData.Flag.01", name));
 
     public static T Choice<T>(this XElement e, string name) where T : struct, Enum
     {
         string text = e.Required(name);
         if (typeof(T) == typeof(Essence) && SharedEffects.TryResolve(text, out var customEffect)) return (T)(object)customEffect;
         return Enum.TryParse<T>(text, out var value) && value.ToString() == text && Enum.IsDefined(value)
-            ? value : throw e.Error($"不明な {name}「{text}」です。", name);
+            ? value : throw e.Error(Loc.T("Runtime.XmlData.Choice.01", name, text), name);
     }
 }

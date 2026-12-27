@@ -71,7 +71,7 @@ public static partial class Sim
             foreach (var victim in g.Actors.Append(g.Player).Where(a => a.Alive && a.Distance(e.X, e.Y, e.Z) <= 1).ToArray())
             {
                 if (source == g.Player && victim != source && !victim.Companion && !victim.Hostile) Provoke(g, victim);
-                Harm(g, source, victim, 1, victim == at ? e.Power : (e.Power + 1) / 2, "余震", "物理", "打撲");
+                Harm(g, source, victim, 1, victim == at ? e.Power : (e.Power + 1) / 2, Loc.Text("Runtime.FieldEffects.TickEchoes.01"), "physical", "Bruise");
             }
         }
     }
@@ -115,7 +115,7 @@ public static partial class Sim
                 int tx = t.X + dx, ty = t.Y + dy;
                 if (!Free(tx, ty))
                 {
-                    if (effect == Essence.Shove) Harm(g, source, t, 1, steps - n, label, "物理", "打撲");
+                    if (effect == Essence.Shove) Harm(g, source, t, 1, steps - n, label, "physical", "Bruise");
                     break;
                 }
                 MoveTo(t, tx, ty);
@@ -123,8 +123,8 @@ public static partial class Sim
             }
         }
         void Apply(Actor target, Essence id, int n) => Flora.Apply(g, target, id, Math.Max(1, n), source, magic, seed);
-        Dose Part(Essence id, int amount, Trigger trigger = Trigger.接触) =>
-            new(id, Math.Max(1, amount), 100, Delivery.霧, trigger) { Seed = seed };
+        Dose Part(Essence id, int amount, Trigger trigger = Trigger.Contact) =>
+            new(id, Math.Max(1, amount), 100, Delivery.Mist, trigger) { Seed = seed };
         void Field(int u, int v, int r, Shape form, int turns, bool repeat, params Dose[] doses)
         {
             var f = new Formula($"field-{effect}-{seed}", label, g.Year, 0, "", "", doses, "", false, Discipline.Harmful(effect),
@@ -139,10 +139,10 @@ public static partial class Sim
         switch (effect)
         {
             case Essence.Pillar:
-                Field(x, y, 0, Shape.霧, 3, true, Part(Essence.Ignite, 2), Part(Payload(g, effect, seed)!.Value, power / 2));
+                Field(x, y, 0, Shape.Mist, 3, true, Part(Essence.Ignite, 2), Part(Payload(g, effect, seed)!.Value, power / 2));
                 break;
             case Essence.Spill:
-                Field(x, y, 1, Shape.液溜まり, 6, false, Part(Payload(g, effect, seed)!.Value, power));
+                Field(x, y, 1, Shape.Pool, 6, false, Part(Payload(g, effect, seed)!.Value, power));
                 break;
             case Essence.Nova:
                 foreach (var t in Around().Prepend(a))
@@ -153,16 +153,13 @@ public static partial class Sim
                 break;
             case Essence.Briar:
                 foreach (var c in Cells(1).Where(c => Dist(c.X, c.Y) == 1 && Floor(c.X, c.Y)))
-                    Field(c.X, c.Y, 0, Shape.霧, 4, false, Part(Essence.Cut, power / 2));
+                    Field(c.X, c.Y, 0, Shape.Mist, 4, false, Part(Essence.Cut, power / 2));
                 break;
             case Essence.Rime:
                 int dx = Math.Sign((source?.X ?? x + 1) - x), dy = Math.Sign((source?.Y ?? y) - y);
                 if (dx == 0 && dy == 0) dx = 1;
                 for (int i = 0; i <= radius && Floor(x + i * dx, y + i * dy); i++)
-                    Field(x + i * dx, y + i * dy, 0, Shape.霧, 4, false, Part(Essence.Frostbite, power / 2));
-                break;
-            case Essence.Miasma:
-                Field(x, y, radius, Shape.霧, 5, false, Part(Essence.Poison, power, Trigger.吸入), Part(Essence.Paralysis, 3, Trigger.滞在));
+                    Field(x + i * dx, y + i * dy, 0, Shape.Mist, 4, false, Part(Essence.Frostbite, power / 2));
                 break;
             case Essence.Mine:
             case Essence.Caltrops:
@@ -179,12 +176,12 @@ public static partial class Sim
                 }
                 break;
             case Essence.Spring:
-                Field(x, y, 0, Shape.液溜まり, 8, false, Part(Essence.Heal, power), Part(Essence.Antidote, power, Trigger.滞在));
+                Field(x, y, 0, Shape.Pool, 8, false, Part(Essence.Heal, power), Part(Essence.Antidote, power, Trigger.Stay));
                 break;
             case Essence.Refuge:
-                Field(x, y, 1, Shape.霧, 5, true, Part(Essence.Ward, 2)); break;
+                Field(x, y, 1, Shape.Mist, 5, true, Part(Essence.Ward, 2)); break;
             case Essence.Glitter:
-                Field(x, y, 2, Shape.霧, 6, false, Part(Essence.Light, 2), Part(Essence.Mana, power)); break;
+                Field(x, y, 2, Shape.Mist, 6, false, Part(Essence.Light, 2), Part(Essence.Mana, power)); break;
             case Essence.Exchange:
                 if (source != null && source != a && source.Z == z && source.Alive && Floor(x, y) && Floor(source.X, source.Y))
                 {
@@ -253,9 +250,9 @@ public static partial class Sim
             case Essence.Thunder:
                 foreach (var t in Around().Prepend(a)) { t.Sleep = 0; if (Dist(t.X, t.Y) <= 1) Apply(t, Essence.Dizzy, 3); }
                 break;
-            case Essence.Solar: Harm(g, source, a, 1, z == 0 && g.Minute is >= 360 and < 1080 ? power * 2 : power / 2, label, wound: "火傷"); break;
+            case Essence.Solar: Harm(g, source, a, 1, z == 0 && g.Minute is >= 360 and < 1080 ? power * 2 : power / 2, label, wound: "Burn"); break;
             case Essence.Lunar: Apply(a, z < 0 || g.Minute is < 360 or >= 1080 ? Essence.Mana : Essence.Food, power); break;
-            case Essence.Avalanche: Harm(g, source, a, 0, z < 0 || tile.Biome is Biome.Mountain or Biome.Alpine ? power * 2 : power, label, wound: "打撲"); break;
+            case Essence.Avalanche: Harm(g, source, a, 0, z < 0 || tile.Biome is Biome.Mountain or Biome.Alpine ? power * 2 : power, label, wound: "Bruise"); break;
             case Essence.Aftershock: g.Echoes.Add(new(g.Turn + 3, x, y, z, source?.Id, Essence.Blast, power, seed)); break;
             case Essence.Lure:
                 if (Floor(x, y)) Cooking.StartFire(g, x, y, z, 2 * power);
@@ -284,10 +281,10 @@ public static partial class Sim
             case Essence.StillAir:
                 g.Clouds.RemoveAll(c => Near(c.X, c.Y, c.Z));
                 g.IndexedFields = -1;
-                g.Fields.RemoveAll(f => f.Formula.Form == Shape.霧 && Near(f.X, f.Y, f.Z)); break;
+                g.Fields.RemoveAll(f => f.Formula.Form == Shape.Mist && Near(f.X, f.Y, f.Z)); break;
             case Essence.WashAway:
                 g.IndexedFields = -1;
-                g.Fields.RemoveAll(f => !f.Formula.Spell && f.Formula.Form != Shape.霧 && Near(f.X, f.Y, f.Z));
+                g.Fields.RemoveAll(f => !f.Formula.Spell && f.Formula.Form != Shape.Mist && Near(f.X, f.Y, f.Z));
                 foreach (var t in Around().Prepend(a)) Extinguish(g, t);
                 break;
             case Essence.Feast:
@@ -328,7 +325,7 @@ public static partial class Sim
                 Apply(a, op, power);
                 break;
             case Essence.MirrorPool:
-                var field = g.Fields.LastOrDefault(f => f.Formula.Form == Shape.液溜まり && Near(f.X, f.Y, f.Z) &&
+                var field = g.Fields.LastOrDefault(f => f.Formula.Form == Shape.Pool && Near(f.X, f.Y, f.Z) &&
                     Dist(f.X, f.Y) > 0 && !f.Formula.Effects.Any(d => d.Effect == Essence.MirrorPool));
                 if (field != null) Discipline.ResidualEffect(g, source, x, y, z, field.Formula, false);
                 break;

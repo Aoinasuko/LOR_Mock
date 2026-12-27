@@ -82,7 +82,7 @@ internal sealed partial class Adventure
             Section: BuildSection(true)));
         foreach (var plan in Construction.Plans.Values.OrderByDescending(p => p.Learned(P)))
             entries.Add(PlanRow(plan, catalogue: true));
-        BuildList(Loc.T("UI.Construction.ConstructionMenu.07", Game.LevelName(P.Z), Talents.Level(P, Talent.道具製作)),
+        BuildList(Loc.T("UI.Construction.ConstructionMenu.07", Game.LevelName(P.Z), Talents.Level(P, Talent.Toolmaking)),
             entries, 0);
     }
 

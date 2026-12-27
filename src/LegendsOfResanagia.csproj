@@ -8,13 +8,14 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <RootNamespace>Resanagia</RootNamespace>
     <AssemblyName>LegendsOfResanagia</AssemblyName>
-    <Version>0.0.10</Version>
-    <InformationalVersion>v0.10</InformationalVersion>
+    <Version>0.0.11</Version>
+    <InformationalVersion>v0.11</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <IncludeChecks Condition="'$(IncludeChecks)' == '' and Exists('$(MSBuildProjectDirectory)/../Test/Verification.cs')">true</IncludeChecks>
     <StartupObject Condition="'$(IncludeChecks)' == 'true'">Resanagia.Verification</StartupObject>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../XML/Language/Japanese/Keys/RuntimeText.xml" LogicalName="Resanagia.RuntimeText.xml" />
     <Compile Include="../Test/**/*.cs" Exclude="../Test/**/bin/**;../Test/**/obj/**" Condition="'$(IncludeChecks)' == 'true'" />
     <None Include="../README.md;../update.md;../credits.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <None Include="../XML/**/*.xml" Exclude="../XML/Language/**" Link="CoreData/XML/%(RecursiveDir)%(Filename)%(Extension)"

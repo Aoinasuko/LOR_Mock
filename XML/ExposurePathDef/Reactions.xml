@@ -2,92 +2,92 @@
 <Defs>
   <ExposurePathDef>
     <ID>sap</ID>
-    <Method>分泌液</Method>
+    <Method>Sap</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>傷口</li>
-      <li>高温</li>
-      <li>水濡れ</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Wound</li>
+      <li>Heat</li>
+      <li>Wet</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>thorn</ID>
-    <Method>棘</Method>
+    <Method>Thorn</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>傷口</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Wound</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>spores</ID>
-    <Method>胞子</Method>
+    <Method>Spores</Method>
     <Triggers>
-      <li>接触</li>
-      <li>吸入</li>
-      <li>体内</li>
-      <li>傷口</li>
+      <li>Contact</li>
+      <li>Inhaled</li>
+      <li>Internal</li>
+      <li>Wound</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>pollen</ID>
-    <Method>花粉</Method>
+    <Method>Pollen</Method>
     <Triggers>
-      <li>接触</li>
-      <li>吸入</li>
-      <li>体内</li>
-      <li>水濡れ</li>
+      <li>Contact</li>
+      <li>Inhaled</li>
+      <li>Internal</li>
+      <li>Wet</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>mist</ID>
-    <Method>霧</Method>
+    <Method>Mist</Method>
     <Triggers>
-      <li>接触</li>
-      <li>吸入</li>
-      <li>体内</li>
-      <li>傷口</li>
-      <li>高温</li>
+      <li>Contact</li>
+      <li>Inhaled</li>
+      <li>Internal</li>
+      <li>Wound</li>
+      <li>Heat</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>potion</ID>
-    <Method>薬液</Method>
+    <Method>Potion</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>傷口</li>
-      <li>水濡れ</li>
-      <li>高温</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Wound</li>
+      <li>Wet</li>
+      <li>Heat</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>spray</ID>
-    <Method>飛沫</Method>
+    <Method>Spray</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>吸入</li>
-      <li>傷口</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Inhaled</li>
+      <li>Wound</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>ray</ID>
-    <Method>光線</Method>
+    <Method>Ray</Method>
     <Triggers>
-      <li>接触</li>
-      <li>高温</li>
-      <li>水濡れ</li>
+      <li>Contact</li>
+      <li>Heat</li>
+      <li>Wet</li>
     </Triggers>
   </ExposurePathDef>
   <ExposurePathDef>
     <ID>wave</ID>
-    <Method>魔力波</Method>
+    <Method>Wave</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>傷口</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Wound</li>
     </Triggers>
   </ExposurePathDef>
 </Defs>

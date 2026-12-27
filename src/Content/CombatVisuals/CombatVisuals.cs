@@ -31,10 +31,10 @@ internal static class CombatVisuals
             if (e.Name != "Style" || e.HasElements || rgb.Length != 6 ||
                 !int.TryParse(rgb, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int color) ||
                 !styles.TryAdd(e.Required("id"), (e.Choice<Motion>("mode"), color)))
-                throw e.Error("演出の定義・色・ID を確認してください。");
+                throw e.Error(Loc.Text("Runtime.CombatVisuals.Load.01"));
         }
         foreach (var id in new[] { "arrow", "spell", "breath" })
-            if (!styles.ContainsKey(id)) throw root.Error($"演出 {id} が必要です。");
+            if (!styles.ContainsKey(id)) throw root.Error(Loc.T("Runtime.CombatVisuals.Load.02", id));
     }
 
     static void Push(Game g, int z, int tint, IEnumerable<FxMark> marks, int hold = 1)
@@ -102,11 +102,11 @@ internal static class CombatVisuals
     {
         if (g.Frames == null || caster.Z != g.Player.Z) return;
         int color = styles.GetValueOrDefault(f.Effects[0].Element.Length > 0 ? f.Effects[0].Element : SharedEffects.Of(f.Effects[0].Effect).Element, styles["spell"]).Color;
-        if (f.Form == Shape.吐息) { Burst(g, caster.Z, aim.Cells, color); return; }
-        if (aim.Path.Count > 0) Flight(g, caster, aim.Path, f.Form == Shape.光線, color);
-        else if (f.Form == Shape.通常 && f.Offensive)
+        if (f.Form == Shape.Breath) { Burst(g, caster.Z, aim.Cells, color); return; }
+        if (aim.Path.Count > 0) Flight(g, caster, aim.Path, f.Form == Shape.Beam, color);
+        else if (f.Form == Shape.Normal && f.Offensive)
             Flight(g, caster, Sim.Line(caster.X, caster.Y, aim.X, aim.Y), false, color);
-        if (aim.Path.Count == 0 && !(f.Form == Shape.通常 && f.Offensive) || f.Radius > 0)
+        if (aim.Path.Count == 0 && !(f.Form == Shape.Normal && f.Offensive) || f.Radius > 0)
             Burst(g, caster.Z, aim.Cells.Where(p => Math.Max(Math.Abs(p.Item1 - aim.X), Math.Abs(p.Item2 - aim.Y)) <= f.Radius), color);
     }
 }

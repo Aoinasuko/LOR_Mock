@@ -34,7 +34,7 @@ internal static partial class Flora
     internal static Plant? Founder(string id) => founders.Find(p => p.Id == id);
     static int wildCount;
 
-    static readonly string[] types = ["作物", "薬草", "キノコ"];
+    static readonly string[] types = ["Crop", "Herb", "Mushroom"];
 
     public static void Load() => Load(XmlData.Root("Plants.xml", "Plants"));
 
@@ -47,31 +47,31 @@ internal static partial class Flora
         var habitats = new Dictionary<string, PlantHabitat>();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Plant" || e.HasElements) throw e.Error("固定種は Plant で定義してください。");
+            if (e.Name != "Plant" || e.HasElements) throw e.Error(Loc.Text("Runtime.Flora.Load.01"));
             e.Only("id", "name", "type", "biomes", "days", "yield",
                 "effect", "power", "touch", "spores", "detox", "spread", "vigor", "range",
                 "seasons", "soil", "host", "lifetime", "offspring", "class", "onEat", "onUse", "element");
             string id = e.Required("id"), name = e.Required("name"), type = e.Required("type");
             if (id.StartsWith("wild-") || id.Any(char.IsWhiteSpace) || !ids.Add(id) || !names.Add(name))
-                throw e.Error("名前と ID は重複できません。ID に空白や接頭辞 wild- は使えません。");
-            if (!types.Contains(type)) throw e.Error("type は作物、薬草、キノコから指定してください。");
+                throw e.Error(Loc.Text("Runtime.Flora.Load.02"));
+            if (!types.Contains(type)) throw e.Error(Loc.Text("Runtime.Flora.Load.03"));
             if (PlantHabitat.Read(e) is { } habitat) habitats[id] = habitat;
             var biomes = new List<Biome>();
             foreach (string key in e.Required("biomes").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             {
                 if (!BiomeData.TryParse(key, out var b) ||
-                    b == Biome.Ocean || biomes.Contains(b)) throw e.Error($"生育地「{key}」は不正または重複しています。");
+                    b == Biome.Ocean || biomes.Contains(b)) throw e.Error(Loc.T("Runtime.Flora.Load.04", key));
                 biomes.Add(b);
             }
             int touch = e.Attribute("touch") == null ? 0 : e.Number("touch", 0, 40);
             int spores = e.Attribute("spores") == null ? 0 : e.Number("spores", 0, 99);
             var effect = e.Choice<Essence>("effect");
             bool detox = e.Flag("detox");
-            if (spores > 0 && type != "キノコ") throw e.Error("胞子を設定できるのはキノコです。");
-            if (detox && effect != Essence.Poison) throw e.Error("加熱解毒は毒を持つ食材にだけ設定できます。");
+            if (spores > 0 && type != "Mushroom") throw e.Error(Loc.Text("Runtime.Flora.Load.05"));
+            if (detox && effect != Essence.Poison) throw e.Error(Loc.Text("Runtime.Flora.Load.06"));
             var spread = e.Choice<Spread>("spread");
             int range = e.Number("range", 1, spread == Spread.Runner ? 1 : 32);
-            if (spores > 0 && spread != Spread.Spore) throw e.Error("有毒な胞子を放つ種類には Spore を指定してください。");
+            if (spores > 0 && spread != Spread.Spore) throw e.Error(Loc.Text("Runtime.Flora.Load.07"));
             definitions.Add(new(id, name, type, biomes.ToArray(), e.Number("days", 1, 120), e.Number("yield", 1, 10),
                 effect, e.Number("power", 1, 12), touch, spores, detox, true, spread, e.Number("vigor", 1, 10), range)
             {
@@ -79,9 +79,9 @@ internal static partial class Flora
                 Element = (string?)e.Attribute("element") ?? ""
             });
         }
-        foreach (var (id, type) in new[] { ("wheat", "作物"), ("healleaf", "薬草"), ("puffcap", "キノコ") })
+        foreach (var (id, type) in new[] { ("wheat", "Crop"), ("healleaf", "Herb"), ("puffcap", "Mushroom") })
             if (!definitions.Any(p => p.Id == id && p.Type == type && p.Biomes.Contains(Biome.Grass) && p.Touch == 0 && p.Spores == 0 && p.Effect == (id == "healleaf" ? Essence.Heal : Essence.Food)))
-                throw root.Error($"初期の草原で安全に採れる{type}「{id}」が必要です。");
+                throw root.Error(Loc.T("Runtime.Flora.Load.08", type, id));
         founders.Clear();
         founders.AddRange(definitions);
         PlantHabitat.All = habitats;
@@ -171,12 +171,12 @@ internal static partial class Flora
         string method = plant.Spread switch
         {
             Spread.Seed => Loc.T("Text.Flora.Habit.01"),
-            Spread.Runner => plant.Type == "キノコ" ? Loc.T("Text.Flora.Habit.02") : Loc.T("Text.Flora.Habit.03"),
-            Spread.Wind => plant.Type == "キノコ" ? Loc.T("Text.Flora.Habit.04") : Loc.T("Text.Flora.Habit.05"),
+            Spread.Runner => plant.Type == "Mushroom" ? Loc.T("Text.Flora.Habit.02") : Loc.T("Text.Flora.Habit.03"),
+            Spread.Wind => plant.Type == "Mushroom" ? Loc.T("Text.Flora.Habit.04") : Loc.T("Text.Flora.Habit.05"),
             Spread.Spore => Loc.T("Text.Flora.Habit.06"),
             Spread.Animal => Loc.T("Text.Flora.Habit.07"),
             Spread.Water => Loc.T("Text.Flora.Habit.08"),
-            Spread.Burst => plant.Type == "キノコ" ? Loc.T("Text.Flora.Habit.09") : Loc.T("Text.Flora.Habit.10"),
+            Spread.Burst => plant.Type == "Mushroom" ? Loc.T("Text.Flora.Habit.09") : Loc.T("Text.Flora.Habit.10"),
             _ => throw new ArgumentOutOfRangeException()
         };
         return Loc.T("Text.Flora.Habit.11", method, plant.Range, plant.Vigor);
@@ -196,14 +196,14 @@ internal static partial class Flora
         if (plant.OnEat) text += "\n" + Loc.T("ItemPage.Eat") + effect;
         if (plant.Detox) text += Loc.T("Text.Flora.Describe.06");
         else if (plant.Effect == Essence.Poison) text += Loc.T("Text.Flora.Describe.07");
-        if (plant.Reactions.Any(r => r is { Method: Delivery.分泌液, When: Trigger.体内 }))
+        if (plant.Reactions.Any(r => r is { Method: Delivery.Sap, When: Trigger.Internal }))
             text += Loc.T("Text.Flora.Describe.08");
         return text + Exposure.Describe(plant);
     }
 
     public static Item Seed(Game g, Plant plant, bool preview = false)
     {
-        string name = plant.Name + (plant.Type == "キノコ" ? "の種菌" : "の種");
+        string name = plant.Name + (plant.Type == "Mushroom" ? Loc.Text("Runtime.Flora.Seed.01") : Loc.Text("Runtime.Flora.Seed.02"));
         return new()
         {
             Id = preview ? 0 : g.Id(),
@@ -229,18 +229,18 @@ internal static partial class Flora
         var values = new int[Stats.All.Length];
         int satiety = plant.Type switch
         {
-            "作物" => 22,
-            "キノコ" => 13,
+            "Crop" => 22,
+            "Mushroom" => 13,
             _ => 7
         };
         var stat = plant.Effect switch
         {
-            Essence.Heal or Essence.Ward => Stat.耐久,
-            Essence.Mana or Essence.Mutation or Essence.Light => Stat.魔力,
-            Essence.Antidote or Essence.Poison => Stat.知力,
-            Essence.Paralysis or Essence.Shock => Stat.器用,
-            Essence.Sleep or Essence.Frost => Stat.魅力,
-            _ => Stat.筋力
+            Essence.Heal or Essence.Ward => Stat.Endurance,
+            Essence.Mana or Essence.Mutation or Essence.Light => Stat.Magic,
+            Essence.Antidote or Essence.Poison => Stat.Intellect,
+            Essence.Paralysis or Essence.Shock => Stat.Dexterity,
+            Essence.Sleep or Essence.Frost => Stat.Charisma,
+            _ => Stat.Strength
         };
         values[(int)stat] = plant.Power + 3;
         if (plant.Effect == Essence.Food) satiety += plant.Power;
@@ -259,10 +259,10 @@ internal static partial class Flora
             Identified = true,
             MaterialId = "raw",
             Material = MaterialDefinitions.All["raw"].Name,
-            Weight = plant.Type == "作物" ? 200 : 60,
+            Weight = plant.Type == "Crop" ? 200 : 60,
             Price = EffectPrices.Value(plant.Effect, EffectSource.Plant, plant.Power) ?? 2 + plant.Power / 3,
             Power = satiety,
-            Serving = new("野菜", plant.Name, true, false, toxin, values, doses, plant.Detox)
+            Serving = new("Vegetable", plant.Name, true, false, toxin, values, doses, plant.Detox)
         };
     }
 }

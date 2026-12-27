@@ -111,7 +111,7 @@ internal sealed partial class Adventure
             Sim.VitalStatus(P) + "\n" + FailureWarning(P) +
             Loc.T("Rest." + P.Cycle) + (P.Tireless ? "" : "   " + Loc.T("Rest.Gauge", P.RestPercent)) + "\n" +
             Loc.T("UI.Healing.HealthRows.02", P.Poison, Sim.Statuses(P, false)) + PartVitals(P) +
-            Loc.T("UI.Healing.HealthRows.03", Math.Clamp(100 + P.Regen + Society.Bonus(P, "再生") * 10, 0, 500), P.Wounds.Count),
+            Loc.T("UI.Healing.HealthRows.03", Math.Clamp(100 + P.Regen + Society.Bonus(P, "Regeneration") * 10, 0, 500), P.Wounds.Count),
             null, AnatomyRules.Failing(P) ? Coral : Aqua);
         var order = AnatomyRules.Urgent(P).Concat(Enumerable.Range(0, P.Hp.Length)).Distinct();
         foreach (int i in order)

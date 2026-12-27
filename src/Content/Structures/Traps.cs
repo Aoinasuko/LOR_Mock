@@ -49,7 +49,7 @@ internal static class Traps
 {
     public static int Radius => TrapDefinitions.Radius;
 
-    static int Skill(Actor p) => Talents.Level(p, Talent.探知) - 1 + 2 * Stats.Delta(p, Stat.器用);
+    static int Skill(Actor p) => Talents.Level(p, Talent.Detection) - 1 + 2 * Stats.Delta(p, Stat.Dexterity);
 
     public static int Chance(Game g, Trap trap) => Math.Clamp(70 + Skill(g.Player) - 2 * trap.Power - trap.Rule.Disarm, 5, 100);
 
@@ -115,8 +115,8 @@ internal static class Traps
             g.Log(Loc.T("Log.Traps.Search.03", Where(x, y)));
         }
         if (found == 0 && doors.Count == 0) g.Log(Loc.T("Log.Traps.Search.04"));
-        Talents.Train(g, p, Talent.探知);
-        Stats.Gain(g, p, Stat.器用, 2);
+        Talents.Train(g, p, Talent.Detection);
+        Stats.Gain(g, p, Stat.Dexterity, 2);
         return true;
     }
 
@@ -129,8 +129,8 @@ internal static class Traps
         if (target.Box != null) target.Box.Trap = null;
         else g.At(target.X, target.Y, target.Z).Trap = null;
         bool safe = Attempt(g, chance);
-        Talents.Train(g, p, Talent.探知);
-        Stats.Gain(g, p, Stat.器用, 5);
+        Talents.Train(g, p, Talent.Detection);
+        Stats.Gain(g, p, Stat.Dexterity, 5);
         if (safe)
         {
             g.Log(Loc.T("Log.Traps.Disarm.01", trap.Name));
@@ -191,7 +191,7 @@ public static partial class Sim
             {
                 bool stone = rule.Action == TrapDefinitions.Mechanism.Impact;
                 if (stone) ExposeGear(g, a, Hazard.Impact, trap.Power * 3);
-                Harm(g, null, a, slot, trap.Power, trap.Name, "物理", stone ? "Bruise" : "Puncture");
+                Harm(g, null, a, slot, trap.Power, trap.Name, "physical", stone ? "Bruise" : "Puncture");
             }
         }
         TrapDefinitions.Notify(g, a, trap, true);
@@ -262,8 +262,8 @@ internal static partial class Discipline
     // through openings, moves with water and affects each new entrant once.
     internal static void SpillAcid(Game g, Actor victim, int power)
     {
-        var acid = new Formula("trap-acid", "腐食薬", g.Year, 0, "", "",
-            [new(Essence.Damage, power, 100, Delivery.薬液) { Element = "毒", Wound = "Acid" }], "", false, true, 0, 0, 0, Shape.液溜まり, 4);
+        var acid = new Formula("trap-acid", Loc.Text("Runtime.Traps.SpillAcid.01"), g.Year, 0, "", "",
+            [new(Essence.Damage, power, 100, Delivery.Potion) { Element = "poison", Wound = "Acid" }], "", false, true, 0, 0, 0, Shape.Pool, 4);
         var field = new Residue
         {
             X = victim.X,

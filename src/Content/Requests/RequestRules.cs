@@ -54,9 +54,9 @@ internal static class RequestRules
         var root = XmlData.Root("Requests.xml", "Requests");
         root.Only("period", "slots", "distances", "step");
         distances = ((string?)root.Attribute("distances") ?? "500 1000 3000 5000").Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Select(s => int.TryParse(s, out int n) && n is > 0 and <= Game.W ? n : throw root.Error("依頼の探索半径が範囲外です。")).ToArray();
+            .Select(s => int.TryParse(s, out int n) && n is > 0 and <= Game.W ? n : throw root.Error(Loc.Text("Runtime.RequestRules.Load.01"))).ToArray();
         if (distances.Length == 0 || !distances.SequenceEqual(distances.Distinct().Order()))
-            throw root.Error("依頼の探索半径は小さい順に指定してください。");
+            throw root.Error(Loc.Text("Runtime.RequestRules.Load.02"));
         step = root.IntOr("step", 2000, 1, Game.W);
         Period = root.Number("period", 1, 120);
         Slots = root.Number("slots", 1, 50);
@@ -64,7 +64,7 @@ internal static class RequestRules
         BuiltIn.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("子要素を指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.RequestRules.Load.03"));
             if (e.Name == "Type")
             {
                 e.Only("id", "minGold", "maxGold", "goodwill", "bonusOneIn", "chance");
@@ -73,17 +73,17 @@ internal static class RequestRules
                 if (kind is ErrandKind.Assignment or ErrandKind.Fish or ErrandKind.Courier or ErrandKind.Expedition or ErrandKind.Flasia || !BuiltIn.TryAdd(kind, new(min,
                     e.Number("maxGold", min, 100000), e.Number("goodwill", 0, 100),
                     e.Number("bonusOneIn", 0, 10000), e.IntOr("chance", 100, 0, 100))))
-                    throw e.Error($"依頼種別 {kind} が無効または重複しています。");
+                    throw e.Error(Loc.T("Runtime.RequestRules.Load.04", kind));
             }
             else if (e.Name == "Request")
             {
                 var rule = Read(e);
-                if (!All.TryAdd(rule.Id, rule)) throw e.Error($"依頼 {rule.Id} が重複しています。");
+                if (!All.TryAdd(rule.Id, rule)) throw e.Error(Loc.T("Runtime.RequestRules.Load.05", rule.Id));
             }
-            else throw e.Error("Type または Request を指定してください。");
+            else throw e.Error(Loc.Text("Runtime.RequestRules.Load.06"));
         }
         foreach (var k in new[] { ErrandKind.Herb, ErrandKind.Meat, ErrandKind.Bounty, ErrandKind.BossHunt, ErrandKind.Supply })
-            if (!BuiltIn.ContainsKey(k)) throw root.Error($"依頼種別 {k} が必要です。");
+            if (!BuiltIn.ContainsKey(k)) throw root.Error(Loc.T("Runtime.RequestRules.Load.07", k));
     }
 
     internal static Request Read(XElement e)
@@ -99,10 +99,10 @@ internal static class RequestRules
             skill != null && !ModApi.ActionSkills.Contains(skill) || skill == null && e.Attribute("level") != null ||
             reward != null && (!ItemDefinitions.All.TryGetValue(reward, out var prize) || prize.Materials.Length != 1 ||
                 prize.Kind is Kind.Blood or Kind.Wand or Kind.Weapon or Kind.Armor))
-            throw e.Error($"依頼 {id} の品目、技能、達成条件、報酬を確認してください。");
+            throw e.Error(Loc.T("Runtime.RequestRules.Read.01", id));
         var role = e.Optional<Role>("role");
         if (role != null && role is not (Resanagia.Role.Resident or Resanagia.Role.Merchant or Resanagia.Role.Guard))
-            throw e.Error($"依頼人の職業 {role} は指定できません。");
+            throw e.Error(Loc.T("Runtime.RequestRules.Read.02", role));
         return new(id, Tr("goal"), Tr("brief"), item, e.IntOr("count", 1, 1, 99), skill,
             e.IntOr("level", 1, 1, 99), e.IntOr("days", Period, 1, Period), e.Optional<SiteKind>("town"),
             role, e.Optional<Facility>("facility"), e.IntOr("chance", 100, 0, 100),

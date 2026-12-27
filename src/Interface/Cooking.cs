@@ -10,9 +10,9 @@ internal sealed partial class Adventure
         var first = g.Recipes.First(it => it.Id == r.Id);
         string improved = first == r ? "" : Loc.T("UI.Cooking.DishInfo.01", r.Year, r.Place);
         return d.Name + (d.Count > 1 ? $" × {d.Count}" : "") +
-            (d.RequiredLevel > 1 ? "\n" + Loc.T("Extension.NeedSkill", Talent.料理, d.RequiredLevel) : "") +
+            (d.RequiredLevel > 1 ? "\n" + Loc.T("Extension.NeedSkill", Talent.Cooking, d.RequiredLevel) : "") +
             $"\n{Cooking.Ingredients(d)}\n\n" +
-            Loc.T("UI.Cooking.DishInfo.02", Cooking.Bonus(P, r), r.Bonus, Talents.Level(P, Talent.料理) - 1) +
+            Loc.T("UI.Cooking.DishInfo.02", Cooking.Bonus(P, r), r.Bonus, Talents.Level(P, Talent.Cooking) - 1) +
             Loc.T("UI.Cooking.DishInfo.03", first.Year, first.Place, improved);
     }
 
@@ -29,7 +29,7 @@ internal sealed partial class Adventure
     void CookingMenu()
     {
         var heat = Cooking.Heat(g);
-        int level = Talents.Level(P, Talent.料理);
+        int level = Talents.Level(P, Talent.Cooking);
         string hearth = heat == "" ? Loc.T("UI.Cooking.CookingMenu.01") : heat;
         string safety = Loc.T("UI.Cooking.CookingMenu.03");
         List<Row> options =
@@ -51,7 +51,7 @@ internal sealed partial class Adventure
     Row GatherFoodRow(Cooking.Harvest h)
     {
         string action = Loc.T("UI.Cooking.GatherMenu.02");
-        bool unknown = h.Variety is { Type: "木の実" } nut && !PlantKnowledge.KnowsNut(P, nut);
+        bool unknown = h.Variety is { Type: "Nuts" } nut && !PlantKnowledge.KnowsNut(P, nut);
         string risk = !unknown && h.Variety is { Poison: > 0 } ? Loc.T("UI.Cooking.GatherMenu.03", h.Variety.Poison) : "";
         return new Row($"{action}  {h.Name}  {Bearing(h.X, h.Y)}",
             Loc.T("UI.Cooking.GatherMenu.04", h.Name, Bearing(h.X, h.Y)) + (unknown ? "\n" + Loc.T("Flora.UnknownEffect") : risk) + "\n" + Loc.T("Faith.Chance", Faiths.GatheringChance(P)),
@@ -121,7 +121,7 @@ internal sealed partial class Adventure
                 else if (first == null) PickFood(false, recipe, item);
                 else PickFood(false, recipe, first, item);
             }
-            string label = (seasoning ? "" : Cooking.Food(item)!.Type + "  ") + item.Label + quantity;
+            string label = (seasoning ? "" : Loc.Label(Cooking.Food(item)!.Type) + "  ") + item.Label + quantity;
             var meal = roast ? Cooking.Preview(g, [item], null, null) :
                 seasoning && recipe != null ? Cooking.Preview(g, [first!, second!], item, recipe) : null;
             string details = meal == null ? chosen + ItemText(item) : Loc.T("UI.Cooking.PickFood.05") + meal.Label + "\n" + meal.Recipe + "\n\n" + Nutrition.Describe(meal);
@@ -132,8 +132,8 @@ internal sealed partial class Adventure
             return new Row(label, details, Pick, danger ? Coral : Paper, SortItem: item, SortCount: stack.Count);
         }).ToList();
         if (options.Count == 0)
-            options.Add(new(need + Loc.T("UI.Cooking.PickFood.08"), chosen + (d == null ? "" : Cooking.Ingredients(d) + "\n\n") +
+            options.Add(new(Loc.Label(need) + Loc.T("UI.Cooking.PickFood.08"), chosen + (d == null ? "" : Cooking.Ingredients(d) + "\n\n") +
                 Loc.T("UI.Cooking.PickFood.09"), Back, Dim));
-        Open(Loc.T("UI.Cooking.PickFood.10", title, need), options, Back);
+        Open(Loc.T("UI.Cooking.PickFood.10", title, Loc.Label(need)), options, Back);
     }
 }

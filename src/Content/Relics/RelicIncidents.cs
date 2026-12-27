@@ -27,28 +27,28 @@ public static partial class Society
         {
             row.Only("id", "chance", "stageBonus");
             var cause = row.Choice<Incident>("id");
-            if (row.Name != "Event" || rules.ContainsKey(cause)) throw row.Error("事件の定義が不正か重複しています。");
+            if (row.Name != "Event" || rules.ContainsKey(cause)) throw row.Error(Loc.Text("Runtime.RelicIncidents.LoadIncidents.01"));
             bool research = cause is Incident.ArmorResearch or Incident.PotionResearch;
             int bonus = row.IntOr("stageBonus", 0, 0, 100);
-            if (bonus != 0 && !research) throw row.Error("stageBonus は研究のみに指定できます。");
+            if (bonus != 0 && !research) throw row.Error(Loc.Text("Runtime.RelicIncidents.LoadIncidents.02"));
             List<string> texts = [];
             foreach (var origin in row.Elements())
             {
                 origin.Only("id", "origin");
                 string id = origin.Required("id");
-                if (origin.Name != "Origin" || origin.HasElements || !ids.Add(id)) throw origin.Error("来歴の定義が不正か重複しています。");
+                if (origin.Name != "Origin" || origin.HasElements || !ids.Add(id)) throw origin.Error(Loc.Text("Runtime.RelicIncidents.LoadIncidents.03"));
                 string text = Loc.Xml("RelicIncidents", id, "origin", origin.Required("origin"));
                 string rest = text.Replace("{name}", "").Replace("{nation}", "").Replace("{town}", "");
                 if (research) rest = rest.Replace("{product}", "").Replace("{stage}", "");
                 if (cause == Incident.War) rest = rest.Replace("{enemy}", "");
-                if (rest.IndexOfAny(['{', '}']) >= 0) throw origin.Error("来歴に使えない置換語があります。");
+                if (rest.IndexOfAny(['{', '}']) >= 0) throw origin.Error(Loc.Text("Runtime.RelicIncidents.LoadIncidents.04"));
                 texts.Add(text);
             }
-            if (texts.Count == 0) throw row.Error("来歴を一つ以上登録してください。");
+            if (texts.Count == 0) throw row.Error(Loc.Text("Runtime.RelicIncidents.LoadIncidents.05"));
             rules.Add(cause, new(row.Number("chance", 0, 100), bonus, texts.ToArray()));
         }
         foreach (var cause in Enum.GetValues<Incident>())
-            if (!rules.ContainsKey(cause)) throw root.Error($"{cause} の定義がありません。");
+            if (!rules.ContainsKey(cause)) throw root.Error(Loc.T("Runtime.RelicIncidents.LoadIncidents.06", cause));
         incidents = rules;
     }
 
@@ -103,9 +103,9 @@ public static partial class Society
 
     static Wonders.Blessing? ResearchBlessing(Item product) => product.Effect switch
     {
-        "治癒" => Wonders.Blessing.Heal,
-        "魔力" => Wonders.Blessing.Mana,
-        "解毒" => Wonders.Blessing.Antidote,
+        "heal" => Wonders.Blessing.Heal,
+        "mana" => Wonders.Blessing.Mana,
+        "antidote" => Wonders.Blessing.Antidote,
         _ => product.Formula?.Effects.FirstOrDefault()?.Effect switch
         {
             Essence.Food => Wonders.Blessing.Meal,

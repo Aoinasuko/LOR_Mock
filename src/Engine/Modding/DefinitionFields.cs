@@ -35,7 +35,7 @@ internal static class DefinitionFields
 
     internal static void Set(XElement row, string key, string value, XElement source)
     {
-        if (row.Attribute(key) != null) throw source.Error($"項目 {key} が重複しています。");
+        if (row.Attribute(key) != null) throw source.Error(Loc.T("Runtime.DefinitionFields.Set.01", key));
         var attr = new XAttribute(key, value);
         DefinitionCatalog.CopyOrigin(source, attr);
         row.Add(attr);
@@ -53,7 +53,7 @@ internal static class DefinitionFields
             if (omit.Contains(name) || DefinitionReferences.Skip(def,name)) continue;
             if (name == "Map" && tag == "Floor")
             {
-                if (field.HasElements) throw field.Error("地形図に子要素は指定できません。");
+                if (field.HasElements) throw field.Error(Loc.Text("Runtime.DefinitionFields.Row.01"));
                 row.Add(new XText(field.Value));
             }
             else if (def.Name == "TraitDef" && name is "StatusFix" or "ElementDefFix")

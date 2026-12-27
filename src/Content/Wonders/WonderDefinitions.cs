@@ -45,23 +45,23 @@ internal static partial class Wonders
         root.Only();
         foreach (var node in root.Elements())
             if (node.Name.ToString() is not ("Blessings" or "Flask" or "Satchel" or "Parchment" or "Journal"))
-                throw node.Error("不明な唯一品の系列です。");
+                throw node.Error(Loc.Text("Runtime.WonderDefinitions.Load.01"));
 
         XElement Section(string tag)
         {
-            if (root.Elements(tag).Count() != 1) throw root.Error($"{tag} を一度だけ定義してください。");
+            if (root.Elements(tag).Count() != 1) throw root.Error(Loc.T("Runtime.WonderDefinitions.Load.02", tag));
             return root.Element(tag)!;
         }
         static ItemDef Basis(XElement e, params Kind[] kinds)
         {
             string id = e.Required("base");
             if (!ItemDefinitions.All.TryGetValue(id, out var d) || !kinds.Contains(d.Kind))
-                throw e.Error($"使用できない品物「{id}」です。");
+                throw e.Error(Loc.T("Runtime.WonderDefinitions.Load.03", id));
             return d;
         }
         static void Row(XElement e, string tag, params string[] keys)
         {
-            if (e.Name != tag || e.HasElements) throw e.Error($"{tag} を定義してください。");
+            if (e.Name != tag || e.HasElements) throw e.Error(Loc.T("Runtime.WonderDefinitions.Load.04", tag));
             e.Only(keys);
         }
         Dictionary<string, Rule> result = [];
@@ -69,7 +69,7 @@ internal static partial class Wonders
         void Add(XElement node, Rule rule)
         {
             if (!result.TryAdd(rule.Id, rule) || !titles.Add(rule.Title))
-                throw node.Error($"唯一品「{rule.Title}」の条件か名前が重複しています。");
+                throw node.Error(Loc.T("Runtime.WonderDefinitions.Load.05", rule.Title));
         }
 
         var blessings = Section("Blessings");
@@ -90,10 +90,10 @@ internal static partial class Wonders
         {
             Row(e, "Strike", "element", "name");
             string element = e.Required("element"), name = e.Required("name");
-            if (element is not ("火炎" or "冷気" or "電撃" or "毒" or "精神" or "神聖" or "混沌" or "物理" or "魔法"))
-                throw e.Error($"未定義の属性「{element}」です。");
+            if (element is not ("fire" or "cold" or "lightning" or "poison" or "mental" or "holy" or "chaos" or "physical" or "magic"))
+                throw e.Error(Loc.T("Runtime.WonderDefinitions.Load.06", element));
             foreach (var (gift, boon) in boons)
-                Add(e, new($"Flask/{boon.Effect}/{element}", $"{name}と{gift}の尽きぬ霊薬", bottle, boon, element));
+                Add(e, new($"Flask/{boon.Effect}/{element}", Loc.T("Runtime.WonderDefinitions.Load.07", name, gift), bottle, boon, element));
         }
 
         var satchel = Section("Satchel");
@@ -107,9 +107,9 @@ internal static partial class Wonders
         {
             Row(e, "Cargo", "kind", "name");
             Kind kind = e.Choice<Kind>("kind");
-            if (kind is Kind.Blood or Kind.Container) throw e.Error("収納可能な種類を指定してください。");
+            if (kind is Kind.Blood or Kind.Container) throw e.Error(Loc.Text("Runtime.WonderDefinitions.Load.08"));
             foreach (var (gift, boon) in boons)
-                Add(e, new($"Satchel/{boon.Effect}/{kind}", $"{gift}を宿す{e.Required("name")}の鞄", bag, boon, Favored: kind));
+                Add(e, new($"Satchel/{boon.Effect}/{kind}", Loc.T("Runtime.WonderDefinitions.Load.09", gift, e.Required("name")), bag, boon, Favored: kind));
         }
 
         var scroll = Section("Parchment");
@@ -134,13 +134,13 @@ internal static partial class Wonders
         }
         foreach (var (e, product) in products)
             foreach (var (when, title) in windows)
-                Add(e, new($"Parchment/{when}/{product.Id}", $"{title}の巻物・{product.Name}", parchment,
+                Add(e, new($"Parchment/{when}/{product.Id}", Loc.T("Runtime.WonderDefinitions.Load.10", title, product.Name), parchment,
                     Product: product, When: when));
         var journal = Section("Journal");
         Row(journal, "Journal", "base", "name");
         Add(journal, new("Journal/Endless", journal.Required("name"), Basis(journal, Kind.Journal)));
         foreach (var kind in new[] { Kind.Scroll, Kind.Container, Kind.Potion })
-            if (!result.Values.Any(d => d.Basis.Kind == kind)) throw root.Error($"{kind} の効能がありません。");
+            if (!result.Values.Any(d => d.Basis.Kind == kind)) throw root.Error(Loc.T("Runtime.WonderDefinitions.Load.11", kind));
         LoadTools(result);
         All = result;
     }

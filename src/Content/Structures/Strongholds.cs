@@ -26,23 +26,23 @@ internal static class Strongholds
         minCaves = root.Number("minCaves", 0, StructureCatalog.AspectCount);
         maxCaves = root.Number("maxCaves", minCaves, StructureCatalog.AspectCount);
         if (maxCaves * StructureCatalog.PackForms.Length > 400)
-            throw root.Error("群れの洞窟は合計 400 か所までです。", "maxCaves");
+            throw root.Error(Loc.Text("Runtime.Strongholds.Load.01"), "maxCaves");
         minRuins = root.Number("minRuins", 0, 1000);
         maxRuins = root.Number("maxRuins", minRuins, 1000);
         clans.Clear();
         packs.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.HasElements || e.Name.LocalName is not ("Clan" or "Pack")) throw e.Error("Clan または Pack を指定してください。");
+            if (e.HasElements || e.Name.LocalName is not ("Clan" or "Pack")) throw e.Error(Loc.Text("Runtime.Strongholds.Load.02"));
             if (e.Name != "Clan") continue;
             e.Only("id", "glyph", "name");
             char symbol = e.Glyph();
             string id = e.Required("id");
             // Never draw a boss, a unique character, or a type managed by a MOD spawn rule.
             var members = CreatureDefinitions.Monsters.Where(m => m.Glyph == symbol && !m.FlasiaOnly && !SpawnRules.Managed.Contains(m)).ToArray();
-            if (members.Length == 0) throw e.Error($"「{symbol}」の群れに使える通常敵がいません。", "glyph");
+            if (members.Length == 0) throw e.Error(Loc.T("Runtime.Strongholds.Load.03", symbol), "glyph");
             if (clans.Values.Any(c => c.Glyph == symbol) || !clans.TryAdd(id, new(id, e.Required("name"), symbol, members)))
-                throw e.Error("Clan の ID または記号が重複しています。");
+                throw e.Error(Loc.Text("Runtime.Strongholds.Load.04"));
         }
         foreach (var e in root.Elements("Pack"))
         {
@@ -51,13 +51,13 @@ internal static class Strongholds
             var kind = e.Choice<Habitat>("kind");
             string[] ids = e.Required("clans").Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (ids.Length == 0 || ids.Distinct().Count() != ids.Length || ids.Any(key => !clans.ContainsKey(key)))
-                throw e.Error("clans に重複しない Clan の ID が必要です。", "clans");
+                throw e.Error(Loc.Text("Runtime.Strongholds.Load.05"), "clans");
             int min = e.Number("min", 2, 12);
             if (!packs.TryAdd(id, new(id, e.Required("name"), kind, ids.Select(key => clans[key]).ToArray(),
-                min, e.Number("max", min, 12), e.Required("story")))) throw e.Error("Pack の ID が重複しています。", "id");
+                min, e.Number("max", min, 12), e.Required("story")))) throw e.Error(Loc.Text("Runtime.Strongholds.Load.06"), "id");
         }
         if (!StructureCatalog.PackForms.ToHashSet().SetEquals(packs.Values.Where(p => p.Kind == Habitat.Cave).Select(p => p.Id)))
-            throw root.Error("StructureDef の Pack と洞窟の PackDef の ID が一致しません。");
+            throw root.Error(Loc.Text("Runtime.Strongholds.Load.07"));
     }
 
     // Roll once per design. Shuffle the expanded list so each design has a
@@ -82,7 +82,7 @@ internal static class Strongholds
         var ruins = g.Sites.Where(s => s.Kind == SiteKind.Ruin).ToArray();
         var designs = Ruins(g);
         rng.Shuffle(ruins);
-        if (ruins.Length < designs.Length) throw new InvalidDataException("群れが住める廃墟が足りません。");
+        if (ruins.Length < designs.Length) throw new InvalidDataException(Loc.Text("Runtime.Strongholds.Settle.01"));
         for (int i = 0; i < designs.Length; ++i)
             ruins[i].StrongholdId = designs[i];
 

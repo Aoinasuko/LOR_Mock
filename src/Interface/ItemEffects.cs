@@ -20,13 +20,13 @@ internal sealed partial class Adventure
             string rate = (100.0 * m.Weight / total).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
             string line = unarmed == null ? Loc.T("Battle.Method", label, m.Percent, rate) :
                 Loc.T("Battle.NaturalPower", label, Loc.T("Battle.Part." + m.Part), m.PhysicalBase(unarmed), m.Percent, rate);
-            if (m.Element != "物理") line += "  " + Loc.Xml("Elements", m.Element, "name", m.Element);
+            if (m.Element != "physical") line += "  " + Loc.Xml("Elements", m.Element, "name", m.Element);
             if (m.OnHit is { } follow) line += "\n" + HitSpells.Describe(Essence.Damage, follow);
             if (m.Effect == "") return line;
             string effect = m.Effect switch
             {
-                "出血" => Loc.T("Battle.BleedName"),
-                "震盪" => Loc.T("Battle.ConcussName"),
+                "Bleed" => Loc.T("Battle.BleedName"),
+                "Concussion" => Loc.T("Battle.ConcussName"),
                 _ => Loc.Label(SharedEffects.SkillName(m.Effect))
             };
             string proc = Loc.T("Battle.Proc", effect, m.Chance);
@@ -64,7 +64,7 @@ internal sealed partial class Adventure
                     lines.Add(ReactionText(new(d.Effect, d.Power, 100) { Seed = d.Seed }));
             if (portion.Raw && food.PlantId.Length > 0 && g.Plants.Find(p => p.Id == food.PlantId) is { } plant)
                 foreach (var d in plant.Reactions)
-                    if (d is { Method: Delivery.分泌液, When: Trigger.体内 })
+                    if (d is { Method: Delivery.Sap, When: Trigger.Internal })
                         lines.Add(ReactionText(d));
         }
         return string.Join("\n", lines);
@@ -84,7 +84,7 @@ internal sealed partial class Adventure
             yield return ("Strike", text);
         }
         foreach (var sense in item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
-            yield return ("Equipped", Loc.T("Gear.Detection", Loc.T(sense.Key == "赤外線" ? "Gear.Infrared" : "Gear.Telepathy"),
+            yield return ("Equipped", Loc.T("Gear.Detection", Loc.T(sense.Key == "Infrared" ? "Gear.Infrared" : "Gear.Telepathy"),
                 Math.Min(20, sense.Sum(f => f.Value))));
         yield return ("Local", string.Join("\n", ResistanceLines(item, whole: false)));
     }
@@ -130,13 +130,14 @@ internal sealed partial class Adventure
         }
 
         if (i.MaxReads > 0) yield return ("Read", ReadingNotes(i));
-        if (i.Kind is Kind.Book or Kind.Scroll or Kind.Wand && i.WonderId.Length == 0 && i.Effect != "白紙")
+        if (i.Kind is Kind.Book or Kind.Scroll or Kind.Wand && i.WonderId.Length == 0 && i.Effect != "Blank")
         {
             if (i.Formula is { Spell: true, Effects.Length: > 0 } f)
             {
                 string hint = i.Kind == Kind.Wand && MaterialDefinitions.All.ContainsKey(i.CatalystId)
-                    ? Wands.MountNotes(i, f).Trim() : Arcana.AimHint(f);
-                yield return ("Use", f.Name + "\n" + Discipline.DeliveryNotes(f, i.Kind is Kind.Scroll or Kind.Wand) + "\n" + hint);
+                    ? Wands.MountNotes(i, f).Trim() : i.Kind == Kind.Scroll && f.Effects.Any(d => d.Effect == Essence.Identify)
+                        ? ArcText("IdentifyTarget") : Arcana.AimHint(f);
+                yield return ("Use", Loc.Label(f.Name) + "\n" + Discipline.DeliveryNotes(f, i.Kind is Kind.Scroll or Kind.Wand) + "\n" + hint);
                 yield return ("", FormulaEffects(f, EffectRisk.Bonus(P, f, i)));
                 yield break;
             }
@@ -147,7 +148,7 @@ internal sealed partial class Adventure
             }
             if (i.Kind == Kind.Book)
             {
-                yield return ("Use", SpellSummary(i.Effect, i.Power, book: true));
+                yield return ("Use", SpellSummary(i.Effect, i.Power));
                 yield break;
             }
         }

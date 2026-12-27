@@ -15,8 +15,8 @@ internal sealed partial class Adventure
         if (item.Kind == Kind.Arrow) return (item.Power, 0);
         if (item.Kind is not (Kind.Weapon or Kind.Armor) || item.Durability <= 0) return (0, 0);
         int Bonus(string name) => item.Affixes.Where(a => a.Kind == AffixKind.Bonus && a.Target == name).Sum(a => a.Value);
-        int attack = Bonus("攻撃") + Stats.CombatContribution(P, item, Stat.筋力);
-        int defense = Bonus("防御") + Stats.CombatContribution(P, item, Stat.耐久);
+        int attack = Bonus("Attack") + Stats.CombatContribution(P, item, Stat.Strength);
+        int defense = Bonus("Defense") + Stats.CombatContribution(P, item, Stat.Endurance);
         if (item.Kind == Kind.Weapon) attack += Society.WeaponPower(P, item);
         else defense += Society.EquipmentPower(item);
         return (attack, defense);
@@ -48,9 +48,9 @@ internal sealed partial class Adventure
         };
     }
 
-    static string ItemAttribute(Stat stat) => stat == Stat.知力 ? Loc.T("ItemPage.Intellect") : Stats.Label(stat);
+    static string ItemAttribute(Stat stat) => stat == Stat.Intellect ? Loc.T("ItemPage.Intellect") : Stats.Label(stat);
 
-    static string ResistanceLabel(string element) => Loc.T("ItemPage.Resistance", element == "冷気" ?
+    static string ResistanceLabel(string element) => Loc.T("ItemPage.Resistance", element == "cold" ?
         Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element));
 
     static IEnumerable<string> ResistanceLines(Item item, bool whole)
@@ -151,7 +151,7 @@ internal sealed partial class Adventure
         bool dated = i.Year > 0 || i.Rarity == Rarity.Unique || i.Kind == Kind.Manual;
         string unknown = Loc.T("ItemPage.Missing");
         string where = i.WorkshopName;
-        var source = i.Identified && i.Effect is not ("白紙" or "毒液" or "水") && i.Formula is { Year: > 0 } f ? f : null;
+        var source = i.Identified && i.Effect is not ("Blank" or "venom" or "water") && i.Formula is { Year: > 0 } f ? f : null;
         bool formulaOrigin = source != null && where.Length == 0 && i.Rarity != Rarity.Unique &&
             i.Kind is Kind.Potion or Kind.Scroll or Kind.Book;
         int year = formulaOrigin ? source!.Year : i.Year;
@@ -162,7 +162,7 @@ internal sealed partial class Adventure
         };
         if (i.Identified)
         {
-            bool intact = i.Effect is not ("白紙" or "毒液" or "水") && !PlantKnowledge.Hidden(i);
+            bool intact = i.Effect is not ("Blank" or "venom" or "water") && !PlantKnowledge.Hidden(i);
             if (i.Kind != Kind.Manual)
                 lines.Add(Loc.T("ItemPage.Recipe", intact && i.Recipe.Length > 0 ? i.Recipe : unknown));
             if (!formulaOrigin && source != null)

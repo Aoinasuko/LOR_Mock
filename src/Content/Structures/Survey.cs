@@ -15,7 +15,7 @@ public static partial class WorldGen
         {
             var seat = g.Pick(g.Sites.Where(s => s.IsTown).ToList());
             if (FindSpace(g, true, seat) is not (int x, int y))
-                throw new InvalidDataException("開拓村を置ける土地が足りません。");
+                throw new InvalidDataException(Loc.Text("Runtime.Survey.FrontierHistory.01"));
             var village = Settle(g, x, y, SiteKind.Village, Owner(g, seat));
             frontier.Add((village, g.Year + g.Roll(12, 64)));
         }
@@ -57,7 +57,7 @@ public static partial class WorldGen
         // Expeditions can discover remote sites away from settled valleys.
         var near = ordinal % 4 == 0 ? null : seat;
         if (variants.Count == 0 || FindSpace(g, false, near, design: design) is not (int x, int y))
-            throw new InvalidDataException($"建設できる場所または種類が不足しています。「{design.Id}」");
+            throw new InvalidDataException(Loc.T("Runtime.Survey.Survey.01", design.Id));
         string origin = Loc.T(design.Mountainside == MountainDen.None ? "Survey." + design.Layout :
             "Mountain." + design.Mountainside, seat.Name);
         BuildLandmark(g, seat, Project.Survey, g.Pick(variants), x, y, origin, false);

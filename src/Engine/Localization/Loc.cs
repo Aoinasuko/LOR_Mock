@@ -16,16 +16,11 @@ public static class Loc
     internal static IReadOnlyDictionary<string, string> Keys => texts;
     public static string DisplayName(string id) => languages.GetValueOrDefault(id ?? "") ?? id ?? Language;
     internal static string[] Languages => languages.Keys.OrderBy(id => id, StringComparer.Ordinal).ToArray();
-    internal static string Next(string current)
-    {
-        var options = languages.Keys.Order(StringComparer.Ordinal).ToArray();
-        return options[(Array.IndexOf(options, current) + 1) % options.Length];
-    }
 
     internal static void Load(string language)
     {
         languages.Clear();
-        languages.Add("Japanese", "日本語");
+        languages.Add("Japanese", Loc.Text("Runtime.Loc.Load.01"));
         foreach (var pack in ContentPacks.Ordered)
         {
             string root = Path.Combine(pack.Directory, "Language");
@@ -37,7 +32,7 @@ public static class Loc
                 if (File.Exists(info))
                 {
                     var header = XmlData.ReadFile(info);
-                    if (header.Name != "Language") throw header.Error("Language が必要です。");
+                    if (header.Name != "Language") throw header.Error(Loc.Text("Runtime.Loc.Load.02"));
                     languages[id] = header.Required("name");
                 }
                 else languages.TryAdd(id, id);
@@ -67,6 +62,23 @@ public static class Loc
                 ReadKeys(Path.Combine(root, "Keys"));
                 ReadLabels(Path.Combine(root, "XML"), bindings);
             }
+        foreach (var (key, value) in texts)
+            if (key.StartsWith("Data.", StringComparison.Ordinal)) words[key[5..]] = value;
+        // Keep simulation keys stable even when labels are translated or edited.
+        foreach (var (table, row, def) in XmlDefinitions.LabelSources())
+        {
+            if (def.Name.LocalName is not ("FormulaDef" or "AbilityDef" or "SkillDef" or "ElementDef" or "ElementAttackDef")
+                || def.Element("Label") is not { } label) continue;
+            string id = DefinitionCatalog.Value(def, "ID");
+            string key = def.Name.LocalName switch
+            {
+                "FormulaDef" => DefinitionReferences.Formula(def),
+                "SkillDef" => DefinitionReferences.Resolve(def, "SkillDef", id),
+                _ => id
+            };
+            words[key] = Xml(def.Name.LocalName, id, "name", Xml(table, key, "name", label.Value));
+            if (table == "Elements") labels[(table, key, "name")] = words[key];
+        }
         // Resolve exact labels at the display boundary only. Use the qualified
         // API for ambiguous labels. Never search-and-replace parts of a sentence.
         if (labels.Count > 0)
@@ -75,6 +87,20 @@ public static class Loc
             void Record(string original, string value)
             {
                 if (!words.TryAdd(original, value) && words[original] != value) ambiguous.Add(original);
+            }
+            // A slot can have different names on different bodies.
+            foreach (var body in DefinitionCatalog.Rows("BodyDef"))
+            foreach (var part in body.Element("Parts")?.Elements("li") ?? [])
+            {
+                string key = $"Body.{body.Element("ID")?.Value}.{part.Element("Slot")?.Value}";
+                if (part.Element("Label") is { } label && labels.TryGetValue(("Bodies", key, "name"), out var translated))
+                    Record(label.Value, translated);
+            }
+            foreach (var limb in DefinitionCatalog.Rows("BeastLimbDef"))
+            {
+                string key = $"BeastLimb.{limb.Element("ID")?.Value}";
+                if (limb.Element("Label") is { } label && labels.TryGetValue(("Bodies", key, "name"), out var translated))
+                    Record(label.Value, translated);
             }
             foreach (var table in labels.Keys.Select(k => k.Table).Distinct())
             {
@@ -102,7 +128,7 @@ public static class Loc
         foreach (var file in Directory.EnumerateFiles(directory, "*.xml", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
         {
             var root = XmlData.ReadFile(file);
-            if (root.Name != "Language") throw root.Error("ルートは Language です。");
+            if (root.Name != "Language") throw root.Error(Loc.Text("Runtime.Loc.Rows.01"));
             foreach (var row in root.Elements()) yield return (Path.GetFileNameWithoutExtension(file), row);
         }
     }
@@ -112,17 +138,17 @@ public static class Loc
         HashSet<string> seen = [];
         foreach (var (_, row) in Rows(directory))
         {
-            if (row.Name != "Text" || row.HasElements) throw row.Error("Text を指定してください。");
+            if (row.Name != "Text" || row.HasElements) throw row.Error(Loc.Text("Runtime.Loc.ReadKeys.01"));
             string key = row.Required("key");
-            if (string.IsNullOrWhiteSpace(row.Value)) throw row.Error($"翻訳キー {key} が空です。");
-            if (!seen.Add(key)) throw row.Error($"翻訳キー {key} が重複しています。");
+            if (string.IsNullOrWhiteSpace(row.Value)) throw row.Error(Loc.T("Runtime.Loc.ReadKeys.02", key));
+            if (!seen.Add(key)) throw row.Error(Loc.T("Runtime.Loc.ReadKeys.03", key));
             try
             {
                 var format = CompositeFormat.Parse(row.Value);
                 if (texts.TryGetValue(key, out var fallback) && CompositeFormat.Parse(fallback).MinimumArgumentCount != format.MinimumArgumentCount)
-                    throw row.Error($"翻訳キー {key} の引数の数が日本語と一致しません。");
+                    throw row.Error(Loc.T("Runtime.Loc.ReadKeys.04", key));
             }
-            catch (FormatException ex) { throw row.Error($"翻訳キー {key} の書式が不正です。{ex.Message}"); }
+            catch (FormatException ex) { throw row.Error(Loc.T("Runtime.Loc.ReadKeys.05", key, ex.Message)); }
             texts[key] = row.Value;
         }
     }
@@ -133,14 +159,14 @@ public static class Loc
         foreach (var (table, row) in Rows(directory))
         {
             if (row.Name != "Def" || row.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value)))
-                throw row.Error("Def を指定してください。");
+                throw row.Error(Loc.Text("Runtime.Loc.ReadLabels.01"));
             string id = row.Required("id");
             foreach (var attr in row.Attributes().Where(a => a.Name != "id"))
             {
                 var tuple = (table, id, attr.Name.LocalName);
                 if (attr.Name.LocalName is "names" or "prefixes" or "endings")
-                    throw row.Error($"{attr.Name} は子要素の li に候補を指定してください。");
-                if (attr.Name == "glyph" || !seen.Add(tuple)) throw row.Error($"翻訳できない属性、または重複した定義 {tuple} です。");
+                    throw row.Error(Loc.T("Runtime.Loc.ReadLabels.02", attr.Name));
+                if (attr.Name == "glyph" || !seen.Add(tuple)) throw row.Error(Loc.T("Runtime.Loc.ReadLabels.03", tuple));
                 labels[tuple] = attr.Value;
                 if (bindings.TryGetValue((table,id), out var binding))
                     labels[(binding.Table,binding.Key,attr.Name.LocalName)] = attr.Value;
@@ -150,7 +176,7 @@ public static class Loc
                 var name = field.Name.LocalName;
                 string key = char.ToLowerInvariant(name[0]) + name[1..];
                 if (key is "glyph" or "id" || !seen.Add((table, id, key)))
-                    throw field.Error($"翻訳できない項目、または重複した定義 {table} / {id} / {name} です。");
+                    throw field.Error(Loc.T("Runtime.Loc.ReadLabels.04", table, id, name));
                 var values = LanguageList.Values(field);
                 labelLists[(table, id, key)] = values;
                 if (bindings.TryGetValue((table, id), out var binding))
@@ -159,12 +185,26 @@ public static class Loc
         }
     }
 
+    // Startup and XML errors may occur before the language packs are loaded.
+    static readonly Lazy<Dictionary<string, string>> defaults = new(() =>
+    {
+        using var stream = typeof(Loc).Assembly.GetManifestResourceStream("Resanagia.RuntimeText.xml")!;
+        return XElement.Load(stream).Elements("Text").ToDictionary(t => (string)t.Attribute("key")!, t => t.Value);
+    });
+
+    internal static string Text(string key) => texts.GetValueOrDefault(key)
+        ?? (key.StartsWith("Runtime.", StringComparison.Ordinal) ? defaults.Value.GetValueOrDefault(key) : null)
+        ?? "[" + key + "]";
+
     public static string T(string key, params object?[] args)
     {
-        if (!texts.TryGetValue(key, out var format)) return "[" + key + "]";
+        string format = Text(key);
         if (args.Length == 0 && !format.Contains('{') && !format.Contains('}')) return format;
         // A name typed by the player can coincide with an XML label. Only translate
         // labels at explicitly marked call sites, never arbitrary arguments.
+        for (int i = 0; i < args.Length; i++)
+            if (args[i] is Shape or Delivery or Trigger or Stat or Talent or DecorKind or Intellect or SexRule)
+                args[i] = Label(args[i]!.ToString()!);
         try { return string.Format(CultureInfo.CurrentCulture, format, args); }
         catch (FormatException) { return "[" + key + "]"; }
     }

@@ -36,7 +36,7 @@ internal static class TradeRules
             string? item = e.IfPresent("item");
             if (e.Name != "Demand" || e.HasElements || Rules.Any(r => r.Id == id) ||
                 item != null && !ItemDefinitions.All.ContainsKey(item))
-                throw e.Error($"需要 {id} の品目又は ID を確認してください。");
+                throw e.Error(Loc.T("Runtime.TradeRules.Load.01", id));
             Rules.Add(new(id, e.Optional<Kind>("kind"), item, e.Optional<SiteKind>("town"), e.IfPresent("polity"),
                 e.Optional<Facility>("shop"), e.IntOr("priority", 0, -10000, 10000), ModHooks.Bind<Demand_Behavior>(e)));
         }

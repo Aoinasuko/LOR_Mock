@@ -95,7 +95,7 @@ public static class StructureCatalog
     {
         bool fragment = commands == null;
         if (e.HasElements || !string.IsNullOrWhiteSpace(e.Value) || !fragment && e.Name != "Floor")
-            throw e.Error("生成命令は code 属性で指定してください。");
+            throw e.Error(Loc.Text("Runtime.StructureCatalog.Compile.01"));
         if (!fragment) e.Only("code");
         var list = new List<Carving>();
         foreach (string command in e.Required("code").Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
@@ -111,14 +111,14 @@ public static class StructureCatalog
                 else if (int.TryParse(args[3], out int w) && w is >= 1 and <= 5 &&
                     int.TryParse(args[4], out int h) && h is >= 1 and <= 4)
                     list.Add(new("Room", x, y, w, h));
-                else throw e.Error($"部屋の半径が範囲外です。「{command}」");
+                else throw e.Error(Loc.T("Runtime.StructureCatalog.Compile.02", command));
             }
             else if (list.Count > 0 && commands != null && commands.TryGetValue(args[0], out var custom))
                 custom.Expand(e, args, list);
-            else throw e.Error($"生成命令や引数が不正です。「{command}」");
-            if (list.Count > 64) throw e.Error("展開後の命令は 64 個までです。");
+            else throw e.Error(Loc.T("Runtime.StructureCatalog.Compile.03", command));
+            if (list.Count > 64) throw e.Error(Loc.Text("Runtime.StructureCatalog.Compile.04"));
         }
-        if (list.Count == 0) throw e.Error("階の生成命令が必要です。");
+        if (list.Count == 0) throw e.Error(Loc.Text("Runtime.StructureCatalog.Compile.05"));
         return list.ToArray();
     }
 
@@ -129,7 +129,7 @@ public static class StructureCatalog
         var result = new HashSet<Biome>();
         foreach (string name in names.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             if (!BiomeData.TryParse(name, out var key) || key == Biome.Ocean || !result.Add(key))
-                throw e.Error($"設置できない地帯か重複です。「{name}」");
+                throw e.Error(Loc.T("Runtime.StructureCatalog.Habitats.01", name));
         return result;
     }
     static int Level(XElement e, string attr, int fallback) => e.Attribute(attr) == null ? fallback : e.Number(attr, 1, 200);
@@ -147,12 +147,12 @@ public static class StructureCatalog
         string Label(string field) => Loc.Xml("Structures", id, field, e.Required(field));
         string name = Label("name");
         if (settlements.Any(s => s.Id == id || s.Name == name))
-            throw e.Error("固定都市の ID または名称が重複しています。");
+            throw e.Error(Loc.Text("Runtime.StructureCatalog.Settlement.01"));
         if (!BiomeData.TryParse(e.Required("biome"), out var biome) || biome == Biome.Ocean)
-            throw e.Error("固定都市を置ける地帯を指定してください。", "biome");
+            throw e.Error(Loc.Text("Runtime.StructureCatalog.Settlement.02"), "biome");
         string? residents = (string?)e.Attribute("residents");
         if (residents is not (null or "fairy"))
-            throw e.Error("residents は fairy または省略です。", "residents");
+            throw e.Error(Loc.Text("Runtime.StructureCatalog.Settlement.03"), "residents");
         FixedPlan(e, planId);
         settlements.Add(new(id, name, Label("description"), biome, planId, residents));
     }
@@ -163,18 +163,18 @@ public static class StructureCatalog
         {
             if (e.Name == "Landmark" || d.Wizard || d.Memorial || d.Mountainside != MountainDen.None ||
                 d.Pack != "" || d.Flasia != FlasiaKind.None)
-                throw e.Error("固定図面は特殊な用途のない通常の Form に指定してください。", "fixBuild");
+                throw e.Error(Loc.Text("Runtime.StructureCatalog.Validate.01"), "fixBuild");
             var plan = FixedPlan(e, id);
             if (plan.UsesTownDecor || plan.MinZ < -WorldGen.MaxDungeonDepth || d.Min > d.Max ||
                 d.Kind == SiteKind.Tower && (plan.MinZ != 0 || plan.MaxZ <= 0) ||
                 d.Kind == SiteKind.Dungeon && (plan.MaxZ != 0 || plan.MinZ >= 0))
-                throw e.Error($"図面「{id}」の階層、都市用区画または Lv 範囲が種類と一致しません。", "fixBuild");
+                throw e.Error(Loc.T("Runtime.StructureCatalog.Validate.02", id), "fixBuild");
             return;
         }
         if (!scripts.ContainsKey(d.Generator) || !bands.TryGetValue(d.Depth, out var depths) ||
             d.Min > d.Max || depths.Any(b => b.Max > (d.Kind == SiteKind.Tower ? Game.MaxZ : WorldGen.MaxDungeonDepth)) ||
             d.Wizard && d.Kind != SiteKind.Tower || d.Memorial && d.Kind != SiteKind.Dungeon)
-            throw e.Error($"階数、生成命令、種類または Lv 範囲が不正です。「{d.Id}」");
+            throw e.Error(Loc.T("Runtime.StructureCatalog.Validate.03", d.Id));
     }
     public static void Load() => Read(XmlData.Root("Structures.xml", "Structures"));
     internal static void Read(XElement root)
@@ -190,7 +190,7 @@ public static class StructureCatalog
         forms.Clear(); settlements.Clear(); aspects.Clear(); scripts.Clear(); bands.Clear(); reserved.Clear(); specials.Clear();
         foreach (var e in root.Elements())
             if (e.Name.LocalName is not ("Settlement" or "Command" or "Depth" or "Family" or "Aspect" or "Generator" or "Landmark" or "Ruin") ||
-                e.HasElements && e.Name.LocalName is not ("Generator" or "Family")) throw e.Error("不明な構造物定義です。");
+                e.HasElements && e.Name.LocalName is not ("Generator" or "Family")) throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.01"));
         foreach (var e in root.Elements("Settlement")) Settlement(e);
         var commands = new Dictionary<string, CarvingCommand>();
         foreach (var e in root.Elements("Command"))
@@ -200,7 +200,7 @@ public static class StructureCatalog
             if (id is "Join" or "Room" or "Maze" or "DenseMaze" or "Cavern" or "Tower" ||
                 id.Any(c => char.IsWhiteSpace(c) || c == ';') || commands.ContainsKey(id) ||
                 !string.IsNullOrWhiteSpace(e.Value) || (e.Attribute("class") == null) == (e.Attribute("code") == null))
-                throw e.Error("命令 ID が不正または重複しています。code と class はいずれか一方を指定してください。");
+                throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.02"));
             var handler = ModHooks.Bind<Carving_Behavior>(e);
             commands.Add(id, new(handler == null ? Compile(e, null) : null, handler));
         }
@@ -208,7 +208,7 @@ public static class StructureCatalog
         {
             e.Only("id");
             if (!e.HasElements || !scripts.TryAdd(e.Required("id"), e.Elements().Select(floor => Compile(floor, commands)).ToArray()))
-                throw e.Error("空または重複した生成処理です。");
+                throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.03"));
         }
         foreach (var e in root.Elements("Depth"))
         {
@@ -219,10 +219,10 @@ public static class StructureCatalog
                 var t = part.Split(':', '-');
                 if (t.Length != 3 || !int.TryParse(t[0], out int weight) || weight is < 1 or > 10000 ||
                     !int.TryParse(t[1], out int min) || !int.TryParse(t[2], out int max) || min < 2 || max < min || max > Game.MaxZ)
-                    throw e.Error($"階数の指定が不正です。「{part}」");
+                    throw e.Error(Loc.T("Runtime.StructureCatalog.Read.04", part));
                 list.Add(new(weight, min, max));
             }
-            if (!bands.TryAdd(e.Required("id"), list.ToArray())) throw e.Error("Depth の ID が重複しています。");
+            if (!bands.TryAdd(e.Required("id"), list.ToArray())) throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.05"));
         }
         foreach (var e in root.Elements("Family"))
         {
@@ -231,18 +231,18 @@ public static class StructureCatalog
             var kind = e.Choice<SiteKind>("kind");
             if (kind is not (SiteKind.Tower or SiteKind.Fort or SiteKind.Dungeon) ||
                 (layout == Layout.Keep) != (kind == SiteKind.Fort) || (layout == Layout.Tower) != (kind == SiteKind.Tower))
-                throw e.Error("施設の種類と地上の構造が一致しません。");
+                throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.06"));
             var biomes = Habitats(e);
             foreach (var f in e.Elements())
             {
-                if (f.Name != "Form" || f.HasElements) throw f.Error("Form が必要です。");
+                if (f.Name != "Form" || f.HasElements) throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.07"));
                 f.Only("id", "name", "motif", "wizard", "memorial", "generator", "depth", "minLevel", "maxLevel", "biomes", "pack", "small", "minCount", "maxCount", "mountainside", "guards", "flasia", "fixBuild");
                 string? fixBuild = f.Attribute("fixBuild") == null ? null : f.Required("fixBuild");
                 var flasia = f.Attribute("flasia") == null ? FlasiaKind.None : f.Choice<FlasiaKind>("flasia");
                 bool dungeon = kind == SiteKind.Dungeon && f.Attribute("pack") == null && flasia == FlasiaKind.None;
                 if ((f.Attribute("minCount") == null) != (f.Attribute("maxCount") == null) ||
                     f.Attribute("pack") != null && f.Attribute("minCount") != null)
-                    throw f.Error("生成数は群れ以外の形に minCount と maxCount を組にして指定してください。");
+                    throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.08"));
                 int min = f.IntOr("minCount", dungeon ? dungeonMin : 0, 0, 1000);
                 var d = new Design(f.Required("id"), f.Required("name"), layout, f.Number("motif", 0, 4), kind,
                     fixBuild != null ? "" : (string?)f.Attribute("generator") ?? e.Required("generator"),
@@ -263,15 +263,15 @@ public static class StructureCatalog
                         Layout.Cave => FlasiaKind.Cave, Layout.Tower => FlasiaKind.Tower,
                         Layout.Keep => FlasiaKind.Fort, _ => FlasiaKind.Ruin
                     })))
-                    throw f.Error("フラシア専用の形と構造、生成条件が一致しません。", "flasia");
+                    throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.09"), "flasia");
                 if ((d.Guards.Length > 0) != (d.Mountainside is MountainDen.Goblin or MountainDen.Bandit))
-                    throw f.Error("ゴブリンと盗賊の横穴には guards で住人を指定してください。");
+                    throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.10"));
                 if (d.Mountainside != MountainDen.None && (layout != Layout.Cave || d.Pack != "" || d.Small || d.Memorial ||
                     d.Biomes == null || d.Biomes.Any(b => !BiomeData.Of(b).Steep)))
-                    throw f.Error("山の横穴は急峻な地帯の通常洞窟に指定してください。", "mountainside");
+                    throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.11"), "mountainside");
                 if (d.Pack != "" && (layout != Layout.Cave || d.Memorial || forms.Any(t => t.Pack == d.Pack)))
-                    throw f.Error("pack は通常の洞窟に1回ずつ指定してください。","pack");
-                if (forms.Any(t => t.Id == d.Id || t.Name == d.Name)) throw f.Error("構造物 ID または名称が重複しています。");
+                    throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.12"),"pack");
+                if (forms.Any(t => t.Id == d.Id || t.Name == d.Name)) throw f.Error(Loc.Text("Runtime.StructureCatalog.Read.13"));
                 Validate(f, d);
                 forms.Add(d);
             }
@@ -286,13 +286,13 @@ public static class StructureCatalog
         PackForms = forms.Where(d => d.Pack != "").Select(d => d.Pack).ToArray();
         FlasiaForms = Enumerable.Range(0, forms.Count).Where(i => forms[i].Flasia != FlasiaKind.None).ToArray();
         if (Count - (PackForms.Length + FlasiaForms.Length) * AspectCount < Quota || Enumerable.Range(0, Count).Select(i => At(i).Title).Distinct().Count() != Count)
-            throw root.Error("構造物の候補が不足または重複しています。");
+            throw root.Error(Loc.Text("Runtime.StructureCatalog.Read.14"));
         foreach (var e in root.Elements("Landmark"))
         {
             e.Only("project", "form", "aspect", "depth", "minLevel", "maxLevel", "generator", "biomes");
             var project = e.Choice<Project>("project");
             int i = forms.FindIndex(d => d.Id == e.Required("form"));
-            if (i < 0) throw e.Error("未知の Form です。");
+            if (i < 0) throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.15"));
             var template = forms[i];
             int type = i + forms.Count * e.Number("aspect", 0, aspects.Count - 1);
             var d = template with
@@ -314,18 +314,18 @@ public static class StructureCatalog
             };
             if (!valid || d.Pack != "" || d.Mountainside != MountainDen.None || d.Flasia != FlasiaKind.None ||
                 !reserved.TryAdd(project, (type, d)) || !specials.TryAdd(type, d))
-                throw e.Error("特殊な建造物の種類または重複を確認してください。");
+                throw e.Error(Loc.Text("Runtime.StructureCatalog.Read.16"));
         }
         for (int i = 0; i < forms.Count; i++)
             if (forms[i].MaxCount > Variants(i).Count())
-                throw root.Error($"生成数に対して形容の種類が不足しています。「{forms[i].Id}」");
+                throw root.Error(Loc.T("Runtime.StructureCatalog.Read.17", forms[i].Id));
         int[] Pool(Func<Design, bool> test) => Enumerable.Range(0, Count)
             .Where(i => forms[i % forms.Count].Flasia == FlasiaKind.None && test(forms[i % forms.Count])).ToArray();
         families = Enum.GetValues<Layout>().Select(layout => Pool(d => d.Layout == layout && d.Pack == "" && !d.Small && d.Mountainside == MountainDen.None)).ToArray();
         memorials = Pool(d => d.Memorial);
         if (reserved.Count != 4 || families.Any(p => p.Length == 0) || memorials.Length == 0 ||
-            families[(int)Layout.Cave].Length < 7) throw root.Error("必須の建造物候補が不足しています。");
-        if (root.Elements("Ruin").Count() != 1) throw root.Error("廃墟の定義は 1 件必要です。");
+            families[(int)Layout.Cave].Length < 7) throw root.Error(Loc.Text("Runtime.StructureCatalog.Read.18"));
+        if (root.Elements("Ruin").Count() != 1) throw root.Error(Loc.Text("Runtime.StructureCatalog.Read.19"));
         var ruin = root.Element("Ruin")!;
         ruin.Only("minLevel", "maxLevel", "difficulty", "wallSurvival", "minRemnants", "maxRemnants");
         RuinMin = ruin.Number("minLevel", 1, 200); RuinMax = ruin.Number("maxLevel", RuinMin, 200);

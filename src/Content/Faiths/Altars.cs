@@ -21,7 +21,7 @@ internal static class Altars
     {
         string material = row.Required("naturalMaterial");
         if (!altar.Choices.Any(p => p.Id == material))
-            throw row.Error("NaturalMaterial には祭壇に使える材質を指定してください。");
+            throw row.Error(Loc.Text("Runtime.Altars.Configure.01"));
         dungeonChance = row.Number("dungeonChance", 0, 100);
         ruinChance = row.Number("ruinChance", 0, 100);
         naturalMaterial = material;

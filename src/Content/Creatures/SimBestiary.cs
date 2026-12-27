@@ -19,7 +19,6 @@ public partial class Game
 public static partial class Sim
 {
     internal static CreatureDefinition[][] Wildlife => CreatureDefinitions.Wildlife;
-    internal static CreatureDefinition[] Enemies => CreatureDefinitions.Enemies;
     public static string BodyPart(Actor a, int slot) =>
         (a.Anatomy ?? CreatureDefinitions.TownRaces[0].Type.Body.Names)[slot];
 
@@ -29,7 +28,7 @@ public static partial class Sim
         BossBirth? boss = null, int packBaseLevel = 0, Actor? kindred = null, Parentage? parents = null, int born = -1)
     {
         if (s.IsUnique && !g.SpawnedUniqueNpcs.Add(s.Id))
-            throw new InvalidOperationException($"固有個体「{s.Id}」は登場済みです。");
+            throw new InvalidOperationException(Loc.T("Runtime.SimBestiary.Create.01", s.Id));
         int vital = s.Hp == s.MaxHp ? s.Hp : g.Roll(s.Hp, s.MaxHp + 1);
         Actor a = new()
         {
@@ -61,21 +60,21 @@ public static partial class Sim
         Speeds.Assign(g, a);
         Family.Wild(g, a, s);
         if (s.Role == Role.Animal)
-            a.Description = (s.Diet == Diet.Carnivore ? "肉食" : "草食") + (s.Territorial ? "・縄張りを守る" : "");
+            a.Description = (s.Diet == Diet.Carnivore ? Loc.Text("Runtime.SimBestiary.Create.02") : Loc.Text("Runtime.SimBestiary.Create.03")) + (s.Territorial ? Loc.Text("Runtime.SimBestiary.Create.04") : "");
         if (kindred != null) InheritBeastType(a, kindred);
         else if (s.Role is Role.Beast or Role.Giant or Role.Demon)
         {
             var front = g.Pick(CreatureDefinitions.Front);
             var rear = g.Pick(CreatureDefinitions.Rear);
             var mutation = CreatureDefinitions.Mutations;
-            a.Wits = WorldGen.Sample(g.Seed ^ 0x51C3, a.Id, (int)a.Role) % 2 == 0 ? Intellect.人間並み : Intellect.高い;
+            a.Wits = WorldGen.Sample(g.Seed ^ 0x51C3, a.Id, (int)a.Role) % 2 == 0 ? Intellect.Human : Intellect.High;
             if (WorldGen.Sample(g.Seed ^ 38701, a.Id, (int)a.Role) % 100 < mutation.NoVitalityChance)
                 a.HasVitality = false;
             var anatomy = a.Anatomy!;
-            anatomy[2] = "左" + front.Name;
-            anatomy[3] = "右" + front.Name;
-            anatomy[4] = "左" + rear.Name;
-            anatomy[5] = "右" + rear.Name;
+            anatomy[2] = Loc.Text("Runtime.SimBestiary.Create.05") + front.Name;
+            anatomy[3] = Loc.Text("Runtime.SimBestiary.Create.06") + front.Name;
+            anatomy[4] = Loc.Text("Runtime.SimBestiary.Create.05") + rear.Name;
+            anatomy[5] = Loc.Text("Runtime.SimBestiary.Create.06") + rear.Name;
             a.WingFlight = front.Wings;
             if (front.Wings) { a.Parts![2] = BodySlot.LeftWing; a.Parts[3] = BodySlot.RightWing; }
             for (int i = 0; i < anatomy.Length; i++)
@@ -93,7 +92,7 @@ public static partial class Sim
             int form = g.Roll(mutation.Forms.Length);
             if (WorldGen.Sample(g.Seed ^ 20917, form, (int)a.Role) % 100 < mutation.NoVitalityFormChance)
                 a.HasVitality = false;
-            a.Description = $"{mutation.Forms[form]}{g.Pick(mutation.Hides)}。一対の{front.Name}と{rear.Name}。";
+            a.Description = Loc.T("Runtime.SimBestiary.Create.07", mutation.Forms[form], g.Pick(mutation.Hides), front.Name, rear.Name);
             a.Attack = g.Roll(s.Attack, s.MaxAttack + 1) + front.Bonus;
             a.Defense += rear.Bonus;
             int count = g.Roll(mutation.MinSkills, mutation.MaxSkills + 1);
@@ -107,9 +106,9 @@ public static partial class Sim
             }
             // Keep the 2–3 move limit and leave the anatomy RNG untouched.
             if (a.Skills.Count > s.Abilities.Length && random.Next(100) < 55 && SharedEffects.Draw(random, SharedEffects.Pool, EffectSource.Skill) is { } effect &&
-                !a.Skills.Contains($"効能・{SharedEffects.Key(effect)}"))
+                !a.Skills.Contains($"Effect:{SharedEffects.Key(effect)}"))
             {
-                a.Skills[^1] = $"効能・{SharedEffects.Key(effect)}";
+                a.Skills[^1] = $"Effect:{SharedEffects.Key(effect)}";
             }
             // Use the existing wildlife roll for beasts and a separate seed for giants
             // so the new rhythm does not change later encounters in the same world.
@@ -138,7 +137,7 @@ public static partial class Sim
 
     internal static string UniqueName(Random rng, Func<string, bool> taken)
     {
-        const string syllables = "アウエオカキクケコサシスセソタチツテトナニヌネノフミムメモヤユヨラリルレロワガギグゼゾダデドバビブ";
+        string syllables = Loc.Text("Runtime.SimBestiary.UniqueName.01");
         string name;
         do
         {

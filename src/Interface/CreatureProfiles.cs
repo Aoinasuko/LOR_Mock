@@ -50,7 +50,7 @@ internal sealed partial class Adventure
                 foreach (var dose in f.Effects)
                     if (dose.OnHit != null) text += name + "  " + HitSpells.Describe(dose) + "\n";
         }
-        text += Loc.T("UI.CreatureProfiles.CreatureTraits.17", Talents.Level(a, Talent.格闘), Talents.Level(a, Talent.回避));
+        text += Loc.T("UI.CreatureProfiles.CreatureTraits.17", Talents.Level(a, Talent.Unarmed), Talents.Level(a, Talent.Evasion));
         foreach (var w in Society.Equipped(a).Where(i => i.Kind == Kind.Weapon).DistinctBy(i => i.BaseId))
             if (SkillDefinitions.Weapon(w.BaseId) is { } skill) text += $"   {Loc.Label(skill.Name)} Lv {skill.Level(a)}";
         return text;

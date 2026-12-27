@@ -12,11 +12,17 @@
   <Text key="Plant.Seed">{0}の種</Text>
   <Text key="Magic.Fizzle">痛みで詠唱が途切れた。</Text>
   <Text key="Magic.Written">{0}の{1}</Text>
-  <Text key="Aim.吐息">前方5歩の扇形。</Text>
-  <Text key="Aim.球">着弾点から半径3歩。</Text>
-  <Text key="Aim.円">隣接する全員。</Text>
-  <Text key="Aim.魔法陣">陣の上に立つ相手。</Text>
-  <Text key="Aim.胞子">胞子の中にいる相手。</Text>
+  <Text key="Wand.Appearance">{0}を嵌めた{1}の魔法杖</Text>
+  <Text key="Wand.FixedRecipe">{0}の軸に{1}を嵌め、{2}を刻む。</Text>
+  <Text key="Wand.Recipe">{0}の軸に{1}を嵌め、{2}年の術を刻む。</Text>
+  <Text key="Throw.Shatter">投げた{0}が割れた。</Text>
+  <Text key="Spell.Unknown">不明な魔法 #{0}</Text>
+  <Text key="Spell.Revealed">【魔法の知識】不明な魔法 #{0} は「{1}」だった。</Text>
+  <Text key="Aim.Breath">前方5歩の扇形。</Text>
+  <Text key="Aim.Ball">着弾点から半径3歩。</Text>
+  <Text key="Aim.Ring">隣接する全員。</Text>
+  <Text key="Aim.Sigil">陣の上に立つ相手。</Text>
+  <Text key="Aim.Spore">胞子の中にいる相手。</Text>
   <Text key="Plant.Ink0">緑</Text>
   <Text key="Plant.Ink1">朱</Text>
   <Text key="Plant.Ink2">青緑</Text>
@@ -27,9 +33,9 @@
   <Text key="Plant.Ink7">黄</Text>
   <Text key="Plant.Ink8">桃</Text>
   <Text key="Plant.Ink9">青</Text>
-  <Text key="ArcPage.Shape.吐息">吐息型</Text>
-  <Text key="ArcPage.Shape.球">球型</Text>
-  <Text key="ArcPage.Shape.円">円型</Text>
-  <Text key="ArcPage.Shape.魔法陣">魔法陣型</Text>
-  <Text key="ArcPage.Shape.胞子">胞子型</Text>
+  <Text key="ArcPage.Shape.Breath">吐息型</Text>
+  <Text key="ArcPage.Shape.Ball">球型</Text>
+  <Text key="ArcPage.Shape.Ring">円型</Text>
+  <Text key="ArcPage.Shape.Sigil">魔法陣型</Text>
+  <Text key="ArcPage.Shape.Spore">胞子型</Text>
 </Language>

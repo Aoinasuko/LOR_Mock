@@ -2,63 +2,63 @@
 <Defs>
   <IngredientDef>
     <ID>fish</ID>
-    <Type>魚</Type>
+    <Type>Fish</Type>
     <Label>鮮魚</Label>
     <Material>raw</Material>
     <Weight>250</Weight>
     <Price>4</Price>
     <Power>24</Power>
     <Nutrition>
-      <li><Stat>知力</Stat><Value>14</Value></li>
-      <li><Stat>器用</Stat><Value>10</Value></li>
+      <li><Stat>Intellect</Stat><Value>14</Value></li>
+      <li><Stat>Dexterity</Stat><Value>10</Value></li>
     </Nutrition>
     <Raw>true</Raw>
   </IngredientDef>
   <IngredientDef>
     <ID>organ</ID>
-    <Type>肉</Type>
+    <Type>Meat</Type>
     <Label>内臓</Label>
     <Material>raw</Material>
     <Weight>200</Weight>
     <Price>24</Price>
     <Power>18</Power>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>10</Value></li>
-      <li><Stat>魔力</Stat><Value>4</Value></li>
+      <li><Stat>Endurance</Stat><Value>10</Value></li>
+      <li><Stat>Magic</Stat><Value>4</Value></li>
     </Nutrition>
     <Raw>true</Raw>
   </IngredientDef>
   <IngredientDef>
     <ID>greens</ID>
-    <Type>野菜</Type>
+    <Type>Vegetable</Type>
     <Label>野かぶ</Label>
     <Material>raw</Material>
     <Weight>160</Weight>
     <Price>2</Price>
     <Power>16</Power>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>8</Value></li>
-      <li><Stat>魅力</Stat><Value>6</Value></li>
+      <li><Stat>Endurance</Stat><Value>8</Value></li>
+      <li><Stat>Charisma</Stat><Value>6</Value></li>
     </Nutrition>
     <Raw>true</Raw>
   </IngredientDef>
   <IngredientDef>
     <ID>nut</ID>
-    <Type>木の実</Type>
+    <Type>Nuts</Type>
     <Label>木の実</Label>
     <Material>raw</Material>
     <Weight>90</Weight>
     <Price>2</Price>
     <Power>14</Power>
     <Nutrition>
-      <li><Stat>魔力</Stat><Value>10</Value></li>
-      <li><Stat>知力</Stat><Value>4</Value></li>
+      <li><Stat>Magic</Stat><Value>10</Value></li>
+      <li><Stat>Intellect</Stat><Value>4</Value></li>
     </Nutrition>
     <Raw>true</Raw>
   </IngredientDef>
   <IngredientDef>
     <ID>salt</ID>
-    <Type>調味料</Type>
+    <Type>Seasoning</Type>
     <Label>岩塩</Label>
     <Material>salt</Material>
     <Weight>15</Weight>
@@ -66,7 +66,7 @@
   </IngredientDef>
   <IngredientDef>
     <ID>herb</ID>
-    <Type>調味料</Type>
+    <Type>Seasoning</Type>
     <Label>香草</Label>
     <Material>raw</Material>
     <Weight>10</Weight>
@@ -74,7 +74,7 @@
   </IngredientDef>
   <IngredientDef>
     <ID>pot</ID>
-    <Type>調理器具</Type>
+    <Type>Cookware</Type>
     <Label>火皿付きの旅鍋</Label>
     <Material>iron</Material>
     <Weight>1200</Weight>

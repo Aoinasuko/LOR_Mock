@@ -25,12 +25,4 @@ internal static class Enhancement
         if (actor == g.Player) g.Log(Loc.T("Temper.Success", item.Label));
         return true;
     }
-
-    internal static string Details(Item item)
-    {
-        if (item.Rarity == Rarity.Unique && item.Kind is Kind.Weapon or Kind.Armor)
-            return Loc.T("Temper.Unbreakable");
-        return item.Enhancement > 0 && item.Rarity != Rarity.Unique
-            ? Loc.T("Temper.Guard", item.Enhancement) : "";
-    }
 }

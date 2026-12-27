@@ -31,11 +31,11 @@ internal sealed partial class FixBuild
         string? Optional(string name) => row.Attribute(name) == null ? null : row.Required(name);
         string? creature = Optional("creature"), resident = Optional("resident"), species = Optional("species");
         if ((creature == null) == (resident == null) || species != null && resident != "random")
-            throw row.Error("creature と resident は片方だけ指定し、species は resident=\"random\" にだけ指定できます。");
+            throw row.Error(Loc.Text("Runtime.FixSpawn.ReadSpawn.01"));
         int x = row.Number("x", -RadiusX, RadiusX), y = row.Number("y", -RadiusY, RadiusY);
         int z = row.Number("z", MinZ, MaxZ);
         if (!spawnCells.Add((x, y, z)))
-            throw row.Error($"「{Id}」の ({x},{y},{z}) に複数の生物を置けません。");
+            throw row.Error(Loc.T("Runtime.FixSpawn.ReadSpawn.02", Id, x, y, z));
         if (resident != null) populatedFloors.Add(z);
         spawns.Add(new(x, y, z, creature, resident, species, row));
     }
@@ -48,19 +48,19 @@ internal sealed partial class FixBuild
         {
             if (Floors[s.Z][s.Y + RadiusY][s.X + RadiusX] is not ('.' or '=' or 'g' or ',' or 'R') ||
                 IsReserved(s.X, s.Y, s.Z) || Lots.Any(l => l.Z == s.Z && !l.Open && Rim(l.Plot, s.X, s.Y)))
-                throw s.Source.Error($"「{Id}」の ({s.X},{s.Y},{s.Z}) に生物を置けません。地形と設備を確認してください。");
+                throw s.Source.Error(Loc.T("Runtime.FixSpawn.ValidateSpawns.01", Id, s.X, s.Y, s.Z));
             if (s.Creature != null)
             {
                 var type = CreatureDefinitions.Reference(s.Creature);
                 if (type?.Role is not (Role.Monster or Role.Animal))
-                    throw s.Source.Error($"Creature には Animal または Monster の ID を指定してください。「{s.Creature}」", "creature");
+                    throw s.Source.Error(Loc.T("Runtime.FixSpawn.ValidateSpawns.02", s.Creature), "creature");
                 if (type.IsUnique && !named.Add(type.Id))
-                    throw s.Source.Error($"固有個体「{type.Id}」は図面内で1回だけ指定できます。", "creature");
+                    throw s.Source.Error(Loc.T("Runtime.FixSpawn.ValidateSpawns.03", type.Id), "creature");
             }
             if (s.Species != null && CreatureDefinitions.Reference(s.Species)?.Role != Role.Player)
-                throw s.Source.Error($"Species には Player の ID を指定してください。「{s.Species}」", "species");
+                throw s.Source.Error(Loc.T("Runtime.FixSpawn.ValidateSpawns.04", s.Species), "species");
             if (s.Resident is not (null or "random") && (UniqueNPC.Find(s.Resident) == null || !named.Add(s.Resident)))
-                throw s.Source.Error($"固有住民「{s.Resident}」が未定義か同じ図面で重複しています。", "resident");
+                throw s.Source.Error(Loc.T("Runtime.FixSpawn.ValidateSpawns.05", s.Resident), "resident");
         }
     }
 

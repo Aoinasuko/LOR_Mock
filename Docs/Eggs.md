@@ -81,14 +81,14 @@
     <Price>180</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>筋力</Stat><Value>20</Value></li>
-      <li><Stat>耐久</Stat><Value>25</Value></li>
-      <li><Stat>魔力</Stat><Value>30</Value></li>
+      <li><Stat>Strength</Stat><Value>20</Value></li>
+      <li><Stat>Endurance</Stat><Value>25</Value></li>
+      <li><Stat>Magic</Stat><Value>30</Value></li>
     </Nutrition>
     <WildOnly>true</WildOnly>
     <FreshHours>720</FreshHours>
     <Cooking>
-      <Type>卵</Type>
+      <Type>Egg</Type>
       <Raw>true</Raw>
     </Cooking>
   </FoodDef>

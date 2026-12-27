@@ -31,7 +31,7 @@ internal static class TrapDefinitions
         All.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Trap" || e.HasElements) throw e.Error("Trap を指定してください。");
+            if (e.Name != "Trap" || e.HasElements) throw e.Error(Loc.Text("Runtime.TrapDefinitions.Load.01"));
             e.Only("id", "name", "info", "message", "placement", "weight", "minZ", "maxZ", "search", "disarm",
                 "bonus", "magic", "kind", "attack", "effect", "class");
             string id = e.Required("id");
@@ -41,13 +41,13 @@ internal static class TrapDefinitions
             string message = (string?)e.Attribute("message") ?? "Traps.Trigger";
             if (!Loc.Keys.TryGetValue(message, out var template) ||
                 System.Text.CompositeFormat.Parse(template).MinimumArgumentCount > 1)
-                throw e.Error($"発動メッセージ {message} のキー・引数を確認してください。");
+                throw e.Error(Loc.T("Runtime.TrapDefinitions.Load.02", message));
             int minZ = e.IntOr("minZ", Game.MinZ, Game.MinZ, Game.MaxZ);
             string? attack = (string?)e.Attribute("attack");
             var handler = ModHooks.Bind<Trap_Behavior>(e);
             int n = e.Attributes().Count(a => a.Name.LocalName is "kind" or "attack" or "effect");
             if (n > 1 || n == 0 && handler == null || attack != null && !ElementData.Attacks.ContainsKey(attack))
-                throw e.Error("kind、attack、effect から一つか、class を指定してください。");
+                throw e.Error(Loc.Text("Runtime.TrapDefinitions.Load.03"));
             if (!All.TryAdd(id, new(id, Label("name", 1), Label("info", 2), message,
                 e.Attribute("placement") == null ? Placement.Both : e.Choice<Placement>("placement"),
                 e.Number("weight", 0, 10000), minZ, e.IntOr("maxZ", Game.MaxZ, minZ, Game.MaxZ),
@@ -55,10 +55,10 @@ internal static class TrapDefinitions
                 e.IntOr("bonus", 0, -100, 100), e.Flag("magic"),
                 e.Attribute("kind") == null ? null : e.Choice<Mechanism>("kind"), attack,
                 e.Attribute("effect") == null ? null : e.Choice<Essence>("effect"), handler)))
-                throw e.Error($"罠 ID が重複しています。{id}");
+                throw e.Error(Loc.T("Runtime.TrapDefinitions.Load.04", id));
         }
         foreach (string id in Enum.GetNames<TrapKind>())
-            if (!All.ContainsKey(id)) throw root.Error($"標準の罠 {id} が必要です。抽選から外す場合は weight=0 にします。");
+            if (!All.ContainsKey(id)) throw root.Error(Loc.T("Runtime.TrapDefinitions.Load.05", id));
     }
 
     internal static Trap? Roll(uint sample, int z, Placement location, Game? world = null, bool pit = false)
@@ -76,8 +76,8 @@ internal static class TrapDefinitions
             // A burst has no lingering field. Only inscribe a spell whose
             // harmful components can take effect on impact.
             var choices = Discipline.Spells(world!).Where(f => f.Offensive &&
-                f.Effects.All(d => d.When != Trigger.滞在) &&
-                f.Effects.Any(d => d.When == Trigger.接触 && Discipline.Harmful(d.Effect))).ToArray();
+                f.Effects.All(d => d.When != Trigger.Stay) &&
+                f.Effects.Any(d => d.When == Trigger.Contact && Discipline.Harmful(d.Effect))).ToArray();
             if (choices.Length == 0) return Roll(sample, z, location, null, pit);
             spell = choices[(sample >> 5) % choices.Length];
         }

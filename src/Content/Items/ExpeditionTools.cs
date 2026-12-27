@@ -21,8 +21,8 @@ public sealed class Item_Expedition : Item_Usable
     Action use;
     public override void Configure(XElement definition)
     {
-        if (definition.Name != "Tool") throw definition.Error("日用品は Tool に指定してください。");
-        var settings = definition.Element("ModSettings") ?? throw definition.Error("日用品の用途がありません。");
+        if (definition.Name != "Tool") throw definition.Error(Loc.Text("Runtime.ExpeditionTools.Configure.01"));
+        var settings = definition.Element("ModSettings") ?? throw definition.Error(Loc.Text("Runtime.ExpeditionTools.Configure.02"));
         settings.Only("use");
         use = settings.Choice<Action>("use");
     }

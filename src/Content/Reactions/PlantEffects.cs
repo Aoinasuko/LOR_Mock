@@ -49,7 +49,7 @@ internal static partial class Flora
             Traits.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed,
                 announce, null, element, wound, internalHit, false, followUp: followUp))) return false;
         if (effect is Essence.Ignite or Essence.Scorch or Essence.BurnPaper)
-            Sim.Ignite(g, a.X, a.Y, a.Z, source, [new Dose(effect, power, 100) { Element = "火炎", Seed = seed }], magic);
+            Sim.Ignite(g, a.X, a.Y, a.Z, source, [new Dose(effect, power, 100) { Element = "fire", Seed = seed }], magic);
         if (Traits.Blocks(a, effect) || effect == Essence.Charm && Effect_Charm.Immune(a)) return false;
         if (ModHooks.Active)
         {
@@ -67,7 +67,7 @@ internal static partial class Flora
         }
         if (behavior == null) switch (effect)
         {
-            case <= Essence.Food or >= Essence.Air and <= Essence.Shelter:
+            case >= Essence.Mana and <= Essence.Food or >= Essence.Air and <= Essence.Shelter:
                 Wonders.ApplyBlessing(g, a, effect, effect switch { Essence.Light => power * 12, Essence.Ward => power * 4, _ => power }, source: source, contactSlot: contactSlot);
                 if (a == g.Player || a.Companion)
                 {
@@ -79,10 +79,10 @@ internal static partial class Flora
                 Sim.Blast(g, a, power, source, magic);
                 return true;
             case Essence.Fire or Essence.Frost or Essence.Shock:
-                Sim.ElementHit(g, source, a, 1, power, Label(effect), Label(effect), magic);
+                Sim.ElementHit(g, source, a, contactSlot ?? 1, power, SharedEffects.Of(effect).Element, Label(effect), magic);
                 return true;
             case Essence.Drowsy or Essence.Mutation or Essence.Ignite:
-                Sim.PlantHazard(g, a, effect, power, source, magic, Label(effect));
+                Sim.PlantHazard(g, a, effect, power, source, magic, Label(effect), contactSlot ?? 1);
                 return true;
         }
 
@@ -95,7 +95,7 @@ internal static partial class Flora
             if (!def.IgnoresResistance)
             {
                 int ward = Sim.Resistance(a, contactSlot ?? 1, element);
-                int spell = magic && element != "魔法" ? Sim.Resistance(a, contactSlot ?? 1, "魔法") : 0;
+                int spell = magic && element != "magic" ? Sim.Resistance(a, contactSlot ?? 1, "magic") : 0;
                 if (!Sim.Applies(g, 100, ward, spell)) return false;
                 // Miasma checks for infection here. Its damage uses current wards on each turn.
                 if (effect != Essence.DeathClock && behavior is not Effect_Miasma)
@@ -119,14 +119,10 @@ internal static partial class Flora
             if (Sim.OrganDeath(g, a, source)) return true;
         }
         else if (effect >= Essence.Pillar) Sim.FieldEffect(g, a, effect, power, source, magic, seed);
-        else Sim.LegacyEffect(g, a, effect, power, source, magic);
+        else Sim.LegacyEffect(g, a, effect, power, source, magic, contactSlot);
         if (a.Role == Role.Guard && Sim.Immobilized(a)) Justice.ResolveRaids(g);
         return true;
     }
-
-    public static void Touch(Game g, Actor a, Plant plant, Actor? source = null) => Exposure.Contact(g, a, plant, source);
-
-    public static void Spores(Game g, Actor a, Plant plant, Actor? source = null) => Exposure.Scatter(g, a, plant, source);
 }
 
 public static partial class Sim
@@ -135,7 +131,7 @@ public static partial class Sim
     // exposure. Corpses and items created by the hit cannot detonate again.
     internal static void Blast(Game g, Actor center, int power, Actor? source, bool magic)
     {
-        if (g.Frames != null) CombatVisuals.Impact(g, center, "爆発", (_, _) => true);
+        if (g.Frames != null) CombatVisuals.Impact(g, center, "Explosion", (_, _) => true);
         var victims = g.Actors.Prepend(g.Player).Prepend(center)
             .Where(a => a.Alive && a.Distance(center) <= 1).Distinct().ToArray();
         if (victims.Any(v => Witnessed(g, source, v))) g.Log(Loc.T("Battle.Blast"), LogTone.Danger);
@@ -143,26 +139,24 @@ public static partial class Sim
         {
             CreatureLore.Engage(g, source, victim);
             int raw = victim == center ? power : (power + 1) / 2;
-            int force = magic ? Scale(raw, Resistance(victim, 1, "魔法")) : raw;
+            int force = magic ? Scale(raw, Resistance(victim, 1, "magic")) : raw;
             if (source == g.Player && victim != source && !victim.Companion && !victim.Hostile)
                 Provoke(g, victim);
-            Harm(g, source, victim, 1, force, "爆発", "物理", "打撲");
+            Harm(g, source, victim, 1, force, "Explosion", "physical", "Bruise");
         }
     }
 
-    // The resistance roll and the damage use the same rules as contact
-    // effects. Poison already has a separate per-turn damage calculation.
-    internal static void PlantHazard(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, string name)
+    internal static void PlantHazard(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, string name, int slot)
     {
         CreatureLore.Engage(g, source, a);
         string element = effect switch
         {
-            Essence.Drowsy => "精神",
-            Essence.Mutation => "混沌",
-            Essence.Ignite => "火炎",
-            _ => "毒"
+            Essence.Drowsy => "mental",
+            Essence.Mutation => "chaos",
+            Essence.Ignite => "fire",
+            _ => throw new ArgumentOutOfRangeException(nameof(effect))
         };
-        int ward = Resistance(a, 1, element), spell = magic ? Resistance(a, 1, "魔法") : 0;
+        int ward = Resistance(a, slot, element), spell = magic ? Resistance(a, slot, "magic") : 0;
         int strength = Scale(Scale(power, ward), spell);
         if (!Applies(g, 100, ward, spell))
         {
@@ -177,15 +171,11 @@ public static partial class Sim
                 if (g.At(a.X, a.Y, a.Z) is { Aquatic: true } or { Terrain: Terrain.Water or Terrain.Oasis or Terrain.Sea }) return;
                 a.Burning = Math.Max(a.Burning, strength);
                 a.IgnitedBy = source?.Id;
-                a.BurnSlot = 1;
+                a.BurnSlot = slot;
                 break;
             default: throw new ArgumentOutOfRangeException(nameof(effect));
         }
         if (a.Role == Role.Guard && Immobilized(a)) Justice.ResolveRaids(g);
-        if (Witnessed(g, source, a)) Afflicted(g, a, effect switch
-        {
-            Essence.Drowsy => "Drowsy", Essence.Ignite => "Burning",
-            _ => ""
-        });
+        if (Witnessed(g, source, a)) Afflicted(g, a, effect == Essence.Drowsy ? "Drowsy" : "Burning");
     }
 }

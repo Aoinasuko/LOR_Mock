@@ -78,10 +78,10 @@ internal static class Sharing
                 food?.Doses?.Any(d => Discipline.Harmful(d.Effect)) != true;
         }
         if (i.Kind == Kind.Armor && Gear.Slot(i) == WearSlot.Pet) return Upgrade(a, i);
-        if (a.Wits == Intellect.無し || Family.Child(a)) return false;
+        if (a.Wits == Intellect.None || Family.Child(a)) return false;
         if (i.Kind is Kind.Weapon or Kind.Armor) return Upgrade(a, i);
         if (i.Kind == Kind.Torch) return a.Torch == 0 && (g.Minute is < 360 or >= 1080 || a.Z < 0);
-        if (i.Kind == Kind.Book) return a.Wits >= Intellect.人間並み && i.ReadsLeft > 0 &&
+        if (i.Kind == Kind.Book) return a.Wits >= Intellect.Human && i.ReadsLeft > 0 &&
             a.SpellRanks.GetValueOrDefault(i.Effect) < i.Power;
         return Tactics.Useful(g, a, i) && !a.Bag.Exists(other => other.Kind == i.Kind && other.Effect == i.Effect &&
             (i.Kind != Kind.Wand || other.Charges > 0)) && Society.CanCarry(a, [i]);
@@ -102,7 +102,7 @@ internal static class Sharing
             if (i.Formula != null) Arcana.Study(a, i.Formula);
             a.SpellRanks[i.Effect] = i.Power;
             if (!a.Skills.Contains(i.Effect)) a.Skills.Add(i.Effect);
-            Talents.Train(g, a, Talent.読書);
+            Talents.Train(g, a, Talent.Reading);
             if (Sim.Witnessed(g, a, a))
                 g.Log(Loc.T("Log.Sharing.Take.01", a.DisplayName(g), i.Label) + (i.ReadsLeft == 0 ? Loc.T("Log.Sharing.Take.02") : Loc.T("Log.Sharing.Take.03", i.ReadsLeft)));
             return true;

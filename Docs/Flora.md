@@ -97,11 +97,11 @@
 <Defs>
   <ExposurePathDef>
     <ID>thorn</ID>
-    <Method>棘</Method>
+    <Method>Thorn</Method>
     <Triggers>
-      <li>接触</li>
-      <li>体内</li>
-      <li>傷口</li>
+      <li>Contact</li>
+      <li>Internal</li>
+      <li>Wound</li>
     </Triggers>
   </ExposurePathDef>
 </Defs>

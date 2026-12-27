@@ -4,7 +4,7 @@ namespace Resanagia;
 // The caster's equipment at the time of casting determines lingering effects.
 internal static class SpellAmplification
 {
-    public const string Target = "詠唱増幅";
+    public const string Target = "SpellAmplification";
 
     public static int Rate(Actor caster) => Society.Bonus(caster, Target);
 
@@ -17,10 +17,10 @@ internal static class SpellAmplification
     {
         int amount = spell switch
         {
-            "火矢" => fromItem ? 12 + 2 * power : 9 + power,
-            "治癒" => 8 + 2 * power,
-            "守護" => 30 + 5 * power,
-            "灯明" => 120 + 15 * power,
+            "fireArrow" => 9 + power,
+            "heal" => 8 + 2 * power,
+            "ward" => 30 + 5 * power,
+            "light" => 120 + 15 * power,
             Wands.ChargeSpell => 1 + power,
             _ => 7 + 2 * power
         };

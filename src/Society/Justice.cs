@@ -46,8 +46,8 @@ internal static class Justice
             if (killer != g.Player && killer?.Companion != true || killer == victim) return;
             g.Raids.Add(town.Id);
             if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Raid, town);
-            string report = $"{g.Player.Name}の一行が{town.Name}の{victim.DisplayName(g)}を殺害し、襲撃が始まった。";
-            WorldGen.Record(g, "の襲撃", report, town.Id);
+            string report = Loc.T("Runtime.Justice.OnDeath.01", g.Player.Name, town.Name, victim.DisplayName(g));
+            WorldGen.Record(g, Loc.Text("Runtime.Justice.OnDeath.02"), report, town.Id);
             g.Log(report);
             foreach (var a in g.Actors)
             {
@@ -104,7 +104,7 @@ internal static class Justice
             a.Hostile = false;
             a.Sleep = 0;
             a.Pursuit = null;
-            a.Background += $"{origin.Name}の襲撃を生き延びた。";
+            a.Background += Loc.T("Runtime.Justice.Flee.01", origin.Name);
             count++;
         }
         if (count > 0) g.Log(Loc.T("Log.Justice.Flee.01", count));
@@ -143,8 +143,8 @@ internal static class Justice
         if (news.Hero != g.Player.Id || Wanted(g, town.Id)) return;
         town.Warning = news;
         if (ModHooks.Active) ModHooks.Law(g, JusticeEvent.Testified, town, news);
-        string report = $"{a.DisplayName(g)}が{town.Name}に逃げ込み、{g.Player.Name}による{g.Site(news.Origin)!.Name}襲撃を証言した。";
-        WorldGen.Record(g, "の訴え", report, town.Id);
+        string report = Loc.T("Runtime.Justice.Arrived.01", a.DisplayName(g), town.Name, g.Player.Name, g.Site(news.Origin)!.Name);
+        WorldGen.Record(g, Loc.Text("Runtime.Justice.Arrived.02"), report, town.Id);
         g.Log(report);
         Watch(g);
         var nation = g.Nations.Find(n => n.Id == town.NationId);
@@ -226,8 +226,8 @@ internal static class Justice
             if (law.Broadcast)
                 foreach (var s in g.Sites.Where(s => s.IsTown && s.NationId == nation.Id && !Wanted(g, s.Id)))
                     g.Couriers.Add(new(c.News, nation.Id, s.Id, g.Turn + JusticeRules.Delay(g, court, s), false));
-            string order = $"{nation.Name}の君主{nation.Sovereign.Name}が{c.News.OriginName(g)}の襲撃を受け、{court.Name}から{g.Player.Name}の討伐隊を出した。";
-            WorldGen.Record(g, "討伐令", order, court.Id);
+            string order = Loc.T("Runtime.Justice.Tick.01", nation.Name, nation.Sovereign.Name, c.News.OriginName(g), court.Name, g.Player.Name);
+            WorldGen.Record(g, Loc.Text("Runtime.Justice.Tick.02"), order, court.Id);
             g.Log(order);
             Watch(g);
         }
@@ -311,12 +311,12 @@ public static partial class Society
         foreach (var cell in spots)
         {
             var soldier = Person(g, court, cell.X, cell.Y, Role.Guard, Facility.None);
-            soldier.Name = "討伐隊・" + soldier.Name;
+            soldier.Name = Loc.Text("Runtime.Justice.SendExpedition.01") + soldier.Name;
             soldier.SiteId = 0;
             soldier.Quarry = g.Player.Id;
             soldier.Hostile = true;
             soldier.Affinity = -100;
-            soldier.Background = $"{nation.Name}の君主の命で{g.Player.Name}を追っている。";
+            soldier.Background = Loc.T("Runtime.Justice.SendExpedition.02", nation.Name, g.Player.Name);
             soldier.Color = Ink.Coral;
             count++;
         }

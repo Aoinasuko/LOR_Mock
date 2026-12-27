@@ -53,10 +53,10 @@ internal static class SharedEffects
         {
             if (!Enum.TryParse<EffectSource>(token, out var source) || !Enum.IsDefined(source) ||
                 source is EffectSource.All or EffectSource.Other || source.ToString() != token || (mask & source) != 0)
-                throw row.Error($"sources の指定「{token}」が不正または重複しています。Potion Spell Wand Scroll Plant Skill から選んでください。", "sources");
+                throw row.Error(Loc.T("Runtime.SharedEffects.ReadSources.01", token), "sources");
             mask |= source;
         }
-        if (mask == 0) throw row.Error("sources を空にできません。", "sources");
+        if (mask == 0) throw row.Error(Loc.Text("Runtime.SharedEffects.ReadSources.02"), "sources");
         return mask;
     }
 
@@ -82,30 +82,30 @@ internal static class SharedEffects
             root.Only();
             foreach (var e in root.Elements())
             {
-                if (e.Name != "Effect") throw e.Error("Effect を指定してください。");
+                if (e.Name != "Effect") throw e.Error(Loc.Text("Runtime.SharedEffects.Load.01"));
                 e.Only("id", "name", "itemName", "element", "elements", "harmful", "risk", "pool", "description", "class", "sources", "fatal");
                 string key = e.Required("id");
                 var handler = ModHooks.Bind<Effect_Behavior>(e);
                 if (!TryResolve(key, out var id))
                 {
                     if (handler == null || key.Any(char.IsWhiteSpace) || !key.Any(char.IsAsciiLetter))
-                        throw e.Error($"新しい効能 {key} には英字を含む空白なしの ID と class が必要です。");
+                        throw e.Error(Loc.T("Runtime.SharedEffects.Load.02", key));
                     id = CustomId(key);
-                    if (!keys.TryAdd(id, key)) throw e.Error($"効能 ID の衝突 {key} / {keys[id]}");
+                    if (!keys.TryAdd(id, key)) throw e.Error(Loc.T("Runtime.SharedEffects.Load.03", key, keys[id]));
                     names.Add(key, id);
                 }
                 if (id == Essence.RestoreParts) handler ??= new Effect_RestoreParts { Id = key };
                 if (id == Essence.Enhance) handler ??= new Effect_Enhance { Id = key };
                 if (id == Essence.Charm) handler ??= new Effect_Charm { Id = key };
                 if (id == Essence.Hallucination) handler ??= new Effect_Hallucination { Id = key };
-                if (handler != null && !behaviors.TryAdd(id, handler)) throw e.Error($"重複した効能 {key}");
+                if (handler != null && !behaviors.TryAdd(id, handler)) throw e.Error(Loc.T("Runtime.SharedEffects.Load.04", key));
                 if ((e.Attribute("element") == null) == (e.Attribute("elements") == null))
-                    throw e.Error("Element か Elements の一方を指定してください。");
+                    throw e.Error(Loc.Text("Runtime.SharedEffects.Load.05"));
                 var elements = (e.IfPresent("elements") ?? e.Required("element")).Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 int pool = e.Number("pool", 0, 100);
-                if (pool is not (0 or 30 or 60 or 100)) throw e.Error("pool は 100、60、30、0 のいずれかです。");
+                if (pool is not (0 or 30 or 60 or 100)) throw e.Error(Loc.Text("Runtime.SharedEffects.Load.06"));
                 if (elements.Length == 0 || elements.Any(x => !ElementData.Names.Contains(x)) || elements.Distinct().Count() != elements.Length)
-                    throw e.Error("属性が未定義または重複しています。");
+                    throw e.Error(Loc.Text("Runtime.SharedEffects.Load.07"));
                 string name = e.Required("name");
                 string itemName = e.IfPresent("itemName") ?? Loc.Xml(table, key, "name", name);
                 var definition = new EffectDefinition(id, name, elements[0], e.Flag("harmful"),
@@ -113,10 +113,10 @@ internal static class SharedEffects
                 {
                     Elements = elements, Fatal = e.Flag("fatal"), Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
                 };
-                if (!definitions.TryAdd(id, definition)) throw e.Error($"重複した効能 {id}");
+                if (!definitions.TryAdd(id, definition)) throw e.Error(Loc.T("Runtime.SharedEffects.Load.04", id));
             }
         }
-        foreach (var id in core) if (!definitions.ContainsKey(id)) throw new InvalidDataException($"効能 {id} がありません。");
+        foreach (var id in core) if (!definitions.ContainsKey(id)) throw new InvalidDataException(Loc.T("Runtime.SharedEffects.Load.08", id));
         All = names.Values.ToArray();
         Pool = All.Where(id => Of(id).Pool > 0).ToArray();
         RawPlants = Pool.Where(id => Allows(id, EffectSource.Plant)).ToArray();
@@ -124,7 +124,7 @@ internal static class SharedEffects
             id != Essence.Enhance).ToArray();
         ScrollOnly = Pool.Where(id => Allows(id, EffectSource.Scroll) && !Allows(id, EffectSource.Spell)).ToArray();
         WandOnly = Pool.Where(id => Allows(id, EffectSource.Wand) && !Allows(id, EffectSource.Spell)).ToArray();
-        if (RawPlants.Length == 0) throw new InvalidDataException("植物の抽選候補がありません。sources を確認してください。");
+        if (RawPlants.Length == 0) throw new InvalidDataException(Loc.Text("Runtime.SharedEffects.Load.09"));
     }
 
     // One independent admission roll per candidate. Selection is uniform over
@@ -140,11 +140,9 @@ internal static class SharedEffects
         return chosen;
     }
 
-    public static Essence Pick(Random rng) => Pick(rng, Pool);
-
     public static Essence Pick(Random rng, Essence[] choices, EffectSource source = EffectSource.Other)
     {
-        if (!choices.Any(id => Allows(id, source) && Of(id).Pool > 0)) throw new InvalidDataException($"{source} の抽選候補がありません。sources を確認してください。");
+        if (!choices.Any(id => Allows(id, source) && Of(id).Pool > 0)) throw new InvalidDataException(Loc.T("Runtime.SharedEffects.Pick.01", source));
         while (true)
             if (Draw(rng, choices, source) is { } id) return id;
     }
@@ -178,8 +176,8 @@ internal static class SharedEffects
     public static bool Skill(string name, out Essence effect)
     {
         effect = default;
-        return name.StartsWith("効能・", StringComparison.Ordinal) &&
-            names.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name.AsSpan(3), out effect);
+        return name.StartsWith("Effect:", StringComparison.Ordinal) &&
+            names.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name.AsSpan("Effect:".Length), out effect);
     }
 
     // Attribute attacks (e.g. a guild spell) describe contact and inhalation
@@ -205,10 +203,10 @@ internal static class SharedEffects
     // Built-in supplies without a Formula use their original XML keys.
     internal static Essence? Traditional(string name) => name switch
     {
-        "治癒" => Essence.Heal, "魔力" or "魔復" => Essence.ManaHeal, "解毒" => Essence.Antidote,
-        "変異" => Essence.Mutation, "神経毒" => Essence.Paralysis, "灯明" => Essence.Light,
-        "守護" => Essence.Ward, "鑑定" => Essence.Identify, Wands.ChargeSpell => Essence.Charge,
-        "火矢" or "火油" => Essence.Fire, "雷油" => Essence.Shock,
+        "heal" => Essence.Heal, "mana" => Essence.ManaHeal, "antidote" => Essence.Antidote,
+        "mutation" => Essence.Mutation, "nerveOil" => Essence.Paralysis, "light" => Essence.Light,
+        "ward" => Essence.Ward, "identify" => Essence.Identify, Wands.ChargeSpell => Essence.Charge,
+        "fireArrow" or "fireOil" => Essence.Fire, "stormOil" => Essence.Shock,
         _ => Skill(name, out var id) || TryResolve(name, out id) ? id : null
     };
 
@@ -217,7 +215,7 @@ internal static class SharedEffects
     public static string PickSkill(Random rng, string[] skills, IReadOnlyCollection<string> learned)
     {
         var choices = skills.Where(s => SkillAllowed(s) && (!Skill(s, out var id) || Of(id).Pool > 0) && !learned.Contains(s)).ToArray();
-        if (choices.Length == 0) throw new ArgumentException("未習得の技能がありません。", nameof(skills));
+        if (choices.Length == 0) throw new ArgumentException(Loc.Text("Runtime.SharedEffects.PickSkill.01"), nameof(skills));
         while (true)
         {
             var table = choices.Where(s => !Skill(s, out var id) || Admitted(id, rng.Next(100))).ToArray();

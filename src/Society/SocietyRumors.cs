@@ -30,7 +30,7 @@ public static partial class Society
         {
             if (g.Site(a.SiteId)?.IsFlasia == true || g.Rumors.Any(r => r.ActorId == a.Id)) continue;
             bool dragon = a.Role == Role.Boss;
-            string subject = dragon ? "不老不死の竜" : a.Species;
+            string subject = dragon ? Loc.Text("Runtime.SocietyRumors.RecordLegends.01") : a.Species;
             g.Rumors.Add(new()
             {
                 Name = a.IdentityLabel(),
@@ -42,9 +42,9 @@ public static partial class Society
                 X = a.X,
                 Y = a.Y,
                 Z = a.Z,
-                Detail = dragon ? "水色のＤ。ブレスは耐性を無視して部位を傷つける。"
+                Detail = dragon ? Loc.Text("Runtime.SocietyRumors.RecordLegends.02")
                     : a.IsBoss ? Loc.T("Boss.Rumor", a.BossYear, g.Site(a.SiteId)?.Name, a.SpeciesLabel)
-                    : $"{a.Resist}に強い。技は{string.Join("・", a.Skills.Select(SharedEffects.SkillName))}。"
+                    : Loc.T("Runtime.SocietyRumors.RecordLegends.03", Loc.Label(a.Resist), string.Join("・", a.Skills.Select(EnemySkills.Label)))
             });
         }
         foreach (var i in g.Ground.Where(i => i.Rarity == Rarity.Unique && i.Kind != Kind.Blood))
@@ -56,12 +56,12 @@ public static partial class Society
                 Name = i.Name,
                 Subject = i.Kind switch
                 {
-                    Kind.Weapon => "唯一の武器",
-                    Kind.Armor => "唯一の防具",
-                    Kind.Potion => "尽きない薬",
-                    Kind.Scroll => "不思議な巻物",
-                    Kind.Container => "伝説の鞄",
-                    _ => "唯一品"
+                    Kind.Weapon => Loc.Text("Runtime.SocietyRumors.RecordLegends.04"),
+                    Kind.Armor => Loc.Text("Runtime.SocietyRumors.RecordLegends.05"),
+                    Kind.Potion => Loc.Text("Runtime.SocietyRumors.RecordLegends.06"),
+                    Kind.Scroll => Loc.Text("Runtime.SocietyRumors.RecordLegends.07"),
+                    Kind.Container => Loc.Text("Runtime.SocietyRumors.RecordLegends.08"),
+                    _ => Loc.Text("Runtime.SocietyRumors.RecordLegends.09")
                 },
                 ItemId = i.Id,
                 SiteId = source,
@@ -69,7 +69,7 @@ public static partial class Society
                 Y = i.Y,
                 Z = i.Z,
                 EventYear = i.Year,
-                Detail = $"{i.Origin}「{i.Appearance}」を探せ。"
+                Detail = Loc.T("Runtime.SocietyRumors.RecordLegends.10", i.Origin, i.Appearance)
             });
         }
     }
@@ -84,8 +84,8 @@ public static partial class Society
             (!lost || e.IsRuin));
         g.Rumors.Add(new()
         {
-            Name = site.Name + (lost ? "の最期" : "の由来"),
-            Subject = lost ? "滅びた集落" : site.Kind == SiteKind.Tower ? "塔" : "建造物",
+            Name = site.Name + (lost ? Loc.Text("Runtime.SocietyRumors.PlaceReport.01") : Loc.Text("Runtime.SocietyRumors.PlaceReport.02")),
+            Subject = lost ? Loc.Text("Runtime.SocietyRumors.PlaceReport.03") : site.Kind == SiteKind.Tower ? Loc.Text("Runtime.SocietyRumors.PlaceReport.04") : Loc.Text("Runtime.SocietyRumors.PlaceReport.05"),
             SiteId = site.Id,
             X = site.X,
             Y = site.Y,
@@ -248,8 +248,8 @@ public static partial class Society
         bool repeat = dragon == null && last != null && g.Turn - last.Turn < GossipInterval;
         if (!repeat || npc.Affinity > previous)
         {
-            Talents.Train(g, g.Player, Talent.交渉);
-            Stats.Gain(g, g.Player, Stat.魅力, 4);
+            Talents.Train(g, g.Player, Talent.Negotiation);
+            Stats.Gain(g, g.Player, Stat.Charisma, 4);
         }
         if (repeat)
         {
@@ -314,7 +314,7 @@ public static partial class Society
             string tale = local.Count == 0 || g.Roll(2) == 0 ? npc.Background : g.Pick(local).Text;
             text = $"{npc.DisplayName(g)}「{tale}」";
         }
-        else Stats.Gain(g, g.Player, Stat.知力, 4);
+        else Stats.Gain(g, g.Player, Stat.Intellect, 4);
         // The one-off dragon clues do not replace a speaker's ordinary gossip
         // or start a second cooldown. A repeat must never replay the dragon clue.
         if (dragon == null) g.LastStories[npc.Id] = new(g.Turn, key, text);

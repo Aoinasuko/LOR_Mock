@@ -112,10 +112,10 @@ internal sealed partial class Adventure
         }
         Add(child.Bag, "");
         var active = SkillDefinitions.All.Where(s => s.Practiced(child) || s.Level(child) > 1);
-        var practice = active.Where(s => s.Kind == SkillKind.Weapon).Select(s => $"{s.Name}  Lv {s.Level(child)}");
+        var practice = active.Where(s => s.Kind == SkillKind.Weapon).Select(s => $"{Loc.Label(s.Name)}  Lv {s.Level(child)}");
         var talents = active.Where(s => s.Kind != SkillKind.Weapon &&
                 (s.Kind != SkillKind.Spell || child.Skills.Contains(s.Id) || s.Practiced(child)))
-            .Select(s => $"{s.Name}  Lv {s.Level(child)}");
+            .Select(s => $"{Loc.Label(s.Name)}  Lv {s.Level(child)}");
         return Loc.T("UI.Family.Inheritance.01") + string.Join("、", practice.DefaultIfEmpty(Loc.T("UI.Family.Inheritance.02"))) +
             Loc.T("UI.Family.Inheritance.03") + string.Join("、", talents.DefaultIfEmpty(Loc.T("UI.Family.Inheritance.02"))) +
             Loc.T("UI.Family.Inheritance.04") + string.Join("\n", equipment.DefaultIfEmpty(Loc.T("UI.Family.Inheritance.05"))) +

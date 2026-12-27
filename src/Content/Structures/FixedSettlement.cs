@@ -35,7 +35,7 @@ public static partial class WorldGen
                 if (Directions.All(d => Climate(g, x + d.Item1 * TownX, y + d.Item2 * TownY) == town.Biome))
                     return (x, y);
             }
-            throw new InvalidDataException($"固定都市「{town.Id}」を設置できる {town.Biome} の土地がありません。");
+            throw new InvalidDataException(Loc.T("Runtime.FixedSettlement.FoundFixedTowns.01", town.Id, town.Biome));
         }
     }
 }

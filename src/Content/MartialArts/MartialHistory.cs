@@ -22,13 +22,13 @@ internal static partial class MartialArts
         bool names = false, effects = false;
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("技能の設定に子要素は使えません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.MartialHistory.Load.01"));
             string[] Words(string key) => e.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries);
             string[] Names(string key)
             {
                 string[] values = Loc.XmlList("MartialArts", e.Required("id"), key,
                     e.Required(key).Split('|', StringSplitOptions.TrimEntries));
-                if (values.Contains("")) throw e.Error("技能名に空の候補があります。");
+                if (values.Contains("")) throw e.Error(Loc.Text("Runtime.MartialHistory.Load.02"));
                 return values;
             }
             switch (e.Name.LocalName)
@@ -45,22 +45,22 @@ internal static partial class MartialArts
                     breathEffects = Words("breath");
                     foreach (var key in useEffects)
                         if (!SharedEffects.Skill(key, out var skill) || SharedEffects.Of(skill).Harmful)
-                            throw e.Error($"自身への効能が不正です。「{key}」");
+                            throw e.Error(Loc.T("Runtime.MartialHistory.Load.03", key));
                     foreach (var key in hitEffects.Concat(breathEffects))
                         if (!ElementData.Attacks.ContainsKey(key) &&
                             (!SharedEffects.Skill(key, out var skill) || !SharedEffects.Of(skill).Harmful))
-                            throw e.Error($"命中時の効能が不正です。「{key}」");
+                            throw e.Error(Loc.T("Runtime.MartialHistory.Load.04", key));
                     useEffects = useEffects.Where(SharedEffects.SkillAllowed).ToArray();
                     hitEffects = hitEffects.Where(SharedEffects.SkillAllowed).ToArray();
                     breathEffects = breathEffects.Where(SharedEffects.SkillAllowed).ToArray();
                     if (useEffects.Length == 0 || hitEffects.Length == 0 || breathEffects.Length == 0)
-                        throw e.Error("sources 適用後の技能候補が不足しています。use、hit、breath を確認してください。");
+                        throw e.Error(Loc.Text("Runtime.MartialHistory.Load.05"));
                     effects = true;
                     break;
                 case "Style":
                     e.Only("id", "equipment", "debut", "min", "max", "endings");
                     var form = e.Choice<ArtForm>("id");
-                    if (form == ArtForm.Self) throw e.Error("自発の流派には Guard を指定してください。");
+                    if (form == ArtForm.Self) throw e.Error(Loc.Text("Runtime.MartialHistory.Load.06"));
                     int min = e.Number("min", 1, 300);
                     var equipment = Words("equipment");
                     foreach (var id in equipment)
@@ -72,18 +72,18 @@ internal static partial class MartialArts
                             ArtForm.Gaze or ArtForm.Mist => id == "natural",
                             _ => ItemDefinitions.All.TryGetValue(id, out var item) && item.Kind == Kind.Weapon && Gear.Starter(id)
                         };
-                        if (!valid) throw e.Error($"技能に使えない武具です。「{id}」");
+                        if (!valid) throw e.Error(Loc.T("Runtime.MartialHistory.Load.07", id));
                     }
                     list.Add(new(form, equipment, e.Number("debut", 1, 300), min, e.Number("max", min, 300), Names("endings")));
                     break;
-                default: throw e.Error("未知または重複した技能設定です。");
+                default: throw e.Error(Loc.Text("Runtime.MartialHistory.Load.08"));
             }
         }
         if (!names || !effects || list.Count == 0 || list.DistinctBy(s => s.Form).Count() != list.Count)
-            throw root.Error("Names、Effects、重複のない Style が必要です。");
+            throw root.Error(Loc.Text("Runtime.MartialHistory.Load.09"));
         styles = list.ToArray();
         writtenStyles = styles.Where(s => s.Form is not (ArtForm.Gaze or ArtForm.Mist)).ToArray();
-        if (writtenStyles.Length == 0) throw root.Error("技能書にできる流派が必要です。");
+        if (writtenStyles.Length == 0) throw root.Error(Loc.Text("Runtime.MartialHistory.Load.10"));
     }
 
     static T Sample<T>(Random rng, T[] pool) => pool[rng.Next(pool.Length)];
@@ -142,16 +142,16 @@ internal static partial class MartialArts
         int cooldown = rng.Next(3, 7) + duration + hits - 1 + range / 3 + (use != "" ? 2 : 0) + (hit != "" ? 1 : 0);
         Shape shape = form switch
         {
-            ArtForm.Gaze => Shape.視線, ArtForm.Mist => Shape.霧, ArtForm.Breath => Shape.吐息,
-            ArtForm.Sweep => Shape.円, ArtForm.Guard => Shape.自己中心, _ => Shape.接触
+            ArtForm.Gaze => Shape.Gaze, ArtForm.Mist => Shape.Mist, ArtForm.Breath => Shape.Breath,
+            ArtForm.Sweep => Shape.Ring, ArtForm.Guard => Shape.Self, _ => Shape.Touch
         };
         cooldown = SpellShapes.Cost(shape, cooldown);
-        string Feature(string key) => SharedEffects.Skill(key, out var op) ? Flora.Label(op) : key;
-        string elements = string.Join("と", new[] { hit, use }.Where(x => x != "").Select(Feature).Distinct());
-        if (elements == "") elements = form switch { ArtForm.Flurry => "連撃", ArtForm.Bash => "打撃", _ => "斬撃" };
+        string Feature(string key) => SharedEffects.Skill(key, out var op) ? Flora.Label(op) : Loc.Label(key);
+        string elements = string.Join(Loc.Text("Runtime.MartialHistory.Invent.01"), new[] { hit, use }.Where(x => x != "").Select(Feature).Distinct());
+        if (elements == "") elements = form switch { ArtForm.Flurry => Loc.Text("Runtime.MartialHistory.Invent.02"), ArtForm.Bash => Loc.Text("Runtime.MartialHistory.Invent.03"), _ => Loc.Text("Runtime.MartialHistory.Invent.04") };
         string title = ItemNames.Title(g, new Item { Id = g.Arts.Count + 1 }, site.Id);
-        string final = $"{elements}の{SpellShapes.Title(shape)}『{title}』";
-        for (int i = 2; g.Arts.Any(a => a.Name == final); i++) final = $"{elements}の{SpellShapes.Title(shape)}『{title}{i}』";
+        string final = Loc.T("Runtime.MartialHistory.Invent.05", elements, SpellShapes.Title(shape), title);
+        for (int i = 2; g.Arts.Any(a => a.Name == final); i++) final = Loc.T("Runtime.MartialHistory.Invent.06", elements, SpellShapes.Title(shape), title, i);
         origin = origin.Replace(name, final);
         name = final;
         int power = rng.Next(style.Min, style.Max + 1);
@@ -198,7 +198,7 @@ internal static partial class MartialArts
                 placed = true;
                 break;
             }
-            if (!placed) throw new InvalidDataException("技能書を置ける迷宮や遺跡がありません。");
+            if (!placed) throw new InvalidDataException(Loc.Text("Runtime.MartialHistory.Bury.01"));
         }
     }
 

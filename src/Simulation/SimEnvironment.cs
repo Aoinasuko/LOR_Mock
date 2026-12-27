@@ -140,10 +140,10 @@ public static partial class Sim
             if (Witnessed(g, null, a)) Afflicted(g, a, "Fell");
             ExposeGear(g, a, Hazard.Impact, fall * 4);
             fall = Math.Max(1, (fall * (100 - Talents.Cushion(a)) + 50) / 100);
-            Talents.Train(g, a, Talent.受け身);
-            Stats.Gain(g, a, Stat.耐久, 4);
-            Harm(g, null, a, g.Roll(4, 6), fall * 2, "落下");
-            Harm(g, null, a, 1, fall, "落下");
+            Talents.Train(g, a, Talent.Breakfall);
+            Stats.Gain(g, a, Stat.Endurance, 4);
+            Harm(g, null, a, g.Roll(4, 6), fall * 2, Loc.Text("Runtime.SimEnvironment.FallDamage.01"));
+            Harm(g, null, a, 1, fall, Loc.Text("Runtime.SimEnvironment.FallDamage.01"));
         }
     }
 
@@ -245,8 +245,8 @@ public static partial class Sim
         if (p.Hunger >= 100) { g.Log(Loc.T("Log.SimEnvironment.Forage.01")); return false; }
         if (!Edible(g, p.X, p.Y, p.Z)) { g.Log(Loc.T("Log.SimEnvironment.Forage.02")); return false; }
         EatPlant(g, p);
-        Talents.Train(g, p, Talent.採食);
-        Stats.Gain(g, p, Stat.知力, 3);
+        Talents.Train(g, p, Talent.Foraging);
+        Stats.Gain(g, p, Stat.Intellect, 3);
         return true;
     }
 
@@ -283,7 +283,7 @@ public static partial class Sim
             a.Hunger = Math.Max(0, a.Hunger - 1 - AnatomyRules.MissingPair(a, BodySlot.Stomach, BodySlot.Gut));
             if (before > 20 && a.Hunger <= 20 && a == g.Player) g.Log(Loc.T("Log.SimEnvironment.Metabolize.02"));
             if (before > 0 && a.Hunger == 0 && Ally(a)) Afflicted(g, a, "Starving");
-            if (a.Hunger == 0) Harm(g, null, a, 1, 2, "飢餓", impact: false);
+            if (a.Hunger == 0) Harm(g, null, a, 1, 2, Loc.Text("Runtime.SimEnvironment.Metabolize.01"), impact: false);
             if (a != g.Player && (!a.Companion || Family.Child(a)) && a.Diet == Diet.Omnivore && a.Hunger < 40)
                 a.Hunger = a.Role == Role.Captive ? 50 : 100;
         }

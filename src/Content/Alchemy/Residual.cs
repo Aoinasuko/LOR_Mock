@@ -10,7 +10,7 @@ public sealed partial class Residue
     public bool Armed, Party, Hostile;
     public bool Repeating;
     public Dictionary<int, long> Entered = [];
-    public char Symbol => Armed ? '!' : Formula.Form == Shape.霧 ? '%' : Formula.Spell ? '*' : '~';
+    public char Symbol => Armed ? '!' : Formula.Form == Shape.Mist ? '%' : Formula.Spell ? '*' : '~';
 }
 
 public partial class Game
@@ -35,11 +35,6 @@ internal static partial class Discipline
     public static IEnumerable<Residue> Covering(Game g, int x, int y, int z) =>
         g.Fields.Where(field => Within(g, field, x, y, z));
 
-    public static bool Hazard(Game g, int x, int y, int z) =>
-        g.Fields.Count > 0 && Covering(g, x, y, z).Any(field =>
-            Affects(g, field.Formula, field.Party, field.Hostile, g.Player) &&
-            field.Formula.Effects.Any(d => Harmful(d.Effect)));
-
     static bool Affects(Game g, Residue field, Actor target) =>
         target.Alive && Within(g, field, target.X, target.Y, target.Z) &&
         Affects(g, field.Formula, field.Party, field.Hostile, target);
@@ -60,19 +55,19 @@ internal static partial class Discipline
     static Actor? Owner(Game g, Residue field) => g.Player.Id == field.Owner ? g.Player :
         g.Actors.Find(a => a.Id == field.Owner);
 
-    static bool ContactField(Formula f) => !f.Spell || f.Form is Shape.霧 or Shape.罠;
+    static bool ContactField(Formula f) => !f.Spell || f.Form is Shape.Mist or Shape.Trap;
 
     // Only unconditional contact fire reaches an empty tile. Effects that
     // need a victim (inhalation, wounds, chance rolls) ignite on application.
     internal static bool ContactFire(Formula f) => f.Effects.Any(d =>
-        d.When == Trigger.接触 && d.Chance >= 100 &&
+        d.When == Trigger.Contact && d.Chance >= 100 &&
         (d.Effect is Essence.Fire or Essence.Ignite or Essence.Pillar or Essence.Scorch or Essence.BurnPaper ||
-         d.Element == "火炎"));
+         d.Element == "fire"));
 
     internal static bool BurningField(Residue field) =>
         !field.Armed && ContactField(field.Formula) && ContactFire(field.Formula);
 
-    static void Visit(Game g, Residue field, Actor target)
+    static void Visit(Game g, Residue field, Actor target, bool thrown = false)
     {
         if (!Affects(g, field, target))
         {
@@ -83,7 +78,7 @@ internal static partial class Discipline
         {
             field.Armed = false;
             field.End = g.Turn + field.Formula.Duration;
-            if (Sim.CanSee(g, field.X, field.Y, field.Z)) g.Log(Loc.T("Log.Residual.Visit.01", field.Formula.Name));
+            if (Sim.CanSee(g, field.X, field.Y, field.Z)) g.Log(Loc.T("Log.Residual.Visit.01", Loc.Label(field.Formula.Name)));
             // A trap triggers once, even if several creatures enter in one tick.
             Pulse(g, field);
             return;
@@ -91,7 +86,7 @@ internal static partial class Discipline
         var f = field.Formula;
         using var impact = new ItemGuard.Impact(g);
         bool entering = field.Entered.TryAdd(target.Id, g.Turn);
-        if (entering && !f.Spell && f.Form is Shape.液溜まり or Shape.飛散 or Shape.塗布) Sim.Wet(target);
+        if (entering && !f.Spell && f.Form is Shape.Pool or Shape.Splash or Shape.Coat) Sim.Wet(target);
         if (entering && field.Corrosion > 0) Sim.Corrode(g, target, field.Corrosion);
         if (field.Repeating)
         {
@@ -107,28 +102,33 @@ internal static partial class Discipline
             field.Entered[target.Id] = -1; // already resolved until this actor leaves
         }
         var source = Owner(g, field);
+        // A broken vial hits one part once. Entry tracking also covers the
+        // direct hit, so the new puddle cannot immediately dose it again.
+        int? part = thrown && entering && target.X == field.X && target.Y == field.Y
+            ? Sim.HitLocation(g, target) : null;
         foreach (var d in f.Effects)
         {
             if (!target.Alive) return;
-            if ((d.When == Trigger.滞在) == entering) continue;
-            if (Exposure.Apply(g, target, d, entering ? Encounter.Drift : Encounter.Stay,
-                field.Bonus, source, f.Spell))
+            if ((d.When == Trigger.Stay) == entering) continue;
+            if (part is int slot
+                ? PotionMixing.Apply(g, target, d with { Power = d.Power + field.Bonus }, source, slot)
+                : Exposure.Apply(g, target, d, entering ? Encounter.Drift : Encounter.Stay, field.Bonus, source, f.Spell))
             {
                 // The effect itself may just have recruited the target.
                 if (source == g.Player && target.Alive && target != source && Harmful(d.Effect) && !target.Hostile && !target.Companion)
                     Sim.Provoke(g, target);
-                if (target == g.Player) g.Log(Loc.T("Log.Residual.Visit.02", f.Name, Loc.Label(Flora.Label(d.Effect))));
+                if (target == g.Player) g.Log(Loc.T("Log.Residual.Visit.02", Loc.Label(f.Name), Loc.Label(Flora.Label(d.Effect))));
             }
         }
     }
 
-    static void Pulse(Game g, Residue field)
+    static void Pulse(Game g, Residue field, bool thrown = false)
     {
         for (int i = 0, count = g.Actors.Count; i <= count; i++)
         {
             var actor = i == count ? g.Player : g.Actors[i];
             bool wasArmed = field.Armed;
-            Visit(g, field, actor);
+            Visit(g, field, actor, thrown);
             if (wasArmed && !field.Armed) return;
         }
         if (!BurningField(field)) return;
@@ -163,10 +163,10 @@ internal static partial class Discipline
         }
     }
 
-    public static void Place(Game g, Formula f, int bonus, Actor source, int x, int y, int z)
+    public static void Place(Game g, Formula f, int bonus, Actor source, int x, int y, int z, bool thrown = false)
     {
-        if (f.Spell && f.Form is Shape.霧 or Shape.胞子 or Shape.魔法陣) { Spread(g,f,bonus,source,x,y,z); return; }
-        bool trap = f.Spell && f.Form == Shape.罠;
+        if (f.Spell && f.Form is Shape.Mist or Shape.Spore or Shape.Sigil) { Spread(g,f,bonus,source,x,y,z); return; }
+        bool trap = f.Spell && f.Form == Shape.Trap;
         var field = new Residue
         {
             Formula = f,
@@ -187,7 +187,7 @@ internal static partial class Discipline
             g.Fields.Add(field);
             g.IndexedFields = -1;
         }
-        Pulse(g, field);
+        Pulse(g, field, thrown);
     }
 
     public static bool CanThrow(Game g, Formula f, int x, int y)
@@ -196,16 +196,5 @@ internal static partial class Discipline
         return !f.Spell && p.Distance(x, y) <= f.Range && g.Inside(x, y, p.Z) &&
             g.At(x, y, p.Z) is { Passable: true } or { Open: true } &&
             Sim.CanSee(g, x, y, p.Z) && Sim.Clear(g, p.X, p.Y, x, y, p.Z);
-    }
-
-    public static bool Throw(Game g, Item vial, int x, int y)
-    {
-        if (vial.Kind != Kind.Potion || vial.Formula is not { Spell: false } f || !vial.Identified ||
-            vial.Rarity == Rarity.Unique || Markets.Unpaid(vial) || !CanThrow(g, f, x, y) ||
-            !g.Player.Bag.Remove(vial)) return false;
-        ItemKnowledge.Learn(g, vial);
-        g.Log(Loc.T("Log.Residual.Throw.01", vial.Label));
-        Place(g, f, Bonus(vial), g.Player, x, y, g.Player.Z);
-        return true;
     }
 }

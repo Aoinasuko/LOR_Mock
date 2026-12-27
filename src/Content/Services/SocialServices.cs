@@ -91,7 +91,7 @@ internal static class SocialServices
         foreach (var e in root.Elements())
         {
             string id = e.Required("id");
-            if (e.HasElements) throw e.Error("子要素を指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.SocialServices.Load.01"));
             if (e.Name == "Lot")
             {
                 e.Only("id", "compact", "slum", "town", "class");
@@ -99,16 +99,16 @@ internal static class SocialServices
                 if (facility is Facility.None or Facility.Barracks or Facility.Home or Facility.Market ||
                     !plots.TryAdd(facility, new(e.Number("compact", 0, 100), e.Number("slum", 0, 100),
                         e.Number("town", 0, 100), ModHooks.Bind<Facility_Behavior>(e))))
-                    throw e.Error($"施設 {id} の種別・重複を確認してください。");
+                    throw e.Error(Loc.T("Runtime.SocialServices.Load.02", id));
                 continue;
             }
-            if (e.Name != "Service" || Offers.Any(s => s.Id == id)) throw e.Error($"不明な定義または重複 {id}");
+            if (e.Name != "Service" || Offers.Any(s => s.Id == id)) throw e.Error(Loc.T("Runtime.SocialServices.Load.03", id));
             Offers.Add(Read(e));
         }
         foreach (var f in Enum.GetValues<Facility>().Except([Facility.None, Facility.Barracks, Facility.Home, Facility.Market]))
-            if (!plots.ContainsKey(f)) throw root.Error($"施設 {f} の Lot が必要です。");
+            if (!plots.ContainsKey(f)) throw root.Error(Loc.T("Runtime.SocialServices.Load.04", f));
         foreach (var guild in Guilds.Rules.Values.Where(r => r.Service == GuildService.Custom))
-            if (!Offers.Any(s => s.Guild == guild.Id)) throw root.Error($"ギルド {guild.Id} の Service が必要です。");
+            if (!Offers.Any(s => s.Guild == guild.Id)) throw root.Error(Loc.T("Runtime.SocialServices.Load.05", guild.Id));
     }
 
     internal static Offer Read(XElement e)
@@ -127,7 +127,7 @@ internal static class SocialServices
             effect != null && !SharedEffects.TryResolve(effect, out _) || start == end ||
             guild != null && (!Guilds.Rules.TryGetValue(guild, out var rule) || rule.Service != GuildService.Custom ||
                 role != null || facility != null || e.Flag("broker") || e.Attribute("affinity") != null || e.Attribute("required") != null))
-            throw e.Error($"サービス {id} の技能・効能・時間・ギルドを確認してください。");
+            throw e.Error(Loc.T("Runtime.SocialServices.Read.01", id));
         return new(id, Tr("name"), Tr("info"), guild, role, facility, e.Flag("broker"),
             e.IntOr("required", -100, -100, 100), e.IntOr("fee", guild == null ? 0 : Guilds.Rules[guild].Fee, 0, 100000),
             start, end, e.IntOr("affinity", 0, -100, 100), skill, effect, e.IntOr("power", 1, 1, 999),

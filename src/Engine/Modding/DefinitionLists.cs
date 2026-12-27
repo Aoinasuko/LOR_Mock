@@ -11,22 +11,22 @@ internal static class DefinitionLists
     internal static IEnumerable<XElement> Entries(XElement field)
     {
         if (field.Nodes().OfType<XText>().Any(x => !string.IsNullOrWhiteSpace(x.Value)))
-            throw field.Error($"{field.Name} の値は1件ずつ li に指定してください。");
+            throw field.Error(Loc.T("Runtime.DefinitionLists.Entries.01", field.Name));
         foreach (var child in field.Elements())
-            yield return child.Name == "li" ? child : throw child.Error($"{field.Name} の子要素には li を指定してください。");
+            yield return child.Name == "li" ? child : throw child.Error(Loc.T("Runtime.DefinitionLists.Entries.02", field.Name));
     }
 
     static string Token(XElement node)
     {
         string text = Text(node);
-        if (text.Any(char.IsWhiteSpace)) throw node.Error("li に複数の値は指定できません。");
+        if (text.Any(char.IsWhiteSpace)) throw node.Error(Loc.Text("Runtime.DefinitionLists.Token.01"));
         return text;
     }
 
     static string Pair(XElement row, string key, string second, string? reference = null)
     {
         UniqueFields(row);
-        if (row.Elements().Count() != 2) throw row.Error($"li には {key} と {second} を指定してください。");
+        if (row.Elements().Count() != 2) throw row.Error(Loc.T("Runtime.DefinitionLists.Pair.01", key, second));
         string left = Value(row,key);
         if (reference != null) left = Resolve(row.Element(key)!, reference, left);
         return left + ":" + Value(row,second);
@@ -35,7 +35,7 @@ internal static class DefinitionLists
     static string Part(XElement row)
     {
         if (row.Element("Choices") is not { } choices) return Pair(row, "ID", "Count");
-        if (row.Elements().Count() != 2) throw row.Error("Choices と Count を指定してください。");
+        if (row.Elements().Count() != 2) throw row.Error(Loc.Text("Runtime.DefinitionLists.Part.01"));
         return string.Join('|', Entries(choices).Select(Token)) + ":" + Value(row,"Count");
     }
 
@@ -43,9 +43,9 @@ internal static class DefinitionLists
     {
         UniqueFields(row);
         if (row.Elements().Any(f => f.Name != "Args" && f.Name != "Command"))
-            throw row.Error("生成命令には Command と Args を指定してください。");
+            throw row.Error(Loc.Text("Runtime.DefinitionLists.Command.01"));
         var command = Value(row,"Command");
-        if (command.Any(char.IsWhiteSpace) || command.Contains(';')) throw row.Error("命令は1つずつ指定してください。");
+        if (command.Any(char.IsWhiteSpace) || command.Contains(';')) throw row.Error(Loc.Text("Runtime.DefinitionLists.Command.02"));
         var args = row.Element("Args") is { } values ? Entries(values).Select(Token) : [];
         return string.Join(' ', args.Prepend(command));
     }
@@ -62,23 +62,23 @@ internal static class DefinitionLists
             "Parchment" => key + "/" + Value(li,"Condition") + "/" + Value(li,"ItemID"),
             "Satchel" => key + "/" + Value(li,"Boon") + "/" + Value(li,"Kind"),
             "Journal" => key + "/" + Value(li,"Mode"),
-            _ => throw li.Error("この種類のユニーク道具は未定義です。")
+            _ => throw li.Error(Loc.Text("Runtime.DefinitionLists.Source.01"))
         };
     }
 
     static string Material(XElement li)
     {
-        if (li.Elements().Count() != 1) throw li.Error("Group または MaterialID を1つ指定してください。");
+        if (li.Elements().Count() != 1) throw li.Error(Loc.Text("Runtime.DefinitionLists.Material.01"));
         var elem = li.Elements().Single();
         if (elem.Name == "MaterialID") Find(elem,"MaterialDef",Token(elem));
-        else if (elem.Name != "Group") throw elem.Error("Group または MaterialID を指定してください。");
+        else if (elem.Name != "Group") throw elem.Error(Loc.Text("Runtime.DefinitionLists.Material.02"));
         return Token(elem);
     }
 
     static string PlainText(XElement li)
     {
         var text = Text(li);
-        if (text.Contains('|')) throw li.Error("語句に | は使用できません。");
+        if (text.Contains('|')) throw li.Error(Loc.Text("Runtime.DefinitionLists.PlainText.01"));
         return text;
     }
 
@@ -114,7 +114,7 @@ internal static class DefinitionLists
             ("UniqueToolDef","Source") => Join(Source),
             ("PlaylistDef","Scenes") => Join(Token,","),
             ("FoodSourceDef","Names") when (string?)owner.Element("Kind") == "Inedible" => Refs("CreatureDef"),
-            ("FoodSourceDef","Names") when (string?)owner.Element("Type") == "魚" => Join(x => Value(x,"Label"),"|"),
+            ("FoodSourceDef","Names") when (string?)owner.Element("Type") == "Fish" => Join(x => Value(x,"Label"),"|"),
             ("FoodSourceDef","Names") or ("CreatureMutationDef","Forms" or "Hides") or ("StructureVariantDef","Names")
                 or ("FaithDef","Names") or ("Names","Prefixes") or ("TechniqueStyleDef","Endings") => Join(PlainText,"|"),
             ("ArmorCoverageDef","Regions") or ("BuildingPlanDef","Groups" or "Teachers") or

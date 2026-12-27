@@ -8,8 +8,8 @@
     <Price>4</Price>
     <Material>grain</Material>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>14</Value></li>
-      <li><Stat>器用</Stat><Value>10</Value></li>
+      <li><Stat>Endurance</Stat><Value>14</Value></li>
+      <li><Stat>Dexterity</Stat><Value>10</Value></li>
     </Nutrition>
   </FoodDef>
   <FoodDef>
@@ -20,11 +20,11 @@
     <Price>3</Price>
     <Material>grain</Material>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>12</Value></li>
-      <li><Stat>筋力</Stat><Value>8</Value></li>
+      <li><Stat>Endurance</Stat><Value>12</Value></li>
+      <li><Stat>Strength</Stat><Value>8</Value></li>
     </Nutrition>
     <Cooking>
-      <Type>パン</Type>
+      <Type>Bread</Type>
     </Cooking>
   </FoodDef>
   <FoodDef>
@@ -36,11 +36,11 @@
     <Price>2</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>魅力</Stat><Value>10</Value></li>
-      <li><Stat>魔力</Stat><Value>6</Value></li>
+      <li><Stat>Charisma</Stat><Value>10</Value></li>
+      <li><Stat>Magic</Stat><Value>6</Value></li>
     </Nutrition>
     <Cooking>
-      <Type>木の実</Type>
+      <Type>Nuts</Type>
     </Cooking>
   </FoodDef>
   <FoodDef>
@@ -51,8 +51,8 @@
     <Price>4</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>知力</Stat><Value>16</Value></li>
-      <li><Stat>器用</Stat><Value>12</Value></li>
+      <li><Stat>Intellect</Stat><Value>16</Value></li>
+      <li><Stat>Dexterity</Stat><Value>12</Value></li>
     </Nutrition>
   </FoodDef>
   <FoodDef>
@@ -63,9 +63,9 @@
     <Price>5</Price>
     <Material>grain</Material>
     <Nutrition>
-      <li><Stat>魔力</Stat><Value>20</Value></li>
-      <li><Stat>知力</Stat><Value>10</Value></li>
-      <li><Stat>魅力</Stat><Value>8</Value></li>
+      <li><Stat>Magic</Stat><Value>20</Value></li>
+      <li><Stat>Intellect</Stat><Value>10</Value></li>
+      <li><Stat>Charisma</Stat><Value>8</Value></li>
     </Nutrition>
   </FoodDef>
   <FoodDef>
@@ -76,9 +76,9 @@
     <Price>6</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>筋力</Stat><Value>20</Value></li>
-      <li><Stat>耐久</Stat><Value>14</Value></li>
-      <li><Stat>魅力</Stat><Value>10</Value></li>
+      <li><Stat>Strength</Stat><Value>20</Value></li>
+      <li><Stat>Endurance</Stat><Value>14</Value></li>
+      <li><Stat>Charisma</Stat><Value>10</Value></li>
     </Nutrition>
   </FoodDef>
   <FoodDef>
@@ -89,12 +89,12 @@
     <Price>3</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>筋力</Stat><Value>14</Value></li>
-      <li><Stat>器用</Stat><Value>6</Value></li>
+      <li><Stat>Strength</Stat><Value>14</Value></li>
+      <li><Stat>Dexterity</Stat><Value>6</Value></li>
     </Nutrition>
     <WildOnly>true</WildOnly>
     <Cooking>
-      <Type>肉</Type>
+      <Type>Meat</Type>
       <Raw>true</Raw>
     </Cooking>
   </FoodDef>
@@ -106,12 +106,12 @@
     <Price>3</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>9</Value></li>
-      <li><Stat>器用</Stat><Value>4</Value></li>
+      <li><Stat>Endurance</Stat><Value>9</Value></li>
+      <li><Stat>Dexterity</Stat><Value>4</Value></li>
     </Nutrition>
     <FreshHours>288</FreshHours>
     <Cooking>
-      <Type>卵</Type>
+      <Type>Egg</Type>
       <Raw>true</Raw>
     </Cooking>
   </FoodDef>
@@ -123,14 +123,14 @@
     <Price>180</Price>
     <Material>raw</Material>
     <Nutrition>
-      <li><Stat>筋力</Stat><Value>20</Value></li>
-      <li><Stat>耐久</Stat><Value>25</Value></li>
-      <li><Stat>魔力</Stat><Value>30</Value></li>
+      <li><Stat>Strength</Stat><Value>20</Value></li>
+      <li><Stat>Endurance</Stat><Value>25</Value></li>
+      <li><Stat>Magic</Stat><Value>30</Value></li>
     </Nutrition>
     <WildOnly>true</WildOnly>
     <FreshHours>720</FreshHours>
     <Cooking>
-      <Type>卵</Type>
+      <Type>Egg</Type>
       <Raw>true</Raw>
     </Cooking>
   </FoodDef>

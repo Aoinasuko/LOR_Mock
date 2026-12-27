@@ -11,22 +11,22 @@ internal sealed partial class FixBuild
         // Floor is a text grid. Unlike an attribute-only definition it has a
         // meaningful body, with indentation allowed around (not in) each row.
         if (row.Name != "Floor" || row.HasElements || row.Attributes().Any(a => a.Name != "z"))
-            throw row.Error($"{Id} の Floor には z 属性と地形の文字列を指定してください。");
+            throw row.Error(Loc.T("Runtime.FixFloor.ReadFloor.01", Id));
         int z = row.Number("z", Game.MinZ, Game.MaxZ);
         int width = RadiusX * 2 + 1, height = RadiusY * 2 + 1;
         string[] lines = row.Value.ReplaceLineEndings("\n").Trim(' ', '\t', '\n').Split('\n');
         if (lines.Length != height)
-            throw row.Error($"{Id} の z={z} は {height} 行必要です。現在 {lines.Length} 行です。");
+            throw row.Error(Loc.T("Runtime.FixFloor.ReadFloor.02", Id, z, height, lines.Length));
         for (int y = 0; y < height; y++)
         {
             string line = lines[y] = lines[y].Trim(' ', '\t');
             if (line.Length != width)
-                throw row.Error($"{Id} の z={z}、{y + 1} 行目は {width} 文字必要です。現在 {line.Length} 文字です。");
+                throw row.Error(Loc.T("Runtime.FixFloor.ReadFloor.03", Id, z, y + 1, width, line.Length));
             for (int x = 0; x < width; x++)
                 if (!".=#XoOP+R^g,Y:?v_".Contains(line[x]))
-                    throw row.Error($"{Id} の z={z}、{y + 1} 行 {x + 1} 列の地形「{line[x]}」は未定義です。");
+                    throw row.Error(Loc.T("Runtime.FixFloor.ReadFloor.04", Id, z, y + 1, x + 1, line[x]));
         }
-        if (!Floors.TryAdd(z, lines)) throw row.Error($"{Id} の z={z} が重複しています。");
+        if (!Floors.TryAdd(z, lines)) throw row.Error(Loc.T("Runtime.FixFloor.ReadFloor.05", Id, z));
     }
 
     internal void Paint(Game g, Site site, Biome biome, Heritage.Suite? decor)

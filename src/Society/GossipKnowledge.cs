@@ -44,7 +44,7 @@ internal static partial class TownGossip
         var spells = Discipline.Spells(g).Select(f => f.Name)
             .Concat(designs.Where(i => i.Kind == Kind.Book).Select(i => i.Effect))
             .Concat(p.UntriedSpells.Keys).Distinct();
-        Offer(spells.Where(s => s is not ("" or "白紙") &&
+        Offer(spells.Where(s => s is not ("" or "Blank") &&
             (!p.Skills.Contains(s) || SpellKnowledge.Unknown(p, s))), s => "spell/" + s, s =>
         {
             bool untried = p.UntriedSpells.TryGetValue(s, out int number);

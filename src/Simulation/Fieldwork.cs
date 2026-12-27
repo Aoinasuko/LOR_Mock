@@ -18,8 +18,8 @@ internal static class Fieldwork
     {
         bool wood = job.Tool == Mining.Axe;
         int difficulty = job.Down(p) ? 960 : wood ? 600 : 740;
-        int rate = 25 + (job.Selected == tool ? job.Rating : ToolRating(tool)) + 5 * Stats.Value(p, Stat.筋力) + 3 * Stats.Value(p, Stat.耐久) +
-            2 * Talents.Level(p, wood ? Talent.伐採 : Talent.採掘);
+        int rate = 25 + (job.Selected == tool ? job.Rating : ToolRating(tool)) + 5 * Stats.Value(p, Stat.Strength) + 3 * Stats.Value(p, Stat.Endurance) +
+            2 * Talents.Level(p, wood ? Talent.Felling : Talent.Mining);
         return Duration(p, difficulty, rate);
     }
 
@@ -37,8 +37,8 @@ internal static class Fieldwork
         };
         int work = 160 + plan.Units * (effort + material.WeightPercent) +
             90 * plan.Extras.Sum(c => c.Amount);
-        int rate = 35 + 6 * Stats.Value(p, Stat.器用) + 4 * Stats.Value(p, Stat.筋力) +
-            2 * Talents.Level(p, Talent.道具製作);
+        int rate = 35 + 6 * Stats.Value(p, Stat.Dexterity) + 4 * Stats.Value(p, Stat.Strength) +
+            2 * Talents.Level(p, Talent.Toolmaking);
         return Duration(p, work, rate);
     }
 
@@ -86,7 +86,7 @@ internal static class Fieldwork
                 if (t.Pillar != id || Mining.BestTool(g, required, id, out _) is not { } used) return false;
                 t.Pillar = null;
                 ToolUses.Used(g, used, required, x, y, z);
-                Talents.Train(g, p, required == Mining.Axe ? Talent.伐採 : Talent.採掘);
+                Talents.Train(g, p, required == Mining.Axe ? Talent.Felling : Talent.Mining);
                 g.Log(Loc.T("Log.Fieldwork.Dig.03", material.Name));
                 Markets.BreakPillar(g, t);
                 Stability.Changed(g, x, y, z);

@@ -55,7 +55,7 @@ public static partial class Sim
             var source = Originator(g, curse.Source);
             var def = SharedEffects.Of(curse.Effect);
             int slot = HitLocation(g, carrier);
-            int SpellWard(Actor a, int part) => curse.Magic && curse.Element != "魔法" ? Resistance(a, part, "魔法") : 0;
+            int SpellWard(Actor a, int part) => curse.Magic && curse.Element != "magic" ? Resistance(a, part, "magic") : 0;
             int damage = Scale(1 + curse.Power / 6, SpellWard(carrier, slot));
             WoundHit(g, source, carrier, slot, damage, curse.Element, WoundDefinitions.ForElement(curse.Element, curse.Power), def.Name);
             if (!carrier.Alive) return;

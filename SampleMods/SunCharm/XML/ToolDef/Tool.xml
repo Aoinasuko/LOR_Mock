@@ -9,6 +9,6 @@
     <Power>4</Power>
     <Weight>60</Weight>
     <Price>25</Price>
-    <Effect>一度使うと MP を回復し、日向で魔力を得るようになる。</Effect>
+    <Description>一度使うと MP を回復し、日向で魔力を得るようになる。</Description>
   </ToolDef>
 </Defs>

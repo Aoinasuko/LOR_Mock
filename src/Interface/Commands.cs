@@ -244,10 +244,10 @@ internal sealed partial class Adventure
         }
         else if (i.Kind == Kind.Sign) SignActions(i, actions);
         else if (i.Kind == Kind.Cage) actions.Add(new(Loc.T("UI.Commands.ItemMenu.05"), details, () => Act(() => Society.Drop(g, i)), Gold));
-        else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && !Arrows.Oil(i.Effect) && i.Effect != "白紙")
+        else if (i.Kind is not (Kind.Blood or Kind.Material or Kind.Gold) && i.Effect != "Blank")
             actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), details,
                 () => UseWithRisk(i, () => ItemMenu(i, index)), Hue(i)));
-        if (i.Identified && i.Kind == Kind.Potion && i.Formula is { Spell: false } fluid && !Effect_Enhance.Targeted(fluid))
+        if (i.Identified && Society.Shatters(i) && Society.Throwable(i))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.13"), details, () => AimPotion(i, index), Aqua));
         if (useOnly)
         {
@@ -261,19 +261,20 @@ internal sealed partial class Adventure
         }
         if (PlantKnowledge.NeedsAppraisal(g, i))
         {
-            if (KnowsSpell("鑑定"))
+            if (KnowsSpell("identify"))
             {
-                int cost = Talents.Cost(P, "鑑定");
+                int cost = Talents.Cost(P, "identify");
                 int loss = Mana.VitalCost(g, P, cost);
-                bool ready = CanCast("鑑定");
+                bool ready = CanCast("identify");
                 string warning = loss > 0 && ready ? CastWarning(cost) + "\n\n" : "";
-                actions.Add(new(Loc.T("UI.Commands.ItemMenu.18", StockLabel("鑑定"), CastPrice(cost)), StockNotes("鑑定") + warning + details,
-                    !ready ? null : () => ConfirmCastCost("鑑定", () => Act(() => Society.Identify(g, i, true)), ResumeItemMenu()),
+                actions.Add(new(Loc.T("UI.Commands.ItemMenu.18", StockLabel("identify"), CastPrice(cost)), StockNotes("identify") + warning + details,
+                    !ready ? null : () => ConfirmCastCost("identify", () => Act(() => Society.Identify(g, i, true)), ResumeItemMenu()),
                     !ready ? Dim : loss == 0 ? Paper : Coral));
             }
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.19"), details, () => Act(() => Society.Identify(g, i, false))));
         }
-        if (i.Identified && !Wonders.InfiniteWand(i) && i.Formula is { } research)
+        if (i.Identified && !Wonders.InfiniteWand(i) && i.Formula is { } research &&
+            !research.Id.StartsWith("fixed-", StringComparison.Ordinal))
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.20"), ResearchNotes(research), () => ResearchLine(research, () => ItemMenu(i, index)), Aqua));
         if (i.Identified && i.Rarity == Rarity.Unique)
             actions.Add(new(Loc.T("UI.Commands.ItemMenu.21"), details,
@@ -300,7 +301,7 @@ internal sealed partial class Adventure
 
     void Identify(bool magic, Action cancel)
     {
-        Open(magic ? Loc.T("UI.Commands.Identify.01", CastPrice(Talents.Cost(P, "鑑定"))) : Loc.T("UI.Commands.Identify.02"), Appraisable().Select(i =>
+        Open(magic ? Loc.T("UI.Commands.Identify.01", CastPrice(Talents.Cost(P, "identify"))) : Loc.T("UI.Commands.Identify.02"), Appraisable().Select(i =>
             CarriedItem(i, () => Act(() => Society.Identify(g, i, magic)))), cancel);
     }
     void Spells() => Spells(0);
@@ -362,12 +363,12 @@ internal sealed partial class Adventure
         string label = SpellKnowledge.Label(P, s);
         if (s == Recall.Spell) OpenRecall(null, Back);
         else if (Discipline.Spell(g, s) is { } formula) AimSpell(formula, null, Back);
-        else if (s == "火矢" || Spellcraft.Attack(s))
+        else if (s == "fireArrow" || Spellcraft.Attack(s))
         {
             const int range = 8;
             void CastAt(Actor a)
             {
-                if (s == "火矢") Attack(a, true, Back);
+                if (s == "fireArrow") Attack(a, true, Back);
                 else CheckStrike(a, () => Act(() => Spellcraft.Cast(g, a, s)), Back, s, unknown);
             }
             if (g.LockedTarget is { } chosen)
@@ -383,20 +384,20 @@ internal sealed partial class Adventure
                 new Row(TargetName(a), Loc.T("UI.Commands.ChooseSpell.03", range, CastPrice(Talents.Cost(P, s))) + (Illusion(a)?.Hint ?? Profile(a)),
                     () => CastAt(a), a.Hostile ? Coral : Paper)), Back);
         }
-        else if (unknown && s is ("鑑定" or Wands.ChargeSpell))
+        else if (unknown && s is ("identify" or Wands.ChargeSpell))
         {
-            var items = s == "鑑定" ? Appraisable() : P.Bag.Where(Wands.NeedsCharge);
+            var items = s == "identify" ? Appraisable() : P.Bag.Where(Wands.NeedsCharge);
             Open(label + Loc.T("UI.Commands.ChooseSpell.04"), items.Select(i =>
-                CarriedItem(i, () => Act(() => s == "鑑定" ? Society.Identify(g, i, true) : Wands.Recharge(g, P, i)),
+                CarriedItem(i, () => Act(() => s == "identify" ? Society.Identify(g, i, true) : Wands.Recharge(g, P, i)),
                     CastPrice(Talents.Cost(P, s)) + Loc.T("UI.Commands.ChooseSpell.06")))
                 .DefaultIfEmpty(new Row(Loc.T("UI.Commands.ChooseSpell.07"), Loc.T("UI.Commands.ChooseSpell.08"), Back, Dim)), Back);
         }
         else if (unknown && Mana.VitalCost(g, P, Talents.Cost(P, s)) == 0)
             Confirm(label + Loc.T("UI.Commands.ChooseSpell.09"), Loc.T("UI.Commands.ChooseSpell.10", CastPrice(Talents.Cost(P, s))), Invoke, Back);
         else if (unknown) Invoke();
-        else if (s == "鑑定") Identify(true, Back);
+        else if (s == "identify") Identify(true, Back);
         else if (s == Wands.ChargeSpell) ChargeMenu(Back);
-        else if (s == "治癒") Healing(Invoke, Back);
+        else if (s == "heal") Healing(Invoke, Back);
         else Invoke();
     }
     void Rest(bool inn = false)
@@ -451,7 +452,7 @@ internal sealed partial class Adventure
         {
             RoadActions(a, menu);
             if (a.Role == Role.Animal && !a.Companion && a.CaravanId == 0)
-                menu.Add(new(Loc.T("UI.Commands.Meet.02"), Loc.T("UI.Commands.Meet.03", Talents.Level(P, Talent.調教), TameChance(a)) + data, () => Act(() => Society.Tame(g, a)), Moss));
+                menu.Add(new(Loc.T("UI.Commands.Meet.02"), Loc.T("UI.Commands.Meet.03", Talents.Level(P, Talent.Taming), TameChance(a)) + data, () => Act(() => Society.Tame(g, a)), Moss));
             if (a.Companion && !a.Hostile && a.CanBePet)
                 menu.Add(new(Loc.T("Interaction.NamePet"), Loc.T("Interaction.PetHint") + "\n\n" + data, () => NamePet(a), Aqua));
             if (!a.Hostile && Justice.Refuses(g, a))
@@ -500,6 +501,6 @@ internal sealed partial class Adventure
     {
         void Hit() => Act(() => spell ? Sim.Cast(g, a) : Sim.Attack(g, a));
         cancel ??= a.Hostile ? CloseMenu : () => Meet(a);
-        CheckStrike(a, Hit, cancel, spell ? "火矢" : null, spell && SpellKnowledge.Unknown(P, "火矢"));
+        CheckStrike(a, Hit, cancel, spell ? "fireArrow" : null, spell && SpellKnowledge.Unknown(P, "fireArrow"));
     }
 }

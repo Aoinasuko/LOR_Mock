@@ -86,7 +86,7 @@ MOD の `XML/FaithDef/Moon.xml` に [FaithDef](../XML/FaithDef/Faiths.xml) を�
     </Items>
     <Class>Resanagia.Faith_Magic</Class>
     <Stats>
-      <li><ID>知力</ID><Every>18</Every></li>
+      <li><ID>Intellect</ID><Every>18</Every></li>
     </Stats>
     <Skills>
       <li><ID>reading</ID><Every>12</Every></li>

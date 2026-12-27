@@ -47,6 +47,6 @@ internal sealed partial class Adventure
     }
 
     void DisarmMenu() => ChooseSquare(Loc.T("UI.Shortcuts.Actions.14"), (x, y) =>
-        ResolveSquare(Loc.T("UI.Traps.DisarmMenu.01", Talents.Level(P, Talent.探知), Stats.Value(P, Stat.器用),
-            Talents.Level(P, Talent.窃盗)), DoorAndTrapRows(x, y), DisarmMenu));
+        ResolveSquare(Loc.T("UI.Traps.DisarmMenu.01", Talents.Level(P, Talent.Detection), Stats.Value(P, Stat.Dexterity),
+            Talents.Level(P, Talent.Theft)), DoorAndTrapRows(x, y), DisarmMenu));
 }

@@ -48,9 +48,9 @@ internal static class FixedFormulas
         {
             e.Only("id", "spell", "offensive", "shape", "range", "radius", "duration", "cost", "workshop", "class");
             string id = e.Required("id");
-            if (e.Name != "Formula" || !e.HasElements || id.Contains(' ') || id is "水" or "毒液" or "白紙" ||
+            if (e.Name != "Formula" || !e.HasElements || id.Contains(' ') || id is "water" or "venom" or "Blank" ||
                 !recipes.TryAdd(id, new(e.Flag("spell"), e.Flag("workshop"), e)))
-                throw e.Error($"固定処方 {id} の重複または内容を確認してください。");
+                throw e.Error(Loc.T("Runtime.FixedFormulas.Index.01", id));
         }
     }
     // Items are indexed before the shared effects table. Keep the source row for precise errors at resolution.
@@ -60,7 +60,7 @@ internal static class FixedFormulas
     }
     internal static bool Has(string key) => recipes.ContainsKey(key);
     internal static bool Is(Kind kind, string key) => recipes.TryGetValue(key, out var r) &&
-        (r.Spell ? kind is Kind.Scroll or Kind.Book : kind == Kind.Potion);
+        (r.Spell ? kind is Kind.Scroll or Kind.Book or Kind.Wand : kind == Kind.Potion);
     internal static bool Circulates(string key) => !recipes.TryGetValue(key, out var r) || r.Workshop;
     internal static bool Stock(string key, Kind medium) => !recipes.TryGetValue(key, out var r) ||
         r.Workshop && ItemDefinitions.All.Values.Any(i => i.Kind == medium && i.Effect == key);
@@ -75,32 +75,32 @@ internal static class FixedFormulas
             var e = entry.Source;
             if (ElementData.Attacks.ContainsKey(id) || SharedEffects.Skill(id, out _) ||
                 !ItemDefinitions.All.Values.Any(d => d.Effect == id && Is(d.Kind, id)))
-                throw e.Error($"固定処方 {id} は技名と重複するか、ItemDef に対応する品目がありません。");
+                throw e.Error(Loc.T("Runtime.FixedFormulas.Load.01", id));
             if (e.Name == "Potion")
             {
                 var effect = e.Choice<Essence>("effect");
                 int power = Math.Min(35, e.Number("power", 1, 9999));
-                entry.Definition = new("fixed-" + id, id, 0, 0, "", "", [new(effect, power, 100, Delivery.薬液)], "",
-                    false, Discipline.Harmful(effect), 0, 5, 0, Shape.塗布) { Profile = "coat" };
+                entry.Definition = new("fixed-" + id, id, 0, 0, "", "", [new(effect, power, 100, Delivery.Potion)], "",
+                    false, Discipline.Harmful(effect), 0, 5, 0, Shape.Coat) { Profile = "coat" };
                 continue;
             }
             var profile = SpellShapes.Find(e, e.Required("shape"), entry.Spell);
             int range = e.IntOr("range", !entry.Spell && profile.PotionRange is { } r ? r : profile.MaxRange, 0, 20);
-            int duration = e.IntOr("duration", profile.Form is Shape.罠 or Shape.霧 or Shape.液溜まり ? profile.MinTurns : 0, 0, 200);
-            if ((range == 0) != (profile.Form is Shape.自己中心 or Shape.円) || profile.Form == Shape.接触 && range != 1 ||
-                duration == 0 && profile.Form is Shape.罠 or Shape.霧 or Shape.液溜まり)
-                throw e.Error("固定処方の射程または持続時間を確認してください。");
+            int duration = e.IntOr("duration", profile.Form is Shape.Trap or Shape.Mist or Shape.Pool ? profile.MinTurns : 0, 0, 200);
+            if ((range == 0) != (profile.Form is Shape.Self or Shape.Ring) || profile.Form == Shape.Touch && range != 1 ||
+                duration == 0 && profile.Form is Shape.Trap or Shape.Mist or Shape.Pool)
+                throw e.Error(Loc.Text("Runtime.FixedFormulas.Load.02"));
             var doses = e.Elements().Select(d =>
             {
                 d.Only("effect", "power", "chance", "method", "trigger", "element", "wound",
                     "onHitEffect", "onHitShape", "onHitPower", "onHitElement", "onHitWound");
                 var onHit = HitSpells.Read(d);
-                if (onHit != null && !entry.Spell) throw d.Error("命中時の追加呪文は魔法に指定してください。");
-                var method = d.Attribute("method") == null ? entry.Spell ? Delivery.魔力波 : Delivery.薬液 : d.Choice<Delivery>("method");
-                var trigger = d.Attribute("trigger") == null ? Trigger.接触 : d.Choice<Trigger>("trigger");
-                if (d.Name != "Dose" || d.HasElements || trigger == Trigger.滞在 && duration < profile.Delay ||
-                    trigger == Trigger.吸入 && !Exposure.Air(method) && method != Delivery.飛沫)
-                    throw d.Error("固定処方の発生手段と発動条件を確認してください。");
+                if (onHit != null && !entry.Spell) throw d.Error(Loc.Text("Runtime.FixedFormulas.Load.03"));
+                var method = d.Attribute("method") == null ? entry.Spell ? Delivery.Wave : Delivery.Potion : d.Choice<Delivery>("method");
+                var trigger = d.Attribute("trigger") == null ? Trigger.Contact : d.Choice<Trigger>("trigger");
+                if (d.Name != "Dose" || d.HasElements || trigger == Trigger.Stay && duration < profile.Delay ||
+                    trigger == Trigger.Inhaled && !Exposure.Air(method) && method != Delivery.Spray)
+                    throw d.Error(Loc.Text("Runtime.FixedFormulas.Load.04"));
                 return new Dose(d.Choice<Essence>("effect"), d.Number("power", 1, 35),
                     d.IntOr("chance", 100, 1, 100), method, trigger) { OnHit = onHit, Element = (string?)d.Attribute("element") ?? "", Wound = (string?)d.Attribute("wound") ?? "" };
             }).ToArray();
@@ -108,6 +108,8 @@ internal static class FixedFormulas
             entry.Definition = new("fixed-" + id, id, 0, 0, "", "", doses, "", entry.Spell, offensive,
                 entry.Spell ? SpellShapes.Cost(profile.Form, e.IntOr("cost", 4, 1, 100)) : 0, range, e.IntOr("radius", profile.MinRadius, 0, 8),
                 profile.Form, duration) { Profile = profile.Id };
+            if (ItemDefinitions.All.Values.Any(d => d.Kind == Kind.Wand && d.Effect == id) && !Wands.CanBind(entry.Definition))
+                throw e.Error(Loc.Text("Runtime.FixedFormulas.Load.05"));
             entry.Handler = ModHooks.Bind<Formula_Behavior>(e);
         }
     }

@@ -18,18 +18,18 @@ internal static class EffectPrices
         var ranges = new Dictionary<(EffectSource, Shape?), Range>();
         foreach (var row in effect.Elements())
         {
-            if (row.Name != "Price" || row.HasElements) throw row.Error("Effect の子要素は Price です。");
+            if (row.Name != "Price" || row.HasElements) throw row.Error(Loc.Text("Runtime.EffectPrices.Read.01"));
             row.Only("source", "shape", "min", "max");
             var source = row.Choice<EffectSource>("source");
             if (source is EffectSource.All or EffectSource.Other)
-                throw row.Error("価格の source は Potion Spell Wand Scroll Plant Skill のいずれかです。", "source");
+                throw row.Error(Loc.Text("Runtime.EffectPrices.Read.02"), "source");
             Shape? shape = row.Optional<Shape>("shape");
             if (shape != null && source is EffectSource.Plant or EffectSource.Skill)
-                throw row.Error("shape は薬と魔法の形態にのみ指定できます。", "shape");
+                throw row.Error(Loc.Text("Runtime.EffectPrices.Read.03"), "shape");
             int min = row.Number("min", 1, Maximum);
             int max = row.Number("max", min, Maximum);
             if (!ranges.TryAdd((source, shape), new(min, max)))
-                throw row.Error("同じ用途・形態の Price が重複しています。");
+                throw row.Error(Loc.Text("Runtime.EffectPrices.Read.04"));
         }
         return ranges;
     }
@@ -46,8 +46,8 @@ internal static class EffectPrices
     {
         if (string.IsNullOrEmpty(key)) return 0;
         if (SharedEffects.Traditional(key) is { } id)
-            return Value(id, source, power, Shape.通常) ?? 0;
-        return SharedEffects.AttackEffects(key).Distinct().Sum(e => Value(e, source, power, Shape.通常) ?? 0);
+            return Value(id, source, power, Shape.Normal) ?? 0;
+        return SharedEffects.AttackEffects(key).Distinct().Sum(e => Value(e, source, power, Shape.Normal) ?? 0);
     }
 
     internal static int Base(Kind kind, string effect, Formula? formula, int power, int fallback)

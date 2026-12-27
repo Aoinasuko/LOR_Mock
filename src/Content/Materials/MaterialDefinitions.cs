@@ -26,11 +26,11 @@ internal sealed record MaterialDef(string Id, string Name, string Kana, string G
         get
         {
             List<string> traits = [];
-            if (Burns) traits.Add("燃える");
-            if (Corrodes) traits.Add("腐食する");
-            if (Brittle) traits.Add("割れる");
-            if (Conductive) traits.Add("通電");
-            if (WaterWeak) traits.Add("水に弱い");
+            if (Burns) traits.Add(Loc.Text("Runtime.MaterialDefinitions.Properties.01"));
+            if (Corrodes) traits.Add(Loc.Text("Runtime.MaterialDefinitions.Properties.02"));
+            if (Brittle) traits.Add(Loc.Text("Runtime.MaterialDefinitions.Properties.03"));
+            if (Conductive) traits.Add(Loc.Text("Runtime.MaterialDefinitions.Properties.04"));
+            if (WaterWeak) traits.Add(Loc.Text("Runtime.MaterialDefinitions.Properties.05"));
             return traits.Count == 0 ? Loc.T("Text.MaterialDefinitions.Properties.01") : string.Join("・", traits);
         }
     }
@@ -51,24 +51,24 @@ internal static class MaterialDefinitions
         foreach (var e in root.Elements())
         {
             if (e.Name != "Material" || e.HasElements || !string.IsNullOrWhiteSpace(e.Value))
-                throw e.Error("材質は <Material ... /> で指定してください。");
+                throw e.Error(Loc.Text("Runtime.MaterialDefinitions.Load.01"));
             e.Only("id", "name", "kana", "group", "attack", "defense", "burns", "corrodes", "brittle",
                 "weightPercent", "conductive", "waterWeak", "tags", "class", "collapseDamage");
             string id = e.Required("id"), group = e.Required("group");
             var tags = e.Attribute("tags") == null ? [] : e.Required("tags").Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (id.StartsWith('#') || tags.Any(t => t.StartsWith('#')) || tags.Distinct().Count() != tags.Length)
-                throw e.Error("材質タグは # を付けずに空白で区切り、重複を避けてください。");
-            if (!IsGroup(group)) throw e.Error($"不明な材質系統「{group}」です。");
-            if (IsGroup(id) || id.Any(char.IsWhiteSpace)) throw e.Error($"材質 ID「{id}」には系統名や空白を使えません。");
+                throw e.Error(Loc.Text("Runtime.MaterialDefinitions.Load.02"));
+            if (!IsGroup(group)) throw e.Error(Loc.T("Runtime.MaterialDefinitions.Load.03", group));
+            if (IsGroup(id) || id.Any(char.IsWhiteSpace)) throw e.Error(Loc.T("Runtime.MaterialDefinitions.Load.04", id));
             var material = new MaterialDef(id, e.Required("name"), e.Required("kana"), group,
                 e.Number("attack", -2, 3), e.Number("defense", -2, 3),
                 e.Flag("burns"), e.Flag("corrodes"), e.Flag("brittle"), e.Number("weightPercent", 1, 1000),
                 e.Flag("conductive"), e.Flag("waterWeak")) { Tags = tags, Behavior = ModHooks.Bind<Material_Behavior>(e) };
             if (e.Attribute("collapseDamage") != null) material = material with { CollapseDamage = e.Number("collapseDamage", 1, 200) };
             if (!materials.TryAdd(material.Id, material))
-                throw e.Error($"材質 ID「{material.Id}」が重複しています。");
+                throw e.Error(Loc.T("Runtime.MaterialDefinitions.Load.05", material.Id));
         }
-        if (materials.Count == 0) throw root.Error("材質がありません。");
+        if (materials.Count == 0) throw root.Error(Loc.Text("Runtime.MaterialDefinitions.Load.06"));
         All = materials;
     }
 }

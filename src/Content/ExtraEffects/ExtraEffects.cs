@@ -30,9 +30,9 @@ internal static class ExtraEffects
         {
             case Essence.Deadeye: a.Precision -= p.Change; break;
             case Essence.EvasionDance: a.Dodge -= p.Change; break;
-            case Essence.FaminePact: Stats.Mutate(a, Stat.筋力, -p.Change); break;
+            case Essence.FaminePact: Stats.Mutate(a, Stat.Strength, -p.Change); break;
             case Essence.Snare or Essence.BorrowedTime: a.MutationSpeed -= p.Change; break;
-            case Essence.Shiver: a.Innate["冷気"] = a.Innate.GetValueOrDefault("冷気") + p.Change; break;
+            case Essence.Shiver: a.Innate["cold"] = a.Innate.GetValueOrDefault("cold") + p.Change; break;
         }
     }
 
@@ -57,13 +57,13 @@ internal static class ExtraEffects
         {
             case Essence.Deadeye: a.Precision += p.Change = 30; break;
             case Essence.EvasionDance: a.Dodge += p.Change = 20; break;
-            case Essence.FaminePact: Stats.Mutate(a, Stat.筋力, p.Change = 6); break;
+            case Essence.FaminePact: Stats.Mutate(a, Stat.Strength, p.Change = 6); break;
             case Essence.BorrowedTime: a.MutationSpeed += p.Change = 50; break;
             case Essence.ManaDebt: p.Baseline = a.Mp; break;
             case Essence.Sanctuary: p.Baseline = a.Hunger; break;
             case Essence.Shiver:
                 p.Change = Math.Clamp(n, 1, 5);
-                a.Innate["冷気"] = a.Innate.GetValueOrDefault("冷気") - p.Change;
+                a.Innate["cold"] = a.Innate.GetValueOrDefault("cold") - p.Change;
                 break;
         }
     }
@@ -100,7 +100,7 @@ internal static class ExtraEffects
                 case Essence.Tripwire:
                     if (distance > 0)
                         Sim.BodyHit(g, Sim.BodySource(g, p.Source), a, 4 + p.Left % 2,
-                            Math.Min(distance, Math.Min(6, p.Power)), Flora.Label(id), "打撲");
+                            Math.Min(distance, Math.Min(6, p.Power)), Flora.Label(id), "Bruise");
                     break;
                 case Essence.Snare:
                     if (distance > 0) p.Left = 0;
@@ -142,7 +142,7 @@ internal static class ExtraEffects
                     if (a.Sleep > 0)
                     {
                         a.Sleep = 0;
-                        Sim.BodyHit(g, Sim.BodySource(g, p.Source), a, 0, Math.Max(1, p.Power / 2), Flora.Label(id), "悪夢", impact: false);
+                        Sim.BodyHit(g, Sim.BodySource(g, p.Source), a, 0, Math.Max(1, p.Power / 2), Flora.Label(id), Loc.Text("Runtime.ExtraEffects.Tick.01"), impact: false);
                         p.Left = 0;
                     }
                     break;
@@ -212,7 +212,7 @@ internal static class ExtraEffects
     {
         int n = Math.Clamp(power, 1, 35);
         string name = Flora.Label(effect);
-        void Hit(int part, int amount, string wound = "打撲")
+        void Hit(int part, int amount, string wound = "Bruise")
         {
             if (amount > 0) Sim.BodyHit(g, source, a, part, amount, name, wound);
         }
@@ -284,7 +284,7 @@ internal static class ExtraEffects
                 a.Protection -= a.Protection / 2;
                 break;
             case Essence.Execution:
-                if (a.Hp[1] * 2 <= a.MaxHp[1]) Hit(1, n * 2, "切傷");
+                if (a.Hp[1] * 2 <= a.MaxHp[1]) Hit(1, n * 2, "Cut");
                 break;
             case Essence.Mercy:
                 int limb = Enumerable.Range(2, 4).MaxBy(i => a.Hp[i]);
@@ -303,7 +303,7 @@ internal static class ExtraEffects
             case Essence.CoinShot:
                 int coins = Math.Clamp(a.Gold, 0, n * 2);
                 a.Gold -= coins;
-                Hit(4, (coins + 1) / 2, "切傷");
+                Hit(4, (coins + 1) / 2, "Cut");
                 break;
             case Essence.DreamFeast:
                 if (a.Sleep == 0 && a.Drowsy == 0) { Miss(); break; }
@@ -314,7 +314,7 @@ internal static class ExtraEffects
             case Essence.NullStrike: Hit(1, Math.Clamp(a.MaxMp - a.Mp, 0, 2 * n)); break;
             case Essence.PackStrike:
                 if (!g.Actors.Prepend(g.Player).Any(t => t != a && t.Alive && t.Species == a.Species && t.Distance(a) <= 4))
-                    Hit(0, n, "孤独");
+                    Hit(0, n, Loc.Text("Runtime.ExtraEffects.Apply.01"));
                 break;
             case Essence.WallPin:
                 int walls = Area(g, a, 1).Count(c => g.At(c.X, c.Y, a.Z).Terrain is Terrain.Wall or Terrain.Rock);
@@ -326,7 +326,7 @@ internal static class ExtraEffects
                     int harm = Math.Min(a.Burning, n * 2);
                     int slot = a.BurnSlot;
                     Sim.Extinguish(g, a);
-                    Hit(slot, harm, "凍傷");
+                    Hit(slot, harm, "Frost");
                 }
                 break;
             case >= Essence.Rescribe and <= Essence.TreasureTax:
@@ -370,7 +370,7 @@ internal static class ExtraEffects
                 a.SpellStocks[empty] += count;
                 break;
             case Essence.Unbind:
-                if (goods.FirstOrDefault(i => i.Kind == Kind.Scroll && i.Effect != "白紙") is not { } scroll ||
+                if (goods.FirstOrDefault(i => i.Kind == Kind.Scroll && i.Effect != "Blank") is not { } scroll ||
                     !Workshop.Parts.TryGetValue("paper", out var sheet) || !Workshop.Parts.TryGetValue("ink", out var ink)) return false;
                 return Replace(scroll, sheet.Create(g), ink.Create(g));
             case Essence.Temper:
@@ -398,7 +398,7 @@ internal static class ExtraEffects
                 if (meal == null || Cooking.Food(meal) is not { } fresh) return false;
                 meal.Serving = fresh with { Raw = false, Detox = false, Poison = fresh.Detox ? 0 : fresh.Poison };
                 meal.Weight = Math.Max(1, meal.Weight / 2);
-                meal.Name = "干した" + meal.Name;
+                meal.Name = Loc.Text("Runtime.ExtraEffects.GearAndFood.01") + meal.Name;
                 break;
             case Essence.Germinate:
                 var seed = goods.FirstOrDefault(i => i.Kind == Kind.Seed);
@@ -460,7 +460,7 @@ internal static class ExtraEffects
                 break;
             case Essence.Prolong:
                 foreach (var field in g.Fields.Where(f => Near(f.X, f.Y, f.Z) && !f.Armed && f.End >= g.Turn &&
-                    f.Formula.Form is Shape.霧 or Shape.液溜まり && f.Formula.Effects.Any(d => Discipline.Harmful(d.Effect))))
+                    f.Formula.Form is Shape.Mist or Shape.Pool && f.Formula.Effects.Any(d => Discipline.Harmful(d.Effect))))
                 {
                     // The field that caused this effect cannot extend itself.
                     if (field.Formula.Effects.Any(d => d.Effect == effect)) continue;

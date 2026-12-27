@@ -10,11 +10,15 @@ internal static class CommonEffects
 
     internal static int InternalPart(Game g, Actor a)
     {
-        if (a.PartParents is not { } parents) return 1;
-        int count = 0, part = 1;
-        for (int i = 0; i < parents.Length; ++i)
-            if (parents[i] >= 0 && a.Hp[i] > 0 && Sim.EffectRoll(g, ++count) == 0) part = i;
-        return part;
+        int count = 0, part = -1;
+        if (a.PartParents is { } parents)
+            for (int i = 0; i < parents.Length; ++i)
+                if (parents[i] >= 0 && a.Hp[i] > 0 && Sim.EffectRoll(g, ++count) == 0) part = i;
+        if (part >= 0) return part;
+        int core = AnatomyRules.Index(a, BodySlot.Core);
+        if (core >= 0 && a.Hp[core] > 0) return core;
+        if (a.Hp.Length > 1 && a.Hp[1] > 0) return 1;
+        return Array.FindIndex(a.Hp, hp => hp > 0);
     }
 
     static int RandomPart(Game g, Actor a)
@@ -42,12 +46,12 @@ internal static class CommonEffects
             : Sim.HitLocation(g, target));
         if ((uint)slot >= target.Hp.Length) return false;
 
-        bool inversion = undead && effect is Essence.Heal or Essence.AllHeal && element == "神聖";
+        bool inversion = undead && effect is Essence.Heal or Essence.AllHeal && element == "holy";
         if (def.Harmful || inversion)
         {
             CreatureLore.Engage(g, source, target);
             if (source == g.Player && target != source && !target.Hostile && !target.Companion) Sim.Provoke(g, target);
-            int spell = magic && element != "魔法" ? Sim.Resistance(target, slot, "魔法") : 0;
+            int spell = magic && element != "magic" ? Sim.Resistance(target, slot, "magic") : 0;
             if (!def.IgnoresResistance && !inversion && effect is not (Essence.Damage or Essence.Sword or Essence.ShutterHex))
             {
                 int chance = effect switch
@@ -86,7 +90,7 @@ internal static class CommonEffects
             Auras.Grant(target, effect, power);
             return true;
         }
-        if (element == "火炎" && effect is Essence.Damage or Essence.Sword)
+        if (element == "fire" && effect is Essence.Damage or Essence.Sword)
             Sim.Ignite(g, target.X, target.Y, target.Z, source,
                 [new Dose(effect, power, 100) { Element = element, Wound = wound ?? "Burn", Seed = seed, OnHit = followUp }], magic);
         int before = target.Hp[slot];
@@ -110,7 +114,7 @@ internal static class CommonEffects
                     string.IsNullOrEmpty(wound) ? WoundDefinitions.ForElement(element, seed) : wound, def.Name);
                 return target.Hp[slot] < before;
             case Essence.Sword:
-                Sim.WoundHit(g, source, target, slot, power, "物理", "Cut", def.Name, 10);
+                Sim.WoundHit(g, source, target, slot, power, "physical", "Cut", def.Name, 10);
                 if (target.Alive && target.Hp[slot] > 0)
                     Sim.WoundHit(g, source, target, slot, power, element, WoundDefinitions.ForElement(element, seed), def.Name, 10);
                 return target.Hp[slot] < before;
@@ -168,7 +172,7 @@ internal static class CommonEffects
     {
         int bursts = target.BodyClock?.CurseCount ?? 0;
         int x = target.X, y = target.Y, z = target.Z;
-        Sim.WoundHit(g, source, target, slot, power, "神聖", "Burn", name);
+        Sim.WoundHit(g, source, target, slot, power, "holy", "Burn", name);
         if (bursts <= 0) return;
         bool Visible(int u, int v) => Sim.Clear(g, x, y, u, v, z);
         var victims = g.Actors.Append(g.Player).Append(target)
@@ -180,7 +184,7 @@ internal static class CommonEffects
             {
                 if (!a.Alive) continue;
                 int strength = Math.Max(1, power - power * a.Distance(x, y, z) / 6);
-                Flora.Apply(g, a, Essence.Damage, strength, source, true, announce: false, element: "神聖", wound: "Burn", reflectable: false);
+                Flora.Apply(g, a, Essence.Damage, strength, source, true, announce: false, element: "holy", wound: "Burn", reflectable: false);
             }
         }
     }
@@ -291,7 +295,7 @@ public static partial class Sim
         if (dose.Effect is not (Essence.Magnet or Essence.EquipBreak or Essence.Reforge or Essence.Charge) ||
             dose.Power <= 0 || !Applies(g, dose.Chance, 0)) return;
         if (CommonEffects.ApplyItem(g, source, null, -1, x, y, z, dose.Effect, dose.Power) &&
-            source != null && dose.OnHit is { } hit && HitSpells.Form(hit) == Shape.自己中心)
+            source != null && dose.OnHit is { } hit && HitSpells.Form(hit) == Shape.Self)
             HitSpells.Fire(g, source, source, hit, dose.Seed);
     }
 }

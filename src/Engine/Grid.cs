@@ -6,7 +6,7 @@ namespace Resanagia;
 
 internal static class Ink
 {
-    public const int Void = 0x090f19, Base = 0x0d1824, Panel = 0x101e2c, Focus = 0x183845, Line = 0x305063,
+    public const int Void = 0x090f19, Base = 0x0d1824, Line = 0x305063,
         Faint = 0x507080, Dim = 0x85a0af, Paper = 0xd7e4df, White = 0xfff9df, Gold = 0xf1bf72,
         Sun = 0xffde91, Aqua = 0x6ce6d2, Sky = 0x75c5f4, Moss = 0x9ed280, Coral = 0xff816d, Lilac = 0xcda1fb;
     public static int Mix(int a, int b, double t)
@@ -129,7 +129,7 @@ internal sealed class Display : IDisposable
         Size = size;
         Image = new Bitmap(size * Grid.W, size * 2 * Grid.H, PixelFormat.Format32bppRgb);
         using var en = new Font("Consolas", size * 1.76f, FontStyle.Bold, GraphicsUnit.Pixel);
-        using var jp = new Font("BIZ UDゴシック", size * 1.83f, GraphicsUnit.Pixel);
+        using var jp = new Font(Loc.Text("Runtime.Grid.Init.01"), size * 1.83f, GraphicsUnit.Pixel);
         latin = en.ToHfont(); japan = jp.ToHfont();
     }
     public void Render(Grid g)

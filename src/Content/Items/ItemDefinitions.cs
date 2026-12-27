@@ -8,6 +8,7 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
     string Effect, string Appearance, MaterialDef[] Materials, int Weight, bool Waterproof)
 {
     public string Label => Loc.Xml(Kind switch { Kind.Weapon => "Weapons", Kind.Armor => "Armor", _ => "Items" }, Id, "name", Name);
+    public string Description { get; init; } = "";
     public int? FreshHours { get; init; }
     public bool Preserve { get; init; }
     public bool WildOnly { get; init; }
@@ -36,7 +37,14 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
 
     public Item Create(Game g, MaterialDef material) => ItemDefinitions.Materialize(g, Create(0, material));
 
-    public Item Create(int instanceId, MaterialDef material) => new()
+    public Item Create(int instanceId, MaterialDef material)
+    {
+        var template = FixedFormulas.Is(Kind, Effect) ? FixedFormulas.Template(Effect) : null;
+        if (Kind == Kind.Scroll && template != null) template = Scrolls.Bind(template);
+        return Build(instanceId, material, template);
+    }
+
+    Item Build(int instanceId, MaterialDef material, Formula? template) => new()
     {
         Id = instanceId,
         BaseId = Id,
@@ -47,11 +55,11 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
         Material = material.Name,
         Weight = (int)Math.Max(1, (long)Weight * material.WeightPercent / 100),
         Waterproof = Waterproof,
-        Price = EffectPrices.Base(Kind, Effect, FixedFormulas.Template(Effect), Power, Price),
+        Price = EffectPrices.Base(Kind, Effect, template, Power, Price),
         Power = Power,
         MaterialBonus = Modifier(material),
         Effect = Effect,
-        Formula = FixedFormulas.Is(Kind, Effect) ? FixedFormulas.Template(Effect) : null,
+        Formula = template,
         Appearance = Appearance,
         Identified = true
     };
@@ -66,7 +74,7 @@ internal static class ItemDefinitions
     // and notify the definition exactly once, only when a real item is produced.
     internal static Item Materialize(Game g, Item draft)
     {
-        if (draft.Id != 0) throw new InvalidOperationException("この品物には既に ID が割り当てられています。");
+        if (draft.Id != 0) throw new InvalidOperationException(Loc.Text("Runtime.ItemDefinitions.Materialize.01"));
         if (draft.Kind == Kind.Manual && draft.ArtId == 0) MartialArts.Inscribe(g, draft);
         draft.Id = g.Id();
         if (draft.Formula is { } f && f.Id.StartsWith("fixed-", StringComparison.Ordinal)) draft.Formula = FixedFormulas.Stamp(g, f);
@@ -93,30 +101,35 @@ internal static class ItemDefinitions
             {
                 if (e.HasElements || !string.IsNullOrWhiteSpace(e.Value) ||
                     !Enum.TryParse<Kind>(e.Name.ToString(), out var kind) || !allowed.Contains(kind))
-                    throw e.Error("不明な品目か、余分な内容があります。");
+                    throw e.Error(Loc.Text("Runtime.ItemDefinitions.Load.01"));
                 var gear = kind is Kind.Weapon or Kind.Armor;
                 var magic = kind is Kind.Potion or Kind.Scroll or Kind.Book;
-                if (kind is Kind.Arrow or Kind.Wand) e.Only("id", "name", "class", "power", "price", "materials", "weight");
+                if (kind == Kind.Wand) e.Only("id", "name", "class", "power", "price", "materials", "weight", "effect");
+                else if (kind == Kind.Arrow) e.Only("id", "name", "class", "power", "price", "materials", "weight");
                 else if (kind == Kind.Weapon) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "hands", "style", "range", "attacks", "waterproof");
                 else if (kind == Kind.Armor) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "waterproof");
                 else if (magic) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "waterproof");
-                else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "appearance", "freshHours");
+                else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "description", "weight", "appearance", "freshHours");
                 else if (kind == Kind.Container) e.Only("id", "name", "class", "power", "price", "material", "weight", "waterproof", "preserve");
                 else if (kind == Kind.Food) e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight", "nutrition", "freshHours", "wildOnly");
                 else e.Only("id", "name", "class", "power", "price", "material", "appearance", "weight");
                 string id = e.Required("id"), name = e.Required("name");
-                string effect = magic || kind == Kind.Tool ? e.Required("effect") :
-                    kind == Kind.Weapon ? "攻撃" : kind == Kind.Armor ? "防御" : "";
+                string effect = magic ? e.Required("effect") :
+                    kind == Kind.Wand && e.Attribute("effect") != null ? e.Required("effect") :
+                    kind == Kind.Weapon ? "Attack" : kind == Kind.Armor ? "Defense" : "";
+                if (kind == Kind.Wand && effect.Length > 0 && !FixedFormulas.Is(kind, effect))
+                    throw e.Error(Loc.T("Runtime.ItemDefinitions.Load.02", effect), "effect");
                 if (kind == Kind.Potion && !Supported(kind).Contains(effect) && effect.Any(char.IsAsciiLetter))
                     FixedFormulas.SimplePotion(e, effect);
-                if (magic && !(kind is Kind.Scroll or Kind.Book && effect == "白紙") && (FixedFormulas.Has(effect) ?
+                if (magic && !(kind is Kind.Scroll or Kind.Book && effect == "Blank") && (FixedFormulas.Has(effect) ?
                     !FixedFormulas.Is(kind, effect) :
                     !Supported(kind).Contains(effect)))
-                    throw e.Error($"効果「{effect}」は {kind} に設定できません。");
+                    throw e.Error(Loc.T("Runtime.ItemDefinitions.Load.03", effect, kind));
                 var def = new ItemDef(id, kind, name, gear ? e.Required("kana") : "",
                     e.Number("power", 1, 9999), e.Number("price", kind == Kind.Blood ? 0 : 1, 9999),
                     effect, (string?)e.Attribute("appearance") ?? name, Resolve(e, gear || kind is Kind.Arrow or Kind.Wand), e.Number("weight", 1, 1000000), e.Flag("waterproof"))
                 {
+                    Description = kind == Kind.Tool ? e.Required("description") : "",
                     FreshHours = e.Attribute("freshHours") != null ? e.Number("freshHours", 0, 8760) : null,
                     Preserve = e.Flag("preserve"),
                     WildOnly = e.Flag("wildOnly"),
@@ -124,11 +137,11 @@ internal static class ItemDefinitions
                     Behavior = ModHooks.Bind<Item_Behavior>(e) ?? (kind == Kind.Torch ? new Item_Torch { Id = id } : null)
                 };
                 if (def.Behavior is Item_Usable && kind is not (Kind.Tool or Kind.Torch or Kind.Food or Kind.Potion or Kind.Scroll))
-                    throw e.Error("Item_Usable を使用できるのは Tool / Torch / Food / Potion / Scroll です。");
-                if (!defs.TryAdd(id, def)) throw e.Error($"品物 ID「{id}」が重複しています。");
+                    throw e.Error(Loc.Text("Runtime.ItemDefinitions.Load.04"));
+                if (!defs.TryAdd(id, def)) throw e.Error(Loc.T("Runtime.ItemDefinitions.Load.05", id));
             }
             foreach (var kind in allowed)
-                if (!defs.Values.Any(d => d.Kind == kind)) throw root.Error($"{kind} の定義が必要です。");
+                if (!defs.Values.Any(d => d.Kind == kind)) throw root.Error(Loc.T("Runtime.ItemDefinitions.Load.06", kind));
         }
 
         var items = XmlData.Root("Items.xml", "Items");
@@ -137,31 +150,36 @@ internal static class ItemDefinitions
         Read(XmlData.Root("Armor.xml", "Armors"), Kind.Armor);
         foreach (string container in new[] { "bag", "box", "chest", "dryBag" })
             if (!defs.TryGetValue(container, out var c) || c.Kind != Kind.Container)
-                throw items.Error($"Container に ID「{container}」が必要です。");
+                throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.07", container));
         foreach (var (id, kind) in new[] { ("rations", Kind.Food), ("meat", Kind.Food), ("torch", Kind.Torch), ("immortal", Kind.Blood), ("arrow", Kind.Arrow), ("sign", Kind.Sign), ("cage", Kind.Cage), ("gold", Kind.Gold), ("journal", Kind.Journal), ("martialManual", Kind.Manual) })
-            if (!defs.TryGetValue(id, out var def) || def.Kind != kind) throw items.Error($"{kind} に ID「{id}」が必要です。");
+            if (!defs.TryGetValue(id, out var def) || def.Kind != kind) throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.08", kind, id));
         foreach (var kind in new[] { Kind.Potion, Kind.Book, Kind.Scroll })
         {
             var designs = defs.Values.Where(d => d.Kind == kind).ToArray();
 
             foreach (var effect in Supported(kind))
-                if (!designs.Any(d => d.Effect == effect)) throw items.Error($"{kind} に「{effect}」の定義が必要です。");
+                if (!designs.Any(d => d.Effect == effect)) throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.09", kind, effect));
         }
         foreach (string id in new[] { Restoration.Arm, Restoration.Leg })
             if (!defs.TryGetValue(id, out var prosthesis) || prosthesis.Kind != Kind.Tool)
-                throw items.Error($"義肢用の Tool に ID「{id}」が必要です。");
+                throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.10", id));
         Tributes = defs.Values.Where(d => d.Kind == Kind.Material).ToArray();
-        if (Tributes.DistinctBy(d => d.Name).Count() != Tributes.Length) throw items.Error("交換品の名前が重複しています。");
+        if (Tributes.DistinctBy(d => d.Name).Count() != Tributes.Length) throw items.Error(Loc.Text("Runtime.ItemDefinitions.Load.11"));
         Foods = defs.Values.Where(d => d.Kind == Kind.Food && !d.WildOnly).ToArray();
         foreach (var (id, kind) in new[] { ("blankBook", Kind.Book), ("blankScroll", Kind.Scroll) })
-            if (!defs.TryGetValue(id, out var page) || page.Kind != kind || page.Effect != "白紙")
-                throw items.Error($"{kind} に ID「{id}」、効果「白紙」が必要です。");
-        Spells = defs.Values.Where(d => d.Kind == Kind.Book && d.Effect != "白紙" || d.Kind == Kind.Scroll && FixedFormulas.Is(d.Kind, d.Effect))
+            if (!defs.TryGetValue(id, out var page) || page.Kind != kind || page.Effect != "Blank")
+                throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.12", kind, id));
+        Spells = defs.Values.Where(d => d.Kind == Kind.Book && d.Effect != "Blank" || d.Kind == Kind.Scroll && FixedFormulas.Is(d.Kind, d.Effect))
             .Select(d => d.Effect).Distinct().ToArray();
         All = defs;
     }
 
-    static string[] Supported(Kind kind) => kind == Kind.Potion ? ["治癒", "魔力", "解毒", "変異", "火油", "雷油", "神経毒"] : ["火矢", "治癒", "灯明", "鑑定", "守護", Wands.ChargeSpell, Recall.Spell];
+    static string[] Supported(Kind kind) => kind switch
+    {
+        Kind.Potion => ["heal", "mana", "antidote", "mutation", "fireOil", "stormOil", "nerveOil"],
+        Kind.Scroll => ["heal", "light", "identify", "ward", Wands.ChargeSpell, Recall.Spell],
+        _ => ["fireArrow", "heal", "light", "identify", "ward", Wands.ChargeSpell, Recall.Spell]
+    };
 
     internal static Nutrient[] ReadNutrients(XElement e)
     {
@@ -173,7 +191,7 @@ internal static class ItemDefinitions
             if (fields.Length != 2 || !Enum.TryParse<Stat>(fields[0], out var stat) || !Enum.IsDefined(stat) ||
                 stat.ToString() != fields[0] || !int.TryParse(fields[1], out int xp) || xp is < 1 or > 100 ||
                 result.Any(n => n.Stat == stat))
-                throw e.Error($"栄養「{entry}」は 能力名:経験値（1 ～ 100）で能力ごとに一度だけ指定してください。");
+                throw e.Error(Loc.T("Runtime.ItemDefinitions.ReadNutrients.01", entry));
             result.Add(new(stat, xp));
         }
         return result.ToArray();
@@ -188,7 +206,7 @@ internal static class ItemDefinitions
             if (MaterialDefinitions.All.TryGetValue(key, out var material)) result.Add(material);
             else if (gear && MaterialDefinitions.All.Values.Any(m => m.Matches(key)))
                 result.AddRange(MaterialDefinitions.All.Values.Where(m => m.Matches(key)));
-            else throw e.Error($"材質「{key}」は MaterialDef にありません。");
+            else throw e.Error(Loc.T("Runtime.ItemDefinitions.Resolve.01", key));
         }
         return result.Distinct().ToArray();
     }

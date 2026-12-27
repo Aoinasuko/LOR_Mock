@@ -93,7 +93,7 @@ MOD の読込に失敗すると、Core だけで一覧を開く。画面下の�
     <ID>trailCake</ID>
     <Label>旅人の焼き菓子</Label>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>2</Value></li>
+      <li><Stat>Endurance</Stat><Value>2</Value></li>
     </Nutrition>
   </FoodDef>
 </Defs>

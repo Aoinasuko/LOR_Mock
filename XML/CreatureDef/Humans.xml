@@ -3,10 +3,10 @@
   <CreatureDef AbstractID="townRace">
     <Role>Player</Role>
     <IsUnique>false</IsUnique>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Diurnal</Cycle>
     <Diet>Omnivore</Diet>
-    <Sex>ランダム</Sex>
+    <Sex>Random</Sex>
     <BaseLevel>1</BaseLevel>
     <StatOffsets>
       <li>0</li>
@@ -199,7 +199,7 @@
     <Glyph>@</Glyph>
     <Color>DB7652</Color>
     <BaseLevel>6</BaseLevel>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <HP>21</HP>
     <MP>14</MP>
     <BaseAttack>5</BaseAttack>

@@ -77,7 +77,7 @@ internal static class PlantKnowledge
         {
             if (g.Plants.Find(p => p.Id == id) is not { } plant)
             {
-                if (g.WildFoods.Find(f => f.Type == "木の実" && NutId(f) == id) is { } nut) LearnNut(g, nut);
+                if (g.WildFoods.Find(f => f.Type == "Nuts" && NutId(f) == id) is { } nut) LearnNut(g, nut);
                 continue;
             }
             if (KnowsEcology(g.Player, plant)) continue;

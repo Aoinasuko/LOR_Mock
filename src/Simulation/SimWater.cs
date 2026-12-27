@@ -84,8 +84,8 @@ public static partial class Sim
             return false;
         }
         if (p.Z == 0) p.Air = Talents.Breath(p);
-        Talents.Train(g, p, Talent.水泳);
-        Stats.Gain(g, p, Stat.耐久, 3);
+        Talents.Train(g, p, Talent.Swimming);
+        Stats.Gain(g, p, Stat.Endurance, 3);
         p.Z = z;
         if (!next.Aquatic)
         {
@@ -116,7 +116,7 @@ public static partial class Sim
         if (a == g.Player) a.Air = Math.Min(a.Air, Talents.Breath(a));
         if (a.Air > 0 && --a.Air == 0 && Ally(a)) Afflicted(g, a, "Drowning");
         if (a.Air == 0)
-            Harm(g, Originator(g, here.Flood?.Owner), a, 1, 5, "溺水", impact: false);
+            Harm(g, Originator(g, here.Flood?.Owner), a, 1, 5, Loc.Text("Runtime.SimWater.Breathe.01"), impact: false);
         else if (a == g.Player && (a.Air <= 3 || a.Air == -a.Z))
             g.Log(here.Flood != null ? Loc.T("Log.SimWater.Breathe.01") :
                 Loc.T("Log.SimWater.Breathe.02", -a.Z), LogTone.Danger);

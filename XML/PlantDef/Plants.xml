@@ -3,7 +3,7 @@
   <PlantDef>
     <ID>wheat</ID>
     <Label>金穂麦</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -19,7 +19,7 @@
   <PlantDef>
     <ID>millet</ID>
     <Label>白粒黍</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Mountain</li>
@@ -35,7 +35,7 @@
   <PlantDef>
     <ID>yam</ID>
     <Label>石皮芋</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Mountain</li>
@@ -52,7 +52,7 @@
   <PlantDef>
     <ID>sunpea</ID>
     <Label>日輪豆</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Jungle</li>
@@ -68,7 +68,7 @@
   <PlantDef>
     <ID>rainrice</ID>
     <Label>雨音米</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Jungle</li>
@@ -84,7 +84,7 @@
   <PlantDef>
     <ID>silkroot</ID>
     <Label>絹根大根</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Snow</li>
@@ -100,7 +100,7 @@
   <PlantDef>
     <ID>sapphire</ID>
     <Label>青玉瓜</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -116,7 +116,7 @@
   <PlantDef>
     <ID>heron</ID>
     <Label>白鷺菜</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Grass</li>
       <li>Forest</li>
@@ -132,7 +132,7 @@
   <PlantDef>
     <ID>nightbean</ID>
     <Label>夜光豆</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Forest</li>
       <li>Jungle</li>
@@ -148,7 +148,7 @@
   <PlantDef>
     <ID>orchard</ID>
     <Label>鹿角南瓜</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Forest</li>
       <li>Mountain</li>
@@ -164,7 +164,7 @@
   <PlantDef>
     <ID>pale</ID>
     <Label>雪さらし葱</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Snow</li>
       <li>Alpine</li>
@@ -180,7 +180,7 @@
   <PlantDef>
     <ID>snowpear</ID>
     <Label>雪針苺</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Snow</li>
       <li>Mountain</li>
@@ -196,7 +196,7 @@
   <PlantDef>
     <ID>sunchili</ID>
     <Label>火鳥唐辛子</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Desert</li>
       <li>Volcano</li>
@@ -212,14 +212,14 @@
     <Range>10</Range>
     <Exposure>
       <Method>sap</Method>
-      <Trigger>接触</Trigger>
+      <Trigger>Contact</Trigger>
       <Effect>Damage</Effect>
     </Exposure>
   </PlantDef>
   <PlantDef>
     <ID>dewmelon</ID>
     <Label>露だめ西瓜</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Desert</li>
     </Biomes>
@@ -234,7 +234,7 @@
   <PlantDef>
     <ID>kingsvine</ID>
     <Label>王冠蔓</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Jungle</li>
     </Biomes>
@@ -250,7 +250,7 @@
   <PlantDef>
     <ID>coalgrain</ID>
     <Label>炭焼き稗</Label>
-    <Type>作物</Type>
+    <Type>Crop</Type>
     <Biomes>
       <li>Lava</li>
       <li>Volcano</li>
@@ -266,7 +266,7 @@
   <PlantDef>
     <ID>bleedHerb</ID>
     <Label>ブリードハーブ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Grass</li><li>Forest</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -281,7 +281,7 @@
   <PlantDef>
     <ID>healleaf</ID>
     <Label>ヒールルート</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Grass</li><li>Forest</li></Biomes>
     <Days>1</Days>
     <Yield>2</Yield>
@@ -296,7 +296,7 @@
   <PlantDef>
     <ID>antidoHerb</ID>
     <Label>アンチドハーブ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Grass</li><li>Forest</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -311,7 +311,7 @@
   <PlantDef>
     <ID>poisonHerb</ID>
     <Label>ポイズンハーブ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Grass</li><li>Forest</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -322,7 +322,7 @@
     <Touch>5</Touch>
     <Exposure>
       <Method>sap</Method>
-      <Trigger>接触</Trigger>
+      <Trigger>Contact</Trigger>
       <Effect>Poison</Effect>
     </Exposure>
     <Spread>Runner</Spread>
@@ -332,7 +332,7 @@
   <PlantDef>
     <ID>puffcap</ID>
     <Label>カラマッシュ</Label>
-    <Type>キノコ</Type>
+    <Type>Mushroom</Type>
     <Biomes><li>Grass</li><li>Forest</li></Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
@@ -347,7 +347,7 @@
   <PlantDef>
     <ID>sleepMush</ID>
     <Label>スリープマッシュ</Label>
-    <Type>キノコ</Type>
+    <Type>Mushroom</Type>
     <Biomes><li>Jungle</li></Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
@@ -358,7 +358,7 @@
     <Spores>6</Spores>
     <Exposure>
       <Method>spores</Method>
-      <Trigger>吸入</Trigger>
+      <Trigger>Inhaled</Trigger>
       <Effect>Sleep</Effect>
     </Exposure>
     <Spread>Spore</Spread>
@@ -368,7 +368,7 @@
   <PlantDef>
     <ID>paralyzeMush</ID>
     <Label>パライズマッシュ</Label>
-    <Type>キノコ</Type>
+    <Type>Mushroom</Type>
     <Biomes><li>Jungle</li></Biomes>
     <Days>2</Days>
     <Yield>2</Yield>
@@ -379,7 +379,7 @@
     <Spores>5</Spores>
     <Exposure>
       <Method>spores</Method>
-      <Trigger>吸入</Trigger>
+      <Trigger>Inhaled</Trigger>
       <Effect>Paralysis</Effect>
     </Exposure>
     <Spread>Spore</Spread>
@@ -389,7 +389,7 @@
   <PlantDef>
     <ID>heroAgave</ID>
     <Label>ヒーローアガベ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Desert</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -404,7 +404,7 @@
   <PlantDef>
     <ID>weakAgave</ID>
     <Label>ウィークアガベ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Desert</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -419,7 +419,7 @@
   <PlantDef>
     <ID>eagleAdenium</ID>
     <Label>イーグルアデニウム</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Desert</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -434,7 +434,7 @@
   <PlantDef>
     <ID>reliefHerb</ID>
     <Label>リリーフハーブ</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Snow</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -449,7 +449,7 @@
   <PlantDef>
     <ID>manaRoot</ID>
     <Label>マナルート</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Snow</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -464,7 +464,7 @@
   <PlantDef>
     <ID>freezeMoss</ID>
     <Label>フリーズモス</Label>
-    <Type>薬草</Type>
+    <Type>Herb</Type>
     <Biomes><li>Snow</li></Biomes>
     <Days>3</Days>
     <Yield>2</Yield>
@@ -476,7 +476,7 @@
     <Touch>12</Touch>
     <Exposure>
       <Method>sap</Method>
-      <Trigger>接触</Trigger>
+      <Trigger>Contact</Trigger>
       <Effect>Damage</Effect>
     </Exposure>
     <Spread>Wind</Spread>

@@ -2,7 +2,7 @@ namespace Resanagia;
 
 public static partial class Society
 {
-    internal static int TheftLimit(Actor thief) => (int)Math.Min(int.MaxValue, 250L * Stats.Value(thief, Stat.筋力));
+    internal static int TheftLimit(Actor thief) => (int)Math.Min(int.MaxValue, 250L * Stats.Value(thief, Stat.Strength));
 
     // NPC funds normally live outside their stock. Preview a pile without
     // consuming an ID, then recheck its amount before transferring it.
@@ -44,10 +44,10 @@ public static partial class Society
     internal static int NoticeChance(Game g, Actor witness, bool owner, bool worn, int grams)
     {
         var p = g.Player;
-        var skill = SkillDefinitions.Action(Talent.窃盗);
+        var skill = SkillDefinitions.Action(Talent.Theft);
         int weight = (int)(15L * grams / TheftLimit(p));
         int risk = 45 + weight + (owner ? 22 : 0) + (worn ? 12 : 0) + (witness.Role == Role.Guard ? 12 : 0)
-            - Math.Min(30, 4 * witness.Distance(p)) - 2 * Stats.Delta(p, Stat.器用);
+            - Math.Min(30, 4 * witness.Distance(p)) - 2 * Stats.Delta(p, Stat.Dexterity);
         risk = Math.Clamp(risk, 5, 95) * (101 - skill.Level(p)) / 100;
         return 100 - skill.Chance(g, p, 100 - Math.Max(1, risk));
     }
@@ -112,7 +112,7 @@ public static partial class Society
         item.ShopMade = false;
         g.Log(Loc.T("Theft.Taken", item.Label));
         // Dropping and reclaiming one's own possessions grants no practice.
-        if (owner != null) Talents.Train(g, p, Talent.窃盗);
+        if (owner != null) Talents.Train(g, p, Talent.Theft);
         if (witnesses.Count == 0) return true;
 
         g.Log(Loc.T("Theft.Seen", witnesses.First().DisplayName(g), witnesses.Count));

@@ -25,7 +25,7 @@ internal static partial class Discipline
                 var related = writings[(f.PlantId, f.LiquidId)];
                 var learned = related.FirstOrDefault(s => g.Player.Skills.Contains(s.Name) && !SpellKnowledge.Unknown(g.Player, s.Name));
                 string spell = (learned ?? related.FirstOrDefault())?.Name ?? "";
-                yield return new(f.Id, f.Name, Talent.製薬, Workshop.Benches["lab"],
+                yield return new(f.Id, f.Name, Talent.Alchemy, Workshop.Benches["lab"],
                     [new(raw, 1), new(Reagent(Medium(g, f)), 1)], [Facility.Magic, Facility.Market],
                     spell, Kind.Potion, Research: f);
             }
@@ -35,7 +35,7 @@ internal static partial class Discipline
                 yield return binding with
                 {
                     Id = binding.Kind + "-" + f.Name,
-                    Name = f.Name + (binding.Kind == Kind.Book ? "の魔法書" : "の巻物"),
+                    Name = f.Name + (binding.Kind == Kind.Book ? Loc.Text("Runtime.Apothecary.Plans.01") : Loc.Text("Runtime.Apothecary.Plans.02")),
                     Spell = f.Name,
                     Research = f
                 };
@@ -47,15 +47,15 @@ internal static partial class Discipline
 
     public static Item Potion(Formula f, int year, int bonus, int id = 0)
     {
-        var def = ItemDefinitions.All.Values.First(d => d.Kind == Kind.Potion && d.Effect == "治癒");
+        var def = ItemDefinitions.All.Values.First(d => d.Kind == Kind.Potion && d.Effect == "heal");
         var i = def.Create(id, def.Materials[0]);
         i.Formula = f;
         i.Effect = i.Name = f.Name;
-        i.Appearance = Colours[f.Year % Colours.Length] + "の小瓶";
+        i.Appearance = Colours[f.Year % Colours.Length] + Loc.Text("Runtime.Apothecary.Potion.01");
         i.Year = year;
         i.Power = Math.Clamp(f.Effects[0].Power + bonus, 1, 35);
         i.Price = EffectPrices.Base(i.Kind, i.Effect, f, i.Power, 4 + i.Power + 2 * f.Effects.Length);
-        i.Recipe = $"第{f.Year}年の処方「{f.Name}」";
+        i.Recipe = Loc.T("Runtime.Apothecary.Potion.02", f.Year, f.Name);
         return i;
     }
 
@@ -72,11 +72,11 @@ internal static partial class Discipline
             SharedEffects.Allows(f, source));
         var formula = available.LastOrDefault(f => g.Site(f.SiteId)?.Name == school) ?? available.LastOrDefault();
         if (formula == null) return;
-        if (item.Kind == Kind.Scroll) formula = Inscription(g, formula, source, item.Id);
+        if (item.Kind == Kind.Scroll) formula = Scrolls.Bind(Inscription(g, formula, source, item.Id));
         item.Formula = formula;
         item.Effect = formula.Name;
         item.Name = ItemNames.Named(g, item, Loc.T("Items.Formula." + item.Kind));
-        item.Recipe = $"{formula.Year}年の{g.Site(formula.SiteId)?.Name}に伝わる{Materials(g, formula)}の研究";
+        item.Recipe = Loc.T("Runtime.Apothecary.Imprint.01", formula.Year, g.Site(formula.SiteId)?.Name, Materials(g, formula));
         if (item.Kind == Kind.Potion)
             item.Power = formula.Effects[0].Power + (int)item.Rarity * 2;
     }
@@ -84,7 +84,7 @@ internal static partial class Discipline
     public static Item Bottle(Game g, Liquid liquid)
     {
         var i = Reagent(liquid).Create(g);
-        i.Effect = $"調薬の原料。飲用時は{Flora.Amount(liquid.Effect, liquid.Power)}。\n採取場所    {liquid.Source}";
+        i.Effect = Loc.T("Runtime.Apothecary.Bottle.01", Flora.Amount(liquid.Effect, liquid.Power), Loc.Label(liquid.Source));
         return i;
     }
 
@@ -118,7 +118,7 @@ internal static partial class Discipline
         foreach (var f in featured)
         {
             var vial = Potion(f, g.Year, 0);
-            vial.Recipe = $"{f.Year}年  {g.Site(f.SiteId)?.Name}    {Materials(g, f)}";
+            vial.Recipe = Loc.T("Runtime.Apothecary.Stock.01", f.Year, g.Site(f.SiteId)?.Name, Materials(g, f));
             merchant.Bag.Add(ItemDefinitions.Materialize(g, vial));
             var herb = Herb(g, f);
             if (!merchant.Bag.Any(i => i.Kind == Kind.Seed && i.PlantId == herb.Id))
@@ -139,13 +139,13 @@ internal static partial class Discipline
                 var tile = g.At(x, y, p.Z);
                 string place = tile.Terrain switch
                 {
-                    Terrain.Water => "川",
-                    Terrain.Oasis => "オアシス",
-                    Terrain.Fall => "滝",
-                    Terrain.Sea => "海",
-                    Terrain.Grass when g.Minute is >= 240 and < 600 => "草地",
-                    Terrain.Tree => "木",
-                    Terrain.Rock or Terrain.Ground when tile.Biome == Biome.Volcano => "火山",
+                    Terrain.Water => "River",
+                    Terrain.Oasis => "Oasis",
+                    Terrain.Fall => "Waterfall",
+                    Terrain.Sea => "Sea",
+                    Terrain.Grass when g.Minute is >= 240 and < 600 => "Grass",
+                    Terrain.Tree => "Tree",
+                    Terrain.Rock or Terrain.Ground when tile.Biome == Biome.Volcano => "Volcano",
                     _ => ""
                 };
                 foreach (var liquid in g.Liquids.Where(l => l.Source == place))
@@ -156,7 +156,7 @@ internal static partial class Discipline
     static void TakeSample(Game g, SourceSpot spot)
     {
         g.Regrows[Game.Index(spot.X, spot.Y, spot.Z)] = g.Turn + Game.TurnsPerDay;
-        Talents.Train(g, g.Player, Talent.採食);
+        Talents.Train(g, g.Player, Talent.Foraging);
     }
 
     internal static bool Drink(Game g, SourceSpot spot)

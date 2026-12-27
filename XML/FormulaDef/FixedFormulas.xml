@@ -330,6 +330,7 @@
   </FormulaDef>
   <FormulaDef Parents="spell">
     <ID>Identify</ID>
+    <SkillID>identify</SkillID>
     <Label>鑑定</Label>
     <Shape>projectile</Shape>
     <Cost>4</Cost>
@@ -375,6 +376,7 @@
   </FormulaDef>
   <FormulaDef Parents="spell">
     <ID>RemoveCurse</ID>
+    <SkillID>purify</SkillID>
     <Label>浄化</Label>
     <Shape>self</Shape>
     <Cost>4</Cost>
@@ -384,6 +386,7 @@
   </FormulaDef>
   <FormulaDef Parents="spell">
     <ID>RemoveItemCurse</ID>
+    <SkillID>removeCurse</SkillID>
     <Label>解呪</Label>
     <Shape>self</Shape>
     <Cost>4</Cost>

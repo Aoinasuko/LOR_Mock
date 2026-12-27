@@ -5,7 +5,7 @@ internal static partial class Cooking
     public const int BurnTime = 72;
     public static Portion? Food(Item i) => i.Kind == Kind.Food ? i.Serving ?? foods.GetValueOrDefault(i.BaseId) : null;
     static bool People(Actor a) => a.HasTrait("IsHuman") || a.Role is Role.Player or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive
-        || a.Species == "妖精" || CreatureDefinitions.TownRaces.Any(p => p.Type.Name == CreatureDefinitions.RaceOf(a.Species));
+        || CreatureDefinitions.ForActor(a)?.Id == "fairy" || CreatureDefinitions.TownRaces.Any(p => p.Type.Name == CreatureDefinitions.RaceOf(a.Species));
 
     public static string Warning(Portion? f)
     {
@@ -15,7 +15,7 @@ internal static partial class Cooking
         if (f.Poison > 0) risk += Loc.T("Text.Cooking.Warning.03", f.Poison);
         if (f.Detox) risk += Loc.T("Text.Cooking.Warning.04");
         if (f.Doses != null) risk += Loc.T("Text.Cooking.Warning.05") + string.Join("、", f.Doses.Select(d => Flora.Amount(d.Effect, d.Power)));
-        return $"【{f.Type}】{risk}";
+        return $"【{Loc.Label(f.Type)}】{risk}";
     }
 
     public static void Penalty(Game g, Actor eater, Portion? f, Actor? source = null)
@@ -33,7 +33,7 @@ internal static partial class Cooking
     }
 
     static bool Owned(Item item) => !item.Spoiled && item.Identified && !Markets.Unpaid(item) && item.Rarity != Rarity.Unique;
-    public static bool Ingredient(Item item) => Owned(item) && Food(item) is { Type: not "料理" };
+    public static bool Ingredient(Item item) => Owned(item) && Food(item) is { Type: not "Dish" };
     public static bool Spice(Item item) => Owned(item) && item.Kind == Kind.Ingredient && item.BaseId.StartsWith(Prefix, StringComparison.Ordinal);
     static bool Fail(Game g, string reason) { g.Log(reason); return false; }
 
@@ -41,9 +41,9 @@ internal static partial class Cooking
 
     static Portion Carcass(Game g, Actor victim)
     {
-        string source = victim.Species != "" ? victim.Species : victim.Name != "" ? victim.Name : "名もなき旅人";
+        string source = victim.Species != "" ? victim.Species : victim.Name != "" ? victim.Name : Loc.Text("Runtime.Cooking.Carcass.01");
         WildFood? species = g.WildFoods.Find(f => f.Name == source);
-        string type = species?.Type == "魚" ? "魚" : "肉";
+        string type = species?.Type == "Fish" ? "Fish" : "Meat";
         return new(type, source, true, People(victim), species?.Poison ?? 0);
     }
 
@@ -79,7 +79,7 @@ internal static partial class Cooking
             .Where(i => i.Kind == Kind.Corpse && i.Serving != null && Owned(i));
 
     static string CutName(Portion f) => f.Human ? Loc.T("Text.Cooking.CutName.01", f.Source) :
-        f.Source + (f.Type == "魚" ? Loc.T("Text.Cooking.CutName.02") : Loc.T("Text.Cooking.CutName.03"));
+        f.Source + (f.Type == "Fish" ? Loc.T("Text.Cooking.CutName.02") : Loc.T("Text.Cooking.CutName.03"));
 
     internal static string KnifeYield(Game g, Actor target)
     {
@@ -90,7 +90,7 @@ internal static partial class Cooking
 
     static Item Cut(Game g, Portion f)
     {
-        Item cut = f.Type == "魚" ? Create(g, "fish") : ItemDefinitions.Supply(g, "meat");
+        Item cut = f.Type == "Fish" ? Create(g, "fish") : ItemDefinitions.Supply(g, "meat");
         cut.Name = cut.Appearance = CutName(f);
         cut.Serving = f with { Nutrition = Values(Nutrition.Of(cut)) };
         cut.BaseId = Prefix + "cut-" + f.Source;
@@ -136,7 +136,7 @@ internal static partial class Cooking
                 {
                     case Terrain.Grass: yield return new(x, y, p.Z, "greens", null); break;
                     case Terrain.Tree or Terrain.Berry:
-                        if (Variety(g, "木の実", x, y, p.Z) is { } nut) yield return new(x, y, p.Z, "nut", nut);
+                        if (Variety(g, "Nuts", x, y, p.Z) is { } nut) yield return new(x, y, p.Z, "nut", nut);
                         break;
                 }
             }
@@ -150,7 +150,7 @@ internal static partial class Cooking
         if (!Faiths.Gather(g)) return true;
         g.Player.ReceiveItem(item);
         g.Regrows[Game.Index(h.X, h.Y, h.Z)] = g.Turn + Game.TurnsPerDay;
-        Talents.Train(g, g.Player, Talent.採食);
+        Talents.Train(g, g.Player, Talent.Foraging);
         g.Log(Loc.T("Log.Cooking.Gather.02", item.Label, PlantKnowledge.Hidden(item) ? Loc.T("Flora.UnknownEffect") : Warning(item.Serving)));
         return true;
     }
@@ -201,7 +201,7 @@ internal static partial class Cooking
         return true;
     }
 
-    public static int Bonus(Actor p, RegionalRecipe? recipe) => (recipe?.Bonus ?? 20) + Talents.Level(p, Talent.料理) - 1;
+    public static int Bonus(Actor p, RegionalRecipe? recipe) => (recipe?.Bonus ?? 20) + Talents.Level(p, Talent.Cooking) - 1;
 
     public static RegionalRecipe? Match(Game g, Item a, Item b, Item spice) =>
         Current(g).FirstOrDefault(r =>
@@ -232,8 +232,8 @@ internal static partial class Cooking
         }
 
         var dish = chosen == null ? null : Definition(chosen);
-        if (dish != null && Talents.Level(p, Talent.料理) < dish.RequiredLevel)
-            return Fail(g, Loc.T("Extension.NeedSkill", Talent.料理, dish.RequiredLevel));
+        if (dish != null && Talents.Level(p, Talent.Cooking) < dish.RequiredLevel)
+            return Fail(g, Loc.T("Extension.NeedSkill", Talent.Cooking, dish.RequiredLevel));
         var meals = Enumerable.Range(0, dish?.Count ?? 1).Select(_ => Preview(g, parts, spice, chosen)).ToArray();
         var meal = meals[0];
         if (spice != null) parts.Add(spice);
@@ -245,7 +245,7 @@ internal static partial class Cooking
         if (chosen != null && p.KnownRecipes.Add(chosen.Id)) g.Log(Loc.T("Log.Cooking.Cook.06", meal.Label));
         g.Log(Loc.T("Log.Cooking.Cook.07", meal.Label + (meals.Length > 1 ? $" × {meals.Length}" : ""),
             PlantKnowledge.Hidden(meal) ? Loc.T("Flora.UnknownEffect") : Warning(meal.Serving)));
-        Talents.Train(g, p, Talent.料理);
+        Talents.Train(g, p, Talent.Cooking);
         return true;
     }
 
@@ -270,7 +270,7 @@ internal static partial class Cooking
             Identified = true,
             Name = name,
             Appearance = name,
-            Recipe = $"{source}  栄養 +{bonus}％",
+            Recipe = Loc.T("Runtime.Cooking.Preview.01", source, bonus),
             Year = g.Year,
             Weight = parts.Sum(i => i.Weight),
             MaterialId = "raw",
@@ -278,7 +278,7 @@ internal static partial class Cooking
             Power = Math.Min(100, parts.Sum(i => i.Power) + (chosen == null ? 6 : 12)),
             Price = parts.Sum(i => i.Price) + 1,
             Stolen = parts.Any(i => i.Stolen) || spice?.Stolen == true,
-            Serving = new("料理", source, false, cuts.Any(f => f.Human), (toxins + 1) / 2, values, doses.Length == 0 ? null : doses)
+            Serving = new("Dish", source, false, cuts.Any(f => f.Human), (toxins + 1) / 2, values, doses.Length == 0 ? null : doses)
         };
     }
 }

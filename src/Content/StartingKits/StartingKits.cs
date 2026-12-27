@@ -29,30 +29,30 @@ internal static class StartingKits
             if (e.Name != "Kit" || kits.Any(k => k.Id == id) || site is > SiteKind.Tribe ||
                 story != null && !Scenarios.All.Any(s => s.Id == story) ||
                 species != null && !Family.HasRace(species))
-                throw e.Error($"旅支度 {id} の物語・種族・開始地点または重複を確認してください。");
+                throw e.Error(Loc.T("Runtime.StartingKits.Load.01", id));
             var kit = new Kit(id, e.Number("gold", 0, 1000000), story, species, (string?)e.Attribute("background"), site,
                 e.IntOr("priority", 0, -10000, 10000), [], [], ModHooks.Bind<Kit_Behavior>(e));
             foreach (var line in e.Elements())
             {
-                if (line.HasElements) throw line.Error("子要素は使用できません。");
+                if (line.HasElements) throw line.Error(Loc.Text("Runtime.StartingKits.Load.02"));
                 if (line.Name == "Skill")
                 {
                     line.Only("id", "points");
                     string skill = line.Required("id");
                     if (!ModApi.ActionSkills.Contains(skill) || !kit.Skills.TryAdd(skill, line.Number("points", 1, 100000)))
-                        throw line.Error($"行動技能 {skill} が不明または重複しています。");
+                        throw line.Error(Loc.T("Runtime.StartingKits.Load.03", skill));
                     continue;
                 }
                 string? item = (string?)line.Attribute("item");
                 ItemDef? def = item == null ? null : ItemDefinitions.All.GetValueOrDefault(item);
-                if (item != null && (def == null || def.Kind == Kind.Blood)) throw line.Error($"支給できない品目です。{item}");
+                if (item != null && (def == null || def.Kind == Kind.Blood)) throw line.Error(Loc.T("Runtime.StartingKits.Load.04", item));
                 if (line.Name == "Equip")
                 {
                     line.Only("slot", "item");
                     var slot = line.Choice<WearSlot>("slot");
                     if (slot == WearSlot.Pet || kit.Items.Any(i => i.Slot == slot) ||
                         def == null && slot is not (WearSlot.MainHand or WearSlot.Body))
-                        throw line.Error($"装備枠 {slot} が不正または重複しています。");
+                        throw line.Error(Loc.T("Runtime.StartingKits.Load.05", slot));
                     if (def != null)
                     {
                         var sample = def.Create(0, def.Materials[0]);
@@ -60,7 +60,7 @@ internal static class StartingKits
                         if (def.Kind is not (Kind.Weapon or Kind.Armor) || part != slot &&
                             !(slot == WearSlot.LeftRing && part == WearSlot.Ring) &&
                             !(slot == WearSlot.OffHand && part == WearSlot.MainHand && !Gear.TwoHands(sample)))
-                            throw line.Error($"{item} は {slot} に装備できません。");
+                            throw line.Error(Loc.T("Runtime.StartingKits.Load.06", item, slot));
                     }
                     kit.Items.Add(new(slot, item, slot == WearSlot.MainHand ? Kind.Weapon : Kind.Armor, null, 1));
                 }
@@ -71,16 +71,16 @@ internal static class StartingKits
                     string? effect = (string?)line.Attribute("effect");
                     if (item == null && (kind == null || kind > Kind.Scroll ||
                         !ItemDefinitions.All.Values.Any(i => i.Kind == kind && (effect == null || i.Effect == effect))) ||
-                        item != null && (kind != null || effect != null)) throw line.Error("工房の品種・効能か品目 ID を指定してください。");
+                        item != null && (kind != null || effect != null)) throw line.Error(Loc.Text("Runtime.StartingKits.Load.07"));
                     kit.Items.Add(new(null, item, kind, effect, line.IntOr("count", 1, 1, 99)));
                 }
-                else throw line.Error("Equip、Supply、Skill を指定してください。");
+                else throw line.Error(Loc.Text("Runtime.StartingKits.Load.08"));
             }
             kits.Add(kit);
         }
-        fallback = kits.SingleOrDefault(k => k.Id == root.Required("default")) ?? throw root.Error("既定の旅支度が必要です。");
+        fallback = kits.SingleOrDefault(k => k.Id == root.Required("default")) ?? throw root.Error(Loc.Text("Runtime.StartingKits.Load.09"));
         if (fallback.Story != null || fallback.Race != null || fallback.Background != null)
-            throw root.Error("既定の旅支度には条件を指定できません。");
+            throw root.Error(Loc.Text("Runtime.StartingKits.Load.10"));
     }
 
     public static Kit Select(Game game, string species, string background)

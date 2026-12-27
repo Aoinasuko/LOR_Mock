@@ -24,10 +24,10 @@ internal sealed class SkillDefinition(SkillKind kind, string id, string name, in
     public int PointsPerLevel => points;
     public int Step { get; init; }
     public Skill_Behavior? Behavior { get; init; }
-    int CostFor(int gains) => points * gains + Step * gains * (gains - 1) / 2;
+    int CostFor(int gains) => PointsPerLevel * gains + Step * gains * (gains - 1) / 2;
     int Gains(int earned)
     {
-        if (Step == 0) return earned / points;
+        if (Step == 0) return earned / PointsPerLevel;
         int low = 0, high = Society.MaxWeaponLevel;
         while (high - low > 1)
         {
@@ -192,23 +192,23 @@ internal static class SkillDefinitions
         Array.Clear(Actions);
 
         var spells = ItemDefinitions.Spells.Concat(ElementData.Attacks.Keys).Concat(EnemySkills.Names)
-            .Concat(SharedEffects.All.Select(e => "効能・" + SharedEffects.Key(e)))
-            .Concat(["地響き", "治癒の歌"]).ToHashSet();
+            .Concat(SharedEffects.All.Select(e => "Effect:" + SharedEffects.Key(e)))
+            .Concat(["Tremor", "HealingSong"]).ToHashSet();
         foreach (var e in root.Elements().Where(e => e.Name != "Race" && e.Name != "Technique"))
         {
             e.Only("id", "name", "points", "start", "rate", "step", "stat", "reward", "class");
-            if (e.HasElements) throw e.Error("技能に子要素は指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.01"));
             string id = e.Required("id");
             var kind = e.Name.LocalName switch
             {
                 "Action" => SkillKind.Action,
                 "Weapon" when ItemDefinitions.All.TryGetValue(id, out var w) && w.Kind == Kind.Weapon => SkillKind.Weapon,
                 "Spell" when spells.Contains(id) => SkillKind.Spell,
-                _ => throw e.Error($"技能「{id}」の種類か ID を確認してください。")
+                _ => throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.02", id))
             };
             string name = e.Attribute("name") != null ? e.Required("name") :
                 kind == SkillKind.Weapon ? ItemDefinitions.All[id].Name : id;
-            if (e.Attribute("reward") != null && e.Attribute("stat") == null) throw e.Error("reward には stat が必要です。");
+            if (e.Attribute("reward") != null && e.Attribute("stat") == null) throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.03"));
             var skill = new SkillDefinition(kind, id, name, Cost(e), Read(e, new(1, 100)))
             {
                 Step = e.IntOr("step", 0, 0, 999),
@@ -216,20 +216,20 @@ internal static class SkillDefinitions
                 Reward = e.IntOr("reward", 0, 0, 100),
                 Behavior = ModHooks.Bind<Skill_Behavior>(e)
             };
-            if (!ByKey.TryAdd(skill.Key, skill)) throw e.Error($"技能「{skill.Key}」が重複しています。");
+            if (!ByKey.TryAdd(skill.Key, skill)) throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.04", skill.Key));
             if (kind == SkillKind.Action)
             {
                 if (Enum.TryParse<Talent>(id, out var talent) && Enum.IsDefined(talent) && talent.ToString() == id)
                     Actions[(int)talent] = skill;
                 else if (e.Attribute("name") == null || !char.IsAsciiLetter(id[0]) ||
                     id.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('-' or '_' or '.')))
-                    throw e.Error($"行動「{id}」は未定義です。追加の Action は英字で始まる ID と name が必要です。");
+                    throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.05", id));
             }
             else if (kind == SkillKind.Weapon) Weapons.Add(id, skill);
             else Spells.Add(id, skill);
         }
         foreach (var talent in Enum.GetValues<Talent>())
-            if (Action(talent) == null) throw root.Error($"行動「{talent}」の定義が必要です。");
+            if (Action(talent) == null) throw root.Error(Loc.T("Runtime.SkillDefinitions.Load.06", talent));
 
         // Only explicitly taught skills belong to the traditional bookbinding
         // recipes. Recall and fixed formulas have their own item definitions.
@@ -245,9 +245,9 @@ internal static class SkillDefinitions
         foreach (var e in root.Elements("Technique"))
         {
             e.Only("id", "name", "source", "stat", "reward", "points", "start", "rate");
-            if (e.HasElements) throw e.Error("Technique に子要素は指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.07"));
             if (!ByKey.TryGetValue(e.Required("source"), out var parent) || parent.Kind == SkillKind.Technique)
-                throw e.Error("source は Action、Weapon、Spell のいずれかの技能を指定してください。");
+                throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.08"));
             var skill = new SkillDefinition(SkillKind.Technique, e.Required("id"), e.Required("name"),
                 Cost(e), Read(e, new(1, 100)))
             {
@@ -255,7 +255,7 @@ internal static class SkillDefinitions
                 Attribute = e.Choice<Stat>("stat"),
                 Reward = e.Number("reward", 1, 100)
             };
-            if (!ByKey.TryAdd(skill.Key, skill)) throw e.Error($"技能「{skill.Key}」が重複しています。");
+            if (!ByKey.TryAdd(skill.Key, skill)) throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.04", skill.Key));
             parent.Techniques.Add(skill);
         }
 
@@ -268,16 +268,16 @@ internal static class SkillDefinitions
             race.Only("name");
             string species = race.Required("name");
             if (!available.Contains(species) || !races.Add(species))
-                throw race.Error($"種族「{species}」が不明か、重複しています。");
+                throw race.Error(Loc.T("Runtime.SkillDefinitions.Load.09", species));
             foreach (var e in race.Elements())
             {
                 e.Only("skill", "start", "rate");
                 if (e.Name != "Aptitude" || e.HasElements || e.Attribute("start") == null && e.Attribute("rate") == null)
-                    throw e.Error("Aptitude に start または rate を指定してください。");
+                    throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.10"));
                 if (!ByKey.TryGetValue(e.Required("skill"), out var skill))
-                    throw e.Error($"不明な技能「{e.Required("skill")}」です。");
+                    throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.11", e.Required("skill")));
                 if (!skill.Races.TryAdd(species, Read(e, skill.For(species))))
-                    throw e.Error($"「{species}」の技能「{skill.Key}」が重複しています。");
+                    throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.12", species, skill.Key));
             }
         }
 

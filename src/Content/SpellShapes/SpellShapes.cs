@@ -12,15 +12,15 @@ internal static class SpellShapes
 {
     internal static string Title(Shape form) => form switch
     {
-        Shape.自己中心 => "自発", Shape.発射物 => "矢", Shape.接触 => "手", _ => form.ToString()
+        Shape.Self => Loc.Text("Runtime.SpellShapes.Title.01"), Shape.Projectile => Loc.Text("Runtime.SpellShapes.Title.02"), Shape.Touch => Loc.Text("Runtime.SpellShapes.Title.03"), _ => Loc.Label(form.ToString())
     };
 
     internal static int Cost(Shape form, int basis)
     {
         int quarters = form switch
         {
-            Shape.自己中心 => 1, Shape.接触 => 2, Shape.光線 => 6,
-            Shape.吐息 or Shape.円 => 8, Shape.球 or Shape.霧 or Shape.魔法陣 => 12, _ => 4
+            Shape.Self => 1, Shape.Touch => 2, Shape.Beam => 6,
+            Shape.Breath or Shape.Ring => 8, Shape.Ball or Shape.Mist or Shape.Sigil => 12, _ => 4
         };
         return basis <= 0 ? 0 : Math.Max(1, (basis * quarters + 2) / 4);
     }
@@ -29,10 +29,10 @@ internal static class SpellShapes
     {
         int sixths = form switch
         {
-            Shape.吐息 or Shape.円 or Shape.魔法陣 => 3,
-            Shape.球 => 6 - Math.Min(3, distance), _ => 6
+            Shape.Breath or Shape.Ring or Shape.Sigil => 3,
+            Shape.Ball => 6 - Math.Min(3, distance), _ => 6
         };
-        return Math.Max(1, form == Shape.霧 ? (power + 2) / 4 : (power * sixths + 3) / 6);
+        return Math.Max(1, form == Shape.Mist ? (power + 2) / 4 : (power * sixths + 3) / 6);
     }
 
     // Step the centreline on its major axis. The cross sections are one, three, then five tiles.
@@ -76,15 +76,15 @@ internal static class SpellShapes
     {
         foreach (var profile in profiles.Values)
             if (profile.School is { } school && !SkillDefinitions.HasSpell(school))
-                throw new InvalidDataException($"形態 {profile.Id} の流派 {school} は未定義です。");
+                throw new InvalidDataException(Loc.T("Runtime.SpellShapes.ValidateSchools.01", profile.Id, school));
     }
 
     internal static Profile Find(XElement e, string key, bool spell)
     {
         if (!profiles.TryGetValue(key, out var p) ||
-            (spell ? p.Form is Shape.飛散 or Shape.液溜まり or Shape.塗布 :
-                     p.Form is not (Shape.霧 or Shape.飛散 or Shape.液溜まり or Shape.塗布)))
-            throw e.Error($"形態 {key} の定義と用途を確認してください。");
+            (spell ? p.Form is Shape.Splash or Shape.Pool or Shape.Coat :
+                     p.Form is not (Shape.Mist or Shape.Splash or Shape.Pool or Shape.Coat)))
+            throw e.Error(Loc.T("Runtime.SpellShapes.Find.01", key));
         return p;
     }
     internal static void Load(XElement root)
@@ -103,9 +103,9 @@ internal static class SpellShapes
             var id = e.Required("id");
             string? school = (string?)e.Attribute("school");
             if (e.Name != "Shape" || e.HasElements || id.Any(char.IsWhiteSpace) ||
-                form == Shape.通常 || form is Shape.自己中心 or Shape.円 && maxRange != 0 ||
-                form == Shape.視線 && e.Number("maxRadius", 0, 8) != 0 ||
-                form == Shape.接触 && maxRange != 1 || form is not (Shape.自己中心 or Shape.円) && minRange == 0 ||
+                form == Shape.Normal || form is Shape.Self or Shape.Ring && maxRange != 0 ||
+                form == Shape.Gaze && e.Number("maxRadius", 0, 8) != 0 ||
+                form == Shape.Touch && maxRange != 1 || form is not (Shape.Self or Shape.Ring) && minRange == 0 ||
                 !profiles.TryAdd(id, new(id, form, minRadius, e.Number("maxRadius", minRadius, 8),
                     e.IntOr("radiusOdds", 0, 0, 10000), minRange, maxRange,
                     e.Attribute("potionRange") != null ? e.Number("potionRange", 1, 20) : null,
@@ -113,7 +113,7 @@ internal static class SpellShapes
                     e.Attribute("area") != null ? e.Choice<Area>("area") : Area.Square, ModHooks.Bind<Shape_Behavior>(e),
                     school, (string?)e.Attribute("liquid"), e.Attribute("offensive") == null ? null : e.Flag("offensive"),
                     e.IntOr("weight", 1, 1, 10000))))
-                throw e.Error($"形態 {id} の射程または重複を確認してください。");
+                throw e.Error(Loc.T("Runtime.SpellShapes.Load.01", id));
         }
     }
 

@@ -19,11 +19,11 @@ internal static partial class HitSpells
         string element = row.IfPresent("onHitElement") ?? SharedEffects.Of(effect).Element;
         string wound = row.IfPresent("onHitWound") ?? "";
         if (effect == Essence.Tick)
-            throw row.Error("遅効からさらに遅効を発動できません。");
-        if ((string?)row.Attribute("effect") == nameof(Essence.Tick) && profile.Form != Shape.自己中心)
-            throw row.Error("遅効の追加呪文には自発を指定してください。");
+            throw row.Error(Loc.Text("Runtime.HitSpells.Read.01"));
+        if ((string?)row.Attribute("effect") == nameof(Essence.Tick) && profile.Form != Shape.Self)
+            throw row.Error(Loc.Text("Runtime.HitSpells.Read.02"));
         if (wound.Length > 0 && effect != Essence.Damage)
-            throw row.Error("OnHitWound は負傷の追加呪文に指定してください。");
+            throw row.Error(Loc.Text("Runtime.HitSpells.Read.03"));
         return new(profile.Id, effect, row.Number("onHitPower", 1, 35), element, wound);
     }
 
@@ -46,10 +46,10 @@ internal static partial class HitSpells
         string element = elements[rng.Next(elements.Length)];
         bool hostile = Discipline.Harmful(effect);
         var follow = f with { Offensive = hostile };
-        int reach = f.Form == Shape.円 ? f.Radius : f.Range;
+        int reach = f.Form == Shape.Ring ? f.Radius : f.Range;
         var shapes = Discipline.SpellForms.Where(p => p.Chance(follow) > 0 && (hostile
-            ? p.MaxRange >= reach && p.Form is Shape.接触 or Shape.発射物 or Shape.視線 or Shape.光線 or Shape.吐息 or Shape.球
-            : p.Form == Shape.自己中心)).ToArray();
+            ? p.MaxRange >= reach && p.Form is Shape.Touch or Shape.Projectile or Shape.Gaze or Shape.Beam or Shape.Breath or Shape.Ball
+            : p.Form == Shape.Self)).ToArray();
         if (shapes.Length == 0) return f;
         int shapeRoll = rng.Next(shapes.Sum(p => p.Weight));
         string profile = shapes.First(p => (shapeRoll -= p.Weight) < 0).Id;
@@ -68,15 +68,15 @@ internal static partial class HitSpells
         var profile = SpellShapes.Get(hit.Profile);
         var shape = profile.Form;
         bool offensive = Discipline.Harmful(hit.Effect);
-        Actor target = shape is Shape.自己中心 or Shape.円 ? caster : victim;
+        Actor target = shape is Shape.Self or Shape.Ring ? caster : victim;
         if (!target.Alive || caster.Z != target.Z) return null;
-        var dose = new Dose(hit.Effect, hit.Power, 100, shape == Shape.霧 ? Delivery.霧 : Delivery.魔力波)
+        var dose = new Dose(hit.Effect, hit.Power, 100, shape == Shape.Mist ? Delivery.Mist : Delivery.Wave)
         {
             Element = hit.Element, Wound = hit.Wound, Seed = seed
         };
         string name = Name(hit);
         var spell = new Formula("on-hit-" + seed, name, 0, 0, "", "", [dose], "", true, offensive,
-            0, profile.MaxRange, profile.MinRadius, shape, shape == Shape.罠 ? profile.MinTurns : 0) { Profile = profile.Id };
+            0, profile.MaxRange, profile.MinRadius, shape, shape == Shape.Trap ? profile.MinTurns : 0) { Profile = profile.Id };
         var aim = Arcana.Trace(g, caster, spell, target.X, target.Y);
         return aim.Error.Length != 0 ? null : (spell, aim);
     }

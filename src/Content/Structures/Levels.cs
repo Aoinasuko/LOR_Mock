@@ -20,7 +20,7 @@ public static partial class WorldGen
     {
         var lower = g.At(x, y, Math.Min(z, z + dz));
         var higher = g.At(x, y, Math.Max(z, z + dz));
-        if (!lower.Walkable || !higher.Walkable) throw new InvalidOperationException("階段の足場がありません。");
+        if (!lower.Walkable || !higher.Walkable) throw new InvalidOperationException(Loc.Text("Runtime.Levels.ConnectLevels.01"));
         lower.Up = true;
         higher.Down = true;
         lower.Terrain = higher.Terrain = Terrain.Stairs;
@@ -80,7 +80,7 @@ public static partial class WorldGen
             var distances = floor.Distances(entryX, entryY);
             var remote = distances.Where(p => p.Value >= 4 && Math.Max(Math.Abs(p.Key.X), Math.Abs(p.Key.Y)) >= 2)
                 .OrderByDescending(p => p.Value).Take(4).ToArray();
-            if (remote.Length == 0) throw new InvalidOperationException("階段を置ける部屋がありません。");
+            if (remote.Length == 0) throw new InvalidOperationException(Loc.Text("Runtime.Levels.BuildLevels.01"));
             var next = g.Pick(remote).Key;
             if (level < count) floor.Landing(next.X, next.Y);
             floor.Decorate(plan, entryX, entryY, next.X, next.Y, shaftX, shaftY);

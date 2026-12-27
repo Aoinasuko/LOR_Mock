@@ -15,7 +15,7 @@ internal static partial class Traits
         readonly Game game;
         readonly Shape? previous;
 
-        internal Casting(Game g, Formula formula) : this(g, formula.Spell ? formula.Form : Shape.通常) { }
+        internal Casting(Game g, Formula formula) : this(g, formula.Spell ? formula.Form : Shape.Normal) { }
 
         internal Casting(Game g, Shape shape)
         {
@@ -28,7 +28,7 @@ internal static partial class Traits
     }
 
     internal static bool Reflects(Actor target, Shape? shape) =>
-        target.HasTrait("Reflect") && shape is null or Shape.発射物 or Shape.視線 or Shape.光線 or Shape.吐息;
+        target.HasTrait("Reflect") && shape is null or Shape.Projectile or Shape.Gaze or Shape.Beam or Shape.Breath;
 
     // A reflected spell keeps the original power, payload and trigger. The
     // reflected hit can be resisted, but cannot bounce back a second time.
@@ -68,7 +68,7 @@ internal static partial class Traits
                 if (contact && kind == TraitKind.Retaliate)
                 {
                     if (id == "TouchRef_Poison")
-                        Sim.WoundHit(g, owner, recipient, Sim.HitLocation(g, recipient), 3, "毒", "Acid", p.Name);
+                        Sim.WoundHit(g, owner, recipient, Sim.HitLocation(g, recipient), 3, "poison", "Acid", p.Name);
                     if (id == "TouchRef_Paralysis")
                         Flora.Apply(g, recipient, Essence.Paralysis, 3, owner);
                     if (!recipient.Alive) break;

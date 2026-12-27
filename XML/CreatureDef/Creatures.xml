@@ -3,8 +3,8 @@
   <CreatureDef AbstractID="monsterBase">
     <Role>Monster</Role>
     <IsUnique>false</IsUnique>
-    <Wits>低い</Wits>
-    <Sex>ランダム</Sex>
+    <Wits>Low</Wits>
+    <Sex>Random</Sex>
     <Cycle>Diurnal</Cycle>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
@@ -22,7 +22,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>3</BaseLevel>
@@ -63,7 +63,7 @@
       <li>Forest</li>
       <li>Jungle</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>2</Tier>
     <Abilities>
@@ -107,7 +107,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>2</BaseLevel>
@@ -148,7 +148,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>5</BaseLevel>
@@ -189,7 +189,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>2</Tier>
     <BaseLevel>7</BaseLevel>
@@ -231,7 +231,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Flies>true</Flies>
     <Tier>1</Tier>
@@ -273,7 +273,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Flies>true</Flies>
     <Tier>2</Tier>
@@ -315,7 +315,7 @@
       <li>Grass</li>
       <li>Forest</li>
     </Biomes>
-    <Wits>無し</Wits>
+    <Wits>None</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Flies>true</Flies>
     <Tier>4</Tier>
@@ -484,7 +484,7 @@
       <li>Jungle</li>
       <li>Desert</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Cycle>Nocturnal</Cycle>
     <Flies>true</Flies>
     <Tier>4</Tier>
@@ -742,7 +742,7 @@
       <li>Snow</li>
       <li>Mountain</li>
     </Biomes>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>3</Tier>
     <Traits>
@@ -1078,7 +1078,7 @@
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>ABD9F7</Color>
-    <Sex>不明</Sex>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1119,7 +1119,7 @@
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>75CEEF</Color>
-    <Sex>不明</Sex>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1160,7 +1160,7 @@
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>E179C1</Color>
-    <Sex>不明</Sex>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1201,8 +1201,8 @@
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>F8EABF</Color>
-    <Wits>高い</Wits>
-    <Sex>不明</Sex>
+    <Wits>High</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1285,7 +1285,7 @@
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>83B462</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>1</Tier>
     <WeaponRate>100</WeaponRate>
@@ -1325,7 +1325,7 @@
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>67C93D</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>1</Tier>
     <WeaponRate>100</WeaponRate>
@@ -1365,7 +1365,7 @@
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>ACCD9B</Color>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>2</Tier>
     <Abilities>
@@ -1409,7 +1409,7 @@
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>82D995</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>2</Tier>
     <HistorySkill>2</HistorySkill>
@@ -1447,12 +1447,12 @@
     <ID>hobgoblin</ID>
     <Label>ホブゴブリン</Label>
     <Archer>true</Archer>
-    <ArrowAttack>poison1</ArrowAttack>
+    <ArrowAttack>poison</ArrowAttack>
     <Lineage>goblin</Lineage>
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>AC8B55</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>3</Tier>
     <Boss>true</Boss>
@@ -1494,7 +1494,7 @@
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>E7C095</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Tier>1</Tier>
     <Abilities>
       <li><AbilityID>stealGold</AbilityID></li>
@@ -1533,7 +1533,7 @@
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>C7A663</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Tier>2</Tier>
     <Abilities>
       <li><AbilityID>stealGold</AbilityID></li>
@@ -1575,7 +1575,7 @@
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>D1A6CC</Color>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Tier>2</Tier>
     <Abilities>
       <li><AbilityID>stealGold</AbilityID></li>
@@ -1619,7 +1619,7 @@
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>9ACC7A</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <ColdBlooded>true</ColdBlooded>
     <Tier>3</Tier>
     <Traits>
@@ -1668,7 +1668,7 @@
       <li>Volcano</li>
       <li>Lava</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Tier>5</Tier>
     <Boss>true</Boss>
     <Abilities>
@@ -1712,8 +1712,8 @@
     <Glyph>i</Glyph>
     <BodyID>fungus</BodyID>
     <Color>91BA55</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1751,8 +1751,8 @@
     <Glyph>i</Glyph>
     <BodyID>fungus</BodyID>
     <Color>EB7157</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1794,8 +1794,8 @@
     <Glyph>i</Glyph>
     <BodyID>fungus</BodyID>
     <Color>6FCBEA</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1837,8 +1837,8 @@
     <Glyph>i</Glyph>
     <BodyID>gel</BodyID>
     <Color>76E8D6</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1877,8 +1877,8 @@
     <Glyph>i</Glyph>
     <BodyID>gel</BodyID>
     <Color>B7D95A</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1921,8 +1921,8 @@
     <Glyph>i</Glyph>
     <BodyID>gel</BodyID>
     <Color>8AD5A0</Color>
-    <Wits>無し</Wits>
-    <Sex>不明</Sex>
+    <Wits>None</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -1968,8 +1968,8 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <Wits>人間並み</Wits>
-    <Sex>女性</Sex>
+    <Wits>Human</Wits>
+    <Sex>Female</Sex>
     <Cycle>Nocturnal</Cycle>
     <Tier>2</Tier>
     <Abilities>
@@ -2016,8 +2016,8 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <Wits>人間並み</Wits>
-    <Sex>女性</Sex>
+    <Wits>Human</Wits>
+    <Sex>Female</Sex>
     <Cycle>Nocturnal</Cycle>
     <Tier>3</Tier>
     <Abilities>
@@ -2063,8 +2063,8 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <Wits>人間並み</Wits>
-    <Sex>女性</Sex>
+    <Wits>Human</Wits>
+    <Sex>Female</Sex>
     <Cycle>Nocturnal</Cycle>
     <Tier>3</Tier>
     <Abilities>
@@ -2108,7 +2108,7 @@
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>A89E4A</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>1</Tier>
     <WeaponRate>100</WeaponRate>
@@ -2148,7 +2148,7 @@
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>A6C368</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>2</Tier>
     <HistorySkill>1</HistorySkill>
@@ -2189,7 +2189,7 @@
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>97C4A2</Color>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>3</Tier>
     <Abilities>
@@ -2233,7 +2233,7 @@
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>D67362</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Nocturnal</Cycle>
     <Tier>4</Tier>
     <Boss>true</Boss>
@@ -2319,7 +2319,7 @@
     <Glyph>u</Glyph>
     <BodyID>wingedGuard</BodyID>
     <Color>EE7055</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
     <Tier>1</Tier>
@@ -2362,7 +2362,7 @@
     <Glyph>u</Glyph>
     <BodyID>wingedGuard</BodyID>
     <Color>B391DE</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
     <Tier>2</Tier>
@@ -2405,7 +2405,7 @@
     <Glyph>u</Glyph>
     <BodyID>wingedGuard</BodyID>
     <Color>DD987C</Color>
-    <Wits>人間並み</Wits>
+    <Wits>Human</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
     <Tier>3</Tier>
@@ -2449,7 +2449,7 @@
     <Glyph>u</Glyph>
     <BodyID>wingedGuard</BodyID>
     <Color>98A6B7</Color>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
     <Tier>5</Tier>
@@ -2536,7 +2536,7 @@
       <li>Volcano</li>
       <li>Lava</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
     <Boss>true</Boss>
@@ -2585,7 +2585,7 @@
       <li>Snow</li>
       <li>Alpine</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
     <ElementDef>
@@ -2632,7 +2632,7 @@
     <Biomes>
       <li>Mountain</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
     <ElementDef>
@@ -2679,7 +2679,7 @@
     <Biomes>
       <li>Jungle</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
     <ElementDef>
@@ -2724,7 +2724,7 @@
     <BodyID>dragon</BodyID>
     <Color>E44DCD</Color>
     <FlasiaOnly>true</FlasiaOnly>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
     <ElementDef>
@@ -2771,7 +2771,7 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>1</Tier>
     <SpawnHalf>
@@ -2819,7 +2819,7 @@
     <Biomes>
       <li>Lava</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>2</Tier>
     <SpawnHalf>
@@ -2866,7 +2866,7 @@
     <Biomes>
       <li>Snow</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>2</Tier>
     <SpawnHalf>
@@ -2913,7 +2913,7 @@
     <Biomes>
       <li>Forest</li>
     </Biomes>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>3</Tier>
     <SpawnHalf>
@@ -2958,7 +2958,7 @@
     <Lineage>demon</Lineage>
     <Glyph>U</Glyph>
     <BodyID>wingedGuard</BodyID>
-    <Wits>高い</Wits>
+    <Wits>High</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
     <Traits>
@@ -3001,13 +3001,13 @@
   <CreatureDef Parents="charmingDevil">
     <ID>succubus</ID>
     <Label>サキュバス</Label>
-    <Sex>女性</Sex>
+    <Sex>Female</Sex>
     <Color>F18ACD</Color>
   </CreatureDef>
   <CreatureDef Parents="charmingDevil">
     <ID>incubus</ID>
     <Label>インキュバス</Label>
-    <Sex>男性</Sex>
+    <Sex>Male</Sex>
     <Color>AD90FF</Color>
   </CreatureDef>
   <CreatureDef AbstractID="volcanicDevil" Parents="devilBase">
@@ -3088,8 +3088,8 @@
     <Glyph>Z</Glyph>
     <BodyID>armedUndead</BodyID>
     <Color>87A670</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3135,8 +3135,8 @@
     <Glyph>Z</Glyph>
     <BodyID>armedUndead</BodyID>
     <Color>8BBA9E</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3185,8 +3185,8 @@
     <Glyph>Z</Glyph>
     <BodyID>armedUndead</BodyID>
     <Color>9A9A73</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3235,8 +3235,8 @@
     <Glyph>Z</Glyph>
     <BodyID>armedUndead</BodyID>
     <Color>DBD7C2</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3282,8 +3282,8 @@
     <Glyph>Z</Glyph>
     <BodyID>armedUndead</BodyID>
     <Color>F2F1E8</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3332,8 +3332,8 @@
     <Glyph>Z</Glyph>
     <BodyID>spirit</BodyID>
     <Color>9EB4D2</Color>
-    <Wits>人間並み</Wits>
-    <Sex>不明</Sex>
+    <Wits>Human</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3376,8 +3376,8 @@
     <Glyph>Z</Glyph>
     <BodyID>spirit</BodyID>
     <Color>A1A3E3</Color>
-    <Wits>高い</Wits>
-    <Sex>不明</Sex>
+    <Wits>High</Wits>
+    <Sex>Unknown</Sex>
     <Vitality>false</Vitality>
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
@@ -3422,8 +3422,8 @@
     <Glyph>@</Glyph>
     <BodyID>biped</BodyID>
     <Color>FCA2BE</Color>
-    <Wits>人間並み</Wits>
-    <Sex>女性</Sex>
+    <Wits>Human</Wits>
+    <Sex>Female</Sex>
     <Tier>3</Tier>
     <WeaponID>kitchenKnife</WeaponID>
     <EquipRate>100</EquipRate>
@@ -3459,7 +3459,7 @@
   <CreatureDef AbstractID="mutableBeast">
     <IsUnique>false</IsUnique>
     <Named>true</Named>
-    <Sex>ランダム</Sex>
+    <Sex>Random</Sex>
     <PureOnly>true</PureOnly>
     <BodyID>mutable</BodyID>
     <HP>23</HP>

@@ -6,16 +6,16 @@ internal static class Tactics
 {
     internal static void Supply(Game g, Actor a)
     {
-        if (a.Wits == Intellect.無し || a.Role is not (Role.Monster or Role.Giant or Role.Demon or
+        if (a.Wits == Intellect.None || a.Role is not (Role.Monster or Role.Giant or Role.Demon or
             Role.Beast or Role.Guard or Role.Recruit or Role.Resident) || a.CaravanId != 0 ||
             (a.Role is Role.Resident or Role.Guard or Role.Recruit) && Family.Child(a)) return;
         var rng = new Random(unchecked(g.Seed + 7927 * a.Id));
-        if (rng.Next(100) >= (a.Role == Role.Resident ? 18 : a.Wits == Intellect.高い ? 80 : 45)) return;
+        if (rng.Next(100) >= (a.Role == Role.Resident ? 18 : a.Wits == Intellect.High ? 80 : 45)) return;
         a.Bag.Add(ItemDefinitions.Supply(g, rng.Next(5) == 0 ? "antidote" : "healing"));
         if (a.Role == Role.Resident || rng.Next(3) == 0) return;
-        if (a.Wits >= Intellect.人間並み && rng.Next(3) == 0 && Discipline.Spells(g).Any())
+        if (a.Wits >= Intellect.Human && rng.Next(3) == 0 && Wands.Available(g))
             a.Bag.Add(Wands.Make(g, rng, a.Level));
-        else a.Bag.Add(ItemDefinitions.Supply(g, rng.Next(2) == 0 ? "fireScroll" : "healScroll"));
+        else a.Bag.Add(ItemDefinitions.Supply(g, rng.Next(2) == 0 ? "wardScroll" : "healScroll"));
     }
 
     internal static bool Hurt(Actor a)
@@ -31,17 +31,17 @@ internal static class Tactics
         a.Air <= 3 || a.Hunger <= 35 || BodyCursed(a) || EquipmentCurse.Bound(a) ||
         a.Wounds.Exists(w => w.Bleeding);
     static bool Eligible(Actor a, Item i) => i.Identified && !Markets.Unpaid(i) &&
-        i.WonderId.Length == 0 && i.Effect is not ("白紙" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
+        i.WonderId.Length == 0 && i.Effect is not ("Blank" or Recall.Spell) && (ItemDefinitions.Behavior(i) is Item_Usable || i.Kind switch
         {
             Kind.Potion => !PotionMixing.Failed(i) && !Arrows.Oil(i.Effect),
             Kind.Scroll => true,
-            Kind.Wand => a.Wits >= Intellect.人間並み && i.Charges > 0 && i.Formula != null,
+            Kind.Wand => a.Wits >= Intellect.Human && i.Charges > 0 && i.Formula != null,
             _ => false
         });
 
     internal static bool Inverted(Actor a, Essence e, string element = "") =>
         e is Essence.Heal or Essence.AllHeal or Essence.InstantHeal or Essence.Spring &&
-        a.HasTrait("IsUndead") && (element.Length > 0 ? element : SharedEffects.Of(e).Element) == "神聖";
+        a.HasTrait("IsUndead") && (element.Length > 0 ? element : SharedEffects.Of(e).Element) == "holy";
     static bool Returned(Actor foe, Shape? shape = null) => Traits.Reflects(foe, shape) || foe.HasTrait("Manavore");
 
     static int Benefit(Game g, Actor a, Essence e, bool combat, string element = "") => e switch
@@ -98,7 +98,7 @@ internal static class Tactics
     internal static int SharedScore(Game g, Actor a, Actor foe, string name, Essence effect)
     {
         if (!Discipline.Harmful(effect)) return Benefit(g, a, effect, true);
-        if (a.Wits == Intellect.高い && (Returned(foe) || Traits.Blocks(foe, effect))) return 0;
+        if (a.Wits == Intellect.High && (Returned(foe) || Traits.Blocks(foe, effect))) return 0;
         var risk = new EffectRisk(g);
         int power = Talents.Power(a, name, 8);
         risk.Shared(foe, effect, SpellAmplification.Apply(a, power), SharedEffects.Seed(g, name, a.Id));
@@ -114,7 +114,7 @@ internal static class Tactics
     static bool Safe(Game g, Actor a, Actor target, int radius)
     {
         if (a.Distance(target) <= radius) return false;
-        if (radius == 0 || a.Wits != Intellect.高い) return true;
+        if (radius == 0 || a.Wits != Intellect.High) return true;
         if (a.Companion && g.Player.Distance(target) <= radius) return false;
         return !g.Actors.Any(b => b.Alive && b != target && b.Hostile == a.Hostile && b.Distance(target) <= radius);
     }
@@ -125,28 +125,34 @@ internal static class Tactics
 
     static int Offense(Actor a, Actor target, string? element, int power)
     {
-        int rank = element != null && a.Wits == Intellect.高い ? Sim.Resistance(target, 1, element) : 0;
+        int rank = element != null && a.Wits == Intellect.High ? Sim.Resistance(target, 1, element) : 0;
         return rank == 20 ? 0 : Math.Max(1, 26 + power - rank * 2);
     }
 
     internal static int FormulaScore(Game g, Actor a, Actor? foe, Formula f, bool potion, Item? source = null)
     {
-        if (a.Wits == Intellect.低い && potion) return 1;
+        if (source?.Kind == Kind.Scroll)
+        {
+            if (a.Wits == Intellect.Low) return 1;
+            if (f.Offensive) return 0;
+            f = Scrolls.Bind(f);
+        }
+        if (a.Wits == Intellect.Low && potion) return 1;
         var victim = f.Offensive ? foe : a;
         if (victim == null || f.Year > g.Year) return 0;
         if (potion && f.Offensive && (!CanStrike(g, a, foe, f.Range) || !g.At(victim.X, victim.Y, victim.Z).Walkable)) return 0;
         var encounter = !f.Spell ? f.Offensive ? Encounter.Drift : Encounter.Swallow :
             Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell;
-        bool valid(Dose d) => d.When == Trigger.滞在 ? f.Duration >= SpellShapes.Delay(f) && (f.Spell || f.Offensive) :
+        bool valid(Dose d) => d.When == Trigger.Stay ? f.Duration >= SpellShapes.Delay(f) && (f.Spell || f.Offensive) :
             Exposure.Enters(g, victim, d, encounter);
-        if (a.Wits == Intellect.低い) return 1;
+        if (a.Wits == Intellect.Low) return 1;
         if (!f.Offensive)
         {
             if (f.Effects.Any(d => Discipline.Harmful(d.Effect) || Inverted(a, d.Effect, d.Element) ||
                 d.OnHit is { } hit && (Discipline.Harmful(hit.Effect) || Inverted(a, hit.Effect, hit.Element)))) return 0;
             return f.Effects.Where(valid).Select(d => Benefit(g, a, d.Effect, foe != null, d.Element)).DefaultIfEmpty().Max();
         }
-        if (f.Spell && a.Wits == Intellect.高い && Returned(victim, f.Form)) return 0;
+        if (f.Spell && a.Wits == Intellect.High && Returned(victim, f.Form)) return 0;
         int bonus = EffectRisk.Bonus(a, f, source);
         f = SpellAmplification.ForCast(a, f, bonus, source);
         var risk = new EffectRisk(g);
@@ -156,7 +162,7 @@ internal static class Tactics
             {
                 if (!t.Alive || t.Distance(victim) > f.Radius || !SpellShapes.Contains(g, f, t.X - victim.X, t.Y - victim.Y) ||
                     !Sim.Clear(g, victim.X, victim.Y, t.X, t.Y, t.Z)) continue;
-                if (t == a || t != victim && a.Wits == Intellect.高い && (t == g.Player ? a.Companion : t.Hostile == a.Hostile)) return 0;
+                if (t == a || t != victim && a.Wits == Intellect.High && (t == g.Player ? a.Companion : t.Hostile == a.Hostile)) return 0;
                 risk.Dose(t, f, encounter, bonus, a);
             }
         }
@@ -183,37 +189,28 @@ internal static class Tactics
         }
         if (i.Formula is { } f) return FormulaScore(g, a, foe, f, i.Kind == Kind.Potion, i);
         if (i.Effect == Wands.ChargeSpell) return a.Bag.Any(w => Wands.NeedsCharge(w) && w.Charges == 0) ? 25 : 0;
-        if (i.Effect == "鑑定") return a.Bag.Any(b => !b.Identified && !Markets.Unpaid(b)) ? 5 : 0;
-        if (i.Kind == Kind.Scroll && (i.Effect == "火矢" || Spellcraft.Attack(i.Effect)))
-        {
-            string skill = i.Effect == "火矢" ? "火炎" : i.Effect;
-            if (a.Wits == Intellect.高い && foe != null && Returned(foe)) return 0;
-            if (!CanStrike(g, a, foe, 8) || a.Wits >= Intellect.人間並み && !Safe(g, a, foe!, Risk(skill))) return 0;
-            if (ElementData.Attacks[skill].Gaze && !Sim.GazeHits(g, a, foe!)) return 0;
-            return Offense(a, foe!, ElementData.Attacks[skill].Element, i.Power * 2);
-        }
-        if (a.Wits == Intellect.低い) return 1;
-        if (a.HasTrait("IsUndead") && i.Effect is "治癒" or "解毒") return 0;
+        if (i.Effect == "identify") return a.Bag.Any(b => !b.Identified && !Markets.Unpaid(b)) ? 5 : 0;
+        if (a.Wits == Intellect.Low) return 1;
+        if (a.HasTrait("IsUndead") && i.Effect is "heal" or "antidote") return 0;
         return i.Effect switch
         {
-            "治癒" => Benefit(g, a, Essence.Heal, foe != null),
-            "解毒" => Benefit(g, a, Essence.Antidote, foe != null),
-            "魔力" => Benefit(g, a, Essence.ManaHeal, foe != null),
-            "守護" => Benefit(g, a, Essence.Ward, foe != null),
-            "灯明" => Benefit(g, a, Essence.Light, foe != null),
-            "水" when a.Burning > 0 => 120,
+            "heal" => Benefit(g, a, Essence.Heal, foe != null),
+            "antidote" => Benefit(g, a, Essence.Antidote, foe != null),
+            "mana" => Benefit(g, a, Essence.ManaHeal, foe != null),
+            "ward" => Benefit(g, a, Essence.Ward, foe != null),
+            "light" => Benefit(g, a, Essence.Light, foe != null),
+            "water" when a.Burning > 0 => 120,
             _ => 0
         };
     }
 
-    internal static bool Useful(Game g, Actor a, Item i) => a.Wits != Intellect.無し && Eligible(a, i) &&
-        (Score(g, a, null, i) > 0 || i.Formula?.Offensive == true || i.Effect is "火矢" or "守護" ||
-         i.Kind == Kind.Scroll && Spellcraft.Attack(i.Effect));
+    internal static bool Useful(Game g, Actor a, Item i) => a.Wits != Intellect.None && Eligible(a, i) &&
+        (Score(g, a, null, i) > 0 || i.Effect == "ward" || i.Kind != Kind.Scroll && i.Formula?.Offensive == true);
 
     internal static bool Act(Game g, Actor a, Actor? foe = null)
     {
         if (a == g.Player || !a.Alive || a.Sleep > 0 || Sim.Immobilized(a) || a.Detained && !a.Companion ||
-            a.Wits == Intellect.無し || a.Role == Role.Boss || a.CaravanId != 0 && a.Role == Role.Merchant ||
+            a.Wits == Intellect.None || a.Role == Role.Boss || a.CaravanId != 0 && a.Role == Role.Merchant ||
             foe == null && !NeedsCare(a) || foe != null && Perception.Hidden(a, foe)) return false;
         Item? item = null;
         Formula? spell = null;
@@ -222,13 +219,13 @@ internal static class Tactics
         {
             int score = Score(g, a, foe, i);
             if (score <= 0) continue;
-            if (a.Wits == Intellect.低い ? g.Roll(++count) == 0 : score > best)
+            if (a.Wits == Intellect.Low ? g.Roll(++count) == 0 : score > best)
             {
                 best = score;
                 item = i;
             }
         }
-        if (a.Wits == Intellect.高い && a.Silenced <= 0 && a.Cooldown == 0 && a.Schools != null)
+        if (a.Wits == Intellect.High && a.Silenced <= 0 && a.Cooldown == 0 && a.Schools != null)
         {
             foreach (var name in a.Skills)
             {
@@ -249,39 +246,27 @@ internal static class Tactics
             return ModHooks.Use(g, a, item, handler, foe);
         bool witnessed = Sim.Witnessed(g, a, foe ?? a);
         if (item.Formula is { Spell: true } formula)
-            return Arcana.Cast(g, a, foe, formula, item);
+            return Arcana.Cast(g, a, item.Kind == Kind.Scroll ? a : foe, formula, item);
         if (item.Effect == Wands.ChargeSpell)
             return Wands.Recharge(g, a, a.Bag.First(w => Wands.NeedsCharge(w) && w.Charges == 0), item);
         if (!a.Bag.Remove(item)) return false;
         if (witnessed) g.Log(Loc.T("Log.Tactics.Act.01", a.DisplayName(g), item.Label));
-        if (item.Formula is { Spell: false } potion)
+        if (item.Kind == Kind.Potion)
         {
-            if (a.Wits >= Intellect.人間並み && potion.Offensive && foe != null)
-                Discipline.Place(g, potion, Discipline.Bonus(item), a, foe.X, foe.Y, a.Z);
-            else Discipline.Apply(g, a, potion, Discipline.Bonus(item));
-        }
-        else if (item.Kind == Kind.Potion)
-        {
-            PotionMixing.DrinkFixed(g, a, item);
+            if (a.Wits >= Intellect.Human && item.Formula is { Offensive: true } && foe != null && Society.Shatters(item))
+                Discipline.Place(g, Society.Missile(g, item), Discipline.Bonus(item), a, foe.X, foe.Y, a.Z, thrown: true);
+            else Sim.Drink(g, item, a);
         }
         else
         {
             int power = Talents.Power(a, item.Effect, item.EffectivePower);
             switch (item.Effect)
             {
-                case "治癒": Sim.Heal(g, a, 8 + power * 2); break;
-                case "灯明": a.Torch += 120 + power * 15; break;
-                case "守護": Sim.Ward(a, 30 + power * 5); break;
-                case "鑑定": a.Bag.First(i => !i.Identified && !Markets.Unpaid(i)).Identified = true; break;
-                default:
-                    if (foe != null) CreatureLore.Engage(g, a, foe);
-                    if (foe != null && Talents.AimSpell(g, a, item.Effect, witnessed))
-                    {
-                        string skill = item.Effect == "火矢" ? "火炎" : item.Effect;
-                        CombatVisuals.Spell(g, a, foe, item.Effect);
-                        Sim.ElementHit(g, a, foe, 1, 7 + power * 2, skill, item.Label, true);
-                    }
-                    return true;
+                case "heal": Sim.Heal(g, a, 8 + power * 2); break;
+                case "light": a.Torch += 120 + power * 15; break;
+                case "ward": Sim.Ward(a, 30 + power * 5); break;
+                case "identify": a.Bag.First(i => !i.Identified && !Markets.Unpaid(i)).Identified = true; break;
+                default: return false;
             }
             Talents.TrainSpell(g, a, item.Effect);
         }
@@ -308,11 +293,11 @@ internal static class Tactics
             if (rule.Custom) score = EnemySkills.Score(g, a, foe, rule, impacts);
             else if (SharedEffects.Skill(name, out var trait))
                 score = SharedScore(g, a, foe, name, trait);
-            else if (name is "治癒" or "治癒の歌") score = Benefit(g, a, Essence.Heal, true, "神聖");
-            else if (name == "地響き") score = 27;
-            else if (ElementData.Attacks.TryGetValue(name == "火矢" ? "火炎" : name, out var attack) &&
+            else if (name is "heal" or "HealingSong") score = Benefit(g, a, Essence.Heal, true, "holy");
+            else if (name == "Tremor") score = 27;
+            else if (ElementData.Attacks.TryGetValue(name == "fireArrow" ? "fire" : name, out var attack) &&
                 (!attack.Gaze || Sim.GazeHits(g, a, foe)) &&
-                (!(attack.Magic || name == "火矢") || !Returned(foe)) &&
+                (!(attack.Magic || name == "fireArrow") || !Returned(foe)) &&
                 Safe(g, a, foe, Risk(attack.Name))) score = Offense(a, foe, attack.Element, a.SpellRanks.GetValueOrDefault(name));
             else continue;
             if (score > best) { best = score; result = name; }

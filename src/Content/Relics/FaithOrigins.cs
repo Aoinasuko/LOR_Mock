@@ -20,17 +20,17 @@ internal static class FaithOrigins
             row.Only("id", "faith", "origin");
             string id = row.Required("id");
             if (row.Name != "Origin" || row.HasElements || !ids.Add(id))
-                throw row.Error($"信仰の来歴「{id}」が不正か重複しています。");
+                throw row.Error(Loc.T("Runtime.FaithOrigins.Load.01", id));
             string faith = row.IfPresent("faith") ?? "";
             if (faith.Length != 0 && !Faiths.ById.ContainsKey(faith))
-                throw row.Error($"信仰「{faith}」が見つかりません。");
+                throw row.Error(Loc.T("Runtime.FaithOrigins.Load.02", faith));
             string story = Loc.Xml("FaithOrigins", id, "origin", row.Required("origin"));
             if (!story.Contains("{god}") || story.Replace("{god}", "").IndexOfAny(['{', '}']) >= 0)
-                throw row.Error("信仰の来歴には神名 {god} を入れてください。他の置換語は使えません。");
+                throw row.Error(Loc.T("Runtime.FaithOrigins.Load.03"));
             if (!stories.TryGetValue(faith, out var pool)) stories[faith] = pool = [];
             pool.Add(story);
         }
-        if (!stories.ContainsKey("")) throw root.Error("神を限定しない信仰の来歴が必要です。");
+        if (!stories.ContainsKey("")) throw root.Error(Loc.Text("Runtime.FaithOrigins.Load.04"));
     }
 
     // A legend supplements the historical cause. Use a separate random stream

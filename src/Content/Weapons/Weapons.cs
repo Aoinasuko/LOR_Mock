@@ -57,7 +57,7 @@ public static partial class Sim
 
     internal static int AimScore(Actor attacker, Item? weapon, bool second = false)
     {
-        int level = weapon == null ? Talents.Level(attacker, Talent.格闘) : Society.WeaponLevel(attacker, weapon.BaseId);
+        int level = weapon == null ? Talents.Level(attacker, Talent.Unarmed) : Society.WeaponLevel(attacker, weapon.BaseId);
         return Accuracy(attacker, weapon) + Society.SkillAccuracy(level) - (second ? 10 : 0);
     }
 
@@ -78,24 +78,24 @@ public static partial class Sim
         if (strike != null && CombatRules.Active)
             contest = new(CombatRules.Modify(g, strike, CombatStat.Aim, contest.Aim),
                 CombatRules.Modify(g, strike, CombatStat.Dodge, contest.Dodge), contest.Precision);
-        int power = weapon == null ? Society.SkillDamage(Talents.Level(attacker, Talent.格闘)) : Society.WeaponPower(attacker, weapon);
+        int power = weapon == null ? Society.SkillDamage(Talents.Level(attacker, Talent.Unarmed)) : Society.WeaponPower(attacker, weapon);
         if (attacker == g.Player && !second && !(Controlled(attacker) && defender.Companion)) Provoke(g, defender);
         else if (defender == g.Player) CreatureLore.Engage(g, attacker, defender);
         int die = g.Roll(1, 101);
-        if (weapon == null) Talents.Train(g, attacker, Talent.格闘);
+        if (weapon == null) Talents.Train(g, attacker, Talent.Unarmed);
         else Society.Practice(g, attacker, weapon);
-        if (mobile) Talents.Train(g, defender, Talent.回避);
-        Stats.Gain(g, attacker, Stat.器用, 2);
+        if (mobile) Talents.Train(g, defender, Talent.Evasion);
+        Stats.Gain(g, attacker, Stat.Dexterity, 2);
         if (!contest.Hits(die))
         {
             if (strike != null) ModHooks.Strike(g, strike, false, 0);
-            if (mobile) Stats.Gain(g, defender, Stat.器用, 3);
+            if (mobile) Stats.Gain(g, defender, Stat.Dexterity, 3);
             if (Witnessed(g, attacker, defender)) MissMessage(g, attacker, defender, mobile);
             return;
         }
         int roll = g.Roll(-1, 4);
         int basis = weapon == null && art == null ? method.PhysicalBase(attacker) : attacker.Attack;
-        int attack = basis + Stats.Attack(attacker) + Society.Bonus(attacker, "攻撃") + power + roll + (arrow?.Power ?? 0);
+        int attack = basis + Stats.Attack(attacker) + Society.Bonus(attacker, "Attack") + power + roll + (arrow?.Power ?? 0);
         int armor = Math.Max(0, defender.Defense + Society.Defense(defender));
 
         if (AnatomyRules.Lost(defender, BodySlot.Shell)) armor = Math.Max(0, armor - 4);
@@ -113,7 +113,7 @@ public static partial class Sim
                     if (f.Kind == AffixKind.Slayer && (f.Target == defender.Species || f.Target == CreatureDefinitions.RaceOf(defender.Species)))
                     {
                         attack += f.Value;
-                        source += $"【{f.Target}特効】";
+                        source += Loc.T("Runtime.Weapons.Blow.01", f.Target);
                     }
                     if (f.Kind == AffixKind.Burst && g.Roll(100) < f.Chance) (bursts ??= []).Add((f, item.Id));
                 }
@@ -148,11 +148,11 @@ public static partial class Sim
         if (contest.Precision < 100)
             damage = WoundRule.Scale(damage, g.Roll(contest.Precision, 101));
         string element = method.Element;
-        if (element == "火炎")
+        if (element == "fire")
             Ignite(g, defender.X, defender.Y, defender.Z, attacker,
                 [new Dose(Essence.Damage, damage, 100) { Element = element, Wound = "Burn" }]);
         Harm(g, attacker, defender, slot, damage, source, element,
-            element != "物理" ? WoundDefinitions.ForElement(element, slot) : method.Form switch
+            element != "physical" ? WoundDefinitions.ForElement(element, slot) : method.Form switch
         {
             AttackForm.Pierce => "Puncture",
             AttackForm.Cut => "Cut",
@@ -164,8 +164,8 @@ public static partial class Sim
             HitSpells.Fire(g, attacker, defender, follow, SharedEffects.Seed(g, method.Id, attacker.Id));
         if (defender.Alive && defender.Hp[slot] < hp)
         {
-            Stats.Gain(g, defender, Stat.耐久, 4);
-            if (attacker.Alive && method.Effect is not ("" or "出血") && Applies(g, method.Chance, 0))
+            Stats.Gain(g, defender, Stat.Endurance, 4);
+            if (attacker.Alive && method.Effect is not ("" or "Bleed") && Applies(g, method.Chance, 0))
                 MethodEffect(g, attacker, defender, slot, method, source);
             if (defender.Alive && attacker.Alive) Traits.Trigger(g, defender, TraitKind.Retaliate, attacker, arrow == null && attacker.Distance(defender) <= 1);
             if (defender.Alive && attacker.Alive) Traits.Trigger(g, attacker, TraitKind.Hit, defender);
@@ -178,11 +178,11 @@ public static partial class Sim
         if (arrow == null && weapon is { CoatHits: > 0 })
             CoatingHit(g, attacker, defender, slot, weapon);
         if (!attacker.Alive) return;
-        if (arrow == null) Stats.Gain(g, attacker, Stat.筋力, 3);
+        if (arrow == null) Stats.Gain(g, attacker, Stat.Strength, 3);
         else
         {
-            Stats.Gain(g, attacker, Stat.器用, 2);
-            Stats.Gain(g, attacker, Stat.知力, 2);
+            Stats.Gain(g, attacker, Stat.Dexterity, 2);
+            Stats.Gain(g, attacker, Stat.Intellect, 2);
         }
         if (arrow != null) CoatingHit(g, attacker, defender, slot, arrow);
         if (arrow != null && ModHooks.Active) ModHooks.ArrowHit(g, attacker, defender, arrow, slot);
@@ -190,7 +190,7 @@ public static partial class Sim
         foreach (var (f, itemId) in bursts)
         {
             if (!attacker.Alive || !defender.Alive) break;
-            string name = f.Target == "火炎" ? "火柱" : SharedEffects.SkillName(f.Target) + "の追撃";
+            string name = f.Target == "fire" ? Loc.Text("Runtime.Weapons.Blow.02") : Loc.Label(SharedEffects.SkillName(f.Target)) + Loc.Text("Runtime.Weapons.Blow.03");
             if (Witnessed(g, attacker, defender)) g.Log(Loc.T("Log.Weapons.Blow.03", name));
             if (SharedEffects.Skill(f.Target, out var effect))
                 Flora.Apply(g, defender, effect, f.Value, attacker, true, SharedEffects.Seed(g, f.Target, itemId));
@@ -200,7 +200,7 @@ public static partial class Sim
 
     static void MethodEffect(Game g, Actor attacker, Actor target, int slot, AttackMethod method, string source)
     {
-        if (method.Effect == "震盪")
+        if (method.Effect == "Concussion")
         {
             if (Traits.Blocks(target, Essence.Dizzy) || target.Dizziness >= method.Power) return;
             if (target.Dizziness == 0 && Witnessed(g, attacker, target))

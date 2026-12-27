@@ -20,7 +20,7 @@ internal sealed record Deposit(WorkshopPart Part, string Name, int MinZ, int Max
         {
             item.BaseId = "ore-" + Part.Id;
             item.Name = item.Appearance = Name;
-            item.Effect = $"[1] 金床で精錬すると{Part.Name}になる。";
+            item.Effect = Loc.T("Runtime.Geology.Gather.01", Part.Name);
             item.Weight = item.Weight * 3 / 2;
             item.Price = Math.Max(1, item.Price - 1);
         }
@@ -44,7 +44,7 @@ internal static partial class Mining
         var root = XmlData.Root("Geology.xml", "Geology");
         foreach (string id in new[] { Axe, Shovel, Pick })
             if (ItemDefinitions.All.GetValueOrDefault(id)?.Kind != Kind.Tool)
-                throw root.Error($"ToolDef に道具「{id}」が必要です。");
+                throw root.Error(Loc.T("Runtime.Geology.Load.01", id));
         Read(root);
     }
 
@@ -55,7 +55,7 @@ internal static partial class Mining
         veins.Clear(); rocks.Clear(); trees.Clear(); strata.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("子要素は指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.Geology.Read.01"));
             int min = e.Name == "Tree" ? 0 : e.Number("minZ", Game.MinZ, 0);
             int max = e.Name == "Tree" ? 0 : e.Number("maxZ", min, 0);
             if (e.Name == "Layer")
@@ -63,7 +63,7 @@ internal static partial class Mining
                 e.Only("minZ", "maxZ", "density", "magma");
                 var layer = new Layer(e.Number("density", 0, 100), e.Number("magma", 0, max >= -1 ? 0 : 90));
                 for (int z = min; z <= max; z++)
-                    if (!strata.TryAdd(z, layer)) throw e.Error($"{Game.LevelName(z)}で地層が重なります。");
+                    if (!strata.TryAdd(z, layer)) throw e.Error(Loc.T("Runtime.Geology.Read.02", Game.LevelName(z)));
                 continue;
             }
             string group = e.Name.LocalName switch
@@ -72,25 +72,25 @@ internal static partial class Mining
                 "Gem" => "gem",
                 "Rock" => "stone",
                 "Tree" => "wood",
-                _ => throw e.Error("Layer、Ore、Gem、Rock、Tree を指定してください。")
+                _ => throw e.Error(Loc.Text("Runtime.Geology.Read.03"))
             };
             if (group == "wood") e.Only("material", "weight", "biomes", "minHeight", "maxHeight", "yield", "glyph");
             else e.Only("material", "name", "weight", "minZ", "maxZ", "minHeight", "maxHeight", "biomes", "color", "yield", "glyph");
             var part = Workshop.Parts.GetValueOrDefault(e.Required("material"));
             if (part?.Material.Group != group || part.Bench == "")
-                throw e.Error($"StockMaterialDef にある {group} の材質を指定してください。");
+                throw e.Error(Loc.T("Runtime.Geology.Read.04", group));
             int low = e.Attribute("minHeight") == null ? -100 : e.Number("minHeight", -100, 100);
             int high = e.Attribute("maxHeight") == null ? 100 : e.Number("maxHeight", low, 100);
             var biomes = e.Attribute("biomes") == null ? [] : e.Required("biomes")
                 .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
                 .Select(name => BiomeData.TryParse(name, out var key) ? key :
-                    throw e.Error($"未知のバイオーム「{name}」です。")).Distinct().ToArray();
+                    throw e.Error(Loc.T("Runtime.Geology.Read.05", name))).Distinct().ToArray();
             int color = group == "wood" ? Ink.Moss : 0xa7acbb;
             if (e.Attribute("color") != null || group is "metal" or "gem")
             {
                 var hex = e.Required("color");
                 if (hex.Length != 6 || !int.TryParse(hex, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out color))
-                    throw e.Error("color に RGB 6 桁の 16 進数を指定してください。");
+                    throw e.Error(Loc.Text("Runtime.Geology.Read.06"));
             }
             string name = e.Attribute("name") != null || group == "metal" ? e.Required("name") : part.Material.Name;
             var collection = group == "wood" ? trees : group == "stone" ? rocks : veins;
@@ -102,10 +102,10 @@ internal static partial class Mining
         }
         static bool Universal(Deposit d) => d.Biomes.Length == 0 && d.Low == -100 && d.High == 100;
         if (!trees.Any(Universal) || !veins.Any(v => v.Ore) || !veins.Any(v => !v.Ore))
-            throw root.Error("全域の樹木と、鉱石・宝石それぞれの定義が必要です。");
+            throw root.Error(Loc.Text("Runtime.Geology.Read.07"));
         for (int z = Game.MinZ; z <= 0; z++)
             if (!strata.ContainsKey(z) || !rocks.Any(d => Universal(d) && z >= d.MinZ && z <= d.MaxZ))
-                throw root.Error($"{Game.LevelName(z)}の地層か全域の母岩が未定義です。");
+                throw root.Error(Loc.T("Runtime.Geology.Read.08", Game.LevelName(z)));
     }
 
     static Deposit? Choose(List<Deposit> candidates, Tile top, int z, uint value)

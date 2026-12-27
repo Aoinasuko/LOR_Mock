@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-internal enum Stat { 筋力, 耐久, 器用, 知力, 魔力, 魅力 }
+internal enum Stat { Strength, Endurance, Dexterity, Intellect, Magic, Charisma }
 
 public partial class Actor
 {
@@ -20,12 +20,12 @@ internal static class Stats
 
     internal static string Label(Stat stat) => stat switch
     {
-        Stat.筋力 => Loc.T("UI.Stat.Strength"),
-        Stat.耐久 => Loc.T("UI.Stat.Endurance"),
-        Stat.器用 => Loc.T("UI.Stat.Dexterity"),
-        Stat.知力 => Loc.T("UI.Stat.Intellect"),
-        Stat.魔力 => Loc.T("UI.Stat.Magic"),
-        Stat.魅力 => Loc.T("UI.Stat.Charisma"),
+        Stat.Strength => Loc.T("UI.Stat.Strength"),
+        Stat.Endurance => Loc.T("UI.Stat.Endurance"),
+        Stat.Dexterity => Loc.T("UI.Stat.Dexterity"),
+        Stat.Intellect => Loc.T("UI.Stat.Intellect"),
+        Stat.Magic => Loc.T("UI.Stat.Magic"),
+        Stat.Charisma => Loc.T("UI.Stat.Charisma"),
         _ => stat.ToString()
     };
 
@@ -54,9 +54,9 @@ internal static class Stats
         (a.Traits.Count == 0 ? 0 : Traits.Bonus(a, TraitKind.Stat, stat.ToString()));
     public static int Value(Actor a, Stat stat) => Math.Max(1, Raw(a, stat));
     public static int Delta(Actor a, Stat stat) => Value(a, stat) - 10;
-    static int CombatBonus(Stat stat, int raw) => (Math.Max(1, raw) - 10) / (stat == Stat.筋力 ? 2 : 3);
-    public static int Attack(Actor a) => CombatBonus(Stat.筋力, Raw(a, Stat.筋力));
-    public static int Defense(Actor a) => CombatBonus(Stat.耐久, Raw(a, Stat.耐久));
+    static int CombatBonus(Stat stat, int raw) => (Math.Max(1, raw) - 10) / (stat == Stat.Strength ? 2 : 3);
+    public static int Attack(Actor a) => CombatBonus(Stat.Strength, Raw(a, Stat.Strength));
+    public static int Defense(Actor a) => CombatBonus(Stat.Endurance, Raw(a, Stat.Endurance));
 
     // Compare the same character with and without this item's attributes,
     // retaining rounding and stat floors. Never equip an item for a preview.
@@ -80,9 +80,9 @@ internal static class Stats
     public static void Wild(Actor a)
     {
         // Preserve the anatomical HP and mana of individually defined wild species.
-        a.Attributes[(int)Stat.筋力] = Math.Clamp(10 + (a.Attack - 7) / 2, 7, 16);
-        a.Attributes[(int)Stat.器用] = Math.Clamp(10 + (a.Speed - 100) / 15, 7, 13);
-        a.Attributes[(int)Stat.魅力] = a.Role == Role.Animal ? 8 : 6;
+        a.Attributes[(int)Stat.Strength] = Math.Clamp(10 + (a.Attack - 7) / 2, 7, 16);
+        a.Attributes[(int)Stat.Dexterity] = Math.Clamp(10 + (a.Speed - 100) / 15, 7, 13);
+        a.Attributes[(int)Stat.Charisma] = a.Role == Role.Animal ? 8 : 6;
     }
 
     public static void Gain(Game g, Actor a, Stat stat, int xp)
@@ -98,7 +98,7 @@ internal static class Stats
         a.AttributeXp[i] = sum % Threshold;
         if (sum < Threshold) return;
         a.Attributes[i] += sum / Threshold;
-        if (stat is Stat.耐久 or Stat.魔力 or Stat.知力) Refresh(a);
+        if (stat is Stat.Endurance or Stat.Magic or Stat.Intellect) Refresh(a);
         if (a == g.Player || a.Companion)
             g.Log(Loc.T("Battle.Gain", a == g.Player ? Loc.T("Log.Stats.Gain.01") : a.DisplayName(g),
                 Loc.Label(stat.ToString())), LogTone.Notice);
@@ -115,7 +115,7 @@ internal static class Stats
     // including in cases where the minimum maximum-HP clamp was reached.
     public static void Refresh(Actor a, bool starting = false)
     {
-        int endurance = Delta(a, Stat.耐久);
+        int endurance = Delta(a, Stat.Endurance);
         int hpRate = Math.Max(1, a.HpRate + a.TraitHpRate);
         if (endurance != 0 || a.EliteHealth || a.HpAdjustments != null || hpRate != 100)
         {
@@ -140,7 +140,7 @@ internal static class Stats
         }
         Sim.SyncVitality(a);
         int baseMana = a.MaxMp - a.MpAdjustment;
-        a.MaxMp = Math.Max(0, ((baseMana + 2 * Delta(a, Stat.魔力) + Delta(a, Stat.知力)) * a.MpRate + 50) / 100);
+        a.MaxMp = Math.Max(0, ((baseMana + 2 * Delta(a, Stat.Magic) + Delta(a, Stat.Intellect)) * a.MpRate + 50) / 100);
         a.MpAdjustment = a.MaxMp - baseMana;
         a.Mp = starting ? a.MaxMp : Math.Min(a.MaxMp, a.Mp);
     }

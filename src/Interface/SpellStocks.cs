@@ -17,8 +17,8 @@ internal sealed partial class Adventure
 
     string ReadingNotes(Item book)
     {
-        if (book.Kind != Kind.Book || book.Identified && book.Effect == "白紙") return "";
-        string text = Loc.T("UI.SpellStocks.ReadingNotes.01", Talents.Level(P, Talent.読書));
+        if (book.Kind != Kind.Book || book.Identified && book.Effect == "Blank") return "";
+        string text = Loc.T("UI.SpellStocks.ReadingNotes.01", Talents.Level(P, Talent.Reading));
         if (book.Identified)
         {
             int chance = Reading.Chance(P, book);

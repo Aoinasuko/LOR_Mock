@@ -14,16 +14,16 @@ public static partial class Society
     static RelicPattern ReadPattern(XElement item, bool ancient)
     {
         if (item.HasElements || !string.IsNullOrWhiteSpace(item.Value))
-            throw item.Error("来歴は属性で定義してください。");
+            throw item.Error(Loc.Text("Runtime.SocietyRelics.ReadPattern.01"));
         item.Only(ancient ? ["id", "base", "origin"] : ["base", "origin"]);
         string id = item.Required("base"), origin = item.Required("origin");
         if (!ItemDefinitions.All.TryGetValue(id, out var def) || def.Kind is not (Kind.Weapon or Kind.Armor))
-            throw item.Error($"base の {id} は武器または防具にしてください。");
+            throw item.Error(Loc.T("Runtime.SocietyRelics.ReadPattern.02", id));
         if (ancient) origin = Loc.Xml("Relics", item.Required("id"), "origin", origin);
         string rest = origin.Replace("{name}", "");
         if (!ancient) rest = rest.Replace("{nation}", "").Replace("{ruler}", "");
         if (rest.Contains('{') || rest.Contains('}'))
-            throw item.Error(ancient ? "古代の来歴に使える置換語は {name} です。" : "来歴に使える置換語は {name}、{nation}、{ruler} です。");
+            throw item.Error(ancient ? Loc.T("Runtime.SocietyRelics.ReadPattern.03") : Loc.T("Runtime.SocietyRelics.ReadPattern.04"));
         return new(id, origin);
     }
 
@@ -43,7 +43,7 @@ public static partial class Society
         {
             if (e.Name == "Ancient")
             {
-                if (!ancient.TryAdd(e.Required("id"), ReadPattern(e, true))) throw e.Error("古代の来歴の id が重複しています。");
+                if (!ancient.TryAdd(e.Required("id"), ReadPattern(e, true))) throw e.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.01"));
                 continue;
             }
             if (e.Name == "Wonder")
@@ -52,33 +52,33 @@ public static partial class Society
                 Kind kind = e.Choice<Kind>("kind");
                 string origin = e.Required("origin");
                 if (e.HasElements || !Wonders.All.Values.Any(r => r.Basis.Kind == kind) || !origins.TryAdd(kind, origin))
-                    throw e.Error("不正または重複した唯一品の種類です。");
+                    throw e.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.02"));
                 if (origin.Replace("{name}", "").Replace("{nation}", "").IndexOfAny(['{', '}']) >= 0)
-                    throw e.Error("来歴に使える置換語は {name}、{nation} です。");
+                    throw e.Error(Loc.T("Runtime.SocietyRelics.LoadRelics.03"));
                 continue;
             }
-            if (e.Name != "Event") throw e.Error("Ancient、Event または Wonder で定義してください。");
+            if (e.Name != "Event") throw e.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.04"));
             e.Only("project", "chance", "laterChance", "wonderChance");
             Project key = e.Choice<Project>("project");
             if (key is Project.None or Project.Refuge or Project.Survey || events.ContainsKey(key))
-                throw e.Error($"事業 {key} を指定できないか、重複しています。");
+                throw e.Error(Loc.T("Runtime.SocietyRelics.LoadRelics.05", key));
             List<RelicPattern> patterns = [];
             foreach (var item in e.Elements())
             {
-                if (item.Name != "Relic") throw item.Error("来歴は Relic で定義してください。");
+                if (item.Name != "Relic") throw item.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.06"));
                 patterns.Add(ReadPattern(item, false));
             }
-            if (patterns.Count == 0) throw e.Error("Relic を一つ以上登録してください。");
+            if (patterns.Count == 0) throw e.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.07"));
             events.Add(key, new(e.Number("chance", 0, 100), e.Number("laterChance", 0, 100),
                 e.IntOr("wonderChance", 0, 0, 100), patterns.ToArray()));
         }
         foreach (Project key in Enum.GetValues<Project>())
             if (key is not (Project.None or Project.Refuge or Project.Survey) && !events.ContainsKey(key))
-                throw root.Error($"事業 {key} の定義がありません。");
-        if (ancient.Count == 0) throw root.Error("古代の来歴を一つ以上登録してください。");
+                throw root.Error(Loc.T("Runtime.SocietyRelics.LoadRelics.08", key));
+        if (ancient.Count == 0) throw root.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.09"));
         antiquities = ancient.Values.ToArray();
         relicEvents = events;
-        if (origins.Count != 4) throw root.Error("薬・巻物・鞄・手帳の唯一品に由来を設定してください。");
+        if (origins.Count != 4) throw root.Error(Loc.Text("Runtime.SocietyRelics.LoadRelics.10"));
         wonderOrigins = origins;
     }
 
@@ -86,8 +86,8 @@ public static partial class Society
 
     static string Ruler(Nation nation) => Loc.Xml("Polities", nation.PolityId, "ruler", nation.PolityId switch
     {
-        "001" => "国王", "005" => "皇帝", "002" => "大公", "007" => "盟主",
-        "003" => "議長", "006" => "執政官", _ => "領主"
+        "001" => Loc.Text("Runtime.SocietyRelics.Ruler.01"), "005" => Loc.Text("Runtime.SocietyRelics.Ruler.02"), "002" => Loc.Text("Runtime.SocietyRelics.Ruler.03"), "007" => Loc.Text("Runtime.SocietyRelics.Ruler.04"),
+        "003" => Loc.Text("Runtime.SocietyRelics.Ruler.05"), "006" => Loc.Text("Runtime.SocietyRelics.Ruler.06"), _ => Loc.Text("Runtime.SocietyRelics.Ruler.07")
     });
 
     static Item? CreateWonder(Game g, Kind kind, int year, Wonders.Blessing? preferred = null)

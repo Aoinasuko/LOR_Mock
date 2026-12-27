@@ -20,12 +20,12 @@ internal static class WorldSecrets
         entries.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Secret" || e.HasElements) throw e.Error("Secret に世界の秘密を指定してください。");
+            if (e.Name != "Secret" || e.HasElements) throw e.Error(Loc.Text("Runtime.WorldSecrets.Load.01"));
             e.Only("id", "title", "text");
             string id = e.Required("id");
             string Translate(string key) => Loc.Xml("WorldSecrets", id, key, e.Required(key));
             if (!entries.TryAdd(id, new(id, Translate("title"), Translate("text"))))
-                throw e.Error($"世界の秘密 {id} が重複しています。");
+                throw e.Error(Loc.T("Runtime.WorldSecrets.Load.02", id));
         }
     }
 

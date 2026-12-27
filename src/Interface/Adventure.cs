@@ -267,7 +267,7 @@ internal sealed partial class Adventure
         home.Discovered = true; g.AwaitingHeir = false; active = true;
         g.ChartSurroundings();
         CreatureLore.ObserveVisible(g);
-        g.History.Add(new(g.Year, $"{home.Name}で第{g.Generation}代の旅人、{p.Name}の旅が始まった。"));
+        g.History.Add(new(g.Year, Loc.T("Runtime.Adventure.Start.01", home.Name, g.Generation, p.Name)));
         if (Scenarios.Current(g).Welcome is { } welcome) g.Log(Loc.T(welcome, home.Name));
         page = Page.Play; SaveAtExit();
     }
@@ -281,7 +281,7 @@ internal sealed partial class Adventure
         else
         {
             Family.OnDeath(g, P);
-            g.History.Add(new(g.Year, $"旅人{P.Name}が{Location}で力尽きた。"));
+            g.History.Add(new(g.Year, Loc.T("Runtime.Adventure.NextGeneration.01", P.Name, Location)));
         }
         foreach (var a in g.Actors.Where(a => a.Companion)) { a.Companion = false; a.HomeX = a.X; a.HomeY = a.Y; a.HomeZ = a.Z; }
         Detention.Succession(g);

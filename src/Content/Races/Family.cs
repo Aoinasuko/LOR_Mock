@@ -56,22 +56,22 @@ internal static partial class Family
         List<CreatureDefinitions.People> playable = [];
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("子要素は指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.Family.Load.01"));
             if (e.Name == "Dynasty") continue;
             if (e.Name == "Sexless")
             {
                 e.Only("species");
                 foreach (var name in e.Required("species").Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                    if (!Sexless.Add(name)) throw e.Error("性別のない種族が重複しています。");
+                    if (!Sexless.Add(name)) throw e.Error(Loc.Text("Runtime.Family.Load.02"));
                 continue;
             }
-            if (e.Name != "Race") throw e.Error("Race または Sexless を設定してください。");
+            if (e.Name != "Race") throw e.Error(Loc.Text("Runtime.Family.Load.03"));
             e.Only("name", "minAge", "maxAge", "life", "spread", "heritage", "strength", "endurance", "dexterity", "intelligence", "magic", "charisma",
                 "gestation", "infancy", "youth", "adultDays", "adultAge", "playable", "dominance", "halfChance", "ecology", "hpRate", "mpRate");
             string key = e.Required("name");
             var people = CreatureDefinitions.TownRaces.FirstOrDefault(p => p.Type.Name == key);
             var body = people?.Type ?? byRace[key].FirstOrDefault(c => !c.Juvenile && !c.Boss) ?? byRace[key].FirstOrDefault()
-                ?? throw e.Error($"{key} に対応する生物がありません。");
+                ?? throw e.Error(Loc.T("Runtime.Family.Load.04", key));
             int[] stats = new[] { "strength", "endurance", "dexterity", "intelligence", "magic", "charisma" }.Select(key => e.Number(key, 1, 99)).ToArray();
             int life = e.Number("life", 1, 99999);
             int min = e.Number("minAge", 0, life);
@@ -83,19 +83,19 @@ internal static partial class Family
             if (!Races.TryAdd(key, new(body, min, e.Number("maxAge", min, life), life,
                 e.Number("spread", 0, life), e.Required("heritage"), stages, stats, Chance(e) ?? 10000,
                 e.IntOr("dominance", 10, 1, 10000), ecology, e.IntOr("hpRate", 100, 1, 1000), e.IntOr("mpRate", 100, 0, 1000))))
-                throw e.Error($"{key} の種族設定が重複しています。");
+                throw e.Error(Loc.T("Runtime.Family.Load.05", key));
             if (e.Flag("playable"))
             {
                 // A non-town race uses its representative anatomy, never the monster's job modifiers.
                 playable.Add(people ?? new(body with { Name = key, InitialStats = stats }, 0, 0, false, e.Required("heritage")));
             }
         }
-        if (playable.Count == 0) throw root.Error("playable が true の種族が必要です。");
+        if (playable.Count == 0) throw root.Error(Loc.Text("Runtime.Family.Load.06"));
         CreatureDefinitions.Playable = playable.ToArray();
         foreach (var type in definitions)
         {
             if (!Races.TryGetValue(type.Lineage, out var race))
-                throw root.Error($"生物「{type.Name}」の種族「{type.Lineage}」が未定義です。");
+                throw root.Error(Loc.T("Runtime.Family.Load.07", type.Name, type.Lineage));
             type.Ecology = type.EcologyId == null ? race.Ecology : Ecology.Rule(root, type.EcologyId);
             int[] values = type.StatOffsets.Length == 0 ? race.Stats :
                 race.Stats.Zip(type.StatOffsets, (v, d) => Math.Max(1, v + d)).ToArray();
@@ -107,7 +107,7 @@ internal static partial class Family
             else if (type.InitialStats.Length == 0 || type.StatOffsets.Length != 0) type.InitialStats = values;
             CheckHybrids(root, type.SpawnHalf, type.Lineage);
             foreach (string partner in type.Ecology.Partners)
-                if (!Races.ContainsKey(partner)) throw root.Error($"繁殖相手「{partner}」の種族が未定義です。");
+                if (!Races.ContainsKey(partner)) throw root.Error(Loc.T("Runtime.Family.Load.08", partner));
         }
         foreach (var job in CreatureDefinitions.Jobs.Values) CheckHybrids(root, job.SpawnHalf, "");
     }
@@ -186,7 +186,7 @@ internal static partial class Family
 
     public static string Profile(Actor a, Game? world = null)
     {
-        string Name(int id, string recorded) => world != null && id > 0 && Perception.Hidden(world, id) ? "何か" : Loc.Label(recorded);
+        string Name(int id, string recorded) => world != null && id > 0 && Perception.Hidden(world, id) ? Loc.Text("Runtime.Family.Profile.01") : Loc.Label(recorded);
         string phase = a.BornOn < 0 ? "" : (a.AgedOn - a.BornOn) switch
         {
             int day when day < Stages(a).Infancy => Loc.T("Text.Family.Profile.01"),

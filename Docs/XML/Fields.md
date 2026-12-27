@@ -260,7 +260,7 @@ DLLなどで追加する戦闘補正。[CombatRules.xml](../../XML/CombatRuleDef
 
 固定処方と発動順。[FixedFormulas.xml](../../XML/FormulaDef/FixedFormulas.xml)
 
-- 直下　`Cost`、`Doses`、`ID`、`Label`、`Shape`、`Spell`、`Workshop`
+- 直下　`Cost`、`Doses`、`ID`、`Label`、`Shape`、`SkillID`、`Spell`、`Workshop`
 - `Doses` の中　`li`
 - `Doses/li` の中　`Effect`、`Element`、`Power`、`Wound`
 
@@ -327,7 +327,7 @@ DLLなどで追加する戦闘補正。[CombatRules.xml](../../XML/CombatRuleDef
 
 日用品、機能家具、採掘・伐採の用途と消耗。[Tools.xml](../../XML/ToolDef/Tools.xml)
 
-- 直下　`Appearance`、`Class`、`Effect`、`FreshHours`、`ID`、`Label`、`Material`、`ModSettings`、`Power`、`Price`、`UseRule`、`Weight`
+- 直下　`Appearance`、`Class`、`Description`、`FreshHours`、`ID`、`Label`、`Material`、`ModSettings`、`Power`、`Price`、`UseRule`、`Weight`
 - `ModSettings` の中　`Color`、`Glyph`、`Light`、`Turns`、`Use`
 - `UseRule` の中　`Efficiency`、`Uses`、`Wear`
 - `UseRule/Uses` の中　`li`

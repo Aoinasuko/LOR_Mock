@@ -19,9 +19,9 @@ internal static partial class Wonders
             string id = row.Required("id"), source = row.Required("source");
             string name = Loc.Xml("UniqueTools", id, "name", row.Required("name"));
             if (row.Name != "Tool" || row.HasElements || !ids.Add(id) || rules.ContainsKey(id))
-                throw row.Error($"唯一道具の形式または ID「{id}」が不正です。");
+                throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.01", id));
             if (!ItemDefinitions.All.TryGetValue(row.Required("base"), out var basis))
-                throw row.Error($"唯一道具「{id}」のベースアイテムが存在しません。");
+                throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.02", id));
             bool ancient = row.Flag("ancientOnly");
             int power = row.IntOr("power", 1, 1, 999);
             int interval = row.IntOr("interval", 0, 0, 100000);
@@ -29,10 +29,10 @@ internal static partial class Wonders
             {
                 if (row.IfPresent(key) is not { } text) return null;
                 if (ancient || key == "fallOrigin" && basis.Kind != Kind.Container)
-                    throw row.Error($"唯一道具「{id}」に {key} は指定できません。");
+                    throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.03", id, key));
                 string story = Loc.Xml("UniqueTools", id, key, text), rest = story.Replace("{name}", "");
                 foreach (var field in fields) rest = rest.Replace("{" + field + "}", "");
-                if (rest.IndexOfAny(['{', '}']) >= 0) throw row.Error($"{key} の置換語が不正です。");
+                if (rest.IndexOfAny(['{', '}']) >= 0) throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.04", key));
                 return story;
             }
             var type = new ToolType(id, name, ancient, source, power, interval, null,
@@ -40,7 +40,7 @@ internal static partial class Wonders
             if (!ancient && source == "ColdStorage")
             {
                 if (basis.Kind != Kind.Container || !basis.Preserve)
-                    throw row.Error("保冷の奇跡には preserve の付いた容器が必要です。");
+                    throw row.Error(Loc.Text("Runtime.UniqueTools.LoadTools.05"));
                 rules.Add(id, new(id, name, basis, new(Blessing.Meal, power), Favored: Kind.Food)
                     { Tool = type });
                 continue;
@@ -51,7 +51,7 @@ internal static partial class Wonders
                 foreach (string key in source.Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 {
                     if (!rules.TryGetValue(key, out var rule) || rule.Tool != null || rule.Basis.Kind != basis.Kind)
-                        throw row.Error($"効能「{key}」は不明、指定済み、またはベースの種類が異なります。");
+                        throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.06", key));
                     rules[key] = rule with { Basis = basis, Tool = type with { Source = key, Power = 0, Interval = 0 } };
                 }
                 continue;
@@ -71,7 +71,7 @@ internal static partial class Wonders
                 valid = basis.Kind == Kind.Tool && interval > 0;
                 effect = shared;
             }
-            if (!valid) throw row.Error($"道具「{id}」の効能「{source}」、種類、再使用間隔を確認してください。");
+            if (!valid) throw row.Error(Loc.T("Runtime.UniqueTools.LoadTools.07", id, source));
             rules.Add(id, new(id, name, basis) { Tool = type with { Effect = effect } });
         }
         types = rules.Values.GroupBy(r => r.TypeId).ToDictionary(g => g.Key, g => g.ToArray());

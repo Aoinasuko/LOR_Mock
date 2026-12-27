@@ -5,8 +5,8 @@
     <Label>リザナギア</Label>
     <Role>Boss</Role>
     <IsUnique>true</IsUnique>
-    <Sex>女性</Sex>
-    <Wits>高い</Wits>
+    <Sex>Female</Sex>
+    <Wits>High</Wits>
     <Lineage>deathlessDragon</Lineage>
     <PureOnly>true</PureOnly>
     <Vitality>false</Vitality>

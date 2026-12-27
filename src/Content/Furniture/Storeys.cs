@@ -27,21 +27,21 @@ internal static class Storeys
 {
     static string Material(string id) => MaterialDefinitions.All[id].Name;
     public static string Name(Tile t) => t.Lift ? Construction.Plans["lift"].Name :
-        t.StairAbove is { } up ? Material(up) + "の上り階段" :
+        t.StairAbove is { } up ? Material(up) + Loc.Text("Runtime.Storeys.Name.01") :
         t.StairBelow == null && t.Sturdy ? Construction.Plans["sturdyFloor"].Name :
-        t.StairBelow is { } down ? Material(down) + "の下り階段" : Material(t.FloorMaterial!) + "の床";
+        t.StairBelow is { } down ? Material(down) + Loc.Text("Runtime.Storeys.Name.02") : Material(t.FloorMaterial!) + Loc.Text("Runtime.Storeys.Name.03");
 
     public static string Description(Tile t)
     {
         if (t.Lift) return Loc.T("Storeys.LiftUse");
         if (t.Sturdy && !t.BuiltSteps) return Loc.T("Storeys.Sturdy", Stability.SturdySpan);
         List<string> lines = [];
-        if (t.StairAbove is { } up) lines.Add($"<   {Material(up)}の上り階段    [PgUp]");
-        if (t.StairBelow is { } down) lines.Add($">   {Material(down)}の下り階段    [PgDn]");
-        if (t.FloorMaterial is { } floor) lines.Add($"{Material(floor)}の床   [B] 建築");
+        if (t.StairAbove is { } up) lines.Add(Loc.T("Runtime.Storeys.Description.01", Material(up)));
+        if (t.StairBelow is { } down) lines.Add(Loc.T("Runtime.Storeys.Description.02", Material(down)));
+        if (t.FloorMaterial is { } floor) lines.Add(Loc.T("Runtime.Storeys.Description.03", Material(floor)));
         if (t.BuiltSteps)
-            lines.Add("階段は上階を支える。解体すると、支えを失った踊り場や周りの床が崩れることがある。上下両方に通じる場合、上りを先に外す。");
-        else lines.Add("床を外すと元の地形に戻る。先に上の壁や家具を片付けよう。");
+            lines.Add(Loc.Text("Runtime.Storeys.Description.04"));
+        else lines.Add(Loc.Text("Runtime.Storeys.Description.05"));
         return string.Join("\n", lines);
     }
 
@@ -112,7 +112,7 @@ internal static class Storeys
         if (z == 0) return g.Pin(x, y);
         var key = Game.Index(x, y, z);
         if (g.Levels.TryGetValue(key, out var t)) return t;
-        if (z < 0) throw new InvalidOperationException("未掘削の地層に床を設置できません。");
+        if (z < 0) throw new InvalidOperationException(Loc.Text("Runtime.Storeys.Edit.01"));
         // Overhanging reinforced floors need a real column of air underneath
         // them, so a collapse can fall through to the next solid surface.
         var below = g.Inside(x, y, z - 1) ? g.At(x, y, z - 1) : Edit(g, x, y, z - 1);

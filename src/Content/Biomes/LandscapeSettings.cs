@@ -23,7 +23,7 @@ internal sealed record LandscapeSettings(
         root.Only();
         if (root.Elements().Count() != 1 || root.Element("Land") is not { } e || e.HasElements ||
             !string.IsNullOrWhiteSpace(e.Value) || e.Required("id") != "world")
-            throw root.Error("Land id=world が 1 件必要です。");
+            throw root.Error(Loc.Text("Runtime.LandscapeSettings.Read.01"));
         e.Only("id", "islands", "minRadius", "maxRadius", "riverPairs", "spacing", "centralWidth",
             "outerWidth", "depth", "fallPeriod", "seaSlope", "minTowns", "maxTowns", "minSurvivingTowns", "maxSurvivingTowns", "class");
         int min = e.Number("minRadius", 1000, 2400);
@@ -49,7 +49,7 @@ internal sealed record LandscapeSettings(
             var result = handler.Sample(where, new(cover, height));
             if (result.Cover is not (Terrain.Ground or Terrain.Grass or Terrain.Tree or Terrain.Berry or
                 Terrain.Rock or Terrain.Lava or Terrain.Oasis) || result.Height is < 0 or > Game.MaxZ)
-                throw new InvalidDataException("地表または標高が範囲外です。");
+                throw new InvalidDataException(Loc.Text("Runtime.LandscapeSettings.Sample.01"));
             (cover, height) = result;
         }
         catch (Exception ex) { ModHooks.Failed(game, handler, ex); }

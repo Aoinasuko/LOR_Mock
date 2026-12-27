@@ -24,17 +24,17 @@ public sealed class Item_TreeFurniture : Item_Behavior
     public override void Configure(XElement definition)
     {
         if (definition.Name != "Tool" || definition.Element("ModSettings") is not { } settings)
-            throw definition.Error("樹上家具には Tool と ModSettings が必要です。");
+            throw definition.Error(Loc.Text("Runtime.TreeFurniture.Configure.01"));
         settings.Only("use", "glyph", "color", "light", "turns");
         Use = settings.Choice<TreeUse>("use");
         string rgb = settings.Required("color");
         if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int color))
-            throw settings.Error("color に6桁のRGBを指定してください。");
+            throw settings.Error(Loc.Text("Runtime.TreeFurniture.Configure.02"));
         var kind = Use == TreeUse.Bed ? BuildingKind.Bed : BuildingKind.Ornament;
         Plan = new(Id, Loc.Xml("Items", Id, "name", definition.Required("name")), kind,
             settings.Glyph(), color, [], 0, [], [], definition.Number("power", 1, 99), settings.IntOr("turns", 0, 0, 34560))
             { Light = settings.IntOr("light", 0, 0, 24) };
-        Description = Loc.Xml("Items", Id, "effect", definition.Required("effect"));
+        Description = Loc.Xml("Items", Id, "description", definition.Required("description"));
     }
 }
 
@@ -122,9 +122,9 @@ internal static class TreeFurniture
         if (Cooking.Food(item) is not { } food) return false;
         return use switch
         {
-            TreeUse.Nectar => food.Type is "木の実" or "野菜",
-            TreeUse.Aging => food.Type is "肉" or "魚",
-            TreeUse.Ration => food.Type is "パン" or "野菜" or "木の実" or "卵",
+            TreeUse.Nectar => food.Type is "Nuts" or "Vegetable",
+            TreeUse.Aging => food.Type is "Meat" or "Fish",
+            TreeUse.Ration => food.Type is "Bread" or "Vegetable" or "Nuts" or "Egg",
             _ => false
         };
     }
@@ -145,7 +145,7 @@ internal static class TreeFurniture
             Power = Math.Min(100, input.Power + power), Price = input.Price + 5,
             Weight = Math.Max(1, input.Weight * 2 / 3), Material = input.Material, MaterialId = input.MaterialId,
             PlantIngredients = plants.Length > 0 ? plants : null,
-            Serving = food with { Type = "料理", Raw = false, Doses = doses,
+            Serving = food with { Type = "Dish", Raw = false, Doses = doses,
                 Nutrition = Cooking.Values(Nutrition.Of(input).Select(n => n with { Xp = Math.Min(100, n.Xp + 4) })) }
         });
     }
@@ -174,7 +174,7 @@ internal static class TreeFurniture
                 if (!Society.CanCarry(p, [product])) { g.Log(Inventory.Full); return false; }
                 item.FurnitureProduct = null;
                 p.ReceiveItem(ItemKnowledge.Track(g, product));
-                Talents.Train(g, p, use == TreeUse.Kiln ? Talent.道具製作 : Talent.料理);
+                Talents.Train(g, p, use == TreeUse.Kiln ? Talent.Toolmaking : Talent.Cooking);
                 g.Log(Loc.T("Crown.Take", product.Label));
                 return true;
             }
@@ -195,7 +195,7 @@ internal static class TreeFurniture
                 break;
             case TreeUse.Dummy:
                 if (p.Weapon is { Durability: > 0 } weapon) Society.Practice(g, p, weapon);
-                else Talents.Train(g, p, Talent.格闘);
+                else Talents.Train(g, p, Talent.Unarmed);
                 g.Log(Loc.T("Crown.Practice"));
                 break;
             case TreeUse.Scope:

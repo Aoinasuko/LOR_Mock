@@ -28,7 +28,7 @@ internal static class WoundDefinitions
         XElement root = XmlData.Root("Wounds.xml", "Wounds");
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Wound" || e.HasElements) throw e.Error("Wound を指定してください。");
+            if (e.Name != "Wound" || e.HasElements) throw e.Error(Loc.Text("Runtime.WoundDefinitions.Load.01"));
             e.Only("id", "name", "elements", "vitalDamage", "partDamage", "pain", "penetration", "internalDamage",
                 "scarChance", "minHealing", "maxHealing", "bleeding");
             string id = e.Required("id");
@@ -38,16 +38,16 @@ internal static class WoundDefinitions
                 e.Number("partDamage", 1, 1000), e.Number("pain", 0, 1000), e.Number("penetration", 0, 100),
                 e.Number("internalDamage", 0, 1000), e.Number("scarChance", 0, 100), min, e.Number("maxHealing", min, 1000),
                 e.Number("bleeding", 0, 1000));
-            if (!rules.TryAdd(id, rule)) throw e.Error($"WoundDef が重複しています。{id}");
+            if (!rules.TryAdd(id, rule)) throw e.Error(Loc.T("Runtime.WoundDefinitions.Load.02", id));
         }
         foreach (var id in new[] { "Cut", "Puncture", "Bruise", "Burn", "Frost", "Phantom", "Acid", "Chaos", "Soul" })
-            if (!rules.ContainsKey(id)) throw root.Error($"WoundDef が必要です。{id}");
+            if (!rules.ContainsKey(id)) throw root.Error(Loc.T("Runtime.WoundDefinitions.Load.03", id));
         foreach (var e in DefinitionCatalog.Rows("ElementDef"))
         {
             string id = e.Element("ID")!.Value, label = e.Element("Label")!.Value;
             var ids = rules.Values.Where(r => r.Elements.Contains(id)).Select(r => r.Id).ToArray();
             if (ids.Length == 0 || !ids.Contains((string?)e.Element("Wound")))
-                throw e.Error($"属性 {id} に設定した Wound が無効です。");
+                throw e.Error(Loc.T("Runtime.WoundDefinitions.Load.04", id));
             byElement[id] = byElement[label] = ids;
         }
     }

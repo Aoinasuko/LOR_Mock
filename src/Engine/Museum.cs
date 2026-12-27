@@ -22,7 +22,7 @@ internal sealed class Museum(string path)
         if (!File.Exists(path)) return [];
         var exhibits = JsonSerializer.Deserialize<List<Exhibit>>(File.ReadAllBytes(path), Options);
         if (exhibits == null || exhibits.Any(e => e?.Name == null || e.Details == null || e.Origin == null || e.WorldId == Guid.Empty))
-            throw new InvalidDataException("展示記録を読み込めません。");
+            throw new InvalidDataException(Loc.Text("Runtime.Museum.Read.01"));
         return exhibits;
     }
 

@@ -50,11 +50,11 @@ internal static class CreatureLore
         if (a == g.Player || !a.Alive || !Awake(g) || g.CreatureRecords.ContainsKey(a.Id) ||
             !Sim.CanSee(g, a)) return;
         var tile = g.At(a.X, a.Y, a.Z);
-        string place = g.Site(tile.SiteId)?.Name ?? "野外";
+        string place = g.Site(tile.SiteId)?.Name ?? Loc.Text("Runtime.CreatureLore.Observe.01");
         g.CreatureRecords.Add(a.Id, new()
         {
             Number = g.CreatureRecords.Count + 1,
-            FirstSight = $"{g.Year}年 {"春夏秋冬"[g.Day / 30]}節{g.Day % 30 + 1}日   {place}  {Game.LevelName(a.Z)}"
+            FirstSight = Loc.T("Runtime.CreatureLore.Observe.03", g.Year, Loc.Text("Runtime.CreatureLore.Observe.02")[g.Day / 30], g.Day % 30 + 1, place, Game.LevelName(a.Z))
         });
     }
 

@@ -16,7 +16,7 @@ internal static class DynastyRules
     internal static void Load(XElement root)
     {
         var list = root.Elements("Dynasty").ToArray();
-        if (list.Length != 1) throw root.Error("Dynasty を一つだけ定義してください。");
+        if (list.Length != 1) throw root.Error(Loc.Text("Runtime.DynastyRules.Load.01"));
         var e = list[0];
         e.Only("id", "maxResidents", "maxChildren", "birthOneIn", "heirAge", "heirChance", "class");
         e.Required("id");

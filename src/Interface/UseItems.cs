@@ -54,13 +54,7 @@ internal sealed partial class Adventure
     void UseWithRisk(Item item, Action cancel)
     {
         void Perform() => Act(() => Society.Use(g, item));
-        void Prepare()
-        {
-            if (item.Kind == Kind.Scroll && item.Effect == "治癒" && item.Formula == null)
-                Healing(Perform, cancel);
-            else Perform();
-        }
-        CheckItemRisk(item, Prepare, cancel);
+        CheckItemRisk(item, Perform, cancel);
     }
 
     bool UsableItem(Item item, bool carried)
@@ -76,12 +70,11 @@ internal sealed partial class Adventure
         if (Smithing.IsBench(item)) return item.Durability > 0;
         if (Cooking.Knife(item)) return carried && Cooking.ReadyKnife(item);
         if (Fishing.IsTackle(item)) return carried && Fishing.Usable(item);
-        if (!carried || item.Effect == "白紙") return false;
+        if (!carried || item.Effect == "Blank") return false;
         return item.Kind switch
         {
             Kind.Resource => item.Rarity != Rarity.Unique && Discipline.Contents(g, item) != null,
             Kind.Tool => !Mining.IsTool(item) || item.Durability > 0 && item.Rarity != Rarity.Unique,
-            Kind.Potion when Arrows.Oil(item.Effect) => false,
             Kind.Arrow => item.ArrowCount > 0,
             Kind.Seed => Farming.FromSeed(g, item) != null,
             Kind.Ingredient => !item.Spoiled,
@@ -121,10 +114,12 @@ internal sealed partial class Adventure
             if (Recall.IsScroll(item)) OpenRecall(item, cancel);
             else if (!item.Identified || ItemDefinitions.Behavior(item) is Item_Usable || Wonders.IsArtifact(item))
                 Act(() => Society.Use(g, item));
-            else if (item.Kind == Kind.Scroll && item.WonderId.Length == 0 && item.Effect == Wands.ChargeSpell)
+            else if (item.Kind == Kind.Scroll && item.Effect == Wands.ChargeSpell)
                 ChargeMenu(cancel, scroll: item);
-            else if (item.Kind == Kind.Scroll && item.WonderId.Length == 0 && item.Formula is { Spell: true } spell && item.Effect == spell.Name)
-                AimSpell(spell, item, cancel);
+            else if (item.Kind == Kind.Scroll && item.Formula is { Spell: true } spell &&
+                spell.Effects.Any(d => d.Effect == Essence.Identify)) AppraiseSpell(spell, item, cancel);
+            else if (item.Kind == Kind.Scroll && item.Formula is { Spell: true } coating && Effect_Enhance.Targeted(coating))
+                Infuse(coating, item, cancel);
             else UseWithRisk(item, cancel);
         }
         ConfirmUnidentified(item, Read, cancel);
@@ -139,8 +134,7 @@ internal sealed partial class Adventure
         if (item.Kind == Kind.Food && item.BaseId == "kitchen-Nectar") return true;
         // Do not identify coatings by their absence from the drink list.
         if (item.Kind == Kind.Potion)
-            return UsableItem(item, true) && (!item.Identified || !Arrows.Oil(item.Effect) &&
-                !(item.Formula is { Spell: false } f && Effect_Enhance.Targeted(f)));
+            return UsableItem(item, true) && (!item.Identified || !(item.Formula is { Spell: false } f && Effect_Enhance.Targeted(f)));
         return Item_Expedition.Waterskin(item) ||
             item.Identified && item.Rarity != Rarity.Unique && Discipline.Contents(g, item) != null;
     }

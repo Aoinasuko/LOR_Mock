@@ -12,7 +12,7 @@ public sealed partial class Residue
 {
     public bool OnAction;
     public long Created;
-    public char GlyphAt(int x, int y) => !OnAction || Formula.Form != Shape.魔法陣 ? Symbol :
+    public char GlyphAt(int x, int y) => !OnAction || Formula.Form != Shape.Sigil ? Symbol :
         (y - Y) switch { -1 => "/-\\"[x - X + 1], 1 => "\\-/"[x - X + 1], _ => x == X ? '*' : '|' };
 }
 
@@ -21,12 +21,12 @@ internal static partial class Discipline
     internal static int FieldDuration(Shape form, int strength)
     {
         int power = Math.Clamp(strength - 1, 0, 34);
-        return form == Shape.魔法陣 ? 10 + power * 20 / 34 : 50 + power * 50 / 34;
+        return form == Shape.Sigil ? 10 + power * 20 / 34 : 50 + power * 50 / 34;
     }
 
     internal static void Spread(Game g, Formula f, int bonus, Actor? source, int x, int y, int z)
     {
-        bool circle = f.Form == Shape.魔法陣;
+        bool circle = f.Form == Shape.Sigil;
         int power = f.Effects.Max(d => d.Power) + bonus;
         int life = FieldDuration(f.Form, power);
         var hit = Arcana.Impact(f, bonus, 0) with { Radius = circle ? 1 : 0, Duration = life };
@@ -56,7 +56,7 @@ internal static partial class Discipline
 
     static void Drift(Game g, Residue field)
     {
-        if (field.Formula.Form != Shape.霧 || (g.Turn - field.Created) % 2 != 0 || g.Roll(4) != 0) return;
+        if (field.Formula.Form != Shape.Mist || (g.Turn - field.Created) % 2 != 0 || g.Roll(4) != 0) return;
         int direction = g.Roll(8);
         int code = direction < 4 ? direction : direction + 1;
         int x = field.X + code % 3 - 1, y = field.Y + code / 3 - 1;
@@ -99,14 +99,14 @@ internal static partial class Discipline
         foreach (var field in fields)
         {
             if (!a.Alive || !Within(g, field, a.X,a.Y,a.Z) ||
-                field.Formula.Form == Shape.魔法陣 && Sim.CanFly(a)) continue;
+                field.Formula.Form == Shape.Sigil && Sim.CanFly(a)) continue;
             var owner = Owner(g,field);
             foreach (var dose in field.Formula.Effects)
             {
                 if (!a.Alive) return;
-                if (dose.When == Trigger.吸入 && a.HasTrait("Breathless")) continue;
+                if (dose.When == Trigger.Inhaled && a.HasTrait("Breathless")) continue;
                 if (Exposure.Apply(g, a, dose, Encounter.Drift, source: owner, magic: field.Formula.Spell,
-                    hitSlot: dose.When == Trigger.吸入 ? null : Sim.HitLocation(g, a), reflectable: false)
+                    hitSlot: dose.When == Trigger.Inhaled ? null : Sim.HitLocation(g, a), reflectable: false)
                     && owner == g.Player && a != owner && !a.Companion && !a.Hostile && Harmful(dose.Effect))
                     Sim.Provoke(g,a);
             }

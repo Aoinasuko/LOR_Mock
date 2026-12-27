@@ -35,14 +35,14 @@ internal static partial class Farming
         tile = g.Pin(p.X, p.Y);
         tile.Terrain = Terrain.Ground;
         tile.Tilled = true;
-        Talents.Train(g, p, Talent.農業);
+        Talents.Train(g, p, Talent.Farming);
         g.Log(Loc.T("Fields.Tilled"));
         return true;
     }
 
     internal static void VillageField(Game g, Site site, int x, int y, int width, int height)
     {
-        var crops = g.Plants.Where(p => p.Fixed && p.Type == "作物" && p.Touch == 0 && !p.Airborne &&
+        var crops = g.Plants.Where(p => p.Fixed && p.Type == "Crop" && p.Touch == 0 && !p.Airborne &&
             p.Effect is Essence.Food or Essence.Ward or Essence.Heal or Essence.Antidote or Essence.Mana or Essence.Light).ToArray();
         if (crops.Length == 0) return;
         var biome = g.At(site.X, site.Y).Biome;

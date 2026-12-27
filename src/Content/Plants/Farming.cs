@@ -129,7 +129,7 @@ internal static partial class Farming
         if (!g.Player.Alive || FromSeed(g, seed) is not { } plant) return Fail(g, Loc.T("Log.Farming.Sow.01"));
         if (!Clear(g, x, y)) return Fail(g, Loc.T("Log.Farming.Sow.02"));
         if (!CanGrow(g, plant, x, y)) return Fail(g, Loc.T("Log.Farming.Sow.03"));
-        int level = Talents.Level(g.Player, Talent.農業);
+        int level = Talents.Level(g.Player, Talent.Farming);
         int hours = GrowthHours(plant, level);
         long ready = Forecast(g, plant, x, y, g.Turn, hours, false);
         if (ready == long.MaxValue) return Fail(g, Loc.T("Log.Farming.Sow.04"));
@@ -138,7 +138,7 @@ internal static partial class Farming
         g.Regrows.Remove(key);
         g.Plots.Add(key, new(x, y, plant.Id, g.Turn, ready, hours, Yield(plant, level), false, seed.Stolen, Sower: g.Player.Id));
         Observe(g);
-        Talents.Train(g, g.Player, Talent.農業);
+        Talents.Train(g, g.Player, Talent.Farming);
         g.Log(Loc.T("Log.Farming.Sow.05", seed.Label));
         return true;
     }
@@ -181,7 +181,7 @@ internal static partial class Farming
         var p = g.Player;
         if (!Society.CanCarry(p, [food, seed])) return Fail(g, Inventory.Full);
         if (stand.Plot == null && !Faiths.Gather(g)) return true;
-        if (plant.Touch > 0) Flora.Touch(g, p, plant);
+        if (plant.Touch > 0) Exposure.Contact(g, p, plant);
         if (!p.Alive) return true;
         long key = Game.Index(stand.X, stand.Y, 0);
         var tile = g.At(stand.X, stand.Y);
@@ -201,7 +201,7 @@ internal static partial class Farming
             item.Stolen = owner != null || stand.Plot?.Stolen == true;
             p.ReceiveItem(item);
         }
-        Talents.Train(g, p, stand.Plot == null ? Talent.採食 : Talent.農業);
+        Talents.Train(g, p, stand.Plot == null ? Talent.Foraging : Talent.Farming);
         g.Log(Loc.T("Log.Farming.Reap.02", plant.Display(g.Player), count, seed.Label, seeds));
         if (owner != null) Society.WitnessHarvest(g, owner, stand.X, stand.Y);
         return true;
@@ -210,7 +210,7 @@ internal static partial class Farming
     public static void Contact(Game g, Actor a)
     {
         if (At(g, a.X, a.Y, a.Z) is { Species.Touch: > 0 } stand && stand.Mature(g))
-            Flora.Touch(g, a, stand.Species, Family.Member(g, stand.Plot?.Sower ?? 0));
+            Exposure.Contact(g, a, stand.Species, Family.Member(g, stand.Plot?.Sower ?? 0));
     }
 
     public static bool Graze(Game g, Actor a)
@@ -236,7 +236,7 @@ internal static partial class Farming
                 string id = $"spore-{x}-{y}";
                 if (g.Fields.Any(f => f.OnAction && f.Formula.Id == id && f.Created == g.Turn)) continue;
                 var cloud = new Formula(id, plant.Display(g.Player), g.Year, 0, plant.Id, "",
-                    plant.Reactions.Where(d => Exposure.Air(d.Method)).ToArray(), "", false, true, 0, 0, 2, Shape.胞子);
+                    plant.Reactions.Where(d => Exposure.Air(d.Method)).ToArray(), "", false, true, 0, 0, 2, Shape.Spore);
                 Discipline.Spread(g, cloud, 0, Family.Member(g, source.Plot?.Sower ?? 0), x, y, 0);
             }
     }

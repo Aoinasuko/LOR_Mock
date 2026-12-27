@@ -4,8 +4,8 @@
     <ID>broth</ID>
     <Label>狩人の塩煮</Label>
     <Types>
-      <li>肉</li>
-      <li>野菜</li>
+      <li>Meat</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>35</Bonus>
@@ -14,8 +14,8 @@
     <ID>hash</ID>
     <Label>香草の肉団子</Label>
     <Types>
-      <li>肉</li>
-      <li>野菜</li>
+      <li>Meat</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>30</Bonus>
@@ -24,8 +24,8 @@
     <ID>pie</ID>
     <Label>山賊の肉詰めパン</Label>
     <Types>
-      <li>肉</li>
-      <li>パン</li>
+      <li>Meat</li>
+      <li>Bread</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>30</Bonus>
@@ -34,8 +34,8 @@
     <ID>glaze</ID>
     <Label>木の実と獣肉の香草焼き</Label>
     <Types>
-      <li>肉</li>
-      <li>木の実</li>
+      <li>Meat</li>
+      <li>Nuts</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>40</Bonus>
@@ -44,8 +44,8 @@
     <ID>fisher</ID>
     <Label>漁師の潮汁</Label>
     <Types>
-      <li>魚</li>
-      <li>野菜</li>
+      <li>Fish</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>35</Bonus>
@@ -54,8 +54,8 @@
     <ID>steam</ID>
     <Label>魚と若菜の香草蒸し</Label>
     <Types>
-      <li>魚</li>
-      <li>野菜</li>
+      <li>Fish</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>30</Bonus>
@@ -64,8 +64,8 @@
     <ID>toast</ID>
     <Label>魚の香草パン粉焼き</Label>
     <Types>
-      <li>魚</li>
-      <li>パン</li>
+      <li>Fish</li>
+      <li>Bread</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>30</Bonus>
@@ -74,8 +74,8 @@
     <ID>coast</ID>
     <Label>木の実衣の魚の塩焼き</Label>
     <Types>
-      <li>魚</li>
-      <li>木の実</li>
+      <li>Fish</li>
+      <li>Nuts</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>40</Bonus>
@@ -84,8 +84,8 @@
     <ID>soup</ID>
     <Label>野菜のパンスープ</Label>
     <Types>
-      <li>パン</li>
-      <li>野菜</li>
+      <li>Bread</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>25</Bonus>
@@ -94,8 +94,8 @@
     <ID>flatbread</ID>
     <Label>野菜と香草の薄焼き</Label>
     <Types>
-      <li>パン</li>
-      <li>野菜</li>
+      <li>Bread</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>25</Bonus>
@@ -104,8 +104,8 @@
     <ID>crust</ID>
     <Label>木の実の塩パン</Label>
     <Types>
-      <li>パン</li>
-      <li>木の実</li>
+      <li>Bread</li>
+      <li>Nuts</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>30</Bonus>
@@ -114,8 +114,8 @@
     <ID>pilgrim</ID>
     <Label>巡礼の木の実和え</Label>
     <Types>
-      <li>木の実</li>
-      <li>野菜</li>
+      <li>Nuts</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>30</Bonus>
@@ -124,8 +124,8 @@
     <ID>omelet</ID>
     <Label>野菜のオムレツ</Label>
     <Types>
-      <li>卵</li>
-      <li>野菜</li>
+      <li>Egg</li>
+      <li>Vegetable</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>35</Bonus>
@@ -134,8 +134,8 @@
     <ID>eggStew</ID>
     <Label>肉の卵とじ</Label>
     <Types>
-      <li>肉</li>
-      <li>卵</li>
+      <li>Meat</li>
+      <li>Egg</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>35</Bonus>
@@ -144,8 +144,8 @@
     <ID>eggCustard</ID>
     <Label>白身魚の卵蒸し</Label>
     <Types>
-      <li>魚</li>
-      <li>卵</li>
+      <li>Fish</li>
+      <li>Egg</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>40</Bonus>
@@ -154,8 +154,8 @@
     <ID>eggSandwich</ID>
     <Label>卵サンド</Label>
     <Types>
-      <li>卵</li>
-      <li>パン</li>
+      <li>Egg</li>
+      <li>Bread</li>
     </Types>
     <Spice>salt</Spice>
     <Bonus>30</Bonus>
@@ -164,8 +164,8 @@
     <ID>eggCake</ID>
     <Label>木の実の卵焼き</Label>
     <Types>
-      <li>卵</li>
-      <li>木の実</li>
+      <li>Egg</li>
+      <li>Nuts</li>
     </Types>
     <Spice>herb</Spice>
     <Bonus>35</Bonus>

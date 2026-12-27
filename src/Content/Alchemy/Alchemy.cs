@@ -18,7 +18,7 @@ internal static partial class Discipline
         doubleSpell = root.IntOr("doubleSpell", 30, 0, 100);
         tripleSpell = root.IntOr("tripleSpell", 10, 0, 100);
         if (doubleSpell + tripleSpell > 100)
-            throw root.Error("2効能と3効能の呪文の合計確率は100％以下にしてください。");
+            throw root.Error(Loc.Text("Runtime.Alchemy.Load.01"));
         SpellShapes.ValidateSchools();
         SpellShapes.Profile[] FormsFor(string key, bool spell) =>
             root.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -29,33 +29,33 @@ internal static partial class Discipline
         sources.Clear();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Liquid" || e.HasElements) throw e.Error("Liquid を指定してください。");
+            if (e.Name != "Liquid" || e.HasElements) throw e.Error(Loc.Text("Runtime.Alchemy.Load.02"));
             e.Only("id", "name", "source", "effects", "min", "max");
             var id = e.Required("id");
             string place = e.Required("source");
             if (sources.Any(s => s.Id == id) || (id != "water" && Workshop.Parts.ContainsKey(id)))
-                throw e.Error($"液体 ID「{id}」は重複しています。");
-            if (place is not ("川" or "オアシス" or "海" or "滝" or "草地" or "木" or "火山" or "店"))
-                throw e.Error($"「{place}」は未知の採取地です。");
+                throw e.Error(Loc.T("Runtime.Alchemy.Load.03", id));
+            if (place is not ("River" or "Oasis" or "Sea" or "Waterfall" or "Grass" or "Tree" or "Volcano" or "Shop"))
+                throw e.Error(Loc.T("Runtime.Alchemy.Load.04", place));
             int min = e.Number("min", 1, 15);
             var effects = e.Required("effects").Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Select(s => SharedEffects.TryResolve(s, out var op)
-                    ? op : throw e.Error($"未知の効能「{s}」です。")).Distinct().ToArray();
+                    ? op : throw e.Error(Loc.T("Runtime.Alchemy.Load.05", s))).Distinct().ToArray();
             if (!effects.Any(id => SharedEffects.Of(id).Pool > 0 && SharedEffects.Allows(id, EffectSource.Other)))
-                throw e.Error("液体の効能を一つ以上指定してください。sources で制限した効能は原液には使えません。");
+                throw e.Error(Loc.Text("Runtime.Alchemy.Load.06"));
             sources.Add(new(id, e.Required("name"), place, effects, min, e.Number("max", min, 15)));
         }
         foreach (var list in new[] { spellForms, potionForms })
         {
             if (list.Any(p => p.Liquid != null && !sources.Any(s => s.Id == p.Liquid)))
-                throw root.Error("形態に指定された液体が見つかりません。");
+                throw root.Error(Loc.Text("Runtime.Alchemy.Load.07"));
             foreach (var source in sources)
                 foreach (bool harmful in new[] { true, false })
                     if (!list.Any(p => (p.Liquid == null || p.Liquid == source.Id) && (p.Offensive == null || p.Offensive == harmful)))
-                        throw root.Error($"液体 {source.Id} に対応する形態がありません。攻撃用と支援用を設定してください。");
+                        throw root.Error(Loc.T("Runtime.Alchemy.Load.08", source.Id));
         }
         if (sources.Count < 2 || !sources.Any(s => s.Id == "water") || !Workshop.Parts.ContainsKey("water") ||
-            !Workshop.Benches.ContainsKey("lab")) throw root.Error("蒸留水、ほかの液体、調薬台が必要です。");
+            !Workshop.Benches.ContainsKey("lab")) throw root.Error(Loc.Text("Runtime.Alchemy.Load.09"));
     }
 
     public static void Start(Game g)
@@ -64,7 +64,7 @@ internal static partial class Discipline
         foreach (var source in sources)
         {
             string name = source.Id == "water" ? Workshop.Parts["water"].Name :
-                Pick(random, Colours) + "の" + source.Name;
+                Pick(random, Colours) + Loc.Text("Runtime.Alchemy.Start.01") + source.Name;
             g.Liquids.Add(new(source.Id, name, source.Habitat, SharedEffects.Pick(random, source.Effects),
                 random.Next(source.Min, source.Max + 1)));
         }
@@ -158,7 +158,7 @@ internal static partial class Discipline
             bool offensive = Harmful(parent.Effects[0].Effect);
             var doses = ResearchSpell(rng, parent, offensive);
             if (doses.Length == 0) return;
-            discovery = $"「{parent.Name}」の研究から呪文";
+            discovery = Loc.T("Runtime.Alchemy.Year.01", parent.Name);
             f = new($"spell-{y}", "", y, site.Id, parent.PlantId, parent.LiquidId, doses, parent.Id,
                 true, offensive, 0, 0, 0);
         }
@@ -178,23 +178,23 @@ internal static partial class Discipline
             if (doses.Length == 0) return;
             f = new($"potion-{y}", "", y, site.Id, herb.Id, liquid.Id, doses, prior?.Id ?? "",
                 false, Harmful(doses[0].Effect), 0, 0, 0);
-            discovery = $"{herb.Name}と{liquid.Name}の{Pick(rng, Methods)}で";
+            discovery = Loc.T("Runtime.Alchemy.Year.02", herb.Name, liquid.Name, Pick(rng, Methods));
         }
         f = ShapeFormula(rng, f);
-        string effects = string.Join("と", f.Effects.Take(2).Select(d => Flora.Label(d.Effect)));
+        string effects = string.Join(Loc.Text("Runtime.Alchemy.Year.03"), f.Effects.Take(2).Select(d => Flora.Label(d.Effect)));
         var ruler = g.Nations.Find(n => n.Id == site.NationId)?.Sovereign;
         string titleWord = ruler != null && rng.Next(8) == 0 ? ruler.Name :
             ItemNames.Title(g, new Item { Id = y }, site.Id);
         string fullName = Title(g, f.Spell ? SpellName(f, titleWord)
-            : $"{titleWord}の{effects}のポーション");
-        string text = $"{discovery}「{fullName}」を{(f.Spell ? "編み出した" : "発見した")}";
+            : Loc.T("Runtime.Alchemy.Year.04", titleWord, effects));
+        string text = Loc.T("Runtime.Alchemy.Year.07", discovery, fullName, (f.Spell ? Loc.Text("Runtime.Alchemy.Year.05") : Loc.Text("Runtime.Alchemy.Year.06")));
         f = f with { Name = fullName };
         if (f.Effects.Any(d => d.Effect == Essence.RestoreParts))
-            f = f with { Effects = f.Effects.Select(d => d.Effect == Essence.RestoreParts ? d with { When = Trigger.接触, Chance = 100 } : d).ToArray() };
+            f = f with { Effects = f.Effects.Select(d => d.Effect == Essence.RestoreParts ? d with { When = Trigger.Contact, Chance = 100 } : d).ToArray() };
         f = f with { Effects = SharedEffects.Stamp(g, f.Id, f.Effects) };
         if (f.Spell) f = HitSpells.Roll(g, f);
         g.Formulas.Add(f);
-        g.History.Add(new(y, $"{site.Name}で{text}。{SpellShapes.Title(f.Form)}型の{Flora.Label(f.Effects[0].Effect)}。", site.Id));
+        g.History.Add(new(y, Loc.T("Runtime.Alchemy.Year.08", site.Name, text, SpellShapes.Title(f.Form), Flora.Label(f.Effects[0].Effect)), site.Id));
     }
 
     static Formula ShapeFormula(Random rng, Formula f)
@@ -203,7 +203,7 @@ internal static partial class Discipline
         bool targeted = !f.Offensive && f.Effects.Any(d => d.Effect == Essence.Enhance);
         if (targeted)
         {
-            var preferred = profiles.Where(p => p.Form == (f.Spell ? Shape.接触 : Shape.塗布) && p.Chance(f) > 0).ToArray();
+            var preferred = profiles.Where(p => p.Form == (f.Spell ? Shape.Touch : Shape.Coat) && p.Chance(f) > 0).ToArray();
             if (preferred.Length > 0) profiles = preferred;
         }
         int roll = rng.Next(profiles.Sum(p => p.Chance(f)));
@@ -214,12 +214,12 @@ internal static partial class Discipline
         var doses = Exposure.Compose(rng, f.Effects, form);
         if (f.Spell)
         {
-            doses = doses.Select(d => d with { When = form == Shape.霧 && rng.Next(2) == 0 ?
-                Trigger.吸入 : Trigger.接触 }).ToArray();
+            doses = doses.Select(d => d with { When = form == Shape.Mist && rng.Next(2) == 0 ?
+                Trigger.Inhaled : Trigger.Contact }).ToArray();
         }
         if (targeted)
-            doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.接触, Power = 1, Chance = 100 } : d).ToArray();
-        bool field = form is Shape.霧 or Shape.魔法陣 or Shape.罠 or Shape.液溜まり || doses.Any(d => d.When == Trigger.滞在);
+            doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.Contact, Power = 1, Chance = 100 } : d).ToArray();
+        bool field = form is Shape.Mist or Shape.Sigil or Shape.Trap or Shape.Pool || doses.Any(d => d.When == Trigger.Stay);
         return f with
         {
             Form = form,
@@ -227,7 +227,7 @@ internal static partial class Discipline
             Effects = doses,
             Range = range,
             Radius = radius,
-            Duration = f.Spell && form is Shape.霧 or Shape.魔法陣 ? Discipline.FieldDuration(form, doses.Max(d => d.Power)) : field ? rng.Next(profile.MinTurns, profile.MaxTurns + 1) : 0,
+            Duration = f.Spell && form is Shape.Mist or Shape.Sigil ? Discipline.FieldDuration(form, doses.Max(d => d.Power)) : field ? rng.Next(profile.MinTurns, profile.MaxTurns + 1) : 0,
             Cost = f.Spell ? SpellShapes.Cost(form, Math.Clamp(1 + doses.Length + doses[0].Power / 5, 3, 10)) : 0
         };
     }

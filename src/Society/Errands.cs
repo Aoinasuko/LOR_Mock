@@ -122,7 +122,7 @@ internal static class Errands
             .OrderBy(a => a.Role == Role.Resident ? 0 : 1).ThenBy(_ => rng.Next()).ToList();
         if (people.Count == 0) return;
         int capacity = Math.Min(people.Count, RequestRules.Slots);
-        var prizes = ItemDefinitions.All.Values.Where(i => i.Kind == Kind.Potion && i.Effect is "治癒" or "解毒" or "魔力" ||
+        var prizes = ItemDefinitions.All.Values.Where(i => i.Kind == Kind.Potion && i.Effect is "heal" or "antidote" or "mana" ||
             i.Kind == Kind.Scroll || i.Id is "torch" or "rations").ToArray();
 
         void Add(Errand q)
@@ -199,8 +199,8 @@ internal static class Errands
                 X = local?.X ?? 0,
                 Y = local?.Y ?? 0,
                 Gold = RequestRules.BuiltIn[ErrandKind.Herb].Gold(rng),
-                Brief = rng.Next(2) == 0 ? "薬師が試作に使う生の葉を探しています。火を通さずにお持ちください。" :
-                    "薬草の標本帳に挟む葉が足りません。自分で育てたものも歓迎です。"
+                Brief = rng.Next(2) == 0 ? Loc.Text("Runtime.Errands.Post.01") :
+                    Loc.Text("Runtime.Errands.Post.02")
             });
 
         var bandit = (from a in g.Actors
@@ -220,7 +220,7 @@ internal static class Errands
                 X = camp.X,
                 Y = camp.Y,
                 Gold = RequestRules.BuiltIn[ErrandKind.Bounty].Gold(rng),
-                Brief = "荷車が襲われ、もう誰も街道に出たがりません。名指しの賊を討ってください。"
+                Brief = Loc.Text("Runtime.Errands.Post.03")
             });
         }
 
@@ -245,9 +245,9 @@ internal static class Errands
                 Goal = item.Name,
                 Gold = count * item.Price + RequestRules.BuiltIn[ErrandKind.Supply].Gold(rng),
                 Brief = item.Id == "egg" ? Loc.T("EggOrder.Meal") :
-                    item.Id == "dragonEgg" ? Loc.T("EggOrder.Dragon") : item.Kind == Kind.Torch ? "夜の見回りに明かりが要ります。倉の在庫が尽きる前に届けてください。" :
-                    rng.Next(2) == 0 ? "明日の街道工事で人手が増えます。差し入れを用意していただけますか。" :
-                    "旅の一座が泊まりに来ます。人数分の食事を用意するのに手を貸してください。"
+                    item.Id == "dragonEgg" ? Loc.T("EggOrder.Dragon") : item.Kind == Kind.Torch ? Loc.Text("Runtime.Errands.Post.04") :
+                    rng.Next(2) == 0 ? Loc.Text("Runtime.Errands.Post.05") :
+                    Loc.Text("Runtime.Errands.Post.06")
             });
         }
     }
@@ -257,7 +257,7 @@ internal static class Errands
         for (int i = 0; i < 256; i++)
         {
             int x = town.X + rng.Next(-17, 18), y = town.Y + rng.Next(-17, 18);
-            if (Farming.At(g, x, y, 0) is { Plot: null, Species.Type: "薬草" } herb && herb.Mature(g))
+            if (Farming.At(g, x, y, 0) is { Plot: null, Species.Type: "Herb" } herb && herb.Mature(g))
                 return herb;
         }
         return null;
@@ -269,13 +269,13 @@ internal static class Errands
         {
             Kind = ErrandKind.Meat,
             Key = species,
-            Goal = species + "の肉",
+            Goal = species + Loc.Text("Runtime.Errands.GameMeat.01"),
             X = x,
             Y = y,
             Gold = RequestRules.BuiltIn[ErrandKind.Meat].Gold(rng),
-            Brief = "この辺りの獣で郷土料理を作ります。死体を解体して、生肉のまま届けてください。"
+            Brief = Loc.Text("Runtime.Errands.GameMeat.02")
         };
-        var edible = g.WildFoods.Where(w => w.Type == "肉").Select(w => w.Name).ToHashSet();
+        var edible = g.WildFoods.Where(w => w.Type == "Meat").Select(w => w.Name).ToHashSet();
         var nearby = g.Actors.Where(a => a.Role == Role.Animal && a.Alive && !a.Companion && a.CaravanId == 0 &&
             a.Distance(town.X, town.Y, 0) <= 45 && edible.Contains(a.Species)).OrderBy(_ => rng.Next()).FirstOrDefault();
         if (nearby != null) return Request(nearby.Species, nearby.X, nearby.Y);
@@ -324,7 +324,7 @@ internal static class Errands
                 ErrandKind.Herb => item.Kind == Kind.Food && item.PlantId == q.Key &&
                     item.BaseId == "plant-" + q.Key && item.Serving is { Raw: true },
                 ErrandKind.Meat => item.Kind == Kind.Food && item.BaseId == Cooking.Prefix + "cut-" + q.Key &&
-                    item.Serving is { Type: "肉", Raw: true, Human: false } cut && cut.Source == q.Key,
+                    item.Serving is { Type: "Meat", Raw: true, Human: false } cut && cut.Source == q.Key,
                 ErrandKind.Fish => Fishing.Matches(item, q.Key),
                 ErrandKind.Supply => item.BaseId == q.Key,
                 ErrandKind.Courier => q.CargoId != 0 && item.Id == q.CargoId && item.BaseId == q.Key,

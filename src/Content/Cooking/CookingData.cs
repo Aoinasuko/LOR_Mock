@@ -35,7 +35,7 @@ internal static partial class Cooking
     static readonly Dictionary<string, Supply> supplies = [];
     static readonly Dictionary<string, Portion> foods = [];
     static readonly Dictionary<string, string[]> wild = [];
-    internal static bool IsFish(string name) => wild["魚"].Contains(name);
+    internal static bool IsFish(string name) => wild["Fish"].Contains(name);
     static readonly HashSet<string> inedible = [];
     static int corpsePrice, bossCorpseMultiplier, bossCorpsePerLevel;
     static readonly Dictionary<string, Dish> dishes = [];
@@ -51,11 +51,11 @@ internal static partial class Cooking
         bossCorpseMultiplier = root.IntOr("bossCorpseMultiplier", 3, 1, 100);
         bossCorpsePerLevel = root.IntOr("bossCorpsePerLevel", 10, 1, 999);
         supplies.Clear(); foods.Clear(); wild.Clear(); inedible.Clear(); dishes.Clear();
-        string[] types = ["肉", "魚", "パン", "野菜", "木の実", "卵"];
+        string[] types = ["Meat", "Fish", "Bread", "Vegetable", "Nuts", "Egg"];
         string[] Words(XElement e, string key) => e.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("子要素は指定できません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.CookingData.Load.01"));
             switch (e.Name.LocalName)
             {
                 case "Food":
@@ -64,25 +64,25 @@ internal static partial class Cooking
                     if (!ItemDefinitions.All.TryGetValue(key, out var def) || def.Kind != Kind.Food ||
                         !types.Contains(e.Required("type")) ||
                         !foods.TryAdd(key, new(e.Required("type"), def.Name, e.Flag("raw"), false, 0)))
-                        throw e.Error($"食材 {key} の参照先・種類・重複を確認してください。");
+                        throw e.Error(Loc.T("Runtime.CookingData.Load.02", key));
                     break;
                 case "Supply":
                     e.Only("id", "type", "name", "material", "weight", "price", "power", "nutrition", "raw");
                     string type = e.Required("type");
                     bool edible = types.Contains(type);
                     var nutrients = ItemDefinitions.ReadNutrients(e);
-                    if (!edible && type is not ("調味料" or "調理器具") || edible != (nutrients.Length > 0) ||
+                    if (!edible && type is not ("Seasoning" or "Cookware") || edible != (nutrients.Length > 0) ||
                         !MaterialDefinitions.All.TryGetValue(e.Required("material"), out var material))
-                        throw e.Error("品目の種類・材質・栄養を確認してください。");
+                        throw e.Error(Loc.Text("Runtime.CookingData.Load.03"));
                     if (!supplies.TryAdd(e.Required("id"), new(type, e.Required("name"), material, e.Number("weight", 1, 50000),
                         e.Number("price", 1, 999), edible ? e.Number("power", 1, 100) : 0, e.Flag("raw"), nutrients)))
-                        throw e.Error("品目が重複しています。");
+                        throw e.Error(Loc.Text("Runtime.CookingData.Load.04"));
                     break;
                 case "Wild":
                     e.Only("type", "names");
                     var names = e.Required("names").Split('|', StringSplitOptions.RemoveEmptyEntries);
                     if (names.Distinct().Count() < 6 || !wild.TryAdd(e.Required("type"), names.Distinct().ToArray()))
-                        throw e.Error("種類ごとに 6 品種以上が必要です。");
+                        throw e.Error(Loc.Text("Runtime.CookingData.Load.05"));
                     break;
                 case "Inedible":
                     e.Only("names");
@@ -96,20 +96,20 @@ internal static partial class Cooking
                     if (dish.Types.Length != 2 || !dish.Types.All(types.Contains) ||
                         dishes.Values.Any(d => d.Spice == dish.Spice && d.Types.Order().SequenceEqual(dish.Types.Order())) ||
                         !dishes.TryAdd(dish.Id, dish))
-                        throw e.Error("食材 2 点を指定し、料理名の ID や組み合わせの重複を避けてください。");
+                        throw e.Error(Loc.Text("Runtime.CookingData.Load.06"));
                     break;
-                default: throw e.Error("未定義の料理要素です。");
+                default: throw e.Error(Loc.Text("Runtime.CookingData.Load.07"));
             }
         }
         if (!ItemDefinitions.All.TryGetValue(KnifeId, out var knife) || knife.Kind != Kind.Tool ||
-            supplies.GetValueOrDefault("organ") is not { Type: "肉", Raw: true, Price: >= 4 })
-            throw root.Error("ToolDef にと殺用ナイフ、IngredientDef に価格 4 G 以上の生の内臓が必要です。");
-        if (foods.GetValueOrDefault("meat")?.Type != "肉" || foods.GetValueOrDefault("bread")?.Type != "パン" ||
-            supplies.GetValueOrDefault("greens")?.Type != "野菜" || supplies.GetValueOrDefault("pot")?.Type != "調理器具" ||
-            supplies.GetValueOrDefault("fish")?.Type != "魚" || supplies.GetValueOrDefault("nut")?.Type != "木の実" ||
-            !wild.ContainsKey("魚") || !wild.ContainsKey("木の実") || dishes.Count == 0 ||
-            dishes.Values.Any(d => supplies.GetValueOrDefault(d.Spice)?.Type != "調味料"))
-            throw root.Error("必須食材、旅鍋、品種、製法と調味料の定義を確認してください。");
+            supplies.GetValueOrDefault("organ") is not { Type: "Meat", Raw: true, Price: >= 4 })
+            throw root.Error(Loc.Text("Runtime.CookingData.Load.08"));
+        if (foods.GetValueOrDefault("meat")?.Type != "Meat" || foods.GetValueOrDefault("bread")?.Type != "Bread" ||
+            supplies.GetValueOrDefault("greens")?.Type != "Vegetable" || supplies.GetValueOrDefault("pot")?.Type != "Cookware" ||
+            supplies.GetValueOrDefault("fish")?.Type != "Fish" || supplies.GetValueOrDefault("nut")?.Type != "Nuts" ||
+            !wild.ContainsKey("Fish") || !wild.ContainsKey("Nuts") || dishes.Count == 0 ||
+            dishes.Values.Any(d => supplies.GetValueOrDefault(d.Spice)?.Type != "Seasoning"))
+            throw root.Error(Loc.Text("Runtime.CookingData.Load.09"));
     }
 
     // Pick the varieties once per world, independently of the combat RNG.
@@ -125,9 +125,9 @@ internal static partial class Cooking
             for (int i = 0; i < names.Length; i++)
                 g.WildFoods.Add(new(type, names[i], i % 4 == 0 ? rng.Next(4, 8) : 0));
         }
-        Choose("魚", wild["魚"], Math.Max(6, wild["魚"].Count(animals.Contains)));
-        Choose("木の実", wild["木の実"], 6);
-        Choose("肉", animals.Except(g.WildFoods.Select(f => f.Name)), animals.Count);
+        Choose("Fish", wild["Fish"], Math.Max(6, wild["Fish"].Count(animals.Contains)));
+        Choose("Nuts", wild["Nuts"], 6);
+        Choose("Meat", animals.Except(g.WildFoods.Select(f => f.Name)), animals.Count);
 
         // Reconstruct the regional dishes from settlements that actually
         // existed during the initial chronicle, never before their founding.
@@ -171,7 +171,7 @@ internal static partial class Cooking
 
     internal static IEnumerable<RegionalRecipe> Current(Game g) => g.Recipes.GroupBy(r => r.Id).Select(group => group.Last());
     public static Dish Definition(RegionalRecipe r) => dishes[r.Id];
-    public static string Ingredients(Dish d) => string.Join(" ＋ ", d.Types.Append(supplies[d.Spice].Name));
+    public static string Ingredients(Dish d) => string.Join(" ＋ ", d.Types.Select(Loc.Label).Append(supplies[d.Spice].Name));
 
     public static IEnumerable<RegionalRecipe> Lessons(Game g, Actor teacher)
     {
@@ -207,14 +207,14 @@ internal static partial class Cooking
     {
         var d = supplies[id];
         var name = variety?.Name ?? d.Name;
-        Kind kind = d.Type switch { "調理器具" => Kind.Tool, "調味料" => Kind.Ingredient, _ => Kind.Food };
+        Kind kind = d.Type switch { "Cookware" => Kind.Tool, "Seasoning" => Kind.Ingredient, _ => Kind.Food };
         return new()
         {
             Id = g.Id(),
             Names = g.KnownItems,
             BaseId = Prefix + id + (variety == null ? "" : "-" + name),
-            PlantIngredients = variety is { Type: "木の実" } ? [PlantKnowledge.NutId(variety)] : null,
-            FloraWorld = variety is { Type: "木の実" } ? g : null,
+            PlantIngredients = variety is { Type: "Nuts" } ? [PlantKnowledge.NutId(variety)] : null,
+            FloraWorld = variety is { Type: "Nuts" } ? g : null,
             Kind = kind,
             Identified = true,
             Name = name,
@@ -233,10 +233,10 @@ internal static partial class Cooking
     {
         if (vendor.Facility == Facility.Market) vendor.Bag.Add(ItemDefinitions.Supply(g, KnifeId));
         vendor.Bag.Add(Create(g, "pot"));
-        foreach (var id in supplies.Where(s => s.Value.Type == "調味料").Select(s => s.Key))
+        foreach (var id in supplies.Where(s => s.Value.Type == "Seasoning").Select(s => s.Key))
             vendor.Bag.Add(Create(g, id));
         vendor.Bag.Add(Create(g, "greens"));
-        if (g.WildFoods.FirstOrDefault(f => f.Type == "魚" && f.Poison == 0) is { } fish)
+        if (g.WildFoods.FirstOrDefault(f => f.Type == "Fish" && f.Poison == 0) is { } fish)
             vendor.Bag.Add(Create(g, "fish", fish));
     }
 }

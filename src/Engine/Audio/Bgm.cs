@@ -55,12 +55,12 @@ internal static class Bgm
         {
             row.Only("id", "scenes", "startHour", "endHour", "combat", "minZ", "maxZ", "priority", "class");
             string id = row.Required("id");
-            if (row.Name != "Playlist" || !ids.Add(id)) throw row.Error("Playlist の種類または ID が不正です。");
+            if (row.Name != "Playlist" || !ids.Add(id)) throw row.Error(Loc.Text("Runtime.Bgm.Load.01"));
             var scenes = row.Required("scenes").Split(',', StringSplitOptions.TrimEntries)
                 .Select(s => Enum.TryParse<BgmScene>(s, out var scene) && Enum.IsDefined(scene) && scene.ToString() == s
-                    ? scene : throw row.Error($"不明な BGM 場面 {s}")).ToArray();
+                    ? scene : throw row.Error(Loc.T("Runtime.Bgm.Load.02", s))).ToArray();
             int from = row.IntOr("startHour", 0, 0, 23), to = row.IntOr("endHour", 24, 0, 24);
-            if (from == to) throw row.Error("開始時刻と終了時刻をずらしてください。");
+            if (from == to) throw row.Error(Loc.Text("Runtime.Bgm.Load.03"));
             int min = row.IntOr("minZ", Game.MinZ, Game.MinZ, Game.MaxZ);
             int max = row.IntOr("maxZ", Game.MaxZ, min, Game.MaxZ);
             HashSet<string> tracks = [];
@@ -69,7 +69,7 @@ internal static class Bgm
             {
                 track.Only("id", "file");
                 if (track.Name != "Track" || track.HasElements || !tracks.Add(track.Required("id")))
-                    throw track.Error("Track の種類または ID が不正です。");
+                    throw track.Error(Loc.Text("Runtime.Bgm.Load.04"));
                 paths.Add(SoundPath(track));
             }
             lists.Add(new(id, scenes, from, to, row.Attribute("combat") == null ? null : row.Flag("combat"),
@@ -86,7 +86,7 @@ internal static class Bgm
         if (file.Split('/').Any(part => part is "" or "." or ".." || part != part.Trim() ||
             part.EndsWith('.') || part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) ||
             Path.GetExtension(file).ToLowerInvariant() is not (".mid" or ".midi"))
-            throw track.Error("Sound 以下の MIDI ファイルを相対パスで指定してください。", "file");
+            throw track.Error(Loc.Text("Runtime.Bgm.SoundPath.01"), "file");
         string owner = track.Attribute("file")!.Annotation<XmlDefinitions.Origin>()?.Pack ?? "Core";
         var pack = ContentPacks.Ordered.Single(p => p.Id == owner);
         return Path.GetFullPath(Path.Combine(pack.Directory, "Sound", file));

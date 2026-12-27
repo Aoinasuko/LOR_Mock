@@ -28,7 +28,7 @@ internal static class ItemPrefixes
         string type = item.Kind switch
         {
             Kind.Weapon or Kind.Armor when ItemDefinitions.All.TryGetValue(item.BaseId, out var def) => def.Label,
-            Kind.Food when Cooking.Food(item)?.Type == "パン" => Loc.T("Items.Bread"),
+            Kind.Food when Cooking.Food(item)?.Type == "Bread" => Loc.T("Items.Bread"),
             _ => KindName(item.Kind)
         };
         return Loc.T("Items.Unidentified", type);
@@ -42,16 +42,20 @@ internal static class ItemPrefixes
 
         if (item.Egg is { } egg)
             return Loc.T("Egg.Fertile", Original(), Loc.Label(egg.Species));
-        if (item.Kind == Kind.Food && Cooking.Food(item)?.Type == "卵") return Loc.T("Egg.Infertile", Original());
+        if (item.Kind == Kind.Food && Cooking.Food(item)?.Type == "Egg") return Loc.T("Egg.Infertile", Original());
         if (item.Kind == Kind.Manual && item.ArtId != 0)
             return Loc.T("Manual.Title", def?.Label ?? KindName(item.Kind), item.Name);
-        if (item.Kind == Kind.Potion && item.Effect is "水" or "毒液")
-            return Loc.T(item.Effect == "水" ? "Water.Plain" : "Water.Tainted");
+        if (item.Kind == Kind.Potion && item.Effect is "water" or "venom")
+            return Loc.T(item.Effect == "water" ? "Water.Plain" : "Water.Tainted");
+        if (item.Kind is Kind.Book or Kind.Scroll or Kind.Wand or Kind.Potion &&
+            def is { Effect.Length: > 0 } && def.Effect == item.Effect && !Wonders.IsArtifact(item) &&
+            (item.Formula == null || item.Formula.Id.StartsWith("fixed-", StringComparison.Ordinal)))
+            return def.Label;
         if (item.Formula is { Spell: true } spell && item.Kind is Kind.Scroll or Kind.Book or Kind.Wand && !Wonders.IsArtifact(item))
             return Loc.T("Magic.Written", Loc.Label(spell.Name), KindName(item.Kind));
         if (item.Formula is { Spell: false } potion && item.Kind == Kind.Potion && potion.Id.StartsWith("potion-"))
             return potion.Name;
-        if (item.Rarity >= Rarity.Legendary || item.Effect == "白紙") return Original();
+        if (item.Rarity >= Rarity.Legendary || item.Effect == "Blank") return Original();
         switch (item.Kind)
         {
             case Kind.Weapon or Kind.Armor:
@@ -64,7 +68,7 @@ internal static class ItemPrefixes
                 var material = Loc.Xml("Materials", item.MaterialId, "name", item.Material);
                 return Compose(Loc.T("Items.ArrowBundle", material, item.ArrowCount), Magic(item, item.Coating));
             case Kind.Food when !PlantKnowledge.Hidden(item) && Cooking.Food(item) is { } food && (food.Poison > 0 || food.Doses is { Length: > 0 }):
-                return Compose(food.Type == "パン" ? Loc.T("Items.Bread") : Original(), Food(food));
+                return Compose(food.Type == "Bread" ? Loc.T("Items.Bread") : Original(), Food(food));
             default:
                 return Original();
         }
@@ -112,9 +116,9 @@ internal static class ItemPrefixes
 
         yield return skill switch
         {
-            "火矢" => Loc.T("Items.FireArrow"),
-            "火油" => Loc.T("Items.FireOil"),
-            "雷油" => Loc.T("Items.StormOil"),
+            "fireArrow" => Loc.T("Items.FireArrow"),
+            "fireOil" => Loc.T("Items.FireOil"),
+            "stormOil" => Loc.T("Items.StormOil"),
             _ => SharedEffects.Traditional(skill) is { } id ? Effect(id) : Loc.Label(skill)
         };
     }

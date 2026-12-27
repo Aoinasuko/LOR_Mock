@@ -154,7 +154,7 @@
       <Skill>
         <AbilityID>moonVoice</AbilityID>
       </Skill>
-      <Wits>高い</Wits>
+      <Wits>High</Wits>
       <Affinity>
         <li><ElementID>poison</ElementID><Value>12</Value></li>
         <li><ElementID>cold</ElementID><Value>-6</Value></li>
@@ -277,7 +277,7 @@
     <Shape>coat</Shape>
     <Workshop>true</Workshop>
     <Doses>
-      <li><Effect>Mana</Effect><Power>6</Power><Method>potion</Method><Trigger>接触</Trigger></li>
+      <li><Effect>Mana</Effect><Power>6</Power><Method>potion</Method><Trigger>Contact</Trigger></li>
       <li><Effect>Heal</Effect><Power>3</Power><Chance>40</Chance></li>
     </Doses>
   </FormulaDef>
@@ -304,7 +304,7 @@
 <Defs>
   <SpellShapeDef>
     <ID>moonCross</ID>
-    <Form>発射物</Form>
+    <Form>Projectile</Form>
     <MinRadius>1</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>4</MinRange>
@@ -318,7 +318,7 @@
 ```
 
 - `<Spell>true</Spell>` は魔法書・巻物用。`Offensive` を省くと有害な効能の有無から攻撃か支援か決める。`Workshop` の既定値は `false`。工房の製造数は流通対象の品種数が 40 を超えても拡張される。固定処方は登録した媒体だけが魔術店に並ぶ。
-- `Doses/li` の `Power` は 1〜35。薬では品物の威力と先頭の `li` の差が全効能に加わる。`<Trigger>滞在</Trigger>` を使う場合は `Duration` を `Delay` 以上にする。`Delay` は領域に入ってから発動するまでのターン数。滞在中の発動は一度。
+- `Doses/li` の `Power` は 1〜35。薬では品物の威力と先頭の `li` の差が全効能に加わる。`<Trigger>Stay</Trigger>` を使う場合は `Duration` を `Delay` 以上にする。`Delay` は領域に入ってから発動するまでのターン数。滞在中の発動は一度。
 - 形態は標準の `Form` を土台に定義する。半径は両端を含む一様分布。`<RadiusOdds>3</RadiusOdds>` なら 1/3 で最大値、残りで最小値になる。`Area` は `Square`、`Cross`、`Diamond`、`Circle`。歴史で生まれる術の候補にも含める場合は [AlchemyRuleDef](../XML/AlchemyRuleDef) の `Spells` または `Potions` に ID を加える。既存候補も含めたリストで上書きする。
 - `Shape` の `School` に呪文の `SkillDef` のIDを指定すると、その術の技能成長を参照する。歴史生成では `<Liquid>water</Liquid>` で触媒を絞り、`<Offensive>true</Offensive>` で攻撃用に限定し、`<Weight>3</Weight>` で抽選の重みを変えられる。すべての液体で支援と攻撃の両方に使える候補を残す。
 

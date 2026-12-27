@@ -147,7 +147,7 @@ MOD の `XML/Patches/Skills.xml` に次の例を置くと、料理は 8 点で�
     <Kind>Technique</Kind>
     <Label>味見</Label>
     <Source>cooking</Source>
-    <Stat>知力</Stat>
+    <Stat>Intellect</Stat>
     <Reward>12</Reward>
     <Points>3</Points>
     <Rate>150</Rate>

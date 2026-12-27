@@ -5,7 +5,7 @@ namespace Resanagia;
 
 internal static class Program
 {
-    internal const string Release = "v0.10";
+    internal const string Release = "v0.11";
 
     [STAThread]
     internal static int Main(string[] args) => Start(args, new Store());
@@ -30,7 +30,7 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            MessageBox.Show("ゲームの定義を読み込めません。\n" + ex.GetBaseException().Message +
+            MessageBox.Show(Loc.Text("Runtime.Program.Start.01") + ex.GetBaseException().Message +
                 "\n\n" + XmlData.DirectoryPath, "Legends of Resanagia", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
@@ -52,7 +52,7 @@ internal static class Program
 internal sealed class Store
 {
     // In development, bump both the file name and signature instead of migrating older saves.
-    public const string Version = "48";
+    public const string Version = "49";
     static readonly byte[] Signature = System.Text.Encoding.ASCII.GetBytes("LOR" + Version);
     public readonly string FilePath, PreferencesPath;
     static readonly JsonSerializerOptions Options = new() { IncludeFields = true, IgnoreReadOnlyProperties = true };
@@ -232,7 +232,7 @@ internal sealed class GameWindow : Form
             if (entry.Font.Unit != GraphicsUnit.Pixel || Math.Abs(entry.Font.Size - size * 1.75f) > .01)
             {
                 var old = entry.Font;
-                entry.Font = new Font("BIZ UDゴシック", size * 1.75f, GraphicsUnit.Pixel);
+                entry.Font = new Font(Loc.Text("Runtime.Program.Redraw.01"), size * 1.75f, GraphicsUnit.Pixel);
                 if (old.Unit == GraphicsUnit.Pixel) old.Dispose();
             }
             entry.Bounds = new Rectangle(origin.X + size * box.X, origin.Y + size * box.Y * 2, box.Width * size, size * 2);

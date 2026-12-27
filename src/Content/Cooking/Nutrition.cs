@@ -2,9 +2,9 @@ namespace Resanagia;
 
 internal static class Nutrition
 {
-    static readonly Nutrient[] berries = [new(Stat.魅力, 5), new(Stat.魔力, 4)];
-    static readonly Nutrient[] fruit = [new(Stat.知力, 3)];
-    static readonly Nutrient[] grass = [new(Stat.耐久, 2)];
+    static readonly Nutrient[] berries = [new(Stat.Charisma, 5), new(Stat.Magic, 4)];
+    static readonly Nutrient[] fruit = [new(Stat.Intellect, 3)];
+    static readonly Nutrient[] grass = [new(Stat.Endurance, 2)];
 
     internal static Nutrient[] Of(Item food)
     {
@@ -24,7 +24,7 @@ internal static class Nutrition
     static string Amounts(Nutrient[] nutrients, int room, int power)
     {
         var values = nutrients.Select(n => (n.Stat, Xp: Earned(n, room, power))).Where(n => n.Xp > 0);
-        return string.Join("、", values.Select(n => $"{n.Stat} +{n.Xp}"));
+        return string.Join("、", values.Select(n => $"{Stats.Label(n.Stat)} +{n.Xp}"));
     }
 
     public static string Describe(Item food, bool includeDoses = true)
@@ -74,18 +74,18 @@ internal static class Nutrition
                 Flora.Apply(g, eater, dose.Effect, dose.Power, source, seed: dose.Seed, element: dose.Element, internalHit: true);
         if (portion is { Raw: true } && food.PlantId.Length != 0 && g.Plants.Find(p => p.Id == food.PlantId) is { } plant)
             foreach (var dose in plant.Reactions)
-                if (dose is { Method: Delivery.分泌液, When: Trigger.体内 })
+                if (dose is { Method: Delivery.Sap, When: Trigger.Internal })
                     Exposure.Apply(g, eater, dose, Encounter.Swallow, source: source);
     }
 
     public static void Forage(Game g, Actor eater, Terrain terrain, int amount)
     {
         var nutrients = terrain switch { Terrain.Berry => berries, Terrain.Tree => fruit, _ => grass };
-        Consume(g, eater, nutrients, amount, false, "野の恵み");
-        if (terrain is Terrain.Berry or Terrain.Tree && Cooking.Variety(g, "木の実", eater.X, eater.Y, eater.Z) is { } nut)
+        Consume(g, eater, nutrients, amount, false, Loc.Text("Runtime.Nutrition.Forage.01"));
+        if (terrain is Terrain.Berry or Terrain.Tree && Cooking.Variety(g, "Nuts", eater.X, eater.Y, eater.Z) is { } nut)
         {
             if (eater == g.Player) PlantKnowledge.LearnNut(g, nut);
-            Cooking.Penalty(g, eater, new("木の実", nut.Name, true, false, nut.Poison));
+            Cooking.Penalty(g, eater, new("Nuts", nut.Name, true, false, nut.Poison));
         }
     }
 

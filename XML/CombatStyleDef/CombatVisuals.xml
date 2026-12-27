@@ -52,8 +52,8 @@
     <Color>FF8746</Color>
   </CombatStyleDef>
   <CombatStyleDef>
-    <ID>fire1</ID>
-    <AttackID>fire1</AttackID>
+    <ID>fire</ID>
+    <AttackID>fire</AttackID>
     <Mode>Bolt</Mode>
     <Color>FF743E</Color>
   </CombatStyleDef>
@@ -82,14 +82,14 @@
     <Color>C2F968</Color>
   </CombatStyleDef>
   <CombatStyleDef>
-    <ID>cold1</ID>
-    <AttackID>cold1</AttackID>
+    <ID>cold</ID>
+    <AttackID>cold</AttackID>
     <Mode>Bolt</Mode>
     <Color>99E6FF</Color>
   </CombatStyleDef>
   <CombatStyleDef>
-    <ID>lightning1</ID>
-    <AttackID>lightning1</AttackID>
+    <ID>lightning</ID>
+    <AttackID>lightning</AttackID>
     <Mode>Ray</Mode>
     <Color>F4E665</Color>
   </CombatStyleDef>

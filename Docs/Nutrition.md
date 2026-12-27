@@ -42,7 +42,7 @@
 
 ## 食料の栄養を編集する
 
-[FoodDef](../XML/FoodDef/Foods.xml) の `Nutrition` に経験値を書く。標準の川魚の串焼き（`fish`）では `<Nutrition><li><Stat>知力</Stat><Value>16</Value></li><li><Stat>器用</Stat><Value>12</Value></li></Nutrition>` となる。
+[FoodDef](../XML/FoodDef/Foods.xml) の `Nutrition` に経験値を書く。標準の川魚の串焼き（`fish`）では `<Nutrition><li><Stat>Intellect</Stat><Value>16</Value></li><li><Stat>Dexterity</Stat><Value>12</Value></li></Nutrition>` となる。
 
 - `li` ごとに能力名を `Stat`、経験値を `Value` に指定する。経験値は 1 ～ 100 の整数。能力名は表の 6 種類から選び、同じ能力の指定は一度まで。
 - `Nutrition` を省略した食料は満腹度だけを回復する。未定義の能力名、重複、不正な数値は読み込み時にエラーになる。

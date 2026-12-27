@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ElementAttackDef>
-    <ID>fire1</ID>
+    <ID>fire</ID>
     <ElementID>fire</ElementID>
     <Label>火炎</Label>
     <Cloud>黒煙</Cloud>
@@ -50,7 +50,7 @@
     </Inhales>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>cold1</ID>
+    <ID>cold</ID>
     <ElementID>cold</ElementID>
     <Label>冷気</Label>
     <Cloud>白い水蒸気</Cloud>
@@ -96,7 +96,7 @@
     </Inhales>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>lightning1</ID>
+    <ID>lightning</ID>
     <ElementID>lightning</ElementID>
     <Label>電撃</Label>
     <Touches>
@@ -117,7 +117,7 @@
     </Touches>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>poison1</ID>
+    <ID>poison</ID>
     <ElementID>poison</ElementID>
     <Label>毒</Label>
     <Touches>
@@ -185,7 +185,7 @@
     </Inhales>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>mental1</ID>
+    <ID>mental</ID>
     <ElementID>mental</ElementID>
     <Label>精神</Label>
     <Touches>
@@ -211,7 +211,7 @@
     </Touches>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>holy1</ID>
+    <ID>holy</ID>
     <ElementID>holy</ElementID>
     <Label>神聖</Label>
     <Touches>
@@ -229,7 +229,7 @@
     </Touches>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>chaos1</ID>
+    <ID>chaos</ID>
     <ElementID>chaos</ElementID>
     <Label>混沌</Label>
     <Touches>
@@ -248,7 +248,7 @@
     </Touches>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>physical1</ID>
+    <ID>physical</ID>
     <ElementID>physical</ElementID>
     <Label>物理</Label>
   </ElementAttackDef>
@@ -261,7 +261,7 @@
     </Touches>
   </ElementAttackDef>
   <ElementAttackDef>
-    <ID>magic1</ID>
+    <ID>magic</ID>
     <ElementID>magic</ElementID>
     <Label>魔法</Label>
     <Magic>true</Magic>

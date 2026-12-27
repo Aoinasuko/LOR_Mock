@@ -3,7 +3,7 @@
   <FoodSourceDef>
     <ID>wild1</ID>
     <Kind>Wild</Kind>
-    <Type>魚</Type>
+    <Type>Fish</Type>
     <Names>
       <li><ID>flyingFish</ID><Label>トビウオ</Label></li>
       <li><ID>sardine</ID><Label>サーディン</Label></li>
@@ -20,7 +20,7 @@
   <FoodSourceDef>
     <ID>wild2</ID>
     <Kind>Wild</Kind>
-    <Type>木の実</Type>
+    <Type>Nuts</Type>
     <Names>
       <li>藍胡桃</li>
       <li>竜栗</li>

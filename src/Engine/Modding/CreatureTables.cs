@@ -10,7 +10,7 @@ internal static class CreatureTables
     static XElement Keyed(XElement definition, string tag, string key)
     {
         var row = DefinitionFields.Row(definition, tag, "ID");
-        if (row.Attribute(key) != null) throw definition.Error($"{key} は ID に指定してください。");
+        if (row.Attribute(key) != null) throw definition.Error(Loc.T("Runtime.CreatureTables.Keyed.01", key));
         row.SetAttributeValue(key, Value(definition, "ID"));
         return row;
     }
@@ -38,13 +38,13 @@ internal static class CreatureTables
                 "Player" => "People",
                 "Animal" or "Monster" or "Boss" or "Resident" => role,
                 "Beast" or "Giant" or "Demon" => "Unique",
-                _ => throw def.Error($"CreatureDef の Role「{role}」は未定義です。")
+                _ => throw def.Error(Loc.T("Runtime.CreatureTables.Build.01", role))
             };
             var row = DefinitionFields.Row(def, tag, "Role", "Speed", "Abilities", "PersonalityValues", "CreatureID", "WildlifeID", "ElementDef", "Biomes");
             if (def.Element("ElementDef") is { } elements)
             {
                 UniqueFields(elements);
-                if (row.Attribute("affinity") != null || !elements.HasElements) throw elements.Error("ElementDef に属性IDと耐性値を指定してください。");
+                if (row.Attribute("affinity") != null || !elements.HasElements) throw elements.Error(Loc.Text("Runtime.CreatureTables.Build.02"));
                 row.SetAttributeValue("affinity", string.Join(' ', elements.Elements().Select(field =>
                     DefinitionReferences.Resolve(field, "ElementDef", field.Name.LocalName) + ":" + DefinitionReferences.Text(field))));
             }
@@ -53,38 +53,38 @@ internal static class CreatureTables
             if (biomes.Length > 0)
             {
                 if (biomes.Distinct().Count() != biomes.Length || def.Element("WildlifeID") != null)
-                    throw def.Error("Biomes の重複と WildlifeID の併記を確認してください。");
+                    throw def.Error(Loc.Text("Runtime.CreatureTables.Build.03"));
                 row.SetAttributeValue("biomes", string.Join(' ', biomes));
             }
             if (def.Element("Lineage") is { } race && raceTraits.TryGetValue(race.Value.Trim(), out var inherited))
             {
                 var own = ((string?)row.Attribute("traits") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 if (own.Distinct().Count() != own.Length || inherited.Distinct().Count() != inherited.Length)
-                    throw def.Error("同じフィートが重複しています。");
+                    throw def.Error(Loc.Text("Runtime.CreatureTables.Build.04"));
                 row.SetAttributeValue("traits", string.Join(' ', inherited.Union(own)));
             }
             var unique = row.Flag("isUnique");
-            if (id == "random") throw def.Error("random は予約語です。");
+            if (id == "random") throw def.Error(Loc.Text("Runtime.CreatureTables.Build.05"));
             if (tag is "Resident" or "Boss" && !unique)
-                throw def.Error($"{role} には IsUnique=true が必要です。");
+                throw def.Error(Loc.T("Runtime.CreatureTables.Build.06", role));
             if (tag is "People" or "Unique" && unique)
-                throw def.Error($"{role} は種族や生成のひな型です。固有個体には Resident、Monster、Animal、Boss を指定してください。");
+                throw def.Error(Loc.T("Runtime.CreatureTables.Build.07", role));
             if (tag == "Unique") row.SetAttributeValue("role", role);
             if (tag == "Resident")
             {
                 string parent = Value(def, "CreatureID");
                 if (!catalog.TryGetValue(parent, out var species) || Value(species, "Role") != "Player")
-                    throw def.Error($"固有住民の CreatureID「{parent}」に対応する住民種族がありません。");
-                if (row.Attribute("species") != null) throw def.Error("固有住民の種族は CreatureID に指定してください。");
+                    throw def.Error(Loc.T("Runtime.CreatureTables.Build.08", parent));
+                if (row.Attribute("species") != null) throw def.Error(Loc.Text("Runtime.CreatureTables.Build.09"));
                 row.SetAttributeValue("species", Value(species, "Label"));
                 if (def.Element("PersonalityValues") is { } personalityValues)
                     row.SetAttributeValue("personalityValues", string.Join(' ', DefinitionLists.Entries(personalityValues).Select(AxisEntry)));
             }
             else if (def.Element("CreatureID") != null || def.Element("PersonalityValues") != null)
-                throw def.Error("CreatureID と PersonalityValues は Role が Resident のときだけ指定できます。");
+                throw def.Error(Loc.Text("Runtime.CreatureTables.Build.10"));
             if (tag == "Boss")
             {
-                if (row.Attribute("title") != null) throw def.Error("討伐対象の固有名は Label に指定してください。");
+                if (row.Attribute("title") != null) throw def.Error(Loc.Text("Runtime.CreatureTables.Build.11"));
                 row.SetAttributeValue("title", Value(def, "Label"));
                 row.SetAttributeValue("name", row.Required("species"));
                 row.Attribute("species")!.Remove();
@@ -97,10 +97,10 @@ internal static class CreatureTables
             }
             if (def.Element("Speed") is { } speed)
             {
-                if (tag is not ("Animal" or "Monster")) throw speed.Error("Speed は動物・通常敵に指定できます。");
+                if (tag is not ("Animal" or "Monster")) throw speed.Error(Loc.Text("Runtime.CreatureTables.Build.12"));
                 var range = DefinitionFields.Row(speed, "Species");
                 range.Only("min", "max");
-                if (range.HasElements) throw speed.Error("Speed に Min と Max を指定してください。");
+                if (range.HasElements) throw speed.Error(Loc.Text("Runtime.CreatureTables.Build.13"));
                 range.SetAttributeValue("name", row.Required("name"));
                 speeds.Add(range);
             }
@@ -110,13 +110,13 @@ internal static class CreatureTables
                 foreach (var habitat in biomes)
                 {
                     if (!habitats.TryGetValue(habitat, out var area))
-                        throw def.Error($"「{habitat}」に対応する WildlifeDef がありません。");
+                        throw def.Error(Loc.T("Runtime.CreatureTables.Build.14", habitat));
                     area.Add(row);
                 }
             }
             else
             {
-                if (def.Element("WildlifeID") != null) throw def.Error("WildlifeID は Animal 専用です。");
+                if (def.Element("WildlifeID") != null) throw def.Error(Loc.Text("Runtime.CreatureTables.Build.15"));
                 creatures.Add(row);
             }
         }
@@ -125,7 +125,7 @@ internal static class CreatureTables
     static string AxisEntry(XElement row)
     {
         UniqueFields(row);
-        if (row.Elements().Count() != 2) throw row.Error("AxisEntry に AxisID と Value を指定してください。");
+        if (row.Elements().Count() != 2) throw row.Error(Loc.Text("Runtime.CreatureTables.AxisEntry.01"));
         return Value(row, "AxisID") + ":" + Value(row, "Value");
     }
 }

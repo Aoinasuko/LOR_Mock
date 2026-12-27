@@ -25,7 +25,7 @@ internal static class StockRules
             var stock = shop.Entries("Stock").Select(Read).ToArray();
             var extras = shop.Entries("Extras").Select(Read).ToArray();
             if (stock.Select(e => e.Id).Intersect(extras.Select(e => e.Id)).Any())
-                throw shop.Source.Error("Stock と Extras に同じ行IDがあります。");
+                throw shop.Source.Error(Loc.Text("Runtime.StockRules.Load.01"));
             entries.Add(shop, (stock, extras));
         }
     }
@@ -38,12 +38,12 @@ internal static class StockRules
         string? material = e.IfPresent("materialID");
         var tech = e.Optional<Kind>("technologyKind");
         var grade = e.Optional<Rarity>("rarity") ?? Rarity.Common;
-        if (grade == Rarity.Unique) throw e.Error("唯一品は入荷で複製できません。");
+        if (grade == Rarity.Unique) throw e.Error(Loc.Text("Runtime.StockRules.Read.01"));
         if (tech is not (null or Kind.Potion or Kind.Armor) || tech == null && e.Attribute("minStage") != null)
-            throw e.Error("商品に必要な技術は Potion または Armor です。");
+            throw e.Error(Loc.Text("Runtime.StockRules.Read.02"));
         if (!ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Gold ||
             material != null && !def.Materials.Any(m => m.Id == material))
-            throw e.Error($"商品 {id} の品目・材質を確認してください。");
+            throw e.Error(Loc.T("Runtime.StockRules.Read.03", id));
         return new(id, item, material, grade, e.Number("count", 1, 99), e.IntOr("chance", 100, 0, 100),
             e.Optional<SiteKind>("townKind"), e.IfPresent("polity"), e.IntOr("minYear", 0, 0, 1000000),
             e.IntOr("minMerchantLevel", 0, 0, ItemLevels.MaxLevel), tech, e.IntOr("minStage", 1, 1, 10000),
@@ -104,7 +104,7 @@ internal static class StockRules
                 bool bench = row.Attribute("benchID") != null;
                 if (bench == (row.Attribute("part") != null) ||
                     !(bench ? Workshop.Benches : Workshop.Parts).TryGetValue(row.Required(bench ? "benchID" : "part"), out var part)
-                    || !fixedParts.Add(part)) throw row.Error("作業台または素材のIDが不正か重複しています。");
+                    || !fixedParts.Add(part)) throw row.Error(Loc.Text("Runtime.StockRules.LoadWorkshop.01"));
                 shop.Supplies.Add(new(part, row.Number("count", 1, 99)));
             }
             var groups = new HashSet<string>();
@@ -113,7 +113,7 @@ internal static class StockRules
                 row.Only("id", "materialGroup", "count");
                 var group = row.Required("materialGroup");
                 var pool = Workshop.Parts.Values.Where(p => p.Bench != "" && p.Material.Group == group).ToArray();
-                if (pool.Length == 0 || !groups.Add(group)) throw row.Error("材質系統が不明か重複しています。");
+                if (pool.Length == 0 || !groups.Add(group)) throw row.Error(Loc.Text("Runtime.StockRules.LoadWorkshop.02"));
                 int count = row.Number("count", 1, 99);
                 var choices = pool.Where(p => !fixedParts.Contains(p)).ToArray();
                 if (choices.Length > 0) shop.Rotation.Add((choices, count));

@@ -44,7 +44,7 @@
     <Part>Weapon</Part>
     <Form>Blunt</Form>
     <Percent>85</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>18</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -56,7 +56,7 @@
     <Part>Weapon</Part>
     <Form>Cut</Form>
     <Percent>110</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>12</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -68,7 +68,7 @@
     <Part>Weapon</Part>
     <Form>Cut</Form>
     <Percent>95</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>15</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -80,7 +80,7 @@
     <Part>Weapon</Part>
     <Form>Cut</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>8</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -92,7 +92,7 @@
     <Part>Weapon</Part>
     <Form>Blunt</Form>
     <Percent>90</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>10</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -113,7 +113,7 @@
     <Part>Weapon</Part>
     <Form>Blunt</Form>
     <Percent>90</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -134,7 +134,7 @@
     <Part>Weapon</Part>
     <Form>Blunt</Form>
     <Percent>110</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>12</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -164,7 +164,7 @@
     <Part>Weapon</Part>
     <Form>Pierce</Form>
     <Percent>110</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>14</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -185,7 +185,7 @@
     <Part>Front</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>4</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -197,7 +197,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>105</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>5</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -209,7 +209,7 @@
     <Part>Head</Part>
     <Form>Blunt</Form>
     <Percent>95</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>9</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -221,7 +221,7 @@
     <Part>Core</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>5</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -233,7 +233,7 @@
     <Part>Front</Part>
     <Form>Blunt</Form>
     <Percent>110</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>10</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -245,7 +245,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>105</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>7</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -257,7 +257,7 @@
     <Part>Head</Part>
     <Form>Pierce</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>8</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -278,7 +278,7 @@
     <Part>Head</Part>
     <Form>Cut</Form>
     <Percent>110</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>16</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -290,7 +290,7 @@
     <Part>Front</Part>
     <Form>Cut</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>9</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -311,7 +311,7 @@
     <Part>Rear</Part>
     <Form>Cut</Form>
     <Percent>105</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>12</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -323,7 +323,7 @@
     <Part>Head</Part>
     <Form>Pierce</Form>
     <Percent>105</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>13</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -335,7 +335,7 @@
     <Part>Head</Part>
     <Form>Pierce</Form>
     <Percent>110</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>10</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -347,7 +347,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>110</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>10</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -359,7 +359,7 @@
     <Part>Wing</Part>
     <Form>Blunt</Form>
     <Percent>90</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>12</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -371,7 +371,7 @@
     <Part>Wing</Part>
     <Form>Cut</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>12</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -392,7 +392,7 @@
     <Part>Tail</Part>
     <Form>Blunt</Form>
     <Percent>95</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>8</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -405,7 +405,7 @@
     <Form>Pierce</Form>
     <Percent>105</Percent>
     <Effect>
-      <AttackID>poison1</AttackID>
+      <AttackID>poison</AttackID>
     </Effect>
     <Chance>24</Chance>
     <Power>2</Power>
@@ -419,7 +419,7 @@
     <Form>Pierce</Form>
     <Percent>105</Percent>
     <Effect>
-      <AttackID>poison1</AttackID>
+      <AttackID>poison</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -432,7 +432,7 @@
     <Part>Fangs</Part>
     <Form>Pierce</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>10</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -444,7 +444,7 @@
     <Part>Core</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>7</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -456,7 +456,7 @@
     <Part>TailTip</Part>
     <Form>Blunt</Form>
     <Percent>95</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>7</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -468,7 +468,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>95</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>7</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -480,7 +480,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>95</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>6</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -510,7 +510,7 @@
     <Part>Front</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>8</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -522,7 +522,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>105</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>10</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -534,7 +534,7 @@
     <Part>Head</Part>
     <Form>Cut</Form>
     <Percent>100</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>8</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -546,7 +546,7 @@
     <Part>Front</Part>
     <Form>Cut</Form>
     <Percent>105</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>14</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -558,7 +558,7 @@
     <Part>Front</Part>
     <Form>Cut</Form>
     <Percent>105</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>10</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -571,7 +571,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>poison1</AttackID>
+      <AttackID>poison</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -585,7 +585,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>poison1</AttackID>
+      <AttackID>poison</AttackID>
     </Effect>
     <Chance>17</Chance>
     <Power>2</Power>
@@ -621,7 +621,7 @@
     <Part>Core</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>6</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -633,7 +633,7 @@
     <Part>Teeth</Part>
     <Form>Pierce</Form>
     <Percent>110</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>13</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -654,7 +654,7 @@
     <Part>Rear</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>9</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -667,7 +667,7 @@
     <Form>Blunt</Form>
     <Percent>95</Percent>
     <Effect>
-      <AttackID>poison1</AttackID>
+      <AttackID>poison</AttackID>
     </Effect>
     <Chance>14</Chance>
     <Power>2</Power>
@@ -680,7 +680,7 @@
     <Part>Front</Part>
     <Form>Blunt</Form>
     <Percent>100</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>5</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -693,7 +693,7 @@
     <Form>Blunt</Form>
     <Percent>90</Percent>
     <Effect>
-      <AttackID>mental1</AttackID>
+      <AttackID>mental</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>1</Power>
@@ -707,7 +707,7 @@
     <Form>Blunt</Form>
     <Percent>90</Percent>
     <Effect>
-      <AttackID>mental1</AttackID>
+      <AttackID>mental</AttackID>
     </Effect>
     <Chance>15</Chance>
     <Power>2</Power>
@@ -721,7 +721,7 @@
     <Form>Blunt</Form>
     <Percent>95</Percent>
     <Effect>
-      <AttackID>magic1</AttackID>
+      <AttackID>magic</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -735,7 +735,7 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>mental1</AttackID>
+      <AttackID>mental</AttackID>
     </Effect>
     <Chance>10</Chance>
     <Power>1</Power>
@@ -748,7 +748,7 @@
     <Part>Head</Part>
     <Form>Pierce</Form>
     <Percent>105</Percent>
-    <Effect>出血</Effect>
+    <Effect>Bleed</Effect>
     <Chance>16</Chance>
     <Power>1</Power>
   </AttackMethodDef>
@@ -760,7 +760,7 @@
     <Part>Core</Part>
     <Form>Blunt</Form>
     <Percent>105</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>
@@ -773,7 +773,7 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire1</AttackID>
+      <AttackID>fire</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
@@ -787,7 +787,7 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold1</AttackID>
+      <AttackID>cold</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
@@ -801,7 +801,7 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>lightning1</AttackID>
+      <AttackID>lightning</AttackID>
     </Effect>
     <Chance>20</Chance>
     <Power>2</Power>
@@ -815,7 +815,7 @@
     <Form>Blunt</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>holy1</AttackID>
+      <AttackID>holy</AttackID>
     </Effect>
     <Chance>15</Chance>
     <Power>2</Power>
@@ -843,7 +843,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire1</AttackID>
+      <AttackID>fire</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -857,7 +857,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold1</AttackID>
+      <AttackID>cold</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -871,7 +871,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>lightning1</AttackID>
+      <AttackID>lightning</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -885,7 +885,7 @@
     <Form>Pierce</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>holy1</AttackID>
+      <AttackID>holy</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -899,7 +899,7 @@
     <Form>Cut</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>fire1</AttackID>
+      <AttackID>fire</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>
@@ -913,7 +913,7 @@
     <Form>Cut</Form>
     <Percent>100</Percent>
     <Effect>
-      <AttackID>cold1</AttackID>
+      <AttackID>cold</AttackID>
     </Effect>
     <Chance>18</Chance>
     <Power>2</Power>

@@ -2,55 +2,55 @@
 <Defs>
   <CoatingDef>
     <ID>healing</ID>
-    <Effect>治癒</Effect>
-    <Attack>holy1</Attack>
+    <Effect>heal</Effect>
+    <Attack>holy</Attack>
     <PowerPercent>75</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>mana</ID>
-    <Effect>魔力</Effect>
+    <Effect>mana</Effect>
     <Attack>magic2</Attack>
     <PowerPercent>60</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>antidote</ID>
-    <Effect>解毒</Effect>
-    <Attack>cold1</Attack>
+    <Effect>antidote</Effect>
+    <Attack>cold</Attack>
     <PowerPercent>65</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>mutation</ID>
-    <Effect>変異</Effect>
+    <Effect>mutation</Effect>
     <Attack>chaos2</Attack>
     <PowerPercent>80</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>water</ID>
-    <Effect>水</Effect>
-    <Attack>cold1</Attack>
+    <Effect>water</Effect>
+    <Attack>cold</Attack>
     <PowerPercent>30</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>venom</ID>
-    <Effect>毒液</Effect>
-    <Attack>poison1</Attack>
+    <Effect>venom</Effect>
+    <Attack>poison</Attack>
     <PowerPercent>60</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>fireOil</ID>
-    <Effect>火油</Effect>
-    <Attack>fire1</Attack>
+    <Effect>fireOil</Effect>
+    <Attack>fire</Attack>
     <PowerPercent>100</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>stormOil</ID>
-    <Effect>雷油</Effect>
-    <Attack>lightning1</Attack>
+    <Effect>stormOil</Effect>
+    <Attack>lightning</Attack>
     <PowerPercent>100</PowerPercent>
   </CoatingDef>
   <CoatingDef>
     <ID>nerveOil</ID>
-    <Effect>神経毒</Effect>
+    <Effect>nerveOil</Effect>
     <Attack>poison4</Attack>
     <PowerPercent>100</PowerPercent>
   </CoatingDef>

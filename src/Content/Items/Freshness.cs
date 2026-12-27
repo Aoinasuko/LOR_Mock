@@ -37,7 +37,7 @@ internal static class Freshness
         if (ItemDefinitions.All.GetValueOrDefault(item.BaseId)?.FreshHours is { } hours) return hours;
         return Cooking.Food(item) switch
         {
-            { Raw: true, Type: "肉" or "魚" } => flesh,
+            { Raw: true, Type: "Meat" or "Fish" } => flesh,
             { Raw: true } => harvest,
             _ => 0
         };
@@ -79,7 +79,7 @@ internal static class Freshness
         item.ExposedHours = 0;
         item.Price = Math.Min(1, item.Price);
         if (item.Kind != Kind.Food) return;
-        var portion = Cooking.Food(item) ?? new Portion("料理", item.Name, false, false, 0);
+        var portion = Cooking.Food(item) ?? new Portion("Dish", item.Name, false, false, 0);
         item.Serving = portion with { Poison = portion.Poison + Math.Max(1, poison) };
         item.Power = Math.Max(1, item.Power / 2);
     }

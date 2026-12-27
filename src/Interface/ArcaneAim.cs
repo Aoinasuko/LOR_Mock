@@ -8,7 +8,7 @@ internal sealed partial class Adventure
     SpellAim aiming = null!;
     Arcana.Aim trace = null!;
 
-    void AimPotion(Item vial, int index) => AimSpell(vial.Formula!, vial, () => ItemMenu(vial, index));
+    void AimPotion(Item vial, int index) => AimSpell(Society.Missile(g, vial), vial, () => ItemMenu(vial, index));
 
     void AimSpell(Formula f, Item? item, Action cancel)
     {
@@ -25,6 +25,15 @@ internal sealed partial class Adventure
         trace = Arcana.Trace(g, P, f, lookX, lookY);
     }
 
+    void AppraiseSpell(Formula f, Item? item, Action cancel, bool concealed = false)
+    {
+        string header = concealed ? Loc.T("UI.Commands.ChooseSpell.04") : Loc.Label(f.Name);
+        var choices = Appraisable().Where(i => i != item).Select(i =>
+            CarriedItem(i, () => Act(() => item?.Kind == Kind.Scroll ? Society.Use(g, item, i)
+                : Arcana.CastAt(g, P, f, P.X, P.Y, item, appraisal: i))));
+        Open(header, choices.DefaultIfEmpty(new Row(Loc.T("UI.Commands.ChooseSpell.07"), "", cancel, Dim)), cancel);
+    }
+
     void AimKey(Keys k, bool shift)
     {
         if (targetChoices != null) { TargetKey(k, shift); return; }
@@ -39,12 +48,9 @@ internal sealed partial class Adventure
             {
                 if (f.Spell && trace.Targets.Contains(P) && f.Effects.Any(d => d.Effect == Essence.Identify))
                 {
-                    string header = concealed ? Loc.T("UI.Commands.ChooseSpell.04") : Loc.Label(f.Name);
-                    var choices = Appraisable().Where(i => i != item).Select(i =>
-                        CarriedItem(i, () => Act(() => Arcana.CastAt(g, P, f, P.X, P.Y, item, appraisal: i))));
-                    Open(header, choices.DefaultIfEmpty(new Row(Loc.T("UI.Commands.ChooseSpell.07"), "", Back, Dim)), Back);
+                    AppraiseSpell(f, item, Back, concealed);
                 }
-                else if (f.Spell && f.Form == Shape.接触 && trace.Targets.FirstOrDefault() is { } patient && Arcana.CanDirect(P, patient))
+                else if (f.Spell && f.Form == Shape.Touch && trace.Targets.FirstOrDefault() is { } patient && Arcana.CanDirect(P, patient))
                     SelectPart(patient, slot => Act(() => Arcana.CastAt(g, P, f, lookX, lookY, item, slot)), Back);
                 else Act(() => f.Spell ? Arcana.CastAt(g, P, f, lookX, lookY, item) : Society.Hurl(g, item!, lookX, lookY));
             }
@@ -56,7 +62,9 @@ internal sealed partial class Adventure
                 if (f.Offensive || item != null && !f.Spell && item.Kind != Kind.Potion) risk.Direct(target);
                 risk.Dose(target, preview, Arcana.Ground(f) ? Encounter.Drift : Encounter.Spell, bonus);
             }
-            string title = !f.Spell ? item!.Label + Loc.T("UI.ArcaneAim.AimKey.03") : concealed ? SpellKnowledge.Label(P, f.Name) + Loc.T("UI.ArcaneAim.AimKey.01") : f.Name + (f.Spell ? Loc.T("UI.ArcaneAim.AimKey.02") : Loc.T("UI.ArcaneAim.AimKey.03"));
+            string title = !f.Spell ? item!.Label + Loc.T("UI.ArcaneAim.AimKey.03") :
+                concealed ? (item?.Label ?? SpellKnowledge.Label(P, f.Name)) + Loc.T("UI.ArcaneAim.AimKey.01") :
+                Loc.Label(f.Name) + Loc.T("UI.ArcaneAim.AimKey.02");
             risk.Resolve(this, title, Perform, Back, !f.Spell && f.Effects.Any(d => Discipline.Harmful(d.Effect)), concealed);
             return;
         }
@@ -88,11 +96,11 @@ internal sealed partial class Adventure
         string mode = !f.Spell ? Loc.T("Throw.Action") :
             item != null && Wonders.InfiniteWand(item) ? Loc.T("Eternal.Aiming") :
             item?.Kind == Kind.Wand ? Loc.T("UI.ArcaneAim.DrawAim.02", item.Charges, item.MaxCharges) :
-            item != null ? Loc.T("UI.ArcaneAim.DrawAim.03") : Loc.T("UI.ArcaneAim.DrawAim.04", CastPrice(Faiths.Cost(P, f.Cost)));
-        string action = concealed ? Loc.T("UI.ArcaneAim.DrawAim.05") : !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.06") : f.Form == Shape.罠 ? Loc.T("UI.ArcaneAim.DrawAim.07") : Loc.T("UI.ArcaneAim.DrawAim.08");
+            Loc.T("UI.ArcaneAim.DrawAim.04", CastPrice(Faiths.Cost(P, f.Cost)));
+        string action = concealed ? Loc.T("UI.ArcaneAim.DrawAim.05") : !f.Spell ? Loc.T("UI.ArcaneAim.DrawAim.06") : f.Form == Shape.Trap ? Loc.T("UI.ArcaneAim.DrawAim.07") : Loc.T("UI.ArcaneAim.DrawAim.08");
         int color = trace.Error.Length != 0 ? Coral : Aqua;
         c.Print(103, 20, Grid.Cut(concealed ? mode : $"{mode}   /   {SpellShapes.Title(f.Form)}", 30), Gold);
-        c.Print(103, 21, Grid.Cut(!f.Spell ? item!.Label : concealed ? SpellKnowledge.Label(P, f.Name) : f.Name, 30), White);
+        c.Print(103, 21, Grid.Cut(!f.Spell ? item!.Label : concealed ? item?.Label ?? SpellKnowledge.Label(P, f.Name) : Loc.Label(f.Name), 30), White);
         if (item == null && f.Spell) c.Print(103, 22, Loc.T("UI.ArcaneAim.DrawAim.09") + StockLabel(f.Name), Sky);
         c.Print(103, 23, Loc.T("UI.ArcaneAim.DrawAim.10", P.Distance(lookX, lookY), f.Range, f.Radius), Paper);
         if (trace.Error.Length != 0) c.Paragraph(103, 24, 30, trace.Error, Coral, 3);
@@ -125,9 +133,9 @@ internal sealed partial class Adventure
         string chance = Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Talents.SpellChance(P, Arcana.Skill(f))) : "";
         string linger = f.Duration > 0 ? Loc.T("UI.ArcaneAim.DrawAim.22", f.Duration) : "";
         if (chance.Length + linger.Length > 0) c.Print(3, line++, chance + linger, Paper);
-        foreach (var dose in preview.Effects.OrderBy(d => d.When == Trigger.滞在).Take(5))
+        foreach (var dose in preview.Effects.OrderBy(d => d.When == Trigger.Stay).Take(5))
         {
-            string when = dose.When == Trigger.滞在 ? ArcText("Delay", SpellShapes.Delay(f)) :
+            string when = dose.When == Trigger.Stay ? ArcText("Delay", SpellShapes.Delay(f)) :
                 f.Spell ? SpellTiming(f) : ArcText("Splash");
             string follow = dose.OnHit == null ? "" : "   " + HitSpells.Describe(dose with { Power = dose.Power + power }).Replace('\n', ' ');
             c.Print(3, line++, Grid.Cut(when + Exposure.Description(dose, power), Math.Max(0, 128 - Grid.Width(follow))) + Grid.Cut(follow, 128),
@@ -135,7 +143,7 @@ internal sealed partial class Adventure
         }
         if (f.Effects.Any(d => d.Effect == Essence.Blast))
             c.Print(3, line++, Loc.T("UI.ArcaneAim.DrawAim.24"), Coral);
-        if (f.Effects.Any(d => d.When == Trigger.滞在))
+        if (f.Effects.Any(d => d.When == Trigger.Stay))
             c.Print(3, line, ArcText("Reenter"), Gold);
     }
 }

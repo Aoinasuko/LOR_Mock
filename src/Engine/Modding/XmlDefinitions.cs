@@ -23,7 +23,7 @@ internal static class XmlDefinitions
             {
                 var row = settings.Parent!;
                 if (row.Attribute("class") == null || row.Annotation<Settings>() != null)
-                    throw settings.Error("ModSettings は Class のある定義に1つ指定できます。");
+                    throw settings.Error(Loc.Text("Runtime.XmlDefinitions.Index.01"));
                 settings.Remove();
                 row.AddAnnotation(new Settings(settings));
             }
@@ -52,7 +52,7 @@ internal static class XmlDefinitions
     public static XElement Load(string name, string expected)
     {
         if (!tables.TryGetValue(name, out var root) || root.Name != expected)
-            throw new InvalidDataException($"定義表 {expected} がありません。");
+            throw new InvalidDataException(Loc.T("Runtime.XmlDefinitions.Load.01", expected));
         var copy = DefinitionCatalog.Clone(root);
         using var nodes = copy.DescendantsAndSelf().GetEnumerator();
         foreach (var e in root.DescendantsAndSelf())

@@ -48,10 +48,10 @@ internal static partial class EnemySkills
     internal static Technique Get(string id) => rules.GetValueOrDefault(id, Default);
     internal static IEnumerable<string> Names => rules.Keys;
     internal static bool Custom(string id) => Get(id).Custom;
-    internal static Shape Form(Technique r) => r.Self ? Shape.自己中心 : r.Breath || r.Shape == Pattern.Cone ? Shape.吐息 :
-        r.Shape == Pattern.Burst ? Shape.球 : r.Shape == Pattern.Ray ? Shape.光線 :
-        r.Shape == Pattern.Gaze ? Shape.視線 : r.Shape == Pattern.Mist ? Shape.霧 :
-        r.Shape == Pattern.Ring ? Shape.円 : r.Shape == Pattern.Projectile ? Shape.発射物 : r.Range == 1 ? Shape.接触 : Shape.通常;
+    internal static Shape Form(Technique r) => r.Self ? Shape.Self : r.Breath || r.Shape == Pattern.Cone ? Shape.Breath :
+        r.Shape == Pattern.Burst ? Shape.Ball : r.Shape == Pattern.Ray ? Shape.Beam :
+        r.Shape == Pattern.Gaze ? Shape.Gaze : r.Shape == Pattern.Mist ? Shape.Mist :
+        r.Shape == Pattern.Ring ? Shape.Ring : r.Shape == Pattern.Projectile ? Shape.Projectile : r.Range == 1 ? Shape.Touch : Shape.Normal;
 
     internal static int Reach(Actor a, int minimum)
     {
@@ -98,35 +98,35 @@ internal static partial class EnemySkills
             };
             if (r.WeaponHits > 0 && (r.Shape is not (Pattern.Direct or Pattern.Ring) || r.Range != 1 || r.Self ||
                 r.Effect != null || r.Handler != null || r.Attack != null))
-                throw e.Error($"敵技 {id} の WeaponHits は隣接または円の武器攻撃に指定してください。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.01", id));
             if (r.ManualEquipment != null &&
                 (r.ManualEquipment is not ("head" or "shield" or "weapon") ||
                 r.Magic || r.Cost > 0 || r.Handler != null || r.Shape is not (Pattern.Direct or Pattern.Ring or Pattern.Cone) ||
                 r.WeaponHits > 0 && r.ManualEquipment != "weapon" ||
                 !r.Self && r.Shape == Pattern.Direct && r.Range != 1))
-                throw e.Error($"敵技 {id} の技能書の条件が不正です。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.02", id));
             if (r.Shape == Pattern.Mist && (r.Effect == null || r.Attack != null || r.Radius != 2))
-                throw e.Error($"敵技 {id} の霧は半径2と効能を指定してください。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.03", id));
             if (r.Wound != null && r.Effect != Essence.Damage)
-                throw e.Error($"敵技 {id} の Wound には Damage が必要です。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.04", id));
             if (r.OnHit != null && r.Effect == null)
-                throw e.Error($"敵技 {id} の命中時の術には Effect が必要です。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.05", id));
             if (r.Shape != Pattern.Direct && (!r.Custom || r.Handler != null || e.Flag("breath")) ||
                 r.Self && r.Shape is not (Pattern.Direct or Pattern.Burst) ||
                 r.Shape is Pattern.Cone or Pattern.Burst or Pattern.Ring && r.Radius == 0 ||
                 r.Shape is Pattern.Direct or Pattern.Ray or Pattern.Gaze && r.Radius > 0 ||
                 (e.Attribute("chance") != null || r.EffectPower > 0) && (r.Effect == null || e.Flag("breath")))
-                throw e.Error($"敵技 {id} の形状・半径と追加効能を確認してください。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.06", id));
             if (r.WeaponSkill is { } weapon && (r.Attack == null || r.Handler != null ||
                 ItemDefinitions.All.GetValueOrDefault(weapon)?.Kind != Kind.Weapon))
-                throw e.Error($"敵技 {id} の weaponSkill には attack と武器のベースIDが必要です。");
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.07", id));
             if (e.Flag("breath"))
             {
                 if (r.Effect == null || r.Handler != null || r.Self || r.Attack != null)
-                    throw e.Error("吐息には対象に与える effect を1つ指定してください。");
+                    throw e.Error(Loc.Text("Runtime.EnemySkills.Load.08"));
                 r = r with { Breath = true, PowerMax = e.IntOr("powerMax", r.Power, r.Power, 10000) };
             }
-            else if (e.Attribute("powerMax") != null) throw e.Error("powerMax は吐息専用です。");
+            else if (e.Attribute("powerMax") != null) throw e.Error(Loc.Text("Runtime.EnemySkills.Load.09"));
             if (r.Shape == Pattern.Cone || r.Breath) r = r with { Range = 5, Radius = 2 };
             if (r.Self || r.Range == 1 || r.Breath || r.Shape != Pattern.Direct)
             {
@@ -137,8 +137,8 @@ internal static partial class EnemySkills
             if (e.Name != "Skill" || e.HasElements || id.Any(char.IsWhiteSpace) || !rules.TryAdd(id, r) ||
                 r.Attack != null && !ElementData.Attacks.ContainsKey(r.Attack) ||
                 !r.Custom && !ElementData.Attacks.ContainsKey(id) && !SharedEffects.Skill(id, out _) &&
-                    id is not ("地響き" or "治癒の歌" or "火矢" or "治癒"))
-                throw e.Error($"敵技 {id} の ID、attack、effect または class を確認してください。");
+                    id is not ("Tremor" or "HealingSong" or "fireArrow" or "heal"))
+                throw e.Error(Loc.T("Runtime.EnemySkills.Load.10", id));
             if (r.Handler is EnemySkill_ShatterHex) HexBreakers.Add(id);
             MaxRange = Math.Max(MaxRange, r.Range);
         }
@@ -158,20 +158,20 @@ internal static partial class EnemySkills
         if (r.Self && r.Effect == Essence.Relief && a.Pain <= 0) return false;
         if (r.Self && r.Effect is { } buff && (Auras.Has(a, buff) || buff == Essence.Haste && a.BodyClock?.Haste > 0)) return false;
         if (r.Self && r.Effect is { } selfEffect && Tactics.Inverted(a, selfEffect, r.Element)) return false;
-        if (r.OnHit is { } trigger && a.Wits >= Intellect.人間並み && HitSpells.Form(trigger) == Shape.自己中心 &&
+        if (r.OnHit is { } trigger && a.Wits >= Intellect.Human && HitSpells.Form(trigger) == Shape.Self &&
             Tactics.Inverted(a, trigger.Effect, trigger.Element)) return false;
-        if (r.OnHit is { } extra && Discipline.Harmful(extra.Effect) && (a.Wits >= Intellect.人間並み || a.Companion) &&
+        if (r.OnHit is { } extra && Discipline.Harmful(extra.Effect) && (a.Wits >= Intellect.Human || a.Companion) &&
             HitSpells.Plan(g, a, r.Self ? a : foe, extra, 0) is { } follow && Unsafe(g, a, foe, follow.Aim.Targets)) return false;
         if (!r.Self && r.Effect == Essence.Sleep && r.Attack == null && r.Shape == Pattern.Direct &&
             (foe.Sleep > 0 || foe.Unconscious || Traits.Blocks(foe, Essence.Sleep))) return false;
         if (r.Effect is { } curse && r.Attack == null && SharedEffects.Behavior(curse) is Effect_Miasma &&
-            (Effect_Miasma.Infected(foe, SharedEffects.Of(curse).Element) || foe.HasTrait("IsUndead") || a.Wits == Intellect.高い &&
+            (Effect_Miasma.Infected(foe, SharedEffects.Of(curse).Element) || foe.HasTrait("IsUndead") || a.Wits == Intellect.High &&
                 (Traits.Blocks(foe, curse) || Sim.Resistance(foe, 1, SharedEffects.Of(curse).Element) == 20))) return false;
         if (r.Shape != Pattern.Direct)
         {
             var aim = Trace(g, a, foe, r);
             if (!aim.Targets.Contains(foe) || Unsafe(g, a, foe, aim.Targets)) return false;
-            if (a.Wits == Intellect.高い && r.Attack != null &&
+            if (a.Wits == Intellect.High && r.Attack != null &&
                 ElementData.Attacks[r.Attack].Touch.Any(t => t.Op == EffectOp.Conduct) &&
                 Unsafe(g, a, foe, aim.Targets.SelectMany(victim => Sim.Conducted(g, victim).Select(t => t.Target)))) return false;
             impacts = aim.Targets.Count;
@@ -188,7 +188,7 @@ internal static partial class EnemySkills
         {
             int value = r.Score + (r.Shape == Pattern.Ray && r.Score > 0 ? 10 * (impacts - 1) : 0);
             return r.OnHit is { Effect: Essence.Heal or Essence.AllHeal } hit &&
-                HitSpells.Form(hit) == Shape.自己中心 && Tactics.Hurt(a) ? value * 2 : value;
+                HitSpells.Form(hit) == Shape.Self && Tactics.Hurt(a) ? value * 2 : value;
         }
         try { return handler.Score(g, a, r.Self ? a : foe, r.Score); }
         catch (Exception error) { ModHooks.Failed(g, handler, error); return 0; }
@@ -237,7 +237,7 @@ internal static partial class EnemySkills
         }
         if (r.Shape == Pattern.Mist)
         {
-            Mist(g, a, foe, r.Id, Contact(g, a, r, power, Delivery.霧), r.Magic);
+            Mist(g, a, foe, r.Id, Contact(g, a, r, power, Delivery.Mist), r.Magic);
             return;
         }
         int z = a.Z;
@@ -254,7 +254,7 @@ internal static partial class EnemySkills
             }
             if (victim != a && !aid) CreatureLore.Engage(g, a, victim);
             int Scale(int value) => SpellShapes.Strength(r.Shape switch {
-                Pattern.Cone => Shape.吐息, Pattern.Burst => Shape.球, _ => Shape.通常 }, value, victim.Distance(target));
+                Pattern.Cone => Shape.Breath, Pattern.Burst => Shape.Ball, _ => Shape.Normal }, value, victim.Distance(target));
             if (r.Attack != null)
                 Sim.ElementHit(g, a, victim, Sim.HitLocation(g, victim), Scale(power), r.Attack, r.Id, r.Magic);
             if (victim.Alive && r.Effect is { } effect && Sim.Applies(g, r.Chance, 0))

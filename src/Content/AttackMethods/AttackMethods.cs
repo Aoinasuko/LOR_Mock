@@ -10,7 +10,7 @@ public sealed record AttackMethod(string Id, int Weight, string Effect, int Chan
 {
     // Physical damage before the method multiplier, independent of the on-hit effect's Power.
     public int? BasePower { get; init; }
-    public string Element { get; init; } = "物理";
+    public string Element { get; init; } = "physical";
     public HitSpell? OnHit { get; init; }
     [JsonInclude] internal AttackMethods.Part? RequiredPart { get; init; }
     [JsonIgnore] internal AttackMethods.Part Part => RequiredPart ?? AttackMethods.Definition(Id).Part;
@@ -51,7 +51,7 @@ internal static class AttackMethods
         foreach (var e in root.Elements())
         {
             if (e.HasElements || (e.Name != "Method" && e.Name != "Set"))
-                throw e.Error("Method か Set を指定してください。");
+                throw e.Error(Loc.Text("Runtime.AttackMethods.Load.01"));
             if (e.Name == "Set") continue;
             e.Only("id", "name", "active", "passive", "form", "part", "percent", "effect", "chance", "power",
                 "element", "onHitEffect", "onHitShape", "onHitPower", "onHitElement", "onHitWound");
@@ -59,22 +59,22 @@ internal static class AttackMethods
             string Label(string key) => Loc.Xml("AttackMethods", id, key, e.Required(key));
             string effect = e.Attribute("effect") == null ? "" : e.Required("effect");
             if (effect.Length == 0 && (e.Attribute("chance") != null || e.Attribute("power") != null))
-                throw e.Error("chance と power には effect が必要です。");
-            if (effect is not ("" or "出血" or "震盪") && !ElementData.Attacks.ContainsKey(effect)
-                && !SharedEffects.Skill(effect, out _)) throw e.Error($"不明な命中効果「{effect}」です。");
+                throw e.Error(Loc.Text("Runtime.AttackMethods.Load.02"));
+            if (effect is not ("" or "Bleed" or "Concussion") && !ElementData.Attacks.ContainsKey(effect)
+                && !SharedEffects.Skill(effect, out _)) throw e.Error(Loc.T("Runtime.AttackMethods.Load.03", effect));
             var form = e.Choice<AttackForm>("form");
-            if (effect == "出血" && form == AttackForm.Blunt)
-                throw e.Error("出血は斬撃か刺突に指定してください。");
+            if (effect == "Bleed" && form == AttackForm.Blunt)
+                throw e.Error(Loc.Text("Runtime.AttackMethods.Load.04"));
             var move = new AttackMethod(id, 1, effect, effect == "" ? 0 : e.Number("chance", 1, 100),
-                effect == "" ? 0 : e.Number("power", 1, effect == "出血" ? 1 : 999))
+                effect == "" ? 0 : e.Number("power", 1, effect == "Bleed" ? 1 : 999))
             {
-                Element = e.IfPresent("element") ?? "物理",
+                Element = e.IfPresent("element") ?? "physical",
                 OnHit = HitSpells.Read(e)
             };
             if (id.Any(c => char.IsWhiteSpace(c) || c == ':') ||
                 !methods.TryAdd(id, new(Label("name"), Label("active"), Label("passive"),
                     form, e.IntOr("percent", 100, 1, 500), e.Choice<Part>("part"), move)))
-                throw e.Error($"不正または重複した攻撃手段「{id}」です。");
+                throw e.Error(Loc.T("Runtime.AttackMethods.Load.05", id));
         }
         foreach (var e in root.Elements("Set"))
         {
@@ -84,15 +84,15 @@ internal static class AttackMethods
             {
                 if (token.Split(':') is not [var id, var amount] || !methods.TryGetValue(id, out var def)
                     || !int.TryParse(amount, out int weight) || weight is < 1 or > 10000 || list.Any(m => m.Id == id))
-                    throw e.Error($"攻撃手段と重み「{token}」が不正、未定義または重複しています。");
+                    throw e.Error(Loc.T("Runtime.AttackMethods.Load.06", token));
                 list.Add(def.Move with { Weight = weight });
             }
-            if (!sets.TryAdd(e.Required("id"), list.ToArray())) throw e.Error("攻撃の組が重複しています。");
+            if (!sets.TryAdd(e.Required("id"), list.ToArray())) throw e.Error(Loc.Text("Runtime.AttackMethods.Load.07"));
         }
         foreach (string id in new[] { "struggle", "bite", "headbutt", "slam", "exhale" }) CheckMethod(root, id);
         foreach (string id in new[] { "shieldBash", "thrust" })
             if (!methods.TryGetValue(id, out var method) || method.Part != Part.Weapon)
-                throw root.Error($"武器用の攻撃手段「{id}」がありません。");
+                throw root.Error(Loc.T("Runtime.AttackMethods.Load.08", id));
         foreach (string id in new[] { "unarmed", "sword", "mace", "arrows" })
             SetId(root, id, id != "unarmed");
         foreach (var e in XmlData.Root("Weapons.xml", "Weapons").Elements())
@@ -106,14 +106,14 @@ internal static class AttackMethods
 
     internal static string CheckMethod(XElement e, string id) =>
         methods.TryGetValue(id, out var method) && method.Part != Part.Weapon ? id :
-            throw e.Error($"生物用の攻撃手段「{id}」がありません。");
+            throw e.Error(Loc.T("Runtime.AttackMethods.CheckMethod.01", id));
 
     internal static AttackMethod ReadAttack(XElement e)
     {
         e.Only("method", "weight", "part", "power");
         string id = CheckMethod(e, e.Required("method"));
         var part = e.Choice<Part>("part");
-        if (part == Part.Weapon) throw e.Error("生物の攻撃には体の部位を指定してください。");
+        if (part == Part.Weapon) throw e.Error(Loc.Text("Runtime.AttackMethods.ReadAttack.01"));
         return methods[id].Move with
         {
             RequiredPart = part, BasePower = e.Number("power", 0, 999),
@@ -127,7 +127,7 @@ internal static class AttackMethods
         string id = e.Attribute("method") != null ? e.Required("method") :
             part switch { Part.Rear => "kick", Part.Wing => "wing", _ => "punch" };
         if (!methods.TryGetValue(id, out var method) || method.Part != part)
-            throw e.Error($"攻撃手段「{id}」が未定義か、部位 {part} に合いません。", "method");
+            throw e.Error(Loc.T("Runtime.AttackMethods.LimbMethod.01", id, part), "method");
         return id;
     }
 
@@ -135,7 +135,7 @@ internal static class AttackMethods
     {
         string id = e.Attribute("attacks") == null ? fallback : e.Required("attacks");
         if (!sets.TryGetValue(id, out var pool) || pool.Any(m => (methods[m.Id].Part == Part.Weapon) != weapon))
-            throw e.Error($"攻撃の組「{id}」が未定義か、用途が違います。", "attacks");
+            throw e.Error(Loc.T("Runtime.AttackMethods.SetId.01", id), "attacks");
         return id;
     }
 
@@ -158,7 +158,7 @@ internal static class AttackMethods
             int weight = (template?.Weight ?? 30) * rng.Next(15, 46) / 30;
             pool.Add(move with { Weight = Math.Max(1, weight), BasePower = template?.BasePower });
         }
-        if (pool.Count > 0 && a.Resist != "物理" && ElementData.Attacks.ContainsKey(a.Resist))
+        if (pool.Count > 0 && a.Resist != "physical" && ElementData.Attacks.ContainsKey(a.Resist))
         {
             int limb = rng.Next(Math.Min(pool.Count, 2));
             pool[limb] = pool[limb] with { Effect = a.Resist, Chance = rng.Next(12, 26), Power = rng.Next(1, 4) };
@@ -230,6 +230,6 @@ internal static class AttackMethods
         int roll = Sim.EffectRoll(g, pool.Sum(m => m.Weight));
         foreach (var move in pool)
             if ((roll -= move.Weight) < 0) return move;
-        throw new InvalidOperationException("攻撃の重みが不正です。");
+        throw new InvalidOperationException(Loc.Text("Runtime.AttackMethods.Pick.01"));
     }
 }

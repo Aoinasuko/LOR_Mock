@@ -17,8 +17,8 @@ public static partial class Sim
 
     static int WetDamage(Actor a, string element, int amount) => a.WetTurns <= 0 ? amount : element switch
     {
-        "火炎" => (amount + 1) / 2,
-        "電撃" => (amount * 3 + 1) / 2,
+        "fire" => (amount + 1) / 2,
+        "lightning" => (amount * 3 + 1) / 2,
         _ => amount
     };
 
@@ -41,8 +41,8 @@ public static partial class Sim
         if (a.Protection > 0) return;
         using var impact = new ItemGuard.Impact(g);
         int worn = 0;
-        int frostWard = cold ? Society.Resistance(a, -1, "冷気") : 0;
-        int magicWard = magic ? Society.Resistance(a, -1, "魔法") : 0;
+        int frostWard = cold ? Society.Resistance(a, -1, "cold") : 0;
+        int magicWard = magic ? Society.Resistance(a, -1, "magic") : 0;
         void WetGear(Item item)
         {
             if (a.HasTrait("IronGrip") || item.Durability <= 0) return;
@@ -51,8 +51,8 @@ public static partial class Sim
             {
                 int Local(string element) => item.Affixes.Where(f => f.Kind == AffixKind.Resist &&
                     f.Target == element && !f.Whole).Sum(f => f.Value);
-                wear = Scale(wear, frostWard + Local("冷気"));
-                if (magic) wear = Scale(wear, magicWard + Local("魔法"));
+                wear = Scale(wear, frostWard + Local("cold"));
+                if (magic) wear = Scale(wear, magicWard + Local("magic"));
             }
             if (ItemGuard.Damage(g, a, item, wear)) worn++;
         }
@@ -65,8 +65,8 @@ public static partial class Sim
             if (item.Kind is Kind.Weapon or Kind.Armor) WetGear(item);
             else if (item.Kind is Kind.Book or Kind.Scroll or Kind.Potion &&
                 MaterialDefinitions.Of(item) is not { WaterWeak: false } &&
-                (item.Effect != "白紙" || item.Entries is { Count: > 0 }) &&
-                item.Effect != (taint ? "毒液" : "水"))
+                (item.Effect != "Blank" || item.Entries is { Count: > 0 }) &&
+                item.Effect != (taint ? "venom" : "water"))
                 (candidates ??= []).Add(item);
         }
         if (worn > 0 && Ally(a)) g.Log(Loc.T("Water.Wear", Who(g, a), worn), LogTone.Danger);
@@ -80,7 +80,7 @@ public static partial class Sim
             string label = item.Label;
             if (item.Kind == Kind.Potion)
             {
-                item.Effect = taint ? "毒液" : "水";
+                item.Effect = taint ? "venom" : "water";
                 item.Name = item.Appearance = item.Effect;
                 item.Formula = null;
                 item.Recipe = "";

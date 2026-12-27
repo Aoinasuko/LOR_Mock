@@ -39,7 +39,7 @@ internal sealed partial class Adventure
                 var site = g.Site(e.SiteId);
                 bool located = site != null && known.Contains(site);
                 if (e.DecorId != 0) return DecorRecord(g.Decor[e.DecorId - 1], located);
-                string summary = e.Text.Contains("根城") ? RecordText(e.Text) : e.Text;
+                string summary = e.Text.Contains(Loc.Text("Runtime.Records.History.01")) ? RecordText(e.Text) : e.Text;
                 string body = summary;
                 int line = summary.IndexOf('\n');
                 if (e.ItemId != 0 && line > 0)

@@ -16,7 +16,7 @@ internal sealed partial class Adventure
 
     string RecordText(string text)
     {
-        if (!text.Contains('(') || text.StartsWith('【') || text.StartsWith("看板に「")) return text;
+        if (!text.Contains('(') || text.StartsWith('【') || text.StartsWith(Loc.Text("Runtime.Log.RecordText.01"))) return text;
         return RecordedPosition().Replace(text, match =>
         {
             int x = int.Parse(match.Groups[1].Value), y = int.Parse(match.Groups[2].Value);
@@ -40,8 +40,8 @@ internal sealed partial class Adventure
             int color = tone switch
             {
                 LogTone.Danger => Coral, LogTone.Notice => Gold, LogTone.Recovery => Moss,
-                _ when s.Contains("証言") || s.Contains("手に入れた") => Gold,
-                _ when s.Contains("回復") => Moss,
+                _ when s.Contains(Loc.Text("Runtime.Log.LogLines.01")) || s.Contains(Loc.Text("Runtime.Log.LogLines.02")) => Gold,
+                _ when s.Contains(Loc.Text("Runtime.Log.LogLines.03")) => Moss,
                 _ => end == g.Messages.Count ? White : Paper
             };
             string text = RecordText(s);

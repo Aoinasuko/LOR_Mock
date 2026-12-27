@@ -80,7 +80,7 @@ public static partial class Sim
     {
         Actor p = g.Player;
         int edgeX = x, edgeY = y, origin = p.Z;
-        string edge = g.At(x, y, p.Z).Terrain == Terrain.Cliff ? "崖" : "吹き抜け";
+        string edge = g.At(x, y, p.Z).Terrain == Terrain.Cliff ? Loc.Text("Runtime.SimVertical.Fall.01") : Loc.Text("Runtime.SimVertical.Fall.02");
         int levels = g.DropDepth(x, y, p.Z);
         int z = p.Z - levels;
         if (!g.At(x, y, z).Passable)

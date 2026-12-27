@@ -171,7 +171,7 @@ internal static partial class Mining
         if (error != "") return new(x, y, z, tool, null, 0, error);
         var face = down && g.At(x, y, z).Walkable ? null : tool == Axe ? Wood(g, x, y) : Stone(g, x, y, z);
         var item = BestTool(g, tool, face?.Part.Id, out int rating);
-        int skill = Talents.Level(p, tool == Axe ? Talent.伐採 : Talent.採掘);
+        int skill = Talents.Level(p, tool == Axe ? Talent.Felling : Talent.Mining);
         int count = face == null ? 0 : (item?.EffectivePower ?? ItemDefinitions.All[tool].Power) +
             (skill - 1) / (tool == Axe ? 15 : 20);
         if (face != null) count = Math.Clamp(count * face.Yield / 100, 1, 999);
@@ -220,9 +220,9 @@ internal static partial class Mining
         if (work.Deposit is { } d)
         {
             for (int n = 0; n < work.Count; ++n) p.ReceiveItem(d.Gather(g));
-            Talents.Train(g, p, work.Tool == Axe ? Talent.伐採 : Talent.採掘);
-            Stats.Gain(g, p, Stat.筋力, 3);
-            Stats.Gain(g, p, Stat.耐久, 2);
+            Talents.Train(g, p, work.Tool == Axe ? Talent.Felling : Talent.Mining);
+            Stats.Gain(g, p, Stat.Strength, 3);
+            Stats.Gain(g, p, Stat.Endurance, 2);
             if (d.Part.Material.Behavior is { } behavior)
                 WorldMod.Notify(g, behavior, () => behavior.OnGathered(g, p, tool, x, y, z, work.Count));
         }
@@ -246,8 +246,8 @@ internal static partial class Mining
         p.ReceiveItem(ingot);
         if (MaterialDefinitions.Of(ingot)?.Behavior is { } behavior)
             WorldMod.Notify(g, behavior, () => behavior.OnRefined(g, p, ore, ingot));
-        Talents.Train(g, p, Talent.道具製作);
-        Stats.Gain(g, p, Stat.器用, 5);
+        Talents.Train(g, p, Talent.Toolmaking);
+        Stats.Gain(g, p, Stat.Dexterity, 5);
         g.Log(Loc.T("Log.Mining.Refine.03", ore.Name, ingot.Name));
         return true;
     }

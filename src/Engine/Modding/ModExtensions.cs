@@ -19,10 +19,10 @@ public sealed class ModRegistry
     public void Table(string type, Action<IReadOnlyList<XElement>> read)
     {
         ArgumentNullException.ThrowIfNull(read);
-        if (Closed) throw new InvalidOperationException("定義型は RegisterDefinitions 内で登録してください。");
+        if (Closed) throw new InvalidOperationException(Loc.Text("Runtime.ModExtensions.Table.01"));
         if (string.IsNullOrEmpty(type) || type.Length <= 3 || !type.EndsWith("Def", StringComparison.Ordinal) ||
             !char.IsAsciiLetter(type[0]) || !type.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '.'))
-            throw new InvalidDataException($"定義型には英字で始まり Def で終わる名前を指定してください。{type}");
+            throw new InvalidDataException(Loc.T("Runtime.ModExtensions.Table.02", type));
         ModHooks.RegisterTable(owner, type, read);
     }
 }
@@ -36,9 +36,9 @@ internal static partial class ModHooks
     internal static void RegisterTable(string owner, string type, Action<IReadOnlyList<XElement>> read)
     {
         if (DefinitionTables.Types.Contains(type, StringComparer.OrdinalIgnoreCase))
-            throw new InvalidDataException($"定義型 {type} は本体が登録済みです。");
+            throw new InvalidDataException(Loc.T("Runtime.ModExtensions.RegisterTable.01", type));
         if (!tables.TryAdd(type, new(owner, read)))
-            throw new InvalidDataException($"定義型 {type} は {tables[type].Owner} が登録済みです。");
+            throw new InvalidDataException(Loc.T("Runtime.ModExtensions.RegisterTable.02", type, tables[type].Owner));
     }
 
     internal static void RegisterTables()

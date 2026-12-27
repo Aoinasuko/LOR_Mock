@@ -19,11 +19,11 @@
     <Price>4</Price>
     <Material>grain</Material>
     <Nutrition>
-      <li><Stat>耐久</Stat><Value>14</Value></li>
-      <li><Stat>器用</Stat><Value>6</Value></li>
+      <li><Stat>Endurance</Stat><Value>14</Value></li>
+      <li><Stat>Dexterity</Stat><Value>6</Value></li>
     </Nutrition>
     <Cooking>
-      <Type>パン</Type>
+      <Type>Bread</Type>
     </Cooking>
   </FoodDef>
 </Defs>

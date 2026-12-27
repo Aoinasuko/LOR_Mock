@@ -58,7 +58,7 @@
 
 | 定義型と項目 | 編集対象 | 具体 | 親 | ファイル |
 | --- | --- | ---: | ---: | --- |
-| [ItemDef](Fields.md#itemdef) | 金貨、巻物、手帳、薬などのベースアイテム | 125 | 2 | [Items.xml](../../XML/ItemDef/Items.xml)、[Spellbooks.xml](../../XML/ItemDef/Spellbooks.xml) |
+| [ItemDef](Fields.md#itemdef) | 金貨、巻物、手帳、薬などのベースアイテム | 96 | 3 | [Items.xml](../../XML/ItemDef/Items.xml)、[Spellbooks.xml](../../XML/ItemDef/Spellbooks.xml) |
 | [ToolDef](Fields.md#tooldef) | 日用品、機能家具、採掘・伐採の用途と消耗 | 71 | 0 | [Tools.xml](../../XML/ToolDef/Tools.xml) |
 | [FoodDef](Fields.md#fooddef) | 食べ物、栄養、鮮度、調理できる材料 | 9 | 0 | [Foods.xml](../../XML/FoodDef/Foods.xml) |
 | [ContainerDef](Fields.md#containerdef) | 容器と保存性能 | 5 | 0 | [Containers.xml](../../XML/ContainerDef/Containers.xml) |

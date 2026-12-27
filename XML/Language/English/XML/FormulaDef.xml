@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="SmallHeal" name="Minor Healing" />
+  <Def id="MidleHeal" name="Major Healing" />
+  <Def id="BigHeal" name="Critical Healing" />
+  <Def id="ExHeal" name="Full Healing" />
+  <Def id="MagicArrow" name="Magic Arrow" />
+  <Def id="FireArrow" name="Fire Arrow" />
+  <Def id="IceArrow" name="Frost Arrow" />
+  <Def id="LightningArrow" name="Lightning Arrow" />
+  <Def id="PoisonArrow" name="Poison Arrow" />
+  <Def id="MindArrow" name="Mind Arrow" />
+  <Def id="ChaosArrow" name="Chaos Arrow" />
+  <Def id="HolyArrow" name="Holy Arrow" />
+  <Def id="MagicBolt" name="Magic Ray" />
+  <Def id="FireBolt" name="Fire Ray" />
+  <Def id="IceBolt" name="Frost Ray" />
+  <Def id="LightningBolt" name="Lightning Ray" />
+  <Def id="PoisonBolt" name="Poison Ray" />
+  <Def id="MindBolt" name="Mind Ray" />
+  <Def id="ChaosBolt" name="Chaos Ray" />
+  <Def id="HolyBolt" name="Holy Ray" />
+  <Def id="MagicBall" name="Magic Orb" />
+  <Def id="FireBall" name="Fire Orb" />
+  <Def id="IceBall" name="Frost Orb" />
+  <Def id="LightningBall" name="Lightning Orb" />
+  <Def id="PoisonBall" name="Poison Orb" />
+  <Def id="MindBall" name="Mind Orb" />
+  <Def id="ChaosBall" name="Chaos Orb" />
+  <Def id="HolyBall" name="Holy Orb" />
+  <Def id="MagicSword" name="Magic Blade" />
+  <Def id="FireSword" name="Flame Blade" />
+  <Def id="IceSword" name="Frost Blade" />
+  <Def id="LightningSword" name="Lightning Blade" />
+  <Def id="PoisonSword" name="Poison Blade" />
+  <Def id="MindSword" name="Mind Blade" />
+  <Def id="ChaosSword" name="Chaos Blade" />
+  <Def id="HolySword" name="Holy Blade" />
+  <Def id="Identify" name="Identify" />
+  <Def id="Hero" name="Heroism" />
+  <Def id="Frailty" name="Frailty" />
+  <Def id="Haste" name="Haste" />
+  <Def id="Slow" name="Slow" />
+  <Def id="RemoveCurse" name="Purification" />
+  <Def id="RemoveItemCurse" name="Remove Curse" />
+  <Def id="ShutterHex" name="Break Hex" />
+  <Def id="Teleport" name="Teleportation" />
+</Language>

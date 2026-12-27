@@ -2,7 +2,7 @@
 <Defs>
   <SpellShapeDef>
     <ID>trap</ID>
-    <Form>罠</Form>
+    <Form>Trap</Form>
     <MinRadius>1</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>2</MinRange>
@@ -10,7 +10,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>gaze</ID>
-    <Form>視線</Form>
+    <Form>Gaze</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>4</MinRange>
@@ -19,7 +19,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>projectile</ID>
-    <Form>発射物</Form>
+    <Form>Projectile</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>4</MinRange>
@@ -27,7 +27,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>touch</ID>
-    <Form>接触</Form>
+    <Form>Touch</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>1</MinRange>
@@ -35,7 +35,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>beam</ID>
-    <Form>光線</Form>
+    <Form>Beam</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>4</MinRange>
@@ -43,7 +43,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>self</ID>
-    <Form>自己中心</Form>
+    <Form>Self</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>0</MinRange>
@@ -51,7 +51,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>mist</ID>
-    <Form>霧</Form>
+    <Form>Mist</Form>
     <MinRadius>2</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>4</MinRange>
@@ -60,7 +60,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>splash</ID>
-    <Form>飛散</Form>
+    <Form>Splash</Form>
     <MinRadius>1</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>5</MinRange>
@@ -68,7 +68,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>pool</ID>
-    <Form>液溜まり</Form>
+    <Form>Pool</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>1</MaxRadius>
     <MinRange>5</MinRange>
@@ -76,7 +76,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>coat</ID>
-    <Form>塗布</Form>
+    <Form>Coat</Form>
     <MinRadius>0</MinRadius>
     <MaxRadius>0</MaxRadius>
     <MinRange>5</MinRange>
@@ -84,7 +84,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>breath</ID>
-    <Form>吐息</Form>
+    <Form>Breath</Form>
     <MinRadius>2</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>5</MinRange>
@@ -92,7 +92,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>ring</ID>
-    <Form>円</Form>
+    <Form>Ring</Form>
     <MinRadius>1</MinRadius>
     <MaxRadius>1</MaxRadius>
     <MinRange>0</MinRange>
@@ -100,7 +100,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>ball</ID>
-    <Form>球</Form>
+    <Form>Ball</Form>
     <MinRadius>3</MinRadius>
     <MaxRadius>3</MaxRadius>
     <MinRange>8</MinRange>
@@ -108,7 +108,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>sigil</ID>
-    <Form>魔法陣</Form>
+    <Form>Sigil</Form>
     <MinRadius>1</MinRadius>
     <MaxRadius>1</MaxRadius>
     <MinRange>8</MinRange>
@@ -116,7 +116,7 @@
   </SpellShapeDef>
   <SpellShapeDef>
     <ID>spore</ID>
-    <Form>胞子</Form>
+    <Form>Spore</Form>
     <MinRadius>2</MinRadius>
     <MaxRadius>2</MaxRadius>
     <MinRange>1</MinRange>

@@ -7,7 +7,7 @@ internal static partial class Fishing
     internal static Errand? Order(Game g, Random rng)
     {
         if (orderChance == 0 || maxChance == 0 || rng.Next(100) >= orderChance) return null;
-        var fish = g.WildFoods.Where(f => f.Type == "魚" && f.Poison == 0 &&
+        var fish = g.WildFoods.Where(f => f.Type == "Fish" && f.Poison == 0 &&
             waters.Values.Any(w => w.Weights.GetValueOrDefault(f.Name, w.DefaultWeight) > 0)).ToArray();
         if (fish.Length == 0) return null;
         string name = fish[rng.Next(fish.Length)].Name;
@@ -25,13 +25,13 @@ internal static partial class Fishing
 
     internal static bool Matches(Item item, string species) =>
         item.Kind == Kind.Food && item.BaseId == Cooking.Prefix + "fish-" + species &&
-        item.Serving is { Type: "魚", Raw: true, Human: false, Poison: 0 } f && f.Source == species;
+        item.Serving is { Type: "Fish", Raw: true, Human: false, Poison: 0 } f && f.Source == species;
 
     internal static FishingWater PreferredWater(Game g, string species) =>
         waters.MaxBy(pair =>
         {
             var w = pair.Value;
-            int total = g.WildFoods.Where(f => f.Type == "魚")
+            int total = g.WildFoods.Where(f => f.Type == "Fish")
                 .Sum(f => w.Weights.GetValueOrDefault(f.Name, w.DefaultWeight));
             return total == 0 ? 0 : (double)w.Weights.GetValueOrDefault(species, w.DefaultWeight) / total;
         }).Key;

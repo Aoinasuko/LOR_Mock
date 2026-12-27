@@ -16,16 +16,16 @@ internal sealed partial class Adventure
         string bind = Loc.T("UI.Crafting.CraftMenu.03");
         var benches = Workshop.Benches.Values.Where(b => Smithing.Available(g, b)).Select(b => b.Name).ToArray();
         Open(Loc.T("UI.Crafting.CraftMenu.04") + (benches.Length == 0 ? Loc.T("UI.Crafting.CraftMenu.05") : string.Join(Loc.T("UI.Crafting.CraftMenu.06"), benches)), [
-            new(Loc.T("UI.Crafting.CraftMenu.07", level(Talent.料理)), Loc.T("UI.Crafting.CraftMenu.08"), CookingMenu, Sun),
-            new(Loc.T("UI.Crafting.CraftMenu.09", level(Talent.農業)), Loc.T("UI.Crafting.CraftMenu.10"), FarmingMenu, Moss),
+            new(Loc.T("UI.Crafting.CraftMenu.07", level(Talent.Cooking)), Loc.T("UI.Crafting.CraftMenu.08"), CookingMenu, Sun),
+            new(Loc.T("UI.Crafting.CraftMenu.09", level(Talent.Farming)), Loc.T("UI.Crafting.CraftMenu.10"), FarmingMenu, Moss),
             new(Loc.T("UI.Crafting.CraftMenu.11"), Loc.T("UI.Crafting.CraftMenu.12"), GatherLiquids, Aqua),
             new(Loc.T("UI.Crafting.CraftMenu.13"), Loc.T("UI.Crafting.CraftMenu.14"), () => Herbarium(), Moss),
-            new(Loc.T("UI.Crafting.CraftMenu.15", level(Talent.武器鍛冶)), forge, () => Patterns(Kind.Weapon), Gold),
-            new(Loc.T("UI.Crafting.CraftMenu.16", level(Talent.防具鍛冶)), forge, () => Patterns(Kind.Armor), Gold),
-            new(Loc.T("UI.Crafting.CraftMenu.17", level(Talent.製薬)), Loc.T("UI.Crafting.CraftMenu.18"), () => Plans(Kind.Potion), Moss),
-            new(Loc.T("UI.Crafting.CraftMenu.19", level(Talent.道具製作)), Loc.T("UI.Crafting.CraftMenu.20"), () => Plans(Kind.Tool), Moss),
-            new(Loc.T("UI.Crafting.CraftMenu.21", level(Talent.製本)), bind + Loc.T("UI.Crafting.CraftMenu.22"), () => Plans(Kind.Book), Aqua),
-            new(Loc.T("UI.Crafting.CraftMenu.23", level(Talent.製本)), bind + Loc.T("UI.Crafting.CraftMenu.24"), () => Plans(Kind.Scroll), Aqua),
+            new(Loc.T("UI.Crafting.CraftMenu.15", level(Talent.WeaponSmith)), forge, () => Patterns(Kind.Weapon), Gold),
+            new(Loc.T("UI.Crafting.CraftMenu.16", level(Talent.ArmorSmith)), forge, () => Patterns(Kind.Armor), Gold),
+            new(Loc.T("UI.Crafting.CraftMenu.17", level(Talent.Alchemy)), Loc.T("UI.Crafting.CraftMenu.18"), () => Plans(Kind.Potion), Moss),
+            new(Loc.T("UI.Crafting.CraftMenu.19", level(Talent.Toolmaking)), Loc.T("UI.Crafting.CraftMenu.20"), () => Plans(Kind.Tool), Moss),
+            new(Loc.T("UI.Crafting.CraftMenu.21", level(Talent.Binding)), bind + Loc.T("UI.Crafting.CraftMenu.22"), () => Plans(Kind.Book), Aqua),
+            new(Loc.T("UI.Crafting.CraftMenu.23", level(Talent.Binding)), bind + Loc.T("UI.Crafting.CraftMenu.24"), () => Plans(Kind.Scroll), Aqua),
             new(Loc.T("UI.Crafting.CraftMenu.25"), "", StartDig, Gold),
             new(Loc.T("UI.Crafting.CraftMenu.27"), Loc.T("UI.Crafting.CraftMenu.28"), MiningMenu, Gold),
             new(Loc.T("UI.Crafting.CraftMenu.29"), "", ConstructionMenu, Gold),
@@ -62,16 +62,16 @@ internal sealed partial class Adventure
                             () => Act(() => Smithing.Learn(g, a, i.BaseId)), Gold)), () => Meet(a)), Gold));
             }
         }
-        foreach (var skill in new[] { Talent.製薬, Talent.道具製作, Talent.製本 })
+        foreach (var skill in new[] { Talent.Alchemy, Talent.Toolmaking, Talent.Binding })
         {
             var choices = Discipline.Plans(g).Where(r => r.Skill == skill && Smithing.Teaches(a, r) &&
                 !Smithing.Knows(P, r)).DistinctBy(r => r.Lesson).OrderByDescending(HasHerb).ToArray();
             if (choices.Length == 0) continue;
-            string hint = skill == Talent.製本 ? Loc.T("UI.Crafting.SmithingLesson.06") :
+            string hint = skill == Talent.Binding ? Loc.T("UI.Crafting.SmithingLesson.06") :
                 Loc.T("UI.Crafting.SmithingLesson.07");
             menu.Add(new(Loc.T("UI.Crafting.SmithingLesson.08", skill, choices.Length), hint, () =>
-                Open(a.Name + "    /    " + skill, choices.Select(r =>
-                    new Row(r.Binding ? r.Spell + Loc.T("UI.Crafting.SmithingLesson.09") : r.Name, PlanNotes(r),
+                Open(a.Name + "    /    " + Loc.Label(skill.ToString()), choices.Select(r =>
+                    new Row(r.Binding ? Loc.Label(r.Spell) + Loc.T("UI.Crafting.SmithingLesson.09") : r.Name, PlanNotes(r),
                         () => Act(() => Smithing.Learn(g, a, r.Id)), Aqua)), () => Meet(a)), Aqua));
         }
     }
@@ -81,7 +81,7 @@ internal sealed partial class Adventure
         var def = ItemDefinitions.All[pattern.BaseId];
         string stations = string.Join(Loc.T("UI.Crafting.PatternNotes.01"), def.Materials.Select(m => Workshop.Benches[Workshop.Parts[m.Id].Bench].Name).Distinct());
         string details = Loc.T("UI.Crafting.PatternNotes.02", pattern.Year, pattern.Label, pattern.Recipe) +
-            Loc.T("UI.Crafting.PatternNotes.03", def.Effect, def.Power, Smithing.Units(def), stations);
+            Loc.T("UI.Crafting.PatternNotes.03", Loc.Label(def.Effect), def.Power, Smithing.Units(def), stations);
         return P.Blueprints.Contains(def.Id) ? details.TrimEnd() : details + Loc.T("UI.Crafting.PatternNotes.05");
     }
 
@@ -99,7 +99,7 @@ internal sealed partial class Adventure
     void ForgeMenu(Item pattern, int selected = 0)
     {
         var def = ItemDefinitions.All[pattern.BaseId];
-        var skill = pattern.Kind == Kind.Weapon ? Talent.武器鍛冶 : Talent.防具鍛冶;
+        var skill = pattern.Kind == Kind.Weapon ? Talent.WeaponSmith : Talent.ArmorSmith;
         int level = Talents.Level(P, skill);
         int need = Smithing.Units(def);
         bool known = P.Blueprints.Contains(def.Id);
@@ -138,14 +138,14 @@ internal sealed partial class Adventure
             Society.Describe(result);
         string source = P.Blueprints.Contains(r.Lesson) ? Loc.T("UI.Crafting.PlanNotes.03") :
             r.Spell.Length == 0 ? Loc.T("UI.Crafting.PlanNotes.04", Workshops(r.Teachers)) :
-            KnowsSpell(r.Spell) ? Loc.T("UI.Crafting.PlanNotes.05", r.Spell) : Loc.T("UI.Crafting.PlanNotes.07", (r.Binding ? Loc.T("UI.Crafting.PlanNotes.06") : Workshops(r.Teachers)), r.Spell);
+            KnowsSpell(r.Spell) ? Loc.T("UI.Crafting.PlanNotes.05", Loc.Label(r.Spell)) : Loc.T("UI.Crafting.PlanNotes.07", (r.Binding ? Loc.T("UI.Crafting.PlanNotes.06") : Workshops(r.Teachers)), Loc.Label(r.Spell));
         if (r.Research is { } f) source = Loc.T("UI.Crafting.PlanNotes.08", f.Year, g.Site(f.SiteId)?.Name) + source;
         return Loc.T("UI.Crafting.PlanNotes.09", source, Workbench(r.Bench), costs, result.Level, effect);
     }
 
     void Plans(Kind kind, int selected = 0)
     {
-        bool Include(CraftPlan p) => kind == Kind.Tool ? p.Skill == Talent.道具製作 : p.Kind == kind;
+        bool Include(CraftPlan p) => kind == Kind.Tool ? p.Skill == Talent.Toolmaking : p.Kind == kind;
         var choices = Discipline.Plans(g, kind == Kind.Tool ? null : kind).Where(Include)
             .OrderByDescending(p => Smithing.Knows(P, p)).ThenByDescending(HasHerb).ToArray();
         string label = kind == Kind.Tool ? Loc.T("UI.Crafting.Plans.01") : kind == Kind.Book ? Loc.T("UI.Crafting.Plans.02") : kind == Kind.Scroll ? Loc.T("UI.Crafting.Plans.03") : Loc.T("UI.Crafting.Plans.04");

@@ -46,15 +46,15 @@ internal static class ToolUses
             var uses = e.Required("uses").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(s => s switch
             {
                 "Fell" => Mining.Axe, "Dig" => Mining.Shovel, "Mine" => Mining.Pick,
-                _ => throw e.Error($"用途 {s} が不明です。")
+                _ => throw e.Error(Loc.T("Runtime.ToolUses.Load.01", s))
             }).ToArray();
             string[] targets = e.Attribute("targets") == null ? [] : e.Required("targets").Split(' ', StringSplitOptions.RemoveEmptyEntries);
             foreach (string target in targets)
                 if (!MaterialDefinitions.All.Values.Any(m => m.Id == target || m.Matches(target)))
-                    throw e.Error($"対象材質 {target} が不明です。");
+                    throw e.Error(Loc.T("Runtime.ToolUses.Load.02", target));
             if (e.Name != "Tool" || e.HasElements || ItemDefinitions.All.GetValueOrDefault(id)?.Kind != Kind.Tool ||
                 !tools.TryAdd(id, new(uses, e.Number("efficiency", 1, 1000), e.Number("wear", 0, 100), targets, ModHooks.Bind<Tool_Behavior>(e))))
-                throw e.Error($"道具 {id} の定義・重複を確認してください。");
+                throw e.Error(Loc.T("Runtime.ToolUses.Load.03", id));
         }
     }
 }

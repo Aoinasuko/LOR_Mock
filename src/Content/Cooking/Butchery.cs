@@ -32,7 +32,7 @@ internal static partial class Cooking
         target.UnderKnife = true;
         try
         {
-            Sim.FatalHit(g, p, target, "解体");
+            Sim.FatalHit(g, p, target, Loc.Text("Runtime.Butchery.Slaughter.01"));
         }
         finally { target.UnderKnife = false; }
         if (target.Alive) return true;
@@ -49,8 +49,8 @@ internal static partial class Cooking
         {
             var organ = Create(g, "organ");
             organ.BaseId += "-" + flesh.Source + "-" + part;
-            organ.Name = organ.Appearance = flesh.Source + "の" + part;
-            organ.Serving = flesh with { Type = "肉", Nutrition = organ.Serving!.Nutrition };
+            organ.Name = organ.Appearance = flesh.Source + Loc.Text("Runtime.Butchery.Slaughter.02") + part;
+            organ.Serving = flesh with { Type = "Meat", Nutrition = organ.Serving!.Nutrition };
             Keep(organ);
         }
         g.Log(Loc.T("Log.Butchery.Slaughter.03", name, cut.Name, parts.Length));

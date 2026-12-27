@@ -3,7 +3,7 @@
   <LiquidSourceDef>
     <ID>water</ID>
     <Label>蒸留水</Label>
-    <Source>店</Source>
+    <Source>Shop</Source>
     <Effects>
       <li>Antidote</li>
     </Effects>
@@ -13,7 +13,7 @@
   <LiquidSourceDef>
     <ID>river</ID>
     <Label>川水</Label>
-    <Source>川</Source>
+    <Source>River</Source>
     <Effects>
       <li>Heal</li>
       <li>Lucid</li>
@@ -28,7 +28,7 @@
   <LiquidSourceDef>
     <ID>spring</ID>
     <Label>湧水</Label>
-    <Source>オアシス</Source>
+    <Source>Oasis</Source>
     <Effects>
       <li>Heal</li>
       <li>Shield</li>
@@ -42,7 +42,7 @@
   <LiquidSourceDef>
     <ID>sea</ID>
     <Label>塩水</Label>
-    <Source>海</Source>
+    <Source>Sea</Source>
     <Effects>
       <li>Damage</li>
       <li>Pain</li>
@@ -56,7 +56,7 @@
   <LiquidSourceDef>
     <ID>falls</ID>
     <Label>飛沫</Label>
-    <Source>滝</Source>
+    <Source>Waterfall</Source>
     <Effects>
       <li>Slow</li>
       <li>Shield</li>
@@ -70,7 +70,7 @@
   <LiquidSourceDef>
     <ID>dew</ID>
     <Label>朝露</Label>
-    <Source>草地</Source>
+    <Source>Grass</Source>
     <Effects>
       <li>Regen</li>
       <li>Heal</li>
@@ -84,7 +84,7 @@
   <LiquidSourceDef>
     <ID>sap</ID>
     <Label>樹液</Label>
-    <Source>木</Source>
+    <Source>Tree</Source>
     <Effects>
       <li>Heal</li>
       <li>Shield</li>
@@ -99,7 +99,7 @@
   <LiquidSourceDef>
     <ID>volcanic</ID>
     <Label>岩清水</Label>
-    <Source>火山</Source>
+    <Source>Volcano</Source>
     <Effects>
       <li>Damage</li>
       <li>Pain</li>

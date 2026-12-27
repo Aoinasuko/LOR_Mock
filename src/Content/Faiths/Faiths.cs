@@ -72,7 +72,7 @@ internal static partial class Faiths
         var skills = SkillDefinitions.All.Select(s => s.Key).ToHashSet();
         foreach (var e in root.Elements())
         {
-            if (e.Name != "God") throw e.Error("God を指定してください。");
+            if (e.Name != "God") throw e.Error(Loc.Text("Runtime.Faiths.Load.01"));
             e.Only("id", "name", "names", "description", "likes", "items", "class");
             string id = e.Required("id");
             string Tr(string field) => Loc.Xml("Faiths", id, field, e.Required(field));
@@ -80,14 +80,14 @@ internal static partial class Faiths
             var names = Loc.XmlList("Faiths", id, "names", e.Required("names").Split('|', StringSplitOptions.TrimEntries));
             var god = new God(id, Tr("name"), names, Tr("description"), [],
                 Split((string?)e.Attribute("items")).ToHashSet(), ModHooks.Bind<Faith_Behavior>(e));
-            if (names.Length == 0 || names.Contains("") || !ById.TryAdd(id, god)) throw e.Error($"神の候補名が空か、ID {id} が重複しています。");
+            if (names.Length == 0 || names.Contains("") || !ById.TryAdd(id, god)) throw e.Error(Loc.T("Runtime.Faiths.Load.02", id));
             foreach (var name in Split((string?)e.Attribute("likes")))
             {
-                if (!Enum.TryParse<Kind>(name, out var k) || !Enum.IsDefined(k)) throw e.Error($"不明な供物の分類 {name}");
+                if (!Enum.TryParse<Kind>(name, out var k) || !Enum.IsDefined(k)) throw e.Error(Loc.T("Runtime.Faiths.Load.03", name));
                 god.Likes.Add(k);
             }
             foreach (var item in god.Items)
-                if (!ItemDefinitions.All.ContainsKey(item)) throw e.Error($"不明な供物 {item}");
+                if (!ItemDefinitions.All.ContainsKey(item)) throw e.Error(Loc.T("Runtime.Faiths.Load.04", item));
             foreach (var bonus in e.Elements())
             {
                 bonus.Only("id", "every");
@@ -98,15 +98,15 @@ internal static partial class Faiths
                     "Stat" => god.Stats.TryAdd(bonus.Choice<Stat>("id"), step),
                     "Skill" => skills.Contains(key) && god.Skills.TryAdd(key, step),
                     _ => false
-                })) throw bonus.Error($"不明または重複した加護 {key}");
+                })) throw bonus.Error(Loc.T("Runtime.Faiths.Load.05", key));
             }
             var b = god.Blessing;
             if (b.Critical is < 0 or > 100 || b.ManaSaving is < 0 or > 100 || b.BargainChance is < 0 or > 100 ||
                 b.Discount is < 0 or > 100 || b.Fishing is < 0 or > 100 || b.Gathering is < 0 or > 100 || b.ExtraCrops is < 0 or > 50)
-                throw e.Error("信仰の加護が範囲外です。");
+                throw e.Error(Loc.Text("Runtime.Faiths.Load.06"));
         }
         All = ById.Values.ToArray();
-        if (All.Length == 0) throw root.Error("少なくとも一柱の神が必要です。");
+        if (All.Length == 0) throw root.Error(Loc.Text("Runtime.Faiths.Load.07"));
     }
 
     // Independent of the history RNG. The creation preview and generated world agree.
@@ -124,7 +124,7 @@ internal static partial class Faiths
 
     internal static void Assign(Game g, Actor a)
     {
-        if (a.Wits < Intellect.人間並み || a.FaithId.Length != 0 || All.Length == 0) return;
+        if (a.Wits < Intellect.Human || a.FaithId.Length != 0 || All.Length == 0) return;
         a.FaithId = All[WorldGen.Sample(g.Seed ^ 0x24ad, a.Id, 17) % All.Length].Id;
     }
 

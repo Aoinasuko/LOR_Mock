@@ -30,36 +30,36 @@ internal static class PartRules
         List<BodySlot> fatal = [];
         foreach (var e in root.Elements())
         {
-            if (e.HasElements) throw e.Error("子要素は使えません。");
+            if (e.HasElements) throw e.Error(Loc.Text("Runtime.PartRules.Read.01"));
             if (e.Name == "Cover")
             {
                 e.Only("id", "regions");
                 int i = (int)e.Choice<WearSlot>("id");
-                if (armor[i] != 0) throw e.Error("装備枠が重複しています。");
+                if (armor[i] != 0) throw e.Error(Loc.Text("Runtime.PartRules.Read.02"));
                 foreach (var word in e.Required("regions").Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 {
                     if (!int.TryParse(word, out int n) || n is < 0 or > 5 || (armor[i] & (1 << n)) != 0)
-                        throw e.Error("防護範囲は 0 ～ 5 を重複なく指定してください。");
+                        throw e.Error(Loc.Text("Runtime.PartRules.Read.03"));
                     armor[i] |= 1 << n;
                 }
                 continue;
             }
-            if (e.Name != "Part") throw e.Error("Part または Cover を指定してください。");
+            if (e.Name != "Part") throw e.Error(Loc.Text("Runtime.PartRules.Read.04"));
             e.Only("id", "region", "weight", "lethal", "harvest", "class");
             var slot = e.Choice<BodySlot>("id");
             int index = (int)slot;
-            if (parts[index] != null) throw e.Error("部位の重複です。");
+            if (parts[index] != null) throw e.Error(Loc.Text("Runtime.PartRules.Read.05"));
             bool lethal = e.Flag("lethal");
             if (slot is BodySlot.Head or BodySlot.Core or BodySlot.Brain or BodySlot.Neck)
             {
-                if (!lethal) throw e.Error("頭・胴・脳・首の致命性は変更できません。");
+                if (!lethal) throw e.Error(Loc.Text("Runtime.PartRules.Read.06"));
             }
             else if (lethal) fatal.Add(slot);
             int region = e.Number("region", 0, 5);
-            if (index < 6 && region != index) throw e.Error("基本部位の防護範囲は固定です。");
+            if (index < 6 && region != index) throw e.Error(Loc.Text("Runtime.PartRules.Read.07"));
             parts[index] = new(region, e.Number("weight", 0, 1000), lethal, e.Flag("harvest"), ModHooks.Bind<Body_Behavior>(e));
         }
-        if (parts.Any(p => p == null) || armor.Contains(0)) throw root.Error("すべての部位と防具の枠が必要です。");
+        if (parts.Any(p => p == null) || armor.Contains(0)) throw root.Error(Loc.Text("Runtime.PartRules.Read.08"));
         (rules, coverage, extraLethal) = (parts, armor, fatal.ToArray());
         (Head, Core, Additional) = (head, core, additional);
     }

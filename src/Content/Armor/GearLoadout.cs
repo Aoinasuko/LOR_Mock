@@ -122,9 +122,9 @@ public static partial class Society
     internal static int WeaponPower(Actor a, Item? weapon) => weapon is { Durability: > 0 }
         ? weapon.EffectivePower + SkillDamage(WeaponLevel(a, weapon.BaseId)) : 0;
 
-    public static int Attack(Actor a) => Stats.Attack(a) + Bonus(a, "攻撃") +
+    public static int Attack(Actor a) => Stats.Attack(a) + Bonus(a, "Attack") +
         (a.Weapon is not { Durability: > 0 } && Gear.At(a, WearSlot.OffHand) is not { Durability: > 0 }
-            ? SkillDamage(Talents.Level(a, Talent.格闘)) : 0) +
+            ? SkillDamage(Talents.Level(a, Talent.Unarmed)) : 0) +
         WeaponPower(a, a.Weapon) + WeaponPower(a, Gear.At(a, WearSlot.OffHand));
 
     // Ordinary armor absorbs blows as a set. Rings and neckwear contribute their
@@ -140,13 +140,13 @@ public static partial class Society
 
     public static int Defense(Actor a)
     {
-        int bonus = Stats.Defense(a) + Auras.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
+        int bonus = Stats.Defense(a) + Auras.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "Defense") +
             Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
         if (MartialArts.Guarding(a)) bonus += Math.Max(1, (Math.Max(0, a.Defense + bonus) * a.GuardPercent + 50) / 100);
         // Combat and character profiles add the innate value to this modifier.
         return a.DivineWrath <= 0 ? bonus : bonus - (Math.Max(0, a.Defense + bonus) + 1) / 2;
     }
 
-    public static int SpellPower(Actor a) => a.SpellRanks.GetValueOrDefault("火矢") is > 0 and var power
-        ? Talents.Power(a, "火矢", power) : 0;
+    public static int SpellPower(Actor a) => a.SpellRanks.GetValueOrDefault("fireArrow") is > 0 and var power
+        ? Talents.Power(a, "fireArrow", power) : 0;
 }

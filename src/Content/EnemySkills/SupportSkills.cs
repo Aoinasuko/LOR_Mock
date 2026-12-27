@@ -51,6 +51,6 @@ public sealed class EnemySkill_ShatterHex : EnemySkill_Behavior
         for (int i = 0; i < count && caster.Alive; i++)
             foreach (var enemy in victims)
                 if (enemy.Alive && caster.Alive)
-                    Sim.ElementHit(game, caster, enemy, Sim.HitLocation(game, enemy), power, "神聖", Id, true);
+                    Sim.ElementHit(game, caster, enemy, Sim.HitLocation(game, enemy), power, "holy", Id, true);
     }
 }

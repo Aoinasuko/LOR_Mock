@@ -11,7 +11,7 @@ internal static partial class Family
     {
         if (!decimal.TryParse(value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var n)
             || n < 0 || n > 100 || n * 100 != decimal.Truncate(n * 100))
-            throw e.Error("確率は 0～100 の百分率（小数第2位まで）で指定してください。");
+            throw e.Error(Loc.Text("Runtime.Genetics.BasisPoints.01"));
         return (int)(n * 100);
     }
 
@@ -25,9 +25,9 @@ internal static partial class Family
         {
             var pair = part.Split(':');
             if (pair.Length != 2 || pair[0].Length == 0 || !result.TryAdd(pair[0], BasisPoints(e, pair[1])))
-                throw e.Error("spawnHalf は種族名:確率の組を重複なく指定してください。");
+                throw e.Error(Loc.Text("Runtime.Genetics.ReadHybrids.01"));
         }
-        if (result.Values.Sum() > 10000) throw e.Error("spawnHalf の確率の合計が 100% を超えています。");
+        if (result.Values.Sum() > 10000) throw e.Error(Loc.Text("Runtime.Genetics.ReadHybrids.02"));
         return result;
     }
 
@@ -35,16 +35,16 @@ internal static partial class Family
     {
         foreach (string partner in options.Keys)
             if (partner == own || !Races.ContainsKey(partner))
-                throw root.Error($"spawnHalf の種族「{partner}」は自種族または未定義です。");
+                throw root.Error(Loc.T("Runtime.Genetics.CheckHybrids.01", partner));
     }
 
     internal static int[] Offsets(XElement e)
     {
         if (e.Attribute("statOffsets") == null) return [];
         var values = e.Required("statOffsets").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (values.Length != Stats.All.Length) throw e.Error("statOffsets は六大能力の補正値を指定してください。");
+        if (values.Length != Stats.All.Length) throw e.Error(Loc.Text("Runtime.Genetics.Offsets.01"));
         return values.Select(s => int.TryParse(s, out int n) && n is >= -98 and <= 98
-            ? n : throw e.Error("能力補正は -98～98 の整数です。")).ToArray();
+            ? n : throw e.Error(Loc.Text("Runtime.Genetics.Offsets.02"))).ToArray();
     }
 
     internal static bool HasRace(string key) => Races.ContainsKey(key);

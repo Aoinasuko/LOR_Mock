@@ -49,7 +49,7 @@ internal static partial class Family
         a.SpouseId = b.Id; a.SpouseName = b.Name;
         b.SpouseId = a.Id; b.SpouseName = a.Name;
         a.MarriageYear = b.MarriageYear = year;
-        string text = $"{a.DisplayName(g)}と{b.DisplayName(g)}が結婚し、家族になった。";
+        string text = Loc.T("Runtime.Households.Wedding.01", a.DisplayName(g), b.DisplayName(g));
         g.History.Add(new(year, text, b.SiteId));
         if (ModHooks.Active) ModHooks.Married(g, a, b, year);
         if (a == g.Player) g.Log(text);
@@ -119,8 +119,8 @@ internal static partial class Family
             HomeX = owner.HomeX,
             HomeY = owner.HomeY,
             HomeZ = owner.HomeZ,
-            Description = "榛色の瞳、小麦色の肌、栗色の髪。",
-            Background = $"{owner.Name}から店を引き継いだ。",
+            Description = Loc.Text("Runtime.Households.Handover.01"),
+            Background = Loc.T("Runtime.Households.Handover.02", owner.Name),
             Knowledge = owner.Knowledge,
             SpellRanks = new(owner.SpellRanks),
             Schools = owner.Schools == null ? null : new(owner.Schools),
@@ -142,7 +142,7 @@ internal static partial class Family
         Workstations.TransferShop(g, owner.Id, clerk.Id);
         owner.Shop = null;
         (owner.X, owner.Y) = cell;
-        g.History.Add(new(g.Year, $"{clerk.Name}が{owner.Name}から店を引き継いだ。", owner.SiteId));
+        g.History.Add(new(g.Year, Loc.T("Runtime.Households.Handover.03", clerk.Name, owner.Name), owner.SiteId));
         return true;
     }
 
@@ -190,7 +190,7 @@ internal static partial class Family
         mother.Expected = Combine(mother, father, RandomFor(g, mother.Id, date));
         mother.DeliveryDay = date + Stages(mother).Gestation;
         mother.PregnantDays = 0;
-        string text = $"{mother.DisplayName(g)}が{father.DisplayName(g)}との子を身ごもった。";
+        string text = Loc.T("Runtime.Households.Expect.01", mother.DisplayName(g), father.DisplayName(g));
         g.History.Add(new(date / 120, text, mother.SiteId));
         if (a == g.Player) g.Log(text + Loc.T("Log.Households.Expect.01", Stages(mother).Gestation));
     }
@@ -299,7 +299,7 @@ internal static partial class Family
             AgedOn = date,
             Affinity = mine ? 95 : 10,
             Sex = rng.Next(2) == 0 ? Sex.Male : Sex.Female,
-            Background = $"{date / 120}年、{mother.Name}と{line.FatherName}の間に生まれた。"
+            Background = Loc.T("Runtime.Households.ResidentChild.01", date / 120, mother.Name, line.FatherName)
         };
         Inherit(g, baby, line);
         g.AddInhabitant(baby);
@@ -317,7 +317,7 @@ internal static partial class Family
         mother.ChildCount++;
         SetBond(g, mother, baby, 100);
         if (father != null) { father.ChildCount++; SetBond(g, father, baby, 100); }
-        string text = $"{mother.DisplayName(g)}と{(Perception.Hidden(g, line.Father) ? "何か" : line.FatherName)}の子、{baby.DisplayName(g)}が誕生した。";
+        string text = Loc.T("Runtime.Households.Deliver.02", mother.DisplayName(g), (Perception.Hidden(g, line.Father) ? Loc.Text("Runtime.Households.Deliver.01") : line.FatherName), baby.DisplayName(g));
         g.History.Add(new(date / 120, text, mother.SiteId));
         if (ModHooks.Active) ModHooks.Born(g, baby, mother, father, date / 120);
         if (mine) g.Log(text + Loc.T("Log.Households.Deliver.01"));
@@ -355,7 +355,7 @@ internal static partial class Family
         }
         if (a == g.Player || a.Lifespan == 0 || Years(a) < a.Lifespan) return;
         a.Dead = true;
-        g.History.Add(new(date / 120, $"{a.Name}が{a.Age}歳で天寿を全うした。", a.SiteId));
+        g.History.Add(new(date / 120, Loc.T("Runtime.Households.Grow.01", a.Name, a.Age), a.SiteId));
         Society.OnDeath(g, a);
     }
 

@@ -17,19 +17,19 @@ internal static class Vocabulary
                 var path = Path.Combine(pack.LanguagePath(language), "Strings", "Vocabulary.xml");
                 if (!File.Exists(path)) continue;
                 var root = XmlData.ReadFile(path);
-                if (root.Name != "Vocabulary") throw root.Error("Vocabulary が必要です。");
+                if (root.Name != "Vocabulary") throw root.Error(Loc.Text("Runtime.Vocabulary.Load.01"));
                 root.Only();
                 HashSet<(string, string)> seen = [];
                 foreach (var group in root.Elements())
                 {
-                    if (group.Name != "List") throw group.Error("List を指定してください。");
+                    if (group.Name != "List") throw group.Error(Loc.Text("Runtime.Vocabulary.Load.02"));
                     group.Only("key");
                     var key = group.Required("key");
                     if (!pools.TryGetValue(key, out var words)) pools[key] = words = [];
                     foreach (var row in group.Elements())
                     {
                         string id = row.Required("id");
-                        if (!seen.Add((key, id))) throw row.Error($"語彙 {key} / {id} が重複しています。");
+                        if (!seen.Add((key, id))) throw row.Error(Loc.T("Runtime.Vocabulary.Load.03", key, id));
                         words[id] = LanguageList.Text(row, false, "id");
                     }
                 }
@@ -75,6 +75,6 @@ internal static class Vocabulary
         ];
         foreach (var (key, min) in required)
             if (!lists.TryGetValue(key, out var values) || values.Distinct().Count() < min)
-                throw new InvalidDataException($"Strings/Vocabulary.xml の {key} には異なる語が {min} 個以上必要です。");
+                throw new InvalidDataException(Loc.T("Runtime.Vocabulary.Load.04", key, min));
     }
 }

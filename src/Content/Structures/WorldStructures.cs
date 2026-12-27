@@ -400,31 +400,31 @@ public static partial class WorldGen
         switch (project)
         {
             case Project.Refuge:
-                origin = "不老不死の竜が人里を避け、遠い地に巣を構えた。";
+                origin = Loc.Text("Runtime.WorldStructures.Commission.01");
 
                 break;
             case Project.Prospect:
-                origin = $"{seat.Name}の採掘隊が地下に続く空洞を発見した。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.02", seat.Name);
                 family = (int)Layout.Cave;
                 break;
             case Project.Tower:
-                origin = $"{state.Name}は竜の伝承を調べるため、{seat.Name}の魔術師に研究所を与えた。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.03", state.Name, seat.Name);
 
                 break;
             case Project.Observatory:
-                origin = $"{seat.Name}の天文学者が諸島を巡る船のために星を観測する塔を築いた。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.04", seat.Name);
 
                 break;
             case Project.Labyrinth:
-                origin = $"{state.Name}の宝を守るため、{seat.Name}の石工が地下の迷路を封じた。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.05", state.Name, seat.Name);
 
                 break;
             case Project.Frontier:
-                origin = $"{cause}に備え、{state.Name}が{seat.Name}の守りを固めた。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.06", cause, state.Name, seat.Name);
 
                 break;
             case Project.Memorial:
-                origin = $"{seat.Name}の生存者が{cause}の犠牲者を弔うため、石を積んだ。";
+                origin = Loc.T("Runtime.WorldStructures.Commission.07", seat.Name, cause);
                 family = (int)Layout.Hall;
                 break;
             default:
@@ -436,14 +436,14 @@ public static partial class WorldGen
                 };
                 origin = purpose switch
                 {
-                    0 => $"{state.Name}が{seat.Name}の交易路に守備隊を派遣した。",
-                    1 => $"{seat.Name}の学士たちが{state.Name}の援助で観測拠点を築いた。",
-                    2 => $"{seat.Name}の職人が{state.Name}の建国をたたえる大伽藍を造った。",
-                    3 => $"{seat.Name}の水探しの一行が地中に古い岩室を発見した。",
-                    4 => $"{state.Name}が{seat.Name}の石工に地下施設を掘らせた。",
-                    5 => $"{seat.Name}の鍛冶組合が{state.Name}から採掘権を得た。",
-                    6 => $"{seat.Name}の人々が秋の祭典のために広場を拓いた。",
-                    _ => $"{state.Name}が{seat.Name}の交易税を投じて石造りの建物を築いた。"
+                    0 => Loc.T("Runtime.WorldStructures.Commission.08", state.Name, seat.Name),
+                    1 => Loc.T("Runtime.WorldStructures.Commission.09", seat.Name, state.Name),
+                    2 => Loc.T("Runtime.WorldStructures.Commission.10", seat.Name, state.Name),
+                    3 => Loc.T("Runtime.WorldStructures.Commission.11", seat.Name),
+                    4 => Loc.T("Runtime.WorldStructures.Commission.12", state.Name, seat.Name),
+                    5 => Loc.T("Runtime.WorldStructures.Commission.13", seat.Name, state.Name),
+                    6 => Loc.T("Runtime.WorldStructures.Commission.14", seat.Name),
+                    _ => Loc.T("Runtime.WorldStructures.Commission.15", state.Name, seat.Name)
                 };
                 family = purpose;
                 break;
@@ -459,7 +459,7 @@ public static partial class WorldGen
         var design = StructureCatalog.Definition(type);
         var plan = StructureCatalog.At(type);
         var kind = lair ? SiteKind.Lair : design.Kind;
-        string title = lair ? "不老不死の竜の住処" : (kind == SiteKind.Fort ? state.Name : Name(g)) + "の" + plan.Title;
+        string title = lair ? Loc.Text("Runtime.WorldStructures.BuildLandmark.01") : (kind == SiteKind.Fort ? state.Name : Name(g)) + Loc.Text("Runtime.WorldStructures.BuildLandmark.02") + plan.Title;
         string name = title;
         for (int n = 2; g.Sites.Any(s => s.Name == name); n++) name = $"{title}〈{n}〉";
 
@@ -483,7 +483,7 @@ public static partial class WorldGen
             NationId = lair ? 0 : state.Id,
             Origin = origin,
             Discovered = playerAction,
-            Description = lair ? "石の間から青い霧が立ちのぼる。" : $"{plan.Title}。{StructureCatalog.Hint(type)}に注意。"
+            Description = lair ? Loc.Text("Runtime.WorldStructures.BuildLandmark.03") : Loc.T("Runtime.WorldStructures.BuildLandmark.04", plan.Title, StructureCatalog.Hint(type))
         };
         g.Sites.Add(site);
         if (design.FixBuild is { } id)

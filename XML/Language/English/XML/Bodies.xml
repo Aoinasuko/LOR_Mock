@@ -1,165 +1,165 @@
 <Language>
-  <Def id="頭" name="Head" />
-  <Def id="胴" name="Torso" />
-  <Def id="左腕" name="Left arm" />
-  <Def id="右腕" name="Right arm" />
-  <Def id="左脚" name="Left leg" />
-  <Def id="右脚" name="Right leg" />
-  <Def id="脳" name="Brain" />
-  <Def id="左目" name="Left eye" />
-  <Def id="右目" name="Right eye" />
-  <Def id="左耳" name="Left ear" />
-  <Def id="右耳" name="Right ear" />
-  <Def id="首" name="Neck" />
-  <Def id="脊椎" name="Spine" />
-  <Def id="心臓" name="Heart" />
-  <Def id="肝臓" name="Liver" />
-  <Def id="左腎臓" name="Left kidney" />
-  <Def id="右腎臓" name="Right kidney" />
-  <Def id="左肺" name="Left lung" />
-  <Def id="右肺" name="Right lung" />
-  <Def id="胃" name="Stomach" />
-  <Def id="腸" name="Intestines" />
-  <Def id="左手" name="Left hand" />
-  <Def id="右手" name="Right hand" />
-  <Def id="左足" name="Left foot" />
-  <Def id="右足" name="Right foot" />
-  <Def id="左翼" name="Left wing" />
-  <Def id="右翼" name="Right wing" />
-  <Def id="左前脚" name="Left foreleg" />
-  <Def id="右前脚" name="Right foreleg" />
-  <Def id="左後脚" name="Left hind leg" />
-  <Def id="右後脚" name="Right hind leg" />
-  <Def id="尾" name="Tail" />
-  <Def id="胸" name="Chest" />
-  <Def id="胸腹部" name="Trunk" />
-  <Def id="左前肢" name="Left forelimb" />
-  <Def id="右前肢" name="Right forelimb" />
-  <Def id="左脚群" name="Left legs" />
-  <Def id="右脚群" name="Right legs" />
-  <Def id="脳神経節" name="Brain ganglion" />
-  <Def id="左複眼" name="Left compound eye" />
-  <Def id="右複眼" name="Right compound eye" />
-  <Def id="左触角" name="Left antenna" />
-  <Def id="右触角" name="Right antenna" />
-  <Def id="背脈管" name="Dorsal vessel" />
-  <Def id="排出管" name="Excretory duct" />
-  <Def id="外殻" name="Exoskeleton" />
-  <Def id="甲羅" name="Carapace" />
-  <Def id="左後肢" name="Left hindlimb" />
-  <Def id="右後肢" name="Right hindlimb" />
-  <Def id="左牙" name="Left fang" />
-  <Def id="右牙" name="Right fang" />
-  <Def id="尾元" name="Tail base" />
-  <Def id="尾先" name="Tail tip" />
-  <Def id="毒腺" name="Venom gland" />
-  <Def id="左胸鰭" name="Left pectoral fin" />
-  <Def id="右胸鰭" name="Right pectoral fin" />
-  <Def id="背鰭" name="Dorsal fin" />
-  <Def id="尾鰭" name="Tail fin" />
-  <Def id="左えら" name="Left gill" />
-  <Def id="右えら" name="Right gill" />
-  <Def id="外套膜" name="Mantle" />
-  <Def id="左触腕" name="Left tentacle" />
-  <Def id="右触腕" name="Right tentacle" />
-  <Def id="左腕群" name="Left arms" />
-  <Def id="右腕群" name="Right arms" />
-  <Def id="腎嚢" name="Renal sac" />
-  <Def id="蝶番" name="Hinge" />
-  <Def id="左殻" name="Left shell" />
-  <Def id="右殻" name="Right shell" />
-  <Def id="足" name="Foot" />
-  <Def id="左感覚突起" name="Left feeler" />
-  <Def id="右感覚突起" name="Right feeler" />
-  <Def id="ろ過器" name="Filter organ" />
-  <Def id="頂芽" name="Terminal bud" />
-  <Def id="幹" name="Trunk" />
-  <Def id="左枝" name="Left branch" />
-  <Def id="右枝" name="Right branch" />
-  <Def id="左根" name="Left root" />
-  <Def id="右根" name="Right root" />
-  <Def id="左感光葉" name="Left light-sensitive leaf" />
-  <Def id="右感光葉" name="Right light-sensitive leaf" />
-  <Def id="樹皮" name="Bark" />
-  <Def id="花粉嚢" name="Pollen sac" />
-  <Def id="傘" name="Cap" />
-  <Def id="柄" name="Stalk" />
-  <Def id="左菌糸" name="Left hyphae" />
-  <Def id="右菌糸" name="Right hyphae" />
-  <Def id="前根" name="Front root" />
-  <Def id="後根" name="Rear root" />
-  <Def id="左感覚糸" name="Left sensory thread" />
-  <Def id="右感覚糸" name="Right sensory thread" />
-  <Def id="菌膜" name="Fungal veil" />
-  <Def id="胞子嚢" name="Spore sac" />
-  <Def id="霊核" name="Spirit core" />
-  <Def id="魂" name="Soul" />
-  <Def id="左霊眼" name="Left spirit eye" />
-  <Def id="右霊眼" name="Right spirit eye" />
-  <Def id="瞳孔" name="Pupil" />
-  <Def id="眼球" name="Eyeball" />
-  <Def id="左触手" name="Left tentacle" />
-  <Def id="右触手" name="Right tentacle" />
-  <Def id="左鰭" name="Left fin" />
-  <Def id="右鰭" name="Right fin" />
-  <Def id="水晶体" name="Lens" />
-  <Def id="網膜" name="Retina" />
-  <Def id="涙腺" name="Tear gland" />
-  <Def id="額" name="Forehead" />
-  <Def id="頭蓋底" name="Skull base" />
-  <Def id="感覚点" name="Sensory spot" />
-  <Def id="粘体" name="Slime mass" />
-  <Def id="左仮足" name="Left pseudopod" />
-  <Def id="右仮足" name="Right pseudopod" />
-  <Def id="左粘膜" name="Left membrane" />
-  <Def id="右粘膜" name="Right membrane" />
-  <Def id="光受容体" name="Photoreceptor" />
-  <Def id="振動受容体" name="Vibration receptor" />
-  <Def id="収縮胞" name="Contractile vacuole" />
-  <Def id="消化胞" name="Digestive vacuole" />
-  <Def id="口蓋" name="Palate" />
-  <Def id="擬態殻" name="Mimic shell" />
-  <Def id="左の鉤爪" name="Left talon" />
-  <Def id="右の鉤爪" name="Right talon" />
-  <Def id="歯列" name="Teeth" />
-  <Def id="舌" name="Tongue" />
-  <Def id="神経核" name="Nerve center" />
-  <Def id="補助心臓" name="Auxiliary heart" />
-  <Def id="口器" name="Mouthparts" />
-  <Def id="腹部" name="Abdomen" />
-  <Def id="左の触手" name="Left tentacle" />
-  <Def id="右の触手" name="Right tentacle" />
-  <Def id="左腹脚" name="Left proleg" />
-  <Def id="右腹脚" name="Right proleg" />
-  <Def id="胃袋" name="Stomach sac" />
-  <Def id="分泌腺" name="Secretory gland" />
-  <Def id="前脚" name="Foreleg" />
-  <Def id="後脚" name="Hind leg" />
-  <Def id="頭蓋" name="Skull" />
-  <Def id="左眼窩" name="Left eye socket" />
-  <Def id="右眼窩" name="Right eye socket" />
-  <Def id="額の印" name="Forehead sigil" />
-  <Def id="左の視石" name="Left sightstone" />
-  <Def id="右の視石" name="Right sightstone" />
-  <Def id="外装" name="Outer casing" />
-  <Def id="魔力導管" name="Mana conduit" />
-  <Def id="火炎嚢" name="Flame sac" />
-  <Def id="翼" name="Wing" />
-  <Def id="鎌" name="Scythe" />
-  <Def id="鋏" name="Pincer" />
-  <Def id="腕" name="Arm" />
-  <Def id="触手" name="Tentacle" />
-  <Def id="脚" name="Leg" />
-  <Def id="鰭" name="Fin" />
-  <Def id="根" name="Root" />
-  <Def id="蹄" name="Hoof" />
-  <Def id="受信冠" name="Crown" />
-  <Def id="思念核" name="Mind core" />
-  <Def id="左浮袋" name="Left float" />
-  <Def id="右浮袋" name="Right float" />
-  <Def id="左晶眼" name="Left prism eye" />
-  <Def id="右晶眼" name="Right prism eye" />
-  <Def id="左念角" name="Left mind horn" />
-  <Def id="右念角" name="Right mind horn" />
-  <Def id="共鳴嚢" name="Resonance sac" />
+  <Def id="Body.person.Head" name="Head" />
+  <Def id="Body.person.Core" name="Torso" />
+  <Def id="Body.person.LeftArm" name="Left arm" />
+  <Def id="Body.person.RightArm" name="Right arm" />
+  <Def id="Body.person.LeftLeg" name="Left leg" />
+  <Def id="Body.person.RightLeg" name="Right leg" />
+  <Def id="Body.person.Brain" name="Brain" />
+  <Def id="Body.person.LeftEye" name="Left eye" />
+  <Def id="Body.person.RightEye" name="Right eye" />
+  <Def id="Body.person.LeftEar" name="Left ear" />
+  <Def id="Body.person.RightEar" name="Right ear" />
+  <Def id="Body.person.Neck" name="Neck" />
+  <Def id="Body.person.Spine" name="Spine" />
+  <Def id="Body.person.Heart" name="Heart" />
+  <Def id="Body.person.Liver" name="Liver" />
+  <Def id="Body.person.LeftKidney" name="Left kidney" />
+  <Def id="Body.person.RightKidney" name="Right kidney" />
+  <Def id="Body.person.LeftLung" name="Left lung" />
+  <Def id="Body.person.RightLung" name="Right lung" />
+  <Def id="Body.person.Stomach" name="Stomach" />
+  <Def id="Body.person.Gut" name="Intestines" />
+  <Def id="Body.person.LeftHand" name="Left hand" />
+  <Def id="Body.person.RightHand" name="Right hand" />
+  <Def id="Body.person.LeftFoot" name="Left foot" />
+  <Def id="Body.person.RightFoot" name="Right foot" />
+  <Def id="Body.fairy.LeftWing" name="Left wing" />
+  <Def id="Body.fairy.RightWing" name="Right wing" />
+  <Def id="Body.quadruped.LeftArm" name="Left foreleg" />
+  <Def id="Body.quadruped.RightArm" name="Right foreleg" />
+  <Def id="Body.quadruped.LeftLeg" name="Left hind leg" />
+  <Def id="Body.quadruped.RightLeg" name="Right hind leg" />
+  <Def id="Body.quadruped.Tail" name="Tail" />
+  <Def id="Body.winged.Core" name="Chest" />
+  <Def id="Body.arthropod.Core" name="Trunk" />
+  <Def id="Body.arthropod.LeftArm" name="Left forelimb" />
+  <Def id="Body.arthropod.RightArm" name="Right forelimb" />
+  <Def id="Body.arthropod.LeftLeg" name="Left legs" />
+  <Def id="Body.arthropod.RightLeg" name="Right legs" />
+  <Def id="Body.arthropod.Brain" name="Brain ganglion" />
+  <Def id="Body.arthropod.LeftEye" name="Left compound eye" />
+  <Def id="Body.arthropod.RightEye" name="Right compound eye" />
+  <Def id="Body.arthropod.LeftSensor" name="Left antenna" />
+  <Def id="Body.arthropod.RightSensor" name="Right antenna" />
+  <Def id="Body.arthropod.Pump" name="Dorsal vessel" />
+  <Def id="Body.arthropod.Filter" name="Excretory duct" />
+  <Def id="Body.arthropod.Shell" name="Exoskeleton" />
+  <Def id="Body.shell.Core" name="Carapace" />
+  <Def id="Body.shell.LeftLeg" name="Left hindlimb" />
+  <Def id="Body.shell.RightLeg" name="Right hindlimb" />
+  <Def id="Body.serpent.LeftArm" name="Left fang" />
+  <Def id="Body.serpent.RightArm" name="Right fang" />
+  <Def id="Body.serpent.LeftLeg" name="Tail base" />
+  <Def id="Body.serpent.RightLeg" name="Tail tip" />
+  <Def id="Body.serpent.Gland" name="Venom gland" />
+  <Def id="Body.fish.LeftArm" name="Left pectoral fin" />
+  <Def id="Body.fish.RightArm" name="Right pectoral fin" />
+  <Def id="Body.fish.LeftLeg" name="Dorsal fin" />
+  <Def id="Body.fish.RightLeg" name="Tail fin" />
+  <Def id="Body.fish.LeftLung" name="Left gill" />
+  <Def id="Body.fish.RightLung" name="Right gill" />
+  <Def id="Body.tentacles.Core" name="Mantle" />
+  <Def id="Body.tentacles.LeftArm" name="Left tentacle" />
+  <Def id="Body.tentacles.RightArm" name="Right tentacle" />
+  <Def id="Body.tentacles.LeftLeg" name="Left arms" />
+  <Def id="Body.tentacles.RightLeg" name="Right arms" />
+  <Def id="Body.tentacles.Filter" name="Renal sac" />
+  <Def id="Body.mollusc.Head" name="Hinge" />
+  <Def id="Body.mollusc.LeftArm" name="Left shell" />
+  <Def id="Body.mollusc.RightArm" name="Right shell" />
+  <Def id="Body.mollusc.RightLeg" name="Foot" />
+  <Def id="Body.mollusc.LeftSensor" name="Left feeler" />
+  <Def id="Body.mollusc.RightSensor" name="Right feeler" />
+  <Def id="Body.mollusc.Filter" name="Filter organ" />
+  <Def id="Body.plant.Head" name="Terminal bud" />
+  <Def id="Body.plant.Core" name="Trunk" />
+  <Def id="Body.plant.LeftArm" name="Left branch" />
+  <Def id="Body.plant.RightArm" name="Right branch" />
+  <Def id="Body.plant.LeftLeg" name="Left root" />
+  <Def id="Body.plant.RightLeg" name="Right root" />
+  <Def id="Body.plant.LeftSensor" name="Left light-sensitive leaf" />
+  <Def id="Body.plant.RightSensor" name="Right light-sensitive leaf" />
+  <Def id="Body.plant.Shell" name="Bark" />
+  <Def id="Body.plant.Gland" name="Pollen sac" />
+  <Def id="Body.fungus.Head" name="Cap" />
+  <Def id="Body.fungus.Core" name="Stalk" />
+  <Def id="Body.fungus.LeftArm" name="Left hyphae" />
+  <Def id="Body.fungus.RightArm" name="Right hyphae" />
+  <Def id="Body.fungus.LeftLeg" name="Front root" />
+  <Def id="Body.fungus.RightLeg" name="Rear root" />
+  <Def id="Body.fungus.LeftSensor" name="Left sensory thread" />
+  <Def id="Body.fungus.RightSensor" name="Right sensory thread" />
+  <Def id="Body.fungus.Shell" name="Fungal veil" />
+  <Def id="Body.fungus.Gland" name="Spore sac" />
+  <Def id="Body.spirit.Head" name="Spirit core" />
+  <Def id="Body.spirit.Core" name="Soul" />
+  <Def id="Body.spirit.LeftSensor" name="Left spirit eye" />
+  <Def id="Body.spirit.RightSensor" name="Right spirit eye" />
+  <Def id="Body.eye.Head" name="Pupil" />
+  <Def id="Body.eye.Core" name="Eyeball" />
+  <Def id="Body.eye.LeftArm" name="Left tentacle" />
+  <Def id="Body.eye.RightArm" name="Right tentacle" />
+  <Def id="Body.eye.LeftLeg" name="Left fin" />
+  <Def id="Body.eye.RightLeg" name="Right fin" />
+  <Def id="Body.eye.LeftEye" name="Lens" />
+  <Def id="Body.eye.RightEye" name="Retina" />
+  <Def id="Body.eye.Gland" name="Tear gland" />
+  <Def id="Body.head.Head" name="Forehead" />
+  <Def id="Body.head.Core" name="Skull base" />
+  <Def id="Body.gel.Head" name="Sensory spot" />
+  <Def id="Body.gel.Core" name="Slime mass" />
+  <Def id="Body.gel.LeftArm" name="Left pseudopod" />
+  <Def id="Body.gel.RightArm" name="Right pseudopod" />
+  <Def id="Body.gel.LeftLeg" name="Left membrane" />
+  <Def id="Body.gel.RightLeg" name="Right membrane" />
+  <Def id="Body.gel.LeftSensor" name="Photoreceptor" />
+  <Def id="Body.gel.RightSensor" name="Vibration receptor" />
+  <Def id="Body.gel.Pump" name="Contractile vacuole" />
+  <Def id="Body.gel.Filter" name="Digestive vacuole" />
+  <Def id="Body.mimic.Head" name="Palate" />
+  <Def id="Body.mimic.Core" name="Mimic shell" />
+  <Def id="Body.mimic.LeftArm" name="Left talon" />
+  <Def id="Body.mimic.RightArm" name="Right talon" />
+  <Def id="Body.mimic.LeftLeg" name="Teeth" />
+  <Def id="Body.mimic.RightLeg" name="Tongue" />
+  <Def id="Body.mimic.Brain" name="Nerve center" />
+  <Def id="Body.mimic.Pump" name="Auxiliary heart" />
+  <Def id="Body.crawler.Head" name="Mouthparts" />
+  <Def id="Body.crawler.Core" name="Abdomen" />
+  <Def id="Body.crawler.LeftArm" name="Left tentacle" />
+  <Def id="Body.crawler.RightArm" name="Right tentacle" />
+  <Def id="Body.crawler.LeftLeg" name="Left proleg" />
+  <Def id="Body.crawler.RightLeg" name="Right proleg" />
+  <Def id="Body.crawler.Stomach" name="Stomach sac" />
+  <Def id="Body.crawler.Gland" name="Secretory gland" />
+  <Def id="Body.centaur.LeftLeg" name="Foreleg" />
+  <Def id="Body.centaur.RightLeg" name="Hind leg" />
+  <Def id="Body.undead.Head" name="Skull" />
+  <Def id="Body.undead.LeftEye" name="Left eye socket" />
+  <Def id="Body.undead.RightEye" name="Right eye socket" />
+  <Def id="Body.golem.Head" name="Forehead sigil" />
+  <Def id="Body.golem.LeftSensor" name="Left sightstone" />
+  <Def id="Body.golem.RightSensor" name="Right sightstone" />
+  <Def id="Body.golem.Shell" name="Outer casing" />
+  <Def id="Body.golem.Gland" name="Mana conduit" />
+  <Def id="Body.dragon.Gland" name="Flame sac" />
+  <Def id="BeastLimb.front1" name="Wing" />
+  <Def id="BeastLimb.front2" name="Scythe" />
+  <Def id="BeastLimb.front3" name="Pincer" />
+  <Def id="BeastLimb.front4" name="Arm" />
+  <Def id="BeastLimb.front5" name="Tentacle" />
+  <Def id="BeastLimb.rear1" name="Leg" />
+  <Def id="BeastLimb.rear2" name="Fin" />
+  <Def id="BeastLimb.rear3" name="Root" />
+  <Def id="BeastLimb.rear5" name="Hoof" />
+  <Def id="Body.mindveil.Head" name="Crown" />
+  <Def id="Body.mindveil.Core" name="Mind core" />
+  <Def id="Body.mindveil.LeftLeg" name="Left float" />
+  <Def id="Body.mindveil.RightLeg" name="Right float" />
+  <Def id="Body.mindveil.LeftEye" name="Left prism eye" />
+  <Def id="Body.mindveil.RightEye" name="Right prism eye" />
+  <Def id="Body.mindveil.LeftSensor" name="Left mind horn" />
+  <Def id="Body.mindveil.RightSensor" name="Right mind horn" />
+  <Def id="Body.mindveil.Gland" name="Resonance sac" />
 </Language>

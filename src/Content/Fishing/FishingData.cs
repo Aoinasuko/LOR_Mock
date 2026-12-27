@@ -32,7 +32,7 @@ internal static partial class Fishing
         XElement root = XmlData.Root("Fishing.xml", "Fishing");
         root.Only("skill", "minTiles", "perLevel", "perDexterity", "minChance", "maxChance");
         skillId = root.Required("skill");
-        if (!ModApi.ActionSkills.Contains(skillId)) throw root.Error($"釣り技能「{skillId}」が見つかりません。");
+        if (!ModApi.ActionSkills.Contains(skillId)) throw root.Error(Loc.T("Runtime.FishingData.Load.01", skillId));
         MinTiles = root.Number("minTiles", 1, 1024);
         perLevel = root.Number("perLevel", 0, 100);
         perDexterity = root.Number("perDexterity", 0, 100);
@@ -45,7 +45,7 @@ internal static partial class Fishing
         orderChance = -1;
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Water" && e.HasElements) throw e.Error("子要素は Water にのみ指定できます。");
+            if (e.Name != "Water" && e.HasElements) throw e.Error(Loc.Text("Runtime.FishingData.Load.02"));
             switch (e.Name.LocalName)
             {
                 case "Rod" or "Bait":
@@ -53,15 +53,15 @@ internal static partial class Fishing
                     string id = e.Required("id");
                     if (!ItemDefinitions.All.TryGetValue(id, out var item) || item.Kind != Kind.Tool ||
                         rods.Contains(id) || baits.Contains(id))
-                        throw e.Error($"釣り道具「{id}」は Tool ではないか、重複しています。");
+                        throw e.Error(Loc.T("Runtime.FishingData.Load.03", id));
                     (e.Name == "Rod" ? rods : baits).Add(id);
                     break;
                 case "Ponds":
                     e.Only("biomes", "chance", "radius");
-                    if (pondBiomes.Count > 0) throw e.Error("Ponds は一つだけ指定できます。");
+                    if (pondBiomes.Count > 0) throw e.Error(Loc.Text("Runtime.FishingData.Load.04"));
                     foreach (var biome in e.Required("biomes").Split(' ', StringSplitOptions.RemoveEmptyEntries))
                         if (!BiomeData.TryParse(biome, out var key) || !pondBiomes.Add(key))
-                            throw e.Error($"池のバイオーム「{biome}」が不明か重複しています。");
+                            throw e.Error(Loc.T("Runtime.FishingData.Load.05", biome));
                     pondChance = e.Number("chance", 0, 100);
                     radius = e.Number("radius", 2, 14);
                     break;
@@ -72,30 +72,30 @@ internal static partial class Fishing
                     foreach (var fish in e.Elements())
                     {
                         fish.Only("name", "weight");
-                        if (fish.Name != "Fish" || fish.HasElements) throw fish.Error("Fish を指定してください。");
+                        if (fish.Name != "Fish" || fish.HasElements) throw fish.Error(Loc.Text("Runtime.FishingData.Load.06"));
                         string name = fish.Required("name");
                         if (!Cooking.IsFish(name) || !weights.TryAdd(name, fish.Number("weight", 0, 10000)))
-                            throw fish.Error($"魚「{name}」が FoodSourceDef にないか、CatchTableDef の一覧に重複しています。");
+                            throw fish.Error(Loc.T("Runtime.FishingData.Load.07", name));
                     }
                     if (!waters.TryAdd(water, new(e.Number("chance", 0, 100), e.Number("defaultWeight", 0, 10000),
                             weights, ModHooks.Bind<Fishing_Behavior>(e))))
-                        throw e.Error($"水域「{water}」が重複しています。");
+                        throw e.Error(Loc.T("Runtime.FishingData.Load.08", water));
                     break;
                 case "Delivery":
                     e.Only("chance", "minCount", "maxCount", "goldPerFish", "goodwill");
-                    if (orderChance >= 0) throw e.Error("Delivery は一つだけ指定できます。");
+                    if (orderChance >= 0) throw e.Error(Loc.Text("Runtime.FishingData.Load.09"));
                     orderChance = e.Number("chance", 0, 100);
                     minCount = e.Number("minCount", 1, 99);
                     maxCount = e.Number("maxCount", minCount, 99);
                     goldPerFish = e.Number("goldPerFish", 1, 10000);
                     OrderGoodwill = e.Number("goodwill", 0, 100);
                     break;
-                default: throw e.Error("未知の釣り設定です。");
+                default: throw e.Error(Loc.Text("Runtime.FishingData.Load.10"));
             }
         }
         if (rods.Count == 0 || baits.Count == 0 || pondBiomes.Count == 0 || orderChance < 0 ||
             waters.Count != Enum.GetValues<FishingWater>().Length)
-            throw root.Error("Rod・Bait・Ponds・Delivery と Sea・River・Pond の Water が必要です。");
+            throw root.Error(Loc.Text("Runtime.FishingData.Load.11"));
     }
 
     // Sector-local coordinates keep ponds independent of exploration order and the live RNG.

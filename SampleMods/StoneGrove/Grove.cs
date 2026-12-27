@@ -44,7 +44,7 @@ public sealed class Annex : Carving_Behavior
 {
     public override void Validate(IReadOnlyList<int> arguments)
     {
-        if (arguments is not [1 or 2]) throw new ArgumentException("GroveAnnex は半径 1 または 2 を指定します。");
+        if (arguments is not [1 or 2]) throw new ArgumentException("GroveAnnex requires a radius of 1 or 2.");
     }
 
     public override void Generate(CarvingContext context, IReadOnlyList<int> arguments, FloorBrush brush)

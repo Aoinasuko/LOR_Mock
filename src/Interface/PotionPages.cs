@@ -2,7 +2,7 @@ namespace Resanagia;
 
 internal sealed partial class Adventure
 {
-    static bool DirectDose(Dose d) => d.When is not (Trigger.滞在 or Trigger.吸入);
+    static bool DirectDose(Dose d) => d.When is not (Trigger.Stay or Trigger.Inhaled);
 
     // A research page uses the original strength, without a particular player's
     // alchemy bonus. Building a preview must not create an item in the world.
@@ -19,7 +19,15 @@ internal sealed partial class Adventure
 
     static IEnumerable<string> PotionOverview(Item vial)
     {
-        if (vial.Formula is not { Spell: false } f) yield break;
+        if (vial.Formula is not { Spell: false } f)
+        {
+            if (Society.Shatters(vial))
+            {
+                yield return ScopeText(StepsText(5), StepsText(0), Society.PuddleTurns(null));
+                yield return Loc.T("ItemPage.Thrown");
+            }
+            yield break;
+        }
         yield return Loc.T("ItemPage.Potion");
         if (Effect_Enhance.Targeted(f))
         {
@@ -27,7 +35,7 @@ internal sealed partial class Adventure
             yield break;
         }
         yield return ArcText("Shape." + f.Form);
-        yield return ScopeText(StepsText(f.Range), StepsText(f.Radius), f.Duration);
+        yield return ScopeText(StepsText(f.Range), StepsText(f.Radius), Society.PuddleTurns(f));
         if (vial.Rarity != Rarity.Unique)
             yield return Loc.T("ItemPage.Thrown");
     }
@@ -51,38 +59,35 @@ internal sealed partial class Adventure
         {
             int bonus = Discipline.Bonus(vial);
             bool targeted = Effect_Enhance.Targeted(f);
-            foreach (var d in f.Effects.Where(DirectDose))
-                yield return (targeted ? "Use" : "Drink", ReactionText(d, bonus, Encounter.Swallow));
-            if (!targeted && vial.Rarity != Rarity.Unique)
+            foreach (var d in f.Effects)
+                yield return (targeted ? "Use" : "Drink", targeted ? ReactionText(d, bonus)
+                    : ReactionText(d with { Method = Delivery.Direct }, bonus, Encounter.Swallow));
+            if (Society.Shatters(vial))
             {
                 // A thrown vial reaches everyone nearby. Only a field that
                 // persists long enough can apply the delayed exposure.
-                foreach (var d in f.Effects.Where(d => d.When != Trigger.滞在))
+                foreach (var d in f.Effects.Where(d => d.When != Trigger.Stay))
                     yield return ("Splash", ReactionText(d, bonus));
                 int delay = SpellShapes.Delay(f);
-                if (f.Duration >= delay && f.Effects.Any(d => d.When == Trigger.滞在))
+                if (Society.PuddleTurns(f) >= delay && f.Effects.Any(d => d.When == Trigger.Stay))
                 {
                     string title = "#" + ArcText("Delay", delay);
-                    foreach (var d in f.Effects.Where(d => d.When == Trigger.滞在))
+                    foreach (var d in f.Effects.Where(d => d.When == Trigger.Stay))
                         yield return (title, ReactionText(d, bonus));
                     yield return (title, ArcText("Reenter"));
                 }
             }
         }
-        else if (!Arrows.Oil(vial.Effect))
+        else if (PotionMixing.FixedIngredient(vial.Effect) != null)
         {
-            int power = vial.EffectivePower;
-            string text = vial.Effect switch
-            {
-                "治癒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Healing", 2 * power, power)),
-                "解毒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Cleanse", power),
-                    power >= 2 ? Loc.T("ItemPage.AntidoteHeal", power / 2, 2 * (power / 2)) : ""),
-                "魔力" => ArcLines(Potency(power, Flora.Label(Essence.ManaHeal)), Loc.T("ItemPage.Mana", power)),
-                "毒液" => Loc.T("ItemPage.Poison", Math.Max(3, power)),
-                _ => Society.Describe(vial)
-            };
-            yield return ("Drink", text);
+            foreach (var dose in PotionMixing.FixedDoses(vial))
+                yield return ("Drink", ReactionText(dose with { Method = Delivery.Direct }, 0, Encounter.Swallow));
         }
+        else yield return ("Drink", vial.Effect == "venom"
+            ? Loc.T("ItemPage.Poison", Math.Max(3, vial.EffectivePower)) : Society.Describe(vial));
+        if (vial.Formula == null && Society.Shatters(vial))
+            foreach (var dose in PotionMixing.FixedDoses(vial))
+                yield return ("Splash", ReactionText(dose));
         if (Arrows.HasRecipe(vial))
         {
             var (attack, power) = Arrows.CoatRecipe(vial, user);

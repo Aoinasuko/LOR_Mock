@@ -14,7 +14,7 @@
   <Text key="Dip.Empty">You have no suitable potions or liquids.</Text>
   <Text key="Dip.NoTarget">Nothing to mix or coat.</Text>
   <Text key="Dip.NoGear">No bag or gear needs oil.</Text>
-  <Text key="Zap.Help">Select a wand and aim.</Text>
+  <Text key="Zap.Help">Aim a touch, projectile or beam wand.</Text>
   <Text key="Zap.Empty">You have no wand to zap.</Text>
   <Text key="UI.UseItems.UseVerb.04">Zap a wand</Text>
   <Text key="UI.UseItems.Include.03">   {0}/{1} charges</Text>

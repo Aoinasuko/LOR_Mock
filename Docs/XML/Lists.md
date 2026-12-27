@@ -62,7 +62,7 @@
 | `ShopDef/Stock/li/ItemID` | [商品と入荷](ShopDesign.md) を参照。`li/ID` は入荷行のID、`ItemID` は商品の原型ID |
 | `RecipeDef/Parts/li` | `ID` と `Count` を指定。代替できる材料は `<Choices><li>flower</li><li>herb</li></Choices>` と `Count` を同じ行に置く |
 
-定義を参照しない分類には、該当する値をそのまま指定する。例として `Stat` の `筋力`、`Sex` の `女性`、`SpellShapeDef/Form` の `光線` がある。
+定義を参照しない分類には、該当する値をそのまま指定する。例として `Stat` の `Strength`、`Sex` の `Female`、`SpellShapeDef/Form` の `Beam` がある。
 
 ## 継承とMOD
 

@@ -27,14 +27,14 @@ internal static class JusticeRules
             if (e.Name != "Law" || e.HasElements || Rules.Any(r => r.Id == id) ||
                 contraband != null && contraband.Any(i => !ItemDefinitions.All.ContainsKey(i)) ||
                 id == "default" && (e.Attribute("polity") != null || e.Attribute("town") != null))
-                throw e.Error($"法令 {id} の定義を確認してください。");
+                throw e.Error(Loc.T("Runtime.JusticeRules.Load.01", id));
             Rules.Add(new(id, e.IfPresent("polity"), e.Optional<SiteKind>("town"), e.IntOr("alert", 36, 1, 10000),
                 e.IntOr("initialDelay", 12, 1, 10000), e.IntOr("distancePerTurn", 1000, 1, 100000),
                 e.IntOr("expedition", 3, 1, 30), e.Attribute("broadcast") == null || e.Flag("broadcast"),
                 e.Attribute("dispatch") == null || e.Flag("dispatch"), ModHooks.Bind<Justice_Behavior>(e),
                 contraband, e.IntOr("penalty", 0, 0, 100)));
         }
-        if (!Rules.Any(r => r.Id == "default")) throw root.Error("Law id=default が必要です。");
+        if (!Rules.Any(r => r.Id == "default")) throw root.Error(Loc.Text("Runtime.JusticeRules.Load.02"));
     }
 
     internal static Law For(Game game, Site site) => Rules.FindLast(r => r.Id != "default" &&

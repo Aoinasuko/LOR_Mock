@@ -130,7 +130,7 @@ internal static partial class MartialArts
             var art = g.Arts.Find(t => t.Id == id);
             if (art == null || art.Year > g.Year || !ReadyGear(a, art)) continue;
             bool guard = art.Form is ArtForm.Guard or ArtForm.Self;
-            if (art.Form == ArtForm.Mist && (a.Wits >= Intellect.人間並み || a.Companion) && distance <= 2) continue;
+            if (art.Form == ArtForm.Mist && (a.Wits >= Intellect.Human || a.Companion) && distance <= 2) continue;
             if (guard ? Guarding(a) || distance > 3 : distance > art.Range) continue;
             var aim = AimAt(g, a, art, foe);
             if (aim.Error != "" || !guard && !aim.Targets.Contains(foe) ||
@@ -146,7 +146,7 @@ internal static partial class MartialArts
         int seed = SharedEffects.Seed(g, art.OnHit, art.Id);
         string element = shared ? SharedEffects.Of(effect).Element : ElementData.Attacks[art.OnHit].Element;
         var op = shared ? effect : Essence.Damage;
-        return new Dose(op, art.Strength, art.Chance, art.Form == ArtForm.Mist ? Delivery.霧 : Delivery.直接)
+        return new Dose(op, art.Strength, art.Chance, art.Form == ArtForm.Mist ? Delivery.Mist : Delivery.Direct)
         {
             Element = element, Seed = seed, Wound = op == Essence.Damage ? WoundDefinitions.ForElement(element, seed) : ""
         };
@@ -186,12 +186,12 @@ internal static partial class MartialArts
                 {
                     CombatVisuals.Flight(g, p, Sim.Line(p.X, p.Y, selected.X, selected.Y), false, Ink.Aqua);
                     Exposure.Apply(g, selected, dose, Encounter.Arrow, source: p, hitSlot: Sim.HitLocation(g, selected));
-                    if (dose.Element == "火炎") Sim.Ignite(g, selected.X, selected.Y, p.Z, p, [dose]);
+                    if (dose.Element == "fire") Sim.Ignite(g, selected.X, selected.Y, p.Z, p, [dose]);
                 }
                 return true;
             case ArtForm.Breath:
                 CombatVisuals.Breath(g, p.Z, aim.Cells);
-                if (art.OnHit.Length > 0 && NaturalDose(g, art) is { Element: "火炎" } breath)
+                if (art.OnHit.Length > 0 && NaturalDose(g, art) is { Element: "fire" } breath)
                     foreach (var (x, y) in aim.Cells) Sim.Ignite(g, x, y, p.Z, p, [breath]);
 
                 break;

@@ -6,7 +6,7 @@
     <Label>潮読み</Label>
     <Points>2</Points>
     <Step>1</Step>
-    <Stat>器用</Stat>
+    <Stat>Dexterity</Stat>
     <Reward>2</Reward>
     <Class>Tidewatch.TideSkill</Class>
   </SkillDef>

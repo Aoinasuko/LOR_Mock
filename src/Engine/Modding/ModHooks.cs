@@ -33,7 +33,7 @@ internal static partial class ModHooks
     static void Register(Type type)
     {
         if (!types.TryAdd(type.FullName!, type))
-            throw new InvalidDataException($"MODクラスの名前が重複しています。{type.FullName}");
+            throw new InvalidDataException(Loc.T("Runtime.ModHooks.Register.01", type.FullName));
     }
 
     public static void Load()
@@ -79,7 +79,7 @@ internal static partial class ModHooks
                 {
                     var name = AssemblyName.GetAssemblyName(file);
                     if (name.Name == typeof(GameMod).Assembly.GetName().Name)
-                        throw new InvalidDataException("ゲーム本体のアセンブリを同梱できません。");
+                        throw new InvalidDataException(Loc.Text("Runtime.ModHooks.Load.01"));
                     var library = context.LoadFromAssemblyPath(file);
                     foreach (var type in library.GetExportedTypes().OrderBy(t => t.FullName, StringComparer.Ordinal))
                     {
@@ -107,7 +107,7 @@ internal static partial class ModHooks
         if (typeof(T) == typeof(TraitBase) && !name.Contains('.') && types.ContainsKey($"Resanagia.{name}"))
             name = $"Resanagia.{name}";
         if (!types.TryGetValue(name, out var type) || !typeof(T).IsAssignableFrom(type))
-            throw e.Error($"クラス {name} は {typeof(T).Name} として使用できません。DLLと許可設定を確認してください。");
+            throw e.Error(Loc.T("Runtime.ModHooks.Bind.01", name, typeof(T).Name));
         try
         {
             var instance = (T)Activator.CreateInstance(type)!;
@@ -117,7 +117,7 @@ internal static partial class ModHooks
             if (type.Assembly == typeof(DefinitionBehavior).Assembly)
             {
                 instance.Id = e.Attribute("id")?.Value ?? source?.Definition.Element("ID")?.Value.Trim()
-                    ?? throw e.Error("処理の識別子が必要です。");
+                    ?? throw e.Error(Loc.Text("Runtime.ModHooks.Bind.02"));
                 instance.Configure(XmlDefinitions.WithSettings(e));
             }
             else if (source != null)
@@ -126,7 +126,7 @@ internal static partial class ModHooks
                 instance.Configure(new XElement(source.Definition));
             }
             else
-                throw e.Error($"{name} の定義を取得できません。");
+                throw e.Error(Loc.T("Runtime.ModHooks.Bind.03", name));
             return instance;
         }
         catch (Exception ex) { throw e.Error($"{name} / {ex.GetBaseException().Message}"); }

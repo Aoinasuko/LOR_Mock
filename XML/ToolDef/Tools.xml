@@ -8,7 +8,7 @@
     <Price>12</Price>
     <Material>oak</Material>
     <Weight>650</Weight>
-    <Effect>海・川・池の岸で釣り餌を付けて魚を釣る。</Effect>
+    <Description>海・川・池の岸で釣り餌を付けて魚を釣る。</Description>
   </ToolDef>
   <ToolDef>
     <ID>fishingBait</ID>
@@ -19,7 +19,7 @@
     <Price>1</Price>
     <Material>raw</Material>
     <Weight>10</Weight>
-    <Effect>釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。</Effect>
+    <Description>釣り竿と一緒に使う。釣果にかかわらず一投で一つ消費する。</Description>
   </ToolDef>
   <ToolDef>
     <ID>lantern</ID>
@@ -29,7 +29,7 @@
     <Price>24</Price>
     <Material>copper</Material>
     <Weight>650</Weight>
-    <Effect>銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。</Effect>
+    <Description>銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Lantern</Use>
@@ -43,7 +43,7 @@
     <Price>9</Price>
     <Material>hemp</Material>
     <Weight>1700</Weight>
-    <Effect>隣の穴や崖に垂らし、最大{power}階下まで降りる。何度でも往復できる。炎で燃えると落下する。</Effect>
+    <Description>隣の穴や崖に垂らし、最大{power}階下まで降りる。何度でも往復できる。炎で燃えると落下する。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Rope</Use>
@@ -57,7 +57,7 @@
     <Price>16</Price>
     <Material>flint</Material>
     <Weight>180</Weight>
-    <Effect>松明を使わず、足元に{power}ターン燃える焚火を起こす。</Effect>
+    <Description>松明を使わず、足元に{power}ターン燃える焚火を起こす。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Tinderbox</Use>
@@ -71,7 +71,7 @@
     <Price>20</Price>
     <Material>iron</Material>
     <Weight>75</Weight>
-    <Effect>地上で、他の訪問済み集落のうち最も近い場所の方角と距離を読む。</Effect>
+    <Description>地上で、他の訪問済み集落のうち最も近い場所の方角と距離を読む。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Compass</Use>
@@ -85,7 +85,7 @@
     <Price>42</Price>
     <Material>quartz</Material>
     <Weight>370</Weight>
-    <Effect>昼に見晴らしのよい高所から遠くを見渡す。周囲{power}区画まで世界地図に写す。</Effect>
+    <Description>昼に見晴らしのよい高所から遠くを見渡す。周囲{power}区画まで世界地図に写す。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Spyglass</Use>
@@ -99,7 +99,7 @@
     <Price>4</Price>
     <Material>cotton</Material>
     <Weight>180</Weight>
-    <Effect>最も深い切り傷を{power}点手当てする。使い切り。</Effect>
+    <Description>最も深い切り傷を{power}点手当てする。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Bandage</Use>
@@ -113,7 +113,7 @@
     <Price>5</Price>
     <Material>ashwood</Material>
     <Weight>240</Weight>
-    <Effect>腕か脚の傷を1か所、{power}点まで手当てする。凍傷と欠損には無効。使い切り。</Effect>
+    <Description>腕か脚の傷を1か所、{power}点まで手当てする。凍傷と欠損には無効。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Splint</Use>
@@ -127,7 +127,7 @@
     <Price>15</Price>
     <Material>sandstone</Material>
     <Weight>250</Weight>
-    <Effect>最も傷んだ装備中の武器の耐久を{power}戻す。</Effect>
+    <Description>最も傷んだ装備中の武器の耐久を{power}戻す。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Whetstone</Use>
@@ -141,7 +141,7 @@
     <Price>14</Price>
     <Material>cotton</Material>
     <Weight>190</Weight>
-    <Effect>最も傷んだ装備中の布・革製防具の耐久を{power}戻す。</Effect>
+    <Description>最も傷んだ装備中の布・革製防具の耐久を{power}戻す。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>SewingKit</Use>
@@ -155,7 +155,7 @@
     <Price>5</Price>
     <Material>leather</Material>
     <Weight>970</Weight>
-    <Effect>水を浴びて体の火を消す。使い切り。</Effect>
+    <Description>水を浴びて体の火を消す。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Waterskin</Use>
@@ -169,7 +169,7 @@
     <Price>28</Price>
     <Material>leather</Material>
     <Weight>1650</Weight>
-    <Effect>直に携帯すると地面での睡眠もベッドと同じ回復力になる。使用すると{power}時間眠る。</Effect>
+    <Description>直に携帯すると地面での睡眠もベッドと同じ回復力になる。使用すると{power}時間眠る。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Bedroll</Use>
@@ -183,7 +183,7 @@
     <Price>10</Price>
     <Material>copper</Material>
     <Weight>150</Weight>
-    <Effect>周囲{power}マスの眠っている生物を敵も味方も起こす。</Effect>
+    <Description>周囲{power}マスの眠っている生物を敵も味方も起こす。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>Handbell</Use>
@@ -197,7 +197,7 @@
     <Price>9</Price>
     <Material>leather</Material>
     <Weight>460</Weight>
-    <Effect>水中で息を{power}点回復する。使い切り。</Effect>
+    <Description>水中で息を{power}点回復する。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>AirBladder</Use>
@@ -211,7 +211,7 @@
     <Price>7</Price>
     <Material>salt</Material>
     <Weight>60</Weight>
-    <Effect>眠気とめまいを{power}ずつ和らげる。使い切り。</Effect>
+    <Description>眠気とめまいを{power}ずつ和らげる。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>SmellingSalts</Use>
@@ -225,7 +225,7 @@
     <Price>8</Price>
     <Material>wax</Material>
     <Weight>220</Weight>
-    <Effect>ランタンに給油する。鞄や装備に塗ると水と冷気から守る。使い切り。</Effect>
+    <Description>ランタンに給油する。鞄や装備に塗ると水と冷気から守る。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>LampOil</Use>
@@ -239,7 +239,7 @@
     <Price>4</Price>
     <Material>hinoki</Material>
     <Weight>95</Weight>
-    <Effect>飲み込んだ毒を{power}点軽減する。使い切り。</Effect>
+    <Description>飲み込んだ毒を{power}点軽減する。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>CharcoalTablets</Use>
@@ -253,7 +253,7 @@
     <Price>18</Price>
     <Material>quartz</Material>
     <Weight>160</Weight>
-    <Effect>罠と隠し扉の探知判定に{power}を加えて1回調べる。</Effect>
+    <Description>罠と隠し扉の探知判定に{power}を加えて1回調べる。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>HandLens</Use>
@@ -267,7 +267,7 @@
     <Price>5</Price>
     <Material>limestone</Material>
     <Weight>90</Weight>
-    <Effect>地上の現在地を旅の目的地として記録する。既存の目的地を上書きする。</Effect>
+    <Description>地上の現在地を旅の目的地として記録する。既存の目的地を上書きする。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>TrailChalk</Use>
@@ -281,7 +281,7 @@
     <Price>5</Price>
     <Material>iron</Material>
     <Weight>125</Weight>
-    <Effect>濡れを{power}ターン短縮する。使い切り。</Effect>
+    <Description>濡れを{power}ターン短縮する。使い切り。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>HandWarmer</Use>
@@ -295,7 +295,7 @@
     <Price>12</Price>
     <Material>hemp</Material>
     <Weight>340</Weight>
-    <Effect>釣りができる水辺で釣り餌を{power}つすくう。</Effect>
+    <Description>釣りができる水辺で釣り餌を{power}つすくう。</Description>
     <Class>Resanagia.Item_Expedition</Class>
     <ModSettings>
       <Use>BaitNet</Use>
@@ -309,7 +309,7 @@
     <Price>10</Price>
     <Material>iron</Material>
     <Weight>1200</Weight>
-    <Effect>[D] 隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。</Effect>
+    <Description>[D] 隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。</Description>
     <UseRule>
       <Uses>
         <li>Fell</li>
@@ -326,7 +326,7 @@
     <Price>18</Price>
     <Material>steel</Material>
     <Weight>350</Weight>
-    <Effect>[A] で隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。</Effect>
+    <Description>[A] で隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。</Description>
   </ToolDef>
   <ToolDef>
     <ID>shovel</ID>
@@ -336,7 +336,7 @@
     <Price>8</Price>
     <Material>iron</Material>
     <Weight>1000</Weight>
-    <Effect>[D] 足元に竪穴を掘る。降りるにはロープを使うか、階段を造る。</Effect>
+    <Description>[D] 足元に竪穴を掘る。降りるにはロープを使うか、階段を造る。</Description>
     <UseRule>
       <Uses>
         <li>Dig</li>
@@ -353,7 +353,7 @@
     <Price>8</Price>
     <Material>iron</Material>
     <Weight>950</Weight>
-    <Effect>足元の草地や大地を耕す。畑には他の植物が侵入しない。</Effect>
+    <Description>足元の草地や大地を耕す。畑には他の植物が侵入しない。</Description>
     <Class>Resanagia.Item_Hoe</Class>
   </ToolDef>
   <ToolDef>
@@ -364,7 +364,7 @@
     <Price>13</Price>
     <Material>steel</Material>
     <Weight>1550</Weight>
-    <Effect>[D] 隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。鉱石は金床で地金にする。</Effect>
+    <Description>[D] 隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。鉱石は金床で地金にする。</Description>
     <UseRule>
       <Uses>
         <li>Mine</li>
@@ -381,7 +381,7 @@
     <Price>48</Price>
     <Material>oak</Material>
     <Weight>1200</Weight>
-    <Effect>[I] または [A] から選び、失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Effect>
+    <Description>[I] または [A] から選び、失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
   </ToolDef>
   <ToolDef>
     <ID>prosthetic-leg</ID>
@@ -391,7 +391,7 @@
     <Price>56</Price>
     <Material>oak</Material>
     <Weight>2100</Weight>
-    <Effect>[I] または [A] から選び、失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Effect>
+    <Description>[I] または [A] から選び、失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
   </ToolDef>
   <ToolDef>
     <ID>alchemyUrn</ID>
@@ -400,7 +400,7 @@
     <Weight>1320</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>greatFeather</ID>
@@ -409,7 +409,7 @@
     <Weight>18</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>artificialEye</ID>
@@ -418,7 +418,7 @@
     <Weight>32</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>flute</ID>
@@ -427,7 +427,7 @@
     <Weight>140</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>warHorn</ID>
@@ -436,7 +436,7 @@
     <Weight>410</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>foldingFan</ID>
@@ -445,7 +445,7 @@
     <Weight>110</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>astrolabe</ID>
@@ -454,7 +454,7 @@
     <Weight>390</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>pendulum</ID>
@@ -463,7 +463,7 @@
     <Weight>180</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>hourglass</ID>
@@ -472,7 +472,7 @@
     <Weight>340</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>rainChime</ID>
@@ -481,7 +481,7 @@
     <Weight>45</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>seedPurse</ID>
@@ -490,7 +490,7 @@
     <Weight>65</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>chalice</ID>
@@ -499,7 +499,7 @@
     <Weight>200</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>conch</ID>
@@ -508,7 +508,7 @@
     <Weight>180</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>linenVeil</ID>
@@ -517,7 +517,7 @@
     <Weight>90</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>fang</ID>
@@ -526,7 +526,7 @@
     <Weight>40</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>bronzeMirror</ID>
@@ -535,7 +535,7 @@
     <Weight>300</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>needle</ID>
@@ -544,7 +544,7 @@
     <Weight>4</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>wardKey</ID>
@@ -553,7 +553,7 @@
     <Weight>85</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>pillow</ID>
@@ -562,7 +562,7 @@
     <Weight>310</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>carvedDie</ID>
@@ -571,7 +571,7 @@
     <Weight>28</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>drum</ID>
@@ -580,7 +580,7 @@
     <Weight>880</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>stamp</ID>
@@ -589,7 +589,7 @@
     <Weight>130</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>quill</ID>
@@ -598,7 +598,7 @@
     <Weight>12</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>wolfVisor</ID>
@@ -607,7 +607,7 @@
     <Weight>240</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>manaCell</ID>
@@ -616,7 +616,7 @@
     <Weight>520</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>worryStone</ID>
@@ -625,7 +625,7 @@
     <Weight>260</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>windChimes</ID>
@@ -634,12 +634,12 @@
     <Weight>120</Weight>
     <Power>1</Power>
     <Price>20</Price>
-    <Effect>古代の器</Effect>
+    <Description>古代の器</Description>
   </ToolDef>
   <ToolDef>
     <ID>crownSeat</ID>
     <Label>虹傘茸の腰掛け</Label>
-    <Effect>柔らかな茸に腰を下ろし、疲れを癒やす。</Effect>
+    <Description>柔らかな茸に腰を下ろし、疲れを癒やす。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>hinoki</Material>
     <Power>30</Power>
@@ -656,7 +656,7 @@
   <ToolDef>
     <ID>crownHerb</ID>
     <Label>露摘みの吊り鉢</Label>
-    <Effect>葉先の露が毒を和らげる。</Effect>
+    <Description>葉先の露が毒を和らげる。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>hinoki</Material>
     <Power>10</Power>
@@ -673,7 +673,7 @@
   <ToolDef>
     <ID>crownBed</ID>
     <Label>花織りの吊り寝台</Label>
-    <Effect>花びらに包まれて眠ると、傷の治りが早い。</Effect>
+    <Description>花びらに包まれて眠ると、傷の治りが早い。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>cotton</Material>
     <Power>1</Power>
@@ -690,7 +690,7 @@
   <ToolDef>
     <ID>crownLamp</ID>
     <Label>宙を漂う蛍灯</Label>
-    <Effect>淡い光で周囲を照らす。</Effect>
+    <Description>淡い光で周囲を照らす。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>quartz</Material>
     <Power>1</Power>
@@ -707,7 +707,7 @@
   <ToolDef>
     <ID>crownScope</ID>
     <Label>星見の筒</Label>
-    <Effect>遠くの地形を地図に写す。高い階ほど遠くが見える。</Effect>
+    <Description>遠くの地形を地図に写す。高い階ほど遠くが見える。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>copper</Material>
     <Power>4</Power>
@@ -724,7 +724,7 @@
   <ToolDef>
     <ID>crownNectar</ID>
     <Label>花蜜の醸造樽</Label>
-    <Effect>木の実か野菜を入れ、魔力を補う花蜜酒を醸す。</Effect>
+    <Description>木の実か野菜を入れ、魔力を補う花蜜酒を醸す。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>oak</Material>
     <Power>8</Power>
@@ -741,7 +741,7 @@
   <ToolDef>
     <ID>crownDummy</ID>
     <Label>枝組みの稽古人形</Label>
-    <Effect>手にした武器か、素手の扱いを鍛える。</Effect>
+    <Description>手にした武器か、素手の扱いを鍛える。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>oak</Material>
     <Power>1</Power>
@@ -758,7 +758,7 @@
   <ToolDef>
     <ID>crownChime</ID>
     <Label>鈴蘭の風鈴</Label>
-    <Effect>澄んだ音色が守りをもたらす。</Effect>
+    <Description>澄んだ音色が守りをもたらす。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>quartz</Material>
     <Power>12</Power>
@@ -775,7 +775,7 @@
   <ToolDef>
     <ID>crownAging</ID>
     <Label>風干しの熟成棚</Label>
-    <Effect>肉や魚を干し、旨味を引き出す。</Effect>
+    <Description>肉や魚を干し、旨味を引き出す。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>hinoki</Material>
     <Power>14</Power>
@@ -792,7 +792,7 @@
   <ToolDef>
     <ID>crownHearth</ID>
     <Label>切り株の暖炉</Label>
-    <Effect>辺りを暖め、料理の火にもなる。</Effect>
+    <Description>辺りを暖め、料理の火にもなる。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>granite</Material>
     <Power>1</Power>
@@ -809,7 +809,7 @@
   <ToolDef>
     <ID>crownGrill</ID>
     <Label>木の葉の焼き台</Label>
-    <Effect>炭火で食材を焼ける。</Effect>
+    <Description>炭火で食材を焼ける。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>copper</Material>
     <Power>1</Power>
@@ -826,7 +826,7 @@
   <ToolDef>
     <ID>crownRation</ID>
     <Label>木の実の糧食機</Label>
-    <Effect>パン、木の実、野菜、卵を旅糧に加工する。</Effect>
+    <Description>パン、木の実、野菜、卵を旅糧に加工する。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>hinoki</Material>
     <Power>10</Power>
@@ -843,7 +843,7 @@
   <ToolDef>
     <ID>crownWell</ID>
     <Label>樹上のつるべ井戸</Label>
-    <Effect>水で火を消す。</Effect>
+    <Description>水で火を消す。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>granite</Material>
     <Power>15</Power>
@@ -860,7 +860,7 @@
   <ToolDef>
     <ID>crownKiln</ID>
     <Label>根土の炭焼き窯</Label>
-    <Effect>木材を焚火用の木炭に焼き上げる。</Effect>
+    <Description>木材を焚火用の木炭に焼き上げる。</Description>
     <Class>Resanagia.Item_TreeFurniture</Class>
     <Material>granite</Material>
     <Power>1</Power>
@@ -877,7 +877,7 @@
   <ToolDef>
     <ID>crownCoal</ID>
     <Label>窯焼きの木炭</Label>
-    <Effect>焚火を起こす。</Effect>
+    <Description>焚火を起こす。</Description>
     <Class>Resanagia.Item_TreeCoal</Class>
     <Material>hinoki</Material>
     <Power>120</Power>

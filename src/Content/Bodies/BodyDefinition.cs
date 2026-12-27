@@ -29,23 +29,23 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
         var parts = new Dictionary<BodySlot, XElement>();
         foreach (var part in body.Elements())
         {
-            if (part.Name != "Part" || part.HasElements) throw part.Error("Part を指定してください。");
+            if (part.Name != "Part" || part.HasElements) throw part.Error(Loc.Text("Runtime.BodyDefinition.Read.01"));
             part.Only("slot", "name", "percent", "inside", "chance");
             var slot = part.Choice<BodySlot>("slot");
             if (!parts.TryAdd(slot, part))
-                throw part.Error($"部位 {slot} が重複しています。");
+                throw part.Error(Loc.T("Runtime.BodyDefinition.Read.02", slot));
         }
         bool optional = body.Flag("optionalWings");
         bool wings = parts.ContainsKey(BodySlot.LeftWing);
         if (wings != parts.ContainsKey(BodySlot.RightWing) || optional && !wings)
-            throw body.Error("翼は左右一組で指定してください。");
+            throw body.Error(Loc.Text("Runtime.BodyDefinition.Read.03"));
         BodySlot[] anchors = [BodySlot.Head, BodySlot.Core, BodySlot.LeftArm, BodySlot.RightArm, BodySlot.LeftLeg, BodySlot.RightLeg];
         if (!parts.ContainsKey(BodySlot.LeftArm) && wings && !optional)
         {
             anchors[2] = BodySlot.LeftWing;
             anchors[3] = BodySlot.RightWing;
         }
-        if (!anchors.All(parts.ContainsKey)) throw body.Error("頭・胴・前肢または翼・後肢の定義が必要です。");
+        if (!anchors.All(parts.ContainsKey)) throw body.Error(Loc.Text("Runtime.BodyDefinition.Read.04"));
         var slots = anchors.Concat(parts.Keys.Except(anchors).OrderBy(slot => slot is BodySlot.LeftWing or BodySlot.RightWing)).ToArray();
         // Resolve after sorting so forward references use the same indices as Body.Build.
         var parents = new int[slots.Length];
@@ -56,15 +56,15 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
             var part = parts[slots[i]];
             if (part.Attribute("inside") == null)
             {
-                if (part.Attribute("chance") != null) throw part.Error("chance は inside と一緒に指定してください。");
+                if (part.Attribute("chance") != null) throw part.Error(Loc.Text("Runtime.BodyDefinition.Read.05"));
                 continue;
             }
-            if (i < anchors.Length) throw part.Error($"基本部位 {slots[i]} は外層に置いてください。");
+            if (i < anchors.Length) throw part.Error(Loc.T("Runtime.BodyDefinition.Read.06", slots[i]));
             var outer = part.Choice<BodySlot>("inside");
-            if (!parts.TryGetValue(outer, out var surface)) throw part.Error($"外側の部位 {outer} がありません。");
-            if (surface.Attribute("inside") != null) throw part.Error("inside は外層の部位だけを指定できます。");
+            if (!parts.TryGetValue(outer, out var surface)) throw part.Error(Loc.T("Runtime.BodyDefinition.Read.07", outer));
+            if (surface.Attribute("inside") != null) throw part.Error(Loc.Text("Runtime.BodyDefinition.Read.08"));
             if (optional && outer is BodySlot.LeftWing or BodySlot.RightWing)
-                throw part.Error("飛行種だけが持つ翼は inside に指定できません。");
+                throw part.Error(Loc.Text("Runtime.BodyDefinition.Read.09"));
             parents[i] = Array.IndexOf(slots, outer);
             chances[i] = part.Number("chance", 1, 100);
         }

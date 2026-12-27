@@ -35,7 +35,7 @@ public static partial class Society
             var a = Person(g, town, spot.x, spot.y, Role.Resident, Facility.Tavern, z);
             a.Informant = true;
             a.Color = 0xffc862;
-            a.Background = "旅人から各地の噂や暮らしの知恵を買い集めている。";
+            a.Background = Loc.Text("Runtime.Informants.SeatInformant.01");
         }
         finally { g.State = state; }
     }
@@ -72,7 +72,7 @@ public static partial class Society
         {
             var note = TeachTip(g);
             if (note == null) return Fail(g, Loc.T("Log.Informants.BuyInformation.01"));
-            PlantKnowledge.Record(p, note with { Text = note.Text + $"\n\n情報屋   {a.DisplayName(g)}    {g.Site(a.SiteId)?.Name}" });
+            PlantKnowledge.Record(p, note with { Text = note.Text + Loc.T("Runtime.Informants.BuyInformation.01", a.DisplayName(g), g.Site(a.SiteId)?.Name) });
             g.Log(Loc.T("Log.Informants.BuyInformation.02", note.Title));
         }
         else
@@ -83,7 +83,7 @@ public static partial class Society
             var rumor = g.Pick(pool);
             rumor.Level = cheap ? 1 : rumor.Level == 2 || g.Roll(100) >= 100 - SocialServices.Certainty ? 3 : 2;
             if (!rumor.Sources.Contains(a.Id)) rumor.Sources.Add(a.Id);
-            string quality = rumor.Level switch { 1 => "曖昧", 2 => "明確", _ => "確実" };
+            string quality = rumor.Level switch { 1 => Loc.Text("Runtime.Informants.BuyInformation.02"), 2 => Loc.Text("Runtime.Informants.BuyInformation.03"), _ => Loc.Text("Runtime.Informants.BuyInformation.04") };
             g.Log(Loc.T("Log.Informants.BuyInformation.04", quality, rumor.DisplayName(g)));
             g.Log(RumorText(g, rumor));
         }
@@ -111,7 +111,7 @@ public static partial class Society
             var r = g.Pick(food);
             p.KnownRecipes.Add(r.Id);
             var d = Cooking.Definition(r);
-            return new(r.Id, "料理    " + d.Name, $"{r.Year}年  {r.Place}の料理\n{Cooking.Ingredients(d)}\n\n[Shift+C] 食材と料理で作れる。");
+            return new(r.Id, Loc.Text("Runtime.Informants.TeachTip.01") + d.Name, Loc.T("Runtime.Informants.TeachTip.02", r.Year, r.Place, Cooking.Ingredients(d)));
         });
         foreach (var kind in new[] { Kind.Potion, Kind.Book })
         {
@@ -121,10 +121,10 @@ public static partial class Society
             {
                 var plan = g.Pick(plans);
                 p.Blueprints.Add(plan.Lesson);
-                string name = plan.Binding ? "製本    " + plan.Spell : "製薬    " + plan.Name;
+                string name = plan.Binding ? Loc.Text("Runtime.Informants.TeachTip.03") + Loc.Label(plan.Spell) : Loc.Text("Runtime.Informants.TeachTip.04") + plan.Name;
                 string costs = string.Join(" ＋ ", plan.Costs.Select(c => $"{c.Part.Name} × {c.Amount}"));
-                return new(plan.Lesson, name, $"作業台    {plan.Bench.Name}\n{plan.Name}\n{costs}\n\n" +
-                    (plan.Binding ? "同じ術の巻物の書き方も覚えた。\n" : "") + "[Shift+C] で製法を確認できる。");
+                return new(plan.Lesson, name, Loc.T("Runtime.Informants.TeachTip.05", plan.Bench.Name, plan.Name, costs) +
+                    (plan.Binding ? Loc.Text("Runtime.Informants.TeachTip.06") : "") + Loc.Text("Runtime.Informants.TeachTip.07"));
             });
         }
         return lessons.Count == 0 ? null : g.Pick(lessons)();

@@ -8,7 +8,7 @@ internal static class Spellcraft
         if (effect == Recall.Spell) return Loc.T("Recall.Description");
         if (!ElementData.Attacks.TryGetValue(effect, out var skill)) return "";
         string text = onHit ? Loc.T("ItemPage.Impact", Loc.Label(skill.Element))
-            : Loc.T("Text.Spellcraft.Details.01", skill.Element);
+            : Loc.T("Text.Spellcraft.Details.01", Loc.Label(skill.Element));
         if (skill.Touch.Length > 0) text += Loc.T("Text.Spellcraft.Details.02") + string.Join("・", skill.Touch.Select(RuleDescription));
         if (skill.Cloud != "") text += Loc.T("Text.Spellcraft.Details.03", skill.Cloud, skill.Radius);
         if (skill.Inhale.Length > 0) text += Loc.T("Text.Spellcraft.Details.04") + string.Join("・", skill.Inhale.Select(RuleDescription));
@@ -39,6 +39,7 @@ internal static class Spellcraft
             EffectOp.Mutate => Loc.T("Text.Spellcraft.Describe.18"),
             EffectOp.Cut => Loc.T("Text.Spellcraft.Describe.19"),
             EffectOp.Drain => Loc.T("Text.Spellcraft.Describe.20", rule.Amount),
+            EffectOp.Shared when rule.Effect is { } effect => Flora.Label(effect),
             _ => rule.Op.ToString()
         };
         if (rule.Threshold > 0) result += Loc.T("Text.Spellcraft.Describe.21", rule.Threshold);
@@ -58,9 +59,15 @@ internal static class Spellcraft
         formula ??= FixedFormulas.Template(skill);
         if (kind == Kind.Scroll && formula != null && !formula.Id.StartsWith("fixed-", StringComparison.Ordinal) &&
             !SharedEffects.Allows(formula, EffectSource.Scroll))
-            throw new InvalidOperationException($"「{skill}」の効能は巻物に写せません。");
+            throw new InvalidOperationException(Loc.T("Runtime.Spellcraft.Inscribe.01", skill));
         var defs = ItemDefinitions.All.Values.Where(d => d.Kind == kind).ToList();
-        var def = defs.Find(d => d.Effect == skill) ?? defs.First(d => d.Effect == "火矢");
+        var def = defs.Find(d => d.Effect == skill);
+        if (kind == Kind.Scroll)
+        {
+            if (formula is { Spell: true }) formula = Scrolls.Bind(formula);
+            else if (def == null) throw new InvalidOperationException(Loc.T("Runtime.Spellcraft.Inscribe.02", skill));
+        }
+        def ??= defs.First(d => d.Effect == (kind == Kind.Scroll ? "heal" : "fireArrow"));
         var i = def.Create(id, def.Materials[0]);
         i.Effect = skill;
         i.Formula = formula;
@@ -68,9 +75,10 @@ internal static class Spellcraft
         i.Price = EffectPrices.Base(kind, skill, formula, rank, def.Price) + (rank - 1) * 3;
         i.Rarity = Discipline.ScriptRarity(kind, formula);
         i.Year = year;
-        i.Name = $"{skill}の{(kind == Kind.Book ? "魔法書" : "巻物")}";
-        i.Recipe = formula == null ? $"{skill}の術式を写したもの" : $"{formula.Year}年に生まれた「{skill}」の写し";
-        i.Appearance = "藍色の封蝋";
+        string label = Loc.Label(skill);
+        i.Name = def.Effect == skill ? def.Name : Loc.T("Magic.Written", label, ItemPrefixes.KindName(kind));
+        i.Recipe = formula is not { Year: > 0 } ? Loc.T("Runtime.Spellcraft.Inscribe.03", label) : Loc.T("Runtime.Spellcraft.Inscribe.04", formula.Year, label);
+        i.Appearance = Loc.Text("Runtime.Spellcraft.Inscribe.05");
         return i;
     }
 
@@ -102,24 +110,24 @@ internal static class Spellcraft
             mage.Bag.Add(Make(g, rare, Kind.Book, rng.Next(2, 6)));
     }
 
-    public static bool Cast(Game g, Actor? target, string skill, Item? scroll = null)
+    public static bool Cast(Game g, Actor? target, string skill)
     {
         var p = g.Player;
         bool Fail(string message) { g.Log(message); return false; }
         if (Discipline.Spell(g, skill) is { } formula)
-            return Arcana.Cast(g, p, target, formula, scroll);
+            return Arcana.Cast(g, p, target, formula);
         if (!p.Alive || p.Unconscious || !Attack(skill)) return false;
-        if (scroll == null && !p.Skills.Contains(skill)) return Fail(Loc.T("Log.Spellcraft.Cast.01"));
-        if (scroll == null && !SpellStock.Check(g, p, skill)) return false;
-        if (scroll == null && !Mana.CanPay(g, p, Talents.Cost(p, skill))) return Fail(Loc.T("Log.Spellcraft.Cast.02"));
+        if (!p.Skills.Contains(skill)) return Fail(Loc.T("Log.Spellcraft.Cast.01"));
+        if (!SpellStock.Check(g, p, skill)) return false;
+        if (!Mana.CanPay(g, p, Talents.Cost(p, skill))) return Fail(Loc.T("Log.Spellcraft.Cast.02"));
         if (target == null || target == p || !target.Alive || target.Distance(p) > 8 || !Sim.CanSee(g, target))
             return Fail(Loc.T("Log.Spellcraft.Cast.03"));
         if (ElementData.Attacks[skill].Gaze && !Sim.GazeHits(g, p, target)) return Fail(Loc.T("Aim.NoEyes"));
-        int power = scroll == null ? p.SpellRanks.GetValueOrDefault(skill, 1) : scroll.Power;
-        int loss = scroll == null ? Mana.Reserve(g, p, skill, Talents.Cost(p, skill)) : 0;
+        int power = p.SpellRanks.GetValueOrDefault(skill, 1);
+        int loss = Mana.Reserve(g, p, skill, Talents.Cost(p, skill));
         CombatVisuals.Spell(g, p, target, skill);
         Sim.Provoke(g, target);
-        int hit = SpellAmplification.Strength(p, skill, Talents.Power(p, skill, power), scroll != null);
+        int hit = SpellAmplification.Strength(p, skill, Talents.Power(p, skill, power), false);
         if (Talents.AimSpell(g, p, skill))
             Sim.ElementHit(g, p, target, 1, Math.Max(1, hit), skill, skill, true);
         return Mana.Complete(g, loss);

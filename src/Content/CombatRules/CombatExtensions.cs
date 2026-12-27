@@ -10,7 +10,7 @@ internal static class CombatExtensions
         foreach (var design in StructureCatalog.Forms)
             foreach (string guard in design.Guards)
                 if (!CreatureDefinitions.Monsters.Concat(CreatureDefinitions.Bandits).Any(m => m.Name == guard && !m.Boss && !m.Named && !SpawnRules.Managed.Contains(m)))
-                    throw new InvalidDataException($"横穴「{design.Id}」の住人「{guard}」に通常の敵を指定してください。");
+                    throw new InvalidDataException(Loc.T("Runtime.CombatExtensions.Load.01", design.Id, guard));
         Strongholds.Load(XmlData.Root("Strongholds.xml", "Strongholds"));
         NpcActions.Load(XmlData.Root("NpcActions.xml", "NpcActions"));
         CombatRules.Load(XmlData.Root("CombatRules.xml", "CombatRules"));
@@ -70,7 +70,7 @@ internal static class CombatRules
             if (e.Name != "Rule" || e.HasElements || !seen.Add(e.Required("id")) ||
                 trait != null && !ModApi.Traits.Contains(trait) ||
                 item != null && !ItemDefinitions.All.ContainsKey(item) || element != null && !ElementData.Names.Contains(element))
-                throw e.Error("戦闘補正の重複・参照先を確認してください。");
+                throw e.Error(Loc.Text("Runtime.CombatExtensions.Load.02"));
             int min = e.IntOr("min", -100000, -100000, 100000);
             rules.Add(new(stat, (string?)e.Attribute("species"), trait, item, element,
                 e.Attribute("ranged") == null ? null : e.Flag("ranged"), e.IntOr("chance", 100, 0, 100),

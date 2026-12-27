@@ -59,19 +59,9 @@
     <Label>魔法の矢の魔法書</Label>
     <Effect>MagicArrow</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMagicArrowScroll</ID>
-    <Label>魔法の矢の巻物</Label>
-    <Effect>MagicArrow</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellFireArrowBook</ID>
     <Label>火炎の矢の魔法書</Label>
-    <Effect>FireArrow</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellFireArrowScroll</ID>
-    <Label>火炎の矢の巻物</Label>
     <Effect>FireArrow</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -79,19 +69,9 @@
     <Label>冷気の矢の魔法書</Label>
     <Effect>IceArrow</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellIceArrowScroll</ID>
-    <Label>冷気の矢の巻物</Label>
-    <Effect>IceArrow</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellLightningArrowBook</ID>
     <Label>電撃の矢の魔法書</Label>
-    <Effect>LightningArrow</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellLightningArrowScroll</ID>
-    <Label>電撃の矢の巻物</Label>
     <Effect>LightningArrow</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -99,19 +79,9 @@
     <Label>毒の矢の魔法書</Label>
     <Effect>PoisonArrow</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellPoisonArrowScroll</ID>
-    <Label>毒の矢の巻物</Label>
-    <Effect>PoisonArrow</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellMindArrowBook</ID>
     <Label>精神の矢の魔法書</Label>
-    <Effect>MindArrow</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMindArrowScroll</ID>
-    <Label>精神の矢の巻物</Label>
     <Effect>MindArrow</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -119,19 +89,9 @@
     <Label>混沌の矢の魔法書</Label>
     <Effect>ChaosArrow</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellChaosArrowScroll</ID>
-    <Label>混沌の矢の巻物</Label>
-    <Effect>ChaosArrow</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellHolyArrowBook</ID>
     <Label>神聖の矢の魔法書</Label>
-    <Effect>HolyArrow</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHolyArrowScroll</ID>
-    <Label>神聖の矢の巻物</Label>
     <Effect>HolyArrow</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -139,19 +99,9 @@
     <Label>魔法の光線の魔法書</Label>
     <Effect>MagicBolt</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMagicBoltScroll</ID>
-    <Label>魔法の光線の巻物</Label>
-    <Effect>MagicBolt</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellFireBoltBook</ID>
     <Label>火炎の光線の魔法書</Label>
-    <Effect>FireBolt</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellFireBoltScroll</ID>
-    <Label>火炎の光線の巻物</Label>
     <Effect>FireBolt</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -159,19 +109,9 @@
     <Label>冷気の光線の魔法書</Label>
     <Effect>IceBolt</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellIceBoltScroll</ID>
-    <Label>冷気の光線の巻物</Label>
-    <Effect>IceBolt</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellLightningBoltBook</ID>
     <Label>電撃の光線の魔法書</Label>
-    <Effect>LightningBolt</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellLightningBoltScroll</ID>
-    <Label>電撃の光線の巻物</Label>
     <Effect>LightningBolt</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -179,19 +119,9 @@
     <Label>毒の光線の魔法書</Label>
     <Effect>PoisonBolt</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellPoisonBoltScroll</ID>
-    <Label>毒の光線の巻物</Label>
-    <Effect>PoisonBolt</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellMindBoltBook</ID>
     <Label>精神の光線の魔法書</Label>
-    <Effect>MindBolt</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMindBoltScroll</ID>
-    <Label>精神の光線の巻物</Label>
     <Effect>MindBolt</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -199,19 +129,9 @@
     <Label>混沌の光線の魔法書</Label>
     <Effect>ChaosBolt</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellChaosBoltScroll</ID>
-    <Label>混沌の光線の巻物</Label>
-    <Effect>ChaosBolt</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellHolyBoltBook</ID>
     <Label>神聖の光線の魔法書</Label>
-    <Effect>HolyBolt</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHolyBoltScroll</ID>
-    <Label>神聖の光線の巻物</Label>
     <Effect>HolyBolt</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -219,19 +139,9 @@
     <Label>魔法の球の魔法書</Label>
     <Effect>MagicBall</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMagicBallScroll</ID>
-    <Label>魔法の球の巻物</Label>
-    <Effect>MagicBall</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellFireBallBook</ID>
     <Label>火炎の球の魔法書</Label>
-    <Effect>FireBall</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellFireBallScroll</ID>
-    <Label>火炎の球の巻物</Label>
     <Effect>FireBall</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -239,19 +149,9 @@
     <Label>冷気の球の魔法書</Label>
     <Effect>IceBall</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellIceBallScroll</ID>
-    <Label>冷気の球の巻物</Label>
-    <Effect>IceBall</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellLightningBallBook</ID>
     <Label>電撃の球の魔法書</Label>
-    <Effect>LightningBall</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellLightningBallScroll</ID>
-    <Label>電撃の球の巻物</Label>
     <Effect>LightningBall</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -259,19 +159,9 @@
     <Label>毒の球の魔法書</Label>
     <Effect>PoisonBall</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellPoisonBallScroll</ID>
-    <Label>毒の球の巻物</Label>
-    <Effect>PoisonBall</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellMindBallBook</ID>
     <Label>精神の球の魔法書</Label>
-    <Effect>MindBall</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMindBallScroll</ID>
-    <Label>精神の球の巻物</Label>
     <Effect>MindBall</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -279,19 +169,9 @@
     <Label>混沌の球の魔法書</Label>
     <Effect>ChaosBall</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellChaosBallScroll</ID>
-    <Label>混沌の球の巻物</Label>
-    <Effect>ChaosBall</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellHolyBallBook</ID>
     <Label>神聖の球の魔法書</Label>
-    <Effect>HolyBall</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHolyBallScroll</ID>
-    <Label>神聖の球の巻物</Label>
     <Effect>HolyBall</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -299,19 +179,9 @@
     <Label>魔法の剣の魔法書</Label>
     <Effect>MagicSword</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMagicSwordScroll</ID>
-    <Label>魔法の剣の巻物</Label>
-    <Effect>MagicSword</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellFireSwordBook</ID>
     <Label>火炎の剣の魔法書</Label>
-    <Effect>FireSword</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellFireSwordScroll</ID>
-    <Label>火炎の剣の巻物</Label>
     <Effect>FireSword</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -319,19 +189,9 @@
     <Label>冷気の剣の魔法書</Label>
     <Effect>IceSword</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellIceSwordScroll</ID>
-    <Label>冷気の剣の巻物</Label>
-    <Effect>IceSword</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellLightningSwordBook</ID>
     <Label>電撃の剣の魔法書</Label>
-    <Effect>LightningSword</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellLightningSwordScroll</ID>
-    <Label>電撃の剣の巻物</Label>
     <Effect>LightningSword</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -339,19 +199,9 @@
     <Label>毒の剣の魔法書</Label>
     <Effect>PoisonSword</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellPoisonSwordScroll</ID>
-    <Label>毒の剣の巻物</Label>
-    <Effect>PoisonSword</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellMindSwordBook</ID>
     <Label>精神の剣の魔法書</Label>
-    <Effect>MindSword</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellMindSwordScroll</ID>
-    <Label>精神の剣の巻物</Label>
     <Effect>MindSword</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -359,19 +209,9 @@
     <Label>混沌の剣の魔法書</Label>
     <Effect>ChaosSword</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellChaosSwordScroll</ID>
-    <Label>混沌の剣の巻物</Label>
-    <Effect>ChaosSword</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellHolySwordBook</ID>
     <Label>神聖の剣の魔法書</Label>
-    <Effect>HolySword</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellHolySwordScroll</ID>
-    <Label>神聖の剣の巻物</Label>
     <Effect>HolySword</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">
@@ -389,11 +229,6 @@
     <Label>虚弱の魔法書</Label>
     <Effect>Frailty</Effect>
   </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellFrailtyScroll</ID>
-    <Label>虚弱の巻物</Label>
-    <Effect>Frailty</Effect>
-  </ItemDef>
   <ItemDef Parents="fixedBook">
     <ID>spellHasteBook</ID>
     <Label>加速の魔法書</Label>
@@ -407,11 +242,6 @@
   <ItemDef Parents="fixedBook">
     <ID>spellSlowBook</ID>
     <Label>鈍足の魔法書</Label>
-    <Effect>Slow</Effect>
-  </ItemDef>
-  <ItemDef Parents="fixedScroll">
-    <ID>spellSlowScroll</ID>
-    <Label>鈍足の巻物</Label>
     <Effect>Slow</Effect>
   </ItemDef>
   <ItemDef Parents="fixedBook">

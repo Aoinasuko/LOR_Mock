@@ -31,8 +31,8 @@ public static partial class Sim
     public static int Resistance(Actor a, int slot, string element)
     {
         int native = a.Innate.GetValueOrDefault(element) + Auras.Resistance(a);
-        if (element == "火炎" && a.HasTrait("Heatproof") || element == "冷気" && a.HasTrait("Fur")) native += 3;
-        if (element == "毒") native -= 4 * AnatomyRules.MissingPair(a, BodySlot.LeftKidney, BodySlot.RightKidney);
+        if (element == "fire" && a.HasTrait("Heatproof") || element == "cold" && a.HasTrait("Fur")) native += 3;
+        if (element == "poison") native -= 4 * AnatomyRules.MissingPair(a, BodySlot.LeftKidney, BodySlot.RightKidney);
         if (a.Traits.Count > 0) native += Traits.Bonus(a, TraitKind.Ward, element);
         return Math.Clamp(native + Society.Resistance(a, slot, element) + (a.Protection > 0 ? 10 : 0), -20, 20);
     }
@@ -75,19 +75,19 @@ public static partial class Sim
                 int reflected = AnatomyRules.Index(attacker, AnatomyRules.Kind(target, slot));
                 if (reflected < 0) reflected = AnatomyRules.Region(target, slot);
                 if (AnatomyRules.Missing(attacker, reflected)) reflected = 1;
-                ElementHit(g, target, attacker, reflected, damage, element, "反射された" + attack.Name, true);
+                ElementHit(g, target, attacker, reflected, damage, element, Loc.Text("Runtime.SimElements.ElementHit.01") + Loc.Label(attack.Name), true);
             })) return;
-        if (attack.Element == "火炎" && damage > 0)
+        if (attack.Element == "fire" && damage > 0)
             Ignite(g, target.X, target.Y, target.Z, attacker,
-                [new Dose(Essence.Damage, damage, 100) { Element = "火炎", Wound = "Burn" }], magic);
+                [new Dose(Essence.Damage, damage, 100) { Element = "fire", Wound = "Burn" }], magic);
         int ward = Resistance(target, slot, attack.Element);
         if (CombatRules.Active)
             ward = CombatRules.Modify(g, new(attacker, target, null, null, slot, attack.Element), CombatStat.Resistance, ward);
-        int spell = magic && attack.Element != "魔法" ? Resistance(target, slot, "魔法") : 0;
+        int spell = magic && attack.Element != "magic" ? Resistance(target, slot, "magic") : 0;
         int actual = Scale(Scale(damage, ward), spell);
         if (attack.Cloud != "")
         {
-            bool frozen = attack.Element == "冷気";
+            bool frozen = attack.Element == "cold";
             g.Clouds.RemoveAll(c => c.X == target.X && c.Y == target.Y && c.Z == target.Z && c.Effect == attack.Name);
             g.Clouds.Add(new()
             {
@@ -131,7 +131,7 @@ public static partial class Sim
             else if (rule.Op == EffectOp.Cut) wound = "Cut";
             else if (rule.Op == EffectOp.Frostbite) wound = "Frost";
             else if (rule.Op == EffectOp.HolyBurn)
-                Harm(g, attacker, target, slot, Scale(Scale(rule.Amount, ward), spell), source, wound: "火傷");
+                Harm(g, attacker, target, slot, Scale(Scale(rule.Amount, ward), spell), source, wound: "Burn");
             else Ail(g, attacker, target, slot, rule, source);
             if (!target.Alive) return;
         }
@@ -196,7 +196,7 @@ public static partial class Sim
             return;
         }
         int ward = Society.Resistance(target, -1, attack.Element);
-        int spell = magic ? Society.Resistance(target, -1, "魔法") : 0;
+        int spell = magic ? Society.Resistance(target, -1, "magic") : 0;
         if (!Applies(g, rule.Chance, ward, spell)) return;
         if (rule.Op is EffectOp.Soak or EffectOp.Taint)
         {
@@ -245,9 +245,9 @@ public static partial class Sim
     {
         foreach (var (target, loss) in Conducted(g, first))
         {
-            int ward = Resistance(target, 1, "電撃"), spell = magic ? Resistance(target, 1, "魔法") : 0;
+            int ward = Resistance(target, 1, "lightning"), spell = magic ? Resistance(target, 1, "magic") : 0;
             if (Applies(g, 20, ward, spell)) target.Paralysis = Math.Max(2, target.Paralysis);
-            Harm(g, attacker, target, 1, WetDamage(target, "電撃", Scale(Scale(Math.Max(1, power / 2 - loss), ward), spell)), "通電", wound: "Burn");
+            Harm(g, attacker, target, 1, WetDamage(target, "lightning", Scale(Scale(Math.Max(1, power / 2 - loss), ward), spell)), Loc.Text("Runtime.SimElements.Conduct.01"), wound: "Burn");
         }
     }
 
@@ -278,7 +278,7 @@ public static partial class Sim
     {
         foreach (var c in g.Clouds)
             if (ElementData.Attacks.TryGetValue(c.Effect, out var def) && InCloud(g, c, def, x, y, z))
-                return c.Frozen ? "氷片" : def.Cloud;
+                return c.Frozen ? Loc.Text("Runtime.SimElements.CloudAt.01") : def.Cloud;
         return null;
     }
 
@@ -292,14 +292,14 @@ public static partial class Sim
             if (!InCloud(g, c, effect, a.X, a.Y, a.Z)) continue;
             using var impact = new ItemGuard.Impact(g);
             int ward = Resistance(a, 0, effect.Element);
-            int spell = c.Magic && effect.Element != "魔法" ? Resistance(a, 0, "魔法") : 0;
+            int spell = c.Magic && effect.Element != "magic" ? Resistance(a, 0, "magic") : 0;
             foreach (var rule in effect.Inhale)
             {
                 if (c.Power < rule.Threshold || rule.Unguarded && ward > 0 || !Applies(g, rule.Chance, ward, spell)) continue;
                 var owner = Originator(g, c.Owner);
                 if (rule.Effect is { } shared)
                     Flora.Apply(g, a, shared, rule.Amount, owner, c.Magic, SharedEffects.Seed(g, effect.Name, (int)shared));
-                else if (rule.Op == EffectOp.Choke) Harm(g, owner, a, 1, Scale(rule.Amount, spell), effect.Cloud, effect.Element, "吸入傷", impact: false);
+                else if (rule.Op == EffectOp.Choke) Harm(g, owner, a, 1, Scale(rule.Amount, spell), effect.Cloud, effect.Element, "Burn", impact: false);
                 else Ail(g, owner, a, 1, rule, effect.Cloud);
                 if (!a.Alive) return;
             }

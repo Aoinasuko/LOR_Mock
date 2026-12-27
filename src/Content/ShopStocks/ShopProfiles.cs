@@ -27,7 +27,7 @@ internal sealed class ShopProfile
     {
         Source = row;
         var h = DefinitionFields.Row(row, "Shop", "Generators", "KeepKinds", "Stock", "Extras", "Workshop", "Rotation");
-        if (h.HasElements) throw row.Error("店に不明な設定があります。");
+        if (h.HasElements) throw row.Error(Loc.Text("Runtime.ShopProfiles.Init.01"));
         h.Only("id", "name", "facilityID", "default", "wizardTower", "openMinute", "closeMinute",
             "minDays", "maxDays", "unidentifiedPercent", "treeFurniture", "openingBook");
         Id = h.Required("id");
@@ -43,7 +43,7 @@ internal sealed class ShopProfile
         TreeFurniture = h.IntOr("treeFurniture", 0, 0, 99);
         OpeningBook = h.Optional<Rarity>("openingBook");
         if (Open == Close || OpeningBook == Rarity.Unique || Tower && (Default || Facility != Facility.Magic))
-            throw row.Error("開閉時刻・初回の魔法書・魔術師の塔の設定を確認してください。");
+            throw row.Error(Loc.Text("Runtime.ShopProfiles.Init.02"));
 
         foreach (var entry in Entries("Generators"))
         {
@@ -61,7 +61,7 @@ internal sealed class ShopProfile
                 value = entry.Number("count", 1, id == ShopProduct.Equipment ? 5 : 99);
             }
             else { entry.Only("id"); value = 1; }
-            if (!Products.TryAdd(id, value)) throw entry.Error($"入荷処理「{id}」が重複しています。");
+            if (!Products.TryAdd(id, value)) throw entry.Error(Loc.T("Runtime.ShopProfiles.Init.03", id));
         }
         if (row.Element("KeepKinds") is { } kinds)
         {
@@ -69,7 +69,7 @@ internal sealed class ShopProfile
             foreach (var e in DefinitionLists.Entries(kinds))
                 if (e.HasElements || !Enum.TryParse<Kind>(e.Value.Trim(), out var kind)
                     || !Enum.IsDefined(kind) || kind.ToString() != e.Value.Trim() || !Keep.Add(kind))
-                    throw e.Error("KeepKinds に重複のない商品分類を指定してください。");
+                    throw e.Error(Loc.Text("Runtime.ShopProfiles.Init.04"));
         }
     }
 
@@ -89,11 +89,11 @@ internal sealed class ShopProfile
         foreach (var row in DefinitionLists.Entries(list))
         {
             if (row.HasAttributes || !seen.Add(row.Element("ID")?.Value.Trim() ?? ""))
-                throw row.Error($"{name} にはIDの異なる li を指定してください。");
+                throw row.Error(Loc.T("Runtime.ShopProfiles.Entries.01", name));
             var entry = DefinitionFields.Row(row, entryName);
-            if (entry.Elements().Any(e => e.Name != "ModSettings")) throw row.Error("不明な入荷設定です。");
+            if (entry.Elements().Any(e => e.Name != "ModSettings")) throw row.Error(Loc.Text("Runtime.ShopProfiles.Entries.02"));
             if (entry.Attribute("id") == null || row.Element("ModSettings") != null && entry.Attribute("class") == null)
-                throw row.Error("入荷行の ID と Class を確認してください。");
+                throw row.Error(Loc.Text("Runtime.ShopProfiles.Entries.03"));
             entry.Required("id");
             yield return entry;
         }
@@ -116,21 +116,21 @@ internal static class ShopProfiles
         {
             var shop = new ShopProfile(row);
             if (shop.Facility is not (Facility.Market or Facility.Magic or Facility.Smith or Facility.Tavern))
-                throw row.Error($"施設「{shop.Facility}」には店主がいません。");
+                throw row.Error(Loc.T("Runtime.ShopProfiles.Load.01", shop.Facility));
             if (!profiles.TryAdd(shop.Id, shop) || shop.Default && !defaults.TryAdd(shop.Facility, shop)
                 || shop.Tower && wizard != null)
-                throw row.Error($"店「{shop.Id}」のID、既定店、塔の指定が重複しています。");
+                throw row.Error(Loc.T("Runtime.ShopProfiles.Load.02", shop.Id));
             if (shop.Tower) wizard = shop;
         }
         foreach (var f in new[] { Facility.Market, Facility.Magic, Facility.Smith, Facility.Tavern })
-            if (!defaults.ContainsKey(f)) throw new InvalidDataException($"ShopDef に {f} の既定店が必要です。");
+            if (!defaults.ContainsKey(f)) throw new InvalidDataException(Loc.T("Runtime.ShopProfiles.Load.03", f));
         tower = wizard ?? defaults[Facility.Magic];
     }
 
     internal static ShopProfile Default(Facility facility) => defaults[facility];
 
     internal static Facility Resolve(XElement lot, string id) =>
-        profiles.TryGetValue(id, out var shop) ? shop.Facility : throw lot.Error($"未定義の店舗「{id}」です。");
+        profiles.TryGetValue(id, out var shop) ? shop.Facility : throw lot.Error(Loc.T("Runtime.ShopProfiles.Resolve.01", id));
 
     internal static ShopProfile For(Game g, Actor merchant)
     {

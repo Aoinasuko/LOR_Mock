@@ -10,8 +10,8 @@ public partial class Actor
 public sealed class Effect_Enhance : Effect_Behavior
 {
     internal static bool Targeted(Formula f) => !f.Offensive &&
-        f.Form is Shape.通常 or Shape.塗布 or Shape.接触 &&
-        f.Effects.Any(d => d is { Effect: Essence.Enhance, Chance: 100, When: Trigger.接触 }) &&
+        f.Form is Shape.Normal or Shape.Coat or Shape.Touch &&
+        f.Effects.Any(d => d is { Effect: Essence.Enhance, Chance: 100, When: Trigger.Contact }) &&
         f.Effects.All(d => !Discipline.Harmful(d.Effect));
 
     internal static IEnumerable<Item> Candidates(Actor owner, Item? source) =>

@@ -25,44 +25,44 @@ internal static class ItemNames
                 string file = Path.Combine(pack.LanguagePath(lang), "Strings", "ItemNames.xml");
                 if (!File.Exists(file)) continue;
                 var root = XmlData.ReadFile(file);
-                if (root.Name != "ItemNames") throw root.Error("ItemNames が必要です。");
+                if (root.Name != "ItemNames") throw root.Error(Loc.Text("Runtime.ItemNames.Load.01"));
                 root.Only();
                 HashSet<string> seen = [], sections = [];
                 foreach (var section in root.Elements())
                 {
                     section.Only();
                     if (section.Name.LocalName is not ("Forms" or "First" or "Second") || !sections.Add(section.Name.LocalName))
-                        throw section.Error("Forms、First、Second は1件ずつ指定してください。");
+                        throw section.Error(Loc.Text("Runtime.ItemNames.Load.02"));
                     foreach (var row in section.Elements())
                     {
                         string id = row.Required("id");
-                        if (row.Name != "li" || !seen.Add(id)) throw row.Error($"語彙 {id} が重複しているか不正です。");
+                        if (row.Name != "li" || !seen.Add(id)) throw row.Error(Loc.T("Runtime.ItemNames.Load.03", id));
                         if (section.Name == "Forms")
                         {
                             row.Only("id", "pattern");
                             if (row.Element("Groups") is not { } groups || row.Element("Joins") is not { } joins ||
                                 row.Elements().Count() != 2)
-                                throw row.Error("Groups と Joins が1つずつ必要です。");
+                                throw row.Error(Loc.Text("Runtime.ItemNames.Load.04"));
                             var pattern = row.Required("pattern");
                             if (CompositeFormat.Parse(pattern).MinimumArgumentCount != 3 ||
                                 !pattern.Contains("{0}") || !pattern.Contains("{1}") || !pattern.Contains("{2}"))
-                                throw row.Error("pattern には {0}、{1}、{2} を指定してください。");
+                                throw row.Error(Loc.Text("Runtime.ItemNames.Load.05"));
                             forms[id] = new(LanguageList.Values(groups), LanguageList.Values(joins, connectors: true), pattern);
                             continue;
                         }
                         var dict = section.Name == "First" ? first : second;
                         dict[id] = new(LanguageList.Text(row, false, "id", "group"), (string?)row.Attribute("group") ??
-                            dict.GetValueOrDefault(id)?.Group ?? throw row.Error("語の group が必要です。"));
+                            dict.GetValueOrDefault(id)?.Group ?? throw row.Error(Loc.Text("Runtime.ItemNames.Load.06")));
                     }
                 }
             }
         starts = first.Keys.Order(StringComparer.Ordinal).ToArray();
-        if (starts.Length == 0) throw new InvalidDataException("Strings/ItemNames.xml に語彙が必要です。");
+        if (starts.Length == 0) throw new InvalidDataException(Loc.Text("Runtime.ItemNames.Load.07"));
         foreach (string form in first.Values.Select(w => w.Group).Distinct())
         {
-            if (!forms.TryGetValue(form, out var rule)) throw new InvalidDataException($"未定義の接続 {form}");
+            if (!forms.TryGetValue(form, out var rule)) throw new InvalidDataException(Loc.T("Runtime.ItemNames.Load.08", form));
             compatible[form] = second.Keys.Where(k => rule.Groups.Contains(second[k].Group)).Order(StringComparer.Ordinal).ToArray();
-            if (compatible[form].Length == 0) throw new InvalidDataException($"接続 {form} に対応する後半語がありません。");
+            if (compatible[form].Length == 0) throw new InvalidDataException(Loc.T("Runtime.ItemNames.Load.09", form));
         }
     }
 
@@ -71,7 +71,7 @@ internal static class ItemNames
         var a = first[left];
         var form = forms[a.Group];
         var b = second[right];
-        if (!form.Groups.Contains(b.Group)) throw new InvalidDataException($"接続できない語 {left} / {right}");
+        if (!form.Groups.Contains(b.Group)) throw new InvalidDataException(Loc.T("Runtime.ItemNames.Compose.01", left, right));
         return string.Format(CultureInfo.InvariantCulture, form.Pattern, a.Text, form.Joins[join % form.Joins.Length], b.Text);
     }
 

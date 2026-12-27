@@ -8,7 +8,7 @@ internal class EffectRisk(Game world)
     protected readonly HashSet<Actor> exposed = [];
     protected readonly HashSet<string> causes = [];
 
-    internal bool Threatens(Actor caster, Actor intended) => exposed.Contains(caster) || caster.Wits == Intellect.高い &&
+    internal bool Threatens(Actor caster, Actor intended) => exposed.Contains(caster) || caster.Wits == Intellect.High &&
         exposed.Any(a => a != intended && (a == game.Player ? caster.Companion : a.Hostile == caster.Hostile));
 
     // A wand or scroll can be used before its owner knows the school. Inspect
@@ -40,7 +40,7 @@ internal class EffectRisk(Game world)
         if (attack.Touch.Any(rule => rule.Op == EffectOp.Conduct))
             foreach (var (a, _) in Sim.Conducted(game, target))
             {
-                causes.Add("通電");
+                causes.Add(Loc.Text("Runtime.EffectRisk.Element.01"));
                 exposed.Add(a);
             }
     }
@@ -65,7 +65,7 @@ internal class EffectRisk(Game world)
         if (effect is Essence.Fire or Essence.Frost or Essence.Shock)
             Element(target, Flora.Label(effect));
         if (effect == Essence.Conduct)
-            foreach (var (a, _) in Sim.Conducted(game, target)) { causes.Add("通電"); exposed.Add(a); }
+            foreach (var (a, _) in Sim.Conducted(game, target)) { causes.Add(Loc.Text("Runtime.EffectRisk.Shared.01")); exposed.Add(a); }
         if (effect == Essence.Chain)
         {
             HashSet<Actor> struck = [];
@@ -75,7 +75,7 @@ internal class EffectRisk(Game world)
                 var t = next;
                 struck.Add(t);
                 exposed.Add(t);
-                Element(t, "電撃");
+                Element(t, "lightning");
                 next = game.Actors.Append(game.Player).Where(b => b.Alive && !struck.Contains(b) &&
                     b.Distance(t) <= 3 && Sim.Clear(game, t.X, t.Y, b.X, b.Y, t.Z)).MinBy(b => b.Distance(t));
             }
@@ -92,13 +92,13 @@ internal class EffectRisk(Game world)
             _ => 0
         };
         if (radius == 0) return;
-        causes.Add(effect == Essence.Blast ? "爆発（隣接マスも対象）" : Flora.Label(effect));
+        causes.Add(effect == Essence.Blast ? Loc.Text("Runtime.EffectRisk.Shared.02") : Flora.Label(effect));
         string? race = effect == Essence.EraseSpecies && seed != 0 ? BodyEffects.Species(seed) : null;
         foreach (var a in game.Actors.Prepend(game.Player))
         {
             if (!a.Alive || a.Distance(target) > radius || race != null && a.Species != race) continue;
             exposed.Add(a);
-            if (effect == Essence.Nova) Element(a, "電撃");
+            if (effect == Essence.Nova) Element(a, "lightning");
         }
     }
 
@@ -108,7 +108,7 @@ internal class EffectRisk(Game world)
         {
             if (d.Chance == 0) continue;
             if (via == Encounter.Swallow && !Exposure.Enters(game, target, d, via)) continue;
-            if (via == Encounter.Arrow && d.When is Trigger.滞在 or Trigger.吸入) continue;
+            if (via == Encounter.Arrow && d.When is Trigger.Stay or Trigger.Inhaled) continue;
             Shared(target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), d.Seed);
             if (d.OnHit is not { } hit || HitSpells.Plan(game, d.Effect == Essence.Tick ? target : caster ?? game.Player, target, hit, d.Seed) is not { } plan) continue;
             foreach (var body in plan.Aim.Targets)

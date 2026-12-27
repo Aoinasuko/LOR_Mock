@@ -28,12 +28,12 @@ public sealed class Request_Courier : Request_Behavior
 
     public override void Configure(XElement definition)
     {
-        var settings = definition.Element("ModSettings") ?? throw definition.Error("運送品の候補が必要です。");
+        var settings = definition.Element("ModSettings") ?? throw definition.Error(Loc.Text("Runtime.TravelRequests.Configure.01"));
         settings.Only("items");
         cargo = settings.Required("items").Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (cargo.Length == 0 || cargo.Any(id => !ItemDefinitions.All.TryGetValue(id, out var item) ||
             item.Materials.Length != 1 || item.Kind is Kind.Gold or Kind.Blood or Kind.Container or Kind.Wand or Kind.Weapon or Kind.Armor))
-            throw settings.Error("運送品には単一素材の日用品・消耗品を指定してください。");
+            throw settings.Error(Loc.Text("Runtime.TravelRequests.Configure.02"));
     }
 
     public override bool Prepare(Game game, Site town, Actor client, Errand request, Random random)
@@ -85,7 +85,7 @@ public sealed class Request_Expedition : Request_Behavior
         settings.Only("kind");
         kind = settings.Choice<SiteKind>("kind");
         if (kind is not (SiteKind.Dungeon or SiteKind.Fort or SiteKind.Tower))
-            throw settings.Error("調査先には Dungeon、Fort、Tower を指定してください。");
+            throw settings.Error(Loc.Text("Runtime.TravelRequests.Configure.03"));
     }
 
     public override bool Prepare(Game game, Site town, Actor client, Errand request, Random random)

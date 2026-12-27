@@ -29,16 +29,16 @@ internal static class Speeds
             if (e.Name == "Role")
             {
                 e.Only("role", "min", "max");
-                if (!Roles.TryAdd(e.Choice<Role>("role"), range)) throw e.Error("職種が重複しています。");
+                if (!Roles.TryAdd(e.Choice<Role>("role"), range)) throw e.Error(Loc.Text("Runtime.Speed.Load.01"));
             }
             else if (e.Name == "Species")
             {
                 e.Only("name", "min", "max");
-                if (!Species.TryAdd(e.Required("name"), range)) throw e.Error("種族が重複しています。");
+                if (!Species.TryAdd(e.Required("name"), range)) throw e.Error(Loc.Text("Runtime.Speed.Load.02"));
             }
-            else throw e.Error("Role か Species を指定してください。");
+            else throw e.Error(Loc.Text("Runtime.Speed.Load.03"));
         }
-        if (Roles.Count != Enum.GetValues<Role>().Length) throw root.Error("すべての職種の速度が必要です。");
+        if (Roles.Count != Enum.GetValues<Role>().Length) throw root.Error(Loc.Text("Runtime.Speed.Load.04"));
     }
 
     public static void Assign(Game g, Actor a)
@@ -58,7 +58,7 @@ public static partial class Sim
 
     internal static int Speed(Actor a, int loadGrams)
     {
-        int speed = a.Speed + Auras.Speed(a) + Family.Speed(a) + SpeedModifier(a) + Society.Bonus(a, "速度");
+        int speed = a.Speed + Auras.Speed(a) + Family.Speed(a) + SpeedModifier(a) + Society.Bonus(a, "Speed");
         if (a.Role == Role.Player)
         {
             long extra = Math.Max(0, loadGrams - FreeLoad);

@@ -24,7 +24,7 @@ internal sealed partial class Adventure
             Loc.T("UI.Mining.MiningMenu.11") +
             Loc.T("UI.Mining.MiningMenu.12"), null, Paper));
         choices.Add(new(Loc.T("UI.Mining.MiningMenu.13"), Loc.T("UI.Mining.MiningMenu.14"), MiningAtlas, Aqua));
-        Open(Loc.T("UI.Mining.MiningMenu.15", Game.LevelName(P.Z), Talents.Level(P, Talent.伐採), Talents.Level(P, Talent.採掘)),
+        Open(Loc.T("UI.Mining.MiningMenu.15", Game.LevelName(P.Z), Talents.Level(P, Talent.Felling), Talents.Level(P, Talent.Mining)),
             choices, null, 0, Loc.T("UI.Mining.MiningMenu.16"), MiningAtlas);
     }
 

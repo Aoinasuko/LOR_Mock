@@ -54,8 +54,8 @@ internal static class Difficulty
             if (e.Name != "Preset" || e.HasElements || !rows.TryAdd(e.Required("id"), new(e.Number("slots", 1, 999),
                 e.Number("freeGrams", 1, 10000000), e.Number("penalty", 0, 2000), e.Number("skillRate", 0, 1000),
                 e.Number("statRate", 0, 1000), e.Number("actionTime", 10, 1000), ModHooks.Bind<Difficulty_Behavior>(e))))
-                throw e.Error("難易度の名前か内容が不正です。");
+                throw e.Error(Loc.Text("Runtime.Difficulty.Load.01"));
         }
-        active = rows.GetValueOrDefault(root.Required("active")) ?? throw root.Error("active に使用する Preset の id を指定してください。");
+        active = rows.GetValueOrDefault(root.Required("active")) ?? throw root.Error(Loc.Text("Runtime.Difficulty.Load.02"));
     }
 }

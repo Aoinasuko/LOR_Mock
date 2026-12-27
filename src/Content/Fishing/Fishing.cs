@@ -65,14 +65,14 @@ internal static partial class Fishing
 
     internal static int Chance(Actor p, FishingWater water, Tackle gear) =>
         Math.Clamp(waters[water].Chance + Faiths.Gift(p).Fishing + (Skill.Level(p) - 1) * perLevel +
-            Stats.Delta(p, Stat.器用) * perDexterity + gear.Rod!.EffectivePower + gear.Bait!.EffectivePower, minChance, maxChance);
+            Stats.Delta(p, Stat.Dexterity) * perDexterity + gear.Rod!.EffectivePower + gear.Bait!.EffectivePower, minChance, maxChance);
 
     static List<(WildFood Fish, int Weight)> Candidates(Game g, Pool pool, FishingContext context)
     {
         List<(WildFood, int)> result = [];
         foreach (var fish in g.WildFoods)
         {
-            if (fish.Type != "魚") continue;
+            if (fish.Type != "Fish") continue;
             int weight = pool.Weights.GetValueOrDefault(fish.Name, pool.DefaultWeight);
             if (pool.Behavior is { } hook && ModHooks.Enabled(hook))
             {
@@ -92,14 +92,14 @@ internal static partial class Fishing
         if (Spot(g, x, y) is not { } water) return Fail(Loc.T("Fishing.NoWater", MinTiles));
         var pool = waters[water];
         FishingContext context = new(water, g.Seed, x, y, g.Year, g.Day, g.Minute, Skill.Level(p),
-            Stats.Value(p, Stat.器用), gear.Rod!.BaseId, gear.Bait!.BaseId);
+            Stats.Value(p, Stat.Dexterity), gear.Rod!.BaseId, gear.Bait!.BaseId);
         var candidates = Candidates(g, pool, context);
         if (candidates.Count == 0) return Fail(Loc.T("Fishing.NoFish"));
 
         p.Bag.Remove(gear.Bait);
         bool caught = g.Roll(100) < Skill.Chance(g, p, Chance(p, water, gear));
         Skill.Practice(g, p, caught ? 2 : 1);
-        Stats.Gain(g, p, Stat.器用, caught ? 4 : 1);
+        Stats.Gain(g, p, Stat.Dexterity, caught ? 4 : 1);
         if (ModHooks.Active) ModHooks.ToolUsed(g, gear.Rod, "fishing", x, y, 0);
         if (!caught)
         {

@@ -227,11 +227,11 @@ internal static partial class Markets
                     if (!item.Identified && (item.Appearance.Length == 0 || item.Appearance == item.Name))
                         item.Appearance = item.Kind switch
                         {
-                            Kind.Potion => "封をした小瓶",
-                            Kind.Book => "古びた魔法書",
-                            Kind.Scroll => "古びた巻物",
-                            Kind.Weapon => "銘の読めない武器",
-                            _ => "銘の読めない防具"
+                            Kind.Potion => Loc.Text("Runtime.Markets.Receive.01"),
+                            Kind.Book => Loc.Text("Runtime.Markets.Receive.02"),
+                            Kind.Scroll => Loc.Text("Runtime.Markets.Receive.03"),
+                            Kind.Weapon => Loc.Text("Runtime.Markets.Receive.04"),
+                            _ => Loc.Text("Runtime.Markets.Receive.05")
                         };
                 }
                 item.ShopMade = item.DiscoveryId == 0 && item.Rarity != Rarity.Unique;

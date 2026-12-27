@@ -3,8 +3,8 @@
   <CreatureDef AbstractID="wildAnimal">
     <Role>Animal</Role>
     <IsUnique>false</IsUnique>
-    <Wits>無し</Wits>
-    <Sex>ランダム</Sex>
+    <Wits>None</Wits>
+    <Sex>Random</Sex>
     <Cycle>Diurnal</Cycle>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>

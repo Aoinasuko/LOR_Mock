@@ -45,23 +45,23 @@ internal static partial class Traits
         foreach (var e in root.Elements())
         {
             if (e.Name != "Trait" || e.Elements().Any(x => x.Name != "StatusFix" && x.Name != "ElementDefFix"))
-                throw e.Error("Trait の指定を確認してください。");
+                throw e.Error(Loc.Text("Runtime.Traits.Load.01"));
             e.Only("id", "name", "type", "target", "amount", "randomApply", "chance", "proc", "interval", "desc", "effectDesc", "class", "hpRateFix", "startGold");
             string id = e.Required("id");
             string Label(string field) => Loc.Xml("Traits", id, field, (string?)e.Attribute(field) ?? "");
             string name = Loc.Xml("Traits", id, "name", e.Required("name"));
-            if (id.Any(char.IsWhiteSpace)) throw e.Error("ID には空白を使えません。");
+            if (id.Any(char.IsWhiteSpace)) throw e.Error(Loc.Text("Runtime.Traits.Load.02"));
             var kind = e.Attribute("type") == null ? TraitKind.Special : e.Choice<TraitKind>("type");
             var behavior = ModHooks.Bind<TraitBase>(e);
             if (behavior != null && kind != TraitKind.Special)
-                throw e.Error("class を使う能力は Special を指定してください。");
+                throw e.Error(Loc.Text("Runtime.Traits.Load.03"));
             if (combat.Contains(id) != (kind == TraitKind.Combat))
-                throw e.Error($"専用の能力 {id} と type が一致しません。");
+                throw e.Error(Loc.T("Runtime.Traits.Load.04", id));
             string target = kind is TraitKind.Special or TraitKind.Combat ? "" : e.Required("target");
             int amount = kind is TraitKind.Special or TraitKind.Combat or TraitKind.Block ? 0 : e.Number("amount", 1, kind == TraitKind.Ward ? 20 : 35);
             int interval = kind == TraitKind.Pulse ? e.Number("interval", 1, 2880) : 0;
             int proc = kind >= TraitKind.Hit ? e.Number("proc", 1, 100) : 100;
-            if (kind == TraitKind.Ward && !ElementData.Names.Contains(target)) throw e.Error("耐性に未知の属性があります。");
+            if (kind == TraitKind.Ward && !ElementData.Names.Contains(target)) throw e.Error(Loc.Text("Runtime.Traits.Load.05"));
             if (kind == TraitKind.Stat) _ = e.Choice<Stat>("target");
             Essence? effect = kind is TraitKind.Block or >= TraitKind.Hit ? e.Choice<Essence>("target") : null;
             Dictionary<string, int>? modifiers = null, wards = null;
@@ -73,9 +73,9 @@ internal static partial class Traits
                     string key = field.Name.LocalName;
                     Stat stat = key switch
                     {
-                        "STR" => Stat.筋力, "END" => Stat.耐久, "DEX" => Stat.器用,
-                        "INT" => Stat.知力, "MAG" => Stat.魔力, "CHA" => Stat.魅力,
-                        _ => throw stats.Error($"未知の能力値 {key}", key)
+                        "STR" => Stat.Strength, "END" => Stat.Endurance, "DEX" => Stat.Dexterity,
+                        "INT" => Stat.Intellect, "MAG" => Stat.Magic, "CHA" => Stat.Charisma,
+                        _ => throw stats.Error(Loc.T("Runtime.Traits.Load.06", key), key)
                     };
                     modifiers.Add(stat.ToString(), stats.Number(key, -100, 100));
                 }
@@ -85,7 +85,7 @@ internal static partial class Traits
                     a => elements.Number(a.Name.LocalName, -20, 20));
             var rule = new Trait(id, name, kind, e.Flag("randomApply"), e.IntOr("chance", 1, 0, 100), proc, target, amount, interval, effect,
                 Label("desc"), Label("effectDesc"), behavior, modifiers, wards, e.IntOr("hpRateFix", 0, -100, 1000), e.IntOr("startGold", 0, 0, 9999));
-            if (!next.TryAdd(id, rule)) throw e.Error($"能力 {id} が重複しています。");
+            if (!next.TryAdd(id, rule)) throw e.Error(Loc.T("Runtime.Traits.Load.07", id));
         }
         foreach (var wound in DefinitionCatalog.Rows("WoundDef"))
         {
@@ -105,8 +105,8 @@ internal static partial class Traits
     {
         if (e.Attribute("traits") == null) return [];
         string[] ids = e.Required("traits").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (ids.Distinct().Count() != ids.Length) throw e.Error("同じ能力が重複しています。");
-        foreach (string id in ids) if (!catalog.ContainsKey(id)) throw e.Error($"未知の能力 {id}");
+        if (ids.Distinct().Count() != ids.Length) throw e.Error(Loc.Text("Runtime.Traits.Read.01"));
+        foreach (string id in ids) if (!catalog.ContainsKey(id)) throw e.Error(Loc.T("Runtime.Traits.Read.02", id));
         return ids;
     }
 

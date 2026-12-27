@@ -25,7 +25,7 @@ public partial class Item
 
     internal Item MakeCopy(int id, bool known)
     {
-        if (Rarity == Rarity.Unique) throw new InvalidOperationException("唯一品は複製できません。");
+        if (Rarity == Rarity.Unique) throw new InvalidOperationException(Loc.Text("Runtime.SocietyCatalog.MakeCopy.01"));
         Item copy = (Item)MemberwiseClone();
         if (ModData != null) copy.ModData = new(ModData, StringComparer.Ordinal);
         copy.Contents = [];
@@ -105,7 +105,7 @@ public static partial class Society
     {
         var years = g.History.Where(e => e.Year > 0 && e.Year < g.Year).Select(e => e.Year).Distinct().Order().ToArray();
         var titles = new HashSet<string>();
-        var patterns = ItemDefinitions.All.Values.Where(d => d.Effect != "白紙" && !Arrows.Oil(d.Effect) && FixedFormulas.Circulates(d.Effect)).GroupBy(d => d.Kind).ToDictionary(group => group.Key, group => group.ToArray());
+        var patterns = ItemDefinitions.All.Values.Where(d => d.Effect != "Blank" && !Arrows.Oil(d.Effect) && FixedFormulas.Circulates(d.Effect)).GroupBy(d => d.Kind).ToDictionary(group => group.Key, group => group.ToArray());
         // Start each equipment cycle in a different order, without skipping rarer shapes.
         var remaining = new Dictionary<Kind, List<ItemDef>> { [Kind.Weapon] = [], [Kind.Armor] = [] };
         int periods = Math.Max(WorkshopCount, new[] { Kind.Book, Kind.Scroll, Kind.Potion }.Max(k => patterns[k].Length));
@@ -230,7 +230,7 @@ public static partial class Society
             if (WorldGen.CanBlock(g, site, pos.X, pos.Y, z))
                 return Person(g, site, pos.X, pos.Y, role, room, z);
         }
-        throw new InvalidOperationException($"{site.Name}の{Game.LevelName(z)}には通路を塞がずに立てる床がない。");
+        throw new InvalidOperationException(Loc.T("Runtime.SocietyCatalog.Inhabitant.01", site.Name, Game.LevelName(z)));
     }
 
     public static void PopulateLandmark(Game g, Site site)

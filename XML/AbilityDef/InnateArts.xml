@@ -253,7 +253,7 @@
   <AbilityDef Parents="innateShot">
     <ID>poisonNeedle</ID>
     <Label>毒針飛ばし</Label>
-    <Attack>physical1</Attack>
+    <Attack>physical</Attack>
     <Effect>Poison</Effect>
     <Element>poison</Element>
     <EffectPower>4</EffectPower>

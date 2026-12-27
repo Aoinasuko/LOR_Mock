@@ -17,11 +17,11 @@ internal sealed partial class Adventure
         string label = Loc.T("UI.Progression.AttributeRow.01", Stats.Label(stat), actual, Signed(actual - natural), xp, Stats.Threshold);
         var (effect, practice) = stat switch
         {
-            Stat.筋力 => (Loc.T("UI.Progression.AttributeRow.02", Signed(Stats.Attack(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.03")),
-            Stat.耐久 => (Loc.T("UI.Progression.AttributeRow.04", Signed((actual - 10) * 2), Signed(actual - 10), Signed(Stats.Defense(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.05")),
-            Stat.器用 => (Loc.T("UI.Progression.AttributeRow.06", Signed(2 * (actual - 10))), Loc.T("UI.Progression.AttributeRow.07")),
-            Stat.知力 => (Loc.T("UI.Progression.AttributeRow.08", Signed(actual - 10), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.09")),
-            Stat.魔力 => (Loc.T("UI.Progression.AttributeRow.10", Signed(2 * (actual - 10)), Signed((actual - 10) / 2)), Loc.T("UI.Progression.AttributeRow.11")),
+            Stat.Strength => (Loc.T("UI.Progression.AttributeRow.02", Signed(Stats.Attack(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.03")),
+            Stat.Endurance => (Loc.T("UI.Progression.AttributeRow.04", Signed((actual - 10) * 2), Signed(actual - 10), Signed(Stats.Defense(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.05")),
+            Stat.Dexterity => (Loc.T("UI.Progression.AttributeRow.06", Signed(2 * (actual - 10))), Loc.T("UI.Progression.AttributeRow.07")),
+            Stat.Intellect => (Loc.T("UI.Progression.AttributeRow.08", Signed(actual - 10), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.09")),
+            Stat.Magic => (Loc.T("UI.Progression.AttributeRow.10", Signed(2 * (actual - 10)), Signed((actual - 10) / 2)), Loc.T("UI.Progression.AttributeRow.11")),
             _ => (Loc.T("UI.Progression.AttributeRow.12", Talents.Discount(P), Signed(Talents.Taming(P))), Loc.T("UI.Progression.AttributeRow.13"))
         };
         var foods = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Food)
@@ -41,26 +41,26 @@ internal sealed partial class Adventure
         int level = skill.Level(P);
         var (action, result) = talent switch
         {
-            Talent.格闘 => (Loc.T("UI.Progression.TalentRow.01"), Loc.T("UI.Progression.TalentRow.02", Society.SkillDamage(level), Society.SkillAccuracy(level))),
-            Talent.回避 => (Loc.T("UI.Progression.TalentRow.03"), Loc.T("UI.Progression.TalentRow.04", (level - 1) / 3, Sim.Evasion(P))),
-            Talent.交渉 => (Loc.T("UI.Progression.TalentRow.05"), Loc.T("UI.Progression.TalentRow.06", 2 + Talents.Rapport(P), 12 + Talents.Rapport(P), Talents.Discount(P))),
-            Talent.調教 => (Loc.T("UI.Progression.TalentRow.07"), Loc.T("UI.Progression.TalentRow.08", Signed(Talents.Taming(P)), 15 + Talents.Taming(P), 30 + Talents.Taming(P))),
-            Talent.採食 => (Loc.T("UI.Progression.TalentRow.09"), Loc.T("UI.Progression.TalentRow.10", Signed(Talents.Harvest(P)))),
-            Talent.調合 => (Loc.T("UI.Progression.TalentRow.11"), Loc.T("UI.Progression.TalentRow.12", Signed(Talents.Coating(P)))),
-            Talent.制圧 => (Loc.T("UI.Progression.TalentRow.13"), Loc.T("UI.Progression.TalentRow.14", Talents.InitialUnrest(P))),
-            Talent.水泳 => (Loc.T("UI.Progression.TalentRow.15"), Loc.T("UI.Progression.TalentRow.16", Talents.Breath(P))),
-            Talent.受け身 => (Loc.T("UI.Progression.TalentRow.17"), Loc.T("UI.Progression.TalentRow.18", Talents.Cushion(P))),
-            Talent.農業 => (Loc.T("UI.Progression.TalentRow.19"), Loc.T("UI.Progression.TalentRow.20", (level - 1) / 2, (level - 1) / 25)),
-            Talent.伐採 => (Loc.T("UI.Progression.TalentRow.21"), Loc.T("UI.Progression.TalentRow.22", (level - 1) / 15)),
-            Talent.採掘 => (Loc.T("UI.Progression.TalentRow.23"), Loc.T("UI.Progression.TalentRow.24", (level - 1) / 20)),
-            Talent.探知 => (Loc.T("UI.Progression.TalentRow.25"), Loc.T("UI.Progression.TalentRow.26", Stats.Value(P, Stat.器用))),
-            Talent.料理 => (Loc.T("UI.Progression.TalentRow.27"), Loc.T("UI.Progression.TalentRow.28", level - 1, 100 + Cooking.Bonus(P, null))),
-            Talent.武器鍛冶 or Talent.防具鍛冶 => (Loc.T("UI.Progression.TalentRow.31", (talent == Talent.武器鍛冶 ? Loc.T("UI.Progression.TalentRow.29") : Loc.T("UI.Progression.TalentRow.30"))), ForgeEffect(level)),
-            Talent.製薬 => (Loc.T("UI.Progression.TalentRow.32"), Loc.T("UI.Progression.TalentRow.33", (level - 1) / 6)),
-            Talent.道具製作 => (Loc.T("UI.Progression.TalentRow.34"), Loc.T("UI.Progression.TalentRow.35", (level - 1) / 10, 3 * (level - 1))),
-            Talent.製本 => (Loc.T("UI.Progression.TalentRow.36"), Loc.T("UI.Progression.TalentRow.37", 1 + (level - 1) / 12)),
-            Talent.読書 => (Loc.T("UI.Progression.TalentRow.38"), Loc.T("UI.Progression.TalentRow.39", Stats.Value(P, Stat.知力), Stats.Value(P, Stat.魔力))),
-            Talent.窃盗 => (Loc.T("Theft.Help"), Loc.T("Theft.Limit", Inventory.Kg(Society.TheftLimit(P)))),
+            Talent.Unarmed => (Loc.T("UI.Progression.TalentRow.01"), Loc.T("UI.Progression.TalentRow.02", Society.SkillDamage(level), Society.SkillAccuracy(level))),
+            Talent.Evasion => (Loc.T("UI.Progression.TalentRow.03"), Loc.T("UI.Progression.TalentRow.04", (level - 1) / 3, Sim.Evasion(P))),
+            Talent.Negotiation => (Loc.T("UI.Progression.TalentRow.05"), Loc.T("UI.Progression.TalentRow.06", 2 + Talents.Rapport(P), 12 + Talents.Rapport(P), Talents.Discount(P))),
+            Talent.Taming => (Loc.T("UI.Progression.TalentRow.07"), Loc.T("UI.Progression.TalentRow.08", Signed(Talents.Taming(P)), 15 + Talents.Taming(P), 30 + Talents.Taming(P))),
+            Talent.Foraging => (Loc.T("UI.Progression.TalentRow.09"), Loc.T("UI.Progression.TalentRow.10", Signed(Talents.Harvest(P)))),
+            Talent.Mixing => (Loc.T("UI.Progression.TalentRow.11"), Loc.T("UI.Progression.TalentRow.12", Signed(Talents.Coating(P)))),
+            Talent.Subdue => (Loc.T("UI.Progression.TalentRow.13"), Loc.T("UI.Progression.TalentRow.14", Talents.InitialUnrest(P))),
+            Talent.Swimming => (Loc.T("UI.Progression.TalentRow.15"), Loc.T("UI.Progression.TalentRow.16", Talents.Breath(P))),
+            Talent.Breakfall => (Loc.T("UI.Progression.TalentRow.17"), Loc.T("UI.Progression.TalentRow.18", Talents.Cushion(P))),
+            Talent.Farming => (Loc.T("UI.Progression.TalentRow.19"), Loc.T("UI.Progression.TalentRow.20", (level - 1) / 2, (level - 1) / 25)),
+            Talent.Felling => (Loc.T("UI.Progression.TalentRow.21"), Loc.T("UI.Progression.TalentRow.22", (level - 1) / 15)),
+            Talent.Mining => (Loc.T("UI.Progression.TalentRow.23"), Loc.T("UI.Progression.TalentRow.24", (level - 1) / 20)),
+            Talent.Detection => (Loc.T("UI.Progression.TalentRow.25"), Loc.T("UI.Progression.TalentRow.26", Stats.Value(P, Stat.Dexterity))),
+            Talent.Cooking => (Loc.T("UI.Progression.TalentRow.27"), Loc.T("UI.Progression.TalentRow.28", level - 1, 100 + Cooking.Bonus(P, null))),
+            Talent.WeaponSmith or Talent.ArmorSmith => (Loc.T("UI.Progression.TalentRow.31", (talent == Talent.WeaponSmith ? Loc.T("UI.Progression.TalentRow.29") : Loc.T("UI.Progression.TalentRow.30"))), ForgeEffect(level)),
+            Talent.Alchemy => (Loc.T("UI.Progression.TalentRow.32"), Loc.T("UI.Progression.TalentRow.33", (level - 1) / 6)),
+            Talent.Toolmaking => (Loc.T("UI.Progression.TalentRow.34"), Loc.T("UI.Progression.TalentRow.35", (level - 1) / 10, 3 * (level - 1))),
+            Talent.Binding => (Loc.T("UI.Progression.TalentRow.36"), Loc.T("UI.Progression.TalentRow.37", 1 + (level - 1) / 12)),
+            Talent.Reading => (Loc.T("UI.Progression.TalentRow.38"), Loc.T("UI.Progression.TalentRow.39", Stats.Value(P, Stat.Intellect), Stats.Value(P, Stat.Magic))),
+            Talent.Theft => (Loc.T("Theft.Help"), Loc.T("Theft.Limit", Inventory.Kg(Society.TheftLimit(P)))),
             _ => throw new ArgumentOutOfRangeException(nameof(talent))
         };
         return new($"{Column(Loc.Label(skill.Name), 12)}Lv {level,2}    {skill.Progress(P)}",
@@ -77,8 +77,8 @@ internal sealed partial class Adventure
     {
         int level = skill.Level(P);
         return new($"{Column(Loc.Label(skill.Name), 12)}Lv {level,2}    {skill.Progress(P)}",
-            Loc.T("UI.Progression.TechniqueRow.01", skill.Source!.Name, skill.Attribute, skill.Reward) +
-            Loc.T("UI.Progression.TechniqueRow.02", skill.Source.Name, skill.Describe(P)), null, level > 1 ? Gold : Paper);
+            Loc.T("UI.Progression.TechniqueRow.01", Loc.Label(skill.Source!.Name), skill.Attribute, skill.Reward) +
+            Loc.T("UI.Progression.TechniqueRow.02", Loc.Label(skill.Source.Name), skill.Describe(P)), null, level > 1 ? Gold : Paper);
     }
 
     Row AptitudeRow(SkillDefinition skill)
@@ -103,9 +103,6 @@ internal sealed partial class Adventure
             Loc.T("UI.Progression.AptitudeRow.11") + note,
             null, ability.Rate > 100 ? Moss : ability.Rate < 100 ? Coral : Paper);
     }
-
-    string ScrollPreview(Item item) => item.Identified && item.Kind == Kind.Scroll && item.Effect != "白紙" &&
-        item.WonderId.Length == 0 ? Loc.T("UI.Progression.ScrollPreview.01") + SpellSummary(item.Effect, item.Power) : "";
 
     decimal TameChance(Actor animal)
     {

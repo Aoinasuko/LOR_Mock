@@ -79,7 +79,7 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
                 placed = true;
                 break;
             }
-            if (!placed) throw new InvalidDataException($"ボス「{birth.Name}」を配置できる床が{site.Name}にありません。");
+            if (!placed) throw new InvalidDataException(Loc.T("Runtime.BossBirth.PlaceAll.01", birth.Name, site.Name));
         }
         g.BossBirths.Clear();
     }

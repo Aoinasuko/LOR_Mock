@@ -21,11 +21,11 @@ internal static partial class MartialArts
         if (art == null)
         {
             var available = Published(g);
-            if (available.Length == 0) throw new InvalidOperationException("技能書に記せる技能がまだ生まれていません。");
+            if (available.Length == 0) throw new InvalidOperationException(Loc.Text("Runtime.Manuals.Inscribe.01"));
             var rng = ModApi.RandomFor(g, "MartialArts.Reprint", g.NextId, Markets.Date(g));
             art = available[rng.Next(available.Length)];
         }
-        if (!art.HasManual) throw new ArgumentException("その技能に技能書はありません。", nameof(art));
+        if (!art.HasManual) throw new ArgumentException(Loc.Text("Runtime.Manuals.Inscribe.02"), nameof(art));
         book.ArtId = art.Id;
         book.Name = art.Name;
         book.Level = art.Level;
@@ -73,12 +73,12 @@ internal static partial class MartialArts
             var shape = EnemySkills.Form(rule);
             var form = shape switch
             {
-                Shape.自己中心 => ArtForm.Self,
-                Shape.吐息 => ArtForm.Breath,
-                Shape.円 => ArtForm.Sweep,
+                Shape.Self => ArtForm.Self,
+                Shape.Breath => ArtForm.Breath,
+                Shape.Ring => ArtForm.Sweep,
                 _ => rule.WeaponHits > 1 ? ArtForm.Flurry : ArtForm.Strike
             };
-            string key = rule.Effect is { } effect ? "効能・" + SharedEffects.Key(effect) : "";
+            string key = rule.Effect is { } effect ? "Effect:" + SharedEffects.Key(effect) : "";
             g.Arts.Add(new MartialArt(g.Arts.Count + 1, EnemySkills.Label(name), 0, 0, Loc.T("ArtsUI.Fixed"), form,
                 equipment, 1, (rule.Min + rule.Max) / 2, rule.WeaponHits > 0 ? rule.Power : 0,
                 rule.Self ? 0 : rule.Range, Math.Max(rule.WeaponHits, 1), rule.Self ? key : "",

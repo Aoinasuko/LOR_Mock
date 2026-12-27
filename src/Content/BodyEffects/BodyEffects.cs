@@ -32,7 +32,7 @@ public static partial class Sim
     internal static Actor? BodySource(Game g, int? id) => Originator(g, id);
     internal static void HealPart(Actor a, int slot, int amount) => Treat(a, slot, amount, false);
     internal static void ReopenCut(Game g, Actor? source, Actor a, Wound cut, int n) =>
-        Harm(g, source, a, cut.Slot, n, "古傷裂き", continuing: cut);
+        Harm(g, source, a, cut.Slot, n, Loc.Text("Runtime.BodyEffects.ReopenCut.01"), continuing: cut);
 }
 
 public static partial class Society
@@ -87,7 +87,7 @@ internal static class BodyEffects
         Show(Loc.T("Log.BodyEffects.Status.06"), b.Lifeline);
         Show(Loc.T("Log.BodyEffects.Status.07"), b.Haste);
         Show(Loc.T("Log.BodyEffects.Status.08"), b.Shield);
-        Show(Loc.Label("猫の目") + " ", b.CatsEye);
+        Show(Loc.Label("catsEye") + " ", b.CatsEye);
         return string.Join(" ", states);
     }
 
@@ -101,7 +101,7 @@ internal static class BodyEffects
     internal static void ClearCurses(Actor a, bool restoreFlight = false)
     {
         if (a.BodyClock is not { } b) return;
-        if (b.Wither > 0) Stats.Mutate(a, Stat.筋力, 5);
+        if (b.Wither > 0) Stats.Mutate(a, Stat.Strength, 5);
         b.Doom = b.Still = b.Fever = b.Wither = 0;
         b.DoomSource = b.FeverSource = null;
         b.Miasmas.Clear();
@@ -113,9 +113,9 @@ internal static class BodyEffects
 
     static void ReleaseShield(Actor a, BodyClock b)
     {
-        int prior = a.Innate.GetValueOrDefault("魔法") - b.Barrier;
-        if (prior == 0) a.Innate.Remove("魔法");
-        else a.Innate["魔法"] = prior;
+        int prior = a.Innate.GetValueOrDefault("magic") - b.Barrier;
+        if (prior == 0) a.Innate.Remove("magic");
+        else a.Innate["magic"] = prior;
         b.Shield = b.Barrier = 0;
     }
 
@@ -132,7 +132,7 @@ internal static class BodyEffects
         {
             if (--b.Doom == 0)
             {
-                Sim.KillByVitality(g, Sim.BodySource(g, b.DoomSource), a, "死の宣告");
+                Sim.KillByVitality(g, Sim.BodySource(g, b.DoomSource), a, "deathSentence");
                 return;
             }
             if (a == g.Player && b.Doom <= 3) g.Log(Loc.T("Log.BodyEffects.Tick.01", b.Doom));
@@ -142,7 +142,7 @@ internal static class BodyEffects
             if (g.At(a.X, a.Y, a.Z).Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis) b.Fever = 0;
             else if (--b.Fever % 3 == 0)
             {
-                Sim.BodyHit(g, Sim.BodySource(g, b.FeverSource), a, 0, 1, "熱病", "高熱", impact: false);
+                Sim.BodyHit(g, Sim.BodySource(g, b.FeverSource), a, 0, 1, Loc.Text("Runtime.BodyEffects.Tick.01"), Loc.Text("Runtime.BodyEffects.Tick.02"), impact: false);
                 if (!a.Alive) return;
             }
         }
@@ -160,7 +160,7 @@ internal static class BodyEffects
         if (b.Still > 0) b.Still--;
         if (b.CatsEye > 0) b.CatsEye--;
         if (b.Haste > 0 && --b.Haste == 0) a.MutationSpeed -= 30;
-        if (b.Wither > 0 && --b.Wither == 0) Stats.Mutate(a, Stat.筋力, 5);
+        if (b.Wither > 0 && --b.Wither == 0) Stats.Mutate(a, Stat.Strength, 5);
         if (b.Grounded > 0 && --b.Grounded == 0) RestoreFlight(a, b);
         if (b.Shield > 0 && --b.Shield == 0) ReleaseShield(a, b);
         if (b.Empty) a.BodyClock = null;
@@ -179,12 +179,12 @@ internal static class BodyEffects
             if (a != center)
             {
                 int ward = Sim.Resistance(a, 1, SharedEffects.Of(Essence.EraseSpecies).Element);
-                if (!Sim.Applies(g, 100, ward, magic ? Sim.Resistance(a, 1, "魔法") : 0)) continue;
+                if (!Sim.Applies(g, 100, ward, magic ? Sim.Resistance(a, 1, "magic") : 0)) continue;
                 CreatureLore.Engage(g, source, a);
                 if (source == g.Player && source != a && !a.Hostile && !a.Companion) Sim.Provoke(g, a);
             }
             a.Erased = true;
-            Sim.FatalHit(g, source, a, $"種族消滅（{race}）");
+            Sim.FatalHit(g, source, a, Loc.T("Runtime.BodyEffects.Erase.01", race));
         }
     }
 
@@ -225,7 +225,7 @@ internal static class BodyEffects
             case Essence.InstantHeal:
                 if (a.HasTrait("IsUndead"))
                 {
-                    Sim.WoundHit(g, source, a, 1, a.MaxHp[1], "神聖", "Burn", name);
+                    Sim.WoundHit(g, source, a, 1, a.MaxHp[1], "holy", "Burn", name);
                     return;
                 }
                 for (int i = 0; i < a.Hp.Length; i++) if (a.Hp[i] > 0) a.Hp[i] = a.MaxHp[i];
@@ -291,7 +291,7 @@ internal static class BodyEffects
             case Essence.ManaBurn:
                 int burn = Math.Min(a.Mp, n * 2);
                 a.Mp -= burn;
-                Hit(1, (burn + 1) / 2, "火傷");
+                Hit(1, (burn + 1) / 2, "Burn");
                 return;
             case Essence.BloodPrice:
                 if (!a.HasVitality || a.SpellStocks.Count == 0) return;
@@ -336,7 +336,7 @@ internal static class BodyEffects
                 Sim.ReopenCut(g, source, a, cut, n);
                 return;
             case Essence.Knockout:
-                Hit(0, Math.Max(1, n / 3), "打撲");
+                Hit(0, Math.Max(1, n / 3), "Bruise");
                 ChangeVitality(a, -Math.Min(Math.Max(0, a.VitalHp), (a.MaxHp[0] - a.Hp[0]) * 2));
                 break;
             case Essence.SnuffLight:
@@ -358,7 +358,7 @@ internal static class BodyEffects
                 Clock().Haste = Math.Max(Clock().Haste, turns);
                 break;
             case Essence.Wither:
-                if (Clock().Wither == 0) Stats.Mutate(a, Stat.筋力, -5);
+                if (Clock().Wither == 0) Stats.Mutate(a, Stat.Strength, -5);
                 Clock().Wither = Math.Max(Clock().Wither, turns);
                 break;
             case Essence.Fever:
@@ -389,7 +389,7 @@ internal static class BodyEffects
                 {
                     shield.Barrier = Math.Min(10, a.Mp);
                     a.Mp -= shield.Barrier;
-                    a.Innate["魔法"] = a.Innate.GetValueOrDefault("魔法") + shield.Barrier;
+                    a.Innate["magic"] = a.Innate.GetValueOrDefault("magic") + shield.Barrier;
                 }
                 shield.Shield = Math.Max(shield.Shield, turns);
                 break;
@@ -464,7 +464,7 @@ internal static class BodyEffects
                 return learned.Length > 0;
             case Essence.BlankPage:
                 if (Pick(bag.Where(i => i.Kind is Kind.Scroll or Kind.Book &&
-                    (i.Effect != "白紙" || i.Entries is { Count: > 0 }))) is not { } page) return false;
+                    (i.Effect != "Blank" || i.Entries is { Count: > 0 }))) is not { } page) return false;
                 if (source != null) source.Mp = Math.Min(source.MaxMp, source.Mp + Math.Min(n, page.Power));
                 Journals.Blank(page);
                 break;

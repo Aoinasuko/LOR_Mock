@@ -44,13 +44,13 @@ internal static class Scenarios
                 goal == Goal.Item && !ItemDefinitions.All.ContainsKey(target ?? "") ||
                 goal == Goal.Skill && !ModApi.ActionSkills.Contains(target) ||
                 goal == Goal.Hunt && string.IsNullOrWhiteSpace(target))
-                throw e.Error($"物語 {id} の目標、報酬、重複を確認してください。");
+                throw e.Error(Loc.T("Runtime.Scenarios.Load.01", id));
             string Key(string key)
             {
                 string value = e.Required(key);
-                if (!Loc.Keys.ContainsKey(value)) throw e.Error($"翻訳キー {value} がありません。");
+                if (!Loc.Keys.ContainsKey(value)) throw e.Error(Loc.T("Runtime.Scenarios.Load.02", value));
                 try { _ = string.Format(Loc.Keys[value], key is "history" or "welcome" ? new object[] { "" } : []); }
-                catch (FormatException) { throw e.Error($"翻訳キー {value} の引数が不正です。"); }
+                catch (FormatException) { throw e.Error(Loc.T("Runtime.Scenarios.Load.03", value)); }
                 return value;
             }
             All.Add(new(id, Loc.Xml("Scenarios", id, "name", e.Required("name")),
@@ -60,7 +60,7 @@ internal static class Scenarios
                 ModHooks.Bind<Scenario_Behavior>(e)));
         }
         int first = All.FindIndex(d => d.Id == Default);
-        if (first < 0) throw root.Error("既定の物語が必要です。");
+        if (first < 0) throw root.Error(Loc.Text("Runtime.Scenarios.Load.04"));
         (All[0], All[first]) = (All[first], All[0]);
     }
 

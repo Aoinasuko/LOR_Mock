@@ -10,10 +10,10 @@ public partial class Item
 
 internal static class Wands
 {
-    public const string ChargeSpell = "魔力充填";
+    public const string ChargeSpell = "recharge";
     sealed record Catalyst(MaterialDef Gem, int Charges, int Power);
     static Catalyst[] catalysts = [];
-    static ItemDef[] designs = [];
+    static ItemDef[] designs = [], fixedDesigns = [];
     static int minimum, maximum, gemWeight, chestChance;
     public static int Fee { get; private set; }
 
@@ -26,38 +26,48 @@ internal static class Wands
         foreach (var e in root.Elements())
         {
             if (e.Name != "Catalyst" || e.HasElements || !string.IsNullOrWhiteSpace(e.Value))
-                throw e.Error("触媒を Catalyst で指定してください。");
+                throw e.Error(Loc.Text("Runtime.Wands.Read.01"));
             e.Only("material", "charges", "power");
             string id = e.Required("material");
             if (!MaterialDefinitions.All.TryGetValue(id, out var material) || gems.Any(c => c.Gem == material))
-                throw e.Error($"不明または重複した触媒の材質「{id}」です。");
+                throw e.Error(Loc.T("Runtime.Wands.Read.02", id));
             gems.Add(new(material, e.Number("charges", 0, 30), e.Number("power", 0, 20)));
         }
-        if (gems.Count == 0) throw root.Error("触媒がありません。");
+        if (gems.Count == 0) throw root.Error(Loc.Text("Runtime.Wands.Read.03"));
         int low = root.Number("baseMin", 2, 60);
         (minimum, maximum, gemWeight, Fee, chestChance) = (low, root.Number("baseMax", low, 60),
             root.Number("gemWeight", 1, 10000), root.Number("fee", 1, 999),
             root.Number("chestChance", 0, 100));
         catalysts = gems.ToArray();
-        designs = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Wand).ToArray();
+        var all = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Wand);
+        designs = all.Where(d => d.Effect.Length == 0).ToArray();
+        fixedDesigns = all.Where(d => d.Effect.Length != 0).ToArray();
     }
 
-    static IEnumerable<Formula> Candidates(Game g) => Discipline.Spells(g).Where(f => SharedEffects.Allows(f, EffectSource.Wand));
+    internal static bool CanBind(Formula spell) =>
+        spell.Spell && spell.Form is Shape.Touch or Shape.Projectile or Shape.Beam &&
+        SharedEffects.Allows(spell, EffectSource.Wand);
 
-    // Only use research already published in this world. The item retains the
-    // formula it received, including its delivery, trigger and duration.
+    static IEnumerable<Formula> Candidates(Game g) => Discipline.Spells(g).Where(CanBind);
+    internal static bool Available(Game g) => fixedDesigns.Length > 0 || Candidates(g).Any();
+
+    // Copy published research only onto uninscribed designs. Fixed designs
+    // retain their exact spell and remain available before any discoveries.
     public static Item Make(Game g, Random rng, int level = 1, ItemDef? design = null)
     {
-        var pool = Candidates(g).ToArray();
-        if (pool.Length == 0) throw new InvalidOperationException("この時代には杖に封じる呪文がまだありません。");
-        var spell = pool[rng.Next(pool.Length)];
-        var def = design ?? designs[rng.Next(designs.Length)];
+        var pool = design is { Effect.Length: > 0 } || designs.Length == 0 ? [] : Candidates(g).ToArray();
+        var available = pool.Length == 0 ? fixedDesigns : designs;
+        if (available.Length == 0 && design is not { Effect.Length: > 0 })
+            throw new InvalidOperationException(Loc.Text("Runtime.Wands.Make.01"));
+        var def = design ?? available[rng.Next(available.Length)];
         var shaft = def.Materials[rng.Next(def.Materials.Length)];
         var gem = catalysts[rng.Next(catalysts.Length)];
         var wand = def.Create(g, shaft);
         Mount(wand, gem);
         wand.Charges = wand.MaxCharges = rng.Next(minimum, maximum + 1) + gem.Charges;
-        spell = Discipline.Inscription(g, spell, EffectSource.Wand, wand.Id);
+        var spell = wand.Formula ?? (pool.Length == 0
+            ? FixedFormulas.Spell(g, fixedDesigns[rng.Next(fixedDesigns.Length)].Effect)!
+            : Discipline.Inscription(g, pool[rng.Next(pool.Length)], EffectSource.Wand, wand.Id));
         wand.Formula = spell;
         wand.Effect = spell.Name;
         wand.Year = g.Year;
@@ -72,9 +82,11 @@ internal static class Wands
         wand.Power += gem.Power + (int)wand.Rarity;
         wand.Price = EffectPrices.Base(Kind.Wand, wand.Effect, spell, wand.Power, def.Price)
             + wand.MaxCharges * 2 + (wand.Power - def.Power) * 4;
-        wand.Name = ItemNames.Named(g, wand, Loc.Label(def.Name));
-        wand.Appearance = $"{gem.Gem.Name}を嵌めた{shaft.Name}の{def.Name}";
-        wand.Recipe = $"{shaft.Name}の軸に{gem.Gem.Name}を嵌め、{spell.Year}年の術を刻む";
+        wand.Name = def.Effect.Length == 0 ? ItemNames.Named(g, wand, def.Label) : def.Name;
+        wand.Appearance = Loc.T("Wand.Appearance", Loc.Label(gem.Gem.Name), Loc.Label(shaft.Name));
+        wand.Recipe = spell.Id.StartsWith("fixed-", StringComparison.Ordinal)
+            ? Loc.T("Wand.FixedRecipe", Loc.Label(shaft.Name), Loc.Label(gem.Gem.Name), Loc.Label(spell.Name))
+            : Loc.T("Wand.Recipe", Loc.Label(shaft.Name), Loc.Label(gem.Gem.Name), spell.Year);
         ItemLevels.Apply(wand, level);
         return wand;
     }
@@ -95,26 +107,30 @@ internal static class Wands
         wand.Power += 8 + gem.Power;
         var main = SharedEffects.Pick(rng, [Essence.Damage, Essence.Sword], EffectSource.Wand);
         var secondary = SharedEffects.Pick(rng, [Essence.Pain, Essence.Stone, Essence.Poison, Essence.Paralysis, Essence.ManaLost], EffectSource.Wand);
-        var shape = rng.Next(2) == 0 ? Shape.光線 : Shape.発射物;
-        var method = shape == Shape.光線 ? Delivery.光線 : Delivery.魔力波;
+        var shape = rng.Next(2) == 0 ? Shape.Beam : Shape.Projectile;
+        var method = shape == Shape.Beam ? Delivery.Ray : Delivery.Wave;
         var id = $"ancient-wand-{wand.Id}";
         var effects = SharedEffects.Stamp(g, id, [
             new(main, rng.Next(14, 21), 100, method),
             new(secondary, rng.Next(3, 8), rng.Next(5, 9) * 10, method)
         ]);
-        wand.Effect = Loc.T(shape == Shape.光線 ? "Eternal.Ray" : "Eternal.Bolt", Loc.Label(Flora.Label(main)));
+        wand.Effect = Loc.T(shape == Shape.Beam ? "Eternal.Ray" : "Eternal.Bolt", Loc.Label(Flora.Label(main)));
         wand.Formula = new(id, wand.Effect, 0, 0, "", "", effects, "", true, true, 0, rng.Next(8, 11), 0, shape);
     }
 
     public static void Stock(Game g, Actor mage, Random rng, int count)
     {
-        if (!Candidates(g).Any()) return;
-        for (int j = 0; j < count; j++) mage.Bag.Add(Make(g, rng, mage.Level));
+        if (!Available(g)) return;
+        for (int j = 0; j < count; j++)
+        {
+            var fixedDesign = j == 0 && fixedDesigns.Length > 0 ? fixedDesigns[rng.Next(fixedDesigns.Length)] : null;
+            mage.Bag.Add(Make(g, rng, mage.Level, fixedDesign));
+        }
     }
 
     public static void Treasure(Game g, Item chest)
     {
-        if (chest.Contents.Count >= chest.Power || !Candidates(g).Any()) return;
+        if (chest.Contents.Count >= chest.Power || !Available(g)) return;
         var rng = new Random(unchecked(g.Seed * 1201 + chest.Id * 653));
         if (rng.Next(100) >= chestChance) return;
         var wand = Make(g, rng);

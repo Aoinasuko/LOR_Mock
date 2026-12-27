@@ -14,6 +14,6 @@
   <Text key="Dip.Empty">使える薬や液体がない。</Text>
   <Text key="Dip.NoTarget">混ぜる薬や塗れる品がない。</Text>
   <Text key="Dip.NoGear">油を塗れる鞄や装備がない。</Text>
-  <Text key="Zap.Help">振る魔法杖を選び、狙いを定める。</Text>
+  <Text key="Zap.Help">魔法杖を振る。範囲は手・矢・光線。</Text>
   <Text key="Zap.Empty">魔法杖を持っていない。</Text>
 </Language>

@@ -6,7 +6,7 @@ public partial class Actor
     public ulong OpenStumps;
     public int? StumpSource;
 
-    public int PainLimit => Math.Max(1, Stats.Value(this, Stat.耐久) * 3);
+    public int PainLimit => Math.Max(1, Stats.Value(this, Stat.Endurance) * 3);
 
     public int Pain
     {
@@ -143,6 +143,6 @@ public static partial class Sim
         RemovePoison(ref a.Toxins, 1);
         int slot = g.Roll(a.Hp.Length);
         if (a.Hp[slot] <= 0) slot = HitLocation(g, a);
-        Harm(g, source, a, slot, strength, "毒", "毒", impact: false);
+        Harm(g, source, a, slot, strength, "poison", "poison", impact: false);
     }
 }

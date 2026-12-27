@@ -50,20 +50,9 @@
   <Text key="Text.Gear.Label.11">首</Text>
   <Text key="Text.Gear.Label.12">ペット</Text>
   <Text key="Text.Gear.SlotLabel.01">両手</Text>
-  <Text key="Text.Gear.Details.01">両手</Text>
-  <Text key="Text.Gear.Details.02">片手</Text>
-  <Text key="Text.Gear.Details.03">  射程 {0}</Text>
-  <Text key="Text.Gear.Details.04">  斬撃</Text>
-  <Text key="Text.Gear.Details.05">  打撃</Text>
   <Text key="Text.Gear.Details.06">左右の指</Text>
-  <Text key="Text.Gear.Details.07">{0}    付与 {1}</Text>
-  <Text key="Text.Gear.Details.08">    専用 {0}</Text>
   <Text key="Text.Gear.Details.09">攻撃</Text>
   <Text key="Text.Gear.Details.10">防御</Text>
-  <Text key="Gear.Modifiers">＝ステータス補正＝</Text>
-  <Text key="Gear.LocalResist">＝局所耐性＝</Text>
-  <Text key="Gear.WholeResist">＝全体耐性＝</Text>
-  <Text key="Gear.LevelBonus">Lv補正  {0} {1:+0;-0;±0}  {2} {3:+0;-0;±0}</Text>
   <Text key="Gear.Accuracy">命中</Text>
   <Text key="Gear.Evasion">回避</Text>
   <Text key="Gear.Regen">再生</Text>
@@ -432,20 +421,17 @@
   <Text key="Text.SocietyEquipment.Describe.16">ただの水。火を消せる。</Text>
   <Text key="Text.SocietyEquipment.Describe.17">有毒な液体。飲むと危険。</Text>
   <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全体HPと一部位の傷</Text>
-  <Text key="Text.SocietyEquipment.Describe.19">
-術の強さ {0}</Text>
-  <Text key="Text.SocietyEquipment.Describe.20">視界内の最寄りの敵を攻撃。</Text>
-  <Text key="Text.SocietyEquipment.Describe.21">基本回復量 {0}　全身・部位・傷</Text>
+  <Text key="Text.SocietyEquipment.Describe.21">全身の傷を{0}ずつ癒す。</Text>
   <Text key="Text.SocietyEquipment.Describe.22">基本{0}ターン、全身と荷物を保護。</Text>
   <Text key="Text.SocietyEquipment.Describe.23">基本{0}ターン照らす。</Text>
   <Text key="Text.SocietyEquipment.Describe.24">杖を基本{0}回分充填。</Text>
-  <Text key="Text.SocietyEquipment.Describe.25">荷物の先頭の未鑑定品を鑑定。</Text>
+  <Text key="Text.SocietyEquipment.Describe.25">所持品か装備中の品を1点鑑定する。</Text>
   <Text key="Text.SocietyEquipment.Describe.26">「{0}」を習得。術の強さ {1}
 </Text>
   <Text key="Text.SocietyEquipment.Describe.27">MPを使って魔法杖を充填。</Text>
   <Text key="Text.SocietyEquipment.Describe.28">部族との物々交換用。</Text>
   <Text key="Text.SocietyEquipment.Describe.29">リザナギアが与えた永遠の命の証。</Text>
-  <Text key="Text.SocietyEquipment.NoScrollTarget.01">巻物を使える相手も品物もない。</Text>
+  <Text key="Text.SocietyEquipment.NoScrollTarget.01">巻物を使える品物がない。</Text>
   <Text key="Text.SocietyRumors.DisplayName.01">何か</Text>
   <Text key="Text.SocietyRumors.Direction.01">北</Text>
   <Text key="Text.SocietyRumors.Direction.02">南</Text>

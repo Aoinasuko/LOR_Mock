@@ -74,7 +74,7 @@ internal static class SpellKnowledge
 {
     public static bool Unknown(Actor actor, string name) => actor.UntriedSpells.ContainsKey(name);
     public static string Label(Actor actor, string name) =>
-        actor.UntriedSpells.TryGetValue(name, out int number) ? $"不明な魔法 #{number}" : name;
+        actor.UntriedSpells.TryGetValue(name, out int number) ? Loc.T("Spell.Unknown", number) : Loc.Label(name);
 
     // A description in a journal or a conversation conveys the spell's
     // identity and school. It never supplies charges or changes its power.
@@ -92,6 +92,6 @@ internal static class SpellKnowledge
     public static void Reveal(Game g, string name)
     {
         if (g.Player.UntriedSpells.Remove(name, out int number))
-            g.Log($"【魔法の知識】不明な魔法 #{number} は「{name}」だった。");
+            g.Log(Loc.T("Spell.Revealed", number, Loc.Label(name)));
     }
 }

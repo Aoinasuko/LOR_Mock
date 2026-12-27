@@ -29,8 +29,8 @@ internal static partial class Roads
             Background = background
         };
         var rng = new Random(unchecked(g.Seed * 7771 + a.Id));
-        string[] first = ["ルク", "リラ", "サン", "モル", "ザハ", "フェ", "ゼル", "ハル", "トア", "グラ", "ミア", "ソル"];
-        string[] last = ["メル", "ザ", "ス", "ド", "ン", "ルカ", "ノア", "ドゥ", "リア", "ルナ", "セル", "ム"];
+        string[] first = [Loc.Text("Runtime.Bandits.Wanderer.01"), Loc.Text("Runtime.Bandits.Wanderer.02"), Loc.Text("Runtime.Bandits.Wanderer.03"), Loc.Text("Runtime.Bandits.Wanderer.04"), Loc.Text("Runtime.Bandits.Wanderer.05"), Loc.Text("Runtime.Bandits.Wanderer.06"), Loc.Text("Runtime.Bandits.Wanderer.07"), Loc.Text("Runtime.Bandits.Wanderer.08"), Loc.Text("Runtime.Bandits.Wanderer.09"), Loc.Text("Runtime.Bandits.Wanderer.10"), Loc.Text("Runtime.Bandits.Wanderer.11"), Loc.Text("Runtime.Bandits.Wanderer.12")];
+        string[] last = [Loc.Text("Runtime.Bandits.Wanderer.13"), Loc.Text("Runtime.Bandits.Wanderer.14"), Loc.Text("Runtime.Bandits.Wanderer.15"), Loc.Text("Runtime.Bandits.Wanderer.16"), Loc.Text("Runtime.Bandits.Wanderer.17"), Loc.Text("Runtime.Bandits.Wanderer.18"), Loc.Text("Runtime.Bandits.Wanderer.19"), Loc.Text("Runtime.Bandits.Wanderer.20"), Loc.Text("Runtime.Bandits.Wanderer.21"), Loc.Text("Runtime.Bandits.Wanderer.22"), Loc.Text("Runtime.Bandits.Wanderer.23"), Loc.Text("Runtime.Bandits.Wanderer.24")];
         string name = title + "・" + first[rng.Next(first.Length)] + last[rng.Next(last.Length)];
         a.Name = name;
         for (int n = 2; g.Actors.Any(t => t.Name == a.Name); n++) a.Name = name + n;
@@ -40,7 +40,7 @@ internal static partial class Roads
             var animals = CreatureDefinitions.Wildlife.SelectMany(row => row);
             type = animals.FirstOrDefault(s => s.Id == "horse") ?? animals.First(s => s.Diet == Diet.Herbivore);
             type.Apply(a);
-            a.Description = "交易品の革袋を背負っている。";
+            a.Description = Loc.Text("Runtime.Bandits.Wanderer.25");
             a.Color = Ink.Dim;
             Family.Wild(g, a);
         }
@@ -51,7 +51,7 @@ internal static partial class Roads
                 ? CreatureDefinitions.Bandits[rng.Next(CreatureDefinitions.Bandits.Length)]
                 : races[rng.Next(races.Length)].Type;
             type.Apply(a);
-            a.Description = rng.Next(3) switch { 0 => "眉に古傷のある旅人。", 1 => "琥珀の目、手縫いの外套。", _ => "日焼けした顔、長い三つ編み。" };
+            a.Description = rng.Next(3) switch { 0 => Loc.Text("Runtime.Bandits.Wanderer.26"), 1 => Loc.Text("Runtime.Bandits.Wanderer.27"), _ => Loc.Text("Runtime.Bandits.Wanderer.28") };
             a.Hostile = band != 0;
             a.Attack = band != 0 ? 5 : role == Role.Merchant ? 6 : 10;
             a.Defense = role == Role.Resident ? 5 : 2;
@@ -113,10 +113,10 @@ internal static partial class Roads
                     { SiteId: not 0 } or { Terrain: Terrain.Lava or Terrain.Fall }) build = false;
             if (!build) continue;
 
-            string[] colors = ["緋", "琥珀", "蒼", "漆黒", "白銀", "灰", "黄昏", "群青"];
-            string[] tokens = ["牙", "梟", "蠍", "鎖", "爪", "狼", "鴉", "角"];
-            string title = index % 2 == 0 ? "盗賊団" : "山賊団";
-            string name = colors[rng.Next(colors.Length)] + "の" + tokens[rng.Next(tokens.Length)] + title;
+            string[] colors = [Loc.Text("Runtime.Bandits.BuildCamp.01"), Loc.Text("Runtime.Bandits.BuildCamp.02"), Loc.Text("Runtime.Bandits.BuildCamp.03"), Loc.Text("Runtime.Bandits.BuildCamp.04"), Loc.Text("Runtime.Bandits.BuildCamp.05"), Loc.Text("Runtime.Bandits.BuildCamp.06"), Loc.Text("Runtime.Bandits.BuildCamp.07"), Loc.Text("Runtime.Bandits.BuildCamp.08")];
+            string[] tokens = [Loc.Text("Runtime.Bandits.BuildCamp.09"), Loc.Text("Runtime.Bandits.BuildCamp.10"), Loc.Text("Runtime.Bandits.BuildCamp.11"), Loc.Text("Runtime.Bandits.BuildCamp.12"), Loc.Text("Runtime.Bandits.BuildCamp.13"), Loc.Text("Runtime.Bandits.BuildCamp.14"), Loc.Text("Runtime.Bandits.BuildCamp.15"), Loc.Text("Runtime.Bandits.BuildCamp.16")];
+            string title = index % 2 == 0 ? Loc.Text("Runtime.Bandits.BuildCamp.17") : Loc.Text("Runtime.Bandits.BuildCamp.18");
+            string name = colors[rng.Next(colors.Length)] + Loc.Text("Runtime.Bandits.BuildCamp.19") + tokens[rng.Next(tokens.Length)] + title;
             if (g.Camps.Any(c => c.Name == name)) name = g.Site(way.A)!.Name + name;
             string location = Game.BearingFrom(watch.X, watch.Y, x, y);
             var camp = new BandCamp
@@ -129,8 +129,8 @@ internal static partial class Roads
                 NationId = fallen?.Id ?? 0,
                 Name = name,
                 Year = Math.Max(way.Year, fallen?.Ruined ?? way.Year),
-                Origin = (fallen == null ? "流浪の脱走兵" : $"{fallen.Ruined}年に滅びた{fallen.Name}の残党") +
-                    $"が集まり、{way.Name}から{location}の地に根城を築いた。"
+                Origin = (fallen == null ? Loc.Text("Runtime.Bandits.BuildCamp.20") : Loc.T("Runtime.Bandits.BuildCamp.21", fallen.Ruined, fallen.Name)) +
+                    Loc.T("Runtime.Bandits.BuildCamp.22", way.Name, location)
             };
             int height = g.At(watch.X, watch.Y).Height;
             for (int j = 1; j <= 4; j++)
@@ -149,9 +149,8 @@ internal static partial class Roads
                 }
             g.Pin(x, y).BandId = camp.Id;
             g.Camps.Add(camp);
-            g.History.Add(new(camp.Year, $"〈{name}の蜂起〉{camp.Origin}", way.A));
-            Write(g, watch, "街道の警告札", Loc.T("Bandit.Warning", name, location));
-            camp.WarningId = g.Ground.Find(i => i.X == watch.X && i.Y == watch.Y && i.Z == 0 && i.Name == "街道の警告札")?.Id ?? 0;
+            g.History.Add(new(camp.Year, Loc.T("Runtime.Bandits.BuildCamp.23", name, camp.Origin), way.A));
+            camp.WarningId = Write(g, watch, Loc.Text("Runtime.Bandits.BuildCamp.24"), Loc.T("Bandit.Warning", name, location))?.Id ?? 0;
             Recruit(g, camp);
             Recruit(g, camp);
             return true;
@@ -235,7 +234,7 @@ internal static partial class Roads
         g.At(camp.X, camp.Y).BandId = 0;
         if (camp.WarningId != 0 && g.Ground.Find(i => i.Id == camp.WarningId) is { } sign &&
             sign.Inscription.StartsWith(camp.Name, StringComparison.Ordinal))
-            sign.Inscription = $"{g.Year}年、{g.Player.Name}が{camp.Name}を討伐。安心してお通りください。";
+            sign.Inscription = Loc.T("Runtime.Bandits.Destroy.01", g.Year, g.Player.Name, camp.Name);
         // A mountain camp is part of a dungeon. Its tunnels and stairs survive the raid.
         if (camp.MountainSiteId == 0)
             for (int y = camp.Y - 2; y <= camp.Y + 2; y++)
@@ -259,11 +258,11 @@ internal static partial class Roads
             survivor.BandId = 0;
             survivor.Role = Role.Resident;
             survivor.Pursuit = null;
-            survivor.Background = "根城を失い、足を洗った元山賊。";
+            survivor.Background = Loc.Text("Runtime.Bandits.Destroy.02");
             survivor.HomeX = survivor.X;
             survivor.HomeY = survivor.Y;
         }
-        WorldGen.Record(g, "掃討戦", $"{g.Player.Name}が{camp.Name}の根城を壊し、街道に平穏が戻った。");
+        WorldGen.Record(g, Loc.Text("Runtime.Bandits.Destroy.03"), Loc.T("Runtime.Bandits.Destroy.04", g.Player.Name, camp.Name));
         g.Log(Loc.T("Log.Bandits.Destroy.02", camp.Name));
         return true;
     }

@@ -13,18 +13,18 @@ internal sealed partial class Adventure
                 text, use, Moss, Section: Loc.T("Skills.Actions"), DetailName: Loc.Label(skill.Name));
         Row ActionRow(Talent talent, Action use) => Skill(SkillDefinitions.Action(talent), TalentRow(talent).Text, use);
 
-        yield return Skill(SkillDefinitions.Action(Talent.窃盗),
+        yield return Skill(SkillDefinitions.Action(Talent.Theft),
             ArcLines(ArcText("SkillConditions"), Loc.T("Theft.Help"), Loc.T("Theft.Limit", Inventory.Kg(Society.TheftLimit(P))),
                 ArcText("TheftOutcome")), () => TheftMenu(() => Spells(first)));
-        yield return ActionRow(Talent.探知, () => Act(() => Traps.Search(g)));
+        yield return ActionRow(Talent.Detection, () => Act(() => Traps.Search(g)));
         yield return Skill(Fishing.Skill, ArcLines(ArcText("SkillConditions"), Loc.T("Fishing.Guide", Fishing.MinTiles)), FishingMenu);
-        yield return ActionRow(Talent.農業, FarmingMenu);
-        yield return ActionRow(Talent.料理, CookingMenu);
-        yield return ActionRow(Talent.武器鍛冶, () => Patterns(Kind.Weapon));
-        yield return ActionRow(Talent.防具鍛冶, () => Patterns(Kind.Armor));
-        yield return ActionRow(Talent.製薬, () => Plans(Kind.Potion));
-        yield return ActionRow(Talent.道具製作, () => Plans(Kind.Tool));
-        yield return ActionRow(Talent.製本, () => Plans(Kind.Book));
+        yield return ActionRow(Talent.Farming, FarmingMenu);
+        yield return ActionRow(Talent.Cooking, CookingMenu);
+        yield return ActionRow(Talent.WeaponSmith, () => Patterns(Kind.Weapon));
+        yield return ActionRow(Talent.ArmorSmith, () => Patterns(Kind.Armor));
+        yield return ActionRow(Talent.Alchemy, () => Plans(Kind.Potion));
+        yield return ActionRow(Talent.Toolmaking, () => Plans(Kind.Tool));
+        yield return ActionRow(Talent.Binding, () => Plans(Kind.Book));
     }
 
     void TheftMenu(Action back, Furnishing? focus = null)
@@ -40,7 +40,7 @@ internal sealed partial class Adventure
 
     void TheftAt(int x, int y, Action back, Furnishing? focus = null)
     {
-        string title = Loc.T("Theft.Title", Talents.Level(P, Talent.窃盗));
+        string title = Loc.T("Theft.Title", Talents.Level(P, Talent.Theft));
         string limit = Loc.T("Theft.Limit", Inventory.Kg(Society.TheftLimit(P)));
         var sources = new List<Row>();
         void Add(string name, Actor? carrier, IEnumerable<Item> items, int color, string? origin = null)

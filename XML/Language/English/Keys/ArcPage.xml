@@ -40,16 +40,16 @@
   <Text key="ArcPage.AfterHit">[After impact]</Text>
   <Text key="ArcPage.Cloud">{0} lingers for {2} turns within {1} tiles.</Text>
   <Text key="ArcPage.Inhale">[When inhaling {0}]</Text>
-  <Text key="ArcPage.Shape.通常">Standard</Text>
-  <Text key="ArcPage.Shape.罠">Trap</Text>
-  <Text key="ArcPage.Shape.発射物">Projectile</Text>
-  <Text key="ArcPage.Shape.接触">Touch</Text>
-  <Text key="ArcPage.Shape.光線">Ray</Text>
-  <Text key="ArcPage.Shape.自己中心">Self-centered</Text>
-  <Text key="ArcPage.Shape.霧">Mist</Text>
-  <Text key="ArcPage.Shape.飛散">Spray</Text>
-  <Text key="ArcPage.Shape.液溜まり">Pool</Text>
-  <Text key="ArcPage.Shape.塗布">Coating</Text>
+  <Text key="ArcPage.Shape.Normal">Standard</Text>
+  <Text key="ArcPage.Shape.Trap">Trap</Text>
+  <Text key="ArcPage.Shape.Projectile">Projectile</Text>
+  <Text key="ArcPage.Shape.Touch">Touch</Text>
+  <Text key="ArcPage.Shape.Beam">Ray</Text>
+  <Text key="ArcPage.Shape.Self">Self-centered</Text>
+  <Text key="ArcPage.Shape.Mist">Mist</Text>
+  <Text key="ArcPage.Shape.Splash">Spray</Text>
+  <Text key="ArcPage.Shape.Pool">Pool</Text>
+  <Text key="ArcPage.Shape.Coat">Coating</Text>
   <Text key="ArcPage.EnhanceTarget">One item eligible for enhancement.</Text>
   <Text key="ArcPage.Friends">You and your companions.</Text>
   <Text key="ArcPage.Direct">Creatures in the line of fire, including allies.</Text>
@@ -83,4 +83,5 @@
   <Text key="ArcPage.SkillConditions">[Requirements]</Text>
   <Text key="ArcPage.TheftOutcome">[On success]&#10;The stolen item goes in your pack.&#10;[When spotted]&#10;Affinity drops by 30 for the owner and 15 for witnesses.&#10;Town guards will pursue you.</Text>
   <Text key="ArcPage.Attack">Hit chance {0}%  Power {1}</Text>
+  <Text key="ArcPage.ScrollHeal">Restore {0} overall HP and heal each body part by {1}.</Text>
 </Language>

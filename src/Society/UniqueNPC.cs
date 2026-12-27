@@ -19,7 +19,7 @@ internal static class UniqueNPC
         {
             a.UniqueNpcId = Id;
             a.Glyph = Glyph;
-            a.Wits = Intellect.高い;
+            a.Wits = Intellect.High;
             a.Sex = Sex;
             a.Ancestry = null;
             a.Skills = [.. Skills];
@@ -41,10 +41,10 @@ internal static class UniqueNPC
     // profiles resolve their references once all of those tables are ready.
     internal static XElement ReadBoss(XElement root)
     {
-        if (root.Elements("Boss").Count() != 1) throw root.Error("Boss を1体だけ指定してください。");
+        if (root.Elements("Boss").Count() != 1) throw root.Error(Loc.Text("Runtime.UniqueNPC.ReadBoss.01"));
         var boss = root.Element("Boss")!;
         BossId = boss.Required("id");
-        if (BossId == "random") throw boss.Error("random は予約語です。");
+        if (BossId == "random") throw boss.Error(Loc.Text("Runtime.UniqueNPC.ReadBoss.02"));
         residents = root.Elements("Resident").ToArray();
         return boss;
     }
@@ -54,28 +54,28 @@ internal static class UniqueNPC
         profiles.Clear();
         foreach (var row in residents)
         {
-            if (row.Name != "Resident" || row.HasElements) throw row.Error("Resident を指定してください。");
+            if (row.Name != "Resident" || row.HasElements) throw row.Error(Loc.Text("Runtime.UniqueNPC.LoadResidents.01"));
             row.Only("id", "glyph", "isUnique", "name", "species", "color", "age", "sex", "baseLevel", "skills", "personalityValues", "traits", "description", "background", "greeting");
             string id = row.Required("id");
             string Label(string field) => Loc.Xml("UniqueNPC", id, field, row.Required(field));
             if (id == "random" || id == BossId || profiles.ContainsKey(id) || profiles.Values.Any(p => p.Name == Label("name")))
-                throw row.Error($"住民「{id}」のIDまたは名前が重複しているか、予約語 random が使われています。");
+                throw row.Error(Loc.T("Runtime.UniqueNPC.LoadResidents.02", id));
             string kind = row.Required("species");
             var residentType = CreatureDefinitions.TownRaces.FirstOrDefault(p => p.Type.Name == kind)?.Type
-                ?? throw row.Error($"住民の種族「{kind}」を指定できません。");
+                ?? throw row.Error(Loc.T("Runtime.UniqueNPC.LoadResidents.03", kind));
             string rgb = row.Required("color");
             if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.AllowHexSpecifier,
-                CultureInfo.InvariantCulture, out int color)) throw row.Error("color は6桁の16進数です。");
+                CultureInfo.InvariantCulture, out int color)) throw row.Error(Loc.Text("Runtime.UniqueNPC.LoadResidents.04"));
             var skills = ((string?)row.Attribute("skills") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             if (skills.Distinct().Count() != skills.Length || skills.Any(s => !EnemySkills.Names.Contains(s)))
-                throw row.Error("Abilities は AbilityDef の技を重複なしで指定してください。");
+                throw row.Error(Loc.Text("Runtime.UniqueNPC.LoadResidents.05"));
             Dictionary<string, int> personalityValues = [];
             foreach (var part in ((string?)row.Attribute("personalityValues") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             {
                 var pair = part.Split(':');
                 if (pair.Length != 2 || !Personality.Axes.Any(a => a.Id == pair[0]) ||
                     !int.TryParse(pair[1], out int n) || n is < -100 or > 100 || !personalityValues.TryAdd(pair[0], n))
-                    throw row.Error($"性格「{part}」は軸IDと -100～100 の値で指定してください。");
+                    throw row.Error(Loc.T("Runtime.UniqueNPC.LoadResidents.06", part));
             }
             profiles.Add(id, new(id, Label("name"), residentType, Label("description"), Label("background"), color,
                 row.Number("age", 18, 9999), row.Choice<Sex>("sex"), row.Number("baseLevel", 1, ItemLevels.MaxLevel),

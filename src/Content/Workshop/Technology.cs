@@ -77,7 +77,7 @@ internal static class Technology
         var previous = g.Discoveries.Where(d => d.Product.Kind == kind && d.Learned.ContainsKey(town.Id))
             .MaxBy(d => d.Stage);
         var basis = g.Catalog.Where(i => i.Year < year && i.Kind == kind &&
-            (drug ? i.Effect is "治癒" or "魔力" or "解毒" || i.Formula is { Offensive: false } : Gear.Slot(i) == WearSlot.Body) &&
+            (drug ? i.Effect is "heal" or "mana" or "antidote" || i.Formula is { Offensive: false } : Gear.Slot(i) == WearSlot.Body) &&
             i.Rarity <= Rarity.Rare).ToArray();
         if (basis.Length == 0) return;
         Item parent = previous?.Product ?? basis[rng.Next(basis.Length)];

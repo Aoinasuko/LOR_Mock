@@ -37,8 +37,8 @@ internal static class Detention
         a.Pursuit = null;
         a.Will = Math.Clamp(45 + a.Attack * 3, 50, 100);
         a.Unrest = Talents.InitialUnrest(g.Player);
-        Talents.Train(g, g.Player, Talent.制圧);
-        Stats.Gain(g, g.Player, Stat.筋力, 4);
+        Talents.Train(g, g.Player, Talent.Subdue);
+        Stats.Gain(g, g.Player, Stat.Strength, 4);
         if (a.CaravanId != 0) Roads.LeaveCaravan(g, a);
         a.BandId = 0;
         a.Affinity = -100;
@@ -178,7 +178,7 @@ internal static class Detention
             var p = g.Player;
             a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
             g.Log(Loc.T("Log.Detention.Free.01", a.DisplayName(g)));
-            WorldGen.Record(g, "の蜂起", $"{a.DisplayName(g)}が{p.Name}に反旗を翻した。");
+            WorldGen.Record(g, Loc.Text("Runtime.Detention.Free.01"), Loc.T("Runtime.Detention.Free.02", a.DisplayName(g), p.Name));
         }
         else g.Log(a.DisplayName(g) + Loc.T("Log.Detention.Free.02"));
     }

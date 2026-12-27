@@ -36,13 +36,6 @@ public static partial class Sim
         Die(g, source, target, Witnessed(g, source, target));
     }
 
-    internal static void KnockOut(Actor a, int depth = 0)
-    {
-        if (!a.Alive || !a.HasVitality) return;
-        a.VitalLoss = Math.Max(a.VitalLoss, a.MaxVitalHp - Math.Max(0, a.FaintHp - depth));
-        SyncVitality(a);
-    }
-
     static void RestoreVitality(Actor a, int amount)
     {
         if (!a.HasVitality || a.VitalLoss == 0) return;

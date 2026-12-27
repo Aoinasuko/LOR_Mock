@@ -50,4 +50,4 @@ MOD の `XML/Patches/FirePrice.xml` で火炎の魔法書の標準額と光線�
 </DefPatches>
 ```
 
-DLLからは `ModApi.EffectBasePrice("Fire", EffectSource.Spell, 35, Shape.光線)` で単一効能の基礎価格を参照できる。標準データでは56、上のMODを適用した場合は65を返す。第4引数を省くと用途の標準額、該当する設定がなければ `null` を返す。
+DLLからは `ModApi.EffectBasePrice("Fire", EffectSource.Spell, 35, Shape.Beam)` で単一効能の基礎価格を参照できる。標準データでは56、上のMODを適用した場合は65を返す。第4引数を省くと用途の標準額、該当する設定がなければ `null` を返す。

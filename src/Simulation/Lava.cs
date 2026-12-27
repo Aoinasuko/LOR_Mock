@@ -21,8 +21,8 @@ public static partial class Sim
         // This pulse uses the wards in force at contact, even if an enchanted
         // garment breaks. Burn carried items before a lethal hit drops them.
         var source = Originator(g, tile.Flood?.Owner);
-        int bodyWard = Resistance(a, 1, "火炎");
-        int wholeWard = Society.Resistance(a, -1, "火炎");
+        int bodyWard = Resistance(a, 1, "fire");
+        int wholeWard = Society.Resistance(a, -1, "fire");
         using var impact = new ItemGuard.Impact(g);
         foreach (var gear in Society.Equipped(a))
             Wear(g, a, gear, Hazard.Fire, heat, wholeWard: wholeWard);
@@ -50,6 +50,6 @@ public static partial class Sim
         if (damaged > 0 && Ally(a))
             g.Log(Loc.T(destroyed == 0 ? "Lava.Items" : "Lava.Destroyed", Who(g, a), damaged, destroyed), LogTone.Danger);
         if (Ally(a) && bodyWard < 20) Afflicted(g, a, "Lava");
-        Harm(g, source, a, 1, heat, "溶岩", "火炎", wardAtContact: bodyWard);
+        Harm(g, source, a, 1, heat, Loc.Text("Runtime.Lava.LavaContact.01"), "fire", wardAtContact: bodyWard);
     }
 }

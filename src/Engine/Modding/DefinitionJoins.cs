@@ -9,7 +9,7 @@ namespace Resanagia;
 internal static partial class DefinitionTables
 {
     static XElement One(string type) => Rows(type).Count == 1 ? Rows(type)[0]
-        : throw new InvalidDataException($"{type} は具体定義を1件指定してください。");
+        : throw new InvalidDataException(Loc.T("Runtime.DefinitionJoins.One.01", type));
 
     static void Join(Dictionary<string, XElement> tables)
     {
@@ -21,7 +21,7 @@ internal static partial class DefinitionTables
             var def = One(type);
             foreach (var value in def.Elements())
                 if (value.Name != "ID" && !fields.Any(f => f.Name == value.Name))
-                    throw value.Error($"未定義の設定 {value.Name} です。");
+                    throw value.Error(Loc.T("Runtime.DefinitionJoins.Join.01", value.Name));
             foreach (var (name, table, key) in fields)
                 Set(Table(table), key, Value(def,name), def.Element(name)!);
         }
@@ -36,12 +36,12 @@ internal static partial class DefinitionTables
             var plan = Row(def, "Plan", "SupportRadius", "SturdySpan");
             if (def.Element("SupportRadius") is { } radius)
             {
-                if (plan.Required("kind") != "Floor") throw radius.Error("SupportRadius は Floor 専用です。");
+                if (plan.Required("kind") != "Floor") throw radius.Error(Loc.Text("Runtime.DefinitionJoins.Join.02"));
                 Set(Table("Furniture"), "supportRadius", Value(def,"SupportRadius"), radius);
             }
             if (def.Element("SturdySpan") is { } span)
             {
-                if (plan.Required("kind") != "SturdyFloor") throw span.Error("SturdySpan は SturdyFloor 専用です。");
+                if (plan.Required("kind") != "SturdyFloor") throw span.Error(Loc.Text("Runtime.DefinitionJoins.Join.03"));
                 Set(Table("Furniture"), "sturdySpan", Value(def,"SturdySpan"), span);
             }
             Table("Furniture").Add(plan);
@@ -62,7 +62,7 @@ internal static partial class DefinitionTables
         foreach (var def in Rows("RarityDef"))
         {
             Table("Display").Add(Row(def, "Rarity", "Enchantments"));
-            var counts = Row(def.Element("Enchantments") ?? throw def.Error("Enchantments が必要です。"), "Count");
+            var counts = Row(def.Element("Enchantments") ?? throw def.Error(Loc.Text("Runtime.DefinitionJoins.Join.04")), "Count");
             Set(counts, "rarity", Id(def), def);
             Table("Enchantments").Add(counts);
         }
@@ -70,7 +70,7 @@ internal static partial class DefinitionTables
         foreach (var def in Rows("EnchantmentDef"))
         {
             var pool = Table("Enchantments").Element(Value(def,"Pool"));
-            if (pool == null || pool.Name == "Count") throw def.Error("Pool は Normal または Special です。");
+            if (pool == null || pool.Name == "Count") throw def.Error(Loc.Text("Runtime.DefinitionJoins.Join.05"));
             pool.Add(Row(def, Value(def,"Kind"), "Kind", "Pool"));
         }
 
@@ -80,7 +80,7 @@ internal static partial class DefinitionTables
         foreach (var attack in Rows("ElementAttackDef"))
         {
             if (!elements.TryGetValue(Value(attack,"ElementID"), out var element))
-                throw attack.Error("ElementID が不明です。");
+                throw attack.Error(Loc.Text("Runtime.DefinitionJoins.Join.06"));
             element.Add(Row(attack, "Attack", "ElementID", "ID"));
         }
         Table("Elements").Add(elements.Values);
@@ -98,7 +98,7 @@ internal static partial class DefinitionTables
 
         var martial = One("TechniqueGenerationDef");
         foreach (string key in new[] { "Names", "Effects" })
-            Table("MartialArts").Add(Row(martial.Element(key) ?? throw martial.Error($"{key} が必要です。"), key));
+            Table("MartialArts").Add(Row(martial.Element(key) ?? throw martial.Error(Loc.T("Runtime.DefinitionJoins.Join.07", key)), key));
         foreach (var def in Rows("PlantDef"))
         {
             Table("Plants").Add(Row(def, "Plant", "Exposure"));
@@ -123,7 +123,7 @@ internal static partial class DefinitionTables
         {
             string kind = Value(def, "Kind");
             if (kind is "Tool" or "Food" or "Container")
-                throw def.Error($"{kind} は {kind}Def に記入してください。");
+                throw def.Error(Loc.T("Runtime.DefinitionJoins.Join.08", kind, kind));
             Table("Items").Add(Row(def, kind, "Kind"));
         }
         foreach (var def in Rows("ContainerDef")) Table("Items").Add(Row(def,"Container"));
@@ -158,7 +158,7 @@ internal static partial class DefinitionTables
             {
                 "AncientTool" => "AncientToolOrigins", "AncientWonder" => "AncientWonders",
                 "Tool" => "ToolOrigins", "Faith" => "FaithOrigins",
-                _ => throw def.Error("来歴の Category が不明です。")
+                _ => throw def.Error(Loc.Text("Runtime.DefinitionJoins.Join.09"))
             };
             Table(target).Add(Row(def, "Origin", "Category"));
         }

@@ -14,20 +14,20 @@ internal static class SmallTalk
         HashSet<string> ids = [];
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Line" || e.HasElements) throw e.Error("世間話は Line で定義してください。");
+            if (e.Name != "Line" || e.HasElements) throw e.Error(Loc.Text("Runtime.SmallTalk.Load.01"));
             e.Only("id", "axis", "side", "text");
             string id = e.Required("id"), axis = e.Required("axis");
-            if (!ids.Add(id)) throw e.Error($"世間話の ID「{id}」が重複しています。");
-            if (!Personality.Axes.Any(a => a.Id == axis)) throw e.Error($"性格「{axis}」は未定義です。");
+            if (!ids.Add(id)) throw e.Error(Loc.T("Runtime.SmallTalk.Load.02", id));
+            if (!Personality.Axes.Any(a => a.Id == axis)) throw e.Error(Loc.T("Runtime.SmallTalk.Load.03", axis));
             int sign = e.Required("side") switch
             {
                 "left" => -1, "right" => 1,
-                _ => throw e.Error("side は left か right を指定してください。")
+                _ => throw e.Error(Loc.Text("Runtime.SmallTalk.Load.04"))
             };
             if (!lines.TryGetValue((axis, sign), out var pool)) lines[(axis, sign)] = pool = [];
             pool.Add(Loc.Xml("SmallTalk", id, "text", e.Required("text")));
         }
-        if (lines.Count == 0) throw root.Error("世間話を 1 件以上指定してください。");
+        if (lines.Count == 0) throw root.Error(Loc.Text("Runtime.SmallTalk.Load.05"));
     }
 
     // Match the three strongest traits in the character sheet, ignoring axes with no dialogue.

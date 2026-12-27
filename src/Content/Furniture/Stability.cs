@@ -239,9 +239,9 @@ public static partial class Sim
             g.Log(Loc.T("Log.Stability.CollapseHit.01", Who(g, a), Game.LevelName(a.Z)));
         int amount = debris.CollapseDamage +
             Math.Clamp(debris.WeightPercent / 20, 1, 10);
-        string cause = debris.Name + "の崩落";
-        Harm(g, source, a, 1, amount * 2 / 3, cause, "物理", "打撲");
-        Harm(g, source, a, g.Roll(4, 6), amount - amount * 2 / 3, cause, "物理", "打撲");
+        string cause = debris.Name + Loc.Text("Runtime.Stability.CollapseHit.01");
+        Harm(g, source, a, 1, amount * 2 / 3, cause, "physical", "Bruise");
+        Harm(g, source, a, g.Roll(4, 6), amount - amount * 2 / 3, cause, "physical", "Bruise");
         if (g.At(a.X, a.Y, a.Z).Aquatic) EnterWater(g, a);
         Arrive(g, a);
         if (a == g.Player && a.Alive) EnterTile(g);

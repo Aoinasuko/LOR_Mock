@@ -108,7 +108,7 @@
     <ID>specialBonusAttack</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>攻撃</Target>
+    <Target>Attack</Target>
     <Min>5</Min>
     <Max>9</Max>
     <Weight>6</Weight>
@@ -118,7 +118,7 @@
     <ID>specialBonusDefense</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>防御</Target>
+    <Target>Defense</Target>
     <Min>4</Min>
     <Max>8</Max>
     <Weight>6</Weight>
@@ -128,7 +128,7 @@
     <ID>specialBonusAccuracy</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>命中</Target>
+    <Target>Accuracy</Target>
     <Min>12</Min>
     <Max>22</Max>
     <Weight>5</Weight>
@@ -138,7 +138,7 @@
     <ID>specialBonusEvasion</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>回避</Target>
+    <Target>Evasion</Target>
     <Min>10</Min>
     <Max>18</Max>
     <Weight>5</Weight>
@@ -148,7 +148,7 @@
     <ID>specialBonusSpeed</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>速度</Target>
+    <Target>Speed</Target>
     <Min>12</Min>
     <Max>24</Max>
     <Weight>6</Weight>
@@ -158,7 +158,7 @@
     <ID>specialBonusSpellPower</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Min>6</Min>
     <Max>12</Max>
     <Weight>5</Weight>
@@ -168,7 +168,7 @@
     <ID>specialCastAmplification</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>詠唱増幅</Target>
+    <Target>SpellAmplification</Target>
     <Min>25</Min>
     <Max>45</Max>
     <Weight>4</Weight>
@@ -178,7 +178,7 @@
     <ID>specialBonusRegeneration</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>再生</Target>
+    <Target>Regeneration</Target>
     <Min>2</Min>
     <Max>4</Max>
     <Weight>5</Weight>
@@ -188,7 +188,7 @@
     <ID>specialBonusAttackDown</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>攻撃</Target>
+    <Target>Attack</Target>
     <Min>-8</Min>
     <Max>-4</Max>
     <Weight>5</Weight>
@@ -198,7 +198,7 @@
     <ID>specialBonusDefenseDown</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>防御</Target>
+    <Target>Defense</Target>
     <Min>-8</Min>
     <Max>-4</Max>
     <Weight>5</Weight>
@@ -208,7 +208,7 @@
     <ID>specialBonusAccuracyDown</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>命中</Target>
+    <Target>Accuracy</Target>
     <Min>-20</Min>
     <Max>-12</Max>
     <Weight>5</Weight>
@@ -218,7 +218,7 @@
     <ID>specialBonusSpeedDown</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>速度</Target>
+    <Target>Speed</Target>
     <Min>-24</Min>
     <Max>-12</Max>
     <Weight>5</Weight>
@@ -228,7 +228,7 @@
     <ID>specialBonusRegenerationDown</ID>
     <Pool>Special</Pool>
     <Kind>Bonus</Kind>
-    <Target>再生</Target>
+    <Target>Regeneration</Target>
     <Min>-4</Min>
     <Max>-2</Max>
     <Weight>5</Weight>
@@ -238,7 +238,7 @@
     <ID>specialStatStrength</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>筋力</Target>
+    <Target>Strength</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -248,7 +248,7 @@
     <ID>specialStatEndurance</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>耐久</Target>
+    <Target>Endurance</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -258,7 +258,7 @@
     <ID>specialStatDexterity</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>器用</Target>
+    <Target>Dexterity</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -268,7 +268,7 @@
     <ID>specialStatIntellect</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>知力</Target>
+    <Target>Intellect</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -278,7 +278,7 @@
     <ID>specialStatMagic</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -288,7 +288,7 @@
     <ID>specialStatCharm</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>魅力</Target>
+    <Target>Charisma</Target>
     <Min>4</Min>
     <Max>6</Max>
     <Weight>5</Weight>
@@ -298,7 +298,7 @@
     <ID>specialStatStrengthDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>筋力</Target>
+    <Target>Strength</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -308,7 +308,7 @@
     <ID>specialStatEnduranceDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>耐久</Target>
+    <Target>Endurance</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -318,7 +318,7 @@
     <ID>specialStatDexterityDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>器用</Target>
+    <Target>Dexterity</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -328,7 +328,7 @@
     <ID>specialStatIntellectDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>知力</Target>
+    <Target>Intellect</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -338,7 +338,7 @@
     <ID>specialStatMagicDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -348,7 +348,7 @@
     <ID>specialStatCharmDown</ID>
     <Pool>Special</Pool>
     <Kind>Stat</Kind>
-    <Target>魅力</Target>
+    <Target>Charisma</Target>
     <Min>-6</Min>
     <Max>-4</Max>
     <Weight>3</Weight>
@@ -446,7 +446,7 @@
     <ID>specialSenseInfrared</ID>
     <Pool>Special</Pool>
     <Kind>Sense</Kind>
-    <Target>赤外線</Target>
+    <Target>Infrared</Target>
     <Min>12</Min>
     <Max>20</Max>
     <Weight>4</Weight>
@@ -456,7 +456,7 @@
     <ID>specialSenseTelepathy</ID>
     <Pool>Special</Pool>
     <Kind>Sense</Kind>
-    <Target>テレパシー</Target>
+    <Target>Telepathy</Target>
     <Min>10</Min>
     <Max>20</Max>
     <Weight>4</Weight>

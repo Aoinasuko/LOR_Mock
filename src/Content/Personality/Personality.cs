@@ -30,13 +30,13 @@ internal static class Personality
         HashSet<string> ids = [];
         foreach (var e in root.Elements())
         {
-            if (e.Name != "Axis" || e.HasElements) throw e.Error("性格は Axis で定義してください。");
+            if (e.Name != "Axis" || e.HasElements) throw e.Error(Loc.Text("Runtime.Personality.Read.01"));
             e.Only("id", "left", "right", "weight", "complementary", "effect", "amount");
             string id = e.Required("id"), left = e.Required("left"), right = e.Required("right");
-            if (!ids.Add(id)) throw e.Error($"性格の ID「{id}」が重複しています。");
-            if (left == right) throw e.Error("left と right は異なる性格にしてください。");
+            if (!ids.Add(id)) throw e.Error(Loc.T("Runtime.Personality.Read.02", id));
+            if (left == right) throw e.Error(Loc.Text("Runtime.Personality.Read.03"));
             if ((e.Attribute("effect") == null) != (e.Attribute("amount") == null))
-                throw e.Error("effect と amount は両方を指定してください。");
+                throw e.Error(Loc.Text("Runtime.Personality.Read.04"));
             TraitEffect? effect = e.Attribute("effect") == null ? null : e.Choice<TraitEffect>("effect");
             // String.GetHashCode varies by process. A stable axis seed keeps generation independent of XML ordering.
             int salt = 17517;
@@ -44,7 +44,7 @@ internal static class Personality
             axes.Add(new(id, left, right, e.Number("weight", 1, 100), e.Flag("complementary"),
                 effect, effect == null ? 0 : e.Number("amount", -100, 100), salt));
         }
-        if (axes.Count < 3) throw root.Error("性格の軸を 3 つ以上指定してください。");
+        if (axes.Count < 3) throw root.Error(Loc.Text("Runtime.Personality.Read.05"));
         Axes = axes.ToArray();
         effects = Enum.GetValues<TraitEffect>().Select(key => Axes.Where(x => x.Effect == key).ToArray()).ToArray();
     }
@@ -76,7 +76,7 @@ internal static class Personality
         if (a.PersonalityValues.Count == 0 || a.Role == Role.Player) return "";
         var names = Axes.Select(axis => (Axis: axis, Strength: a.PersonalityValues.GetValueOrDefault(axis.Id)))
             .OrderByDescending(x => Math.Abs(x.Strength)).Take(3)
-            .Select(x => x.Strength < 0 ? x.Axis.Left : x.Strength > 0 ? x.Axis.Right : "中庸");
+            .Select(x => x.Strength < 0 ? x.Axis.Left : x.Strength > 0 ? x.Axis.Right : Loc.Text("Runtime.Personality.Summary.01"));
         return Loc.T("Text.Personality.Summary.01") + string.Join("・", names) + "\n";
     }
 

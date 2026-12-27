@@ -1,7 +1,7 @@
 namespace Resanagia;
 
-public enum Shape { 通常, 罠, 発射物, 接触, 光線, 自己中心, 霧, 吐息, 円, 球, 胞子, 魔法陣, 飛散, 液溜まり, 塗布, 視線 }
-public sealed record Dose(Essence Effect, int Power, int Chance, Delivery Method = Delivery.直接, Trigger When = Trigger.接触)
+public enum Shape { Normal, Trap, Projectile, Touch, Beam, Self, Mist, Breath, Ring, Ball, Spore, Sigil, Splash, Pool, Coat, Gaze }
+public sealed record Dose(Essence Effect, int Power, int Chance, Delivery Method = Delivery.Direct, Trigger When = Trigger.Contact)
 {
     public int Seed { get; init; }
     public string Element { get; init; } = "";
@@ -11,7 +11,7 @@ public sealed record Dose(Essence Effect, int Power, int Chance, Delivery Method
     public HitSpell? OnHit { get; init; }
 }
 public sealed record Formula(string Id, string Name, int Year, int SiteId, string PlantId, string LiquidId,
-    Dose[] Effects, string Parent, bool Spell, bool Offensive, int Cost, int Range, int Radius, Shape Form = Shape.通常, int Duration = 0)
+    Dose[] Effects, string Parent, bool Spell, bool Offensive, int Cost, int Range, int Radius, Shape Form = Shape.Normal, int Duration = 0)
 {
     public string Profile { get; init; } = "";
 }
@@ -58,11 +58,12 @@ internal static partial class Discipline
     }
 
     static string SpellName(Formula f, string title) =>
-        $"{string.Join("と", f.Effects.Take(2).Select(d => Flora.Label(d.Effect)))}の{SpellShapes.Title(f.Form)}『{title}』";
+        Loc.T("Runtime.Discipline.SpellName.02", string.Join(Loc.Text("Runtime.Discipline.SpellName.01"), f.Effects.Take(2).Select(d => Flora.Label(d.Effect))), SpellShapes.Title(f.Form), title);
 
     public static IEnumerable<Formula> Spells(Game g) => g.Formulas.Where(f => f.Spell && f.Year <= g.Year);
     internal static bool CanInscribe(Game g, string name, Kind kind) =>
-        kind != Kind.Scroll || !g.Formulas.Any(f => f.Name == name && f.Spell && !SharedEffects.Allows(f, EffectSource.Scroll));
+        kind != Kind.Scroll || Scrolls.HasDesign(name) ||
+        Spells(g).Any(f => f.Name == name && SharedEffects.Allows(f, EffectSource.Scroll));
 
     // Some effects exist only on a physical medium. Only random workshop
     // products get these variants. Orders and copies preserve the named spell.
@@ -91,10 +92,10 @@ internal static partial class Discipline
 
     internal static string DeliveryNotes(Formula f, bool noMana)
     {
-        string area = f.Form == Shape.光線 ? Loc.T("Text.Discipline.Describe.01") : f.Radius > 0 ? Loc.T("Text.Discipline.Describe.02", f.Radius) : Loc.T("Text.Discipline.Describe.03");
+        string area = f.Form == Shape.Beam ? Loc.T("Text.Discipline.Describe.01") : f.Radius > 0 ? Loc.T("Text.Discipline.Describe.02", f.Radius) : Loc.T("Text.Discipline.Describe.03");
         string text = f.Spell ? Loc.T("Text.Discipline.Describe.04", SpellShapes.Title(f.Form), (noMana ? 0 : f.Cost), f.Range, area) : Loc.T("Text.Discipline.Describe.05", f.Form, f.Range, area);
-        if (f.Duration > 0) text += Loc.T("Text.Discipline.Describe.06", f.Duration) + (f.Form == Shape.罠 ? Loc.T("Text.Discipline.Describe.07") : "");
-        if (f.Effects.Any(d => d.When == Trigger.滞在))
+        if (f.Duration > 0) text += Loc.T("Text.Discipline.Describe.06", f.Duration) + (f.Form == Shape.Trap ? Loc.T("Text.Discipline.Describe.07") : "");
+        if (f.Effects.Any(d => d.When == Trigger.Stay))
             text += Loc.T("Text.Discipline.Describe.08");
         return text;
     }
@@ -103,12 +104,16 @@ internal static partial class Discipline
     {
         using var casting = new Traits.Casting(g, f);
         using var impact = new ItemGuard.Impact(g);
+        bool drinking = !f.Spell && source == null;
+        if (drinking) hitSlot ??= CommonEffects.InternalPart(g, target);
         foreach (var d in f.Effects)
         {
             if (!target.Alive) break;
-            var route = f.Spell ? Encounter.Spell : source != null ? Encounter.Arrow : Encounter.Swallow;
-            // Drinking an explosive mixture can hurt bystanders as well as its user.
-            Exposure.Apply(g, target, d, route, bonus, source ?? target, hitSlot: hitSlot, appraisal: appraisal);
+            if (drinking)
+                PotionMixing.Apply(g, target, d with { Power = Math.Clamp(d.Power + bonus, 1, 35) }, target, hitSlot!.Value);
+            else
+                Exposure.Apply(g, target, d, f.Spell ? Encounter.Spell : Encounter.Arrow,
+                    bonus, source ?? target, hitSlot: hitSlot, appraisal: appraisal);
         }
         FixedFormulas.Applied(g, target, source, f, bonus);
     }

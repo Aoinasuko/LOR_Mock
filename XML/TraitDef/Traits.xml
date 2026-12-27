@@ -605,7 +605,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>筋力</Target>
+    <Target>Strength</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>
@@ -615,7 +615,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>耐久</Target>
+    <Target>Endurance</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>
@@ -625,7 +625,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>器用</Target>
+    <Target>Dexterity</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>
@@ -635,7 +635,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>知力</Target>
+    <Target>Intellect</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>
@@ -645,7 +645,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>
@@ -655,7 +655,7 @@
     <Type>Stat</Type>
     <RandomApply>true</RandomApply>
     <Chance>2</Chance>
-    <Target>魅力</Target>
+    <Target>Charisma</Target>
     <Amount>4</Amount>
   </TraitDef>
   <TraitDef>

@@ -1,6 +1,6 @@
 # Legends of Resanagia（リザナギアの伝説）
 
-[Windows 版をダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.10/LegendsOfResanagia-v0.10-win-x64.zip)　｜　[紹介ページ](https://aoinasuko.github.io/LegendsofResanagia/)　｜　[更新履歴](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/update.md)
+[Windows 版をダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.11/LegendsOfResanagia-v0.11-win-x64.zip)　｜　[紹介ページ](https://aoinasuko.github.io/LegendsofResanagia/)　｜　[更新履歴](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.11/update.md)
 
 ChatGPT を使って制作した、色付きの文字で遊ぶターン制ローグライクです。
 

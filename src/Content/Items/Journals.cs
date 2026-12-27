@@ -23,7 +23,7 @@ internal static class Journals
 {
     internal const int MemoLimit = 240;
     internal static bool IsPage(Item item) => item.Kind == Kind.Journal ||
-        item.Kind == Kind.Scroll && item.Effect == "白紙" && item.WonderId.Length == 0;
+        item.Kind == Kind.Scroll && item.Effect == "Blank" && item.WonderId.Length == 0;
 
     internal static int Capacity(Item item) => !IsPage(item) ? 0 : item.Kind == Kind.Scroll ? 10 : item.Rarity switch
     {
@@ -45,7 +45,7 @@ internal static class Journals
         page.Entries = null;
         page.Formula = null;
         page.ReadCount = 0;
-        page.Effect = "白紙";
+        page.Effect = "Blank";
         page.Identified = true;
         page.Price = 1;
         page.Power = 0;
@@ -88,7 +88,7 @@ internal static class Journals
 
         var crafts = Discipline.Plans(g).Where(r => Smithing.Knows(p, r)).DistinctBy(r => r.Lesson);
         foreach (var r in crafts)
-            yield return new(JournalTopic.Craft, r.Lesson, r.Binding ? Loc.T("Journal.Binding", r.Spell) : r.Name,
+            yield return new(JournalTopic.Craft, r.Lesson, r.Binding ? Loc.T("Journal.Binding", Loc.Label(r.Spell)) : r.Name,
                 r.Bench.Name + "\n" + string.Join(" + ", r.Costs.Select(c => $"{c.Label} × {c.Amount}")));
         foreach (var plan in Construction.Plans.Values.Where(r => p.Blueprints.Contains(r.Lesson)))
             yield return new(JournalTopic.Craft, plan.Lesson, plan.Name, plan.Description);

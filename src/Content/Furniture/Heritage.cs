@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-public enum DecorKind { 飾り, 絨毯, 観葉植物, 食卓, 腰掛け, 衝立, 飾り棚, 寝台 }
+public enum DecorKind { Ornament, Rug, Houseplant, Table, Seat, Screen, Cabinet, Bed }
 public sealed record DecorDesign(int Id, int Year, int NationId, int SiteId, bool National,
     DecorKind Kind, string Name, char Glyph, int Color, string Material, string Story);
 
@@ -16,8 +16,8 @@ internal static class Heritage
 {
     static string[] Patterns => Vocabulary.Get("Heritage.Patterns");
     static readonly (string Name, int Hue)[] Dyes = [
-        ("茜", 0xf38e82), ("山吹", 0xeac05b), ("藤", 0xc49eea), ("浅葱", 0x60cecd),
-        ("青藍", 0x7aaff9), ("珊瑚", 0xffaa89), ("若草", 0xabdb81), ("象牙", 0xf3e1c6)];
+        (Loc.Text("Runtime.Heritage.Data.01"), 0xf38e82), (Loc.Text("Runtime.Heritage.Data.02"), 0xeac05b), (Loc.Text("Runtime.Heritage.Data.03"), 0xc49eea), (Loc.Text("Runtime.Heritage.Data.04"), 0x60cecd),
+        (Loc.Text("Runtime.Heritage.Data.05"), 0x7aaff9), (Loc.Text("Runtime.Heritage.Data.06"), 0xffaa89), (Loc.Text("Runtime.Heritage.Data.07"), 0xabdb81), (Loc.Text("Runtime.Heritage.Data.08"), 0xf3e1c6)];
 
     public static DecorDesign? At(Game g, int x, int y, int z) =>
         g.Interiors.TryGetValue(Game.Index(x, y, z), out int id) ? g.Decor[id - 1] : null;
@@ -27,7 +27,7 @@ internal static class Heritage
         var town = g.Site(d.SiteId)!;
         var nation = g.Nations.First(n => n.Id == d.NationId);
         string origin = d.National ? Loc.T("Text.Heritage.Describe.01") : Loc.T("Text.Heritage.Describe.02");
-        string kind = d.Kind == DecorKind.寝台 ? Loc.T("Beds.Kind") : d.Kind.ToString();
+        string kind = d.Kind == DecorKind.Bed ? Loc.T("Beds.Kind") : Loc.Label(d.Kind.ToString());
         return Loc.T("Text.Heritage.Describe.03", d.Glyph, kind, origin, d.Year, nation.Name, town.Name, Loc.Label(d.Material), d.Story) +
             (town.Ruined == 0 ? "" : Loc.T("Text.Heritage.Describe.04", town.Ruined));
     }
@@ -45,13 +45,13 @@ internal static class Heritage
     {
         char glyph = kind switch
         {
-            DecorKind.飾り => '*',
-            DecorKind.絨毯 => '_',
-            DecorKind.観葉植物 => 'v',
-            DecorKind.食卓 => 'o',
-            DecorKind.腰掛け => 'h',
-            DecorKind.寝台 => 'b',
-            DecorKind.衝立 => '|',
+            DecorKind.Ornament => '*',
+            DecorKind.Rug => '_',
+            DecorKind.Houseplant => 'v',
+            DecorKind.Table => 'o',
+            DecorKind.Seat => 'h',
+            DecorKind.Bed => 'b',
+            DecorKind.Screen => '|',
             _ => ']'
         };
         var d = new DecorDesign(g.Decor.Count + 1, g.Year, town.NationId, town.Id, national,
@@ -69,37 +69,37 @@ internal static class Heritage
     {
         var dye = Dyes[rng.Next(Dyes.Length)];
         string pattern = Patterns[rng.Next(Patterns.Length)];
-        return Create(g, town, DecorKind.飾り, $"{nation.Name}の{pattern}飾り", dye.Hue, Material(rng, "cloth"),
-            $"{occasion}。{town.Name}の染物師が{pattern}の紋を{dye.Name}色に染め、領内の家々に飾るようになった。", true);
+        return Create(g, town, DecorKind.Ornament, Loc.T("Runtime.Heritage.Standard.01", nation.Name, pattern), dye.Hue, Material(rng, "cloth"),
+            Loc.T("Runtime.Heritage.Standard.02", occasion, town.Name, pattern, dye.Name), true);
     }
 
     internal static Suite Found(Game g, Site town, Nation nation)
     {
         var rng = Style(g, town);
         var emblem = g.Decor.Find(d => d.National && d.NationId == nation.Id) ??
-            Standard(g, town, nation, rng, $"{nation.Name}の建国を祝うため、職人が各地から集まった");
-        string opening = town.PlayerFounded ? $"{g.Player.Name}の開拓を記念して" :
-            town.Tribute != "" ? $"{town.Tribute}を交易の証とする誓いを後世に伝えようと" :
-            town.Kind == SiteKind.Slum ? "古着からほどいた糸を持ち寄り" : "最初の家の床を冷えから守ろうと";
+            Standard(g, town, nation, rng, Loc.T("Runtime.Heritage.Found.01", nation.Name));
+        string opening = town.PlayerFounded ? Loc.T("Runtime.Heritage.Found.02", g.Player.Name) :
+            town.Tribute != "" ? Loc.T("Runtime.Heritage.Found.03", town.Tribute) :
+            town.Kind == SiteKind.Slum ? Loc.Text("Runtime.Heritage.Found.04") : Loc.Text("Runtime.Heritage.Found.05");
         string pattern = Patterns[rng.Next(Patterns.Length)];
         var dye = Dyes[rng.Next(Dyes.Length)];
-        var rug = Create(g, town, DecorKind.絨毯, $"{town.Name}の{pattern}絨毯", dye.Hue, Material(rng, "cloth"),
-            $"{opening}、{town.Name}の織り手が{dye.Name}色の糸で{pattern}を織り込んだ。");
+        var rug = Create(g, town, DecorKind.Rug, Loc.T("Runtime.Heritage.Found.06", town.Name, pattern), dye.Hue, Material(rng, "cloth"),
+            Loc.T("Runtime.Heritage.Found.07", opening, town.Name, dye.Name, pattern));
 
         var biome = g.At(town.X, town.Y).Biome;
-        var herbs = g.Plants.Where(p => p.Biomes.Contains(biome) && p.Type != "キノコ").ToArray();
+        var herbs = g.Plants.Where(p => p.Biomes.Contains(biome) && p.Type != "Mushroom").ToArray();
         var plant = herbs.Length > 0 ? herbs[rng.Next(herbs.Length)] : g.Plants[rng.Next(g.Plants.Count)];
         int leaf = rng.Next(4) switch { 0 => 0x83d998, 1 => 0xb6e074, 2 => 0x73d9b4, _ => 0x98c863 };
-        var pot = Create(g, town, DecorKind.観葉植物, $"{town.Name}の{plant.Name}鉢", leaf,
-            $"{Material(rng, "stone")}の鉢・{plant.Name}",
-            $"{town.Name}に移り住んだ庭師が{(herbs.Length > 0 ? "近くで採った" : "故郷から携えた")}{plant.Name}を鉢に植えた。新居に一鉢贈る習わしの始まりだ。");
+        var pot = Create(g, town, DecorKind.Houseplant, Loc.T("Runtime.Heritage.Found.08", town.Name, plant.Name), leaf,
+            Loc.T("Runtime.Heritage.Found.09", Material(rng, "stone"), plant.Name),
+            Loc.T("Runtime.Heritage.Found.12", town.Name, (herbs.Length > 0 ? Loc.Text("Runtime.Heritage.Found.10") : Loc.Text("Runtime.Heritage.Found.11")), plant.Name));
 
         string wood = Material(rng, "wood");
-        var table = Create(g, town, DecorKind.食卓, $"{town.Name}の{wood}の円卓", 0xe5b57f, wood,
-            $"{town.Name}を築いた家族が一緒に食卓を囲めるよう、木工職人が{wood}の天板を丸く削り、縁に{pattern}の模様を刻んだ。");
-        var seat = Create(g, town, DecorKind.腰掛け, $"{town.Name}の三脚椅子", 0xd0986e, wood,
-            $"{town.Name}の大工が最初の食卓を作った端材で、土間でもぐらつきにくい三本脚の椅子をこしらえた。");
-        var bed = Create(g, town, DecorKind.寝台, Loc.T("Beds.Name", town.Name, Loc.Label(wood)), 0x8ddbb2,
+        var table = Create(g, town, DecorKind.Table, Loc.T("Runtime.Heritage.Found.13", town.Name, wood), 0xe5b57f, wood,
+            Loc.T("Runtime.Heritage.Found.14", town.Name, wood, pattern));
+        var seat = Create(g, town, DecorKind.Seat, Loc.T("Runtime.Heritage.Found.15", town.Name), 0xd0986e, wood,
+            Loc.T("Runtime.Heritage.Found.16", town.Name));
+        var bed = Create(g, town, DecorKind.Bed, Loc.T("Beds.Name", town.Name, Loc.Label(wood)), 0x8ddbb2,
             wood, Loc.T("Beds.Origin", town.Name, Loc.Label(wood)));
         return new(emblem, rug, pot, table, seat, bed);
     }
@@ -199,14 +199,14 @@ internal static class Heritage
         var rng = Style(g, town);
         if (independent)
         {
-            var standard = Standard(g, town, next, rng, $"{town.Name}が{prior.Name}を離れ、{next.Name}が独立した");
+            var standard = Standard(g, town, next, rng, Loc.T("Runtime.Heritage.Accession.01", town.Name, prior.Name, next.Name));
             Display(g, town, standard, Facility.Hall);
             return;
         }
         Display(g, town, g.Decor.First(d => d.National && d.NationId == next.Id), Facility.Barracks);
         var dye = Dyes[rng.Next(Dyes.Length)];
-        var screen = Create(g, town, DecorKind.衝立, $"{town.Name}の{g.Year}年の双紋衝立", dye.Hue, Material(rng, "wood"),
-            $"講和で{town.Name}は{prior.Name}から{next.Name}へ割譲された。職人は古い紋と新しい紋を一枚の衝立に並べ、再び争いが起きないよう願った。");
+        var screen = Create(g, town, DecorKind.Screen, Loc.T("Runtime.Heritage.Accession.02", town.Name, g.Year), dye.Hue, Material(rng, "wood"),
+            Loc.T("Runtime.Heritage.Accession.03", town.Name, prior.Name, next.Name));
         Display(g, town, screen, Facility.Hall);
     }
 
@@ -217,15 +217,15 @@ internal static class Heritage
         string wood = Material(rng, "wood");
         var (kind, room, reason) = work.Project switch
         {
-            Project.Tower => (DecorKind.飾り棚, Facility.Magic, "竜の研究に使う標本を並べるため"),
-            Project.Observatory => (DecorKind.衝立, Facility.Hall, "星図を広げる学者の手元に風が当たらないよう"),
-            Project.Frontier => (DecorKind.腰掛け, Facility.Barracks, "夜番から戻る衛兵のため"),
-            Project.Prospect => (DecorKind.飾り棚, Facility.Smith, "採掘隊が持ち帰った鉱石を並べるため"),
-            Project.Labyrinth => (DecorKind.衝立, Facility.Temple, "迷路の図面を人目から隠すため"),
-            _ => (DecorKind.腰掛け, Facility.Market, "工事に集まった職人たちの休憩用に")
+            Project.Tower => (DecorKind.Cabinet, Facility.Magic, Loc.Text("Runtime.Heritage.Commission.01")),
+            Project.Observatory => (DecorKind.Screen, Facility.Hall, Loc.Text("Runtime.Heritage.Commission.02")),
+            Project.Frontier => (DecorKind.Seat, Facility.Barracks, Loc.Text("Runtime.Heritage.Commission.03")),
+            Project.Prospect => (DecorKind.Cabinet, Facility.Smith, Loc.Text("Runtime.Heritage.Commission.04")),
+            Project.Labyrinth => (DecorKind.Screen, Facility.Temple, Loc.Text("Runtime.Heritage.Commission.05")),
+            _ => (DecorKind.Seat, Facility.Market, Loc.Text("Runtime.Heritage.Commission.06"))
         };
-        var d = Create(g, town, kind, $"{work.Name}の{kind}", Dyes[rng.Next(Dyes.Length)].Hue, wood,
-            $"{town.Name}の職人は「{work.Name}」の事業に携わった。{reason}、{wood}の{kind}を作った。");
+        var d = Create(g, town, kind, Loc.T("Runtime.Heritage.Commission.07", work.Name, kind), Dyes[rng.Next(Dyes.Length)].Hue, wood,
+            Loc.T("Runtime.Heritage.Commission.08", town.Name, work.Name, reason, wood, kind));
         Display(g, town, d, room);
     }
 }

@@ -27,7 +27,7 @@ public static partial class WorldGen
         {
             for (int i = 0; i < 16; i++)
             {
-                title = $"〈{g.Pick(Omens)}の{g.Pick(Tokens)}{suffix}〉";
+                title = Loc.T("Runtime.WorldHistory.Record.01", g.Pick(Omens), g.Pick(Tokens), suffix);
                 if (!g.History.Any(c => c.Text.StartsWith(title, StringComparison.Ordinal))) break;
             }
         }
@@ -56,7 +56,7 @@ public static partial class WorldGen
     {
         bool independent = nation == null;
         nation ??= NewNation(g);
-        string suffix = kind switch { SiteKind.Tribe => "集落", SiteKind.Village => "村", SiteKind.Slum => "街", _ => "市" };
+        string suffix = kind switch { SiteKind.Tribe => Loc.Text("Runtime.WorldHistory.Settle.01"), SiteKind.Village => Loc.Text("Runtime.WorldHistory.Settle.02"), SiteKind.Slum => Loc.Text("Runtime.WorldHistory.Settle.03"), _ => Loc.Text("Runtime.WorldHistory.Settle.04") };
         string name;
         do name = Name(g) + suffix; while (g.Sites.Any(s => s.Name == name));
         // The village tradition belongs to the location. Never advance the
@@ -75,10 +75,10 @@ public static partial class WorldGen
             Founded = g.Year,
             Description = kind switch
             {
-                SiteKind.Village => primitive ? Loc.T("Palisade.Village") : "交易路を守る小さな村。",
-                SiteKind.Tribe => "古い誓いを守り、金貨を忌む部族。",
-                SiteKind.Slum => "街壁が崩れ、衛兵の目も届きにくい。",
-                _ => "街壁と衛兵に守られた交易都市。"
+                SiteKind.Village => primitive ? Loc.T("Palisade.Village") : Loc.Text("Runtime.WorldHistory.Settle.05"),
+                SiteKind.Tribe => Loc.Text("Runtime.WorldHistory.Settle.06"),
+                SiteKind.Slum => Loc.Text("Runtime.WorldHistory.Settle.07"),
+                _ => Loc.Text("Runtime.WorldHistory.Settle.08")
             },
             Tribute = kind == SiteKind.Tribe ? g.Pick(ItemDefinitions.Tributes).Name : "",
             PlayerFounded = player,
@@ -92,8 +92,8 @@ public static partial class WorldGen
             player ? HistoryStories.Compose(g, g.Year, "Found", g.Player.Name, name, nation.Name) :
             HistoryStories.Compose(g, g.Year, "Capital", name, nation.Name);
         if (primitive) origin += Loc.T("Palisade.Founded." + (Sample(g.Seed ^ 0x9BC5, x, y) % 3), name);
-        Record(g, independent ? "建国" : "", origin, s.Id);
-        if (s.Tribute != "") Record(g, "盟約", HistoryStories.Compose(g, g.Year, "Pact", name, s.Tribute));
+        Record(g, independent ? Loc.Text("Runtime.WorldHistory.Settle.09") : "", origin, s.Id);
+        if (s.Tribute != "") Record(g, Loc.Text("Runtime.WorldHistory.Settle.10"), HistoryStories.Compose(g, g.Year, "Pact", name, s.Tribute));
         BuildTown(g, s, services, Heritage.Found(g, s, nation));
         OpenTownGate(g, s);
         if (g.Year > g.HistoryYears)
@@ -167,10 +167,10 @@ public static partial class WorldGen
         nation.Wars.Clear();
         foreach (var keep in g.Sites.Where(s => s.Kind == SiteKind.Fort && s.NationId == nation.Id))
         {
-            keep.Description = "滅んだ国の守備隊が放棄した砦。" + keep.Description;
+            keep.Description = Loc.Text("Runtime.WorldHistory.Dissolve.01") + keep.Description;
             Record(g, "", HistoryStories.Compose(g, g.Year, "Abandon", keep.Name, nation.Name), keep.Id);
         }
-        Record(g, "落日", HistoryStories.Compose(g, g.Year, "Fall", nation.Name));
+        Record(g, Loc.Text("Runtime.WorldHistory.Dissolve.02"), HistoryStories.Compose(g, g.Year, "Fall", nation.Name));
         Society.FallRelic(g, nation, lastHolding);
         if (g.Catalog.Count != 0) Roads.FoundBands(g);
     }
@@ -193,7 +193,7 @@ public static partial class WorldGen
         site.MaxLevel = StructureCatalog.RuinMax;
         site.Difficulty = StructureCatalog.RuinDanger;
         site.Description = site.Primitive ? Loc.T("Palisade.Ruin", g.Year, cause) :
-            $"{g.Year}年に滅んだ旧市街。{cause}の跡が残る。";
+            Loc.T("Runtime.WorldHistory.Ruin.01", g.Year, cause);
         int rx = site.RadiusX, ry = site.RadiusY;
         for (int y = site.Y - ry; y <= site.Y + ry; y++)
             for (int x = site.X - rx; x <= site.X + rx; x++)
@@ -229,7 +229,7 @@ public static partial class WorldGen
                 Society.OnDeath(g, a);
             }
         }
-        Record(g, "の惨禍", HistoryStories.Compose(g, g.Year, "Ruin", site.Name, cause), site.Id, isRuin: true);
+        Record(g, Loc.Text("Runtime.WorldHistory.Ruin.02"), HistoryStories.Compose(g, g.Year, "Ruin", site.Name, cause), site.Id, isRuin: true);
         if (g.Year > g.HistoryYears && g.Rumors.Count > 0) Society.NewReports(g, site);
         if (memorial) Commission(g, site, Project.Memorial, cause, playerAction);
         Dissolve(g, Owner(g, site), site);
@@ -239,9 +239,9 @@ public static partial class WorldGen
     {
         a.Wars.Add(b.Id);
         b.Wars.Add(a.Id);
-        Record(g, "戦争", HistoryStories.Compose(g, g.Year, "War", reason, a.Name, b.Name));
+        Record(g, Loc.Text("Runtime.WorldHistory.Declare.01"), HistoryStories.Compose(g, g.Year, "War", reason, a.Name, b.Name));
         var frontier = Towns(g, a).MinBy(s => Towns(g, b).Min(t => Distance(s, t)))!;
-        Commission(g, frontier, Project.Frontier, b.Name + "との戦争", playerAction);
+        Commission(g, frontier, Project.Frontier, b.Name + Loc.Text("Runtime.WorldHistory.Declare.02"), playerAction);
         Society.WarRelic(g, a, b, frontier);
         MartialArts.War(g, frontier, b);
     }
@@ -258,12 +258,12 @@ public static partial class WorldGen
         Site target = g.Pick(targets);
         // The starting town survives the historical simulation, but can change hands.
         if (g.Roll(100) < 44 && (target != g.Sites[0] || g.Year > g.HistoryYears))
-            Ruin(g, target, a.Name + "の包囲戦");
+            Ruin(g, target, a.Name + Loc.Text("Runtime.WorldHistory.Campaign.01"));
         else
         {
             target.NationId = a.Id;
             target.Governments.Add(new(g.Year, a.Id));
-            Record(g, "条約", HistoryStories.Compose(g, g.Year, "Treaty", a.Name, b.Name, target.Name));
+            Record(g, Loc.Text("Runtime.WorldHistory.Campaign.02"), HistoryStories.Compose(g, g.Year, "Treaty", a.Name, b.Name, target.Name));
             Heritage.Accession(g, target, a, b, false);
             Dissolve(g, b, target);
         }
@@ -293,9 +293,9 @@ public static partial class WorldGen
                 Nation rebel = NewNation(g);
                 border.NationId = rebel.Id;
                 border.Governments.Add(new(g.Year, rebel.Id));
-                Record(g, "の乱", HistoryStories.Compose(g, g.Year, "Revolt", largest.Name, border.Name, rebel.Name));
+                Record(g, Loc.Text("Runtime.WorldHistory.OneYear.01"), HistoryStories.Compose(g, g.Year, "Revolt", largest.Name, border.Name, rebel.Name));
                 Heritage.Accession(g, border, rebel, largest, true);
-                if (g.Roll(3) == 0) Declare(g, largest, rebel, border.Name + "の独立");
+                if (g.Roll(3) == 0) Declare(g, largest, rebel, border.Name + Loc.Text("Runtime.WorldHistory.OneYear.02"));
                 nations.Add(rebel);
             }
         }
@@ -304,7 +304,7 @@ public static partial class WorldGen
             Nation a = g.Pick(nations);
             var eligible = nations.Where(n => n != a && !a.Wars.Contains(n.Id)).ToList();
             if (eligible.Count > 0)
-                Declare(g, a, g.Pick(eligible), g.Pick(new[] { "関税の引き上げ", "王位継承争い", "水源の封鎖", "鉱山の領有争い", "使節の失踪" }));
+                Declare(g, a, g.Pick(eligible), g.Pick(new[] { Loc.Text("Runtime.WorldHistory.OneYear.03"), Loc.Text("Runtime.WorldHistory.OneYear.04"), Loc.Text("Runtime.WorldHistory.OneYear.05"), Loc.Text("Runtime.WorldHistory.OneYear.06"), Loc.Text("Runtime.WorldHistory.OneYear.07") }));
         }
         foreach (var a in nations)
             foreach (var id in a.Wars.Where(id => id > a.Id).ToArray())
@@ -313,7 +313,7 @@ public static partial class WorldGen
         if (firstLossDue || count > 10 && g.Roll(80) == 0)
         {
             var vulnerable = g.Sites.Where(s => s.IsTown && (s != g.Sites[0] || g.Year > g.HistoryYears)).ToList();
-            if (vulnerable.Count > 1) Ruin(g, g.Pick(vulnerable), g.Pick(new[] { "大地震", "火災", "凶作", "幻獣の襲撃" }));
+            if (vulnerable.Count > 1) Ruin(g, g.Pick(vulnerable), g.Pick(new[] { Loc.Text("Runtime.WorldHistory.OneYear.08"), Loc.Text("Runtime.WorldHistory.OneYear.09"), Loc.Text("Runtime.WorldHistory.OneYear.10"), Loc.Text("Runtime.WorldHistory.OneYear.11") }));
         }
         PublicWorks(g);
         SurveyTradeRoute(g);
@@ -344,7 +344,7 @@ public static partial class WorldGen
         int foundingCount = Math.Max(g.Sites.Count, g.StructureCount(g.Roll(settings.MinTowns, settings.MaxTowns + 1)));
         for (int attempts = 0; g.Sites.Count < foundingCount; attempts++)
         {
-            if (attempts >= foundingCount * 4) throw new InvalidDataException("初期の街と村を置ける土地が足りません。");
+            if (attempts >= foundingCount * 4) throw new InvalidDataException(Loc.Text("Runtime.WorldHistory.Generate.01"));
             Expand(g, g.Roll(4) == 0 ? SiteKind.Town : SiteKind.Village, initial: true);
         }
         int census = Math.Max(foundingCount + 4, g.StructureCount(ModApi.RandomFor(g, "Core.Settlements", 0, 0)
@@ -401,7 +401,7 @@ public static partial class WorldGen
             int missing = goal - g.Sites.Count(s => s.IsTown) + frontier.Count(p => p.Village.IsTown);
             for (int attempts = 0; missing > 0; attempts++)
             {
-                if (attempts >= census * 4) throw new InvalidDataException("開拓地が不足しています。");
+                if (attempts >= census * 4) throw new InvalidDataException(Loc.Text("Runtime.WorldHistory.Generate.02"));
                 if (Expand(g)) missing--;
             }
             BossBirth.Yearly(g, bosses);
@@ -414,7 +414,7 @@ public static partial class WorldGen
         g.CommitTerrain();
         relics.PlaceAntiquities(g);
         if (nextCave != occupiedCaves.Length)
-            throw new InvalidDataException("群れの洞窟を置ける土地が足りません。");
+            throw new InvalidDataException(Loc.Text("Runtime.WorldHistory.Generate.03"));
         Strongholds.Settle(g);
         // Other historical stories seed their prose from the chronicle count.
         // Publish schools after all their founding years have been simulated.
@@ -472,9 +472,9 @@ public static partial class WorldGen
         {
             if (FindSpace(g, true) is not (int x, int y)) return Reject(g, Loc.T("Log.WorldHistory.Sack.01"));
             var shelter = Settle(g, x, y, SiteKind.Village, null);
-            Record(g, "の離散", HistoryStories.Compose(g, g.Year, "Refuge", site.Name, shelter.Name));
+            Record(g, Loc.Text("Runtime.WorldHistory.Sack.01"), HistoryStories.Compose(g, g.Year, "Refuge", site.Name, shelter.Name));
         }
-        Ruin(g, site, g.Player.Name + "の襲撃", true);
+        Ruin(g, site, g.Player.Name + Loc.Text("Runtime.WorldHistory.Sack.02"), true);
         g.Log(Loc.T("Log.WorldHistory.Sack.02", site.Name));
         return true;
     }
@@ -485,7 +485,7 @@ public static partial class WorldGen
             return Reject(g, Loc.T("Log.WorldHistory.War.01"));
         var a = Owner(g, origin); var b = Owner(g, target);
         if (a.Wars.Contains(b.Id)) return Reject(g, Loc.T("Log.WorldHistory.War.02"));
-        Declare(g, a, b, $"{g.Player.Name}が{origin.Name}で広めた密告", true);
+        Declare(g, a, b, Loc.T("Runtime.WorldHistory.War.01", g.Player.Name, origin.Name), true);
         foreach (var actor in g.Actors.Where(c => c.Alive && c.SiteId == target.Id && !c.Companion))
         {
             actor.Affinity -= 15;

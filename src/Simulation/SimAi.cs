@@ -557,7 +557,7 @@ public static partial class Sim
         {
             int d = Perception.Hidden(a, p) ? int.MaxValue : a.Distance(p);
             int range = EnemySkills.Reach(a, Detection(a));
-            if (a.Wits == Intellect.無し && a.Role == Role.Monster && d > 1)
+            if (a.Wits == Intellect.None && a.Role == Role.Monster && d > 1)
             {
                 // A mindless creature responds to contact, but cannot track an unseen foe.
                 var neighbor = Nearest(a, 1, other => other.Companion);
@@ -618,9 +618,9 @@ public static partial class Sim
                         if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
                             a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
                         if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
-                        if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.人間並み &&
+                        if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.Human &&
                             BreakAlliedHex(a)) continue;
-                        if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
+                        if ((a.Bag.Count > 0 || a.Wits == Intellect.High && a.Schools != null) && Tactics.Act(g, a)) continue;
                         if (RoadAction(a)) continue;
                         if (BeastRaid(a)) continue;
                         if (a.Companion) Companion(a);

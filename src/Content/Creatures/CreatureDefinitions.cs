@@ -3,7 +3,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
-internal enum SexRule { ランダム, 男性, 女性, 不明 }
+internal enum SexRule { Random, Male, Female, Unknown }
 
 internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinition Body, int Hp, int Attack,
     int Defense, Role Role, int Color)
@@ -31,9 +31,9 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     public SexRule SexRule;
     public Sex? FixedSex => SexRule switch
     {
-        SexRule.男性 => Sex.Male,
-        SexRule.女性 => Sex.Female,
-        SexRule.不明 => Sex.Unknown,
+        SexRule.Male => Sex.Male,
+        SexRule.Female => Sex.Female,
+        SexRule.Unknown => Sex.Unknown,
         _ => null
     };
     public int MaxHp = Hp, MaxAttack = Attack, Mp = 20;
@@ -107,7 +107,6 @@ internal static class CreatureDefinitions
     public static CreatureDefinition[][] Wildlife { get; private set; } = [];
     public static CreatureDefinition[] Monsters { get; private set; } = [];
     public static CreatureDefinition[] Bandits { get; private set; } = [];
-    public static CreatureDefinition[][] Tiers { get; private set; } = [];
     static CreatureDefinition[] fixedCreatures = [];
     static Dictionary<string, CreatureDefinition> entries = [], byId = [];
     internal static CreatureDefinition? Reference(string id) => byId.GetValueOrDefault(id) ?? Find(id);
@@ -126,7 +125,7 @@ internal static class CreatureDefinitions
     static string[] Words(XElement e, string name)
     {
         var words = e.Required(name).Split(name is "forms" or "hides" ? ['|'] : (char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (words.Distinct().Count() != words.Length) throw e.Error($"{name} の候補が重複しています。");
+        if (words.Distinct().Count() != words.Length) throw e.Error(Loc.T("Runtime.CreatureDefinitions.Words.01", name));
         return words;
     }
 
@@ -134,9 +133,9 @@ internal static class CreatureDefinitions
     {
         if (e.Attribute("stats") == null) return [];
         var values = e.Required("stats").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (values.Length != Stats.All.Length) throw e.Error("stats は六大能力を空白区切りで指定してください。");
+        if (values.Length != Stats.All.Length) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadStats.01"));
         return values.Select(s => int.TryParse(s, out int n) && n is >= 1 and <= 99
-            ? n : throw e.Error("stats の各能力は 1 ～ 99 を指定してください。")).ToArray();
+            ? n : throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadStats.02"))).ToArray();
     }
 
     // Skill definitions depend on the playable races, which are loaded after creatures.
@@ -156,32 +155,32 @@ internal static class CreatureDefinitions
             {
                 int colon = value.LastIndexOf(':');
                 if (colon < 1 || !int.TryParse(value.AsSpan(colon + 1), out int level) || level is < 1 or > 99)
-                    throw e.Error($"技能「{value}」は ID:初期値（1 ～ 99）で指定してください。");
+                    throw e.Error(Loc.T("Runtime.CreatureDefinitions.ResolveSkills.01", value));
                 string key = value[..colon];
                 if (!SkillDefinitions.Has(key) && skills[key].Count() == 1) key = skills[key].Single().Key;
                 if (!SkillDefinitions.Has(key) || !ranks.TryAdd(key, level))
-                    throw e.Error($"技能「{value}」は未定義か重複しています。同名の技能は種別:ID:初期値で指定してください。");
+                    throw e.Error(Loc.T("Runtime.CreatureDefinitions.ResolveSkills.02", value));
             }
         pending.Clear();
     }
 
     static int Color(XElement e, string rgb) =>
         rgb.Length == 6 && int.TryParse(rgb, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int n)
-            ? n : throw e.Error($"色 {rgb} は 6 桁の 16 進数にしてください。");
+            ? n : throw e.Error(Loc.T("Runtime.CreatureDefinitions.Color.01", rgb));
 
     static string VerifySkill(XElement e, string skill) => skill switch
     {
-        "治癒の歌" or "地響き" => skill,
+        "HealingSong" or "Tremor" => skill,
         _ when FixedFormulas.Is(Kind.Book, skill) => skill,
         _ when EnemySkills.Custom(skill) || SharedEffects.Skill(skill, out _) => skill,
         _ when ElementData.Attacks.ContainsKey(skill) => skill,
-        _ => throw e.Error($"未定義の技「{skill}」です。")
+        _ => throw e.Error(Loc.T("Runtime.CreatureDefinitions.VerifySkill.01", skill))
     };
 
     static string VerifyResist(XElement e, string value) => value switch
     {
         _ when ElementData.Names.Contains(value) => value,
-        _ => throw e.Error($"未定義の耐性「{value}」です。")
+        _ => throw e.Error(Loc.T("Runtime.CreatureDefinitions.VerifyResist.01", value))
     };
 
     static Mutation ReadMutation(XElement e)
@@ -191,10 +190,10 @@ internal static class CreatureDefinitions
         var methods = e.Attribute("formMethods") == null ? [] :
             e.Required("formMethods").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (methods.Length > 0 && methods.Length != forms.Length)
-            throw e.Error("formMethods の技は forms と同じ順で一つずつ指定してください。");
+            throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadMutation.01"));
         foreach (string id in methods) AttackMethods.CheckMethod(e, id);
         var skills = Words(e, "skills").Select(s => VerifySkill(e, s)).Where(SharedEffects.SkillAllowed).Distinct().ToArray();
-        if (skills.Length == 0) throw e.Error("sources 適用後の生物技能候補がありません。");
+        if (skills.Length == 0) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.ReadMutation.02"));
         var wards = Words(e, "wards").Select(s => VerifyResist(e, s)).ToArray();
         int min = e.Number("minPercent", 1, 500), minSkills = e.Number("minSkills", 1, skills.Length);
         return new(min, e.Number("maxPercent", min, 500), minSkills, e.Number("maxSkills", minSkills, skills.Length),
@@ -212,7 +211,7 @@ internal static class CreatureDefinitions
             if (e.Name == "Body")
             {
                 var id = e.Required("id");
-                if (!bodies.TryAdd(id, BodyDefinition.Read(e))) throw e.Error($"体型 {id} が重複しています。");
+                if (!bodies.TryAdd(id, BodyDefinition.Read(e))) throw e.Error(Loc.T("Runtime.CreatureDefinitions.LoadBodies.01", id));
             }
             else if (e.Name == "Front" && !e.HasElements)
             {
@@ -225,9 +224,9 @@ internal static class CreatureDefinitions
                 e.Only("name", "defense", "method");
                 rear.Add(new(e.Required("name"), e.Number("defense", 0, 99), AttackMethods.LimbMethod(e)));
             }
-            else throw e.Error("Body、Front、Rear のいずれかを指定してください。");
+            else throw e.Error(Loc.Text("Runtime.CreatureDefinitions.LoadBodies.02"));
         }
-        if (front.Count == 0 || rear.Count == 0) throw root.Error("固有個体の前肢・後肢が必要です。");
+        if (front.Count == 0 || rear.Count == 0) throw root.Error(Loc.Text("Runtime.CreatureDefinitions.LoadBodies.03"));
         Front = front.ToArray();
         Rear = rear.ToArray();
         return bodies;
@@ -263,10 +262,10 @@ internal static class CreatureDefinitions
             e.Only(["id", "isUnique", "name", "glyph", "body", "hp", "attack", "defense", "mp", "weaponRate", "equipRate", "weaponID", "biomes", "flasiaOnly", "bandit", "flies", "affinity", "vitality", "wits", "sex", "cycle", "traits", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historyMagic", "historySkill",
                 "lineage", "statOffsets", "halfChance", "spawnHalf", "ecology", "juvenile", "pureOnly", .. extra]);
             string name = e.Required("name"), id = e.Required("body");
-            if (!names.Add((role, name))) throw e.Error($"{role} の種族「{name}」が重複しています。");
-            if (!bodies.TryGetValue(id, out var body)) throw e.Error($"未定義の体型「{id}」です。");
+            if (!names.Add((role, name))) throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.01", role, name));
+            if (!bodies.TryGetValue(id, out var body)) throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.02", id));
             if (e.Attribute("color") != null) color = Color(e, e.Required("color"));
-            else if (role is not (Role.Player or Role.Animal)) throw e.Error("color を指定してください。");
+            else if (role is not (Role.Player or Role.Animal)) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.03"));
             var type = new CreatureDefinition(name, e.Glyph(), body, e.Number("hp", 1, 999),
                 e.Number("attack", 0, 999), e.Number("defense", 0, 999), role, color)
             {
@@ -289,7 +288,7 @@ internal static class CreatureDefinitions
                 HistoryMagic = e.IntOr("historyMagic", 0, 0, 100),
                 HistorySkill = e.IntOr("historySkill", 0, 0, 100),
                 Wits = e.Attribute("wits") != null ? e.Choice<Intellect>("wits") :
-                    role == Role.Animal ? Intellect.無し : Intellect.人間並み,
+                    role == Role.Animal ? Intellect.None : Intellect.Human,
                 HasVitality = e.Attribute("vitality") == null || e.Flag("vitality"),
                 Attacks = AttackMethods.SetId(e, body.Attacks),
                 Flies = e.Flag("flies"),
@@ -306,56 +305,56 @@ internal static class CreatureDefinitions
                 Territorial = e.Flag("territorial")
             };
             if (type.IsUnique && (type.Named || type.Boss || type.Juvenile))
-                throw e.Error("IsUnique と Named・Boss・Juvenile は併用できません。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.04"));
             if (type.FlasiaOnly && (role != Role.Monster || type.Boss || type.Bandit))
-                throw e.Error("FlasiaOnly はボスと盗賊を除く通常モンスターに指定してください。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.05"));
             if (type.Bandit && (role != Role.Monster || type.Boss))
-                throw e.Error("Bandit はボスを除く通常モンスターに指定してください。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.06"));
             if (role == Role.Demon && type.Cycle != ActivityCycle.Tireless)
-                throw e.Error("悪魔の cycle は Tireless 固定です。", "cycle");
-            if (type.Archer && !body.Armed) throw e.Error("archer には武器を持てる体型が必要です。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.07"), "cycle");
+            if (type.Archer && !body.Armed) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.08"));
             if (e.Attribute("arrowAttack") != null)
             {
                 type.ArrowAttack = e.Required("arrowAttack");
                 if (!type.Archer || !ElementData.Attacks.ContainsKey(type.ArrowAttack) &&
                     !SharedEffects.Skill(type.ArrowAttack, out _))
-                    throw e.Error("arrowAttack には archer と矢に塗布できる技が必要です。");
+                    throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.09"));
             }
             if (e.Attribute("sex") != null) type.SexRule = e.Choice<SexRule>("sex");
             if (e.Attribute("traits") != null) type.Traits = Traits.Read(e);
             if (e.Attribute("tier") != null) type.Tier = e.Number("tier", 1, 5);
             if (e.Attribute("lineage") != null) type.Lineage = e.Required("lineage");
             if (type.StatOffsets.Length > 0 && e.Attribute("stats") != null)
-                throw e.Error("stats と statOffsets は併記できません。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.10"));
             if (role == Role.Player) type.NpcStats = ReadStats(e);
             else type.InitialStats = ReadStats(e);
             if (e.Attribute("mp") != null) type.Mp = e.Number("mp", 0, 999);
             if (type.WeaponId is { } weapon && (!ItemDefinitions.All.TryGetValue(weapon, out var item) || item.Kind != Kind.Weapon))
-                throw e.Error($"未知の武器 {weapon} です。");
+                throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.11", weapon));
             if (role is Role.Player or Role.Animal) type.Diet = e.Choice<Diet>("diet");
             if (role == Role.Animal && type.Diet is not (Diet.Herbivore or Diet.Carnivore))
-                throw e.Error("動物の diet は Herbivore または Carnivore にしてください。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.12"));
             if (e.Attribute("skill") != null) type.Skill = VerifySkill(e, e.Required("skill"));
             List<AttackMethod> moves = [];
             List<string> abilities = [];
             foreach (var child in e.Elements())
             {
-                if (child.HasElements) throw child.Error("子要素は指定できません。");
+                if (child.HasElements) throw child.Error(Loc.Text("Runtime.CreatureDefinitions.Load.13"));
                 if (child.Name == "Attack")
                 {
                     var move = AttackMethods.ReadAttack(child);
                     if (moves.Any(m => m.Id == move.Id && m.RequiredPart == move.RequiredPart))
-                        throw child.Error($"攻撃手段「{move.Id}」の部位が重複しています。");
+                        throw child.Error(Loc.T("Runtime.CreatureDefinitions.Load.14", move.Id));
                     moves.Add(move);
                 }
                 else if (child.Name == "Ability")
                 {
                     child.Only("id");
                     string skill = VerifySkill(child, child.Required("id"));
-                    if (skill == type.Skill || abilities.Contains(skill)) throw child.Error($"技「{skill}」が重複しています。");
+                    if (skill == type.Skill || abilities.Contains(skill)) throw child.Error(Loc.T("Runtime.CreatureDefinitions.Load.15", skill));
                     abilities.Add(skill);
                 }
-                else throw child.Error("Attack または Ability を指定してください。");
+                else throw child.Error(Loc.Text("Runtime.CreatureDefinitions.Load.16"));
             }
             if (moves.Count != 0) type.Moves = moves.ToArray();
             type.Abilities = abilities.ToArray();
@@ -370,17 +369,17 @@ internal static class CreatureDefinitions
                     string[] fields = value.Split(':');
                     if (fields.Length != 2 || !int.TryParse(fields[1], out int rank) || rank is < -20 or > 20 ||
                         !type.Affinities.TryAdd(VerifyResist(e, fields[0]), rank))
-                        throw e.Error($"耐性「{value}」は属性:段階（-20 ～ +20）で一度だけ指定してください。");
+                        throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.17", value));
                 }
             if (role == Role.Boss || e.Attribute("title") != null) type.Title = e.Required("title");
             if (type.Named && e.Attribute("title") != null)
-                throw e.Error("固有名は title と named のどちらかで指定してください。");
+                throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.18"));
             if (e.Attribute("bossName") != null)
             {
-                if (!type.Boss) throw e.Error("bossName には boss=\"true\" が必要です。");
+                if (!type.Boss) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.19"));
                 type.BossName = e.Required("bossName");
                 if (type.BossName == type.Title || type.BossName == name)
-                    throw e.Error("bossName は通常個体と異なる固有名にしてください。");
+                    throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.20"));
             }
             if (role == Role.Boss)
             {
@@ -405,7 +404,7 @@ internal static class CreatureDefinitions
         Mutation? mutation = null;
         foreach (var e in root.Elements())
         {
-            if ((e.Name == "Job" || e.Name == "Mutation") && e.HasElements) throw e.Error("子要素は指定できません。");
+            if ((e.Name == "Job" || e.Name == "Mutation") && e.HasElements) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.13"));
             switch (e.Name.ToString())
             {
                 case "Boss":
@@ -427,17 +426,17 @@ internal static class CreatureDefinitions
                         e.IntOr("baseLevel", 1, 1, 200), ReadStats(e), ReadSkills(e),
                         e.IntOr("historyMagic", 0, 0, 100), e.IntOr("historySkill", 0, 0, 100), Family.ReadHybrids(e), Family.Chance(e), e.Flag("pureOnly"),
                         e.Attribute("races") == null ? [] : Words(e,"races").Distinct().ToArray())))
-                        throw e.Error($"不正または重複した職業 {role} です。");
+                        throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.21", role));
                     break;
                 case "Wildlife":
                     e.Only("biome", "color");
                     int biome = (int)BiomeData.Parse(e.Required("biome")), color = Color(e, e.Required("color"));
-                    if (wildlife[biome] != null || !e.HasElements && biome != (int)Biome.Ocean) throw e.Error("同じ生息域の重複、または動物がいません。");
+                    if (wildlife[biome] != null || !e.HasElements && biome != (int)Biome.Ocean) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.22"));
                     var animals = e.Elements().Select(animal => animal.Name == "Animal"
-                        ? ReadAnimal(animal, color) : throw animal.Error("Animal を指定してください。")).ToArray();
+                        ? ReadAnimal(animal, color) : throw animal.Error(Loc.Text("Runtime.CreatureDefinitions.Load.23"))).ToArray();
                     fixedTypes.AddRange(animals.Where(a => a.IsUnique));
                     wildlife[biome] = animals.Where(a => !a.IsUnique).ToArray();
-                    if (wildlife[biome].Length == 0 && biome != (int)Biome.Ocean) throw e.Error("生息域に自然生成できる動物が必要です。");
+                    if (wildlife[biome].Length == 0 && biome != (int)Biome.Ocean) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.24"));
                     break;
                 case "Monster":
                     var monster = Read(e, Role.Monster);
@@ -446,31 +445,31 @@ internal static class CreatureDefinitions
                 case "Unique":
                     Role kind = e.Choice<Role>("role");
                     if (kind is not (Role.Beast or Role.Demon or Role.Giant) ||
-                        !special.TryAdd(kind, Read(e, kind))) throw e.Error($"不正または重複した固有種 {kind} です。");
+                        !special.TryAdd(kind, Read(e, kind))) throw e.Error(Loc.T("Runtime.CreatureDefinitions.Load.25", kind));
                     break;
                 case "Mutation":
-                    if (mutation != null) throw e.Error("Mutation が重複しています。");
+                    if (mutation != null) throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.26"));
                     mutation = ReadMutation(e);
                     break;
-                default: throw e.Error("未定義の生物要素です。");
+                default: throw e.Error(Loc.Text("Runtime.CreatureDefinitions.Load.27"));
             }
         }
         special.Add(Role.Boss, Read(UniqueNPC.ReadBoss(root), Role.Boss));
         fixedCreatures = fixedTypes.ToArray();
-        if (people.Count < 2 || jobs.Count != townsfolk.Length) throw root.Error("選択できる種族が二つ以上と住民の各職業が必要です。");
+        if (people.Count < 2 || jobs.Count != townsfolk.Length) throw root.Error(Loc.Text("Runtime.CreatureDefinitions.Load.28"));
         foreach (var def in BiomeData.All)
             if (def.Wildlife != null && wildlife[(int)def.Key] == null)
                 wildlife[(int)def.Key] = wildlife[(int)BiomeData.Parse(def.Wildlife)] ??
-                    throw root.Error($"動物相の参照先 {def.Wildlife} に Wildlife が必要です。");
-        if (wildlife.Any(row => row == null)) throw root.Error("すべての生息域に Wildlife を定義してください。");
+                    throw root.Error(Loc.T("Runtime.CreatureDefinitions.Load.29", def.Wildlife));
+        if (wildlife.Any(row => row == null)) throw root.Error(Loc.Text("Runtime.CreatureDefinitions.Load.30"));
         if (monsters.Count == 0 || special.Count != 4 || mutation == null)
-            throw root.Error("通常敵・幻獣・悪魔・巨人・竜の主と Mutation が必要です。");
+            throw root.Error(Loc.Text("Runtime.CreatureDefinitions.Load.31"));
         TownRaces = Playable = people.ToArray();
         Residents = people.SelectMany(r => Enumerable.Repeat(r, r.Weight)).ToArray();
         foreach (var (role, job) in jobs)
         {
             job.Candidates = job.Races.Length == 0 ? Residents : Residents.Where(c => job.Races.Contains(c.Type.Lineage)).ToArray();
-            if (job.Candidates.Length == 0) throw root.Error($"職業「{role}」の住民候補がいません。");
+            if (job.Candidates.Length == 0) throw root.Error(Loc.T("Runtime.CreatureDefinitions.Load.32", role));
         }
         Jobs = jobs;
         Wildlife = wildlife;
@@ -479,15 +478,8 @@ internal static class CreatureDefinitions
         var fixedNames = new HashSet<string> { special[Role.Boss].Title };
         foreach (var def in monsters.Concat(wildlife.SelectMany(row => row)).Distinct())
             if (def.BossName.Length > 0 && !fixedNames.Add(def.BossName))
-                throw root.Error($"ボスの固有名「{def.BossName}」が重複しています。");
+                throw root.Error(Loc.T("Runtime.CreatureDefinitions.Load.33", def.BossName));
         Enemies = [.. Monsters, .. special.Values.Where(t => t.Role != Role.Boss)];
-        // Every entry remains eligible in its own tier. Custom, smaller catalogs
-        // borrow the closest non-empty tier for any gap.
-        Tiers = Enumerable.Range(1, 5).Select(t =>
-        {
-            int gap = Monsters.Min(m => Math.Abs(m.Tier - t));
-            return Monsters.Where(m => Math.Abs(m.Tier - t) == gap).ToArray();
-        }).ToArray();
         Special = special;
         entries = All.DistinctBy(c => c.Name).ToDictionary(c => c.Name);
         byId = All.ToDictionary(c => c.Id);

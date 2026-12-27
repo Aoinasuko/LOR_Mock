@@ -406,7 +406,6 @@
   <Text key="Log.SocietyEquipment.TryUse.02">充填できる魔法杖がない。</Text>
   <Text key="Log.SocietyEquipment.TryUse.03">もう腹がいっぱいだ。</Text>
   <Text key="Log.SocietyEquipment.TryUse.04">{0}を飲んだ。</Text>
-  <Text key="Log.SocietyEquipment.TryUse.05">近接武器か矢に塗って使う薬だ。</Text>
   <Text key="Log.SocietyEquipment.OnDeath.01">{0} Gを手に入れた。</Text>
   <Text key="Log.SocietyRumors.Talk.01">言葉が通じない。</Text>
   <Text key="Log.SocietyRumors.Talk.02">「頼む、この縄をほどいてくれ」</Text>

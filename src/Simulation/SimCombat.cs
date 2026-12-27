@@ -41,15 +41,15 @@ public static partial class Sim
     }
     // A score of ten in each ability preserves the ordinary 95 vs. 20 contest.
     static int Coordination(Actor a, Stat supporting) =>
-        2 * Stats.Delta(a, Stat.器用) + Stats.Delta(a, supporting);
+        2 * Stats.Delta(a, Stat.Dexterity) + Stats.Delta(a, supporting);
     public static int Accuracy(Actor a) => Accuracy(a, a.Weapon);
     static int Accuracy(Actor a, Item? weapon) =>
-        Math.Clamp(95 + Coordination(a, Gear.Range(weapon) > 1 ? Stat.知力 : Stat.筋力) - Impairment(a, 2) * 55 / 100 +
-            a.Precision + Society.Bonus(a, "命中") - (a.Dizziness > 0 ? 25 : 0) - (a.Confusion > 0 ? 30 : 0), 0, 150);
+        Math.Clamp(95 + Coordination(a, Gear.Range(weapon) > 1 ? Stat.Intellect : Stat.Strength) - Impairment(a, 2) * 55 / 100 +
+            a.Precision + Society.Bonus(a, "Accuracy") - (a.Dizziness > 0 ? 25 : 0) - (a.Confusion > 0 ? 30 : 0), 0, 150);
     static bool CanDodge(Actor a) => a.Sleep <= 0 && !Immobilized(a);
     public static int Evasion(Actor a) => !CanDodge(a) ? 0 :
-        Math.Clamp(20 + Coordination(a, Stat.耐久) + (Talents.Level(a, Talent.回避) - 1) / 3 - Impairment(a, 4) / 5 +
-            a.Dodge + Family.Evasion(a) + Society.Bonus(a, "回避") - (a.Dizziness > 0 ? 10 : 0)
+        Math.Clamp(20 + Coordination(a, Stat.Endurance) + (Talents.Level(a, Talent.Evasion) - 1) / 3 - Impairment(a, 4) / 5 +
+            a.Dodge + Family.Evasion(a) + Society.Bonus(a, "Evasion") - (a.Dizziness > 0 ? 10 : 0)
             - 4 * AnatomyRules.MissingPair(a, BodySlot.LeftEar, BodySlot.RightEar)
             - (AnatomyRules.Lost(a, BodySlot.Tail) ? 8 : 0) - (AnatomyRules.Lost(a, BodySlot.Spine) ? 15 : 0), 0, 95);
     static bool Ally(Actor a) => a.Role == Role.Player || a.Companion;
@@ -301,11 +301,11 @@ public static partial class Sim
             _ => null
         };
         if (damage == null || owner.Protection > 0) return null;
-        var element = hazard switch { Hazard.Fire => "火炎", Hazard.Corrosion => "毒", Hazard.Lightning => "電撃", _ => "物理" };
+        var element = hazard switch { Hazard.Fire => "fire", Hazard.Corrosion => "poison", Hazard.Lightning => "lightning", _ => "physical" };
         int ItemWard(string name, int? ward = null) => (ward ?? Society.Resistance(owner, -1, name)) +
             item.Affixes.Where(f => f.Kind == AffixKind.Resist && f.Target == name && !f.Whole).Sum(f => f.Value);
         amount = Scale(amount, ItemWard(element, wholeWard));
-        if (magic) amount = Scale(amount, ItemWard("魔法"));
+        if (magic) amount = Scale(amount, ItemWard("magic"));
         return ItemGuard.Damage(g, owner, item, amount) ? damage : null;
     }
 
@@ -343,10 +343,10 @@ public static partial class Sim
     {
         int bonus = Society.SpellPower(g.Player);
         if (bonus <= 0) { g.Log(Loc.T("Log.SimCombat.Cast.01")); return false; }
-        if (!SpellStock.Check(g, g.Player, "火矢")) return false;
-        if (!Mana.CanPay(g, g.Player, Talents.Cost(g.Player, "火矢"))) { g.Log(Loc.T("Log.SimCombat.Cast.02")); return false; }
-        if (!Magic(g, target, SpellAmplification.Strength(g.Player, "火矢", bonus, false), true)) return false;
-        return Mana.Pay(g, g.Player, "火矢", Talents.Cost(g.Player, "火矢"));
+        if (!SpellStock.Check(g, g.Player, "fireArrow")) return false;
+        if (!Mana.CanPay(g, g.Player, Talents.Cost(g.Player, "fireArrow"))) { g.Log(Loc.T("Log.SimCombat.Cast.02")); return false; }
+        if (!Magic(g, target, SpellAmplification.Strength(g.Player, "fireArrow", bonus, false), true)) return false;
+        return Mana.Pay(g, g.Player, "fireArrow", Talents.Cost(g.Player, "fireArrow"));
     }
 
     public static bool Magic(Game g, Actor target, int power, bool practice = false)
@@ -359,11 +359,11 @@ public static partial class Sim
             return false;
         }
         Provoke(g, target);
-        CombatVisuals.Spell(g, g.Player, target, "火矢");
-        if (!practice || Talents.AimSpell(g, g.Player, "火矢"))
+        CombatVisuals.Spell(g, g.Player, target, "fireArrow");
+        if (!practice || Talents.AimSpell(g, g.Player, "fireArrow"))
         {
             g.Log(Loc.T("Battle.FireArrow", Who(g, target)));
-            ElementHit(g, g.Player, target, HitLocation(g, target), power, "火炎", "火矢", true);
+            ElementHit(g, g.Player, target, HitLocation(g, target), power, "fire", "fireArrow", true);
         }
         return true;
     }
@@ -381,7 +381,7 @@ public static partial class Sim
             Actor? victim = g.Player.Distance(x, y, caster.Z) == 0 ? g.Player : g.Occupant(x, y, caster.Z);
             if (!fire && (victim == null || !victim.Alive)) continue;
             int power = rule.PowerMax == rule.Power ? rule.Power : g.Roll(rule.Power, rule.PowerMax + 1);
-            int amount = SpellShapes.Strength(Shape.吐息, power);
+            int amount = SpellShapes.Strength(Shape.Breath, power);
             if (victim is { Alive: true }) EnemySkills.Impact(g, caster, victim, rule, effect, amount);
             if (fire) Ignite(g, x, y, caster.Z, caster, [EnemySkills.Contact(g, caster, rule, amount)], rule.Magic);
         }
@@ -395,7 +395,7 @@ public static partial class Sim
             distance > EnemySkills.MaxRange && distance > EnemySkills.Reach(caster, 0) ||
             Perception.Hidden(caster, target) || !Clear(g, caster.X, caster.Y, target.X, target.Y, caster.Z)) return false;
         bool boss = caster.Role == Role.Boss;
-        bool tactical = !boss && caster.Wits == Intellect.高い;
+        bool tactical = !boss && caster.Wits == Intellect.High;
         if (charged == null && !boss && !tactical && EnemySkills.Skip != 0 && g.Roll(EnemySkills.Skip) == 0) return false;
         string? known = charged ?? (tactical ? Tactics.BestSkill(g, caster, target, true) : g.Pick(caster.Skills));
         if (known == null) return false;
@@ -403,7 +403,7 @@ public static partial class Sim
             Discipline.Spell(g, known) is { } formula)
         {
             if (caster.Silenced > 0 || caster.Mp < Faiths.Cost(caster, formula.Cost)) return false;
-            if (caster.Wits >= Intellect.人間並み && Tactics.FormulaScore(g, caster, target, formula, false) <= 0) return false;
+            if (caster.Wits >= Intellect.Human && Tactics.FormulaScore(g, caster, target, formula, false) <= 0) return false;
             if (!Arcana.Cast(g, caster, target, formula)) return false;
             caster.Cooldown = g.Roll(3, 7);
             return true;
@@ -424,7 +424,7 @@ public static partial class Sim
         string skill = known;
         if (SharedEffects.Skill(known, out var trait))
         {
-            if (!boss && !tactical && caster.Wits == Intellect.人間並み &&
+            if (!boss && !tactical && caster.Wits == Intellect.Human &&
                 Tactics.SharedScore(g, caster, target, known, trait) == 0) return false;
             var victim = Discipline.Harmful(trait) ? target : caster;
             caster.Cooldown = rule.Cooldown(g);
@@ -438,12 +438,12 @@ public static partial class Sim
             Flora.Apply(g, victim, trait, SpellAmplification.Apply(caster, amount), caster, true, SharedEffects.Seed(g, known, caster.Id), announce: false);
             return true;
         }
-        if (skill == "火矢") skill = "火炎";
-        if (skill == "治癒") skill = "治癒の歌";
-        if (skill == "治癒の歌" && caster.Wits >= Intellect.人間並み && caster.HasTrait("IsUndead")) return false;
-        if (!ElementData.Attacks.ContainsKey(skill) && skill is not ("治癒の歌" or "地響き")) return false;
-        string source = Who(g, caster) + "の" + skill;
-        if (skill != "治癒の歌") CreatureLore.Engage(g, caster, target);
+        if (skill == "fireArrow") skill = "fire";
+        if (skill == "heal") skill = "HealingSong";
+        if (skill == "HealingSong" && caster.Wits >= Intellect.Human && caster.HasTrait("IsUndead")) return false;
+        if (!ElementData.Attacks.ContainsKey(skill) && skill is not ("HealingSong" or "Tremor")) return false;
+        string source = Who(g, caster) + Loc.Text("Runtime.SimCombat.Skill.01") + EnemySkills.Label(skill);
+        if (skill != "HealingSong") CreatureLore.Engage(g, caster, target);
         int power = g.Roll(4, 9);
         if (AnatomyRules.Lost(caster, BodySlot.Gland)) power /= 2;
         caster.Cooldown = rule.Cooldown(g);
@@ -452,7 +452,7 @@ public static partial class Sim
             caster.Mp -= Faiths.Cost(caster, rule.Cost);
             int rank = caster.SpellRanks.GetValueOrDefault(known, 1);
             power += Talents.Power(caster, known, rank) - 1;
-            if (skill == "治癒の歌") Talents.TrainSpell(g, caster, known);
+            if (skill == "HealingSong") Talents.TrainSpell(g, caster, known);
             else
             {
                 int chance = Talents.SpellChance(caster, known);
@@ -464,41 +464,41 @@ public static partial class Sim
                 }
             }
         }
-        if (skill != "治癒の歌" && Witnessed(g, caster, target))
+        if (skill != "HealingSong" && Witnessed(g, caster, target))
             g.Log(Loc.T("Log.SimCombat.Skill.01", Who(g, caster), Loc.Label(known)), Ally(target) ? LogTone.Danger : LogTone.Normal);
         switch (skill)
         {
-            case "治癒の歌":
+            case "HealingSong":
                 CombatVisuals.Spell(g, caster, caster, skill);
                 Flora.Apply(g, caster, Essence.AllHeal, SpellAmplification.Apply(caster, Math.Max(4, power)),
-                    caster, true, announce: false, element: "神聖");
+                    caster, true, announce: false, element: "holy");
                 if (!caster.HasTrait("IsUndead") && Witnessed(g, caster, target)) g.Log(source + Loc.T("Log.SimCombat.Skill.03"));
                 break;
-            case "地響き":
+            case "Tremor":
                 CombatVisuals.Spell(g, caster, target, skill);
                 ExposeGear(g, target, Hazard.Impact, power * 3);
-                Harm(g, caster, target, 4, power, source, "物理");
-                Harm(g, caster, target, 5, power, source, "物理");
+                Harm(g, caster, target, 4, power, source, "physical");
+                Harm(g, caster, target, 5, power, source, "physical");
                 break;
             default:
                 int slot = skill switch
                 {
-                    "致死毒の呪い" or "魔力吸収" => 1,
-                    "凍傷の息" => g.Roll(2, 4),
+                    "poison3" or "magic2" => 1,
+                    "cold2" => g.Roll(2, 4),
                     _ => HitLocation(g, target)
                 };
                 int intensity = skill switch
                 {
-                    "灼熱の息" => power + 2,
-                    "致死毒の呪い" or "革を蝕む霧" => Math.Max(3, power - 5),
-                    "魔力吸収" => 0,
+                    "fire2" => power + 2,
+                    "poison3" or "poison2" => Math.Max(3, power - 5),
+                    "magic2" => 0,
                     _ => power
                 };
-                if (skill == "麻痺毒の矢" && caster.HasTrait("Sniper")) intensity += 4;
-                if (known == "火矢" || ElementData.Attacks[skill].Magic)
+                if (skill == "poison4" && caster.HasTrait("Sniper")) intensity += 4;
+                if (known == "fireArrow" || ElementData.Attacks[skill].Magic)
                     intensity = SpellAmplification.Apply(caster, intensity);
                 CombatVisuals.Spell(g, caster, target, known);
-                ElementHit(g, caster, target, slot, intensity, skill, source, known == "火矢");
+                ElementHit(g, caster, target, slot, intensity, skill, source, known == "fireArrow");
                 break;
         }
         return true;

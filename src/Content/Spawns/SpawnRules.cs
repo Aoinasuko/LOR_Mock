@@ -28,7 +28,7 @@ internal static class SpawnRules
         FlasiaBeastChance = root.IntOr("flasiaBeastChance", 6, 0, 100);
         BeastWeights = [root.IntOr("nestWeight", 40, 0, 10000), root.IntOr("raiderWeight", 10, 0, 10000),
             root.IntOr("herdWeight", 25, 0, 10000), root.IntOr("nomadWeight", 25, 0, 10000)];
-        if (BeastWeights.Sum() == 0) throw root.Error("幻獣の生態の重みを一つ以上指定してください。");
+        if (BeastWeights.Sum() == 0) throw root.Error(Loc.Text("Runtime.SpawnRules.Load.01"));
         HerdMin = root.IntOr("herdMin", 3, 2, 12);
         HerdMax = root.IntOr("herdMax", Math.Max(5, HerdMin), HerdMin, 12);
         FloorsPerTier = root.Number("floorsPerTier", 1, 100);
@@ -42,17 +42,17 @@ internal static class SpawnRules
             e.Only("id", "monster", "site", "biome", "minZ", "maxZ", "start", "end", "minTier", "maxTier", "pack", "limit", "weight", "class");
             if (e.Name != "Spawn" || e.HasElements || !ids.Add(e.Required("id")) ||
                 CreatureDefinitions.Reference(e.Required("monster")) is not { Role: Role.Monster, IsUnique: false } type)
-                throw e.Error("Spawn に重複しない ID と自然生成できる通常敵の ID が必要です。");
+                throw e.Error(Loc.Text("Runtime.SpawnRules.Load.02"));
             int z = e.IntOr("minZ", Game.MinZ, Game.MinZ, Game.MaxZ);
             int tier = e.IntOr("minTier", 1, 1, 5);
             int limit = e.IntOr("limit", int.MaxValue, 1, 100000);
             if (rules.Any(r => r.Type == type && r.Limit != limit))
-                throw e.Error("同種の出現上限 limit は統一してください。");
+                throw e.Error(Loc.Text("Runtime.SpawnRules.Load.03"));
             SiteKind? site = e.Attribute("site") == null ? null : e.Choice<SiteKind>("site");
             if (site is not (null or SiteKind.Ruin or SiteKind.Fort or SiteKind.Tower or SiteKind.Dungeon))
-                throw e.Error("通常敵が出現する建造物を指定してください。");
+                throw e.Error(Loc.Text("Runtime.SpawnRules.Load.04"));
             Biome? habitat = e.Attribute("biome") == null ? null :
-                BiomeData.TryParse(e.Required("biome"), out var b) ? b : throw e.Error("未知の biome です。");
+                BiomeData.TryParse(e.Required("biome"), out var b) ? b : throw e.Error(Loc.Text("Runtime.SpawnRules.Load.05"));
             Managed.Add(type);
             rules.Add(new(type, site, habitat, z, e.IntOr("maxZ", Game.MaxZ, z, Game.MaxZ),
                 e.IntOr("start", 0, 0, 23), e.IntOr("end", 24, 1, 24), tier, e.IntOr("maxTier", 5, tier, 5),

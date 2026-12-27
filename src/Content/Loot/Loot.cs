@@ -35,13 +35,13 @@ internal static class LootData
         Provision = root.Required("provision");
         if (ItemDefinitions.All.GetValueOrDefault(Chest)?.Kind != Kind.Container ||
             ItemDefinitions.All.GetValueOrDefault(Provision)?.Kind != Kind.Food)
-            throw root.Error("chest に容器、provision に食料の ID が必要です。");
+            throw root.Error(Loc.Text("Runtime.Loot.Load.01"));
         bonus = root.Number("dangerBonus", 0, 100);
         cap = root.Number("maxDanger", 0, 1000);
         thresholds = root.Required("thresholds").Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Select(s => int.TryParse(s, out int v) && v >= 0 ? v : throw root.Error("希少度の境界値が不正です。")).ToArray();
+            .Select(s => int.TryParse(s, out int v) && v >= 0 ? v : throw root.Error(Loc.Text("Runtime.Loot.Load.02"))).ToArray();
         if (thresholds.Length != 4 || !thresholds.SequenceEqual(thresholds.Order()))
-            throw root.Error("希少度の境界値を昇順で 4 件指定してください。");
+            throw root.Error(Loc.Text("Runtime.Loot.Load.03"));
         rows.Clear();
         foreach (var e in root.Elements())
         {
@@ -55,7 +55,7 @@ internal static class LootData
                 (kind.HasValue ? 1 : 0) + (item == null ? 0 : 1) + (e.Flag("none") ? 1 : 0) != 1 ||
                 kind is > Kind.Scroll || rarity == Rarity.Unique ||
                 item != null && (!ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind == Kind.Blood))
-                throw e.Error($"戦利品 {id} は通常の工房品種、品目 ID、none のいずれか一つです。唯一品を指定できません。");
+                throw e.Error(Loc.T("Runtime.Loot.Load.04", id));
             int min = e.IntOr("minDepth", 0, 0, 100), danger = e.IntOr("minDanger", 0, 0, 1000);
             rows.Add(new(id, e.Attribute("source") == null ? LootSource.Both : e.Choice<LootSource>("source"),
                 kind, item, e.Number("weight", 0, 100000), e.IntOr("count", 1, 1, 32), min, e.IntOr("maxDepth", 100, min, 100),

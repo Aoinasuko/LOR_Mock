@@ -55,7 +55,7 @@
     <Form>Blunt</Form>
     <Part>Weapon</Part>
     <Percent>90</Percent>
-    <Effect>震盪</Effect>
+    <Effect>Concussion</Effect>
     <Chance>15</Chance>
     <Power>2</Power>
   </AttackMethodDef>

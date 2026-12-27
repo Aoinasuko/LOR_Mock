@@ -119,7 +119,7 @@ internal sealed partial class Adventure
                     {
                         bool second = slot == WearSlot.OffHand && main;
                         int aim = Sim.AimScore(P, unarmed ? null : item, second);
-                        string style = unarmed ? Loc.T("UI.Equipment.SlotRow.07", Talents.Level(P, Talent.格闘)) :
+                        string style = unarmed ? Loc.T("UI.Equipment.SlotRow.07", Talents.Level(P, Talent.Unarmed)) :
                             second ? Loc.T("UI.Equipment.SlotRow.08") : Gear.Range(item) > 1 ? Loc.T("UI.Equipment.SlotRow.09") : Loc.T("UI.Equipment.SlotRow.10");
                         details = OnOverview(details, Loc.T("UI.Equipment.SlotRow.11", style, aim, Sim.Evasion(P)));
                         if (unarmed) details += "\n" + Loc.T("Battle.Natural") + "\n" + MethodDetails(AttackMethods.Available(P, null), P);

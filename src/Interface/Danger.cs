@@ -29,8 +29,8 @@ internal sealed partial class Adventure
         string verb = Loc.T("UI.Danger.CheckStrike.01");
         if (spell != null)
         {
-            risk.Element(target, spell == "火矢" ? "火炎" : spell);
-            verb = concealed ? Loc.T("UI.Danger.CheckStrike.02", SpellKnowledge.Label(P, spell)) : Loc.T("UI.Danger.CheckStrike.03", spell);
+            risk.Element(target, spell == "fireArrow" ? "fire" : spell);
+            verb = concealed ? Loc.T("UI.Danger.CheckStrike.02", SpellKnowledge.Label(P, spell)) : Loc.T("UI.Danger.CheckStrike.03", Loc.Label(spell));
         }
         else
         {
@@ -71,10 +71,11 @@ internal sealed partial class Adventure
     {
         if (item.WonderId.Length == 0)
         {
-            if (item.Kind == Kind.Scroll && (item.Effect == "火矢" || Spellcraft.Attack(item.Effect)) &&
-                g.PreferredEnemy(8) is { } target)
+            if (item.Kind == Kind.Scroll && item.Formula is { Spell: true } spell)
             {
-                CheckStrike(target, perform, cancel, item.Effect);
+                var risk = new AttackRisk(g);
+                risk.Dose(P, spell, Encounter.Spell, EffectRisk.Bonus(P, spell, item));
+                risk.Resolve(this, item.Label, perform, cancel);
                 return;
             }
             if (item.Kind == Kind.Potion && item.Formula is { Spell: false } dose)

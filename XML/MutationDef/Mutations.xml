@@ -672,84 +672,84 @@
     <ID>mutation101</ID>
     <Label>鋼のような筋繊維を持つ</Label>
     <Stat>Ability</Stat>
-    <Target>筋力</Target>
+    <Target>Strength</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation102</ID>
     <Label>筋肉が痩せ細っている</Label>
     <Stat>Ability</Stat>
-    <Target>筋力</Target>
+    <Target>Strength</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation103</ID>
     <Label>しなやかで丈夫な骨を持つ</Label>
     <Stat>Ability</Stat>
-    <Target>耐久</Target>
+    <Target>Endurance</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation104</ID>
     <Label>骨の内側が空洞だ</Label>
     <Stat>Ability</Stat>
-    <Target>耐久</Target>
+    <Target>Endurance</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation105</ID>
     <Label>指先の感覚が鋭い</Label>
     <Stat>Ability</Stat>
-    <Target>器用</Target>
+    <Target>Dexterity</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation106</ID>
     <Label>小刻みに震えている</Label>
     <Stat>Ability</Stat>
-    <Target>器用</Target>
+    <Target>Dexterity</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation107</ID>
     <Label>記憶を蓄える第二の脳を持つ</Label>
     <Stat>Ability</Stat>
-    <Target>知力</Target>
+    <Target>Intellect</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation108</ID>
     <Label>思考に霧がかかりやすい</Label>
     <Stat>Ability</Stat>
-    <Target>知力</Target>
+    <Target>Intellect</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation109</ID>
     <Label>魔力を蓄える結晶を宿している</Label>
     <Stat>Ability</Stat>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation110</ID>
     <Label>指先から魔力が漏れている</Label>
     <Stat>Ability</Stat>
-    <Target>魔力</Target>
+    <Target>Magic</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation111</ID>
     <Label>心を和ませる香りを放つ</Label>
     <Stat>Ability</Stat>
-    <Target>魅力</Target>
+    <Target>Charisma</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>mutation112</ID>
     <Label>周囲を不安にさせる唸りを発する</Label>
     <Stat>Ability</Stat>
-    <Target>魅力</Target>
+    <Target>Charisma</Target>
     <Amount>-2</Amount>
   </MutationDef>
 </Defs>

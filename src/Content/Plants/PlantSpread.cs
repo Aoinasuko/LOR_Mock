@@ -56,7 +56,7 @@ internal static partial class Farming
     public static bool Weed(Game g, Stand stand)
     {
         if (!Reach(g, stand) || stand.Plot != null) return false;
-        if (stand.Mature(g) && stand.Species.Touch > 0) Flora.Touch(g, g.Player, stand.Species);
+        if (stand.Mature(g) && stand.Species.Touch > 0) Exposure.Contact(g, g.Player, stand.Species);
         if (!g.Player.Alive) return true;
         long key = Game.Index(stand.X, stand.Y, 0);
         g.Colonies.Remove(key);
@@ -206,8 +206,8 @@ internal static partial class Farming
                 g.Colonies[next] = new(tx, ty, plant.Id, now + Day * plant.Days, x, y);
                 if (habit?.Behavior is { } behavior)
                     WorldMod.Notify(g, behavior, () => behavior.OnRooted(g, plant, tx, ty, day));
-                string result = prior.HasValue ? $"{prior.Value.Species.Name}の区画に侵食" : "新たに定着";
-                string date = $"{"春夏秋冬"[day / 30]}節 {day % 30 + 1}日";
+                string result = prior.HasValue ? Loc.T("Runtime.PlantSpread.Propagate.01", prior.Value.Species.Name) : Loc.Text("Runtime.PlantSpread.Propagate.02");
+                string date = Loc.T("Runtime.PlantSpread.Propagate.04", Loc.Text("Runtime.PlantSpread.Propagate.03")[day / 30], day % 30 + 1);
                 g.PlantChanges.Add(new(tx, ty, plant.Id, $"{date}    {result}", x, y));
                 if (g.PlantChanges.Count > 24) g.PlantChanges.RemoveAt(0);
                 if (--offspring == 0) break;

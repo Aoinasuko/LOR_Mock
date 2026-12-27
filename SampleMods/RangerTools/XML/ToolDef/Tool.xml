@@ -8,7 +8,7 @@
     <Power>4</Power>
     <Price>30</Price>
     <Weight>1550</Weight>
-    <Effect>隣の木を素早く伐採する。作業ごとに耐久が 2 減る。</Effect>
+    <Description>隣の木を素早く伐採する。作業ごとに耐久が 2 減る。</Description>
     <UseRule>
       <Uses>
         <li>Fell</li>

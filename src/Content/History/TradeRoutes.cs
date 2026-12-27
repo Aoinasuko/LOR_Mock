@@ -8,6 +8,7 @@ public partial class Actor
 public partial class Item
 {
     public string Inscription = "";
+    public bool RoadSign;
 }
 
 public partial class Tile
@@ -53,7 +54,7 @@ internal static partial class Roads
             A = a.Id,
             B = b.Id,
             Year = g.Catalog.Count == 0 ? Math.Min(g.Year, g.HistoryYears) : g.Year,
-            Name = $"{a.Name}・{b.Name}街道",
+            Name = Loc.T("Runtime.TradeRoutes.Link.01", a.Name, b.Name),
             Points = [new(a.X, a.Y)]
         };
         foreach (var segment in parts)
@@ -72,23 +73,25 @@ internal static partial class Roads
             t.Terrain is Terrain.Road or Terrain.Bridge && !g.At(x, y, 1).Open;
     }
 
-    static void Write(Game g, RoadPoint p, string name, string text)
+    static Item? Write(Game g, RoadPoint p, string name, string text, bool roadSign = false)
     {
-        if (!FreeRoad(g, p.X, p.Y)) return;
+        if (!FreeRoad(g, p.X, p.Y)) return null;
         var existing = g.Ground.Find(i => i.Kind == Kind.Sign && i.Z == 0 && i.X == p.X && i.Y == p.Y);
         if (existing != null)
         {
             // New roads may add a branch to a public sign. Never overwrite a traveller's own sign.
-            if (existing.Name == "街道の道標" && name == existing.Name && !existing.Inscription.Contains(text))
+            if (existing.RoadSign && roadSign && !existing.Inscription.Contains(text))
                 existing.Inscription += "\n" + text;
-            return;
+            return null;
         }
         var sign = ItemDefinitions.Supply(g, "sign");
         sign.X = p.X;
         sign.Y = p.Y;
         sign.Name = name;
         sign.Inscription = text;
+        sign.RoadSign = roadSign;
         g.Ground.Add(sign);
+        return sign;
     }
 
     static string Direction(RoadPoint p, RoadPoint goal) => p.X == goal.X ?
@@ -102,9 +105,9 @@ internal static partial class Roads
         RoadPoint back = p == a && segment > 0 ? way.Points[segment - 1] : a;
         RoadPoint forth = p == b && segment + 2 < way.Points.Count ? way.Points[segment + 2] : b;
         string Route(int id, RoadPoint to, int remaining) =>
-            $"{Direction(p, to)}へ   {g.Site(id)!.Name}まで {remaining:N0} 歩";
-        Write(g, p, "街道の道標", $"【{way.Name}】  {way.Year}年開通\n" +
-            Route(way.A, back, steps) + "\n" + Route(way.B, forth, way.Length - steps));
+            Loc.T("Runtime.TradeRoutes.Signpost.01", Direction(p, to), g.Site(id)!.Name, remaining);
+        Write(g, p, Loc.Text("Runtime.TradeRoutes.Signpost.02"), Loc.T("Runtime.TradeRoutes.Signpost.03", way.Name, way.Year) +
+            Route(way.A, back, steps) + "\n" + Route(way.B, forth, way.Length - steps), roadSign: true);
     }
 
     static void MarkRoad(Game g, TradeWay way)
@@ -124,7 +127,7 @@ internal static partial class Roads
             if (i == way.Points.Count - 2) AtGate(way.B, i, b, a);
             if (i != 0) Signpost(g, way, i, a);
             if (len > 42 && (i == 0 || rng.Next(4) == 0))
-                Write(g, a.Toward(b, rng.Next(19, Math.Min(81, len - 18))), "道端の落書き",
+                Write(g, a.Toward(b, rng.Next(19, Math.Min(81, len - 18))), Loc.Text("Runtime.TradeRoutes.MarkRoad.01"),
                     Inscriptions[rng.Next(Inscriptions.Length)]);
 
             foreach (var other in g.Ways.Where(w => w != way && w.Opened))
