@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LootDropDef>
+    <ID>weapon</ID>
+    <Kind>Weapon</Kind>
+    <Weight>1</Weight>
+  </LootDropDef>
+  <LootDropDef>
+    <ID>armor</ID>
+    <Kind>Armor</Kind>
+    <Weight>1</Weight>
+  </LootDropDef>
+  <LootDropDef>
+    <ID>potion</ID>
+    <Kind>Potion</Kind>
+    <Weight>1</Weight>
+  </LootDropDef>
+  <LootDropDef>
+    <ID>book</ID>
+    <Kind>Book</Kind>
+    <Weight>1</Weight>
+  </LootDropDef>
+  <LootDropDef>
+    <ID>scroll</ID>
+    <Kind>Scroll</Kind>
+    <Weight>1</Weight>
+  </LootDropDef>
+</Defs>

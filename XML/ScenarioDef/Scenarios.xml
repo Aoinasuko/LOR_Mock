@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef>
+    <ID>resanagia</ID>
+    <Label>リザナギアの伝説</Label>
+    <Glyph>D</Glyph>
+    <Goal>Boss</Goal>
+    <Reward>immortal</Reward>
+    <Background>UI.Adventure.options.27</Background>
+    <Title>UI.Screens.Draw.03</Title>
+    <Speech>UI.Screens.Draw.05</Speech>
+    <Ending>UI.Screens.Draw.07</Ending>
+    <Log>Log.SimCombat.Die.02</Log>
+    <History>Scenario.Oath</History>
+    <Event>Scenario.OathName</Event>
+  </ScenarioDef>
+</Defs>

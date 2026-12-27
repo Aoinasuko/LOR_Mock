@@ -15,7 +15,7 @@ internal class EffectRisk(Game world)
     // the formula directly rather than registering a skill just for a preview.
     internal static int Bonus(Actor caster, Formula formula, Item? source)
     {
-        if (!formula.Spell) return source == null ? 0 : Discipline.Bonus(source);
+        if (!formula.Spell) return source?.Formula == null ? 0 : Discipline.Bonus(source);
         int rank = source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(formula.Name, 1);
         return Math.Max(1, rank + Talents.SpellBonus(caster, Arcana.Skill(formula)));
     }
@@ -47,13 +47,19 @@ internal class EffectRisk(Game world)
 
     internal void Shared(Actor target, Essence effect, int power, int seed)
     {
+        if (effect == Essence.Shutter)
+        {
+            causes.Add(Flora.Label(effect));
+            foreach (var a in Auras.Adjacent(game, target)) exposed.Add(a);
+            return;
+        }
         if (!Discipline.Harmful(effect)) return;
         exposed.Add(target);
-        if (SharedEffects.Behavior(effect) is Effect_Miasma)
+        if (effect == Essence.Miasma || SharedEffects.Behavior(effect) is Effect_Miasma)
         {
-            if (target.BodyClock?.Miasma != null || power < 2) return;
+            if (Effect_Miasma.Infected(target, SharedEffects.Of(effect).Element) || power < 2) return;
             causes.Add(Flora.Label(effect));
-            foreach (var ally in Effect_Miasma.NearbyAllies(game, target, effect)) exposed.Add(ally);
+            foreach (var ally in Effect_Miasma.Nearby(game, target, effect, SharedEffects.Of(effect).Element)) exposed.Add(ally);
             return;
         }
         if (effect is Essence.Fire or Essence.Frost or Essence.Shock)
@@ -80,7 +86,8 @@ internal class EffectRisk(Game world)
         {
             Essence.Blast or Essence.Spill or Essence.Briar or Essence.Steam or Essence.Thunder or Essence.Aftershock => 1,
             Essence.EraseSpecies => 3,
-            Essence.Nova or Essence.Rime or Essence.Miasma or Essence.Vortex or Essence.Scatter or Essence.Cinder =>
+            Essence.ShutterHex when target.BodyClock is { CurseCount: > 0 } => 3,
+            Essence.Nova or Essence.Rime or Essence.Vortex or Essence.Scatter or Essence.Cinder =>
                 Math.Clamp(1 + power / 5, 1, 4),
             _ => 0
         };
@@ -95,14 +102,21 @@ internal class EffectRisk(Game world)
         }
     }
 
-    public void Dose(Actor target, Formula formula, Encounter via, int bonus = 0)
+    public void Dose(Actor target, Formula formula, Encounter via, int bonus = 0, Actor? caster = null)
     {
         foreach (var d in formula.Effects)
         {
-            if (!Discipline.Harmful(d.Effect)) continue;
+            if (d.Chance == 0) continue;
             if (via == Encounter.Swallow && !Exposure.Enters(game, target, d, via)) continue;
             if (via == Encounter.Arrow && d.When is Trigger.滞在 or Trigger.吸入) continue;
             Shared(target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), d.Seed);
+            if (d.OnHit is not { } hit || HitSpells.Plan(game, d.Effect == Essence.Tick ? target : caster ?? game.Player, target, hit, d.Seed) is not { } plan) continue;
+            foreach (var body in plan.Aim.Targets)
+            {
+                if (Tactics.Inverted(body, hit.Effect, hit.Element)) Direct(body);
+                int strength = SpellShapes.Strength(plan.Spell.Form, hit.Power, body.Distance(plan.Aim.X, plan.Aim.Y));
+                Shared(body, hit.Effect, strength, d.Seed);
+            }
         }
     }
 }

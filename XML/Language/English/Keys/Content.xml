@@ -30,4 +30,6 @@
   <Text key="Settings.Music.Unavailable">No playable tracks. Check your MIDI output and Sound folder.</Text>
   <Text key="Settings.Restart">Restart to apply the language change.</Text>
   <Text key="Save.ContentOrder">Content mismatch. Saved [{0}] Current [{1}]</Text>
+  <Text key="Settings.TraitDetails">Show trait details</Text>
+  <Text key="Trait.Heavy">That is too heavy to equip.</Text>
 </Language>

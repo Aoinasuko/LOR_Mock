@@ -10,10 +10,12 @@ public sealed record AttackMethod(string Id, int Weight, string Effect, int Chan
 {
     // Physical damage before the method multiplier, independent of the on-hit effect's Power.
     public int? BasePower { get; init; }
+    public string Element { get; init; } = "物理";
+    public HitSpell? OnHit { get; init; }
     [JsonInclude] internal AttackMethods.Part? RequiredPart { get; init; }
     [JsonIgnore] internal AttackMethods.Part Part => RequiredPart ?? AttackMethods.Definition(Id).Part;
     internal int PhysicalBase(Actor a) => BasePower is { } power
-        ? Math.Max(0, power + a.Attack - (CreatureDefinitions.Find(a.Species)?.Attack ?? a.Attack))
+        ? Math.Max(0, power + a.Attack - (CreatureDefinitions.ForActor(a)?.Attack ?? a.Attack))
         : a.Attack;
     [JsonIgnore] public string Name => AttackMethods.Definition(Id).Name;
     [JsonIgnore] public string Active => AttackMethods.Definition(Id).Active;
@@ -51,7 +53,8 @@ internal static class AttackMethods
             if (e.HasElements || (e.Name != "Method" && e.Name != "Set"))
                 throw e.Error("Method か Set を指定してください。");
             if (e.Name == "Set") continue;
-            e.Only("id", "name", "active", "passive", "form", "part", "percent", "effect", "chance", "power");
+            e.Only("id", "name", "active", "passive", "form", "part", "percent", "effect", "chance", "power",
+                "element", "onHitEffect", "onHitShape", "onHitPower", "onHitElement", "onHitWound");
             string id = e.Required("id");
             string Label(string key) => Loc.Xml("AttackMethods", id, key, e.Required(key));
             string effect = e.Attribute("effect") == null ? "" : e.Required("effect");
@@ -63,7 +66,11 @@ internal static class AttackMethods
             if (effect == "出血" && form == AttackForm.Blunt)
                 throw e.Error("出血は斬撃か刺突に指定してください。");
             var move = new AttackMethod(id, 1, effect, effect == "" ? 0 : e.Number("chance", 1, 100),
-                effect == "" ? 0 : e.Number("power", 1, effect == "出血" ? 1 : 999));
+                effect == "" ? 0 : e.Number("power", 1, effect == "出血" ? 1 : 999))
+            {
+                Element = e.IfPresent("element") ?? "物理",
+                OnHit = HitSpells.Read(e)
+            };
             if (id.Any(c => char.IsWhiteSpace(c) || c == ':') ||
                 !methods.TryAdd(id, new(Label("name"), Label("active"), Label("passive"),
                     form, e.IntOr("percent", 100, 1, 500), e.Choice<Part>("part"), move)))
@@ -139,7 +146,7 @@ internal static class AttackMethods
         var rng = ModApi.RandomFor(g, "Core.NaturalAttacks", a.Id, (int)a.Role);
         string feeding = a.Diet == Diet.Herbivore ? "headbutt" : a.Role == Role.Giant ? "slam" : "bite";
         var pool = new List<AttackMethod>();
-        var templates = CreatureDefinitions.Find(a.Species)?.Moves;
+        var templates = CreatureDefinitions.ForActor(a)?.Moves;
         foreach (string? id in new[] { front, rear, form, feeding })
         {
             if (id == null || pool.Any(m => m.Id == id)) continue;
@@ -192,7 +199,7 @@ internal static class AttackMethods
     public static AttackMethod[] ForActor(Actor actor)
     {
         if (actor.NaturalAttacks != null) return actor.NaturalAttacks;
-        var species = CreatureDefinitions.Find(actor.Species);
+        var species = CreatureDefinitions.ForActor(actor);
         return species?.Moves != null && actor.AttackSet == species.Attacks ? species.Moves : sets[actor.AttackSet];
     }
 
@@ -200,9 +207,7 @@ internal static class AttackMethods
     {
         var pool = weapon != null ? ForWeapon(weapon, ranged) : ranged ? sets["arrows"] : ForActor(actor);
         bool natural = weapon == null && !ranged;
-        bool limited = FatalActions.Restricted(actor);
-        bool Allowed(AttackMethod m) => (!natural || Usable(actor, m.Part)) &&
-            (!limited || m.Chance <= 0 || !FatalActions.Contains(m.Effect));
+        bool Allowed(AttackMethod m) => !natural || Usable(actor, m.Part);
         for (int i = 0; i < pool.Length; i++)
             if (!Allowed(pool[i]))
             {
@@ -212,9 +217,15 @@ internal static class AttackMethods
         return pool.Length == 0 ? [methods["struggle"].Move] : pool;
     }
 
-    public static AttackMethod Pick(Game g, Actor actor, Item? weapon, bool ranged = false)
+    public static AttackMethod Pick(Game g, Actor actor, Item? weapon, bool ranged = false, Actor? target = null)
     {
         var pool = Available(actor, weapon, ranged);
+        if (target != null && weapon == null && !ranged && Array.Exists(pool, m => m.Part == Part.Eyes) &&
+            !Sim.GazeHits(g, actor, target))
+        {
+            pool = Array.FindAll(pool, m => m.Part != Part.Eyes);
+            if (pool.Length == 0) return methods["struggle"].Move;
+        }
         if (pool.Length == 1) return pool[0];
         int roll = Sim.EffectRoll(g, pool.Sum(m => m.Weight));
         foreach (var move in pool)

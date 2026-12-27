@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StructureRuleDef>
+    <ID>default</ID>
+    <Quota>81</Quota>
+    <DungeonMin>10</DungeonMin>
+    <DungeonMax>20</DungeonMax>
+    <DungeonDoorChance>60</DungeonDoorChance>
+    <LockedDoorChance>25</LockedDoorChance>
+    <FlasiaRolls>100</FlasiaRolls>
+    <FlasiaChance>60</FlasiaChance>
+  </StructureRuleDef>
+</Defs>

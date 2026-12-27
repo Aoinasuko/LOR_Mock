@@ -7,8 +7,16 @@ public enum Spread { Seed, Runner, Wind, Spore, Animal, Water, Burst }
 // A world's strains are saved with their properties. Editing the XML only
 // changes the founder varieties of newly created worlds.
 public sealed partial record Plant(string Id, string Name, string Type, Biome[] Biomes,
-    int MinTemp, int MaxTemp, int Days, int Yield, Essence Effect, int Power,
-    int Touch, int Spores, bool Detox, bool Fixed, Spread Spread = Spread.Seed, int Vigor = 3, int Range = 2);
+    int Days, int Yield, Essence Effect, int Power,
+    int Touch, int Spores, bool Detox, bool Fixed, Spread Spread = Spread.Seed, int Vigor = 3, int Range = 2)
+{
+    public bool OnEat { get; init; } = true;
+    public bool OnUse { get; init; }
+    public string Element { get; init; } = "";
+    public int ColorIndex { get; init; } = -1;
+    public string Display(Actor reader) => ColorIndex < 0 || PlantKnowledge.KnowsEffect(reader, this)
+        ? Loc.Label(Name) : Loc.T("Plant.Mask", Loc.T("Plant.Ink" + ColorIndex), Loc.Label(Type));
+}
 
 public partial class Game
 {
@@ -40,9 +48,9 @@ internal static partial class Flora
         foreach (var e in root.Elements())
         {
             if (e.Name != "Plant" || e.HasElements) throw e.Error("固定種は Plant で定義してください。");
-            e.Only("id", "name", "type", "biomes", "minTemp", "maxTemp", "days", "yield",
+            e.Only("id", "name", "type", "biomes", "days", "yield",
                 "effect", "power", "touch", "spores", "detox", "spread", "vigor", "range",
-                "seasons", "soil", "host", "lifetime", "offspring", "class");
+                "seasons", "soil", "host", "lifetime", "offspring", "class", "onEat", "onUse", "element");
             string id = e.Required("id"), name = e.Required("name"), type = e.Required("type");
             if (id.StartsWith("wild-") || id.Any(char.IsWhiteSpace) || !ids.Add(id) || !names.Add(name))
                 throw e.Error("名前と ID は重複できません。ID に空白や接頭辞 wild- は使えません。");
@@ -55,7 +63,6 @@ internal static partial class Flora
                     b == Biome.Ocean || biomes.Contains(b)) throw e.Error($"生育地「{key}」は不正または重複しています。");
                 biomes.Add(b);
             }
-            int min = e.Number("minTemp", -60, 90), max = e.Number("maxTemp", min, 90);
             int touch = e.Attribute("touch") == null ? 0 : e.Number("touch", 0, 40);
             int spores = e.Attribute("spores") == null ? 0 : e.Number("spores", 0, 99);
             var effect = e.Choice<Essence>("effect");
@@ -65,12 +72,15 @@ internal static partial class Flora
             var spread = e.Choice<Spread>("spread");
             int range = e.Number("range", 1, spread == Spread.Runner ? 1 : 32);
             if (spores > 0 && spread != Spread.Spore) throw e.Error("有毒な胞子を放つ種類には Spore を指定してください。");
-            definitions.Add(new(id, name, type, biomes.ToArray(), min, max, e.Number("days", 1, 120), e.Number("yield", 1, 10),
-                effect, e.Number("power", 1, 12), touch, spores, detox, true, spread, e.Number("vigor", 1, 10), range));
+            definitions.Add(new(id, name, type, biomes.ToArray(), e.Number("days", 1, 120), e.Number("yield", 1, 10),
+                effect, e.Number("power", 1, 12), touch, spores, detox, true, spread, e.Number("vigor", 1, 10), range)
+            {
+                OnUse = e.Flag("onUse"), OnEat = e.Attribute("onEat") == null || e.Flag("onEat"),
+                Element = (string?)e.Attribute("element") ?? ""
+            });
         }
         foreach (var (id, type) in new[] { ("wheat", "作物"), ("healleaf", "薬草"), ("puffcap", "キノコ") })
-            if (!definitions.Any(p => p.Id == id && p.Type == type && p.Biomes.Contains(Biome.Grass) && p.MinTemp <= 18 &&
-                p.MaxTemp >= 18 && p.Touch == 0 && p.Spores == 0 && p.Effect == (id == "healleaf" ? Essence.Heal : Essence.Food)))
+            if (!definitions.Any(p => p.Id == id && p.Type == type && p.Biomes.Contains(Biome.Grass) && p.Touch == 0 && p.Spores == 0 && p.Effect == (id == "healleaf" ? Essence.Heal : Essence.Food)))
                 throw root.Error($"初期の草原で安全に採れる{type}「{id}」が必要です。");
         founders.Clear();
         founders.AddRange(definitions);
@@ -82,14 +92,6 @@ internal static partial class Flora
     static string[] roots => Vocabulary.Get("Flora.roots");
     static string[][] endings =>
         [Vocabulary.Get("Flora.Crops"), Vocabulary.Get("Flora.Herbs"), Vocabulary.Get("Flora.Fungi")];
-
-    // Matching the native climate keeps rare mountain and volcanic strains
-    // obtainable. Hot specialists cannot appear in a mild lowland.
-    static (int Min, int Max) Climate(Biome biome)
-    {
-        var def = BiomeData.Of(biome);
-        return (def.PlantMin, def.PlantMax);
-    }
 
     static (Spread Mode, int Vigor, int Range) Strategy(Random random, int type, Biome home, bool toxicSpores)
     {
@@ -124,7 +126,8 @@ internal static partial class Flora
         var rng = new Random(unchecked(g.Seed * 28537 + 4129));
         var ecology = new Random(unchecked(g.Seed * 6481 + 2063));
         g.Plants.Clear();
-        g.Plants.AddRange(founders.Select(p => p with { Biomes = [.. p.Biomes] }));
+        var colors = new Random(unchecked(g.Seed * 67213 + 97));
+        g.Plants.AddRange(founders.Select(p => p with { Biomes = [.. p.Biomes], ColorIndex = colors.Next(10) }));
         var names = founders.Select(f => f.Name).ToHashSet();
 
         var biomes = BiomeData.All.Select(row => row.Key).Where(b => b != Biome.Ocean).ToArray();
@@ -145,7 +148,6 @@ internal static partial class Flora
             string name = proposed;
             for (int n = 2; !names.Add(name); n++) name = $"{proposed}〈{n}〉";
             var home = biomes[(index / 3 + type * 3) % biomes.Length];
-            var (min, max) = Climate(home);
             var effect = type switch
             {
                 0 when rng.Next(3) != 0 && Preferred(Essence.Food) => Essence.Food,
@@ -157,7 +159,7 @@ internal static partial class Flora
             int touch = rng.Next(100) < (type == 0 ? 4 : 16) ? rng.Next(2, 9) : 0;
             int spores = type == 2 && rng.Next(8) == 0 ? rng.Next(22, 37) : 0;
             var spread = Strategy(ecology, type, home, spores > 0);
-            g.Plants.Add(new("wild-" + index, name, types[type], [home], min + rng.Next(6), max - rng.Next(6),
+            g.Plants.Add(new("wild-" + index, name, types[type], [home],
                 rng.Next(1, 7), rng.Next(1, 4), effect, rng.Next(2, 13), touch, spores, detox, false,
                 spread.Mode, spread.Vigor, spread.Range));
         }
@@ -184,11 +186,14 @@ internal static partial class Flora
     {
         string range = string.Join("・", plant.Biomes.Select(b => BiomeData.Of(b).Name));
         string text = Loc.T("Text.Flora.Describe.03", plant.Type, (plant.Fixed ? Loc.T("Text.Flora.Describe.01") : Loc.T("Text.Flora.Describe.02")), range) +
-            Loc.T("Text.Flora.Describe.04", plant.MinTemp, plant.MaxTemp, plant.Days, plant.Yield);
+            Loc.T("Text.Flora.Describe.04", plant.Days, plant.Yield);
         string habit = reader == null || PlantKnowledge.KnowsEcology(reader, plant) ? Habit(plant) : Loc.T("Flora.UnknownHabit");
         if (!tasted && reader != null && !PlantKnowledge.KnowsEffect(reader, plant))
             return text + habit + "\n" + Loc.T("Flora.UnknownEffect") + "\n" + Loc.T("Flora.Study");
-        text += Loc.T("Text.Flora.Describe.05", habit, Amount(plant.Effect, plant.Power));
+        text += habit;
+        string effect = Amount(plant.Effect, plant.Power);
+        if (plant.OnUse) text += "\n" + Loc.T("Tend.Use") + effect;
+        if (plant.OnEat) text += "\n" + Loc.T("ItemPage.Eat") + effect;
         if (plant.Detox) text += Loc.T("Text.Flora.Describe.06");
         else if (plant.Effect == Essence.Poison) text += Loc.T("Text.Flora.Describe.07");
         if (plant.Reactions.Any(r => r is { Method: Delivery.分泌液, When: Trigger.体内 }))
@@ -239,9 +244,9 @@ internal static partial class Flora
         };
         values[(int)stat] = plant.Power + 3;
         if (plant.Effect == Essence.Food) satiety += plant.Power;
-        int toxin = plant.Effect == Essence.Poison ? plant.Power : 0;
-        PlantDose[]? doses = plant.Effect is Essence.Poison or Essence.Food ? null :
-            [new(plant.Effect, plant.Power, SharedEffects.Seed(g, "food:" + plant.Id))];
+        int toxin = plant.OnEat && plant.Effect == Essence.Poison ? plant.Power : 0;
+        PlantDose[]? doses = !plant.OnEat || plant.Effect is Essence.Poison or Essence.Food ? null :
+            [new(plant.Effect, plant.Power, SharedEffects.Seed(g, "food:" + plant.Id), plant.Element)];
         return new()
         {
             Id = preview ? 0 : g.Id(),

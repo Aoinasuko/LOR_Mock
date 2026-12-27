@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HistoryEventDef>
+    <ID>RiverFair.Sword</ID>
+    <Site>Town</Site>
+    <First>500</First>
+    <Chance>100</Chance>
+    <Story>{year}年、{site}の川開きで、漁師たちが水難除けに{item}を奉納した。</Story>
+    <ItemID>sword</ItemID>
+    <BlessEvery>24</BlessEvery>
+    <Effect>Mana</Effect>
+    <Power>2</Power>
+  </HistoryEventDef>
+</Defs>

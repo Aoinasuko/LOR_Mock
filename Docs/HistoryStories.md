@@ -22,15 +22,15 @@
 ```xml
 <Stories>
   <Group id="War.voice">
-    <Part id="Lanterns.Border" text="国境の灯が今朝はひとつ少ない" />
+    <li id="Lanterns.Border">国境の灯が今朝はひとつ少ない</li>
   </Group>
   <Group id="Kitchen.actor">
-    <Part id="Lanterns.Baker" text="祭りのパンを焼く職人" />
+    <li id="Lanterns.Baker">祭りのパンを焼く職人</li>
   </Group>
 </Stories>
 ```
 
-グループ内で既存の `Part` と同じ `id` を指定すると、その候補だけを差し替える。`Group` に `replace="true"` を付けると、そのグループの候補を入れ替える。1 ファイル内で同じグループや同じグループ内の ID は重複できない。
+グループ内で既存の `li` と同じ `id` を指定すると、その候補だけを差し替える。`Group` に `replace="true"` を付けると、そのグループの候補を入れ替える。1 ファイル内で同じグループや同じグループ内の ID は重複できない。
 
 `layout` が文の構造を決める。必ず `{fact}` を 1 回使う。ほかの枠にはテーマ固有のグループを優先し、なければ同名の共通グループを使う。例えば戦争の `{actor}` は `War.actor`、`{when}` は共通の `when` から選ぶ。
 

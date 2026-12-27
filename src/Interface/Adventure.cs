@@ -294,6 +294,13 @@ internal sealed partial class Adventure
         Markets.Day(g);
         Guilds.Advance(g);
         g.Turn += 2L * Game.TurnsPerYear;
+        g.Fires.Clear();
+        for (int day = 0; day < 240 && g.Ash.Count > 0; day++)
+        {
+            int count = g.Ash.Count;
+            Sim.RegrowGrass(g);
+            if (count == g.Ash.Count) break;
+        }
         Farming.CatchUp(g);
         Flasias.Renew(g, silent: true);
         Errands.Refresh(g);

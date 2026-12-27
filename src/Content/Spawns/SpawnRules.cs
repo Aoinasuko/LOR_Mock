@@ -41,8 +41,8 @@ internal static class SpawnRules
         {
             e.Only("id", "monster", "site", "biome", "minZ", "maxZ", "start", "end", "minTier", "maxTier", "pack", "limit", "weight", "class");
             if (e.Name != "Spawn" || e.HasElements || !ids.Add(e.Required("id")) ||
-                CreatureDefinitions.Find(e.Required("monster")) is not { Role: Role.Monster } type)
-                throw e.Error("Spawn に重複しない ID と通常敵の名前が必要です。");
+                CreatureDefinitions.Reference(e.Required("monster")) is not { Role: Role.Monster, IsUnique: false } type)
+                throw e.Error("Spawn に重複しない ID と自然生成できる通常敵の ID が必要です。");
             int z = e.IntOr("minZ", Game.MinZ, Game.MinZ, Game.MaxZ);
             int tier = e.IntOr("minTier", 1, 1, 5);
             int limit = e.IntOr("limit", int.MaxValue, 1, 100000);
@@ -70,7 +70,7 @@ internal static class SpawnRules
         (Rule?, SpawnContext, int) choice = default;
         foreach (var rule in rules)
         {
-            if (rule.Site != null && site.Kind != rule.Site || rule.Habitat != null && biome != rule.Habitat ||
+            if (!rule.Type.Inhabits(biome, site.IsFlasia) || rule.Site != null && site.Kind != rule.Site || rule.Habitat != null && biome != rule.Habitat ||
                 tier < rule.MinTier || tier > rule.MaxTier || z < rule.MinZ || z > rule.MaxZ ||
                 (rule.Start <= rule.End ? hour < rule.Start || hour >= rule.End : hour < rule.Start && hour >= rule.End)) continue;
             int count = rule.Limit == int.MaxValue ? rule.Pack :

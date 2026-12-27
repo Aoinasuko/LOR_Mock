@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RelicWonderDef>
+    <ID>Potion</ID>
+    <Kind>Potion</Kind>
+    <Origin>{nation}の薬師{name}が、遠征中の兵のため幾度でも満ちる瓶を調合した。</Origin>
+  </RelicWonderDef>
+  <RelicWonderDef>
+    <ID>Scroll</ID>
+    <Kind>Scroll</Kind>
+    <Origin>{nation}の写字生{name}が、補給路の途絶に備えて物を生む文字を刻んだ。</Origin>
+  </RelicWonderDef>
+  <RelicWonderDef>
+    <ID>Container</ID>
+    <Kind>Container</Kind>
+    <Origin>{nation}の鞄職人{name}が、険しい道を往く運び手の重荷を和らげる術を編み込んだ。</Origin>
+  </RelicWonderDef>
+  <RelicWonderDef>
+    <ID>Journal</ID>
+    <Kind>Journal</Kind>
+    <Origin>{nation}の記録官{name}が、幾世代もの旅を一冊に収めるため、書き終えるたびに新たな頁を開く手帳を綴じた。</Origin>
+  </RelicWonderDef>
+</Defs>

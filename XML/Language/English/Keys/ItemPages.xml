@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="UI.GuildMenu.SpellHall.07">Read with [I] and cast with [m].</Text>
+  <Text key="UI.GuildMenu.GuildMenu.02">{0} spells   {1} in stock&#10;{2}   {4}&#10;Reserve for {3} G. Pay for the item on arrival.</Text>
+  <Text key="UI.GuildMenu.DeliveryText.01">Delivery in {0} days</Text>
+  <Text key="UI.GuildMenu.SpellHall.01">In stock</Text>
+  <Text key="UI.GuildMenu.SpellHall.02">Reserve a book</Text>
+  <Text key="UI.GuildMenu.SpellHall.03">Reserve a scroll</Text>
+  <Text key="UI.GuildMenu.SpellHall.04">Book</Text>
+  <Text key="UI.GuildMenu.SpellHall.05">Scroll</Text>
+  <Text key="UI.GuildMenu.SpellHall.06">Reserved {0}/{1}</Text>
+  <Text key="UI.GuildMenu.Reserved">{0} reserved.</Text>
+  <Text key="UI.GuildMenu.MarkReserved">Reserved   {0}</Text>
+  <Text key="UI.GuildMenu.NoSpells">None available</Text>
+  <Text key="UI.GuildMenu.Learned.01">Learned   Power {0}</Text>
+  <Text key="UI.GuildMenu.Learned.02">Unlearned</Text>
+  <Text key="UI.GuildMenu.SpellHall.07">Read with [r] and cast with [m].</Text>
   <Text key="UI.GuildMenu.SpellHall.08">Single use. No MP cost.</Text>
-  <Text key="UI.GuildMenu.SpellHall.09">{0}&#10;{1}    Power {2}</Text>
+  <Text key="UI.GuildMenu.SpellHall.09">{0}&#10;Spell   {3}&#10;{1}    Power {2}</Text>
+  <Text key="UI.GuildMenu.SpellHall.11">Sold out</Text>
+  <Text key="UI.GuildMenu.SpellHall.12">&#10;Reserve a copy for the next delivery.</Text>
+  <Text key="UI.GuildMenu.SpellHall.13">Reservation fee {0} G, item sold separately.</Text>
+  <Text key="UI.GuildMenu.SpellHall.14">Orders are full until the next delivery.</Text>
+  <Text key="UI.GuildMenu.SpellHall.15"> (book)</Text>
+  <Text key="UI.GuildMenu.SpellHall.16"> (scroll)</Text>
+  <Text key="UI.GuildMenu.SpellHall.17">[Tab] Stock / Reserve a book / Reserve a scroll</Text>
+  <Text key="Log.Guilds.Restock.01">The {1} in {0} has received “{2}”.</Text>
+  <Text key="Log.Guilds.Order.01">book</Text>
+  <Text key="Log.Guilds.Order.02">scroll</Text>
+  <Text key="Log.Guilds.Order.03">Reserved a {1} of {0}. Due in {2} days.</Text>
   <Text key="ItemPage.Reads">({0} reads left)</Text>
   <Text key="ItemPage.Rank">{0}  Lv {1}</Text>
   <Text key="ItemPage.Price">{0} G  Weight {1}</Text>
@@ -45,7 +69,6 @@
   <Text key="ItemPage.Burst">On hit: {0} ({1}%).</Text>
   <Text key="ItemPage.Pillar">Pillar of fire</Text>
   <Text key="ItemPage.Coating">Coating: {0}</Text>
-  <Text key="ItemPage.Warmth">Insulation: {0}</Text>
   <Text key="ItemPage.Maker">{0} crafted it at {1}.</Text>
   <Text key="ItemPage.Missing">Unknown</Text>
   <Text key="ItemPage.Date">Developed: {0} ({1})</Text>
@@ -75,9 +98,11 @@
   <Text key="ItemPage.RopeBurns">The rope burns away. Any creature on it falls.</Text>
   <Text key="ItemPage.Potion">[Properties]</Text>
   <Text key="ItemPage.Thrown">Also affects you and allies if thrown.</Text>
+  <Text key="Identify.Failed">Its identity remains a mystery.</Text>
   <Text key="ItemPage.Healing">Overall HP +{0}
-Heals {1} HP per injured part.</Text>
-  <Text key="ItemPage.ContactHealing">Heals {0} HP on the part touched.</Text>
+Heals {1} HP on one random part.</Text>
+  <Text key="ItemPage.ContactHealing">Overall HP +{1}
+Heals {0} HP on the part touched.</Text>
   <Text key="ItemPage.Cleanse">Removes up to {0} poison. Any excess remains.</Text>
   <Text key="ItemPage.AntidoteHeal">Healing  Strength {0}&#10;Restores {1} overall HP and treats wounds.</Text>
   <Text key="ItemPage.Mana">Restores {0} MP.</Text>

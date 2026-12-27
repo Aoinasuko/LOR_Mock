@@ -42,10 +42,10 @@
   <Text key="ArcPage.Inhale">【{0}を吸った時】</Text>
   <Text key="ArcPage.Shape.通常">通常型</Text>
   <Text key="ArcPage.Shape.罠">罠型</Text>
-  <Text key="ArcPage.Shape.発射物">発射物型</Text>
-  <Text key="ArcPage.Shape.接触">接触型</Text>
+  <Text key="ArcPage.Shape.発射物">矢型</Text>
+  <Text key="ArcPage.Shape.接触">手型</Text>
   <Text key="ArcPage.Shape.光線">光線型</Text>
-  <Text key="ArcPage.Shape.自己中心">自己中心型</Text>
+  <Text key="ArcPage.Shape.自己中心">自発型</Text>
   <Text key="ArcPage.Shape.霧">霧型</Text>
   <Text key="ArcPage.Shape.飛散">飛散型</Text>
   <Text key="ArcPage.Shape.液溜まり">液溜まり型</Text>
@@ -57,7 +57,8 @@
   <Text key="ArcPage.OnCast">【発動時】</Text>
   <Text key="ArcPage.OnSet">【設置時】&#10;罠は踏まれるまで最大72ターン待機する。</Text>
   <Text key="ArcPage.OnTrap">【罠を踏んだ時・発動範囲に入った時】</Text>
-  <Text key="ArcPage.OnMist">【霧に入った時】</Text>
+  <Text key="ArcPage.OnMist">【霧の中で行動を終えた時】</Text>
+  <Text key="ArcPage.OnField">【範囲内で行動を終えた時】</Text>
   <Text key="ArcPage.OnHit">【命中時】</Text>
   <Text key="ArcPage.OnRay">【光線が通過した時】</Text>
   <Text key="ArcPage.OnContact">【触れた時】</Text>
@@ -73,7 +74,7 @@
   <Text key="ArcPage.Cultivation">【栽培】</Text>
   <Text key="ArcPage.Wound">【{0}が傷口に入った時】</Text>
   <Text key="ArcPage.Hot">【高温や炎上中に{0}に触れた時】</Text>
-  <Text key="ArcPage.Wet">【水中で{0}に触れた時】</Text>
+  <Text key="ArcPage.Wet">【濡れている時に{0}に触れた時】</Text>
   <Text key="ArcPage.Internal">【{0}が体内に入った時】</Text>
   <Text key="ArcPage.TouchAir">【{0}に触れた時】</Text>
   <Text key="ArcPage.Handle">【株に触れた時】</Text>

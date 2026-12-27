@@ -57,7 +57,7 @@
   <Text key="Text.AnatomyRules.Detail.01">Undying. Only destruction of the head is fatal.</Text>
   <Text key="Text.AnatomyRules.Detail.02">Loss is instantly fatal.</Text>
   <Text key="Text.AnatomyRules.Detail.03">Reduced sight. Loss of all eyes limits vision to adjacent tiles.</Text>
-  <Text key="Text.AnatomyRules.Detail.04">Overall HP drains rapidly until restored. Death at zero.</Text>
+  <Text key="Text.AnatomyRules.Detail.04">Missing organ. Vitality drains rapidly.</Text>
   <Text key="Text.AnatomyRules.Detail.05">Core HP drains rapidly until restored.</Text>
   <Text key="Text.AnatomyRules.Detail.06">Slower movement.</Text>
   <Text key="Text.AnatomyRules.Detail.07">Slower movement. Losing both is life-threatening.</Text>
@@ -87,7 +87,7 @@
   <Text key="Text.SimHealth.Statuses.04">Silence {0}</Text>
   <Text key="Text.SimHealth.Statuses.05">Burning</Text>
   <Text key="Text.SimHealth.Statuses.06">Bleeding</Text>
-  <Text key="Text.SimHealth.Statuses.07">Frostbite</Text>
+  <Text key="Text.SimHealth.Statuses.07">Scar</Text>
   <Text key="Text.SimHealth.Statuses.08">Dizzy</Text>
   <Text key="Text.SimHealth.Statuses.09">Confused</Text>
   <Text key="Text.SimHealth.Statuses.10">Drowsy</Text>
@@ -106,6 +106,10 @@
   <Text key="Text.Family.SexName.01">Male</Text>
   <Text key="Text.Family.SexName.02">Female</Text>
   <Text key="Text.Family.SexName.03">Unknown</Text>
+  <Text key="Text.Hands.Restriction.01">You can't grip it with both hands.</Text>
+  <Text key="Text.Hands.Restriction.02">right</Text>
+  <Text key="Text.Hands.Restriction.03">left</Text>
+  <Text key="Text.Hands.Restriction.04">You can't use your {0} hand.</Text>
   <Text key="Text.Hands.Drop.01">You</Text>
   <Text key="Text.SocietyRumors.DisplayName.01">Something</Text>
   <Text key="Text.SocietyRumors.RumorText.02">Something</Text>
@@ -120,4 +124,6 @@
   <Text key="Text.SocietyEquipment.Describe.02">Unidentified. </Text>
   <Text key="Text.SocietyEquipment.Describe.03">Ask an informant ({0} G) or a merchant (8 G), or cast Identify.</Text>
   <Text key="Text.Storeys.Obstruction.03">Place a wall or pillar below, within {0} steps.</Text>
+  <Text key="Text.Traps.Type.02">A dart can pierce you and cause bleeding.</Text>
+  <Text key="Text.PlantEffects.Amount.03">Coma</Text>
 </Language>

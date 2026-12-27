@@ -40,7 +40,9 @@ internal sealed partial class Adventure
         var owned = P.Bag.Find(i => i.BaseId == bench.BaseId && !Markets.Unpaid(i) && i.Durability > 0);
         var active = Smithing.Available(g, bench);
         string use = owned != null ? Loc.T("UI.Crafting.StationMenu.02") : active ? Loc.T("UI.Crafting.StationMenu.03") : Loc.T("UI.Crafting.StationMenu.04");
-        return new Row(Column(bench.Name, 18) + use, Workbench(bench) + Loc.T("UI.Crafting.StationMenu.05", Facilities[(int)bench.Shops![0]]).TrimEnd(),
+        string sellers = string.Join(Loc.T("UI.Crafting.Workshops.01"), Workshop.Suppliers(bench));
+        string sale = sellers.Length == 0 ? "" : Loc.T("UI.Crafting.StationMenu.05", sellers).TrimEnd();
+        return new Row(Column(bench.Name, 18) + use, Workbench(bench) + sale,
             owned == null ? null : () => ChooseSquare(Loc.T("Station.Place", owned.Label), (x, y) => Act(() => Workstations.Place(g, owned, x, y))), active ? Moss : owned != null ? Gold : Dim);
     }), CraftMenu);
 

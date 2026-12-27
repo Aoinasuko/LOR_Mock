@@ -5,7 +5,8 @@ public partial class Item
     // Power retains the rolls for material, level and history. A lost charge
     // immediately changes performance without rewriting the original item.
     public int Enhancement { get; set => field = Math.Clamp(value, 0, Resanagia.Enhancement.Max); }
-    public int EffectivePower => Power + Enhancement;
+    public int EffectivePower => AdjustForCurse(Power + Enhancement);
+    internal int AdjustForCurse(int power) => Cursed && Kind is Kind.Armor or Kind.Weapon ? power / 2 : power;
 }
 
 internal static class Enhancement

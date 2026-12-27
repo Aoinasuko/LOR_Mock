@@ -26,6 +26,7 @@ internal static partial class Discipline
         };
         g.Fields.RemoveAll(r => r.X == x && r.Y == y && r.Z == z && r.Formula.Id == f.Id);
         g.Fields.Add(field);
+        g.IndexedFields = -1;
         Sim.DrainPotion(g, field);
         Pulse(g, field);
     }
@@ -49,7 +50,7 @@ public static partial class Sim
             Essence.Nova => [Essence.Stun, Essence.Drain, Essence.Shatter, Essence.Dizzy, Essence.SnuffLight],
             _ => [Essence.Heal, Essence.Light, Essence.Mana, Essence.Food, Essence.Air, Essence.Antidote]
         };
-        return g.Payloads[key] = SharedEffects.Pick(new Random(seed), options);
+        return g.Payloads[key] = options[new Random(seed).Next(options.Length)];
     }
 
     internal static void TickEchoes(Game g)
@@ -102,6 +103,7 @@ public static partial class Sim
         {
             if (!t.Alive || t.Z != z || !Free(u, v)) return;
             (t.X, t.Y) = (u, v);
+            g.PositionsChanged = true;
             Arrive(g, t);
         }
         void Shift(Actor t, int u, int v, int sign, int steps)
@@ -164,7 +166,7 @@ public static partial class Sim
                 break;
             case Essence.Mine:
             case Essence.Caltrops:
-                if (effect == Essence.Caltrops) Harm(g, source, a, 4, power, label, wound: "切傷");
+                if (effect == Essence.Caltrops) Harm(g, source, a, 4, power, label, wound: "Cut");
                 if (tile.Terrain is Terrain.Floor or Terrain.Ground or Terrain.Grass)
                 {
                     var t = z == 0 ? g.Pin(x, y) : tile;
@@ -281,8 +283,10 @@ public static partial class Sim
                 break;
             case Essence.StillAir:
                 g.Clouds.RemoveAll(c => Near(c.X, c.Y, c.Z));
+                g.IndexedFields = -1;
                 g.Fields.RemoveAll(f => f.Formula.Form == Shape.霧 && Near(f.X, f.Y, f.Z)); break;
             case Essence.WashAway:
+                g.IndexedFields = -1;
                 g.Fields.RemoveAll(f => !f.Formula.Spell && f.Formula.Form != Shape.霧 && Near(f.X, f.Y, f.Z));
                 foreach (var t in Around().Prepend(a)) Extinguish(g, t);
                 break;
@@ -308,11 +312,6 @@ public static partial class Sim
                 if (effect == Essence.Foresight && Party(a))
                     foreach (var i in g.Ground.Where(i => Near(i.X, i.Y, i.Z)).Concat(a.Bag))
                         if (i.Trap != null) i.Trap.Found = true;
-                break;
-            case Essence.Magnet:
-                foreach (var i in g.Ground.Where(i => Near(i.X, i.Y, i.Z) && !Markets.Unpaid(i) &&
-                    i.Kind is Kind.Weapon or Kind.Armor or Kind.Arrow && MaterialDefinitions.Of(i)?.Group == "metal"))
-                    (i.X, i.Y) = (x, y);
                 break;
             case Essence.Alarm:
                 foreach (var t in Around().Where(t => !Friend(t))) { t.Sleep = 0; t.Alert = Math.Max(t.Alert, power); }

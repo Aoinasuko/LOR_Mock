@@ -77,7 +77,7 @@ internal sealed partial class Adventure
                 "治癒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Healing", 2 * power, power)),
                 "解毒" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Cleanse", power),
                     power >= 2 ? Loc.T("ItemPage.AntidoteHeal", power / 2, 2 * (power / 2)) : ""),
-                "魔力" => ArcLines(Potency(power, vial.Effect), Loc.T("ItemPage.Mana", power)),
+                "魔力" => ArcLines(Potency(power, Flora.Label(Essence.ManaHeal)), Loc.T("ItemPage.Mana", power)),
                 "毒液" => Loc.T("ItemPage.Poison", Math.Max(3, power)),
                 _ => Society.Describe(vial)
             };

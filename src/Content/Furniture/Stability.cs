@@ -115,7 +115,7 @@ internal static partial class Stability
         var f = Construction.At(g, x, y, z);
         var original = t.Terrain;
         string material = (f?.Support ?? f)?.MaterialId ?? t.Pillar ?? t.StairAbove ?? t.StairBelow ?? t.FloorMaterial ??
-            (t.WoodFence || t.Terrain is Terrain.Door or Terrain.Tree ? "cedar" : z > 0 ? "granite" : Mining.Stone(g, x, y, z).Part.Material.Id);
+            (t.WoodFence || t.Terrain is Terrain.Door or Terrain.Tree ? "hinoki" : z > 0 ? "granite" : Mining.Stone(g, x, y, z).Part.Material.Id);
         t.WoodFence = false;
         t.Tilled = false;
         t.VillageCrop = null;

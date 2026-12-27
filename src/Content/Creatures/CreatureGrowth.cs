@@ -5,6 +5,7 @@ public partial class Actor
     // Spawn ranks never count as earned experience or change an inherited training rate.
     public Dictionary<string, int>? StartingSkills;
     public bool EliteHealth;
+    public int HistoryMagic, HistorySkill;
 }
 
 internal static class CreatureGrowth
@@ -37,8 +38,11 @@ internal static class CreatureGrowth
         if (job != null)
             foreach (var (key, rank) in job.Proficiencies) SetRank(key, rank);
 
-        EnemySkills.LearnHistory(g, a, type.HistorySpells + (job?.HistorySpells ?? 0),
-            type.HistoryArts + (job?.HistoryArts ?? 0));
+        a.HistoryMagic = type.HistoryMagic + (job?.HistoryMagic ?? 0);
+        a.HistorySkill = type.HistorySkill + (job?.HistorySkill ?? 0);
+        if (a.Role == Role.Merchant && a.Facility == Facility.Magic) a.HistoryMagic = Math.Max(a.HistoryMagic, 3);
+        if (a.UniqueNpcId != null && a.Role == Role.Resident) a.HistoryMagic = a.HistorySkill = 0;
+        EnemySkills.LearnHistory(g, a, a.HistoryMagic, a.HistorySkill);
 
         // Random weapons and spells need training even when their ID was unknown in the XML.
         if (extra == 0) return;

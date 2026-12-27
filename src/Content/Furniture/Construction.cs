@@ -3,7 +3,7 @@ using System.Xml.Linq;
 
 namespace Resanagia;
 
-internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament, Workstation, SturdyFloor, Lift }
+internal enum BuildingKind { Wall, Door, Bed, Sconce, Rack, Mana, Antidote, Ward, Bridge, Pillar, Floor, Stairs, Shrine, Ornament, Workstation, SturdyFloor, Lift, Altar }
 
 public abstract class Furniture_Behavior : DefinitionBehavior
 {
@@ -45,6 +45,7 @@ internal sealed record BuildingPlan(string Id, string Name, BuildingKind Kind, c
         BuildingKind.Rack => Loc.T("Text.Construction.Description.09"),
         BuildingKind.Workstation => Loc.T("Station.Description"),
         BuildingKind.Ornament => Loc.T("Creation.Ornament"),
+        BuildingKind.Altar => Loc.T("Altars.Description"),
         _ => Loc.T("Text.Construction.Description.10", Flora.Amount(Effect, Power), Interval)
     };
     public Essence Effect => Kind switch
@@ -141,7 +142,7 @@ internal static class Construction
             var id = e.Required("id");
             if (recipes.ContainsKey(id) || styles.ContainsKey(id)) throw e.Error($"家具の ID「{id}」が重複しています。");
             var kind = e.Choice<BuildingKind>("kind");
-            if (kind == BuildingKind.Workstation) throw e.Error("作業台は Workshop.xml の Bench で定義してください。");
+            if (kind == BuildingKind.Workstation) throw e.Error("作業台は WorkbenchDef で定義してください。");
             char symbol = e.Glyph();
             string color = e.Required("color");
             if (color.Length != 6 ||
@@ -160,7 +161,9 @@ internal static class Construction
                 continue;
             }
             e.Only("id", "name", "kind", "glyph", "color", "groups", "units", "parts", "teachers", "power", "interval",
-                "effect", "light", "supports", "class");
+                "effect", "light", "supports", "class", "naturalMaterial", "dungeonChance", "ruinChance");
+            if (kind != BuildingKind.Altar && e.Attributes().Any(a => a.Name.LocalName is "dungeonChance" or "ruinChance" or "naturalMaterial"))
+                throw e.Error("祭壇の生成条件は Altar 専用です。");
             var choices = new List<WorkshopPart>();
             foreach (string group in e.Required("groups").Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
@@ -211,6 +214,9 @@ internal static class Construction
         foreach (var plan in Workshop.Fixtures)
             if (styles.ContainsKey(plan.Id) || !recipes.TryAdd(plan.Id, plan))
                 throw root.Error($"家具の ID「{plan.Id}」は作業台と重複しています。");
+        var altars = recipes.Values.Where(p => p.Kind == BuildingKind.Altar).ToArray();
+        if (altars.Length != 1) throw root.Error("信仰用の祭壇を1種類指定してください。");
+        Altars.Configure(altars[0], root.Elements("Plan").Single(e => e.Required("id") == altars[0].Id));
         Stability.Radius = radius;
         Stability.SturdySpan = Math.Max(radius - 1, sturdySpan);
         Styles = styles;
@@ -381,6 +387,7 @@ internal static class Construction
                 tile.DoorOpen = tile.DoorLocked = false;
                 tile.DoorShopId = 0;
             }
+            if (plan.Kind == BuildingKind.Altar) Altars.Dedicate(g, tile, work);
             g.Furnishings[key] = work;
             g.UpdateLight(key);
             if (plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnBuilt(g, work));
@@ -450,6 +457,7 @@ internal static class Construction
 
     internal static void Removed(Game g, Furnishing f, bool destroyed)
     {
+        if (f.Plan.Kind == BuildingKind.Altar) g.At(f.X, f.Y, f.Z).FaithAltar = null;
         if (f.Plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnRemoved(g, f, destroyed));
     }
 
@@ -509,6 +517,8 @@ internal static class Construction
             Hands.Conflict(p, WearSlot.Shield, shield) is { } reason) return Fail(g, reason);
         if (rack.Suits.Values.Any(i => i.Durability <= 0 || !Wearable(i)))
             return Fail(g, Loc.T("Log.Construction.Swap.02"));
+        foreach (var piece in rack.Suits.Values)
+            if (Traits.EquipRestriction(p, piece) is { } blocked) return Fail(g, blocked);
         // Validate the entire set first. No temporary bag space is required.
         List<(WearSlot Slot, Item Item)> removed = [], equipped = [];
         foreach (var slot in Slots)

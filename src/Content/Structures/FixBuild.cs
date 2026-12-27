@@ -22,7 +22,7 @@ internal sealed partial class FixBuild
     static readonly Dictionary<string, FixBuild> plans = [];
     internal static IEnumerable<FixBuild> Plans => plans.Values;
     internal static FixBuild Get(string id) => plans.TryGetValue(id, out var plan) ? plan :
-        throw new InvalidDataException($"FixBuild.xml に配置「{id}」がありません。");
+        throw new InvalidDataException($"FixBuildDef に配置「{id}」がありません。");
 
     internal string Id { get; }
     internal int RadiusX { get; }
@@ -56,7 +56,7 @@ internal sealed partial class FixBuild
             foreach (var f in plan.Fixtures)
                 if (ItemDefinitions.All.GetValueOrDefault(f.Item)?.Behavior is not Item_TreeFurniture &&
                     !Workshop.Benches.Values.Any(b => b.BaseId == f.Item))
-                    throw new InvalidDataException($"FixBuild.xml の {plan.Id} に未定義の家具「{f.Item}」があります。");
+                    throw new InvalidDataException($"FixBuildDef の {plan.Id} に未定義の家具「{f.Item}」があります。");
             plan.ValidateSpawns();
         }
     }
@@ -149,9 +149,12 @@ internal sealed partial class FixBuild
 
     void ReadLot(XElement row, int x, int y, int z)
     {
-        row.Only("id", "z", "kind", "x", "y", "width", "height", "door", "stock", "open", "wall");
+        row.Only("id", "z", "kind", "x", "y", "width", "height", "door", "shopID", "open", "wall");
         bool stall = row.Name == "Stall";
-        var kind = row.Choice<Facility>("kind");
+        var shop = row.IfPresent("shopID");
+        if (shop != null && row.Attribute("kind") != null)
+            throw row.Error("店舗の FacilityID は ShopDef で指定してください。");
+        var kind = shop == null ? row.Choice<Facility>("kind") : ShopProfiles.Resolve(row, shop);
         bool open = stall || row.Flag("open");
         if (kind == Facility.None || stall && kind is not (Facility.Market or Facility.Magic or Facility.Smith or Facility.Tavern) ||
             open && !stall && kind != Facility.Home || (string?)row.Attribute("wall") is not (null or "tree" or "normal"))
@@ -172,6 +175,6 @@ internal sealed partial class FixBuild
             _ => throw row.Error("door は North / South / East / West です。")
         };
         Lots.Add(new(z, kind, new(x, y, w, h, dx, dy), stall, open, (string?)row.Attribute("wall") == "tree",
-            (string?)row.Attribute("stock")));
+            shop));
     }
 }

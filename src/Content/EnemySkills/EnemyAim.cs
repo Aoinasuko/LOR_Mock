@@ -5,49 +5,42 @@ internal static partial class EnemySkills
     // The same footprint drives the AI's safety check, animation and impacts.
     private static Arcana.Aim Trace(Game g, Actor a, Actor foe, Technique r)
     {
-        var target = r.Self ? a : foe;
+        var target = r.Self || r.Shape == Pattern.Ring ? a : foe;
         var aim = new Arcana.Aim(target.X, target.Y);
         if (r.Shape == Pattern.Direct)
         {
             aim.Targets.Add(target);
+            aim.Cells.Add((target.X,target.Y));
             return aim;
         }
         bool Open(int x, int y) => g.Inside(x, y, a.Z) && !g.At(x, y, a.Z).Opaque;
-        if (r.Shape is Pattern.Ray or Pattern.Projectile)
+        if (r.Shape is Pattern.Ray or Pattern.Projectile or Pattern.Gaze)
         {
-            int scale = r.Shape == Pattern.Ray ? r.Range : 1;
-            int tx = a.X + (foe.X - a.X) * scale, ty = a.Y + (foe.Y - a.Y) * scale;
-            foreach (var (x, y) in Sim.Line(a.X, a.Y, tx, ty).Take(r.Range))
+            foreach (var (x, y) in Sim.Line(a.X, a.Y, foe.X, foe.Y).Take(r.Range))
             {
                 if (!Open(x, y)) break;
                 aim.Path.Add((x, y));
                 if (r.Shape == Pattern.Ray) aim.Cells.Add((x, y));
-                else if (g.Player.Distance(x, y, a.Z) == 0 || g.Occupant(x, y, a.Z) != null)
-                {
-                    (aim.X, aim.Y) = (x, y);
-                    break;
-                }
             }
         }
-        if (r.Shape != Pattern.Ray)
+        if (r.Shape == Pattern.Cone) aim.Cells.UnionWith(SpellShapes.Breath(g,a,foe.X,foe.Y));
+        else if (r.Shape != Pattern.Ray)
         {
-            bool cone = r.Shape == Pattern.Cone;
-            int cx = cone ? a.X : aim.X, cy = cone ? a.Y : aim.Y;
-            int dx = foe.X - a.X, dy = foe.Y - a.Y, extent = cone ? r.Range : r.Radius;
+            int cx = aim.X, cy = aim.Y, extent = r.Radius;
             for (int y = -extent; y <= extent; y++)
             for (int x = -extent; x <= extent; x++)
             {
-                if (cone)
-                {
-                    int dot = x * dx + y * dy;
-                    if (dot <= 0 || r.Range * Math.Abs(x * dy - y * dx) > r.Radius * dot) continue;
-                }
                 if (Open(cx + x, cy + y) && Sim.Clear(g, cx, cy, cx + x, cy + y, a.Z))
                     aim.Cells.Add((cx + x, cy + y));
             }
         }
+        if (r.Shape is Pattern.Projectile or Pattern.Gaze && r.Radius == 0)
+        {
+            if (aim.Cells.Contains((foe.X, foe.Y))) aim.Targets.Add(foe);
+            return aim;
+        }
         foreach (var victim in g.Actors.Append(g.Player))
-            if (victim.Alive && victim.Z == a.Z && (!r.Self || victim != a) && aim.Cells.Contains((victim.X, victim.Y)))
+            if (victim.Alive && victim.Z == a.Z && (!r.Self && r.Shape != Pattern.Ring || victim != a) && aim.Cells.Contains((victim.X, victim.Y)))
                 aim.Targets.Add(victim);
         return aim;
     }

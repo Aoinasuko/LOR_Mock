@@ -11,6 +11,7 @@ public static class Loc
     static readonly Dictionary<string, string> languages = new(StringComparer.Ordinal);
     static readonly Dictionary<string, string> texts = new(StringComparer.Ordinal);
     static readonly Dictionary<(string Table, string Id, string Field), string> labels = [];
+    static readonly Dictionary<(string Table, string Id, string Field), string[]> labelLists = [];
     static readonly Dictionary<string, string> words = new(StringComparer.Ordinal);
     internal static IReadOnlyDictionary<string, string> Keys => texts;
     public static string DisplayName(string id) => languages.GetValueOrDefault(id ?? "") ?? id ?? Language;
@@ -45,13 +46,26 @@ public static class Loc
         Language = language != null && languages.ContainsKey(language) ? language : "Japanese";
         texts.Clear();
         labels.Clear();
+        labelLists.Clear();
         words.Clear();
+        // Simulation code looks up some labels by role, recipe or species. Build
+        // these aliases from the resolved rows, never from translated words.
+        var bindings = new Dictionary<(string Type, string ID), (string Table,string Key)>();
+        foreach (var (table, row, def) in XmlDefinitions.LabelSources())
+        {
+            string type = def.Name.LocalName;
+            string id = DefinitionCatalog.Value(def, "ID");
+            string field = table == "Creatures" && row.Name.LocalName is not ("Boss" or "Resident")
+                ? "name" : "id";
+            string key = (string?)row.Attribute(field) ?? (string?)row.Attribute("name") ?? id;
+            bindings[(type,id)] = (table == "Creatures" && row.Name.LocalName is "Boss" or "Resident" ? "UniqueNPC" : table, key);
+        }
         foreach (string lang in Language == "Japanese" ? new[] { "Japanese" } : ["Japanese", Language])
             foreach (var pack in ContentPacks.Ordered)
             {
                 string root = pack.LanguagePath(lang);
                 ReadKeys(Path.Combine(root, "Keys"));
-                ReadLabels(Path.Combine(root, "XML"));
+                ReadLabels(Path.Combine(root, "XML"), bindings);
             }
         // Resolve exact labels at the display boundary only. Use the qualified
         // API for ambiguous labels. Never search-and-replace parts of a sentence.
@@ -64,12 +78,12 @@ public static class Loc
             }
             foreach (var table in labels.Keys.Select(k => k.Table).Distinct())
             {
-                string file = Path.Combine(XmlData.DirectoryPath, table + ".xml");
-                if (!File.Exists(file)) continue;
-                var root = XmlData.Root(table + ".xml", XmlData.ReadFile(file).Name.LocalName);
+                var root = XmlDefinitions.Table(table == "UniqueNPC" ? "Creatures" : table);
+                if (root == null) continue;
                 foreach (var e in root.Descendants())
                 {
-                    var id = (string?)e.Attribute("id") ?? (string?)e.Attribute("name") ?? (string?)e.Attribute("slot");
+                    var id = (table == "Creatures" ? (string?)e.Attribute("name") : null) ??
+                        (string?)e.Attribute("id") ?? (string?)e.Attribute("name") ?? (string?)e.Attribute("slot");
                     if (id == null) continue;
                     if (e.Attribute("name") == null && labels.TryGetValue((table, id, "name"), out var display))
                         Record(id, display);
@@ -113,18 +127,34 @@ public static class Loc
         }
     }
 
-    static void ReadLabels(string directory)
+    static void ReadLabels(string directory, Dictionary<(string Type,string ID), (string Table,string Key)> bindings)
     {
         HashSet<(string, string, string)> seen = [];
         foreach (var (table, row) in Rows(directory))
         {
-            if (row.Name != "Def" || row.HasElements) throw row.Error("Def を指定してください。");
+            if (row.Name != "Def" || row.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value)))
+                throw row.Error("Def を指定してください。");
             string id = row.Required("id");
             foreach (var attr in row.Attributes().Where(a => a.Name != "id"))
             {
                 var tuple = (table, id, attr.Name.LocalName);
+                if (attr.Name.LocalName is "names" or "prefixes" or "endings")
+                    throw row.Error($"{attr.Name} は子要素の li に候補を指定してください。");
                 if (attr.Name == "glyph" || !seen.Add(tuple)) throw row.Error($"翻訳できない属性、または重複した定義 {tuple} です。");
                 labels[tuple] = attr.Value;
+                if (bindings.TryGetValue((table,id), out var binding))
+                    labels[(binding.Table,binding.Key,attr.Name.LocalName)] = attr.Value;
+            }
+            foreach (var field in row.Elements())
+            {
+                var name = field.Name.LocalName;
+                string key = char.ToLowerInvariant(name[0]) + name[1..];
+                if (key is "glyph" or "id" || !seen.Add((table, id, key)))
+                    throw field.Error($"翻訳できない項目、または重複した定義 {table} / {id} / {name} です。");
+                var values = LanguageList.Values(field);
+                labelLists[(table, id, key)] = values;
+                if (bindings.TryGetValue((table, id), out var binding))
+                    labelLists[(binding.Table, binding.Key, key)] = values;
             }
         }
     }
@@ -141,6 +171,8 @@ public static class Loc
 
     public static string Xml(string table, string id, string field, string fallback) =>
         labels.GetValueOrDefault((table, id, field)) ?? fallback;
+    public static string[] XmlList(string table, string id, string field, string[] fallback) =>
+        labelLists.TryGetValue((table, id, field), out var values) ? [..values] : fallback;
     public static string Label(string value) => words.GetValueOrDefault(value) ?? value;
 
 }

@@ -61,6 +61,8 @@ public static partial class Sim
         readonly Dictionary<(int X, int Y, int Z), List<Actor>> sectors = [];
         readonly Dictionary<int, Site> towns = [];
         bool hasParty;
+        readonly Dictionary<int, Actor> packLeaders = [];
+        List<Item>? carrion;
         static int Distance(int x, int y, int tx, int ty) => Math.Max(Math.Abs(tx - x), Math.Abs(ty - y));
         static (int X, int Y, int Z) Sector(Actor a) => (a.X >> 4, a.Y >> 4, a.Z);
         static bool Indexed(Actor a) => a.Hostile || a.Companion || a.Role is Role.Monster or Role.Animal or Role.Beast or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive;
@@ -91,6 +93,7 @@ public static partial class Sim
             sectors.Clear();
             herds.Clear();
             parties.Clear();
+            packLeaders.Clear();
             hasParty = false;
             occupied[Game.Index(p.X, p.Y, p.Z)] = p;
             foreach (var a in g.Actors)
@@ -99,6 +102,7 @@ public static partial class Sim
                 if (a.Distance(p) <= 20) CreatureLore.Observe(g, a);
                 occupied[Game.Index(a.X, a.Y, a.Z)] = a;
                 if (a.Companion) hasParty = true;
+                else if (a.PackId != 0 && !a.Detained) packLeaders.TryAdd(a.PackId, a);
                 if (Indexed(a)) AddToSector(a);
                 if (a.Raid is { Party: > 0 } raid)
                 {
@@ -129,7 +133,7 @@ public static partial class Sim
             if (a.Tireless) return false;
             if (a.Raid is { Party: > 0 }) return !night;
             if (a.Role == Role.Guard && a.CaravanId == 0) return night != a.NightShift;
-            if (Markets.Fixed(a)) return Doors.AfterHours(g);
+            if (Markets.Fixed(a)) return Doors.ShopClosed(g, a);
             bool nocturnal = a.Cycle == ActivityCycle.Nocturnal;
             if (a.CaravanId != 0 || a.Role is Role.Resident or Role.Merchant or Role.Recruit or Role.Captive)
                 return nocturnal ? g.Minute is >= 600 and < 1080 : g.Minute is >= 1320 or < 360;
@@ -172,8 +176,14 @@ public static partial class Sim
 
         void Step(Actor a, int x, int y, int z)
         {
-            if (CharmStalls(g, a)) return;
-            if (a.Confusion > 0 && a.Z == z && a.Distance(x, y) == 1 && g.Roll(3) == 0)
+            if (a.HasTrait("CantMove") || CharmStalls(g, a)) return;
+            if (a.Hallucination > 0)
+            {
+                var delta = g.Pick(Steps);
+                (x, y, z) = (a.X + delta.X, a.Y + delta.Y, a.Z);
+                if (!Open(a, x, y, z) || p.Distance(x, y, z) == 0) return;
+            }
+            else if (a.Confusion > 0 && a.Z == z && a.Distance(x, y) == 1 && g.Roll(3) == 0)
             {
                 var delta = g.Pick(Steps);
                 if (Open(a, a.X + delta.X, a.Y + delta.Y, z)) (x, y) = (a.X + delta.X, a.Y + delta.Y);
@@ -416,6 +426,34 @@ public static partial class Sim
             else WorkNearHome(a);
         }
 
+        bool StayWithPack(Actor a)
+        {
+            if (a.PackId == 0 || !packLeaders.TryGetValue(a.PackId, out var leader) || leader == a ||
+                !leader.Alive || leader.Companion || leader.Detained) return false;
+            if (a.Z == leader.Z && leader.Pursuit != null && a.Hostile && Clear(g, leader.X, leader.Y, a.X, a.Y, a.Z))
+                a.Pursuit = leader.Pursuit;
+            if (a.Distance(leader) <= 1) return false;
+            Approach(a, leader.X, leader.Y, leader.Z);
+            return true;
+        }
+
+        bool Scavenge(Actor a)
+        {
+            carrion ??= g.Ground.Where(i => i.Kind == Kind.Corpse && i.Serving is { Poison: 0 } &&
+                !i.Spoiled && i.Rarity != Rarity.Unique && i.ShopId == 0 && i.Trap == null).ToList();
+            var body = carrion.Where(i => a.Z == i.Z && a.Distance(i.X, i.Y) <= 9 &&
+                Clear(g, a.X, a.Y, i.X, i.Y, a.Z)).MinBy(i => a.Distance(i.X, i.Y));
+            if (body == null) return false;
+            if (a.Distance(body.X, body.Y) > 1) Approach(a, body.X, body.Y);
+            else
+            {
+                carrion.Remove(body);
+                if (!g.Ground.Remove(body)) return false;
+                a.Hunger = 100;
+            }
+            return true;
+        }
+
         bool Hunt(Actor a)
         {
             var prey = Nearest(a, 9, other => other.Role == Role.Animal && other.Diet != Diet.Carnivore &&
@@ -473,7 +511,8 @@ public static partial class Sim
                 }
                 return;
             }
-            if (FeedBeast(a)) return;
+            if (a.Hunger < 55 && a.HasTrait("Scavenger") && Scavenge(a)) return;
+            if (StayWithPack(a) || FeedBeast(a)) return;
             if (RoamingBeast(a)) { Migrate(a); return; }
             if (a.Role == Role.Beast && a.Z == a.HomeZ && a.Distance(a.HomeX, a.HomeY) > 24)
             {
@@ -542,7 +581,7 @@ public static partial class Sim
                 Fight(a, target);
                 return;
             }
-            if (a.Pursuit != null && FollowTracks(a)) return;
+            if (a.Pursuit != null && FollowTracks(a) || StayWithPack(a)) return;
             if (a.Role == Role.Monster && SpeciesAction(a)) return;
             if (RoamingBeast(a)) { WildlifeTurn(a); return; }
             if (a.Distance(a.HomeX, a.HomeY, a.HomeZ) > 0) Approach(a, a.HomeX, a.HomeY, a.HomeZ);
@@ -565,27 +604,32 @@ public static partial class Sim
                 a.ActionCredit += Speed(a);
                 int actions = a.SweptAt == g.Turn ? 0 : a.ActionCredit / 100;
                 a.ActionCredit %= 100;
-                for (int action = 0; action < actions && a.Alive && p.Alive && !Immobilized(a); action++)
+                for (int action = 0; action < actions && a.Alive && p.Alive; action++)
                 {
-                    if (g.PositionsChanged) IndexActors();
-                    if (RestAction(a)) continue;
-                    if (a.Detained && !a.Companion) continue;
-                    if (Controlled(a) && CharmedAction(a)) continue;
-                    if (JusticeAction(a)) continue;
-                    if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
-                    if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
-                        a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
-                    if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
-                    if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.人間並み &&
-                        BreakAlliedHex(a)) continue;
-                    if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
-                    if (RoadAction(a)) continue;
-                    if (BeastRaid(a)) continue;
-                    if (a.Companion) Companion(a);
-                    else if (a.Hostile) Hostile(a);
-                    else if (a.Role is Role.Animal or Role.Beast) WildlifeTurn(a);
-                    else if (a.Role == Role.Monster && SpeciesAction(a)) continue;
-                    else if (a.Role != Role.Captive) Citizen(a);
+                    try
+                    {
+                        if (Immobilized(a)) continue;
+                        if (g.PositionsChanged) IndexActors();
+                        if (RestAction(a)) continue;
+                        if (a.Detained && !a.Companion) continue;
+                        if (Controlled(a) && CharmedAction(a)) continue;
+                        if (JusticeAction(a)) continue;
+                        if (a.ChargingSkill is { } pending && EnemySkills.Resume(g, a, pending)) continue;
+                        if (a.BornOn >= 0 && !a.Companion && a.CaravanId == 0 && a.Role is Role.Animal or Role.Monster &&
+                            a.Alert == 0 && !Family.Adult(a)) { FollowParent(a); continue; }
+                        if (NpcActions.Active && NpcActions.Act(g, a, null)) continue;
+                        if (a.Skills.Count > 0 && a.Cooldown == 0 && a.Silenced == 0 && a.Wits >= Intellect.人間並み &&
+                            BreakAlliedHex(a)) continue;
+                        if ((a.Bag.Count > 0 || a.Wits == Intellect.高い && a.Schools != null) && Tactics.Act(g, a)) continue;
+                        if (RoadAction(a)) continue;
+                        if (BeastRaid(a)) continue;
+                        if (a.Companion) Companion(a);
+                        else if (a.Hostile) Hostile(a);
+                        else if (a.Role is Role.Animal or Role.Beast) WildlifeTurn(a);
+                        else if (a.Role == Role.Monster && SpeciesAction(a)) continue;
+                        else if (a.Role != Role.Captive) Citizen(a);
+                    }
+                    finally { Discipline.EndAction(g, a); }
                 }
                 if (distant) { g.DistantState = g.State; g.State = local; }
                 if (!p.Alive) return;

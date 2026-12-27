@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AudioRuleDef>
+    <ID>default</ID>
+    <FadeMs>350</FadeMs>
+  </AudioRuleDef>
+</Defs>

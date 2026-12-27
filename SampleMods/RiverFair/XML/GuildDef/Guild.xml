@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GuildDef>
+    <ID>RiverFair.Anglers</ID>
+    <Label>漁師組合</Label>
+    <Service>Custom</Service>
+    <Chance>60</Chance>
+    <Fee>4</Fee>
+  </GuildDef>
+</Defs>

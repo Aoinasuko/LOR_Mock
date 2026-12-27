@@ -66,7 +66,7 @@ internal static class GearComparison
     {
         foreach (var element in ElementData.Names)
         {
-            string name = element == "氷結" ? Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element);
+            string name = element == "冷気" ? Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element);
             int initial = Sim.Resistance(before, -1, element), final = Sim.Resistance(after, -1, element);
             if (initial != final) yield return new(name, initial, final);
             int oldGlobal = Society.Resistance(before, -1, element), newGlobal = Society.Resistance(after, -1, element);

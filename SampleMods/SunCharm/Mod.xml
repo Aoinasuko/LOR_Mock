@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="SunCharm" name="日だまりのお守り" version="1" enabled="true" order="50" />
+<Mod id="SunCharm" name="日だまりのお守り" version="2" enabled="true" order="50" apiVersion="2">
+  <Requires>
+    <li id="Core" minVersion="45" />
+  </Requires>
+</Mod>

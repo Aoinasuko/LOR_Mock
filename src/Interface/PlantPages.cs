@@ -9,7 +9,7 @@ internal sealed partial class Adventure
         string biomes = string.Join("・", plant.Biomes.Select(b => BiomeData.Of(b).Name));
         string info = ArcLines(
             Loc.T("Text.Flora.Describe.03", Loc.Label(plant.Type), Loc.T(plant.Fixed ? "Text.Flora.Describe.01" : "Text.Flora.Describe.02"), biomes),
-            Loc.T("Text.Flora.Describe.04", plant.MinTemp, plant.MaxTemp, plant.Days, plant.Yield),
+            Loc.T("Text.Flora.Describe.04", plant.Days, plant.Yield),
             notes);
         if (!PlantKnowledge.KnowsEffect(P, plant))
             return ArcLines(info, Loc.T("Flora.UnknownEffect"), Loc.T("Flora.UnknownHabit"), Loc.T("Flora.Study"));
@@ -23,13 +23,14 @@ internal sealed partial class Adventure
         if (!PlantKnowledge.KnowsEcology(P, plant))
             return ArcLines(info, Loc.T("Flora.UnknownHabit")) + "\f" + effects;
         return string.Join('\f', info, effects, ArcLines(ArcText("Spread"), Flora.Habit(plant),
-            ArcText("Cultivation"), Loc.T("Text.Flora.Describe.04", plant.MinTemp, plant.MaxTemp, plant.Days, plant.Yield)));
+            ArcText("Cultivation"), Loc.T("Text.Flora.Describe.04", plant.Days, plant.Yield)));
     }
 
     string PlantContacts(Plant plant)
     {
         if (!PlantKnowledge.KnowsEffect(P, plant)) return "";
         var lines = new List<string>();
+        if (plant.OnUse) lines.Add(Loc.T("Tend.Use") + "\n" + Flora.Amount(plant.Effect, plant.Power));
         string last = "";
         foreach (var d in plant.Reactions)
         {

@@ -1,409 +1,470 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ItemNames>
-  <Form id="verb" groups="people being" joins="" pattern="{0}{1}{2}" />
-  <Form id="adjective" groups="dream object people being" joins="" pattern="{0}{1}{2}" />
-  <Form id="of" groups="people being dream object" joins="の" pattern="{0}{1}{2}" />
-  <Form id="sentence" groups="people being" joins="きっと|たぶん|まさかの|やっぱり|" pattern="{0}{1}{2}" />
-  <Form id="kana" groups="kanaEnd" joins="|・" pattern="{0}{1}{2}" />
-  <Form id="the" groups="kanaEnd" joins="・" pattern="{0}{1}{2}" />
-  <First id="f001" group="verb" text="あえぐ" />
-  <First id="f002" group="verb" text="あくびする" />
-  <First id="f003" group="verb" text="まどろむ" />
-  <First id="f004" group="verb" text="ささやく" />
-  <First id="f005" group="verb" text="うたう" />
-  <First id="f006" group="verb" text="ころげる" />
-  <First id="f007" group="verb" text="空を泳ぐ" />
-  <First id="f008" group="verb" text="ほほえむ" />
-  <First id="f009" group="verb" text="月をかじる" />
-  <First id="f010" group="verb" text="夢みる" />
-  <First id="f011" group="verb" text="はにかむ" />
-  <First id="f012" group="verb" text="泣きじゃくる" />
-  <First id="f013" group="verb" text="水に浮かぶ" />
-  <First id="f014" group="verb" text="旅する" />
-  <First id="f015" group="verb" text="凍える" />
-  <First id="f016" group="verb" text="逃げまどう" />
-  <First id="f017" group="verb" text="跳ねまわる" />
-  <First id="f018" group="verb" text="星を売る" />
-  <First id="f019" group="verb" text="そっぽを向く" />
-  <First id="f020" group="verb" text="嘘をつく" />
-  <First id="f021" group="verb" text="いびきをかく" />
-  <First id="f022" group="verb" text="歌を忘れた" />
-  <First id="f023" group="verb" text="虹を渡る" />
-  <First id="f024" group="verb" text="雨を招く" />
-  <First id="f025" group="verb" text="尻尾を振る" />
-  <First id="f026" group="verb" text="夜を縫う" />
-  <First id="f027" group="verb" text="火を噴く" />
-  <First id="f028" group="verb" text="踊り疲れた" />
-  <First id="f029" group="verb" text="花を盗む" />
-  <First id="f030" group="verb" text="帰りそびれた" />
-  <First id="f031" group="verb" text="笛を吹く" />
-  <First id="f032" group="verb" text="道に迷った" />
-  <First id="f033" group="verb" text="朝を待つ" />
-  <First id="f034" group="verb" text="髪をとかす" />
-  <First id="f035" group="verb" text="名前をなくした" />
-  <First id="f036" group="verb" text="うろたえる" />
-  <First id="f037" group="verb" text="こっそり笑う" />
-  <First id="f038" group="verb" text="海を夢みた" />
-  <First id="f039" group="verb" text="機嫌をそこねた" />
-  <First id="f040" group="verb" text="恋におちた" />
-  <First id="f041" group="adjective" text="素晴らしき" />
-  <First id="f042" group="adjective" text="なつかしい" />
-  <First id="f043" group="adjective" text="とびきりの" />
-  <First id="f044" group="adjective" text="真っ赤な" />
-  <First id="f045" group="adjective" text="うつろな" />
-  <First id="f046" group="adjective" text="いとしの" />
-  <First id="f047" group="adjective" text="ちいさな" />
-  <First id="f048" group="adjective" text="ありふれた" />
-  <First id="f049" group="adjective" text="しあわせな" />
-  <First id="f050" group="adjective" text="やわらかな" />
-  <First id="f051" group="adjective" text="ひそやかな" />
-  <First id="f052" group="adjective" text="不埒な" />
-  <First id="f053" group="adjective" text="ほろ苦い" />
-  <First id="f054" group="adjective" text="おかしな" />
-  <First id="f055" group="adjective" text="あたたかな" />
-  <First id="f056" group="adjective" text="はかない" />
-  <First id="f057" group="adjective" text="ふしぎな" />
-  <First id="f058" group="adjective" text="見えない" />
-  <First id="f059" group="adjective" text="懲りない" />
-  <First id="f060" group="adjective" text="最後の" />
-  <First id="f061" group="adjective" text="まぶしい" />
-  <First id="f062" group="adjective" text="まっさらな" />
-  <First id="f063" group="adjective" text="とほうもない" />
-  <First id="f064" group="adjective" text="黄金色の" />
-  <First id="f065" group="adjective" text="ゆるやかな" />
-  <First id="f066" group="adjective" text="欠けた" />
-  <First id="f067" group="adjective" text="ひとりぼっちの" />
-  <First id="f068" group="adjective" text="終わりなき" />
-  <First id="f069" group="adjective" text="可憐な" />
-  <First id="f070" group="adjective" text="行方知れずの" />
-  <First id="f071" group="adjective" text="おぼろげな" />
-  <First id="f072" group="adjective" text="ありえない" />
-  <First id="f073" group="adjective" text="きまぐれな" />
-  <First id="f074" group="adjective" text="やさしい" />
-  <First id="f075" group="adjective" text="手遅れの" />
-  <First id="f076" group="adjective" text="まちがいだらけの" />
-  <First id="f077" group="adjective" text="くたびれた" />
-  <First id="f078" group="adjective" text="泣き虫な" />
-  <First id="f079" group="adjective" text="ひんやりした" />
-  <First id="f080" group="adjective" text="風変わりな" />
-  <First id="f081" group="of" text="忘却" />
-  <First id="f082" group="of" text="星屑" />
-  <First id="f083" group="of" text="ひだまり" />
-  <First id="f084" group="of" text="夜明け" />
-  <First id="f085" group="of" text="砂時計" />
-  <First id="f086" group="of" text="木もれ日" />
-  <First id="f087" group="of" text="まぼろし" />
-  <First id="f088" group="of" text="無邪気" />
-  <First id="f089" group="of" text="うそつき" />
-  <First id="f090" group="of" text="さいはて" />
-  <First id="f091" group="of" text="深い森" />
-  <First id="f092" group="of" text="羊雲" />
-  <First id="f093" group="of" text="迷い路" />
-  <First id="f094" group="of" text="あの日" />
-  <First id="f095" group="of" text="蜃気楼" />
-  <First id="f096" group="of" text="小さな島" />
-  <First id="f097" group="of" text="まよなか" />
-  <First id="f098" group="of" text="朝焼け" />
-  <First id="f099" group="of" text="夕暮れ" />
-  <First id="f100" group="of" text="ため息" />
-  <First id="f101" group="of" text="嵐" />
-  <First id="f102" group="of" text="月あかり" />
-  <First id="f103" group="of" text="かげろう" />
-  <First id="f104" group="of" text="涙" />
-  <First id="f105" group="of" text="うたかた" />
-  <First id="f106" group="of" text="ひと夏" />
-  <First id="f107" group="of" text="沈黙" />
-  <First id="f108" group="of" text="ひみつ" />
-  <First id="f109" group="of" text="路地裏" />
-  <First id="f110" group="of" text="お祭り" />
-  <First id="f111" group="of" text="遠い国" />
-  <First id="f112" group="of" text="初恋" />
-  <First id="f113" group="of" text="うたた寝" />
-  <First id="f114" group="of" text="失敗" />
-  <First id="f115" group="of" text="ねこの国" />
-  <First id="f116" group="of" text="潮騒" />
-  <First id="f117" group="of" text="約束" />
-  <First id="f118" group="of" text="竜の背" />
-  <First id="f119" group="of" text="長い冬" />
-  <First id="f120" group="of" text="誰か" />
-  <First id="f121" group="sentence" text="今日は" />
-  <First id="f122" group="sentence" text="明日は" />
-  <First id="f123" group="sentence" text="今度は" />
-  <First id="f124" group="sentence" text="あいつは" />
-  <First id="f125" group="sentence" text="わたしは" />
-  <First id="f126" group="sentence" text="今夜は" />
-  <First id="f127" group="sentence" text="来世は" />
-  <First id="f128" group="sentence" text="本当は" />
-  <First id="f129" group="sentence" text="きみは" />
-  <First id="f130" group="sentence" text="ここでは" />
-  <First id="f131" group="sentence" text="彼女は" />
-  <First id="f132" group="sentence" text="昔は" />
-  <First id="f133" group="sentence" text="生まれたら" />
-  <First id="f134" group="sentence" text="雨の日は" />
-  <First id="f135" group="sentence" text="勝てば" />
-  <First id="f136" group="sentence" text="振り向けば" />
-  <First id="f137" group="sentence" text="目覚めたら" />
-  <First id="f138" group="sentence" text="帰ったら" />
-  <First id="f139" group="sentence" text="夢の中では" />
-  <First id="f140" group="sentence" text="この先は" />
-  <First id="f141" group="sentence" text="昨日まで" />
-  <First id="f142" group="sentence" text="それでも" />
-  <First id="f143" group="sentence" text="そのうち" />
-  <First id="f144" group="sentence" text="日暮れには" />
-  <First id="f145" group="sentence" text="いつかは" />
-  <First id="f146" group="sentence" text="気がつけば" />
-  <First id="f147" group="sentence" text="その正体は" />
-  <First id="f148" group="sentence" text="くしゃみの後は" />
-  <First id="f149" group="sentence" text="春が来たら" />
-  <First id="f150" group="sentence" text="生まれ変われば" />
-  <First id="f151" group="sentence" text="一人なら" />
-  <First id="f152" group="sentence" text="二人なら" />
-  <First id="f153" group="sentence" text="遠くから見れば" />
-  <First id="f154" group="sentence" text="たどり着いたら" />
-  <First id="f155" group="sentence" text="最後には" />
-  <First id="f156" group="sentence" text="見かけは" />
-  <First id="f157" group="sentence" text="朝になれば" />
-  <First id="f158" group="sentence" text="ここだけの話" />
-  <First id="f159" group="sentence" text="だれもが" />
-  <First id="f160" group="sentence" text="運が良ければ" />
-  <First id="f161" group="kana" text="ブシ" />
-  <First id="f162" group="the" text="ザ" />
-  <First id="f163" group="kana" text="ミスティ" />
-  <First id="f164" group="kana" text="ラッキー" />
-  <First id="f165" group="kana" text="ブレイブ" />
-  <First id="f166" group="kana" text="スノウ" />
-  <First id="f167" group="kana" text="エバー" />
-  <First id="f168" group="kana" text="サイレント" />
-  <First id="f169" group="kana" text="ナイト" />
-  <First id="f170" group="kana" text="シャドウ" />
-  <First id="f171" group="kana" text="アクア" />
-  <First id="f172" group="kana" text="スイート" />
-  <First id="f173" group="kana" text="アストラル" />
-  <First id="f174" group="kana" text="グラン" />
-  <First id="f175" group="kana" text="スカイ" />
-  <First id="f176" group="kana" text="ブルー" />
-  <First id="f177" group="kana" text="シュガー" />
-  <First id="f178" group="kana" text="ハーフ" />
-  <First id="f179" group="kana" text="クロム" />
-  <First id="f180" group="kana" text="マッド" />
-  <First id="f181" group="kana" text="ファントム" />
-  <First id="f182" group="kana" text="ウィンド" />
-  <First id="f183" group="kana" text="リトル" />
-  <First id="f184" group="kana" text="リバー" />
-  <First id="f185" group="kana" text="マジック" />
-  <First id="f186" group="kana" text="ローズ" />
-  <First id="f187" group="kana" text="ソウル" />
-  <First id="f188" group="kana" text="ダブル" />
-  <First id="f189" group="kana" text="サンダー" />
-  <First id="f190" group="kana" text="レイジング" />
-  <First id="f191" group="kana" text="ダーク" />
-  <First id="f192" group="kana" text="フェザー" />
-  <First id="f193" group="kana" text="ルナ" />
-  <First id="f194" group="kana" text="クイック" />
-  <First id="f195" group="kana" text="ゴースト" />
-  <First id="f196" group="kana" text="ワイルド" />
-  <First id="f197" group="kana" text="ラスト" />
-  <First id="f198" group="kana" text="ハニー" />
-  <First id="f199" group="kana" text="シルバー" />
-  <First id="f200" group="kana" text="ノーブル" />
-  <Second id="s001" group="people" text="妖精" />
-  <Second id="s002" group="people" text="狩人" />
-  <Second id="s003" group="people" text="略奪者" />
-  <Second id="s004" group="people" text="旅人" />
-  <Second id="s005" group="people" text="お姫さま" />
-  <Second id="s006" group="people" text="魔法使い" />
-  <Second id="s007" group="people" text="かかし" />
-  <Second id="s008" group="people" text="道化師" />
-  <Second id="s009" group="people" text="錬金術師" />
-  <Second id="s010" group="people" text="釣り人" />
-  <Second id="s011" group="people" text="踊り子" />
-  <Second id="s012" group="people" text="吟遊詩人" />
-  <Second id="s013" group="people" text="預言者" />
-  <Second id="s014" group="people" text="看板娘" />
-  <Second id="s015" group="people" text="衛兵" />
-  <Second id="s016" group="people" text="剣士" />
-  <Second id="s017" group="people" text="海賊" />
-  <Second id="s018" group="people" text="馬車屋" />
-  <Second id="s019" group="people" text="盗賊" />
-  <Second id="s020" group="people" text="吟遊少年" />
-  <Second id="s021" group="people" text="庭師" />
-  <Second id="s022" group="people" text="王さま" />
-  <Second id="s023" group="people" text="お針子" />
-  <Second id="s024" group="people" text="大泥棒" />
-  <Second id="s025" group="people" text="双子" />
-  <Second id="s026" group="people" text="パン屋" />
-  <Second id="s027" group="people" text="役者" />
-  <Second id="s028" group="people" text="天使" />
-  <Second id="s029" group="people" text="ならず者" />
-  <Second id="s030" group="people" text="花売り" />
-  <Second id="s031" group="people" text="羊飼い" />
-  <Second id="s032" group="people" text="料理人" />
-  <Second id="s033" group="people" text="船乗り" />
-  <Second id="s034" group="people" text="靴職人" />
-  <Second id="s035" group="people" text="人形使い" />
-  <Second id="s036" group="people" text="見習い騎士" />
-  <Second id="s037" group="people" text="弟子" />
-  <Second id="s038" group="people" text="宿屋の主人" />
-  <Second id="s039" group="people" text="発明家" />
-  <Second id="s040" group="people" text="探偵" />
-  <Second id="s041" group="being" text="白うさぎ" />
-  <Second id="s042" group="being" text="子ぎつね" />
-  <Second id="s043" group="being" text="からす" />
-  <Second id="s044" group="being" text="いばら姫" />
-  <Second id="s045" group="being" text="ちび竜" />
-  <Second id="s046" group="being" text="まねき猫" />
-  <Second id="s047" group="being" text="ふくろう" />
-  <Second id="s048" group="being" text="一角獣" />
-  <Second id="s049" group="being" text="ばけねこ" />
-  <Second id="s050" group="being" text="青い鳥" />
-  <Second id="s051" group="being" text="木馬" />
-  <Second id="s052" group="being" text="ねずみ" />
-  <Second id="s053" group="being" text="おばけ" />
-  <Second id="s054" group="being" text="銀の狼" />
-  <Second id="s055" group="being" text="子羊" />
-  <Second id="s056" group="being" text="てんとう虫" />
-  <Second id="s057" group="being" text="赤ずきん" />
-  <Second id="s058" group="being" text="スライム" />
-  <Second id="s059" group="being" text="山やぎ" />
-  <Second id="s060" group="being" text="雪だるま" />
-  <Second id="s061" group="being" text="人魚" />
-  <Second id="s062" group="being" text="金魚" />
-  <Second id="s063" group="being" text="きつつき" />
-  <Second id="s064" group="being" text="魔女" />
-  <Second id="s065" group="being" text="おおかみ男" />
-  <Second id="s066" group="being" text="かたつむり" />
-  <Second id="s067" group="being" text="火とかげ" />
-  <Second id="s068" group="being" text="番犬" />
-  <Second id="s069" group="being" text="悪魔" />
-  <Second id="s070" group="being" text="不死鳥" />
-  <Second id="s071" group="being" text="とら猫" />
-  <Second id="s072" group="being" text="怪盗" />
-  <Second id="s073" group="being" text="ごろつき" />
-  <Second id="s074" group="being" text="くじゃく" />
-  <Second id="s075" group="being" text="はりねずみ" />
-  <Second id="s076" group="being" text="天狗" />
-  <Second id="s077" group="being" text="もののけ" />
-  <Second id="s078" group="being" text="お人形" />
-  <Second id="s079" group="being" text="骨董屋" />
-  <Second id="s080" group="being" text="こぶた" />
-  <Second id="s081" group="dream" text="明日" />
-  <Second id="s082" group="dream" text="思い出" />
-  <Second id="s083" group="dream" text="うそ" />
-  <Second id="s084" group="dream" text="夢" />
-  <Second id="s085" group="dream" text="口づけ" />
-  <Second id="s086" group="dream" text="贈り物" />
-  <Second id="s087" group="dream" text="奇跡" />
-  <Second id="s088" group="dream" text="おまじない" />
-  <Second id="s089" group="dream" text="ひととき" />
-  <Second id="s090" group="dream" text="さよなら" />
-  <Second id="s091" group="dream" text="わすれもの" />
-  <Second id="s092" group="dream" text="花束" />
-  <Second id="s093" group="dream" text="居場所" />
-  <Second id="s094" group="dream" text="はじまり" />
-  <Second id="s095" group="dream" text="予感" />
-  <Second id="s096" group="dream" text="うた" />
-  <Second id="s097" group="dream" text="太陽" />
-  <Second id="s098" group="dream" text="横顔" />
-  <Second id="s099" group="dream" text="子守歌" />
-  <Second id="s100" group="dream" text="扉" />
-  <Second id="s101" group="dream" text="面影" />
-  <Second id="s102" group="dream" text="旅立ち" />
-  <Second id="s103" group="dream" text="夜ふかし" />
-  <Second id="s104" group="dream" text="悪だくみ" />
-  <Second id="s105" group="dream" text="笑い声" />
-  <Second id="s106" group="dream" text="おやすみ" />
-  <Second id="s107" group="dream" text="失くし物" />
-  <Second id="s108" group="dream" text="秘密" />
-  <Second id="s109" group="dream" text="ひらめき" />
-  <Second id="s110" group="dream" text="手紙" />
-  <Second id="s111" group="dream" text="結末" />
-  <Second id="s112" group="dream" text="記念日" />
-  <Second id="s113" group="dream" text="祈り" />
-  <Second id="s114" group="dream" text="追い風" />
-  <Second id="s115" group="dream" text="帰り道" />
-  <Second id="s116" group="dream" text="いたずら" />
-  <Second id="s117" group="dream" text="遠回り" />
-  <Second id="s118" group="dream" text="らくがき" />
-  <Second id="s119" group="dream" text="言い訳" />
-  <Second id="s120" group="dream" text="恋心" />
-  <Second id="s121" group="object" text="古時計" />
-  <Second id="s122" group="object" text="お守り" />
-  <Second id="s123" group="object" text="りんご" />
-  <Second id="s124" group="object" text="ランタン" />
-  <Second id="s125" group="object" text="ガラスの靴" />
-  <Second id="s126" group="object" text="青い月" />
-  <Second id="s127" group="object" text="宝箱" />
-  <Second id="s128" group="object" text="長靴" />
-  <Second id="s129" group="object" text="マント" />
-  <Second id="s130" group="object" text="羽根ペン" />
-  <Second id="s131" group="object" text="くすり瓶" />
-  <Second id="s132" group="object" text="からっぽの箱" />
-  <Second id="s133" group="object" text="王冠" />
-  <Second id="s134" group="object" text="忘れ貝" />
-  <Second id="s135" group="object" text="羽根まくら" />
-  <Second id="s136" group="object" text="ティーカップ" />
-  <Second id="s137" group="object" text="しおり" />
-  <Second id="s138" group="object" text="風見鶏" />
-  <Second id="s139" group="object" text="銀の匙" />
-  <Second id="s140" group="object" text="虹" />
-  <Second id="s141" group="object" text="オルゴール" />
-  <Second id="s142" group="object" text="雪の結晶" />
-  <Second id="s143" group="object" text="月のかけら" />
-  <Second id="s144" group="object" text="鍵" />
-  <Second id="s145" group="object" text="方位磁針" />
-  <Second id="s146" group="object" text="流れ星" />
-  <Second id="s147" group="object" text="鏡" />
-  <Second id="s148" group="object" text="古い地図" />
-  <Second id="s149" group="object" text="金貨" />
-  <Second id="s150" group="object" text="ぼうし" />
-  <Second id="s151" group="object" text="ともしび" />
-  <Second id="s152" group="object" text="笛" />
-  <Second id="s153" group="object" text="天秤" />
-  <Second id="s154" group="object" text="とびらの鈴" />
-  <Second id="s155" group="object" text="懐中時計" />
-  <Second id="s156" group="object" text="真珠" />
-  <Second id="s157" group="object" text="風船" />
-  <Second id="s158" group="object" text="ゆりかご" />
-  <Second id="s159" group="object" text="絵日記" />
-  <Second id="s160" group="object" text="砂の城" />
-  <Second id="s161" group="kanaEnd" text="フレイム" />
-  <Second id="s162" group="kanaEnd" text="サン" />
-  <Second id="s163" group="kanaEnd" text="ムーン" />
-  <Second id="s164" group="kanaEnd" text="スター" />
-  <Second id="s165" group="kanaEnd" text="ハート" />
-  <Second id="s166" group="kanaEnd" text="キス" />
-  <Second id="s167" group="kanaEnd" text="ブレイド" />
-  <Second id="s168" group="kanaEnd" text="ストーム" />
-  <Second id="s169" group="kanaEnd" text="ビート" />
-  <Second id="s170" group="kanaEnd" text="マーチ" />
-  <Second id="s171" group="kanaEnd" text="レイン" />
-  <Second id="s172" group="kanaEnd" text="ドリーム" />
-  <Second id="s173" group="kanaEnd" text="ソング" />
-  <Second id="s174" group="kanaEnd" text="ストライク" />
-  <Second id="s175" group="kanaEnd" text="ステップ" />
-  <Second id="s176" group="kanaEnd" text="クロウ" />
-  <Second id="s177" group="kanaEnd" text="ソーン" />
-  <Second id="s178" group="kanaEnd" text="ハウンド" />
-  <Second id="s179" group="kanaEnd" text="フェイス" />
-  <Second id="s180" group="kanaEnd" text="ブリーズ" />
-  <Second id="s181" group="kanaEnd" text="クラウン" />
-  <Second id="s182" group="kanaEnd" text="ベル" />
-  <Second id="s183" group="kanaEnd" text="スピア" />
-  <Second id="s184" group="kanaEnd" text="フォール" />
-  <Second id="s185" group="kanaEnd" text="ハンター" />
-  <Second id="s186" group="kanaEnd" text="スパーク" />
-  <Second id="s187" group="kanaEnd" text="エンジェル" />
-  <Second id="s188" group="kanaEnd" text="サイン" />
-  <Second id="s189" group="kanaEnd" text="ウィング" />
-  <Second id="s190" group="kanaEnd" text="ファング" />
-  <Second id="s191" group="kanaEnd" text="チェイン" />
-  <Second id="s192" group="kanaEnd" text="ボルト" />
-  <Second id="s193" group="kanaEnd" text="スピリット" />
-  <Second id="s194" group="kanaEnd" text="ランス" />
-  <Second id="s195" group="kanaEnd" text="エッジ" />
-  <Second id="s196" group="kanaEnd" text="ブロッサム" />
-  <Second id="s197" group="kanaEnd" text="クロス" />
-  <Second id="s198" group="kanaEnd" text="シェル" />
-  <Second id="s199" group="kanaEnd" text="ダンス" />
-  <Second id="s200" group="kanaEnd" text="テイル" />
+  <Forms>
+    <li id="verb" pattern="{0}{1}{2}">
+      <Groups>
+        <li>people</li>
+        <li>being</li>
+      </Groups>
+      <Joins>
+        <li />
+      </Joins>
+    </li>
+    <li id="adjective" pattern="{0}{1}{2}">
+      <Groups>
+        <li>dream</li>
+        <li>object</li>
+        <li>people</li>
+        <li>being</li>
+      </Groups>
+      <Joins>
+        <li />
+      </Joins>
+    </li>
+    <li id="of" pattern="{0}{1}{2}">
+      <Groups>
+        <li>people</li>
+        <li>being</li>
+        <li>dream</li>
+        <li>object</li>
+      </Groups>
+      <Joins>
+        <li>の</li>
+      </Joins>
+    </li>
+    <li id="sentence" pattern="{0}{1}{2}">
+      <Groups>
+        <li>people</li>
+        <li>being</li>
+      </Groups>
+      <Joins>
+        <li>きっと</li>
+        <li>たぶん</li>
+        <li>まさかの</li>
+        <li>やっぱり</li>
+        <li />
+      </Joins>
+    </li>
+    <li id="kana" pattern="{0}{1}{2}">
+      <Groups>
+        <li>kanaEnd</li>
+      </Groups>
+      <Joins>
+        <li />
+        <li>・</li>
+      </Joins>
+    </li>
+    <li id="the" pattern="{0}{1}{2}">
+      <Groups>
+        <li>kanaEnd</li>
+      </Groups>
+      <Joins>
+        <li>・</li>
+      </Joins>
+    </li>
+  </Forms>
+  <First>
+    <li id="f001" group="verb">あえぐ</li>
+    <li id="f002" group="verb">あくびする</li>
+    <li id="f003" group="verb">まどろむ</li>
+    <li id="f004" group="verb">ささやく</li>
+    <li id="f005" group="verb">うたう</li>
+    <li id="f006" group="verb">ころげる</li>
+    <li id="f007" group="verb">空を泳ぐ</li>
+    <li id="f008" group="verb">ほほえむ</li>
+    <li id="f009" group="verb">月をかじる</li>
+    <li id="f010" group="verb">夢みる</li>
+    <li id="f011" group="verb">はにかむ</li>
+    <li id="f012" group="verb">泣きじゃくる</li>
+    <li id="f013" group="verb">水に浮かぶ</li>
+    <li id="f014" group="verb">旅する</li>
+    <li id="f015" group="verb">凍える</li>
+    <li id="f016" group="verb">逃げまどう</li>
+    <li id="f017" group="verb">跳ねまわる</li>
+    <li id="f018" group="verb">星を売る</li>
+    <li id="f019" group="verb">そっぽを向く</li>
+    <li id="f020" group="verb">嘘をつく</li>
+    <li id="f021" group="verb">いびきをかく</li>
+    <li id="f022" group="verb">歌を忘れた</li>
+    <li id="f023" group="verb">虹を渡る</li>
+    <li id="f024" group="verb">雨を招く</li>
+    <li id="f025" group="verb">尻尾を振る</li>
+    <li id="f026" group="verb">夜を縫う</li>
+    <li id="f027" group="verb">火を噴く</li>
+    <li id="f028" group="verb">踊り疲れた</li>
+    <li id="f029" group="verb">花を盗む</li>
+    <li id="f030" group="verb">帰りそびれた</li>
+    <li id="f031" group="verb">笛を吹く</li>
+    <li id="f032" group="verb">道に迷った</li>
+    <li id="f033" group="verb">朝を待つ</li>
+    <li id="f034" group="verb">髪をとかす</li>
+    <li id="f035" group="verb">名前をなくした</li>
+    <li id="f036" group="verb">うろたえる</li>
+    <li id="f037" group="verb">こっそり笑う</li>
+    <li id="f038" group="verb">海を夢みた</li>
+    <li id="f039" group="verb">機嫌をそこねた</li>
+    <li id="f040" group="verb">恋におちた</li>
+    <li id="f041" group="adjective">素晴らしき</li>
+    <li id="f042" group="adjective">なつかしい</li>
+    <li id="f043" group="adjective">とびきりの</li>
+    <li id="f044" group="adjective">真っ赤な</li>
+    <li id="f045" group="adjective">うつろな</li>
+    <li id="f046" group="adjective">いとしの</li>
+    <li id="f047" group="adjective">ちいさな</li>
+    <li id="f048" group="adjective">ありふれた</li>
+    <li id="f049" group="adjective">しあわせな</li>
+    <li id="f050" group="adjective">やわらかな</li>
+    <li id="f051" group="adjective">ひそやかな</li>
+    <li id="f052" group="adjective">不埒な</li>
+    <li id="f053" group="adjective">ほろ苦い</li>
+    <li id="f054" group="adjective">おかしな</li>
+    <li id="f055" group="adjective">あたたかな</li>
+    <li id="f056" group="adjective">はかない</li>
+    <li id="f057" group="adjective">ふしぎな</li>
+    <li id="f058" group="adjective">見えない</li>
+    <li id="f059" group="adjective">懲りない</li>
+    <li id="f060" group="adjective">最後の</li>
+    <li id="f061" group="adjective">まぶしい</li>
+    <li id="f062" group="adjective">まっさらな</li>
+    <li id="f063" group="adjective">とほうもない</li>
+    <li id="f064" group="adjective">黄金色の</li>
+    <li id="f065" group="adjective">ゆるやかな</li>
+    <li id="f066" group="adjective">欠けた</li>
+    <li id="f067" group="adjective">ひとりぼっちの</li>
+    <li id="f068" group="adjective">終わりなき</li>
+    <li id="f069" group="adjective">可憐な</li>
+    <li id="f070" group="adjective">行方知れずの</li>
+    <li id="f071" group="adjective">おぼろげな</li>
+    <li id="f072" group="adjective">ありえない</li>
+    <li id="f073" group="adjective">きまぐれな</li>
+    <li id="f074" group="adjective">やさしい</li>
+    <li id="f075" group="adjective">手遅れの</li>
+    <li id="f076" group="adjective">まちがいだらけの</li>
+    <li id="f077" group="adjective">くたびれた</li>
+    <li id="f078" group="adjective">泣き虫な</li>
+    <li id="f079" group="adjective">ひんやりした</li>
+    <li id="f080" group="adjective">風変わりな</li>
+    <li id="f081" group="of">忘却</li>
+    <li id="f082" group="of">星屑</li>
+    <li id="f083" group="of">ひだまり</li>
+    <li id="f084" group="of">夜明け</li>
+    <li id="f085" group="of">砂時計</li>
+    <li id="f086" group="of">木もれ日</li>
+    <li id="f087" group="of">まぼろし</li>
+    <li id="f088" group="of">無邪気</li>
+    <li id="f089" group="of">うそつき</li>
+    <li id="f090" group="of">さいはて</li>
+    <li id="f091" group="of">深い森</li>
+    <li id="f092" group="of">羊雲</li>
+    <li id="f093" group="of">迷い路</li>
+    <li id="f094" group="of">あの日</li>
+    <li id="f095" group="of">蜃気楼</li>
+    <li id="f096" group="of">小さな島</li>
+    <li id="f097" group="of">まよなか</li>
+    <li id="f098" group="of">朝焼け</li>
+    <li id="f099" group="of">夕暮れ</li>
+    <li id="f100" group="of">ため息</li>
+    <li id="f101" group="of">嵐</li>
+    <li id="f102" group="of">月あかり</li>
+    <li id="f103" group="of">かげろう</li>
+    <li id="f104" group="of">涙</li>
+    <li id="f105" group="of">うたかた</li>
+    <li id="f106" group="of">ひと夏</li>
+    <li id="f107" group="of">沈黙</li>
+    <li id="f108" group="of">ひみつ</li>
+    <li id="f109" group="of">路地裏</li>
+    <li id="f110" group="of">お祭り</li>
+    <li id="f111" group="of">遠い国</li>
+    <li id="f112" group="of">初恋</li>
+    <li id="f113" group="of">うたた寝</li>
+    <li id="f114" group="of">失敗</li>
+    <li id="f115" group="of">ねこの国</li>
+    <li id="f116" group="of">潮騒</li>
+    <li id="f117" group="of">約束</li>
+    <li id="f118" group="of">竜の背</li>
+    <li id="f119" group="of">長い冬</li>
+    <li id="f120" group="of">誰か</li>
+    <li id="f121" group="sentence">今日は</li>
+    <li id="f122" group="sentence">明日は</li>
+    <li id="f123" group="sentence">今度は</li>
+    <li id="f124" group="sentence">あいつは</li>
+    <li id="f125" group="sentence">わたしは</li>
+    <li id="f126" group="sentence">今夜は</li>
+    <li id="f127" group="sentence">来世は</li>
+    <li id="f128" group="sentence">本当は</li>
+    <li id="f129" group="sentence">きみは</li>
+    <li id="f130" group="sentence">ここでは</li>
+    <li id="f131" group="sentence">彼女は</li>
+    <li id="f132" group="sentence">昔は</li>
+    <li id="f133" group="sentence">生まれたら</li>
+    <li id="f134" group="sentence">雨の日は</li>
+    <li id="f135" group="sentence">勝てば</li>
+    <li id="f136" group="sentence">振り向けば</li>
+    <li id="f137" group="sentence">目覚めたら</li>
+    <li id="f138" group="sentence">帰ったら</li>
+    <li id="f139" group="sentence">夢の中では</li>
+    <li id="f140" group="sentence">この先は</li>
+    <li id="f141" group="sentence">昨日まで</li>
+    <li id="f142" group="sentence">それでも</li>
+    <li id="f143" group="sentence">そのうち</li>
+    <li id="f144" group="sentence">日暮れには</li>
+    <li id="f145" group="sentence">いつかは</li>
+    <li id="f146" group="sentence">気がつけば</li>
+    <li id="f147" group="sentence">その正体は</li>
+    <li id="f148" group="sentence">くしゃみの後は</li>
+    <li id="f149" group="sentence">春が来たら</li>
+    <li id="f150" group="sentence">生まれ変われば</li>
+    <li id="f151" group="sentence">一人なら</li>
+    <li id="f152" group="sentence">二人なら</li>
+    <li id="f153" group="sentence">遠くから見れば</li>
+    <li id="f154" group="sentence">たどり着いたら</li>
+    <li id="f155" group="sentence">最後には</li>
+    <li id="f156" group="sentence">見かけは</li>
+    <li id="f157" group="sentence">朝になれば</li>
+    <li id="f158" group="sentence">ここだけの話</li>
+    <li id="f159" group="sentence">だれもが</li>
+    <li id="f160" group="sentence">運が良ければ</li>
+    <li id="f161" group="kana">ブシ</li>
+    <li id="f162" group="the">ザ</li>
+    <li id="f163" group="kana">ミスティ</li>
+    <li id="f164" group="kana">ラッキー</li>
+    <li id="f165" group="kana">ブレイブ</li>
+    <li id="f166" group="kana">スノウ</li>
+    <li id="f167" group="kana">エバー</li>
+    <li id="f168" group="kana">サイレント</li>
+    <li id="f169" group="kana">ナイト</li>
+    <li id="f170" group="kana">シャドウ</li>
+    <li id="f171" group="kana">アクア</li>
+    <li id="f172" group="kana">スイート</li>
+    <li id="f173" group="kana">アストラル</li>
+    <li id="f174" group="kana">グラン</li>
+    <li id="f175" group="kana">スカイ</li>
+    <li id="f176" group="kana">ブルー</li>
+    <li id="f177" group="kana">シュガー</li>
+    <li id="f178" group="kana">ハーフ</li>
+    <li id="f179" group="kana">クロム</li>
+    <li id="f180" group="kana">マッド</li>
+    <li id="f181" group="kana">ファントム</li>
+    <li id="f182" group="kana">ウィンド</li>
+    <li id="f183" group="kana">リトル</li>
+    <li id="f184" group="kana">リバー</li>
+    <li id="f185" group="kana">マジック</li>
+    <li id="f186" group="kana">ローズ</li>
+    <li id="f187" group="kana">ソウル</li>
+    <li id="f188" group="kana">ダブル</li>
+    <li id="f189" group="kana">サンダー</li>
+    <li id="f190" group="kana">レイジング</li>
+    <li id="f191" group="kana">ダーク</li>
+    <li id="f192" group="kana">フェザー</li>
+    <li id="f193" group="kana">ルナ</li>
+    <li id="f194" group="kana">クイック</li>
+    <li id="f195" group="kana">ゴースト</li>
+    <li id="f196" group="kana">ワイルド</li>
+    <li id="f197" group="kana">ラスト</li>
+    <li id="f198" group="kana">ハニー</li>
+    <li id="f199" group="kana">シルバー</li>
+    <li id="f200" group="kana">ノーブル</li>
+  </First>
+  <Second>
+    <li id="s001" group="people">妖精</li>
+    <li id="s002" group="people">狩人</li>
+    <li id="s003" group="people">略奪者</li>
+    <li id="s004" group="people">旅人</li>
+    <li id="s005" group="people">お姫さま</li>
+    <li id="s006" group="people">魔法使い</li>
+    <li id="s007" group="people">かかし</li>
+    <li id="s008" group="people">道化師</li>
+    <li id="s009" group="people">錬金術師</li>
+    <li id="s010" group="people">釣り人</li>
+    <li id="s011" group="people">踊り子</li>
+    <li id="s012" group="people">吟遊詩人</li>
+    <li id="s013" group="people">預言者</li>
+    <li id="s014" group="people">看板娘</li>
+    <li id="s015" group="people">衛兵</li>
+    <li id="s016" group="people">剣士</li>
+    <li id="s017" group="people">海賊</li>
+    <li id="s018" group="people">馬車屋</li>
+    <li id="s019" group="people">盗賊</li>
+    <li id="s020" group="people">吟遊少年</li>
+    <li id="s021" group="people">庭師</li>
+    <li id="s022" group="people">王さま</li>
+    <li id="s023" group="people">お針子</li>
+    <li id="s024" group="people">大泥棒</li>
+    <li id="s025" group="people">双子</li>
+    <li id="s026" group="people">パン屋</li>
+    <li id="s027" group="people">役者</li>
+    <li id="s028" group="people">天使</li>
+    <li id="s029" group="people">ならず者</li>
+    <li id="s030" group="people">花売り</li>
+    <li id="s031" group="people">羊飼い</li>
+    <li id="s032" group="people">料理人</li>
+    <li id="s033" group="people">船乗り</li>
+    <li id="s034" group="people">靴職人</li>
+    <li id="s035" group="people">人形使い</li>
+    <li id="s036" group="people">見習い騎士</li>
+    <li id="s037" group="people">弟子</li>
+    <li id="s038" group="people">宿屋の主人</li>
+    <li id="s039" group="people">発明家</li>
+    <li id="s040" group="people">探偵</li>
+    <li id="s041" group="being">白うさぎ</li>
+    <li id="s042" group="being">子ぎつね</li>
+    <li id="s043" group="being">からす</li>
+    <li id="s044" group="being">いばら姫</li>
+    <li id="s045" group="being">ちび竜</li>
+    <li id="s046" group="being">まねき猫</li>
+    <li id="s047" group="being">ふくろう</li>
+    <li id="s048" group="being">一角獣</li>
+    <li id="s049" group="being">ばけねこ</li>
+    <li id="s050" group="being">青い鳥</li>
+    <li id="s051" group="being">木馬</li>
+    <li id="s052" group="being">ねずみ</li>
+    <li id="s053" group="being">おばけ</li>
+    <li id="s054" group="being">銀の狼</li>
+    <li id="s055" group="being">子羊</li>
+    <li id="s056" group="being">てんとう虫</li>
+    <li id="s057" group="being">赤ずきん</li>
+    <li id="s058" group="being">スライム</li>
+    <li id="s059" group="being">山やぎ</li>
+    <li id="s060" group="being">雪だるま</li>
+    <li id="s061" group="being">人魚</li>
+    <li id="s062" group="being">金魚</li>
+    <li id="s063" group="being">きつつき</li>
+    <li id="s064" group="being">魔女</li>
+    <li id="s065" group="being">おおかみ男</li>
+    <li id="s066" group="being">かたつむり</li>
+    <li id="s067" group="being">火とかげ</li>
+    <li id="s068" group="being">番犬</li>
+    <li id="s069" group="being">悪魔</li>
+    <li id="s070" group="being">不死鳥</li>
+    <li id="s071" group="being">とら猫</li>
+    <li id="s072" group="being">怪盗</li>
+    <li id="s073" group="being">ごろつき</li>
+    <li id="s074" group="being">くじゃく</li>
+    <li id="s075" group="being">はりねずみ</li>
+    <li id="s076" group="being">天狗</li>
+    <li id="s077" group="being">もののけ</li>
+    <li id="s078" group="being">お人形</li>
+    <li id="s079" group="being">骨董屋</li>
+    <li id="s080" group="being">こぶた</li>
+    <li id="s081" group="dream">明日</li>
+    <li id="s082" group="dream">思い出</li>
+    <li id="s083" group="dream">うそ</li>
+    <li id="s084" group="dream">夢</li>
+    <li id="s085" group="dream">口づけ</li>
+    <li id="s086" group="dream">贈り物</li>
+    <li id="s087" group="dream">奇跡</li>
+    <li id="s088" group="dream">おまじない</li>
+    <li id="s089" group="dream">ひととき</li>
+    <li id="s090" group="dream">さよなら</li>
+    <li id="s091" group="dream">わすれもの</li>
+    <li id="s092" group="dream">花束</li>
+    <li id="s093" group="dream">居場所</li>
+    <li id="s094" group="dream">はじまり</li>
+    <li id="s095" group="dream">予感</li>
+    <li id="s096" group="dream">うた</li>
+    <li id="s097" group="dream">太陽</li>
+    <li id="s098" group="dream">横顔</li>
+    <li id="s099" group="dream">子守歌</li>
+    <li id="s100" group="dream">扉</li>
+    <li id="s101" group="dream">面影</li>
+    <li id="s102" group="dream">旅立ち</li>
+    <li id="s103" group="dream">夜ふかし</li>
+    <li id="s104" group="dream">悪だくみ</li>
+    <li id="s105" group="dream">笑い声</li>
+    <li id="s106" group="dream">おやすみ</li>
+    <li id="s107" group="dream">失くし物</li>
+    <li id="s108" group="dream">秘密</li>
+    <li id="s109" group="dream">ひらめき</li>
+    <li id="s110" group="dream">手紙</li>
+    <li id="s111" group="dream">結末</li>
+    <li id="s112" group="dream">記念日</li>
+    <li id="s113" group="dream">祈り</li>
+    <li id="s114" group="dream">追い風</li>
+    <li id="s115" group="dream">帰り道</li>
+    <li id="s116" group="dream">いたずら</li>
+    <li id="s117" group="dream">遠回り</li>
+    <li id="s118" group="dream">らくがき</li>
+    <li id="s119" group="dream">言い訳</li>
+    <li id="s120" group="dream">恋心</li>
+    <li id="s121" group="object">古時計</li>
+    <li id="s122" group="object">お守り</li>
+    <li id="s123" group="object">りんご</li>
+    <li id="s124" group="object">ランタン</li>
+    <li id="s125" group="object">ガラスの靴</li>
+    <li id="s126" group="object">青い月</li>
+    <li id="s127" group="object">宝箱</li>
+    <li id="s128" group="object">長靴</li>
+    <li id="s129" group="object">マント</li>
+    <li id="s130" group="object">羽根ペン</li>
+    <li id="s131" group="object">くすり瓶</li>
+    <li id="s132" group="object">からっぽの箱</li>
+    <li id="s133" group="object">王冠</li>
+    <li id="s134" group="object">忘れ貝</li>
+    <li id="s135" group="object">羽根まくら</li>
+    <li id="s136" group="object">ティーカップ</li>
+    <li id="s137" group="object">しおり</li>
+    <li id="s138" group="object">風見鶏</li>
+    <li id="s139" group="object">銀の匙</li>
+    <li id="s140" group="object">虹</li>
+    <li id="s141" group="object">オルゴール</li>
+    <li id="s142" group="object">雪の結晶</li>
+    <li id="s143" group="object">月のかけら</li>
+    <li id="s144" group="object">鍵</li>
+    <li id="s145" group="object">方位磁針</li>
+    <li id="s146" group="object">流れ星</li>
+    <li id="s147" group="object">鏡</li>
+    <li id="s148" group="object">古い地図</li>
+    <li id="s149" group="object">金貨</li>
+    <li id="s150" group="object">ぼうし</li>
+    <li id="s151" group="object">ともしび</li>
+    <li id="s152" group="object">笛</li>
+    <li id="s153" group="object">天秤</li>
+    <li id="s154" group="object">とびらの鈴</li>
+    <li id="s155" group="object">懐中時計</li>
+    <li id="s156" group="object">真珠</li>
+    <li id="s157" group="object">風船</li>
+    <li id="s158" group="object">ゆりかご</li>
+    <li id="s159" group="object">絵日記</li>
+    <li id="s160" group="object">砂の城</li>
+    <li id="s161" group="kanaEnd">フレイム</li>
+    <li id="s162" group="kanaEnd">サン</li>
+    <li id="s163" group="kanaEnd">ムーン</li>
+    <li id="s164" group="kanaEnd">スター</li>
+    <li id="s165" group="kanaEnd">ハート</li>
+    <li id="s166" group="kanaEnd">キス</li>
+    <li id="s167" group="kanaEnd">ブレイド</li>
+    <li id="s168" group="kanaEnd">ストーム</li>
+    <li id="s169" group="kanaEnd">ビート</li>
+    <li id="s170" group="kanaEnd">マーチ</li>
+    <li id="s171" group="kanaEnd">レイン</li>
+    <li id="s172" group="kanaEnd">ドリーム</li>
+    <li id="s173" group="kanaEnd">ソング</li>
+    <li id="s174" group="kanaEnd">ストライク</li>
+    <li id="s175" group="kanaEnd">ステップ</li>
+    <li id="s176" group="kanaEnd">クロウ</li>
+    <li id="s177" group="kanaEnd">ソーン</li>
+    <li id="s178" group="kanaEnd">ハウンド</li>
+    <li id="s179" group="kanaEnd">フェイス</li>
+    <li id="s180" group="kanaEnd">ブリーズ</li>
+    <li id="s181" group="kanaEnd">クラウン</li>
+    <li id="s182" group="kanaEnd">ベル</li>
+    <li id="s183" group="kanaEnd">スピア</li>
+    <li id="s184" group="kanaEnd">フォール</li>
+    <li id="s185" group="kanaEnd">ハンター</li>
+    <li id="s186" group="kanaEnd">スパーク</li>
+    <li id="s187" group="kanaEnd">エンジェル</li>
+    <li id="s188" group="kanaEnd">サイン</li>
+    <li id="s189" group="kanaEnd">ウィング</li>
+    <li id="s190" group="kanaEnd">ファング</li>
+    <li id="s191" group="kanaEnd">チェイン</li>
+    <li id="s192" group="kanaEnd">ボルト</li>
+    <li id="s193" group="kanaEnd">スピリット</li>
+    <li id="s194" group="kanaEnd">ランス</li>
+    <li id="s195" group="kanaEnd">エッジ</li>
+    <li id="s196" group="kanaEnd">ブロッサム</li>
+    <li id="s197" group="kanaEnd">クロス</li>
+    <li id="s198" group="kanaEnd">シェル</li>
+    <li id="s199" group="kanaEnd">ダンス</li>
+    <li id="s200" group="kanaEnd">テイル</li>
+  </Second>
 </ItemNames>

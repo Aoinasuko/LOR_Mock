@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Cut" name="Cut" />
+  <Def id="Puncture" name="Puncture" />
+  <Def id="Bruise" name="Bruise" />
+  <Def id="Burn" name="Burn" />
+  <Def id="Frost" name="Frostbite" />
+  <Def id="Phantom" name="Phantom wound" />
+  <Def id="Acid" name="Acid burn" />
+  <Def id="Chaos" name="Chaos rift" />
+  <Def id="Soul" name="Soul wound" />
+</Language>

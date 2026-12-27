@@ -39,7 +39,7 @@ internal static class Strongholds
             char symbol = e.Glyph();
             string id = e.Required("id");
             // Never draw a boss, a unique character, or a type managed by a MOD spawn rule.
-            var members = CreatureDefinitions.Monsters.Where(m => m.Glyph == symbol && !SpawnRules.Managed.Contains(m)).ToArray();
+            var members = CreatureDefinitions.Monsters.Where(m => m.Glyph == symbol && !m.FlasiaOnly && !SpawnRules.Managed.Contains(m)).ToArray();
             if (members.Length == 0) throw e.Error($"「{symbol}」の群れに使える通常敵がいません。", "glyph");
             if (clans.Values.Any(c => c.Glyph == symbol) || !clans.TryAdd(id, new(id, e.Required("name"), symbol, members)))
                 throw e.Error("Clan の ID または記号が重複しています。");
@@ -57,7 +57,7 @@ internal static class Strongholds
                 min, e.Number("max", min, 12), e.Required("story")))) throw e.Error("Pack の ID が重複しています。", "id");
         }
         if (!StructureCatalog.PackForms.ToHashSet().SetEquals(packs.Values.Where(p => p.Kind == Habitat.Cave).Select(p => p.Id)))
-            throw root.Error("Structures.xml の pack と洞窟の Pack ID が一致しません。");
+            throw root.Error("StructureDef の Pack と洞窟の PackDef の ID が一致しません。");
     }
 
     // Roll once per design. Shuffle the expanded list so each design has a
@@ -90,8 +90,11 @@ internal static class Strongholds
         foreach (var site in g.Sites.Where(s => s.StrongholdId != "").OrderBy(s => Math.Max(s.Founded, s.Ruined)))
         {
             var pack = packs[site.StrongholdId];
-            var candidates = pack.Candidates.Where(c => !taken.Contains(c.Id)).ToArray();
-            if (candidates.Length == 0) candidates = pack.Candidates;
+            var biome = WorldGen.Natural(g, site.X, site.Y).Biome;
+            var eligible = pack.Candidates.Where(c => c.Members.Any(m => m.Inhabits(biome, false))).ToArray();
+            if (eligible.Length == 0) eligible = pack.Candidates;
+            var candidates = eligible.Where(c => !taken.Contains(c.Id)).ToArray();
+            if (candidates.Length == 0) candidates = eligible;
             var clan = candidates[rng.Next(candidates.Length)];
             site.ClanId = clan.Id;
             taken.Add(clan.Id);
@@ -114,6 +117,8 @@ internal static class Strongholds
     {
         var pack = packs[site.StrongholdId];
         var members = clans[site.ClanId].Members;
+        var natives = members.Where(m => m.Inhabits(g.At(site.X, site.Y).Biome, false)).ToArray();
+        if (natives.Length != 0) members = natives;
         var rng = ModApi.RandomFor(g, "Core.Pack", site.Id, z);
         var result = new CreatureDefinition[rng.Next(pack.Min, pack.Max + 1)];
         // Start with a leader close to the target tier, then vary the ranks.

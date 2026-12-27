@@ -15,11 +15,11 @@ internal enum EffectOp
 internal sealed record EffectRule(EffectOp Op, int Chance, int Amount, int Threshold, bool Unguarded, Essence? Effect = null);
 
 internal sealed record ElementAttack(string Name, string Element, string Wound, bool Magic,
-    string Cloud, int Radius, int Turns, int Evaporate, EffectRule[] Touch, EffectRule[] Inhale);
+    string Cloud, int Radius, int Turns, EffectRule[] Touch, EffectRule[] Inhale, bool Gaze = false);
 
 internal static partial class ElementData
 {
-    static readonly string[] defaults = ["火炎", "氷結", "電撃", "毒", "精神", "神聖", "混沌", "物理", "魔法"];
+    static readonly string[] defaults = ["火炎", "冷気", "電撃", "毒", "精神", "神聖", "混沌", "物理", "魔法"];
     public static string[] Names { get; private set; } = defaults;
     static readonly Dictionary<string, Element_Behavior> handlers = [];
     public static void Index() => Index(XmlData.Root("Elements.xml", "Elements"));
@@ -53,7 +53,7 @@ internal static partial class ElementData
     static ElementAttack ReadAttack(XElement e, string element, string wound)
     {
         if (e.Name != "Attack") throw e.Error("Attack を指定してください。");
-        e.Only("name", "magic", "cloud", "radius", "turns", "evaporate");
+        e.Only("name", "magic", "cloud", "radius", "turns", "gaze");
         List<EffectRule> touch = [], inhale = [];
         foreach (var rule in e.Elements())
         {
@@ -74,11 +74,11 @@ internal static partial class ElementData
                 Optional(rule, "threshold", 0, 9999, 0), rule.Flag("unguarded"), shared));
         }
         bool gas = inhale.Count > 0;
-        if (!gas && (e.Attribute("cloud") != null || e.Attribute("radius") != null || e.Attribute("turns") != null || e.Attribute("evaporate") != null))
+        if (!gas && (e.Attribute("cloud") != null || e.Attribute("radius") != null || e.Attribute("turns") != null))
             throw e.Error("煙・蒸気には Inhale が必要です。");
         return new(e.Required("name"), element, wound, e.Flag("magic"), gas ? e.Required("cloud") : "",
-            gas ? e.Number("radius", 0, 8) : 0, gas ? e.Number("turns", 1, 24) : 0, Optional(e, "evaporate", -100, 150, -999),
-            touch.ToArray(), inhale.ToArray());
+            gas ? e.Number("radius", 0, 8) : 0, gas ? e.Number("turns", 1, 24) : 0,
+            touch.ToArray(), inhale.ToArray(), e.Flag("gaze"));
     }
 
     public static void Load() => Load(XmlData.Root("Elements.xml", "Elements"));

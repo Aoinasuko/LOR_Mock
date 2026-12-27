@@ -22,7 +22,7 @@
 | 入口 | 現行の対応 | 制約 |
 |---|---|---|
 | [本体の 31 種類の XML](../XML) | 要素の追加・変更・置換・削除。新しい武器、通常敵、バイオーム、既存の命令を組み合わせたダンジョンなど | ファイル名、属性、参照先は本体の検査を受ける。要素が読めても、ゲーム内の入手・利用経路が全て自動で増えるわけではない |
-| [定義に紐付くクラス](../src/Engine/Modding/ModApi.cs#L24) | 品物・武器・防具に `Item_Behavior`、指定品種に `Item_Usable`、先天能力の Special に `Passive_Behavior`、共通効能に `Effect_Behavior` | `class` を登録できるのは対応する読込処理がある定義だけ。`Configure` へ渡す前にも XML の検査がある |
+| [定義に紐付くクラス](../src/Engine/Modding/ModApi.cs#L24) | 品物・武器・防具に `Item_Behavior`、指定品種に `Item_Usable`、先天能力の Special に `TraitBase`、共通効能に `Effect_Behavior` | `class` を登録できるのは対応する読込処理がある定義だけ。`Configure` へ渡す前にも XML の検査がある |
 | [GameMod の 12 通知](../src/Engine/Modding/ModApi.cs#L7) | 定義読込、世界生成、主人公決定、保存・再開、ターン開始・終了、日付変更、被害、死亡、品物使用、共通効能 | 生成中の各年、個々の生物の行動選択、売買や依頼の成立など、専用の通知がない場面もある |
 | [公開 API と保存領域](../src/Engine/Modding/ModApi.cs#L58) | 品物生成、効能適用、ダメージ、先天能力の着脱。世界・生物・品物の `ModData` に文字列を保存できる | 公開された本体クラスの操作も可能。多くの定義表、画面、選択処理は内部実装で、直接状態を書き換えると本体の検査や通知を通らない |
 | [翻訳・生成文](../XML/Language) | 日本語キー、別言語の XML ラベル、銘、語彙、年代記の構文と情景 | 文面の追加と、シミュレーションで新しい事件を発生させることは別の処理 |
@@ -109,7 +109,7 @@
 | 10 | 独立した技能　優先 | [武器・術の自動登録と派生技能](../src/Content/Skills/SkillDefinitions.cs#L138)は既存。独立行動は [Talent の 20 種](../src/Content/Skills/Talents.cs#L5) | 任意の技能 ID、関係能力、種族適性、経験曲線、対象行動 | 独自の判定式と習得条件。09 と連動して釣り・演奏・調査を追加 |
 | 11 | NPC の判断　次 | [行動順](../src/Simulation/SimAi.cs#L282)と[薬・巻物等の評価](../src/Simulation/Tactics.cs#L155)は固定。世界の 1 ターンと各生物の行動回数は異なる | 行動候補、重み、賢さ、性格、危険度、空腹や負傷の条件 | 個別の行動機会に評価点と対象を返す。移動可能性、視界、消費時間、失敗時の代替行動は本体 |
 | 12 | 敵の技　次 | [敵の技指定](../src/Content/Creatures/CreatureDefinitions.cs#L94)に既存の属性攻撃や共通効能を使えるが、[射程、MP、再使用時間](../src/Simulation/SimCombat.cs#L305)は共通処理に固定 | 技 ID、消費、射程、予備動作、再使用時間、発動条件 | 特殊な詠唱・中断・対象選択。例として味方を守る結界を優先する魔術師 |
-| 13 | 命中・装備・先天能力　次 | [OnDamage](../src/Simulation/SimCombat.cs#L65) は命中後。命中・攻防には[個別の能力 ID 判定](../src/Content/Passives/PassiveActions.cs#L78)が残る。[付与](../src/Content/Enchantments/Gear.cs#L5)は 6 分類 | 発動時点、条件、補正値、確率、上限、重複方法 | 命中前、耐性計算前、解決後に武器・矢・部位・属性・結果を渡す。反撃の再帰を制御 |
+| 13 | 命中・装備・先天能力　次 | [OnDamage](../src/Simulation/SimCombat.cs#L65) は命中後。命中・攻防には[個別の能力 ID 判定](../src/Content/Traits/TraitActions.cs#L78)が残る。[付与](../src/Content/Enchantments/Gear.cs#L5)は 6 分類 | 発動時点、条件、補正値、確率、上限、重複方法 | 命中前、耐性計算前、解決後に武器・矢・部位・属性・結果を渡す。反撃の再帰を制御 |
 | 14 | 固定薬・書物・矢　優先 | [固定品の効能名と各 40 品の上限](../src/Content/Items/ItemDefinitions.cs#L126)がある。[矢に使う油](../src/Content/Arrows/Arrows.cs#L20)も 3 種。歴史生成の処方とは別経路 | 固定処方 ID、参照する共通効能、飲む・読む・塗る等の用途、工房での流通条件 | 対象選択、塗布後や命中時の処理。既存の共通効能だけで作れる薬は XML で完結 |
 | 15 | 呪文の形と発動条件　次 | [呪文 6 形態・薬 4 形態](../src/Content/Alchemy/Alchemy.cs#L20)からの選択と[経路・トリガー](../src/Content/Reactions/Exposure.cs#L3)の組合せは可能 | 形態 ID、射程・半径の分布、流派、対象条件、滞在間隔、触媒ごとの傾向 | 扇形・連鎖型などの範囲計算。[照準の予告](../src/Content/Alchemy/Arcana.cs#L39)、実際の発動、AI の巻き込み評価に同じ計算を使う |
 | 16 | 新しい属性　後 | [9 属性](../src/Content/Elements/ElementData.cs#L17)の派生攻撃は追加可能。[共通効能の検査](../src/Content/Effects/SharedEffects.cs#L47)もこの表に依存 | 属性 ID、表示、耐性、種族差、素材との反応、傷名。例として音波 | 特殊な伝播。属性 ID の登録を効能・先天能力より先に行い、効果参照は後から解決する |
@@ -125,7 +125,7 @@
 | 21 | 家具・建築　次 | [家具の種類と使用効果](../src/Content/Furniture/Construction.cs#L6)が固定。[崩落](../src/Content/Furniture/Stability.cs#L15)にも支えの半径や材質別ダメージがある | 設置面、支え、照明、所有者、利用条件、再使用時間、共通効能 ID | 使用・入室・撤去・破壊時の処理。例として浄化祭壇、品物を保管する冷蔵庫。崩落の連鎖判定は本体 |
 | 22 | 島・川・バイオーム　次 | [新バイオームの追加](../src/Content/Biomes/BiomeData.cs#L24)は可能。地表の種類と[離島・河川の生成](../src/Content/Biomes/WorldTerrain.cs#L60)は制約あり | 島数や半径、河川数、幅、深さ、地表候補 | 高さ・湿度などを座標から求める関数。縮図と実地を共通化し、探索順・再開による地形差を防ぐ |
 | 23 | ダンジョンの生成命令　次 | [構造物の命令](../src/Content/Structures/StructureCatalog.cs#L49)は Tower、Maze、DenseMaze、Cavern で開始し、Join、Room を追加できる | 部屋の部品、階層テーマ、必須の出口、配置制約、命令の引数 | 新命令の検証と[生成処理](../src/Content/Structures/Levels.cs#L47)。編集範囲を当該階に限定し、階段の接続・支柱・到達可能性を本体で検査 |
-| 24 | 流体　後 | [地形としての液体](../src/Simulation/Flow.cs#L31)は流下時に水または溶岩として扱う。薬液や残留効果とは別系統 | 流速、浮力、温度、接触効能、混合結果 | 合流時の反応、凝固、蒸気。流下・押し流し・更新対象の管理は本体に集約する |
+| 24 | 流体　後 | [地形としての液体](../src/Simulation/Flow.cs#L31)は流下時に水または溶岩として扱う。薬液や残留効果とは別系統 | 流速、浮力、接触効能、混合結果 | 合流時の反応、凝固、蒸気。流下・押し流し・更新対象の管理は本体に集約する |
 
 ### 歴史・社会・画面
 

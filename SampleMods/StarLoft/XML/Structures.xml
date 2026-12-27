@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Structures>
-  <!-- 森に小さな塔を追加。階数と間取りは fixBuild で指す図面から決まる。 -->
-  <Family layout="Tower" kind="Tower" minLevel="1" maxLevel="8" biomes="Forest">
-    <Form id="StarLoft.watchtower" name="星見やぐら" motif="2" small="true"
-          minCount="2" maxCount="4" fixBuild="StarLoft.loft" />
-  </Family>
-</Structures>

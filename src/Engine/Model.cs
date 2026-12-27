@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace Resanagia;
 
 public enum Biome { Grass, Forest, Jungle, Mountain, Snow, Alpine, Desert, Lava, Volcano, Ocean }
-public enum Terrain { Ground, Grass, Tree, Berry, Rock, Water, Fall, Oasis, Lava, Road, Wall, Floor, Door, Bridge, Stairs, Chasm, Cliff, Sea }
+public enum Terrain { Ground, Grass, Tree, Berry, Rock, Water, Fall, Oasis, Lava, Road, Wall, Floor, Door, Bridge, Stairs, Chasm, Cliff, Sea, BurntPlant, BurntGround }
 public enum Facility { None, Home, Tavern, Smith, Magic, Market, Inn, Hall, Barracks, Temple, Church }
 public enum SiteKind { Town, Village, Slum, Tribe, Ruin, Dungeon, Tower, Fort, Lair }
 public enum Role { Player, Resident, Guard, Merchant, Recruit, Captive, Animal, Monster, Beast, Demon, Giant, Boss }
@@ -56,7 +56,7 @@ public partial class Actor
     public Diet Diet;
     public List<string> Skills = [];
     public int[] Hp = [25, 40, 20, 20, 25, 25], MaxHp = [25, 40, 20, 20, 25, 25];
-    public int Mp = 20, MaxMp = 20, Hunger = 100, Attack = 7, Defense = 2, MinTemp = -5, MaxTemp = 36;
+    public int Mp = 20, MaxMp = 20, Hunger = 100, Attack = 7, Defense = 2;
     public int Affinity, Sleep, Torch, Knowledge;
     public bool Hostile, Companion, NightShift, Dead;
     internal bool CanBePet => Role is Role.Animal or Role.Monster or Role.Beast or Role.Demon or Role.Giant;

@@ -118,7 +118,7 @@ internal sealed partial class Adventure
     void Abilities(int tab = 0, Action? cancel = null)
     {
         string[] pages = [Loc.T("UI.Progression.Abilities.01"), Loc.T("UI.Progression.Abilities.02"), Loc.T("UI.Progression.Abilities.03"), Loc.T("UI.Progression.Abilities.04")];
-        var studies = Discipline.Spells(g).Select(Arcana.Skill);
+        var studies = Discipline.Spells(g).Concat(g.AncientSpells.Where(f => P.Skills.Contains(f.Name))).Select(Arcana.Skill);
         var allSkills = SkillDefinitions.All.Concat(studies);
         var spells = allSkills.Where(s => s.Kind == SkillKind.Spell);
         var entries = tab switch
@@ -135,7 +135,7 @@ internal sealed partial class Adventure
                     (P.Skills.Contains(name) ? "    " + StockLabel(name) : Loc.T("UI.Progression.Abilities.05")),
                     SpellSummary(name), null, SpellStock.Remaining(P, name) == 0 ? Dim : Sky,
                     PageNames: SpellPageNames(), DetailName: SpellKnowledge.Label(P, name))),
-            _ => allSkills.Where(s => s.Kind != SkillKind.Spell || Guilds.Spells.Contains(s.Id) ||
+            _ => allSkills.Where(s => s.Kind != SkillKind.Spell || SkillDefinitions.TraditionalSpells.Contains(s.Id) ||
                     P.Skills.Contains(s.Id) || s.Practiced(P) || s.For(P) != new Aptitude(1, 100))
                 .OrderBy(s => s.For(P).Rate switch { > 100 => 0, < 100 => 1, _ => 2 })
                 .ThenByDescending(s => Math.Abs(s.For(P).Rate - 100)).ThenByDescending(s => s.For(P).Start).Select(AptitudeRow)

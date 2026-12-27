@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RequestBoardDef>
+    <ID>default</ID>
+    <Period>15</Period>
+    <Slots>7</Slots>
+    <Distances>
+      <li>500</li>
+      <li>1000</li>
+      <li>3000</li>
+      <li>5000</li>
+    </Distances>
+    <Step>2000</Step>
+  </RequestBoardDef>
+</Defs>

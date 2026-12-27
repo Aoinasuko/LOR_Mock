@@ -25,7 +25,7 @@ internal sealed partial class Adventure
             var home = g.At(resident.HomeX, resident.HomeY, resident.HomeZ);
             if (home.Facility == resident.Facility) return FacilityLabel(home);
         }
-        return Facilities[(int)resident.Facility];
+        return Markets.Fixed(resident) ? ShopProfiles.For(g, resident).Label : Facilities[(int)resident.Facility];
     }
 
     static int StallColor(Tile t, bool visible) =>
@@ -104,8 +104,8 @@ internal sealed partial class Adventure
         {
             var mark = FacilityMark(place.Type);
             string label = FacilityLabel(place.Interior);
-            string details = place.Interior.StockProfile != null ? label :
-                place.Interior.Stall && place.Type == Facility.Tavern ? Loc.T("Town.TavernStall") : Service(place.Type);
+            string details = place.Interior.Stall && place.Type == Facility.Tavern ? Loc.T("Town.TavernStall") :
+                place.Interior.StockProfile != null ? label : Service(place.Type);
             if (place.Interior.Stall || place.Interior.StockProfile != null)
             {
                 var owner = g.Actors.FirstOrDefault(a => a.SiteId == s.Id && a.Alive &&

@@ -1,109 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Vocabulary>
   <List key="SocietyTown.Skin">
-    <Word id="001" text="tan" />
-    <Word id="002" text="ivory" />
-    <Word id="003" text="brown" />
-    <Word id="004" text="copper" />
-    <Word id="005" text="blue-grey" />
-    <Word id="006" text="rosy" />
+    <li id="001">tan</li>
+    <li id="002">ivory</li>
+    <li id="003">brown</li>
+    <li id="004">copper</li>
+    <li id="005">blue-grey</li>
+    <li id="006">rosy</li>
   </List>
   <List key="SocietyTown.Traits">
-    <Word id="001" text="an aquiline nose" />
-    <Word id="002" text="a short braid" />
-    <Word id="003" text="a scar on the left cheek" />
-    <Word id="004" text="freckles" />
-    <Word id="005" text="a gold earring" />
-    <Word id="006" text="a red hair ribbon" />
-    <Word id="007" text="bushy eyebrows" />
-    <Word id="008" text="an old scar on the right hand" />
-    <Word id="009" text="thin silver spectacles" />
-    <Word id="010" text="long eyelashes" />
-    <Word id="011" text="a floral tattoo" />
-    <Word id="012" text="deep dimples" />
+    <li id="001">an aquiline nose</li>
+    <li id="002">a short braid</li>
+    <li id="003">a scar on the left cheek</li>
+    <li id="004">freckles</li>
+    <li id="005">a gold earring</li>
+    <li id="006">a red hair ribbon</li>
+    <li id="007">bushy eyebrows</li>
+    <li id="008">an old scar on the right hand</li>
+    <li id="009">thin silver spectacles</li>
+    <li id="010">long eyelashes</li>
+    <li id="011">a floral tattoo</li>
+    <li id="012">deep dimples</li>
   </List>
   <List key="SocietyTown.Bio">
-    <Word id="001" text="Once surveyed the highways" />
-    <Word id="002" text="Collects star charts" />
-    <Word id="003" text="Saw the shadow of a dragon as a child" />
-    <Word id="004" text="Had a grandfather who copied ancient maps" />
-    <Word id="005" text="Lost a home one winter" />
-    <Word id="006" text="Prays to the spirit of a spring" />
-    <Word id="007" text="Was separated from family by war" />
-    <Word id="008" text="Sings old songs by the fire at night" />
-    <Word id="009" text="Grows rare medicinal herbs" />
-    <Word id="010" text="Dreamed of joining a travelling troupe" />
+    <li id="001">Once surveyed the highways</li>
+    <li id="002">Collects star charts</li>
+    <li id="003">Saw the shadow of a dragon as a child</li>
+    <li id="004">Had a grandfather who copied ancient maps</li>
+    <li id="005">Lost a home one winter</li>
+    <li id="006">Prays to the spirit of a spring</li>
+    <li id="007">Was separated from family by war</li>
+    <li id="008">Sings old songs by the fire at night</li>
+    <li id="009">Grows rare medicinal herbs</li>
+    <li id="010">Dreamed of joining a travelling troupe</li>
   </List>
   <List key="TradeRoutes.Inscriptions">
-    <Word id="001" text="Try the mead at the next inn. Bring a barrel!" />
-    <Word id="002" text="Let us go home before the last lights go out." />
-    <Word id="003" text="When the south wind blows you can hear distant bells." />
-    <Word id="004" text="Meet me here before the stars come out." />
-    <Word id="005" text="Going after the dragon? Pack extra torches and bandages." />
-    <Word id="006" text="Beware of robbers. Turn around if you hear three steps." />
-    <Word id="007" text="Traveller, keep your pack close when you sleep." />
-    <Word id="008" text="A thousand steps down this road. A thousand more." />
+    <li id="001">Try the mead at the next inn. Bring a barrel!</li>
+    <li id="002">Let us go home before the last lights go out.</li>
+    <li id="003">When the south wind blows you can hear distant bells.</li>
+    <li id="004">Meet me here before the stars come out.</li>
+    <li id="005">Going after the dragon? Pack extra torches and bandages.</li>
+    <li id="006">Beware of robbers. Turn around if you hear three steps.</li>
+    <li id="007">Traveller, keep your pack close when you sleep.</li>
+    <li id="008">A thousand steps down this road. A thousand more.</li>
   </List>
   <List key="SocietyCatalog.Motifs">
-    <Word id="001" text="Briar" />
-    <Word id="002" text="South Wind" />
-    <Word id="003" text="Seven Stars" />
-    <Word id="004" text="Dusk" />
-    <Word id="005" text="Egret" />
-    <Word id="006" text="Evening Calm" />
-    <Word id="007" text="Pearl" />
-    <Word id="008" text="Flame" />
-    <Word id="009" text="Polaris" />
-    <Word id="010" text="Memory" />
-    <Word id="011" text="Azure" />
-    <Word id="012" text="Snowdrift" />
-    <Word id="013" text="Moonlight" />
-    <Word id="014" text="Frost" />
-    <Word id="015" text="Silver Rain" />
-    <Word id="016" text="Sinner" />
-    <Word id="017" text="Lamplight" />
-    <Word id="018" text="Vermilion Bird" />
-    <Word id="019" text="Echo" />
-    <Word id="020" text="Surf" />
-    <Word id="021" text="Silence" />
-    <Word id="022" text="Lone Wolf" />
-    <Word id="023" text="Skylark" />
-    <Word id="024" text="Golden Tree" />
+    <li id="001">Briar</li>
+    <li id="002">South Wind</li>
+    <li id="003">Seven Stars</li>
+    <li id="004">Dusk</li>
+    <li id="005">Egret</li>
+    <li id="006">Evening Calm</li>
+    <li id="007">Pearl</li>
+    <li id="008">Flame</li>
+    <li id="009">Polaris</li>
+    <li id="010">Memory</li>
+    <li id="011">Azure</li>
+    <li id="012">Snowdrift</li>
+    <li id="013">Moonlight</li>
+    <li id="014">Frost</li>
+    <li id="015">Silver Rain</li>
+    <li id="016">Sinner</li>
+    <li id="017">Lamplight</li>
+    <li id="018">Vermilion Bird</li>
+    <li id="019">Echo</li>
+    <li id="020">Surf</li>
+    <li id="021">Silence</li>
+    <li id="022">Lone Wolf</li>
+    <li id="023">Skylark</li>
+    <li id="024">Golden Tree</li>
   </List>
   <List key="SocietyCatalog.Materia">
-    <Word id="001" text="red lily" />
-    <Word id="002" text="rye" />
-    <Word id="003" text="brimstone" />
-    <Word id="004" text="moonstone" />
-    <Word id="005" text="driftwood" />
-    <Word id="006" text="crystal dust" />
-    <Word id="007" text="indigo moss" />
-    <Word id="008" text="coral sand" />
-    <Word id="009" text="verdigris" />
-    <Word id="010" text="gentian" />
-    <Word id="011" text="ash mushroom" />
-    <Word id="012" text="honey" />
+    <li id="001">red lily</li>
+    <li id="002">rye</li>
+    <li id="003">brimstone</li>
+    <li id="004">moonstone</li>
+    <li id="005">driftwood</li>
+    <li id="006">crystal dust</li>
+    <li id="007">indigo moss</li>
+    <li id="008">coral sand</li>
+    <li id="009">verdigris</li>
+    <li id="010">gentian</li>
+    <li id="011">ash mushroom</li>
+    <li id="012">honey</li>
   </List>
   <List key="SocietyCatalog.Pigments">
-    <Word id="001" text="Crimson" />
-    <Word id="002" text="Pink" />
-    <Word id="003" text="Ultramarine" />
-    <Word id="004" text="Milky White" />
-    <Word id="005" text="Amber" />
-    <Word id="006" text="Scarlet" />
-    <Word id="007" text="Indigo" />
-    <Word id="008" text="Gold" />
-    <Word id="009" text="Silver" />
-    <Word id="010" text="Green" />
-    <Word id="011" text="Violet" />
-    <Word id="012" text="Persimmon" />
+    <li id="001">Crimson</li>
+    <li id="002">Pink</li>
+    <li id="003">Ultramarine</li>
+    <li id="004">Milky White</li>
+    <li id="005">Amber</li>
+    <li id="006">Scarlet</li>
+    <li id="007">Indigo</li>
+    <li id="008">Gold</li>
+    <li id="009">Silver</li>
+    <li id="010">Green</li>
+    <li id="011">Violet</li>
+    <li id="012">Persimmon</li>
   </List>
   <List key="SocietyCatalog.Craft">
-    <Word id="001" text="smoked" />
-    <Word id="002" text="polished" />
-    <Word id="003" text="layered" />
-    <Word id="004" text="woven" />
-    <Word id="005" text="fired" />
-    <Word id="006" text="engraved" />
+    <li id="001">smoked</li>
+    <li id="002">polished</li>
+    <li id="003">layered</li>
+    <li id="004">woven</li>
+    <li id="005">fired</li>
+    <li id="006">engraved</li>
   </List>
 </Vocabulary>

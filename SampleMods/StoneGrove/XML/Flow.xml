@@ -1,3 +1,0 @@
-<Flow>
-  <Liquid op="merge" id="Water" class="StoneGrove.Mooring" mix="Ward" mixPower="2"/>
-</Flow>

@@ -91,8 +91,16 @@ internal sealed class EcologyPopulation
         {
             // Fixed-sex variants (e.g. hen and rooster) share a lineage.
             if (father != null && father != mother && Family.RaceId(father) == type.Lineage &&
-                type.FixedSex == Sex.Female && Family.Definition(father) is { FixedSex: Sex.Male } male &&
+                type.FixedSex == Sex.Female && Family.Definition(father) is { FixedSex: Sex.Male, IsUnique: false } male &&
                 ModApi.RandomFor(game, "Core.Sex", mother.Id, today).Next(2) == 0) type = male;
+            if (type.IsUnique)
+            {
+                // Inherit the lineage, never a unique individual's identity.
+                var common = CreatureDefinitions.All.FirstOrDefault(c =>
+                    c.Lineage == type.Lineage && c.Role == type.Role && !c.IsUnique && !c.Juvenile);
+                if (common == null) return null;
+                type = common;
+            }
             baby = Sim.Create(game, type, x, y, site, z, parents: family, born: today);
             baby.Marine = parent.Marine;
             baby.Hostile = parent.Hostile && !parent.Companion;

@@ -113,12 +113,8 @@ internal sealed partial class Adventure
         bool item = Effect_Enhance.Targeted(f);
         string shape = item ? ArcText("Item") : ArcText("Shape." + f.Form);
         string range = item ? "―" : StepsText(Arcana.Centered(f) ? 0 : f.Range);
-        string target = item ? ArcText("EnhanceTarget") : !f.Offensive ? ArcText("Friends") :
-            f.Form is Shape.光線 or Shape.発射物 ? ArcText("Direct") :
-            Arcana.Aimed(f) ? ArcText("OneVisible") : ArcText("Enemies");
-        string trait = item || f.Form is Shape.罠 or Shape.霧 or Shape.接触 or Shape.光線 or Shape.発射物
-            ? Arcana.AimHint(f) : "";
-        string traits = ArcLines(trait,
+        string target = item ? ArcText("EnhanceTarget") : Arcana.AimHint(f);
+        string traits = ArcLines(Loc.Label(f.Effects[0].Element.Length == 0 ? SharedEffects.Of(f.Effects[0].Effect).Element : f.Effects[0].Element),
             hit is int chance ? ArcText("HitRate", chance) : "",
             f.Effects.Any(d => d.Effect == Essence.Blast) ? Loc.T("Text.Arcana.Summary.04") : "");
         return new(shape, ScopeText(range, item ? "―" : StepsText(f.Radius), f.Duration), target, traits, FormulaEffects(f, bonus));
@@ -128,7 +124,8 @@ internal sealed partial class Adventure
     {
         Shape.罠 => ArcText("OnTrap"),
         Shape.霧 => ArcText("OnMist"),
-        Shape.発射物 => ArcText("OnHit"),
+        Shape.魔法陣 or Shape.胞子 => ArcText("OnField"),
+        Shape.発射物 or Shape.視線 => ArcText("OnHit"),
         Shape.光線 => ArcText("OnRay"),
         Shape.接触 => ArcText("OnContact"),
         _ => ArcText("OnCast")
@@ -137,6 +134,11 @@ internal sealed partial class Adventure
     static string FormulaEffects(Formula f, int bonus)
     {
         var parts = new List<string>();
+        if (f.Spell)
+        {
+            f = Arcana.Impact(f, bonus, 0);
+            bonus = 0;
+        }
         if (f.Form == Shape.罠) parts.Add(ArcText("OnSet"));
         string heading = SpellTiming(f);
         if (f.Effects.Any(d => d.When != Trigger.滞在))
@@ -152,6 +154,9 @@ internal sealed partial class Adventure
                 parts.Add(ReactionText(d, bonus));
             parts.Add(ArcText("Reenter"));
         }
+        foreach (var d in f.Effects)
+            if (d.Effect != Essence.Tick && d.OnHit != null && (d.When != Trigger.滞在 || f.Duration >= SpellShapes.Delay(f)))
+                parts.Add(HitSpells.Describe(d));
         return string.Join('\n', parts);
     }
 
@@ -164,8 +169,13 @@ internal sealed partial class Adventure
             ? Loc.T("ItemPage.Power", power, Loc.Label(effect.Name))
             : Flora.Amount(d.Effect, power);
         string description = d.Effect != Essence.Heal ? Loc.Label(effect.Description) :
-            Exposure.LocalHealing(d, encounter) ? Loc.T("ItemPage.ContactHealing", power) :
+            Exposure.LocalHealing(d, encounter) ? Loc.T("ItemPage.ContactHealing", power, 2 * power) :
             Loc.T("ItemPage.Healing", 2 * power, power);
+        if (d.Effect == Essence.Tick && (d.OnHit != null || d.Seed != 0))
+        {
+            var hit = HitSpells.Delay(power, d.Seed, d.OnHit) with { Power = power };
+            description = HitSpells.Describe(d.Effect, hit);
+        }
         return ArcLines(Exposure.DeliveryText(d, result), description);
     }
 }

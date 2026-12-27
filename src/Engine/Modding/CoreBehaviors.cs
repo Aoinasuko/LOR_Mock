@@ -1,7 +1,13 @@
 namespace Resanagia;
 
 // Core XML and installed XML go through exactly the same type and timing checks.
-public sealed class Passive_Regenerate : Passive_Behavior
+public sealed class Trait_IsFairy : TraitBase
+{
+    public override string? EquipRestriction(Actor owner, Item item) =>
+        item is { Kind: Kind.Weapon or Kind.Armor, Weight: >= 1000 } ? Loc.T("Trait.Heavy") : null;
+}
+
+public sealed class Trait_Regenerate : TraitBase
 {
     public override void OnTick(Game game, Actor owner)
     {
@@ -9,7 +15,7 @@ public sealed class Passive_Regenerate : Passive_Behavior
     }
 }
 
-public sealed class Passive_FastMind : Passive_Behavior
+public sealed class Trait_FastMind : TraitBase
 {
     public override void OnTick(Game game, Actor owner)
     {
@@ -27,13 +33,13 @@ public sealed class Item_Torch : Item_Usable
     }
 }
 
-public sealed class Effect_Regrow : Effect_Behavior
+public sealed class Effect_RestoreParts : Effect_Behavior
 {
     public override void Apply(Game game, Actor target, int power, Actor? source, bool magic, int seed)
     {
-        int healed = AnatomyRules.Regrow(target, game);
-        if (healed >= 0 && Sim.Witnessed(game, source, target))
-            game.Log(Loc.T("Core.Regrow.Part", target.DisplayName(game), Loc.Label(Sim.BodyPart(target, healed))));
+        int healed = AnatomyRules.Regrow(target, game, power);
+        if (healed > 0 && Sim.Witnessed(game, source, target))
+            game.Log(Loc.T("Core.Regrow.Part", target.DisplayName(game)));
         else if (target == game.Player) game.Log(Loc.T("Core.Regrow.None"));
     }
 }

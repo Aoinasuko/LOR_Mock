@@ -50,6 +50,9 @@ internal static class Spellcraft
     public static Item Make(Game g, string skill, Kind kind, int rank) =>
         ItemDefinitions.Materialize(g, Inscribe(skill, kind, rank, g.Year, formula: Discipline.Spell(g, skill)));
 
+    internal static Item Make(Game g, Formula spell, Kind kind, int rank) =>
+        ItemDefinitions.Materialize(g, Inscribe(spell.Name, kind, rank, g.Year, formula: spell));
+
     internal static Item Inscribe(string skill, Kind kind, int rank, int year, int id = 0, Formula? formula = null)
     {
         formula ??= FixedFormulas.Template(skill);
@@ -63,42 +66,39 @@ internal static class Spellcraft
         i.Formula = formula;
         i.Power = rank;
         i.Price = EffectPrices.Base(kind, skill, formula, rank, def.Price) + (rank - 1) * 3;
-        i.Rarity = (Rarity)Math.Min(4, (rank - 1) / 2);
+        i.Rarity = Discipline.ScriptRarity(kind, formula);
         i.Year = year;
-        i.Name = $"{skill}の{(kind == Kind.Book ? "魔法書" : "巻物")}〈{rank}〉";
+        i.Name = $"{skill}の{(kind == Kind.Book ? "魔法書" : "巻物")}";
         i.Recipe = formula == null ? $"{skill}の術式を写したもの" : $"{formula.Year}年に生まれた「{skill}」の写し";
         i.Appearance = "藍色の封蝋";
         return i;
     }
 
-    public static void AddStock(Game g, Actor mage, Random rng)
+    public static void AddStock(Game g, Actor mage, Random rng, int rareChance)
     {
         if (!ItemDefinitions.Spells.Any(mage.SpellRanks.ContainsKey))
         {
-            foreach (var skill in ItemDefinitions.Spells.Concat(Guilds.Spells.Where(Attack).OrderBy(_ => rng.Next()).Take(2)))
+            foreach (var skill in ItemDefinitions.Spells.Where(s => !FixedFormulas.Has(s)).Concat(SkillDefinitions.TraditionalSpells.Where(Attack).OrderBy(_ => rng.Next()).Take(2)))
             {
                 if (!FixedFormulas.Stock(skill, Kind.Book)) continue;
                 if (!mage.Skills.Contains(skill)) mage.Skills.Add(skill);
                 mage.SpellRanks[skill] = rng.Next(1, 6);
             }
         }
-        // Keep the merchant's established school and the former editions.
-        // At each delivery the merchant also studies new local inventions.
+        // Stock local editions without teaching a merchant every book on the shelf.
+        var inventory = new Dictionary<string, int>(mage.SpellRanks);
         var school = new Random(unchecked(g.Seed + 7103 * mage.Id));
         var local = Discipline.Spells(g).OrderByDescending(Effect_Enhance.Targeted).ThenByDescending(f => f.SiteId == mage.SiteId)
-            .ThenBy(f => f.SiteId == mage.SiteId ? -f.Year : school.Next()).Take(8).ToList();
-        foreach (var f in local)
+            .ThenBy(f => f.SiteId == mage.SiteId ? -f.Year : school.Next()).Take(8);
+        foreach (var f in local) inventory.TryAdd(f.Name, school.Next(1, 6));
+        foreach (var (spell, rank) in inventory)
         {
-            if (!mage.Skills.Contains(f.Name)) mage.Skills.Add(f.Name);
-            mage.SpellRanks.TryAdd(f.Name, school.Next(1, 6));
-            Arcana.Study(mage, f);
+            if (!Attack(spell) && Discipline.Spell(g, spell) == null) continue;
+            if (FixedFormulas.Stock(spell, Kind.Book)) mage.Bag.Add(Make(g, spell, Kind.Book, rank));
+            if (FixedFormulas.Stock(spell, Kind.Scroll) && Discipline.CanInscribe(g, spell, Kind.Scroll)) mage.Bag.Add(Make(g, spell, Kind.Scroll, rank));
         }
-        foreach (string spell in mage.SpellRanks.Keys.Where(s => Attack(s) || Discipline.Spell(g, s) != null))
-        {
-            if (FixedFormulas.Stock(spell, Kind.Book)) mage.Bag.Add(Make(g, spell, Kind.Book, mage.SpellRanks[spell]));
-            if (FixedFormulas.Stock(spell, Kind.Scroll) && Discipline.CanInscribe(g, spell, Kind.Scroll)) mage.Bag.Add(Make(g, spell, Kind.Scroll, mage.SpellRanks[spell]));
-        }
-        if (rng.Next(5) == 0 && Guilds.Catalogue(g).Except(mage.SpellRanks.Keys).OrderBy(_ => rng.Next()).FirstOrDefault() is { } rare)
+        if (rng.Next(100) < rareChance && Discipline.Spells(g).OrderByDescending(f => f.Year).Select(f => f.Name)
+            .Concat(SkillDefinitions.TraditionalSpells).Except(inventory.Keys).OrderBy(_ => rng.Next()).FirstOrDefault() is { } rare)
             mage.Bag.Add(Make(g, rare, Kind.Book, rng.Next(2, 6)));
     }
 
@@ -114,6 +114,7 @@ internal static class Spellcraft
         if (scroll == null && !Mana.CanPay(g, p, Talents.Cost(p, skill))) return Fail(Loc.T("Log.Spellcraft.Cast.02"));
         if (target == null || target == p || !target.Alive || target.Distance(p) > 8 || !Sim.CanSee(g, target))
             return Fail(Loc.T("Log.Spellcraft.Cast.03"));
+        if (ElementData.Attacks[skill].Gaze && !Sim.GazeHits(g, p, target)) return Fail(Loc.T("Aim.NoEyes"));
         int power = scroll == null ? p.SpellRanks.GetValueOrDefault(skill, 1) : scroll.Power;
         int loss = scroll == null ? Mana.Reserve(g, p, skill, Talents.Cost(p, skill)) : 0;
         CombatVisuals.Spell(g, p, target, skill);

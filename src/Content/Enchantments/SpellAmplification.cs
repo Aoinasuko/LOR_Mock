@@ -38,7 +38,8 @@ internal static class SpellAmplification
         {
             Effects = formula.Effects.Select(d => d with
             {
-                Power = Scale(d.Power + bonus, percent) - bonus
+                Power = Scale(d.Power + bonus, percent) - bonus,
+                OnHit = d.OnHit is { } hit ? hit with { Power = Math.Min(35, Scale(hit.Power, percent)) } : null
             }).ToArray()
         };
     }

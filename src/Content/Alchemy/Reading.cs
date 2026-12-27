@@ -125,6 +125,7 @@ internal static class Reading
             if (!target.Alive) target = p;
             if (formula is { } f)
             {
+                if (f.Form == Shape.視線 && !Sim.GazeHits(g, p, target)) continue;
                 if (Arcana.Ground(f))
                 {
                     // Scatter traps and mists instead of replacing one at the reader's feet.
@@ -163,6 +164,7 @@ internal static class Reading
         var p = g.Player;
         if (spell == "火矢" || Spellcraft.Attack(spell))
         {
+            if (spell != "火矢" && ElementData.Attacks[spell].Gaze && !Sim.GazeHits(g, p, target)) return;
             if (target != p) Sim.Provoke(g, target);
             Sim.ElementHit(g, p, target, 1, spell == "火矢" ? 9 + power : 7 + power * 2,
                 spell == "火矢" ? "火炎" : spell, "魔法書の暴走", true);

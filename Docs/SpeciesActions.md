@@ -1,17 +1,17 @@
 # 野生生物の行動
 
-`XML/Races.xml` の種族に `ecology` を指定すると、`XML/Ecology.xml` の同じ ID の `Rule` を使う。ゴブリンの斥候・弓兵など、職業の異なる同種族も集団を組める。
+[RaceDef](../XML/RaceDef/Races.xml) の `Ecology` に [EcologyDef](../XML/EcologyDef/Ecology.xml) の ID を指定すると、その種族の行動を決められる。[CreatureDef](../XML/CreatureDef) にも `Ecology` がある場合は生物側を優先する。ゴブリンの斥候・弓兵など、職業の異なる同種族も集団を組める。
 
-| 属性 | 単位 | 指定しない場合 | 用途 |
+| 子要素 | 単位 | 指定しない場合 | 用途 |
 | --- | --- | --- | --- |
-| `hunt` | 真偽値 | false | 空腹時に近くの野生動物を狙う |
-| `raidChance` | 1日ごとの確率（%） | 0 | 同じ拠点の同種族ごとに集団襲撃を抽選する |
-| `raidRadius` | マス | 1500 | 襲撃先を探す範囲 |
-| `raidMin` | 体 | 2 | 出発に必要な最低数 |
-| `raidMax` | 体 | 5 または最低数の大きい方 | 1隊の上限。最大32体 |
-| `patrolChance` | 1時間ごとの確率（%） | 0 | 巣の周辺を巡回する |
-| `nestRadius` | マス | 6 | 巡回中に巣から離れられる距離 |
-| `nestEggs` | 真偽値 | false | 産卵に備えて巣に戻る。産卵間隔 `eggInterval` も必要 |
+| `Hunt` | 真偽値 | false | 空腹時に近くの野生動物を狙う |
+| `RaidChance` | 1日ごとの確率（%） | 0 | 同じ拠点の同種族ごとに集団襲撃を抽選する |
+| `RaidRadius` | マス | 1500 | 襲撃先を探す範囲 |
+| `RaidMin` | 体 | 2 | 出発に必要な最低数 |
+| `RaidMax` | 体 | 5 または最低数の大きい方 | 1隊の上限。最大32体 |
+| `PatrolChance` | 1時間ごとの確率（%） | 0 | 巣の周辺を巡回する |
+| `NestRadius` | マス | 6 | 巡回中に巣から離れられる距離 |
+| `NestEggs` | 真偽値 | false | 産卵に備えて巣に戻る。産卵間隔 `EggInterval` も必要 |
 
 ## 狩りと集団襲撃
 

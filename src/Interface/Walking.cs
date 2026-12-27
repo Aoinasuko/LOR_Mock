@@ -82,6 +82,7 @@ internal sealed partial class Adventure
     {
         int z = P.Z;
         if (g.At(x, y, z).Trap is { Found: true } trap) return trap.Name;
+        if (Sim.Ablaze(g, x, y, z)) return Loc.T("Fire.Pillar");
         if (g.Clouds.Count > 0 && Sim.CloudAt(g, x, y, z) is { } cloud) return cloud;
         if (g.Fields.Count > 0)
             foreach (var field in Discipline.Covering(g, x, y, z))

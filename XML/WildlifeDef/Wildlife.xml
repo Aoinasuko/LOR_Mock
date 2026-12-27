@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WildlifeDef>
+    <ID>Grass</ID>
+    <Color>D2B582</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Forest</ID>
+    <Color>ADDE8B</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Jungle</ID>
+    <Color>E9A653</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Mountain</ID>
+    <Color>B7AA98</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Snow</ID>
+    <Color>E5F2FC</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Alpine</ID>
+    <Color>B3CDDF</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Desert</ID>
+    <Color>E9C080</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Lava</ID>
+    <Color>FF9675</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Volcano</ID>
+    <Color>C9938E</Color>
+  </WildlifeDef>
+
+  <WildlifeDef>
+    <ID>Ocean</ID>
+    <Color>7BE6EB</Color>
+  </WildlifeDef>
+</Defs>

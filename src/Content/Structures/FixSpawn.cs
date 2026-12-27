@@ -40,7 +40,7 @@ internal sealed partial class FixBuild
         spawns.Add(new(x, y, z, creature, resident, species, row));
     }
 
-    // FixBuild.xml is read before Creatures.xml and UniqueNPC.xml.
+    // Resolve references after the entire CreatureDef catalog has been built.
     internal void ValidateSpawns()
     {
         HashSet<string> named = [];
@@ -49,10 +49,16 @@ internal sealed partial class FixBuild
             if (Floors[s.Z][s.Y + RadiusY][s.X + RadiusX] is not ('.' or '=' or 'g' or ',' or 'R') ||
                 IsReserved(s.X, s.Y, s.Z) || Lots.Any(l => l.Z == s.Z && !l.Open && Rim(l.Plot, s.X, s.Y)))
                 throw s.Source.Error($"「{Id}」の ({s.X},{s.Y},{s.Z}) に生物を置けません。地形と設備を確認してください。");
-            if (s.Creature != null && CreatureDefinitions.Find(s.Creature)?.Role is not (Role.Monster or Role.Animal))
-                throw s.Source.Error($"creature に Creatures.xml の Animal または Monster の name を指定してください。「{s.Creature}」", "creature");
-            if (s.Species != null && !CreatureDefinitions.TownRaces.Any(r => r.Type.Name == s.Species))
-                throw s.Source.Error($"species に Creatures.xml の People の name を指定してください。「{s.Species}」", "species");
+            if (s.Creature != null)
+            {
+                var type = CreatureDefinitions.Reference(s.Creature);
+                if (type?.Role is not (Role.Monster or Role.Animal))
+                    throw s.Source.Error($"Creature には Animal または Monster の ID を指定してください。「{s.Creature}」", "creature");
+                if (type.IsUnique && !named.Add(type.Id))
+                    throw s.Source.Error($"固有個体「{type.Id}」は図面内で1回だけ指定できます。", "creature");
+            }
+            if (s.Species != null && CreatureDefinitions.Reference(s.Species)?.Role != Role.Player)
+                throw s.Source.Error($"Species には Player の ID を指定してください。「{s.Species}」", "species");
             if (s.Resident is not (null or "random") && (UniqueNPC.Find(s.Resident) == null || !named.Add(s.Resident)))
                 throw s.Source.Error($"固有住民「{s.Resident}」が未定義か同じ図面で重複しています。", "resident");
         }
@@ -72,12 +78,14 @@ internal sealed partial class FixBuild
                 g.Occupant(x, y, s.Z) != null || g.Player.Distance(x, y, s.Z) == 0) continue;
             if (s.Creature != null)
             {
-                Sim.Create(g, CreatureDefinitions.Find(s.Creature)!, x, y, site.Id, s.Z);
+                var type = CreatureDefinitions.Reference(s.Creature)!;
+                if (!type.IsUnique || !g.SpawnedUniqueNpcs.Contains(type.Id))
+                    Sim.Create(g, type, x, y, site.Id, s.Z);
                 continue;
             }
             var profile = s.Resident == "random" ? null : UniqueNPC.Find(s.Resident!);
             if (profile != null && !g.SpawnedUniqueNpcs.Add(profile.Id)) continue;
-            var species = s.Species == null ? null : CreatureDefinitions.Find(s.Species);
+            var species = s.Species == null ? null : CreatureDefinitions.Reference(s.Species);
             Society.Person(g, site, x, y, Role.Resident, tile.Facility, s.Z, profile, species);
         }
     }

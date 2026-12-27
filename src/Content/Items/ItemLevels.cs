@@ -115,9 +115,16 @@ internal static class ItemLevels
 
         Item? Make(Kind kind)
         {
+            if (kind == Kind.Weapon && species.WeaponId is { } weapon)
+            {
+                var def = ItemDefinitions.All[weapon];
+                var specific = def.Create(g, def.Materials[random.Next(def.Materials.Length)]);
+                Apply(specific, a.Level);
+                return specific;
+            }
             var options = g.Catalog.Where(i => i.Kind == kind &&
                 (species is { Archer: true } && kind == Kind.Weapon ? Gear.Bow(i) : Gear.Starter(i.BaseId)) &&
-                i.Rarity != Rarity.Unique).ToArray();
+                i.Rarity != Rarity.Unique && Traits.EquipRestriction(a, i) == null).ToArray();
             if (options.Length == 0) return null;
             int rank = Math.Min((int)Rarity.Legendary, a.Level / 35);
             int closest = options.Min(i => Math.Abs((int)i.Rarity - rank));
@@ -127,7 +134,7 @@ internal static class ItemLevels
             if (site is { Primitive: true, IsTown: true } && a.CaravanId == 0 &&
                 a.Role is Role.Resident or Role.Merchant or Role.Recruit or Role.Guard)
                 item = Society.HuntingGear(g, site, a, kind, pattern.Rarity);
-            if (item == null)
+            if (item == null || Traits.EquipRestriction(a, item) != null)
             {
                 item = pattern.MakeCopy(g, true);
                 Gear.Enchant(g, item);
@@ -137,7 +144,9 @@ internal static class ItemLevels
         }
 
         bool equip = armed && g.Catalog.Count != 0;
-        bool newWeapon = equip && a.Weapon == null, newArmor = equip && a.Armor == null;
+        bool Roll(int rate) => rate == 100 || rate > 0 && random.Next(100) < rate;
+        bool newWeapon = armed && (equip || species.WeaponId != null) && a.Weapon == null && Roll(species.WeaponRate);
+        bool newArmor = equip && a.Armor == null && Roll(species.EquipRate);
         if (newWeapon) a.Weapon = Make(Kind.Weapon);
         if (newWeapon && a.Weapon != null && Gear.Bow(a.Weapon))
         {

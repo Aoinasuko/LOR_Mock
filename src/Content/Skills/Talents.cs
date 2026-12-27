@@ -33,7 +33,7 @@ internal static class Talents
 
     public static int SpellChance(Actor a, string spell) => SpellChance(a, SkillDefinitions.Spell(a, spell));
     public static int SpellChance(Actor a, SkillDefinition skill) =>
-        Math.Clamp(88 + 2 * Stats.Delta(a, Stat.知力) + skill.Level(a) - 1 - (a.Confusion > 0 ? 25 : 0), 35, 100);
+        Math.Clamp(88 + 2 * Stats.Delta(a, Stat.知力) + skill.Level(a) - 1 - (a.Confusion > 0 ? 25 : 0), 35, 100) * Sim.PainPercent(a) / 100;
 
     // Validate the target and compute power before this point. A genuine attempt
     // consumes its action and resource even when the attack misses.
@@ -48,7 +48,7 @@ internal static class Talents
 
     public static int Cost(Actor a, string name) => Faiths.Cost(a, name switch
     {
-        "鑑定" => Math.Clamp(3 - (SpellLevel(a, name) - 1 + Stats.Delta(a, Stat.知力)) / 5, 1, 3),
+        "鑑定" => FixedFormulas.Template(name)?.Cost ?? 4,
         "灯明" => 2,
         Recall.Spell => 6,
         _ => a.Schools?.GetValueOrDefault(name)?.Cost ?? 4

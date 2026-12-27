@@ -42,7 +42,6 @@
   <Text key="ItemPage.Burst">追加効果：{0}（命中時 {1}%）</Text>
   <Text key="ItemPage.Pillar">火柱</Text>
   <Text key="ItemPage.Coating">追加効果：{0}</Text>
-  <Text key="ItemPage.Warmth">保温 {0}</Text>
   <Text key="ItemPage.Maker">{0}が{1}で作った。</Text>
   <Text key="ItemPage.Missing">不明</Text>
   <Text key="ItemPage.Date">開発時期: {0}（{1}）</Text>
@@ -72,9 +71,11 @@
   <Text key="ItemPage.RopeBurns">ロープが消え、つかまっていた生物は落下する。</Text>
   <Text key="ItemPage.Potion">【薬の性質】</Text>
   <Text key="ItemPage.Thrown">投擲時は自分・仲間も対象。</Text>
+  <Text key="Identify.Failed">正体はわからなかった。</Text>
   <Text key="ItemPage.Healing">全体HP +{0}
-全身の傷を各部位 +{1} ずつ癒す。</Text>
-  <Text key="ItemPage.ContactHealing">触れた部位の傷を{0}回復する。</Text>
+ランダムな一部位の傷を{1}癒す。</Text>
+  <Text key="ItemPage.ContactHealing">全体HP +{1}
+触れた部位の傷を{0}癒す。</Text>
   <Text key="ItemPage.Cleanse">体内の毒を最大{0}減らす。残った毒は消えない。</Text>
   <Text key="ItemPage.AntidoteHeal">治癒  強度{0}&#10;全体HPを{1}回復し、傷を癒す。</Text>
   <Text key="ItemPage.Mana">自分のMPを{0}回復する。</Text>

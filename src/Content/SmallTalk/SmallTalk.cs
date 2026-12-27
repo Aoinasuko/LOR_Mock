@@ -33,7 +33,7 @@ internal static class SmallTalk
     // Match the three strongest traits in the character sheet, ignoring axes with no dialogue.
     public static string Line(Game g, Actor npc)
     {
-        var traits = Personality.Axes.Select(a => (a.Id, Value: npc.Traits.GetValueOrDefault(a.Id)))
+        var traits = Personality.Axes.Select(a => (a.Id, Value: npc.PersonalityValues.GetValueOrDefault(a.Id)))
             .Select(t => (Key: (t.Id, Math.Sign(t.Value)), Weight: Math.Abs(t.Value)))
             .Where(t => lines.ContainsKey(t.Key))
             .OrderByDescending(t => t.Weight).Take(3).ToArray();

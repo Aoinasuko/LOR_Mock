@@ -115,7 +115,7 @@ internal static class Arrows
     public static string CoatingName(string effect) => effect switch
     {
         "麻痺毒の矢" => Loc.T("Coat.Nerve"),
-        "氷結" => Loc.T("ItemPage.Cold"),
+        "冷気" => Loc.T("ItemPage.Cold"),
         _ when ElementData.Names.Contains(effect) => Loc.Xml("Elements", effect, "name", effect),
         _ => Loc.Label(SharedEffects.SkillName(effect))
     };

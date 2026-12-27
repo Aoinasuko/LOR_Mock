@@ -160,6 +160,7 @@ internal static class SkillDefinitions
 {
     static readonly Dictionary<string, SkillDefinition> ByKey = [];
     static readonly Dictionary<string, SkillDefinition> Weapons = [], Spells = [];
+    internal static IReadOnlyList<string> TraditionalSpells { get; private set; } = [];
     static readonly SkillDefinition[] Actions = new SkillDefinition[Enum.GetValues<Talent>().Length];
     public static int DefaultPoints { get; private set; }
     public static IEnumerable<SkillDefinition> All => ByKey.Values;
@@ -190,9 +191,9 @@ internal static class SkillDefinitions
         Spells.Clear();
         Array.Clear(Actions);
 
-        var spells = ItemDefinitions.Spells.Concat(Guilds.Spells).Concat(ElementData.Attacks.Keys).Concat(EnemySkills.Names)
-            .Concat(SharedEffects.Pool.Select(e => "効能・" + SharedEffects.Key(e)))
-            .Concat(["地響き", "治癒の歌", "吸血"]).ToHashSet();
+        var spells = ItemDefinitions.Spells.Concat(ElementData.Attacks.Keys).Concat(EnemySkills.Names)
+            .Concat(SharedEffects.All.Select(e => "効能・" + SharedEffects.Key(e)))
+            .Concat(["地響き", "治癒の歌"]).ToHashSet();
         foreach (var e in root.Elements().Where(e => e.Name != "Race" && e.Name != "Technique"))
         {
             e.Only("id", "name", "points", "start", "rate", "step", "stat", "reward", "class");
@@ -229,6 +230,11 @@ internal static class SkillDefinitions
         }
         foreach (var talent in Enum.GetValues<Talent>())
             if (Action(talent) == null) throw root.Error($"行動「{talent}」の定義が必要です。");
+
+        // Only explicitly taught skills belong to the traditional bookbinding
+        // recipes. Recall and fixed formulas have their own item definitions.
+        TraditionalSpells = Spells.Keys.Where(s => s != Recall.Spell && !FixedFormulas.Has(s) &&
+            (ItemDefinitions.Spells.Contains(s) || Spellcraft.Attack(s))).ToArray();
 
         // Adding a weapon or an elemental attack in another XML file should
         // be enough for it to have a usable, independent skill.

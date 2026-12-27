@@ -7,7 +7,7 @@
 | 雷の瘴気 | `ShockMiasma` | 電撃 |
 | 毒の瘴気 | `PoisonMiasma` | 毒 |
 | 炎の瘴気 | `FireMiasma` | 火炎 |
-| 氷の瘴気 | `FrostMiasma` | 氷結 |
+| 氷の瘴気 | `FrostMiasma` | 冷気 |
 
 毒の瘴気も身体にかかる呪いなので、通常の解毒薬や装備の解呪では消えない。従来の「瘴気の幕」(`Miasma`) はその場に残る毒霧で、感染は起きない。
 
@@ -22,7 +22,7 @@
 
 ## 定義
 
-[ExtraEffects.xml](../XML/ExtraEffects.xml) の4種は `class="Resanagia.Effect_Miasma"` を使う。属性は `element`、[抽選先](EffectFilters.md)は魔法・魔法杖・巻物・技能。候補に入る確率は各30％。[価格表](EffectPriceTable.md)の基礎価格を使う。固定の技は [EnemySkills.xml](../XML/EnemySkills.xml) に定義する。
+[EffectDef/03_ExtraEffects.xml](../XML/EffectDef/03_ExtraEffects.xml) の4種は `<Class>Resanagia.Effect_Miasma</Class>` を使う。属性は `Element`、[抽選先](EffectFilters.md)は魔法・魔法杖・巻物・技能。候補に入る確率は各30％。[価格表](EffectPriceTable.md)の基礎価格を使う。固定の技は [AbilityDef/EnemySkills.xml](../XML/AbilityDef/EnemySkills.xml) に定義する。
 
 | 固定技 | 射程 | 消費MP | 基礎強度 | 効能 |
 |---|---:|---:|---:|---|

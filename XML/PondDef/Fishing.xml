@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PondDef>
+    <ID>pond</ID>
+    <Biomes>
+      <li>Grass</li>
+      <li>Forest</li>
+      <li>Jungle</li>
+    </Biomes>
+    <Chance>40</Chance>
+    <Radius>6</Radius>
+  </PondDef>
+</Defs>

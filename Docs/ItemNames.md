@@ -32,7 +32,7 @@
 | ユニーク装備 | ★ミスリルソード『ブシフレイム』 |
 | 装備以外の唯一品 | ★鞄『今日はきっと略奪者』 |
 
-ユニーク装備は[材質](../XML/Materials.xml)の `kana` と[武器](../XML/Weapons.xml)または[防具](../XML/Armor.xml)の `kana` を順につなぐ。★は品名の一部で、地図上の記号は変わらない。鍛冶の作者や地域の製法は鑑定後の説明に残る。[製作の歴史](Relics.md)や[博物館](Museum.md)でも同じ銘を使う。
+ユニーク装備は[材質](../XML/MaterialDef/Materials.xml)の `Kana` と[武器](../XML/WeaponDef/Weapons.xml)または[防具](../XML/ArmorDef/Armor.xml)の `Kana` を順につなぐ。★は品名の一部で、地図上の記号は変わらない。鍛冶の作者や地域の製法は鑑定後の説明に残る。[製作の歴史](Relics.md)や[博物館](Museum.md)でも同じ銘を使う。
 
 ![所持品に並ぶ銘と、唯一品の来歴](Images/Relic.png)
 
@@ -51,28 +51,51 @@
 
 ## MOD で表示を調整する
 
-[Effects.xml](../XML/Effects.xml)、[BodyEffects.xml](../XML/BodyEffects.xml)、[ExtraEffects.xml](../XML/ExtraEffects.xml) の `Effect` と [Enchantments.xml](../XML/Enchantments.xml) の各付与行で `itemName` を指定する。「の」を含めず短い名詞を書く。省略すると効能の通常名や装備の対象から表示を決める。装備の付与を翻訳するときは一意の `id` を設定する。
+[EffectDef](../XML/EffectDef) と [EnchantmentDef](../XML/EnchantmentDef) の各行に `ItemName` を指定する。「の」を含めず短い名詞を書く。省略すると効能の通常名や装備の対象から表示を決める。翻訳には付与効果の `ID` を使う。
 
-例えば MOD の `XML/Effects.xml` に次の差分を置くと、治癒を品名に使うときだけ「快癒」と表示する。
+例えば MOD の `XML/Patches/Heal.xml` に次の差分を置くと、治癒を品名に使うときだけ「快癒」と表示する。
 
 ```xml
-<Effects>
-  <Effect id="Heal" op="merge" itemName="快癒" />
-</Effects>
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>EffectDef</Type>
+    <ID>Heal</ID>
+    <Set>
+      <ItemName>快癒</ItemName>
+    </Set>
+  </DefPatch>
+</DefPatches>
 ```
 
-翻訳は `Language/English/XML/Effects.xml` の `Def` に同じ ID で `itemName` を書く。語順や接続は [品名の翻訳キー](../XML/Language/Japanese/Keys/ItemNames.xml) で変えられる。DLL で画面やログに品名を出すときは `Item.Label` を用いる。`Item.Name` は元の銘として保存する。
+翻訳は `Language/English/XML/EffectDef.xml` の `Def` に同じ ID で `itemName` を書く。語順や接続は [品名の翻訳キー](../XML/Language/Japanese/Keys/ItemNames.xml) で変えられる。DLL で画面やログに品名を出すときは `Item.Label` を用いる。`Item.Name` は元の銘として保存する。
 
 ## MOD で銘の語彙を追加する
 
-`Mods/<フォルダ>/Language/Japanese/Strings/ItemNames.xml` に差分を書く。次の例は新しい前半、接続規則、後半をそれぞれ一つ追加する。
+`Mods/<フォルダ>/Language/Japanese/Strings/ItemNames.xml` に差分を書く。翻訳と語彙は各言語ファイルの形式に合わせる。次の例は新しい前半、接続規則、後半をそれぞれ一つ追加する。
 
 ```xml
 <ItemNames>
-  <Form id="Harbor.place" groups="people" joins="で待つ|で踊る" pattern="{0}{1}{2}" />
-  <First id="Harbor.pier" group="Harbor.place" text="桟橋" />
-  <Second id="Harbor.sailor" group="people" text="船乗り" />
+  <Forms>
+    <li id="Harbor.place" pattern="{0}{1}{2}">
+      <Groups>
+        <li>people</li>
+      </Groups>
+      <Joins>
+        <li>で待つ</li>
+        <li>で踊る</li>
+      </Joins>
+    </li>
+  </Forms>
+  <First>
+    <li id="Harbor.pier" group="Harbor.place">桟橋</li>
+  </First>
+  <Second>
+    <li id="Harbor.sailor" group="people">船乗り</li>
+  </Second>
 </ItemNames>
 ```
 
-`groups` は後半に使えるグループの空白区切り、`joins` は縦棒区切りで空の候補も使える。`pattern` の 0・1・2 は前半・接続・後半に対応する。翻訳側では既存の語と同じ ID に別の `text` を指定できる。[英語](../XML/Language/English/Strings/ItemNames.xml)では、例えば `of` の語順を `{2}{1}{0}` とする。★と括弧は [Items.Unique](../XML/Language/Japanese/Keys/Content.xml) で調整する。
+`First` の `group` で `Forms` の接続規則をID指定する。`Groups` は使用できる後半語のグループID、`Joins` は接続の候補を一つずつ `li` に書く。`<li />` は何も挟まず、`<li> </li>` は半角空白を一つ挟む。`pattern` の 0・1・2 は前半・接続・後半に対応する。
+
+訳語には元と同じ `id` を付け、`li` の本文に訳を書く。[英語](../XML/Language/English/Strings/ItemNames.xml)では、例えば `of` の語順を `{2}{1}{0}` とする。★と括弧は [Items.Unique](../XML/Language/Japanese/Keys/Content.xml) で調整する。

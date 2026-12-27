@@ -6,6 +6,9 @@ namespace Resanagia;
 
 internal static partial class ModHooks
 {
+    // Bind runs on the validated projection. DLLs receive the resolved public Def.
+    internal sealed record Source(XElement Definition);
+
     // All mods share the host API, even in a single-file build. Each pack gets
     // its own private assembly dependencies. This is not a security sandbox.
     sealed class PackContext(string id, string folder) : AssemblyLoadContext(id, isCollectible: true)
@@ -52,15 +55,17 @@ internal static partial class ModHooks
         Register(typeof(Item_Expedition));
         Register(typeof(Item_TreeFurniture));
         Register(typeof(Item_TreeCoal));
-        Register(typeof(Effect_Regrow));
+        Register(typeof(Effect_RestoreParts));
         Register(typeof(Effect_Enhance));
         Register(typeof(Effect_Charm));
         Register(typeof(Effect_Hallucination));
         Register(typeof(Effect_Miasma));
         Register(typeof(EnemySkill_CatsEye));
         Register(typeof(EnemySkill_ShatterHex));
-        Register(typeof(Passive_Regenerate));
-        Register(typeof(Passive_FastMind));
+        Register(typeof(EnemySkill_StealGold));
+        Register(typeof(Trait_Regenerate));
+        Register(typeof(Trait_IsFairy));
+        Register(typeof(Trait_FastMind));
         foreach (var pack in ContentPacks.Ordered)
         {
             if (pack.IsCore || !pack.AllowCode) continue;
@@ -99,13 +104,29 @@ internal static partial class ModHooks
     {
         if (e.Attribute("class") == null) return null;
         string name = e.Required("class");
+        if (typeof(T) == typeof(TraitBase) && !name.Contains('.') && types.ContainsKey($"Resanagia.{name}"))
+            name = $"Resanagia.{name}";
         if (!types.TryGetValue(name, out var type) || !typeof(T).IsAssignableFrom(type))
             throw e.Error($"クラス {name} は {typeof(T).Name} として使用できません。DLLと許可設定を確認してください。");
         try
         {
             var instance = (T)Activator.CreateInstance(type)!;
-            instance.Id = e.Required("id");
-            instance.Configure(XmlDefinitions.WithSettings(e));
+            var source = e.Annotation<Source>();
+            // Built-in handlers query the simulation tables by their domain key.
+            // A DLL receives the canonical ID and the resolved XML it belongs to.
+            if (type.Assembly == typeof(DefinitionBehavior).Assembly)
+            {
+                instance.Id = e.Attribute("id")?.Value ?? source?.Definition.Element("ID")?.Value.Trim()
+                    ?? throw e.Error("処理の識別子が必要です。");
+                instance.Configure(XmlDefinitions.WithSettings(e));
+            }
+            else if (source != null)
+            {
+                instance.Id = DefinitionCatalog.Value(source.Definition, "ID");
+                instance.Configure(new XElement(source.Definition));
+            }
+            else
+                throw e.Error($"{name} の定義を取得できません。");
             return instance;
         }
         catch (Exception ex) { throw e.Error($"{name} / {ex.GetBaseException().Message}"); }
@@ -120,10 +141,10 @@ internal static partial class ModHooks
         }
     }
 
-    internal static void Failed(Game g, object handler, Exception ex)
+    internal static void Failed(Game? g, object handler, Exception ex)
     {
         if (!disabled.Add(handler)) return;
-        g.Log(Loc.T("Mod.Handler.Disabled", handler.GetType().FullName, ex.GetBaseException().Message));
+        g?.Log(Loc.T("Mod.Handler.Disabled", handler.GetType().FullName, ex.GetBaseException().Message));
     }
 
     static void Notify(Game game, Action<GameMod, Game> call)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldTerrainDef>
+    <ID>world</ID>
+    <Islands>12</Islands>
+    <MinRadius>1250</MinRadius>
+    <MaxRadius>5000</MaxRadius>
+    <RiverPairs>3</RiverPairs>
+    <Spacing>8100</Spacing>
+    <CentralWidth>9</CentralWidth>
+    <OuterWidth>19</OuterWidth>
+    <Depth>5</Depth>
+    <FallPeriod>131</FallPeriod>
+    <SeaSlope>9</SeaSlope>
+    <PatchSize>900</PatchSize>
+    <StratumSpan>4</StratumSpan>
+  </WorldTerrainDef>
+</Defs>

@@ -117,6 +117,7 @@ internal sealed partial class Adventure
             Stability.Summary(g, lookX, lookY, P.Z) +
             Mining.Summary(g, lookX, lookY, P.Z) +
             PlantSummary(lookX, lookY) +
+            (Sim.Ablaze(g, lookX, lookY, P.Z) ? Loc.T("Fire.Pillar") + "\n" : "") +
             (Sim.CloudAt(g, lookX, lookY, P.Z) is { } cloud ? cloud + "\n" : "") +
             (a == null ? "" : InspectCreature(a)) +
             (t.ShelfId != 0 ? Loc.T("UI.Travel.InspectText.19") : i == null ? "" :
@@ -143,17 +144,17 @@ internal sealed partial class Adventure
             List<Row> detail = [new(Loc.T("UI.Travel.LookKey.02") + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
             if (g.At(lookX, lookY, P.Z).FaithAltar is { } id)
                 detail.Insert(0, new($"{Altars.Glyph}  {Altars.Name(g, id)}",
-                    FaithDetails(Faiths.ById[id], P.FaithId == id ? P.Devotion : 0), null, Gold));
+                    FaithDetails(Faiths.ById[id], P.FaithId == id ? P.Devotion : 0), null, Altars.Color));
             if (g.At(lookX, lookY, P.Z).Trap is { Found: true } trap)
                 detail.Insert(0, new("^  " + trap.Name, TrapInfo(trap), null, Coral));
             if (g.At(lookX, lookY, P.Z).BuiltLevel) detail.Insert(0, StoreyRow(lookX, lookY));
             if (g.At(lookX, lookY, P.Z).BridgeMaterial != null) detail.Insert(0, BridgeRow(lookX, lookY));
             if (Heritage.At(g, lookX, lookY, P.Z) is { } decor)
                 detail.Insert(0, new(decor.Name, Heritage.Describe(g, decor), null, decor.Color));
-            if (Construction.At(g, lookX, lookY, P.Z) is { } furnishing) detail.Insert(0, BuildingRow(furnishing));
+            if (Construction.At(g, lookX, lookY, P.Z) is { Plan.Kind: not BuildingKind.Altar } furnishing) detail.Insert(0, BuildingRow(furnishing));
             if (Errands.Board(g, g.At(lookX, lookY, P.Z)) is { } town) detail.Insert(0, BoardGuide(town));
             if (Farming.At(g, lookX, lookY, P.Z) is { } stand)
-                detail.Insert(0, PlantRow(stand, () => page = Page.Inspect));
+                detail.Insert(0, Illusion(stand)?.InspectRow() ?? PlantRow(stand, () => page = Page.Inspect));
             if (g.Camps.Find(c => !c.Destroyed && c.X == lookX && c.Y == lookY && P.Z == 0) is { } camp)
                 detail.Insert(0, new(camp.Name + Loc.T("UI.Travel.LookKey.03"), camp.Origin + Loc.T("UI.Travel.LookKey.04"), null, Coral));
             foreach (var corpse in g.Corpses.Where(b => b.X == lookX && b.Y == lookY && b.Z == P.Z))

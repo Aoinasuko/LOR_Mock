@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Strife" name="God of Strife" description="Melee and ranged hits have a 5% chance to deal double physical damage.">
+    <Names>
+      <li>Agrios</li>
+      <li>Vargan</li>
+      <li>Rogna</li>
+      <li>Darkes</li>
+      <li>Lugrea</li>
+    </Names>
+  </Def>
+  <Def id="Magic" name="God of Magic" description="Spells cost half the normal MP, rounded up.">
+    <Names>
+      <li>Selenoa</li>
+      <li>Lumines</li>
+      <li>Istaria</li>
+      <li>Lucica</li>
+      <li>Eudis</li>
+    </Names>
+  </Def>
+  <Def id="Skill" name="God of Skill" description="Shopkeepers and travelling merchants sometimes give an extra 20% discount.">
+    <Names>
+      <li>Orbel</li>
+      <li>Sidia</li>
+      <li>Mervan</li>
+      <li>Zenoris</li>
+      <li>Akral</li>
+    </Names>
+  </Def>
+  <Def id="Harvest" name="God of Harvest" description="Better fishing and foraging, plus one extra crop at harvest.">
+    <Names>
+      <li>Minora</li>
+      <li>Tilie</li>
+      <li>Lashna</li>
+      <li>Elmeri</li>
+      <li>Senafi</li>
+    </Names>
+  </Def>
+</Language>

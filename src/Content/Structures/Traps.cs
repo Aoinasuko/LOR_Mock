@@ -84,7 +84,7 @@ internal static class Traps
     {
         var p = g.Player;
         if (!p.Alive || Sim.Immobilized(p)) return false;
-        int skill = Skill(p) + bonus, found = 0;
+        int skill = Skill(p) + bonus + Auras.Perception(p), found = 0;
         bool Spot(int x, int y, int power, int penalty = 0) =>
             Attempt(g, 64 + skill - penalty - 2 * power - 6 * p.Distance(x, y));
         string Where(int x, int y) => p.Distance(x, y) == 0 ? Loc.T("Text.Traps.Where.01") : Game.BearingFrom(p.X, p.Y, x, y);
@@ -191,7 +191,7 @@ public static partial class Sim
             {
                 bool stone = rule.Action == TrapDefinitions.Mechanism.Impact;
                 if (stone) ExposeGear(g, a, Hazard.Impact, trap.Power * 3);
-                Harm(g, null, a, slot, trap.Power, trap.Name, "物理", stone ? "打撲" : "切傷");
+                Harm(g, null, a, slot, trap.Power, trap.Name, "物理", stone ? "Bruise" : "Puncture");
             }
         }
         TrapDefinitions.Notify(g, a, trap, true);
@@ -263,7 +263,7 @@ internal static partial class Discipline
     internal static void SpillAcid(Game g, Actor victim, int power)
     {
         var acid = new Formula("trap-acid", "腐食薬", g.Year, 0, "", "",
-            [new(Essence.Pain, power, 100, Delivery.薬液)], "", false, true, 0, 0, 0, Shape.液溜まり, 4);
+            [new(Essence.Damage, power, 100, Delivery.薬液) { Element = "毒", Wound = "Acid" }], "", false, true, 0, 0, 0, Shape.液溜まり, 4);
         var field = new Residue
         {
             X = victim.X,
@@ -275,6 +275,7 @@ internal static partial class Discipline
             End = g.Turn + acid.Duration
         };
         g.Fields.Add(field);
+        g.IndexedFields = -1;
         Visit(g, field, victim);
         Sim.DrainPotion(g, field);
     }

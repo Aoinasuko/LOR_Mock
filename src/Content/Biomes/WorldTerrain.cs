@@ -215,7 +215,7 @@ public static partial class WorldGen
                 // square. Every lane of a crossing uses the same material.
                 int basin = LandscapeSettings.Basin(x - Cx - 110);
                 bool wood = (Sample(g.Seed ^ basin, road.X1, road.Y1) & 1) == 0;
-                Bridges.Cover(tile, wood ? "cedar" : "slate");
+                Bridges.Cover(tile, wood ? "hinoki" : "slate");
             }
             else if (terrain == Terrain.Lava) Bridges.Cover(tile, "slate");
             else tile.Terrain = Terrain.Road;

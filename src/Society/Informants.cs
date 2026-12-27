@@ -111,7 +111,7 @@ public static partial class Society
             var r = g.Pick(food);
             p.KnownRecipes.Add(r.Id);
             var d = Cooking.Definition(r);
-            return new(r.Id, "料理    " + d.Name, $"{r.Year}年  {r.Place}の料理\n{Cooking.Ingredients(d)}\n\n[Shift+F] 食材と料理で作れる。");
+            return new(r.Id, "料理    " + d.Name, $"{r.Year}年  {r.Place}の料理\n{Cooking.Ingredients(d)}\n\n[Shift+C] 食材と料理で作れる。");
         });
         foreach (var kind in new[] { Kind.Potion, Kind.Book })
         {
@@ -124,7 +124,7 @@ public static partial class Society
                 string name = plan.Binding ? "製本    " + plan.Spell : "製薬    " + plan.Name;
                 string costs = string.Join(" ＋ ", plan.Costs.Select(c => $"{c.Part.Name} × {c.Amount}"));
                 return new(plan.Lesson, name, $"作業台    {plan.Bench.Name}\n{plan.Name}\n{costs}\n\n" +
-                    (plan.Binding ? "同じ術の巻物の書き方も覚えた。\n" : "") + "[Shift+F] で製法を確認できる。");
+                    (plan.Binding ? "同じ術の巻物の書き方も覚えた。\n" : "") + "[Shift+C] で製法を確認できる。");
             });
         }
         return lessons.Count == 0 ? null : g.Pick(lessons)();

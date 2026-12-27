@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FurnitureDesignDef>
+    <ID>artStatue</ID>
+    <Label>彫像</Label>
+    <Kind>Ornament</Kind>
+    <Glyph>S</Glyph>
+    <Color>CCD5E4</Color>
+  </FurnitureDesignDef>
+  <FurnitureDesignDef>
+    <ID>artLamp</ID>
+    <Label>飾り灯</Label>
+    <Kind>Ornament</Kind>
+    <Glyph>*</Glyph>
+    <Color>FFCC70</Color>
+    <Light>2</Light>
+  </FurnitureDesignDef>
+  <FurnitureDesignDef>
+    <ID>artCouch</ID>
+    <Label>長椅子</Label>
+    <Kind>Bed</Kind>
+    <Glyph>b</Glyph>
+    <Color>B5E897</Color>
+  </FurnitureDesignDef>
+  <FurnitureDesignDef>
+    <ID>artRack</ID>
+    <Label>衣桁</Label>
+    <Kind>Rack</Kind>
+    <Glyph>A</Glyph>
+    <Color>C5ABFF</Color>
+  </FurnitureDesignDef>
+</Defs>

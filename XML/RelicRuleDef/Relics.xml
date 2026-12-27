@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RelicRuleDef>
+    <ID>default</ID>
+    <AncientMin>50</AncientMin>
+    <AncientMax>70</AncientMax>
+    <GenericToolChance>20</GenericToolChance>
+    <AncientWonderChance>20</AncientWonderChance>
+    <AncientExclusiveChance>40</AncientExclusiveChance>
+    <FaithRelicChance>30</FaithRelicChance>
+    <FaithWorkshopChance>15</FaithWorkshopChance>
+    <FaithSharedChance>40</FaithSharedChance>
+  </RelicRuleDef>
+</Defs>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="fireBreath" name="Fire Breath" />
+  <Def id="coldBreath" name="Cold Breath" />
+  <Def id="lightningBreath" name="Lightning Breath" />
+  <Def id="poisonBreath" name="Poison Breath" />
+  <Def id="mentalBreath" name="Psychic Breath" />
+  <Def id="chaosBreath" name="Chaos Breath" />
+  <Def id="magicBreath" name="Arcane Breath" />
+  <Def id="sleepBreath" name="Sleep Breath" />
+  <Def id="paralysisBreath" name="Paralyzing Breath" />
+  <Def id="stoneBreath" name="Petrifying Breath" />
+  <Def id="fireGaze" name="Fire Gaze" />
+  <Def id="coldGaze" name="Cold Gaze" />
+  <Def id="lightningGaze" name="Lightning Gaze" />
+  <Def id="poisonGaze" name="Poison Gaze" />
+  <Def id="mentalGaze" name="Psychic Gaze" />
+  <Def id="chaosGaze" name="Chaos Gaze" />
+  <Def id="magicGaze" name="Arcane Gaze" />
+  <Def id="sleepGaze" name="Sleep Gaze" />
+  <Def id="paralysisGaze" name="Paralyzing Gaze" />
+  <Def id="stoneGaze" name="Petrifying Gaze" />
+  <Def id="deathSentence" name="Death Sentence" />
+  <Def id="deathTouch" name="Finger of Death" />
+  <Def id="swarm" name="Swarm" />
+  <Def id="doubleStrike" name="Double Strike" />
+  <Def id="fightingSpirit" name="Fighting Spirit" />
+  <Def id="defensiveStance" name="Defensive Stance" />
+  <Def id="focus" name="Second Wind" />
+  <Def id="turnUndead" name="Turn Undead" />
+  <Def id="needle" name="Needle" />
+  <Def id="poisonNeedle" name="Poison Needle" />
+  <Def id="stealGold" name="Steal Gold" />
+  <Def id="Vampirism" name="Vampiric Bite" />
+  <Def id="soulBurnBreath" name="SoulBurn Breath" />
+  <Def id="catsEye" name="Cat's Eye" />
+  <Def id="curseBreak" name="Shatter Hex" />
+  <Def id="sleepTouch" name="Touch of Sleep" />
+  <Def id="lightningRay" name="Lightning Beam" />
+  <Def id="lightningArrow" name="Lightning Arrow" />
+  <Def id="lightningMiasma" name="Lightning Miasma" />
+  <Def id="poisonMiasma" name="Venomous Miasma" />
+  <Def id="poisonSword" name="Venom Blade" />
+  <Def id="slowWeb" name="Slowing Web" />
+  <Def id="vampireMist" name="Vampiric Mist" />
+  <Def id="charm" name="Charm" />
+</Language>

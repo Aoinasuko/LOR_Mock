@@ -193,6 +193,8 @@ internal sealed partial class Adventure
         if (TreeFurniture.Of(f.StationItem) is { } crown) { TreeFurnitureOptions(f, crown); return; }
         if (f.StationItem != null) { StationOptions(f); return; }
         List<Row> entries = [];
+        if (f.Plan.Kind == BuildingKind.Altar && g.At(f.X, f.Y, f.Z).FaithAltar is { } god)
+            entries.Add(new(Altars.Name(g, god), f.Description, P.Distance(f.X, f.Y, f.Z) == 0 ? Worship : null, Altars.Color));
         if (f.Plan.Kind == BuildingKind.Bed)
             entries.Add(new(Loc.T("UI.Construction.FurnitureOptions.01"), f.Description + Loc.T("UI.Construction.FurnitureOptions.02"), () => RestOptions(false), Moss));
         if (f.Plan.Kind == BuildingKind.Rack)

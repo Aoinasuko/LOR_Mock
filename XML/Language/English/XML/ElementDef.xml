@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="fire" name="Fire" />
+  <Def id="cold" name="Cold" />
+  <Def id="lightning" name="Lightning" />
+  <Def id="poison" name="Poison" />
+  <Def id="mental" name="Mental" />
+  <Def id="holy" name="Holy" />
+  <Def id="chaos" name="Chaos" />
+  <Def id="physical" name="Physical" />
+  <Def id="magic" name="Magic" />
+</Language>

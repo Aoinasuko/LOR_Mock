@@ -1,3 +1,0 @@
-<Skills>
-  <Action id="tideWatch" name="潮読み" points="2" step="1" stat="器用" reward="2" class="Tidewatch.TideSkill"/>
-</Skills>

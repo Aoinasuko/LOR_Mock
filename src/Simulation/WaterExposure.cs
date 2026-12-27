@@ -8,14 +8,25 @@ public partial class Actor
     // does not damage possessions a second time.
     [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     internal bool Immersed;
+    public int WetTurns;
 }
 
 public static partial class Sim
 {
+    internal static void Wet(Actor a) => a.WetTurns = Math.Min(30, a.WetTurns + 10);
+
+    static int WetDamage(Actor a, string element, int amount) => a.WetTurns <= 0 ? amount : element switch
+    {
+        "火炎" => (amount + 1) / 2,
+        "電撃" => (amount * 3 + 1) / 2,
+        _ => amount
+    };
+
     static void WaterContact(Game g, Actor a, Tile tile)
     {
         bool wet = tile.BridgeMaterial == null && tile.Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis &&
             (a.Z < 0 || !CanFly(a) && !a.Boat && !(a.Companion && g.Player.Boat && a.Z == 0));
+        if (wet) Wet(a);
         if (a.Immersed == wet) return;
         a.Immersed = wet;
         if (!wet) return;
@@ -30,17 +41,17 @@ public static partial class Sim
         if (a.Protection > 0) return;
         using var impact = new ItemGuard.Impact(g);
         int worn = 0;
-        int frostWard = cold ? Society.Resistance(a, -1, "氷結") : 0;
+        int frostWard = cold ? Society.Resistance(a, -1, "冷気") : 0;
         int magicWard = magic ? Society.Resistance(a, -1, "魔法") : 0;
         void WetGear(Item item)
         {
-            if (a.Passives.Contains("IronGrip") || item.Durability <= 0) return;
+            if (a.HasTrait("IronGrip") || item.Durability <= 0) return;
             int wear = 5;
             if (cold)
             {
                 int Local(string element) => item.Affixes.Where(f => f.Kind == AffixKind.Resist &&
                     f.Target == element && !f.Whole).Sum(f => f.Value);
-                wear = Scale(wear, frostWard + Local("氷結"));
+                wear = Scale(wear, frostWard + Local("冷気"));
                 if (magic) wear = Scale(wear, magicWard + Local("魔法"));
             }
             if (ItemGuard.Damage(g, a, item, wear)) worn++;

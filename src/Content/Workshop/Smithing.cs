@@ -13,12 +13,9 @@ internal static class Smithing
         {
             for (int n = 0; n < amount; n++) merchant.Bag.Add(part.Create(g));
         }
-        foreach (var bench in Workshop.Benches.Values.Where(b => b.Shops![0] == merchant.Facility))
-            Add(bench, 1);
-        if (Workshop.Deliveries.TryGetValue(merchant.Facility, out var delivery))
-            foreach (var cost in delivery) Add(cost.Part, cost.Amount);
-        if (merchant.Facility == Facility.Smith)
-            foreach (var group in Workshop.Rotating) Add(group[rng.Next(group.Length)], 4);
+        var shop = ShopProfiles.For(g, merchant);
+        foreach (var cost in shop.Supplies) Add(cost.Part, cost.Amount);
+        foreach (var (pool, count) in shop.Rotation) Add(pool[rng.Next(pool.Length)], count);
     }
 
     public static bool IsBench(Item i) => i.Kind == Kind.Tool && i.BaseId.StartsWith("bench-") &&

@@ -38,7 +38,7 @@ internal static partial class Roads
         if (role == Role.Animal)
         {
             var animals = CreatureDefinitions.Wildlife.SelectMany(row => row);
-            type = animals.FirstOrDefault(s => s.Name == "マスタング") ?? animals.First(s => s.Diet == Diet.Herbivore);
+            type = animals.FirstOrDefault(s => s.Id == "horse") ?? animals.First(s => s.Diet == Diet.Herbivore);
             type.Apply(a);
             a.Description = "交易品の革袋を背負っている。";
             a.Color = Ink.Dim;
@@ -47,9 +47,9 @@ internal static partial class Roads
         else
         {
             var races = CreatureDefinitions.Residents;
-            var race = band == 0 ? races[rng.Next(races.Length)] :
-                races.FirstOrDefault(r => r.Type.Name == "人間") ?? races[0];
-            type = race.Type;
+            type = band != 0 && CreatureDefinitions.Bandits.Length != 0
+                ? CreatureDefinitions.Bandits[rng.Next(CreatureDefinitions.Bandits.Length)]
+                : races[rng.Next(races.Length)].Type;
             type.Apply(a);
             a.Description = rng.Next(3) switch { 0 => "眉に古傷のある旅人。", 1 => "琥珀の目、手縫いの外套。", _ => "日焼けした顔、長い三つ編み。" };
             a.Hostile = band != 0;

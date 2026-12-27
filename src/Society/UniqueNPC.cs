@@ -13,17 +13,19 @@ public partial class Actor
 internal static class UniqueNPC
 {
     internal sealed record Profile(string Id, string Name, CreatureDefinition Species, string Description, string Background, int Color,
-        int Age, Sex Sex, int Level, string[] Skills, Dictionary<string, int> Traits, string Greeting)
+        int Age, Sex Sex, int Level, string[] Skills, Dictionary<string, int> PersonalityValues, string Greeting, string[] ExtraTraits, char Glyph)
     {
         internal void Apply(Actor a)
         {
             a.UniqueNpcId = Id;
+            a.Glyph = Glyph;
             a.Wits = Intellect.高い;
             a.Sex = Sex;
             a.Ancestry = null;
             a.Skills = [.. Skills];
+            a.Traits.UnionWith(ExtraTraits);
             foreach (var axis in Personality.Axes)
-                a.Traits[axis.Id] = Traits.GetValueOrDefault(axis.Id);
+                a.PersonalityValues[axis.Id] = PersonalityValues.GetValueOrDefault(axis.Id);
         }
     }
 
@@ -37,15 +39,13 @@ internal static class UniqueNPC
 
     // Boss anatomy must be registered before races and skills. Resident
     // profiles resolve their references once all of those tables are ready.
-    internal static XElement ReadBoss()
+    internal static XElement ReadBoss(XElement root)
     {
-        var root = XmlData.Root("UniqueNPC.xml", "UniqueNPC");
-        root.Only();
         if (root.Elements("Boss").Count() != 1) throw root.Error("Boss を1体だけ指定してください。");
         var boss = root.Element("Boss")!;
         BossId = boss.Required("id");
         if (BossId == "random") throw boss.Error("random は予約語です。");
-        residents = root.Elements().Where(row => row != boss).ToArray();
+        residents = root.Elements("Resident").ToArray();
         return boss;
     }
 
@@ -55,7 +55,7 @@ internal static class UniqueNPC
         foreach (var row in residents)
         {
             if (row.Name != "Resident" || row.HasElements) throw row.Error("Resident を指定してください。");
-            row.Only("id", "name", "species", "color", "age", "sex", "level", "skills", "traits", "description", "background", "greeting");
+            row.Only("id", "glyph", "isUnique", "name", "species", "color", "age", "sex", "baseLevel", "skills", "personalityValues", "traits", "description", "background", "greeting");
             string id = row.Required("id");
             string Label(string field) => Loc.Xml("UniqueNPC", id, field, row.Required(field));
             if (id == "random" || id == BossId || profiles.ContainsKey(id) || profiles.Values.Any(p => p.Name == Label("name")))
@@ -66,20 +66,20 @@ internal static class UniqueNPC
             string rgb = row.Required("color");
             if (rgb.Length != 6 || !int.TryParse(rgb, NumberStyles.AllowHexSpecifier,
                 CultureInfo.InvariantCulture, out int color)) throw row.Error("color は6桁の16進数です。");
-            var skills = row.Required("skills").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            var skills = ((string?)row.Attribute("skills") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             if (skills.Distinct().Count() != skills.Length || skills.Any(s => !EnemySkills.Names.Contains(s)))
-                throw row.Error("skills は EnemySkills.xml の技を重複なしで指定してください。");
-            Dictionary<string, int> traits = [];
-            foreach (var part in row.Required("traits").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                throw row.Error("Abilities は AbilityDef の技を重複なしで指定してください。");
+            Dictionary<string, int> personalityValues = [];
+            foreach (var part in ((string?)row.Attribute("personalityValues") ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             {
                 var pair = part.Split(':');
                 if (pair.Length != 2 || !Personality.Axes.Any(a => a.Id == pair[0]) ||
-                    !int.TryParse(pair[1], out int n) || n is < -100 or > 100 || !traits.TryAdd(pair[0], n))
+                    !int.TryParse(pair[1], out int n) || n is < -100 or > 100 || !personalityValues.TryAdd(pair[0], n))
                     throw row.Error($"性格「{part}」は軸IDと -100～100 の値で指定してください。");
             }
             profiles.Add(id, new(id, Label("name"), residentType, Label("description"), Label("background"), color,
-                row.Number("age", 18, 9999), row.Choice<Sex>("sex"), row.Number("level", 1, ItemLevels.MaxLevel),
-                skills, traits, Label("greeting")));
+                row.Number("age", 18, 9999), row.Choice<Sex>("sex"), row.Number("baseLevel", 1, ItemLevels.MaxLevel),
+                skills, personalityValues, Label("greeting"), Traits.Read(row), row.Attribute("glyph") == null ? residentType.Glyph : row.Glyph()));
         }
     }
 }

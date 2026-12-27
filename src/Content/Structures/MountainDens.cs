@@ -80,7 +80,7 @@ public static partial class Sim
     static void DenGuards(Game g, Site site, int z, HashSet<(int, int, int)> occupied)
     {
         var types = StructureCatalog.Definition(site.Type).Guards;
-        var guards = CreatureDefinitions.Monsters.Where(m => types.Contains(m.Name)).ToArray();
+        var guards = CreatureDefinitions.Monsters.Concat(CreatureDefinitions.Bandits).Where(m => types.Contains(m.Name)).ToArray();
         var band = site.Mountainside == MountainDen.Bandit ? g.Camps.Find(c => c.MountainSiteId == site.Id) : null;
         if (band is { Destroyed: true }) return;
         var rng = ModApi.RandomFor(g, "Core.Mountain.Guards", site.Id, z);

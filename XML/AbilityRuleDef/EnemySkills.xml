@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityRuleDef>
+    <ID>default</ID>
+    <Range>6</Range>
+    <Cost>3</Cost>
+    <CooldownMin>3</CooldownMin>
+    <CooldownMax>6</CooldownMax>
+    <SkipChanceDenominator>3</SkipChanceDenominator>
+  </AbilityRuleDef>
+</Defs>

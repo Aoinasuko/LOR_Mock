@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneratorCommandDef>
+    <ID>GalleryWing</ID>
+    <Code>
+      <li>
+        <Command>Room</Command>
+        <Args>
+          <li>-3</li>
+          <li>1</li>
+          <li>1</li>
+          <li>1</li>
+        </Args>
+      </li>
+      <li>
+        <Command>Join</Command>
+        <Args>
+          <li>4</li>
+          <li>-3</li>
+        </Args>
+      </li>
+    </Code>
+  </GeneratorCommandDef>
+</Defs>

@@ -7,12 +7,17 @@ internal static class PotionMixing
     static bool Available(Item item) => item.Rarity != Rarity.Unique && item.WonderId.Length == 0 &&
         !Markets.Unpaid(item) && ItemDefinitions.Behavior(item) is not Item_Usable;
 
-    static Essence? FixedIngredient(string effect) => effect switch
+    static Essence? FixedIngredient(string effect) =>
+        effect is "治癒" or "魔力" or "解毒" or "変異" or "火油" or "雷油" or "神経毒"
+            ? SharedEffects.Traditional(effect) : null;
+
+    internal static void DrinkFixed(Game g, Actor drinker, Item item)
     {
-        "治癒" => Essence.Heal, "魔力" => Essence.Mana, "解毒" => Essence.Antidote,
-        "変異" => Essence.Mutation, "火油" => Essence.Fire, "雷油" => Essence.Shock,
-        "神経毒" => Essence.Paralysis, _ => null
-    };
+        if (item.Effect is "水" or "毒液" or "変異") Sim.Drink(g, item, drinker);
+        else if (FixedIngredient(item.Effect) != null)
+            foreach (var dose in Ingredients(g, item))
+                Exposure.Apply(g, drinker, dose, Encounter.Swallow, source: drinker);
+    }
 
     internal static bool CanMix(Item item) => item.Kind == Kind.Potion && Available(item) &&
         (item.Formula is { Spell: false, Effects.Length: > 0 } || FixedIngredient(item.Effect) != null);
@@ -30,7 +35,7 @@ internal static class PotionMixing
         return 5 + ((baseRate - 5) * remaining + span / 2) / span;
     }
 
-    static IEnumerable<Dose> Ingredients(Game g, Item item)
+    internal static IEnumerable<Dose> Ingredients(Game g, Item item)
     {
         if (item.Formula is { } f)
         {

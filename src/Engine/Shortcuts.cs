@@ -11,7 +11,8 @@ internal static class Shortcuts
         (Loc.T("UI.Shortcuts.Actions.02"), Keys.A),
         (Loc.T("UI.Shortcuts.Actions.03"), Keys.G),
         (Loc.T("UI.Shortcuts.Actions.04"), Keys.X),
-        (Loc.T("UI.Shortcuts.Actions.05"), Keys.T),
+        (Loc.T("Tend.Action"), Keys.T),
+        (Loc.T("Throw.Action"), Keys.Shift | Keys.F),
         (Loc.T("Interaction.Action"), Keys.Shift | Keys.I),
         (Loc.T("UI.Shortcuts.Actions.06"), Keys.E),
         (Loc.T("UI.Shortcuts.Drink"), Keys.Q),
@@ -44,7 +45,7 @@ internal static class Shortcuts
         (Loc.T("UI.UseItems.UseVerb.04"), Keys.Z),
         (Loc.T("UI.Shortcuts.Actions.29"), Keys.D1),
         (Loc.T("UI.Shortcuts.Actions.30"), Keys.B),
-        (Loc.T("UI.Shortcuts.Actions.32"), Keys.Shift | Keys.F),
+        (Loc.T("UI.Shortcuts.Actions.32"), Keys.Shift | Keys.C),
         (Loc.T("UI.Shortcuts.Actions.33"), Keys.J),
         (Loc.T("UI.Shortcuts.Actions.34"), Keys.Shift | Keys.H),
         (Loc.T("UI.Shortcuts.Actions.35"), Keys.L),
@@ -61,7 +62,7 @@ internal static class Shortcuts
     // Both custom bindings and XML actions use free shifted letters or digits.
     internal static bool Available(Keys key)
     {
-        if (Names.ContainsKey(key) || key == (Keys.Shift | Keys.C)) return false;
+        if (Names.ContainsKey(key)) return false;
         if (key >= Keys.D0 && key <= Keys.D9) return true;
         var letter = key & Keys.KeyCode;
         return (key & Keys.Modifiers) == Keys.Shift && letter >= Keys.A && letter <= Keys.Z;
@@ -73,7 +74,7 @@ internal static class Shortcuts
         if (key == Civic) return "@";
         if (key == Keys.X) return ";";
         if (key == Keys.L) return "/";
-        if (key is Keys.D or Keys.Z or Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P or Keys.R) return key.ToString().ToLowerInvariant();
+        if (key is Keys.T or Keys.D or Keys.Z or Keys.S or Keys.C or Keys.H or Keys.G or Keys.F or Keys.E or Keys.Q or Keys.M or Keys.P or Keys.R) return key.ToString().ToLowerInvariant();
         if (key == Keys.PageUp) return "PgUp";
         if (key == Keys.PageDown) return "PgDn";
         var code = key & Keys.KeyCode;

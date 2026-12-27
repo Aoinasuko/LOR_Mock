@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <ID>GroveTonic</ID>
+    <ItemID>healing</ItemID>
+    <Label>森の秘薬</Label>
+    <Bench>lab</Bench>
+    <Teachers>
+      <li>Magic</li>
+    </Teachers>
+    <Spell>heal</Spell>
+    <Parts>
+      <li>
+        <Choices>
+          <li>flower</li>
+          <li>herb</li>
+        </Choices>
+        <Count>2</Count>
+      </li>
+      <li><ID>water</ID><Count>1</Count></li>
+    </Parts>
+    <Count>2</Count>
+    <Class>StoneGrove.Tonic</Class>
+  </RecipeDef>
+</Defs>

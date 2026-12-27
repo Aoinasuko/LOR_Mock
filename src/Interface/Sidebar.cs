@@ -19,7 +19,7 @@ internal sealed partial class Adventure
         bool water = tile.Aquatic && tile.Flood == null;
         string level = TravelLayer(tile, P.Z);
         string place = P.Z != 0 && HasLevels ? LevelSite : Location;
-        SidebarPair(c, 1, g.Name, Gold, $"{Sim.Temperature(g, P.X, P.Y)}℃", Paper);
+        SidebarPair(c, 1, g.Name, Gold, "", Paper);
         c.Print(SidebarX, 2, Date, Aqua);
         SidebarPair(c, 3, place, White, level, P.Z == 0 ? Dim : Gold);
         string terrain = tile.FaithAltar is { } altar ? $"{Altars.Glyph} {Altars.Name(g, altar)}" :
@@ -30,7 +30,7 @@ internal sealed partial class Adventure
             tile.Up && tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.03") : tile.Up ? Loc.T("UI.Sidebar.DrawSidebar.04") : tile.Down ? Loc.T("UI.Sidebar.DrawSidebar.05") :
             tile.BridgeMaterial != null ? Bridges.Name(tile) :
             tile.Facility != Facility.None ? FacilityLabel(tile) : TileName(tile);
-        int terrainColor = tile.FaithAltar != null ? Gold : tile.Rope != null && !tile.Aquatic ? RopeColor :
+        int terrainColor = tile.FaithAltar != null ? Altars.Color : tile.Rope != null && !tile.Aquatic ? RopeColor :
             tile.Stall ? FacilityMark(tile.Facility).Color : Dim;
         if (tile.Trap is { Found: true } floorTrap)
             c.Print(SidebarX, 4, Grid.Cut("^  " + floorTrap.Name, SidebarWidth), Coral);
@@ -77,11 +77,6 @@ internal sealed partial class Adventure
         else if (P.Unconscious) effects.Add(Loc.T("UI.Sidebar.DrawConditions.04", P.WakeHp));
         if (P.Poison > 0) effects.Add(Loc.T("UI.Sidebar.DrawConditions.05", P.Poison));
         if (P.Hunger <= 20) effects.Add(Loc.T("UI.Sidebar.DrawConditions.06"));
-        if (P.Exposure > 0)
-        {
-            var (cold, heat) = Sim.ThermalStress(g, P);
-            effects.Add(cold > 0 ? Loc.T("UI.Sidebar.DrawConditions.07") : heat > 0 ? Loc.T("UI.Sidebar.DrawConditions.08") : Loc.T("UI.Sidebar.DrawConditions.09"));
-        }
         if (Sim.Statuses(P, false) is { Length: > 0 } conditions) effects.Add(conditions);
         if (P.Boat) effects.Add(Here.Aquatic ? Loc.T("UI.Sidebar.DrawConditions.10") : Loc.T("UI.Sidebar.DrawConditions.11"));
         if (Wonders.EternalRadius(P) > 0) effects.Add(Loc.T("Eternal.Glow"));

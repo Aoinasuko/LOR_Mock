@@ -68,7 +68,7 @@ internal static partial class Farming
     public static void SpreadDay(Game g) => Propagate(g, g.Turn, g.Day);
 
     // Replay successive midnights at their own dates, including changes to
-    // climate, crop maturity, suppression after harvest and barrier expiry.
+    // habitat, crop maturity, suppression after harvest and barrier expiry.
     public static void CatchUp(Game g)
     {
         long midnight = g.Turn - g.Minute / Game.MinutesPerTurn;
@@ -171,8 +171,7 @@ internal static partial class Farming
             const int afternoon = 14 * 60;
             if (AtTime(g, x, y, now, day, afternoon) is not { } source || source.Ready > now) continue;
             var plant = source.Species;
-            if (!Suitable(plant, Sim.SurfaceTemperature(g.At(x, y), day, afternoon)) ||
-                !PlantHabitat.Accepts(g, plant, x, y, day)) continue;
+            if (!PlantHabitat.Accepts(g, plant, x, y, day)) continue;
             uint roll = WorldGen.Sample(g.Seed ^ (int)(now / Day), x, y);
             if (plant.Spread != Spread.Runner && roll % 100 >= 15 + 6 * plant.Vigor) continue;
             var habit = PlantHabitat.All.GetValueOrDefault(plant.Id);
@@ -183,7 +182,7 @@ internal static partial class Farming
                 if ((tx == x && ty == y) || !g.Inside(tx, ty)) continue;
                 var dest = g.At(tx, ty);
                 long next = Game.Index(tx, ty, 0), region = Sector(tx, ty);
-                if (dest.Tilled || !Soil(dest) || !plant.Biomes.Contains(dest.Biome) || !Suitable(plant, Sim.SurfaceTemperature(dest, day, afternoon)) ||
+                if (dest.Tilled || !Soil(dest) || !plant.Biomes.Contains(dest.Biome) ||
                     g.Regrows.GetValueOrDefault(next) > now || g.Campfires.GetValueOrDefault(next) > now ||
                     source.Dangerous && dest.SiteId != 0 && g.Site(dest.SiteId) is { IsTown: true }) continue;
                 if (!PlantHabitat.Accepts(g, plant, tx, ty, day)) continue;

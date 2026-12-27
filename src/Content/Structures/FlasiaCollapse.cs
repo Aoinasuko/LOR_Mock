@@ -22,6 +22,7 @@ internal static partial class Stability
         var hit = caught.Where(a => a.Alive).Select(a => Game.Index(a.X, a.Y, a.Z)).ToHashSet();
         var debris = new Dictionary<long, string>();
         g.Fields.RemoveAll(f => Inside(f.X, f.Y, f.Z));
+        g.IndexedFields = -1;
         g.Echoes.RemoveAll(e => Inside(e.X, e.Y, e.Z));
 
         foreach (var site in sites)

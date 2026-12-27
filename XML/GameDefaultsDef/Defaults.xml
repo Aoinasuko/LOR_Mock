@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GameDefaultsDef>
+    <ID>default</ID>
+    <ScenarioID>resanagia</ScenarioID>
+    <DifficultyID>standard</DifficultyID>
+    <StartingKitID>traveler</StartingKitID>
+  </GameDefaultsDef>
+</Defs>

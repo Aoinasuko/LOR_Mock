@@ -8,10 +8,12 @@ public partial class Game
     // Vitality and internal injuries are then derived from the actual loss.
     internal int IncomingDamage(Actor target, int amount)
     {
-        if (amount <= 0 || PlayerDamagePercent == 100 ||
-            target != Player && !(target.Companion && !target.Hostile && target.CanBePet)) return amount;
-        long percent = Math.Clamp(PlayerDamagePercent, 50, 200);
-        return (int)Math.Min(int.MaxValue, (amount * percent + 50) / 100);
+        if (amount <= 0) return 0;
+        long percent = target == Player || target.Companion && !target.Hostile && target.CanBePet
+            ? Math.Clamp(PlayerDamagePercent, 50, 200) : 100;
+        if (target.Stone > 0) percent *= 2;
+        if (Auras.Has(target, Essence.HolyShield)) percent /= 2;
+        return (int)Math.Clamp((amount * percent + 50) / 100, 1, int.MaxValue);
     }
 
     // During a single action the player can both take damage and regain HP.
@@ -86,20 +88,29 @@ public static partial class Sim
         Harm(g, attacker, target, 1, target.Hp[1], source, rule: DamageRule.Fatal);
 
     internal static void MercifulHit(Game g, Actor? attacker, Actor target, int slot, int amount, string source) =>
-        Harm(g, attacker, target, slot, amount, source, wound: "打撲", rule: DamageRule.Mercy);
+        Harm(g, attacker, target, slot, amount, source, wound: "Bruise", rule: DamageRule.Mercy);
+
+    internal static void WoundHit(Game g, Actor? attacker, Actor target, int slot, int power, string element,
+        string woundId, string source, int resistancePenalty = 0)
+    {
+        int ward = element.Length > 0 ? Resistance(target, slot, element) - resistancePenalty : 0;
+        Harm(g, attacker, target, slot, power, source, element, woundId, wardAtContact: ward);
+    }
 
     static void Harm(Game g, Actor? attacker, Actor target, int slot, int damage, string source, string element = "",
         string wound = "", Wound? continuing = null, AttackMethod? method = null, bool impact = true, StrikeContext? strike = null, bool critical = false,
-        DamageRule rule = DamageRule.Normal, int? wardAtContact = null)
+        DamageRule rule = DamageRule.Normal, int? wardAtContact = null, bool woundResisted = false)
     {
         if (!target.Alive || damage <= 0 || rule == DamageRule.Mercy && target.Hp[slot] <= 1) return;
         if (attacker == target) attacker = null;
         if (attacker != null && impact && continuing == null) g.MarkCombat(attacker, target);
+        bool resisted = woundResisted;
         if (element.Length > 0)
         {
             int ward = wardAtContact ?? Resistance(target, slot, element);
             if (CombatRules.Active)
                 ward = CombatRules.Modify(g, strike ?? new(attacker, target, null, null, slot, element), CombatStat.Resistance, ward);
+            resisted = ward > 0;
             damage = Scale(damage, ward);
         }
         if (ModHooks.Active)
@@ -107,9 +118,15 @@ public static partial class Sim
             ModHooks.Damage(g, attacker, target, slot, ref damage);
             if (damage <= 0 || !target.Alive) return;
         }
-        if (rule != DamageRule.Fatal) damage = g.IncomingDamage(target, damage);
-        int dealt = Math.Min(damage, target.Hp[slot] - (rule == DamageRule.Mercy ? 1 : 0));
-        if (rule != DamageRule.Fatal && slot == 1 && dealt == target.Hp[1] && !target.HeadOnly && !target.HeartSpent && target.Passives.Contains("SpareHeart"))
+        if (wound.Length == 0) wound = ElementData.Attacks.GetValueOrDefault(element)?.Wound ?? "Bruise";
+        WoundRule injury = continuing?.Rule ?? WoundDefinitions.Get(wound);
+        if (rule != DamageRule.Fatal)
+            damage = g.IncomingDamage(target, WetDamage(target, element, damage));
+        if (continuing == null && rule != DamageRule.Fatal && target.HasTrait(injury.Trait))
+            damage = WoundRule.Scale(damage, 50);
+        int local = continuing == null ? WoundRule.Scale(damage, injury.PartDamage) : damage;
+        int dealt = Math.Min(local, target.Hp[slot] - (rule == DamageRule.Mercy ? 1 : 0));
+        if (rule != DamageRule.Fatal && slot == 1 && dealt == target.Hp[1] && !target.HeadOnly && !target.HeartSpent && target.HasTrait("SpareHeart"))
         {
             target.HeartSpent = true;
             if (Witnessed(g, attacker, target)) g.Log(Loc.T("Log.SimCombat.Harm.01", Who(g, target)));
@@ -124,10 +141,6 @@ public static partial class Sim
         if (target == g.Player) g.PlayerHits++;
         bool wasOut = target.Unconscious;
         bool failing = AnatomyRules.Failing(target);
-        if (wound.Length == 0) wound = ElementData.Attacks.GetValueOrDefault(element)?.Wound ??
-            (source == "落下" ? "打撲" : "負傷");
-        if (wound == "切傷" && target.Passives.Contains("Bloodless")) wound = "裂傷";
-        if (wound == "凍傷" && Passives.Blocks(target, Essence.Frostbite)) wound = "冷傷";
         target.Sleep = 0;
         target.Alert = 8;
         bool visible = Witnessed(g, attacker, target);
@@ -138,8 +151,7 @@ public static partial class Sim
             target.Hp[part] -= loss;
             if (target.Hp[part] > 0)
             {
-                bool openCut = part == slot && wound == "切傷" && method?.Effect == "出血" && Applies(g, method.Chance, 0);
-                Injury(g, target, part, loss, wound, cause, previous, attacker, openCut);
+                Injury(g, target, part, loss, injury, cause, previous, attacker, resisted);
                 return;
             }
             AnatomyRules.Sever(target, part, attacker, g);
@@ -153,27 +165,44 @@ public static partial class Sim
 
         if (visible && method != null && attacker != null) HitMessage(g, attacker, target, method, critical);
         DamagePart(slot, dealt, source, continuing);
-        // One impact, one vitality/death check. Organs under this surface independently
-        // receive half the actual loss, without applying armor or resistance again.
+        // Roll once for penetration, then use the anatomy to weight the organ hit.
         int internalLoss = 0;
-        if (impact && continuing == null && dealt >= 2 && target.PartParents is { } parents)
+        if (impact && continuing == null && target.Alive && injury.InternalDamage > 0 &&
+            target.PartParents is { } parents && Applies(g, injury.Penetration, 0))
         {
-            for (int i = 6; target.Alive && i < parents.Length; i++)
+            int weight = 0;
+            for (int i = 6; i < parents.Length; i++)
+                if (parents[i] == slot && target.Hp[i] > 0) weight += target.PartChances![i];
+            if (weight > 0)
             {
-                if (parents[i] != slot || target.Hp[i] <= 0 || !Applies(g, target.PartChances![i], 0)) continue;
-                int loss = Math.Min(target.Hp[i], dealt / 2);
-                internalLoss += loss;
-                DamagePart(i, loss, Loc.T("Log.SimCombat.Harm.03", source, BodyPart(target, slot)), null);
+                int roll = EffectRoll(g, weight);
+                for (int i = 6; i < parents.Length; i++)
+                {
+                    if (parents[i] != slot || target.Hp[i] <= 0 || (roll -= target.PartChances![i]) >= 0) continue;
+                    internalLoss = Math.Min(target.Hp[i], WoundRule.Scale(dealt, injury.InternalDamage));
+                    DamagePart(i, internalLoss, Loc.T("Log.SimCombat.Harm.03", source, BodyPart(target, slot)), null);
+                    break;
+                }
             }
         }
-        VitalDamage(target, slot, dealt, internalLoss);
+        if (target.HasVitality)
+        {
+            // Vital and local loss are independent percentages of the same impact.
+            int basis = local == dealt ? damage : (int)((long)damage * dealt / local);
+            int vital = WoundRule.Scale(basis, injury.VitalDamage);
+            if (slot is 0 or 1 || slot == target.NeckSlot) vital *= 2;
+            vital += WoundRule.Scale(internalLoss, injury.VitalDamage);
+            if (rule == DamageRule.Mercy) vital = Math.Min(vital, Math.Max(0, target.VitalHp));
+            target.VitalLoss += vital;
+            SyncVitality(target);
+        }
         if (target.Alive)
         {
             if (OrganDeath(g, target, attacker)) return;
             if (visible && !hidden && !failing && AnatomyRules.Failing(target))
                 g.Log(Loc.T("Log.SimCombat.DamagePart.03", Who(g, target)), LogTone.Danger);
             if (slot < 2 && AnatomyRules.Lethal(target, slot) && target.Hp[slot] * 10 < 3 * target.MaxHp[slot] && (target.Hp[slot] + dealt) * 10 >= 3 * target.MaxHp[slot])
-                Passives.Trigger(g, target, PassiveKind.Crisis, target);
+                Traits.Trigger(g, target, TraitKind.Crisis, target);
             if (!target.Alive) return;
             if (visible && target.Unconscious && !wasOut)
                 g.Log(Loc.T("Log.SimCombat.Harm.04", Who(g, target)), LogTone.Danger);
@@ -185,10 +214,10 @@ public static partial class Sim
 
     internal static bool OrganDeath(Game g, Actor a, Actor? attacker = null)
     {
-        if (!a.Alive || !a.HasVitality || a.VitalHp > 0 || !AnatomyRules.Failing(a)) return false;
+        if (!a.Alive || !a.HasVitality || a.VitalHp >= 0) return false;
         var cause = attacker ?? Originator(g, a.OrganSource);
         bool visible = Witnessed(g, cause, a);
-        Die(g, cause, a, visible, organFailure: true);
+        Die(g, cause, a, visible, organFailure: AnatomyRules.Failing(a));
         return true;
     }
 
@@ -197,7 +226,7 @@ public static partial class Sim
         if (target.Dead) return;
         target.Dead = true;
         target.Unconscious = false;
-        if (visible) g.Log(Loc.T(organFailure ? "Log.SimCombat.OrganDeath.01" : "Log.SimCombat.Die.01", Who(g, target)), Ally(target) ? LogTone.Danger : LogTone.Normal);
+        if (visible) g.Log(Loc.T(target.HasTrait("IsUndead") ? "Wound.Destroyed" : organFailure ? "Log.SimCombat.OrganDeath.01" : "Log.SimCombat.Die.01", Who(g, target)), Ally(target) ? LogTone.Danger : LogTone.Normal);
         if (target.Role == Role.Animal && attacker != null && (attacker.Diet == Diet.Carnivore ||
             attacker.Role == Role.Monster && Ecology.Of(attacker)?.Hunt == true))
             Nutrition.Hunt(g, attacker, target);
@@ -205,8 +234,8 @@ public static partial class Sim
         if (ModHooks.Active) ModHooks.Death(g, attacker, target);
         if (attacker is { Alive: true })
         {
-            Passives.Trigger(g, attacker, PassiveKind.Kill, attacker);
-            Passives.Trigger(g, target, PassiveKind.Death, attacker);
+            Traits.Trigger(g, attacker, TraitKind.Kill, attacker);
+            Traits.Trigger(g, target, TraitKind.Death, attacker);
         }
         Scenarios.Evaluate(g, target, attacker);
         if (target.IsBoss || target.Role is Role.Demon or Role.Giant or Role.Beast && attacker != null)
@@ -261,7 +290,7 @@ public static partial class Sim
     static string? ApplyWear(Game g, Actor owner, Item item, Hazard hazard, int amount, bool magic, int? wholeWard)
     {
         if (amount <= 0 || item.Durability <= 0 || item.Rarity == Rarity.Unique ||
-            item.Kind is Kind.Weapon or Kind.Armor && owner.Passives.Contains("IronGrip") ||
+            item.Kind is Kind.Weapon or Kind.Armor && owner.HasTrait("IronGrip") ||
             MaterialDefinitions.Of(item) is not { } material) return null;
         string? damage = hazard switch
         {
@@ -343,19 +372,18 @@ public static partial class Sim
     internal static void Breath(Game g, Actor caster, Actor target, EnemySkills.Technique rule, Essence effect)
     {
         if (Witnessed(g, caster, target))
-            g.Log(Loc.T("Battle.Breath", Who(g, caster), Loc.Label(rule.Id)), LogTone.Danger);
+            g.Log(Loc.T("Battle.Breath", Who(g, caster), EnemySkills.Label(rule.Id)), LogTone.Danger);
+        bool fire = EnemySkills.Fiery(rule);
         List<(int, int)>? breath = g.Frames == null ? null : [];
-        int reachX = caster.X + rule.Range * (target.X - caster.X), reachY = caster.Y + rule.Range * (target.Y - caster.Y);
-        foreach (var (x, y) in Line(caster.X, caster.Y, reachX, reachY))
+        foreach (var (x, y) in SpellShapes.Breath(g, caster, target.X, target.Y))
         {
-            if (!g.Inside(x, y, caster.Z) || caster.Distance(x, y) > rule.Range) break;
-            Tile t = g.At(x, y, caster.Z);
-            if (!t.Passable && !t.Open) break;
             breath?.Add((x, y));
             Actor? victim = g.Player.Distance(x, y, caster.Z) == 0 ? g.Player : g.Occupant(x, y, caster.Z);
-            if (victim == null || !victim.Alive) continue;
+            if (!fire && (victim == null || !victim.Alive)) continue;
             int power = rule.PowerMax == rule.Power ? rule.Power : g.Roll(rule.Power, rule.PowerMax + 1);
-            Flora.Apply(g, victim, effect, power, caster, rule.Magic, SharedEffects.Seed(g, rule.Id, caster.Id), announce: false);
+            int amount = SpellShapes.Strength(Shape.吐息, power);
+            if (victim is { Alive: true }) EnemySkills.Impact(g, caster, victim, rule, effect, amount);
+            if (fire) Ignite(g, x, y, caster.Z, caster, [EnemySkills.Contact(g, caster, rule, amount)], rule.Magic);
         }
         if (breath != null) CombatVisuals.Breath(g, caster.Z, breath);
     }
@@ -363,24 +391,23 @@ public static partial class Sim
     internal static bool Skill(Game g, Actor caster, Actor target, string? charged = null)
     {
         int distance = caster.Distance(target);
-        if (Perception.Hidden(caster, target) || caster.Unconscious || caster.Silenced > 0 || caster.Cooldown > 0 || caster.Skills.Count == 0 || caster.Z != target.Z ||
-            caster.Schools == null && caster.Mp < Faiths.Cost(caster, EnemySkills.Default.Cost) &&
-                !caster.Skills.Any(s => caster.Mp >= Faiths.Cost(caster, EnemySkills.Get(s).Cost)) ||
-            distance > Math.Max(EnemySkills.MaxRange, caster.Schools == null ? 0 : 10) || !Clear(g, caster.X, caster.Y, target.X, target.Y, caster.Z)) return false;
+        if (caster.Unconscious || caster.Cooldown > 0 || caster.Skills.Count == 0 || caster.Z != target.Z ||
+            distance > EnemySkills.MaxRange && distance > EnemySkills.Reach(caster, 0) ||
+            Perception.Hidden(caster, target) || !Clear(g, caster.X, caster.Y, target.X, target.Y, caster.Z)) return false;
         bool boss = caster.Role == Role.Boss;
         bool tactical = !boss && caster.Wits == Intellect.高い;
         if (charged == null && !boss && !tactical && EnemySkills.Skip != 0 && g.Roll(EnemySkills.Skip) == 0) return false;
         string? known = charged ?? (tactical ? Tactics.BestSkill(g, caster, target, true) : g.Pick(caster.Skills));
         if (known == null) return false;
-        if (caster.SpellRanks.ContainsKey(known) && Discipline.Spell(g, known) is { } formula)
+        if (!EnemySkills.Custom(known) && (caster.SpellRanks.ContainsKey(known) || FixedFormulas.Is(Kind.Book, known)) &&
+            Discipline.Spell(g, known) is { } formula)
         {
-            if (caster.Mp < Faiths.Cost(caster, formula.Cost)) return false;
+            if (caster.Silenced > 0 || caster.Mp < Faiths.Cost(caster, formula.Cost)) return false;
             if (caster.Wits >= Intellect.人間並み && Tactics.FormulaScore(g, caster, target, formula, false) <= 0) return false;
             if (!Arcana.Cast(g, caster, target, formula)) return false;
             caster.Cooldown = g.Roll(3, 7);
             return true;
         }
-        if (FatalActions.ForbiddenSkill(caster, known)) return false;
         var rule = EnemySkills.Get(known);
         if (!EnemySkills.CanCast(g, caster, target, rule)) return false;
         if (charged == null && rule.Windup > 0)
@@ -413,8 +440,8 @@ public static partial class Sim
         }
         if (skill == "火矢") skill = "火炎";
         if (skill == "治癒") skill = "治癒の歌";
-        if (skill == "治癒の歌" && caster.Wits >= Intellect.人間並み && caster.Passives.Contains("Undead")) return false;
-        if (!ElementData.Attacks.ContainsKey(skill) && skill is not ("吸血" or "治癒の歌" or "地響き")) return false;
+        if (skill == "治癒の歌" && caster.Wits >= Intellect.人間並み && caster.HasTrait("IsUndead")) return false;
+        if (!ElementData.Attacks.ContainsKey(skill) && skill is not ("治癒の歌" or "地響き")) return false;
         string source = Who(g, caster) + "の" + skill;
         if (skill != "治癒の歌") CreatureLore.Engage(g, caster, target);
         int power = g.Roll(4, 9);
@@ -441,16 +468,11 @@ public static partial class Sim
             g.Log(Loc.T("Log.SimCombat.Skill.01", Who(g, caster), Loc.Label(known)), Ally(target) ? LogTone.Danger : LogTone.Normal);
         switch (skill)
         {
-            case "吸血":
-                CombatVisuals.Spell(g, caster, target, skill);
-                Harm(g, caster, target, 1, SpellAmplification.Apply(caster, power), source, "魔法");
-                // Stealing blood sustains vampires without applying a healing spell.
-                if (caster.Alive) Heal(caster, 2);
-                break;
             case "治癒の歌":
                 CombatVisuals.Spell(g, caster, caster, skill);
-                Heal(g, caster, SpellAmplification.Apply(caster, Math.Max(4, power)));
-                if (!caster.Passives.Contains("Undead") && Witnessed(g, caster, target)) g.Log(source + Loc.T("Log.SimCombat.Skill.03"));
+                Flora.Apply(g, caster, Essence.AllHeal, SpellAmplification.Apply(caster, Math.Max(4, power)),
+                    caster, true, announce: false, element: "神聖");
+                if (!caster.HasTrait("IsUndead") && Witnessed(g, caster, target)) g.Log(source + Loc.T("Log.SimCombat.Skill.03"));
                 break;
             case "地響き":
                 CombatVisuals.Spell(g, caster, target, skill);
@@ -472,7 +494,7 @@ public static partial class Sim
                     "魔力吸収" => 0,
                     _ => power
                 };
-                if (skill == "麻痺毒の矢" && caster.Passives.Contains("Sniper")) intensity += 4;
+                if (skill == "麻痺毒の矢" && caster.HasTrait("Sniper")) intensity += 4;
                 if (known == "火矢" || ElementData.Attacks[skill].Magic)
                     intensity = SpellAmplification.Apply(caster, intensity);
                 CombatVisuals.Spell(g, caster, target, known);

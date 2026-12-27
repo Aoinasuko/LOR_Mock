@@ -26,10 +26,11 @@ internal static partial class Faiths
             g.Log(Loc.T(p.NeedsOffering ? "Faith.Ignored" : "Faith.Today"));
             return true;
         }
+        bool cursed = p.BodyClock is { CurseCount: > 0 };
         if (!Sim.PrayerHeal(g, p)) return false;
         p.LastPrayerDay = Today(g);
         p.NeedsOffering = true;
-        g.Log(Loc.T("Faith.Answer", Name(g, god)));
+        g.Log(Loc.T(cursed ? "Faith.Purified" : "Faith.Answer", Name(g, god)));
         return true;
     }
 
@@ -49,7 +50,7 @@ internal static partial class Faiths
             .Where(d => SharedEffects.Of(d.Effect).Harmful && d.Power > 0).ToArray();
         var dose = powers.Length == 0 ? new Dose(Essence.Shock, 5, 100) : g.Pick(powers);
         g.Log(Loc.T("Faith.Punish", SharedEffects.Of(dose.Effect).Name));
-        Flora.Apply(g, p, dose.Effect, dose.Power, magic: true, seed: dose.Seed);
+        Flora.Apply(g, p, dose.Effect, dose.Power, magic: true, seed: dose.Seed, element: dose.Element, wound: dose.Wound);
         return true;
     }
 }

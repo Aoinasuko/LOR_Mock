@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Bestiary.HistoryMagic">It can know up to {0} spells from history.</Text>
+  <Text key="Bestiary.HistorySkill">It can know up to {0} techniques from history.</Text>
+  <Text key="Bestiary.WeaponRate">It may carry a weapon ({0}%).</Text>
+  <Text key="Bestiary.EquipRate">It may wear armor ({0}%).</Text>
+  <Text key="Bestiary.Resistant">{0} resistance</Text>
+  <Text key="Bestiary.Wound">It resists {0}.</Text>
+  <Text key="Bestiary.WoundInfo">Half damage and faster natural healing</Text>
+  <Text key="Bestiary.Sister">{0}, little sister</Text>
+</Language>

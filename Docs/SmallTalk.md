@@ -12,15 +12,20 @@
 
 ## MOD で台詞を追加する
 
-MOD の `XML/SmallTalk.xml` に `Line` を追加する。`id` は他の台詞と重ならない値にする。`axis` は [Personality.xml](../XML/Personality.xml) の `Axis` の ID、`side` は `left` または `right`。話者名とかぎ括弧は会話の表示時に付くので、`text` には台詞だけを書く。
+MOD の `XML/DialogueLineDef/Baker.xml` に `DialogueLineDef` を追加する。`ID` は他の台詞と重ならない値にする。`Axis` は [PersonalityAxisDef](../XML/PersonalityAxisDef/Personality.xml) の ID、`Side` は `left` または `right`。話者名とかぎ括弧は会話の表示時に付くので、`Text` には台詞だけを書く。
 
 ```xml
-<SmallTalk>
-  <Line id="example.baker" axis="generosity" side="left" text="小麦粉が余ったから、隣の家にもパンを焼いたよ。" />
-</SmallTalk>
+<Defs>
+  <DialogueLineDef>
+    <ID>example.baker</ID>
+    <Axis>generosity</Axis>
+    <Side>left</Side>
+    <Text>小麦粉が余ったから、隣の家にもパンを焼いたよ。</Text>
+  </DialogueLineDef>
+</Defs>
 ```
 
-英語の台詞を用意する場合は、同じ MOD の `Language/English/XML/SmallTalk.xml` に同じ ID で登録する。翻訳がなければ日本語の台詞を使う。
+英語の台詞を用意する場合は、同じ MOD の `Language/English/XML/DialogueLineDef.xml` に同じ ID で登録する。翻訳がなければ日本語の台詞を使う。
 
 ```xml
 <Language>
@@ -28,4 +33,4 @@ MOD の `XML/SmallTalk.xml` に `Line` を追加する。`id` は他の台詞と
 </Language>
 ```
 
-本体の [台詞一覧](../XML/SmallTalk.xml) と [英訳](../XML/Language/English/XML/SmallTalk.xml) も参照できる。
+本体の [台詞一覧](../XML/DialogueLineDef/SmallTalk.xml) と [英訳](../XML/Language/English/XML/DialogueLineDef.xml) も参照できる。

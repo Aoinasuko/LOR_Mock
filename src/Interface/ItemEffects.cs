@@ -20,6 +20,8 @@ internal sealed partial class Adventure
             string rate = (100.0 * m.Weight / total).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
             string line = unarmed == null ? Loc.T("Battle.Method", label, m.Percent, rate) :
                 Loc.T("Battle.NaturalPower", label, Loc.T("Battle.Part." + m.Part), m.PhysicalBase(unarmed), m.Percent, rate);
+            if (m.Element != "物理") line += "  " + Loc.Xml("Elements", m.Element, "name", m.Element);
+            if (m.OnHit is { } follow) line += "\n" + HitSpells.Describe(Essence.Damage, follow);
             if (m.Effect == "") return line;
             string effect = m.Effect switch
             {
@@ -81,8 +83,6 @@ internal sealed partial class Adventure
             if (affix.Kind == AffixKind.Burst) text += "\n" + OnStrike(affix.Target);
             yield return ("Strike", text);
         }
-        if (item.Kind == Kind.Armor)
-            yield return ("Equipped", Loc.T("ItemPage.Warmth", Society.Protection(item)));
         foreach (var sense in item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
             yield return ("Equipped", Loc.T("Gear.Detection", Loc.T(sense.Key == "赤外線" ? "Gear.Infrared" : "Gear.Telepathy"),
                 Math.Min(20, sense.Sum(f => f.Value))));

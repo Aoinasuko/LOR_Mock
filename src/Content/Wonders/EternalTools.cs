@@ -49,6 +49,4 @@ internal static partial class Wonders
         return radius;
     }
 
-    internal static bool EternalHeat(Actor actor) =>
-        actor.Bag.Exists(i => !i.WonderPaused && Of(i)?.Tool?.Source == "EternalTorch" && !Markets.Unpaid(i));
 }

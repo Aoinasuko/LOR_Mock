@@ -23,7 +23,7 @@ internal sealed partial class Adventure
             {
                 GuildService.Custom => "",
                 GuildService.Training => Loc.T("UI.GuildMenu.GuildMenu.01", rule.Fee, rule.Turns),
-                GuildService.Magic => Loc.T("UI.GuildMenu.GuildMenu.02", rule.Stock, b.Goods.Count, DeliveryText(b), rule.Fee),
+                GuildService.Magic => Loc.T("UI.GuildMenu.GuildMenu.02", b.SpellIds.Length, b.Goods.Count, DeliveryText(b), rule.Fee, ReservationText(b, rule)),
                 _ => Loc.T("UI.GuildMenu.GuildMenu.03", rule.Fee)
             };
             void Visit()
@@ -74,21 +74,13 @@ internal sealed partial class Adventure
             Loc.T("UI.GuildMenu.TrainingHall.10", rule.Fee));
     }
 
-    string SpellUse(string effect) => Discipline.Spell(g, effect) is { } f ? Arcana.Summary(g, f) : effect switch
-    {
-        "火矢" => Loc.T("UI.GuildMenu.SpellUse.01"),
-        "治癒" => Loc.T("UI.GuildMenu.SpellUse.02"),
-        "灯明" => Loc.T("UI.GuildMenu.SpellUse.03"),
-        "守護" => Loc.T("UI.GuildMenu.SpellUse.04"),
-        "鑑定" => Loc.T("UI.GuildMenu.SpellUse.05"),
-        _ => Spellcraft.Details(effect)
-    };
+    static string ReservationText(Branch b, GuildRule rule) =>
+        Loc.T("UI.GuildMenu.SpellHall.06", b.Reservations.Count, Math.Min(b.SpellIds.Length, rule.ReservationLimit));
 
     void SpellHall(Branch b, GuildRule rule, int tab = 0)
     {
         string[] names = [Loc.T("UI.GuildMenu.SpellHall.01"), Loc.T("UI.GuildMenu.SpellHall.02"), Loc.T("UI.GuildMenu.SpellHall.03")];
-        string pending = b.Order == "" ? "" : Loc.T("UI.GuildMenu.SpellHall.06", b.Order, (b.Requested == Kind.Book ? Loc.T("UI.GuildMenu.SpellHall.04") : Loc.T("UI.GuildMenu.SpellHall.05")));
-        string timing = DeliveryText(b) + pending;
+        string timing = DeliveryText(b) + "    " + ReservationText(b, rule);
         string Learned(string spell) => !SpellKnowledge.Unknown(P, spell) && P.SpellRanks.TryGetValue(spell, out int rank)
             ? Loc.T("UI.GuildMenu.Learned.01", rank) : Loc.T("UI.GuildMenu.Learned.02");
         var choices = new List<Row>();
@@ -97,7 +89,7 @@ internal sealed partial class Adventure
             foreach (var item in b.Goods)
             {
                 string notes = item.Identified
-                    ? Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power) : timing;
+                    ? Loc.T("UI.GuildMenu.SpellHall.09", timing, Learned(item.Effect), item.Power, item.Effect) : timing;
                 if (item.Identified && item.Kind == Kind.Scroll)
                     notes += "\n" + Loc.T("UI.GuildMenu.SpellHall.08");
                 choices.Add(new($"{Column(item.Label + ItemSuffix(item), 32)}{item.Price,3} G", ItemText(item, extra: notes),
@@ -108,16 +100,20 @@ internal sealed partial class Adventure
         else
         {
             Kind kind = tab == 1 ? Kind.Book : Kind.Scroll;
-            foreach (string spell in Guilds.Catalogue(g).Where(s => Discipline.CanInscribe(g, s, kind)))
+            foreach (var spell in Guilds.Catalogue(g, b).Where(f => kind == Kind.Book || SharedEffects.Allows(f, EffectSource.Scroll)))
             {
-                string terms = b.Order == "" ?
-                    Loc.T("UI.GuildMenu.SpellHall.13", rule.Fee) :
-                    Loc.T("UI.GuildMenu.SpellHall.14");
-                string details = $"{timing}\n\n{terms}\n\n{Learned(spell)}\n{SpellUse(spell)}";
-                choices.Add(new(spell + (kind == Kind.Book ? Loc.T("UI.GuildMenu.SpellHall.15") : Loc.T("UI.GuildMenu.SpellHall.16")), details,
-                    b.Order == "" ? () => Act(() => Guilds.Order(g, b, spell, kind)) : null,
-                    spell == b.Order && kind == b.Requested ? Gold : b.Order == "" ? Sky : Dim));
+                var reserved = b.Reservations.FirstOrDefault(r => r.SpellId == spell.Id);
+                bool canOrder = reserved == null && b.Reservations.Count < rule.ReservationLimit;
+                string terms = reserved != null
+                    ? Loc.T("UI.GuildMenu.Reserved", Loc.T(reserved.Kind == Kind.Book ? "UI.GuildMenu.SpellHall.04" : "UI.GuildMenu.SpellHall.05"))
+                    : canOrder ? Loc.T("UI.GuildMenu.SpellHall.13", rule.Fee) : Loc.T("UI.GuildMenu.SpellHall.14");
+                string details = $"{timing}\n{terms}\n{Learned(spell.Name)}\n{Arcana.Summary(g, spell)}";
+                string label = spell.Name + Loc.T(kind == Kind.Book ? "UI.GuildMenu.SpellHall.15" : "UI.GuildMenu.SpellHall.16");
+                choices.Add(new(reserved != null ? Loc.T("UI.GuildMenu.MarkReserved", label) : label, details,
+                    canOrder ? () => Act(() => Guilds.Order(g, b, spell.Id, kind)) : null,
+                    reserved != null ? Gold : canOrder ? Sky : Dim));
             }
+            if (choices.Count == 0) choices.Add(new(Loc.T("UI.GuildMenu.NoSpells"), timing));
         }
         Open($"{rule.Name}    /    {names[tab]}    /    {P.Gold} G", choices, GuildMenu, 0,
             Loc.T("UI.GuildMenu.SpellHall.17"), () => SpellHall(b, rule, Cycle(tab + TabStep, 3)));

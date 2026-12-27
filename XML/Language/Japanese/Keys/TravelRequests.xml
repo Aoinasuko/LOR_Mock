@@ -10,7 +10,7 @@
   <Text key="Request.Travel.Uncharted">未調査</Text>
   <Text key="Request.Travel.Checked">調査済</Text>
   <Text key="Request.Travel.DeliveryClue">届け先  {0}の{1}  {2}{3}
-預かった品を鞄から出し、本人の隣で [T] を押そう。</Text>
+預かった品を鞄から出し、本人の隣で [Shift+I] を押そう。</Text>
   <Text key="Request.Travel.SurveyClue">調査地点  {0}    入口  {1}
 依頼を受けてから指定の階に入ればよい。敵を倒す必要はない。</Text>
   <Text key="Request.Travel.HandOver">荷物を届ける</Text>

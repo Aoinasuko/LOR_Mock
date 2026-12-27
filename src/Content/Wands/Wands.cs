@@ -14,14 +14,14 @@ internal static class Wands
     sealed record Catalyst(MaterialDef Gem, int Charges, int Power);
     static Catalyst[] catalysts = [];
     static ItemDef[] designs = [];
-    static int minimum, maximum, gemWeight, stock, chestChance;
+    static int minimum, maximum, gemWeight, chestChance;
     public static int Fee { get; private set; }
 
     public static void Load() => Read(XmlData.Root("Wands.xml", "Wands"));
 
     internal static void Read(XElement root)
     {
-        root.Only("baseMin", "baseMax", "gemWeight", "fee", "stock", "chestChance");
+        root.Only("baseMin", "baseMax", "gemWeight", "fee", "chestChance");
         var gems = new List<Catalyst>();
         foreach (var e in root.Elements())
         {
@@ -35,9 +35,9 @@ internal static class Wands
         }
         if (gems.Count == 0) throw root.Error("触媒がありません。");
         int low = root.Number("baseMin", 2, 60);
-        (minimum, maximum, gemWeight, Fee, stock, chestChance) = (low, root.Number("baseMax", low, 60),
+        (minimum, maximum, gemWeight, Fee, chestChance) = (low, root.Number("baseMax", low, 60),
             root.Number("gemWeight", 1, 10000), root.Number("fee", 1, 999),
-            root.Number("stock", 1, 20), root.Number("chestChance", 0, 100));
+            root.Number("chestChance", 0, 100));
         catalysts = gems.ToArray();
         designs = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Wand).ToArray();
     }
@@ -93,8 +93,8 @@ internal static class Wands
         var gem = catalysts[rng.Next(catalysts.Length)];
         Mount(wand, gem);
         wand.Power += 8 + gem.Power;
-        var main = SharedEffects.Pick(rng, [Essence.Fire, Essence.Frost, Essence.Shock, Essence.HolyBurn, Essence.Vampire], EffectSource.Wand);
-        var secondary = SharedEffects.Pick(rng, [Essence.Pain, Essence.Stun, Essence.Poison, Essence.Paralysis, Essence.Drain], EffectSource.Wand);
+        var main = SharedEffects.Pick(rng, [Essence.Damage, Essence.Sword], EffectSource.Wand);
+        var secondary = SharedEffects.Pick(rng, [Essence.Pain, Essence.Stone, Essence.Poison, Essence.Paralysis, Essence.ManaLost], EffectSource.Wand);
         var shape = rng.Next(2) == 0 ? Shape.光線 : Shape.発射物;
         var method = shape == Shape.光線 ? Delivery.光線 : Delivery.魔力波;
         var id = $"ancient-wand-{wand.Id}";
@@ -106,10 +106,10 @@ internal static class Wands
         wand.Formula = new(id, wand.Effect, 0, 0, "", "", effects, "", true, true, 0, rng.Next(8, 11), 0, shape);
     }
 
-    public static void Stock(Game g, Actor mage, Random rng)
+    public static void Stock(Game g, Actor mage, Random rng, int count)
     {
         if (!Candidates(g).Any()) return;
-        for (int j = 0; j < stock; j++) mage.Bag.Add(Make(g, rng, mage.Level));
+        for (int j = 0; j < count; j++) mage.Bag.Add(Make(g, rng, mage.Level));
     }
 
     public static void Treasure(Game g, Item chest)

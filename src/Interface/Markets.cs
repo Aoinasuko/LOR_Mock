@@ -21,7 +21,7 @@ internal sealed partial class Adventure
         string balance = Loc.T("UI.Markets.MarketActions.03", P.Gold);
         if (g.Site(a.SiteId)?.Tribute is { Length: > 0 } tribute)
             balance = Loc.T("UI.Markets.MarketActions.04", tribute, P.Bag.Count(i => !i.Stolen && !Markets.Unpaid(i) && i.Name == tribute));
-        if (unpaid.Count > 0)
+        if (unpaid.Count > 0 && Society.PaymentBlock(g, a) == null)
         {
             string bill = string.Join("\n", unpaid.Select(i => Column(i.Label, 32) + Society.Cost(g, a, i)));
             menu.Add(new(Loc.T("UI.Markets.MarketActions.05") + total, Loc.T("UI.Markets.MarketActions.06", unpaid.Count, balance, bill),
@@ -50,7 +50,7 @@ internal sealed partial class Adventure
     {
         var owner = g.Actors.Find(a => a.Id == item.ShopId);
         var choices = new List<Row>();
-        if (owner != null && owner.Distance(P) == 1 && !Justice.Refuses(g, owner))
+        if (owner != null && Society.PaymentBlock(g, owner) == null)
             choices.Add(new(Loc.T("UI.Markets.ReturnMerchandise.01", Society.Cost(g, owner, item)),
                 Loc.T("UI.Markets.ReturnMerchandise.02", owner.DisplayName(g), ItemText(item)), () => Act(() => Society.Pay(g, owner, item)), Gold));
         choices.Add(new(Loc.T("UI.Markets.ReturnMerchandise.03"), ItemText(item),

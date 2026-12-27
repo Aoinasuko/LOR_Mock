@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FishingRuleDef>
+    <ID>default</ID>
+    <Skill>fishing</Skill>
+    <MinTiles>12</MinTiles>
+    <PerLevel>2</PerLevel>
+    <PerDexterity>2</PerDexterity>
+    <MinChance>5</MinChance>
+    <MaxChance>95</MaxChance>
+    <RodID>fishingRod</RodID>
+    <BaitID>fishingBait</BaitID>
+  </FishingRuleDef>
+</Defs>

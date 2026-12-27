@@ -13,7 +13,7 @@ public partial class Item
     public Item? FurnitureProduct;
 }
 
-internal enum TreeUse { Counter, Seat, Herb, Bed, Lamp, Scope, Nectar, Dummy, Chime, Aging, Hearth, Grill, Ration, Well, Kiln }
+internal enum TreeUse { Seat, Herb, Bed, Lamp, Scope, Nectar, Dummy, Chime, Aging, Hearth, Grill, Ration, Well, Kiln }
 
 public sealed class Item_TreeFurniture : Item_Behavior
 {
@@ -59,18 +59,21 @@ internal static class TreeFurniture
 
     internal static void Deliver(Game g, Actor merchant)
     {
-        if (merchant is not { Alive: true, Detained: false, Facility: Facility.Market, HomeZ: 0, Shop.Z: 0 } ||
-            !Markets.Fixed(merchant) || g.Site(merchant.SiteId) is not { TreeCity: true, IsTown: true } ||
-            g.At(merchant.HomeX, merchant.HomeY) is not { Facility: Facility.Market, StockProfile: null } ||
-            Markets.Stock(g, merchant).Any(i => i.ShopMade && Of(i) != null)) return;
+        if (!Markets.Fixed(merchant) || !merchant.Alive || merchant.Detained) return;
+        int count = ShopProfiles.For(g, merchant).TreeFurniture;
+        if (count == 0) return;
+        int existing = Markets.Stock(g, merchant).Count(i => i.ShopMade && Of(i) != null);
         var selection = ItemDefinitions.All.Values
-            .Where(d => d.Behavior is Item_TreeFurniture { Use: not TreeUse.Counter })
+            .Where(d => d.Behavior is Item_TreeFurniture)
             .Select(d => d.Id).Order(StringComparer.Ordinal).ToArray();
         if (selection.Length == 0) return;
         var random = ModApi.RandomFor(g, "Core.TreeFurniture.Stock", merchant.Id, Markets.Date(g));
-        var item = ItemDefinitions.Supply(g, selection[random.Next(selection.Length)]);
-        item.ShopMade = true;
-        Markets.Display(g, merchant, item);
+        for (int i = existing; i < count; i++)
+        {
+            var item = ItemDefinitions.Supply(g, selection[random.Next(selection.Length)]);
+            item.ShopMade = true;
+            Markets.Display(g, merchant, item);
+        }
     }
 
     internal static bool Place(Game g, Site city, int x, int y, int z, string id)
@@ -186,11 +189,6 @@ internal static class TreeFurniture
         }
         switch (use)
         {
-            case TreeUse.Counter:
-                var owner = g.Actors.Find(a => a.Alive && Markets.Fixed(a) && Markets.InsideShop(g, a, f.X, f.Y, f.Z));
-                if (owner != null) return Society.PayAtCounter(g, owner, f.X, f.Y, f.Z);
-                g.Log(Loc.T("Crown.Unstaffed"));
-                return false;
             case TreeUse.Seat:
                 p.Rest += power;
                 g.Log(Loc.T("Crown.Rest"));
@@ -208,7 +206,6 @@ internal static class TreeFurniture
                 break;
             case TreeUse.Well:
                 if (!drink && p.Burning > 0) Sim.Extinguish(g, p);
-                if (Sim.ThermalStress(g, p).Heat > 0) p.Exposure = Math.Max(0, p.Exposure - power);
                 g.Log(Loc.T(drink ? "Crown.Drink" : "Crown.Water"));
                 break;
             case TreeUse.Herb:

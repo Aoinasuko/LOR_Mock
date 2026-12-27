@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GuildDef>
+    <ID>fighters</ID>
+    <Label>戦士ギルド</Label>
+    <Service>Training</Service>
+    <Chance>72</Chance>
+    <Fee>12</Fee>
+    <Turns>720</Turns>
+  </GuildDef>
+  <GuildDef>
+    <ID>mages</ID>
+    <Label>魔術師ギルド</Label>
+    <Service>Magic</Service>
+    <Chance>60</Chance>
+    <Fee>5</Fee>
+    <Stock>10</Stock>
+    <ReservationLimit>3</ReservationLimit>
+  </GuildDef>
+  <GuildDef>
+    <ID>thieves</ID>
+    <Label>盗賊ギルド</Label>
+    <Service>Fence</Service>
+    <Chance>38</Chance>
+    <Fee>10</Fee>
+  </GuildDef>
+</Defs>

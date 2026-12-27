@@ -32,7 +32,7 @@ public partial class Game
 internal static partial class Family
 {
     internal sealed record Race(CreatureDefinition Body, int Min, int Max, int Life, int Spread, string Heritage, Growth Timing,
-        int[] Stats, int HalfChance, int Dominance, EcologyRule Ecology);
+        int[] Stats, int HalfChance, int Dominance, EcologyRule Ecology, int HpRate, int MpRate);
     internal sealed record Growth(int Gestation, int Infancy, int Youth, int AdultAge = 13);
     static Growth timing = new(45, 15, 60);
     internal static Growth Stages(Actor who) => Races.GetValueOrDefault(RaceId(who))?.Timing ?? timing;
@@ -66,13 +66,13 @@ internal static partial class Family
                 continue;
             }
             if (e.Name != "Race") throw e.Error("Race または Sexless を設定してください。");
-            e.Only("name", "minAge", "maxAge", "life", "spread", "heritage", "筋力", "耐久", "器用", "知力", "魔力", "魅力",
-                "gestation", "infancy", "youth", "adultDays", "adultAge", "playable", "dominance", "halfChance", "ecology");
+            e.Only("name", "minAge", "maxAge", "life", "spread", "heritage", "strength", "endurance", "dexterity", "intelligence", "magic", "charisma",
+                "gestation", "infancy", "youth", "adultDays", "adultAge", "playable", "dominance", "halfChance", "ecology", "hpRate", "mpRate");
             string key = e.Required("name");
             var people = CreatureDefinitions.TownRaces.FirstOrDefault(p => p.Type.Name == key);
             var body = people?.Type ?? byRace[key].FirstOrDefault(c => !c.Juvenile && !c.Boss) ?? byRace[key].FirstOrDefault()
                 ?? throw e.Error($"{key} に対応する生物がありません。");
-            int[] stats = Stats.All.Select(s => e.Number(s.ToString(), 1, 99)).ToArray();
+            int[] stats = new[] { "strength", "endurance", "dexterity", "intelligence", "magic", "charisma" }.Select(key => e.Number(key, 1, 99)).ToArray();
             int life = e.Number("life", 1, 99999);
             int min = e.Number("minAge", 0, life);
             int days = e.IntOr("adultDays", e.IntOr("youth", timing.Youth, 1, 1200), 1, 1200);
@@ -82,7 +82,7 @@ internal static partial class Family
             var ecology = Ecology.Rule(e, e.Required("ecology"));
             if (!Races.TryAdd(key, new(body, min, e.Number("maxAge", min, life), life,
                 e.Number("spread", 0, life), e.Required("heritage"), stages, stats, Chance(e) ?? 10000,
-                e.IntOr("dominance", 10, 1, 10000), ecology)))
+                e.IntOr("dominance", 10, 1, 10000), ecology, e.IntOr("hpRate", 100, 1, 1000), e.IntOr("mpRate", 100, 0, 1000))))
                 throw e.Error($"{key} の種族設定が重複しています。");
             if (e.Flag("playable"))
             {
@@ -115,6 +115,19 @@ internal static partial class Family
     static int Today(Game g) => g.Year * 120 + g.Day;
     static Random RandomFor(Game g, int key, int date = 0) =>
         new(unchecked((g.Seed * 39989) ^ (key * 91771) ^ (date * 719)));
+    internal static void SetRates(Actor a)
+    {
+        if (!Races.TryGetValue(RaceId(a), out var race)) return;
+        if (BloodOf(a) is not { Count: > 1 } blood)
+        {
+            (a.HpRate, a.MpRate) = (race.HpRate, race.MpRate);
+            return;
+        }
+        int Blend(Func<Race, int> select) => (int)Math.Round(
+            blood.Sum(p => p.Value * select(Races[p.Key])), MidpointRounding.AwayFromZero);
+        (a.HpRate, a.MpRate) = (Blend(r => r.HpRate), Blend(r => r.MpRate));
+    }
+
     public static int Life(string race) => Races[race].Life;
     public static string Age(Game g, string race) => g.Roll(Races[race].Min, Races[race].Max + 1).ToString();
     static int Years(Actor a) => a.Age.Length == 0 ? -1 : int.TryParse(a.Age, out var age) ? age :
@@ -138,6 +151,7 @@ internal static partial class Family
         if (a.Parents == null)
         {
             SpawnAncestry(g, a, kind);
+            if (a.Ancestry != null) SetRates(a);
             if (kind.Juvenile)
             {
                 a.BornOn = a.AgedOn = Today(g);
@@ -214,6 +228,7 @@ internal static partial class Family
         baby.Ancestry = null;
         Races[main].Body.Apply(baby);
         baby.Parents = parents;
+        SetRates(baby);
         int Blend(Func<Race, int> select) => (int)Math.Round(
             parents.Blood.Sum(p => p.Value * select(Races[p.Key])), MidpointRounding.AwayFromZero);
         // A mixed lineage can inherit flight even if the primary parent has no wings.
@@ -237,12 +252,11 @@ internal static partial class Family
         Stats.Initialize(baby, Stats.All.Select(s => Blend(r => r.Stats[(int)s])).ToArray());
         baby.Attack = Blend(r => r.Body.Attack);
         baby.Defense = Blend(r => r.Body.Defense);
-        baby.MinTemp = Blend(r => r.Body.MinTemp);
-        baby.MaxTemp = Blend(r => r.Body.MaxTemp);
         baby.Innate.Clear();
         foreach (string element in ElementData.Names)
         {
-            int points = Blend(r => r.Body.Affinities.GetValueOrDefault(element));
+            // Subtract the primary race's active trait once when blending bloodlines.
+            int points = Blend(r => Traits.NativeWard(r.Body, element)) - Traits.Bonus(baby, TraitKind.Ward, element);
             if (points != 0) baby.Innate.Add(element, points);
         }
         baby.Description = parents.Looks;

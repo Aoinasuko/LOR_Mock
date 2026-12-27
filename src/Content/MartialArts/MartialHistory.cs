@@ -6,7 +6,7 @@ internal static partial class MartialArts
 
     static readonly string[] schoolOrigins = ["MartialHistory.School", "MartialHistory.Contest",
         "MartialHistory.Escort", "MartialHistory.Patrol"];
-    static Style[] styles = [];
+    static Style[] styles = [], writtenStyles = [];
     static string[] schools = [], useEffects = [], hitEffects = [], breathEffects = [];
     static int annual, wartime, ancientMin, ancientMax;
 
@@ -26,7 +26,8 @@ internal static partial class MartialArts
             string[] Words(string key) => e.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries);
             string[] Names(string key)
             {
-                string[] values = Loc.Xml("MartialArts", e.Required("id"), key, e.Required(key)).Split('|', StringSplitOptions.TrimEntries);
+                string[] values = Loc.XmlList("MartialArts", e.Required("id"), key,
+                    e.Required(key).Split('|', StringSplitOptions.TrimEntries));
                 if (values.Contains("")) throw e.Error("技能名に空の候補があります。");
                 return values;
             }
@@ -59,6 +60,7 @@ internal static partial class MartialArts
                 case "Style":
                     e.Only("id", "equipment", "debut", "min", "max", "endings");
                     var form = e.Choice<ArtForm>("id");
+                    if (form == ArtForm.Self) throw e.Error("自発の流派には Guard を指定してください。");
                     int min = e.Number("min", 1, 300);
                     var equipment = Words("equipment");
                     foreach (var id in equipment)
@@ -67,6 +69,7 @@ internal static partial class MartialArts
                         {
                             ArtForm.Guard or ArtForm.Bash => id == "shield",
                             ArtForm.Breath => id == "head",
+                            ArtForm.Gaze or ArtForm.Mist => id == "natural",
                             _ => ItemDefinitions.All.TryGetValue(id, out var item) && item.Kind == Kind.Weapon && Gear.Starter(id)
                         };
                         if (!valid) throw e.Error($"技能に使えない武具です。「{id}」");
@@ -79,6 +82,8 @@ internal static partial class MartialArts
         if (!names || !effects || list.Count == 0 || list.DistinctBy(s => s.Form).Count() != list.Count)
             throw root.Error("Names、Effects、重複のない Style が必要です。");
         styles = list.ToArray();
+        writtenStyles = styles.Where(s => s.Form is not (ArtForm.Gaze or ArtForm.Mist)).ToArray();
+        if (writtenStyles.Length == 0) throw root.Error("技能書にできる流派が必要です。");
     }
 
     static T Sample<T>(Random rng, T[] pool) => pool[rng.Next(pool.Length)];
@@ -121,7 +126,7 @@ internal static partial class MartialArts
             : Loc.T(Sample(rng, schoolOrigins), site.Name, name);
         string equipment = debut ? style.Equipment[0] : Sample(rng, style.Equipment);
         int level = debut ? 1 : rng.Next(1, ancient ? 36 : Math.Min(26, 5 + g.Year / 40));
-        int range = form is ArtForm.Wave or ArtForm.Pierce or ArtForm.Breath ? rng.Next(3, 9) : 1;
+        int range = form == ArtForm.Breath ? 5 : form is ArtForm.Gaze or ArtForm.Mist ? rng.Next(3, 9) : 1;
         int hits = form == ArtForm.Flurry ? debut ? 2 : rng.Next(2, 5) : 1;
         int duration = form == ArtForm.Guard ? rng.Next(3, 8) : 0;
         string use = form == ArtForm.Guard || rng.Next(100) < (ancient ? 38 : 21) ? Sample(rng, useEffects) : "";
@@ -129,14 +134,33 @@ internal static partial class MartialArts
         {
             ArtForm.Guard => "",
             ArtForm.Breath => debut ? breathEffects[0] : Sample(rng, breathEffects),
+            ArtForm.Gaze or ArtForm.Mist => Sample(rng, hitEffects),
             ArtForm.Strike when debut => hitEffects[0],
             _ => rng.Next(100) < (ancient ? 82 : 58) ? Sample(rng, hitEffects) : ""
         };
-        int chance = hit == "" ? 0 : form == ArtForm.Breath || debut ? 100 : rng.Next(4, 11) * 10;
+        int chance = hit == "" ? 0 : form is ArtForm.Breath or ArtForm.Gaze or ArtForm.Mist || debut ? 100 : rng.Next(4, 11) * 10;
         int cooldown = rng.Next(3, 7) + duration + hits - 1 + range / 3 + (use != "" ? 2 : 0) + (hit != "" ? 1 : 0);
+        Shape shape = form switch
+        {
+            ArtForm.Gaze => Shape.視線, ArtForm.Mist => Shape.霧, ArtForm.Breath => Shape.吐息,
+            ArtForm.Sweep => Shape.円, ArtForm.Guard => Shape.自己中心, _ => Shape.接触
+        };
+        cooldown = SpellShapes.Cost(shape, cooldown);
+        string Feature(string key) => SharedEffects.Skill(key, out var op) ? Flora.Label(op) : key;
+        string elements = string.Join("と", new[] { hit, use }.Where(x => x != "").Select(Feature).Distinct());
+        if (elements == "") elements = form switch { ArtForm.Flurry => "連撃", ArtForm.Bash => "打撃", _ => "斬撃" };
+        string title = ItemNames.Title(g, new Item { Id = g.Arts.Count + 1 }, site.Id);
+        string final = $"{elements}の{SpellShapes.Title(shape)}『{title}』";
+        for (int i = 2; g.Arts.Any(a => a.Name == final); i++) final = $"{elements}の{SpellShapes.Title(shape)}『{title}{i}』";
+        origin = origin.Replace(name, final);
+        name = final;
+        int power = rng.Next(style.Min, style.Max + 1);
+        bool natural = form is ArtForm.Gaze or ArtForm.Mist;
+        // Mists receive their strength modifier once, when the field spreads.
+        int strength = natural ? power : SpellShapes.Strength(shape, rng.Next(3, 9) + level / 5 + (ancient ? 3 : 0));
         var art = new MartialArt(g.Arts.Count + 1, name, ancient ? 0 : g.Year, site.Id, origin, form, equipment,
-            level, cooldown, rng.Next(style.Min, style.Max + 1), range, hits, use, hit,
-            rng.Next(3, 9) + level / 5 + (ancient ? 3 : 0), chance, duration, ancient);
+            level, cooldown, natural ? 0 : SpellShapes.Strength(shape, power), range, hits, use, hit,
+            strength, chance, duration, ancient);
         g.Arts.Add(art);
         if (!ancient && g.Year > g.HistoryYears) g.History.Add(new(g.Year, origin, site.Id));
         return art;
@@ -146,7 +170,7 @@ internal static partial class MartialArts
     {
         var rng = ModApi.RandomFor(g, "Core.MartialArts.Caches", 0, 0);
         int count = rng.Next(ancientMin, ancientMax + 1);
-        var ordinary = g.Arts.Where(a => !a.Ancient).ToArray();
+        var ordinary = Published(g);
         var sites = g.Sites.Where(s => s.Kind == SiteKind.Dungeon && s.MinZ < 0).ToArray();
         rng.Shuffle(sites);
         // Keep at least one ancient text in the short ruins, even on sparse maps.
@@ -166,7 +190,7 @@ internal static partial class MartialArts
                 var floors = CacheFloors(g, site, z).Where(p => !occupied.Contains((p.X, p.Y, z))).ToArray();
                 if (floors.Length == 0) continue;
                 var (x, y) = Sample(rng, floors);
-                var art = ancient ? Invent(g, rng, site, Sample(rng, styles), ancient: true) : ordinary[i - count];
+                var art = ancient ? Invent(g, rng, site, Sample(rng, writtenStyles), ancient: true) : ordinary[i - count];
                 var book = Manual(g, art);
                 (book.X, book.Y, book.Z) = (x, y, z);
                 occupied.Add((x, y, z));
@@ -174,7 +198,7 @@ internal static partial class MartialArts
                 placed = true;
                 break;
             }
-            if (!placed) throw new InvalidDataException("技術書を置ける迷宮や遺跡がありません。");
+            if (!placed) throw new InvalidDataException("技能書を置ける迷宮や遺跡がありません。");
         }
     }
 

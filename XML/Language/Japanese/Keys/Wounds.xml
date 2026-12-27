@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Wound.Pain">痛み {0}/{1}</Text>
+  <Text key="Wound.Wet">濡れ {0}</Text>
+  <Text key="Wound.Destroyed">{0}は破壊された。</Text>
+  <Text key="Wound.Overcast">
+全体HPが尽きて死亡する。</Text>
+  <Text key="Wound.Worse">悪化中</Text>
+  <Text key="Wound.Hurt">痛み {0}</Text>
+</Language>

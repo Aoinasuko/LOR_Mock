@@ -77,9 +77,10 @@ internal static partial class Faiths
             string id = e.Required("id");
             string Tr(string field) => Loc.Xml("Faiths", id, field, e.Required(field));
             static string[] Split(string? text) => (text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            var god = new God(id, Tr("name"), Split(Tr("names")), Tr("description"), [],
+            var names = Loc.XmlList("Faiths", id, "names", e.Required("names").Split('|', StringSplitOptions.TrimEntries));
+            var god = new God(id, Tr("name"), names, Tr("description"), [],
                 Split((string?)e.Attribute("items")).ToHashSet(), ModHooks.Bind<Faith_Behavior>(e));
-            if (god.Names.Length == 0 || !ById.TryAdd(id, god)) throw e.Error($"神の候補名が空か、ID {id} が重複しています。");
+            if (names.Length == 0 || names.Contains("") || !ById.TryAdd(id, god)) throw e.Error($"神の候補名が空か、ID {id} が重複しています。");
             foreach (var name in Split((string?)e.Attribute("likes")))
             {
                 if (!Enum.TryParse<Kind>(name, out var k) || !Enum.IsDefined(k)) throw e.Error($"不明な供物の分類 {name}");

@@ -451,61 +451,46 @@ Sold at {0}
   <Text key="UI.Frontispiece.Paint.01">L E G E N D S   O F   R E S A N A G I A</Text>
   <Text key="UI.Healing.PartState.01">Missing</Text>
   <Text key="UI.Healing.PartState.02">Bleeding</Text>
-  <Text key="UI.Healing.PartState.03">Frostbite</Text>
+  <Text key="UI.Healing.PartState.03">Scar</Text>
   <Text key="UI.Healing.PartState.04">Prosthetic arm</Text>
   <Text key="UI.Healing.PartState.05">Prosthetic leg</Text>
   <Text key="UI.Healing.FailureWarning.01">HP</Text>
   <Text key="UI.Healing.FailureWarning.02">Core HP</Text>
   <Text key="UI.Healing.FailureWarning.03">Organ failure    {0} −{1} per turn
-Regrow the missing part before {2} reaches zero.
 </Text>
-  <Text key="UI.Healing.LossAdvice.01">Prosthetic arm</Text>
-  <Text key="UI.Healing.LossAdvice.02">Prosthetic leg</Text>
-  <Text key="UI.Healing.Healing.01">Normal healing cannot restore missing parts.</Text>
   <Text key="UI.Healing.Healing.02">Choose a treatment</Text>
   <Text key="UI.Healing.Healing.03">Whole body</Text>
-  <Text key="UI.Healing.Healing.04">Heal each part by the normal amount, including frostbite. All treatments restore twice that amount of overall HP.
-</Text>
+  <Text key="UI.Healing.Healing.04">Each part ×1   HP ×2</Text>
   <Text key="UI.Healing.Healing.05">One body part</Text>
-  <Text key="UI.Healing.Healing.06">Heal wounds on one part by up to twice the normal amount.
-</Text>
-  <Text key="UI.Healing.Healing.07">No injured parts to treat.
-</Text>
+  <Text key="UI.Healing.Healing.06">Selected part ×2</Text>
+  <Text key="UI.Healing.Healing.07">No injured parts</Text>
   <Text key="UI.Healing.Healing.08">One wound</Text>
-  <Text key="UI.Healing.Healing.09">Treat a single wound at up to three times the normal amount. Focus on deep cuts to stop bleeding.</Text>
-  <Text key="UI.Healing.Healing.10">No wounds to treat.
-</Text>
-  <Text key="UI.Healing.Healing.11">No item, MP or time is spent before confirmation.</Text>
+  <Text key="UI.Healing.Healing.09">Selected wound ×3</Text>
+  <Text key="UI.Healing.Healing.10">No wounds</Text>
   <Text key="UI.Healing.LayerInfo.01">Internal    Inside {0}
 </Text>
-  <Text key="UI.Healing.LayerInfo.02">Hits to {0} have a {1}% chance of reaching this part.
-</Text>
-  <Text key="UI.Healing.LayerInfo.03">Damage is 50% of the HP lost by the outer part.</Text>
+  <Text key="UI.Healing.LayerInfo.02">A wound to {0} may reach this part.</Text>
   <Text key="UI.Healing.LayerInfo.04">External    Takes direct hits</Text>
   <Text key="UI.Healing.LayerInfo.05">
 
-Chance of internal injury
+Internal parts
 </Text>
-  <Text key="UI.Healing.LayerInfo.06">
+  <Text key="UI.Healing.InjuryLabel.01">    No natural healing</Text>
+  <Text key="UI.Healing.InjuryLabel.02">    Bleeding</Text>
+  <Text key="UI.Healing.InjuryDetail.01">{0}    {1} min ago
+</Text>
+  <Text key="UI.Healing.Part.02">Oldest wounds first   ×2
 
-Internal parts take 50% of actual HP lost.</Text>
+</Text>
+  <Text key="UI.Healing.One.02">Selected wound ×3</Text>
   <Text key="UI.Healing.HealthRows.01">Health and wounds</Text>
   <Text key="UI.Healing.HealthRows.02">Poison {0}   {1}
 
 </Text>
   <Text key="UI.Healing.HealthRows.03">
 
-Natural healing  {0}%    Wounds {1}
-</Text>
-  <Text key="UI.Healing.HealthRows.04">Regrow lost parts with potions, spells or church services.
-[↑↓] Inspect parts and wounds</Text>
+Natural healing  {0}%    Wounds {1}</Text>
   <Text key="UI.Healing.HealthRows.05">[VITAL] </Text>
-  <Text key="UI.Healing.HealthRows.06">
-
-Prosthesis equipped. The part is lost again if it breaks.</Text>
-  <Text key="UI.Healing.HealthRows.07">
-
-[q] Potions    [r] Scrolls    [m] Healing spells</Text>
   <Text key="UI.Healing.Health.01">Wounds</Text>
   <Text key="UI.Healing.Health.02">Resistances</Text>
   <Text key="UI.Healing.Health.03">Mutations</Text>
@@ -520,14 +505,10 @@ Prosthesis equipped. The part is lost again if it breaks.</Text>
   <Text key="UI.Healing.Health.08">{0}    {1:+0;-0;±0}    {2}%
 </Text>
   <Text key="UI.Healing.Health.09">{0}    Whole body {1:+0;-0;±0}</Text>
-  <Text key="UI.Healing.Health.10">
-5% per rank, up to ±20 ranks.
-Magic resistance also applies to spells.</Text>
   <Text key="UI.Healing.Health.11">[Mutation] Your body is {0}.
 
 {1}</Text>
   <Text key="UI.Healing.Health.12">No mutations</Text>
-  <Text key="UI.Healing.Health.13">Mutation potions and chaos can permanently change your body.</Text>
   <Text key="UI.Healing.Health.14">Health    /    {0}    /    {1}</Text>
   <Text key="UI.Healing.Health.15">[Tab] Wounds / Resistances / Mutations</Text>
   <Text key="UI.Log.RecordText.01">Here</Text>
@@ -645,7 +626,7 @@ To run diagonally, hold Shift and press numpad 7, 9, 1 or 3.
 The dragon's breath ignores the resistances of any body part it touches. Bring strong gear, healing potions and companions.
 Defeat the dragon and receive the Blood of Immortality for {0}. You can keep adventuring afterwards.</Text>
   <Text key="UI.Records.Help.14">02   Your first day</Text>
-  <Text key="UI.Records.Help.15">Use [V] to locate the tavern. Walk to the entrance, stand beside someone and press [T] for rumors. Hire a mercenary for 35 G.
+  <Text key="UI.Records.Help.15">Use [V] to locate the tavern. Walk to the entrance, stand beside someone and press [Shift+I] for rumors. Hire a mercenary for 35 G.
 
 [r] Read the book of identification. Consider buying a book of fire arrows from a magic shop.
 
@@ -661,7 +642,9 @@ Eating plants reveals their effects. Appraisal also reveals how they spread.
 [f] Fire your bow.
 [/] or [L] Toggle the log. Up and Down scroll.</Text>
   <Text key="UI.Records.Help.18">04   Towns and companions</Text>
-  <Text key="UI.Records.Help.19">[T] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
+  <Text key="UI.Records.Help.19">[t] Treat a body part with a potion, a plant or a dressing.
+[Shift+F] Throw an item.
+[Shift+I] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
 [Shift+I] Choose a direction to interact with a neighbor, name a pet or attack.
 [V] Check a town's facilities. Every layout is different.
 [@] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
@@ -704,6 +687,10 @@ Choose a town, village or dungeon you have visited on the map. Travel takes five
   <Text key="UI.Records.Help.45">12   Depths and pursuit</Text>
   <Text key="UI.Records.Help.47">13   Pack and speed</Text>
   <Text key="UI.Records.Help.49">14   Wounds and treatment</Text>
+  <Text key="UI.Records.Help.50">[h] Body parts, wounds and pain    [Tab] Resistances and mutations
+[t] Choose a remedy and a body part.
+
+Bandages and regeneration stop bleeding. Healing restores vitality and the affected part.</Text>
   <Text key="UI.Records.Help.51">15   Gear proficiency</Text>
   <Text key="UI.Records.Help.53">16   Elements and mutation</Text>
   <Text key="UI.Records.Help.55">17   Technology and museum</Text>
@@ -715,7 +702,7 @@ Press [Shift+T], cycle visible enemies with [Tab] or move the cursor, then press
   <Text key="UI.Records.Help.61">20   Roads and hideouts</Text>
   <Text key="UI.Records.Help.63">21   Family and succession</Text>
   <Text key="UI.Records.Help.64">[Shift+P] Family tree
-[T] Propose to a close adult friend.
+[Shift+I] Propose to a close adult friend.
 [Shift+R] Rest beside your spouse.
 
 After death, wait two seconds and press [Enter] to see the tombstone. Press [A] to advance two years. Choose a surviving child to inherit their body and skills.
@@ -734,11 +721,11 @@ Thieves buy stolen goods and trade slaves.</Text>
   <Text key="UI.Records.Help.73">26   Fishing and cooking</Text>
   <Text key="UI.Records.Help.74">Buy a rod and bait at a market. At the edge of a sea, river or pond, press [Shift+G]. Choose the direction of the water to cast. Each cast costs one bait and trains Fishing. Watch out for poisonous fish.
 
-Use [Shift+F] for cooking over a fire or in a travel pot and for butchering carcasses. With [A] a butcher knife can harvest meat and organs from an unconscious target. This kills the target. Learn recipes with [T] or try two ingredients with seasoning.</Text>
+Use [Shift+C] for cooking over a fire or in a travel pot and for butchering carcasses. With [A] a butcher knife can harvest meat and organs from an unconscious target. This kills the target. Learn recipes with [Shift+I] or try two ingredients with seasoning.</Text>
   <Text key="UI.Records.Help.75">27   Smithing and tools</Text>
   <Text key="UI.Records.Help.77">28   Brewing and books</Text>
-  <Text key="UI.Records.Help.78">[T] Learn recipes at a magic shop.
-[Shift+F] Brew at an alchemy bench or bind a book at a writing desk.
+  <Text key="UI.Records.Help.78">[Shift+I] Learn recipes at a magic shop.
+[Shift+C] Brew at an alchemy bench or bind a book at a writing desk.
 
 [r] Read a spellbook. Success grants 5–30 casts. Failure can cause confusion or a magical surge. Ordinary books last 3–5 readings. Powerful books last 1–2.
 
@@ -751,9 +738,9 @@ Ordinary magic scrolls are single-use.</Text>
 
 Cast with [m], read a scroll with [r] or throw a potion from [I]. Move the cursor or use [Tab] to cycle, [Home] to center and [Enter] to cast. Rays pierce. Projectiles strike the first body. Place traps and mist on the ground. Explosions can hit you.</Text>
   <Text key="UI.Records.Help.85">32   Requests and rewards</Text>
-  <Text key="UI.Records.Help.86">Press [Shift+J] beside a board (?) or talk to a resident with [T]. Deliver herbs, goods, meat or fresh fish, or hunt a named outlaw. Check the species and suggested waters before fishing. Keep the fish whole and raw.
+  <Text key="UI.Records.Help.86">Press [Shift+J] beside a board (?) or talk to a resident with [Shift+I]. Deliver herbs, goods, meat or fresh fish, or hunt a named outlaw. Check the species and suggested waters before fishing. Keep the fish whole and raw.
 
-Check active requests with [Shift+J]. The board changes on days 1 and 16 of each season. Report back with [T] before the deadline to earn rewards and trust.</Text>
+Check active requests with [Shift+J]. The board changes on days 1 and 16 of each season. Report back with [Shift+I] before the deadline to earn rewards and trust.</Text>
   <Text key="UI.Records.Help.87">33   Tavern informants</Text>
   <Text key="UI.Records.Help.89">34   Witnesses to raids</Text>
   <Text key="UI.Records.Help.91">35   Logging and mining</Text>
@@ -763,7 +750,7 @@ Use an axe on trees or a pick on rock. Dig down with a shovel on the surface and
 
 [B] Build stairs to climb back up.</Text>
   <Text key="UI.Records.Help.93">36   Building and furniture</Text>
-  <Text key="UI.Records.Help.94">[T] Learn plans from shopkeepers.
+  <Text key="UI.Records.Help.94">[Shift+I] Learn plans from shopkeepers.
 [B] Choose a direction. [5] or [.] selects your tile.
 [Tab] Switch between Terrain and Furniture.
 Pick a material to build or select an existing object to use or dismantle.
@@ -870,9 +857,6 @@ Research based on this species</Text>
   <Text key="UI.Sidebar.DrawConditions.04">Unconscious until {0} HP</Text>
   <Text key="UI.Sidebar.DrawConditions.05">Poison {0}</Text>
   <Text key="UI.Sidebar.DrawConditions.06">Hunger</Text>
-  <Text key="UI.Sidebar.DrawConditions.07">Cold</Text>
-  <Text key="UI.Sidebar.DrawConditions.08">Hot</Text>
-  <Text key="UI.Sidebar.DrawConditions.09">Recovering</Text>
   <Text key="UI.Sidebar.DrawConditions.10">Afloat</Text>
   <Text key="UI.Sidebar.DrawConditions.11">Raft</Text>
   <Text key="UI.Sidebar.DrawConditions.12">Lit {0}</Text>
@@ -952,7 +936,7 @@ Chance {0}%. Theft and dexterity help.</Text>
   <Text key="UI.Museum.DrawMuseum.13">[Esc] Back</Text>
   <Text key="UI.Museum.DrawMuseum.14">[Up/Down] Exhibit   [Letter] Select   [←→] Details   [Tab] Next   [Del] Remove   [Esc] Back</Text>
   <Text key="UI.Museum.Pages">[Numpad 4/6] Previous/next page</Text>
-  <Text key="UI.Errands.ErrandList.12">[Shift+J] at the board (?) or [T] next to a resident.
+  <Text key="UI.Errands.ErrandList.12">[Shift+J] at the board (?) or [Shift+I] next to a resident.
 Expired jobs disappear, even if accepted.</Text>
   <Text key="UI.Errands.ErrandList.17">    /    Every {0} days</Text>
   <Text key="UI.Family.RestOptions.01">
@@ -968,5 +952,12 @@ Watch for enemies outdoors.</Text>
 
 </Text>
   <Text key="UI.Family.RestOptions.09">{0} will conceive and give birth in {1} days.</Text>
-  <Text key="UI.Records.Service.07">Cure poison and wounds (12 G). For regrowth, visit the church ({0}).</Text>
+  <Text key="UI.Records.Service.07">Cure poison and wounds (12 G).</Text>
+  <Text key="UI.Records.Help.96">At 20% vitality you pass out. At 30% you wake. Below zero you die.
+Losing your head, neck, torso or brain is fatal.
+
+Pain weakens attacks and spellcasting. Staunch bleeding wounds.
+Being wet reduces fire damage and increases shock damage.
+
+[h] Health  [t] Tend</Text>
 </Language>

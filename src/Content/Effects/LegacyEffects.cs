@@ -18,28 +18,17 @@ public static partial class Sim
             case Essence.Choke: Hit(1, "吸入傷"); return;
             case Essence.Frostbite: Hit(1, "凍傷"); return;
             case Essence.HolyBurn: Hit(1, "火傷"); return;
-            case Essence.Cut: Hit(1, "切傷"); return;
-            case Essence.SoulBurn: Hit(HitLocation(g, a), "魂消耗"); return;
+            case Essence.Cut: Hit(1, "Cut"); return;
+            case Essence.SoulBurn: Hit(HitLocation(g, a), "Soul"); return;
             case Essence.Quake:
                 ExposeGear(g, a, Hazard.Impact, power * 3);
                 Hit(4, "打撲"); Hit(5, "打撲");
                 return;
             case Essence.Vampire:
-                Hit(1, "吸血");
+                Hit(1, "Puncture");
                 if (source is { Alive: true } && source != a) Heal(source, 2);
                 return;
             case Essence.Conduct: Conduct(g, source, a, power, magic); return;
-            case Essence.Identify:
-                if (a.Bag.Concat(Society.Equipped(a)).FirstOrDefault(i => !Markets.Unpaid(i) &&
-                    (a == g.Player ? PlantKnowledge.NeedsAppraisal(g, i) : !i.Identified)) is { } item)
-                {
-                    Society.RecallName(g, a, item);
-                }
-                return;
-            case Essence.Charge:
-                if (a.Bag.FirstOrDefault(Wands.NeedsCharge) is { } wand)
-                    wand.Charges = Math.Min(wand.MaxCharges, wand.Charges + power);
-                return;
             case Essence.Douse: Extinguish(g, a); return;
         }
         var op = Enum.Parse<EffectOp>(effect.ToString());

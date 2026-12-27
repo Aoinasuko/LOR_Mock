@@ -90,7 +90,7 @@ internal static partial class Wonders
         {
             Row(e, "Strike", "element", "name");
             string element = e.Required("element"), name = e.Required("name");
-            if (element is not ("火炎" or "氷結" or "電撃" or "毒" or "精神" or "神聖" or "混沌" or "物理" or "魔法"))
+            if (element is not ("火炎" or "冷気" or "電撃" or "毒" or "精神" or "神聖" or "混沌" or "物理" or "魔法"))
                 throw e.Error($"未定義の属性「{element}」です。");
             foreach (var (gift, boon) in boons)
                 Add(e, new($"Flask/{boon.Effect}/{element}", $"{name}と{gift}の尽きぬ霊薬", bottle, boon, element));

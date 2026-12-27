@@ -8,17 +8,24 @@ internal enum SexRule { ランダム, 男性, 女性, 不明 }
 internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinition Body, int Hp, int Attack,
     int Defense, Role Role, int Color)
 {
+    public string Id = "";
+    public bool IsUnique;
     public int[] InitialStats = [], NpcStats = [], StatOffsets = [];
     public string? EcologyId;
     public bool Juvenile, PureOnly;
     public EcologyRule? Ecology;
     public int? HalfChance;
     public Dictionary<string,int> SpawnHalf = [];
-    public int BaseLevel = 1, HistorySpells, HistoryArts;
+    public int BaseLevel = 1, HistoryMagic, HistorySkill, WeaponRate, EquipRate;
+    public string? WeaponId;
+    public HashSet<Biome>? Biomes;
+    public bool FlasiaOnly, Bandit;
+    internal bool Inhabits(Biome biome, bool flasia) =>
+        (!FlasiaOnly || flasia) && (Biomes == null || Biomes.Contains(biome));
     public Dictionary<string, int> Proficiencies = [];
     public AttackMethod[]? Moves;
     public string[] Abilities = [];
-    public string[] Passives = [];
+    public string[] Traits = [];
     public string Lineage = Name;
     public int Tier = 1;
     public SexRule SexRule;
@@ -29,7 +36,7 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         SexRule.不明 => Sex.Unknown,
         _ => null
     };
-    public int MaxHp = Hp, MaxAttack = Attack, Mp = 20, MinTemp = -100, MaxTemp = 150;
+    public int MaxHp = Hp, MaxAttack = Attack, Mp = 20;
     public bool Territorial, Flies, ColdBlooded, Archer;
     // A missing cycle on a procedurally built beast or giant is rolled per individual.
     public ActivityCycle? Cycle;
@@ -38,8 +45,8 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     public bool HasVitality = true;
     public Intellect Wits;
     public Diet Diet;
-    public string Title = Name, Description = "", Skill = "", Resist = "";
-    public bool Boss, Named, AvoidFatal;
+    public string Title = Name, Description = "", Background = "", Skill = "", Resist = "";
+    public bool Boss, Named;
     public string BossName = "";
     public Dictionary<string, int> Affinities = [];
 
@@ -47,9 +54,13 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
     {
         a.Species = Name;
         a.RaceId = Lineage;
+        Family.SetRates(a);
+        a.PainOffset = a.BleedReserve = a.WetTurns = 0;
+        a.OpenStumps = 0;
+        a.StumpSource = null;
         a.AttackSet = Attacks;
         a.NaturalAttacks = null;
-        a.Passives = new(Passives);
+        a.Traits = new(Traits);
         if (FixedSex is { } sex) a.Sex = sex;
         a.Wits = Wits;
         a.HasVitality = HasVitality;
@@ -61,9 +72,7 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         if (InitialStats.Length != 0) Stats.Initialize(a, InitialStats);
         a.Attack = Attack;
         a.Defense = Defense;
-        a.MinTemp = MinTemp;
-        a.MaxTemp = MaxTemp;
-        a.Diet = Diet;
+        a.Diet = a.HasTrait("NoNeedFood") ? Diet.None : Diet;
         a.Territorial = Territorial;
         if (Cycle is { } cycle) a.Cycle = cycle;
         a.Flies = Flies;
@@ -73,7 +82,6 @@ internal sealed record CreatureDefinition(string Name, char Glyph, BodyDefinitio
         a.Wounds.Clear();
         if (Skill.Length > 0) a.Skills.Add(Skill);
         a.Skills.AddRange(Abilities);
-        if (AvoidFatal) a.Skills.RemoveAll(FatalActions.Contains);
     }
 }
 
@@ -81,7 +89,10 @@ internal static class CreatureDefinitions
 {
     internal sealed record People(CreatureDefinition Type, int Weight, int GoldBonus, bool LongEars, string Gift);
     internal sealed record Job(int Attack, int MaxAttack, int Defense, int[] Colors,
-        int BaseLevel, int[] Stats, Dictionary<string, int> Proficiencies, int HistorySpells, int HistoryArts, Dictionary<string,int> SpawnHalf, int? HalfChance, bool PureOnly);
+        int BaseLevel, int[] Stats, Dictionary<string, int> Proficiencies, int HistoryMagic, int HistorySkill, Dictionary<string,int> SpawnHalf, int? HalfChance, bool PureOnly, string[] Races)
+    {
+        public People[] Candidates { get; set; } = [];
+    }
     internal sealed record Limb(string Name, int Bonus, string Method, bool Wings = false);
     internal sealed record Mutation(int MinPercent, int MaxPercent, int MinSkills, int MaxSkills,
         string[] Forms, string[] Hides, string[] Wards, string[] Skills, int NoVitalityChance, int NoVitalityFormChance,
@@ -90,14 +101,21 @@ internal static class CreatureDefinitions
     public static People[] Playable { get; internal set; } = [];
     public static People[] TownRaces { get; private set; } = [];
     internal static IEnumerable<CreatureDefinition> All => TownRaces.Select(p => p.Type)
-        .Concat(Monsters).Concat(Wildlife.SelectMany(row => row)).Concat(Special.Values).Distinct();
+        .Concat(Monsters).Concat(Bandits).Concat(Wildlife.SelectMany(row => row)).Concat(fixedCreatures).Concat(Special.Values).Distinct();
     public static People[] Residents { get; private set; } = [];
     public static Dictionary<Role, Job> Jobs { get; private set; } = [];
     public static CreatureDefinition[][] Wildlife { get; private set; } = [];
     public static CreatureDefinition[] Monsters { get; private set; } = [];
+    public static CreatureDefinition[] Bandits { get; private set; } = [];
     public static CreatureDefinition[][] Tiers { get; private set; } = [];
-    static Dictionary<string, CreatureDefinition> entries = [];
+    static CreatureDefinition[] fixedCreatures = [];
+    static Dictionary<string, CreatureDefinition> entries = [], byId = [];
+    internal static CreatureDefinition? Reference(string id) => byId.GetValueOrDefault(id) ?? Find(id);
     internal static CreatureDefinition? Find(string name) => entries.GetValueOrDefault(name);
+    // A unique individual may have the same species label as an ordinary form.
+    // Residents borrow a town race, so their own ID has no separate anatomy.
+    internal static CreatureDefinition? ForActor(Actor actor) =>
+        actor.UniqueNpcId is { } id && byId.TryGetValue(id, out var type) ? type : Find(actor.Species);
     internal static string RaceOf(string name) => Find(name)?.Lineage ?? name;
     public static CreatureDefinition[] Enemies { get; private set; } = [];
     public static Dictionary<Role, CreatureDefinition> Special { get; private set; } = [];
@@ -107,7 +125,7 @@ internal static class CreatureDefinitions
 
     static string[] Words(XElement e, string name)
     {
-        var words = e.Required(name).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var words = e.Required(name).Split(name is "forms" or "hides" ? ['|'] : (char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (words.Distinct().Count() != words.Length) throw e.Error($"{name} の候補が重複しています。");
         return words;
     }
@@ -153,7 +171,8 @@ internal static class CreatureDefinitions
 
     static string VerifySkill(XElement e, string skill) => skill switch
     {
-        "吸血" or "治癒の歌" or "地響き" => skill,
+        "治癒の歌" or "地響き" => skill,
+        _ when FixedFormulas.Is(Kind.Book, skill) => skill,
         _ when EnemySkills.Custom(skill) || SharedEffects.Skill(skill, out _) => skill,
         _ when ElementData.Attacks.ContainsKey(skill) => skill,
         _ => throw e.Error($"未定義の技「{skill}」です。")
@@ -161,7 +180,6 @@ internal static class CreatureDefinitions
 
     static string VerifyResist(XElement e, string value) => value switch
     {
-        "氷雪" => "氷結",
         _ when ElementData.Names.Contains(value) => value,
         _ => throw e.Error($"未定義の耐性「{value}」です。")
     };
@@ -219,21 +237,30 @@ internal static class CreatureDefinitions
     {
         pending.Clear();
         PartRules.Load();
+        WoundDefinitions.Load();
         var bodies = LoadBodies(XmlData.Root("Bodies.xml", "Bodies"));
         var root = XmlData.Root("Creatures.xml", "Creatures");
         root.Only();
         HashSet<(Role, string)> names = [];
+        List<CreatureDefinition> fixedTypes = [];
+        Dictionary<string, CreatureDefinition> animalsById = [];
+        CreatureDefinition ReadAnimal(XElement e, int color)
+        {
+            string id = e.Required("id");
+            if (!animalsById.TryGetValue(id, out var type)) animalsById.Add(id, type = Read(e, Role.Animal, color));
+            return type;
+        }
         CreatureDefinition Read(XElement e, Role role, int color = 0)
         {
             string[] extra = role switch
             {
-                Role.Player => ["diet", "weight", "goldBonus", "longEars", "gift"],
-                Role.Animal => ["diet", "territorial", "title", "boss", "bossName"],
-                Role.Monster => ["avoidFatal", "color", "skill", "resist", "tier", "archer", "arrowAttack", "title", "boss", "bossName"],
-                Role.Boss => ["id", "color", "skill", "resist", "title", "description"],
+                Role.Player => ["diet", "weight", "longEars", "gift"],
+                Role.Animal => ["color", "diet", "territorial", "title", "boss", "bossName"],
+                Role.Monster => ["color", "skill", "resist", "tier", "archer", "arrowAttack", "title", "boss", "bossName"],
+                Role.Boss => ["color", "skill", "resist", "title", "description", "background"],
                 _ => ["color", "role", "maxHp", "maxAttack", "named", "title"]
             };
-            e.Only(["name", "glyph", "body", "hp", "attack", "defense", "mp", "minTemp", "maxTemp", "flies", "affinity", "vitality", "wits", "sex", "cycle", "passives", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historySpells", "historyArts",
+            e.Only(["id", "isUnique", "name", "glyph", "body", "hp", "attack", "defense", "mp", "weaponRate", "equipRate", "weaponID", "biomes", "flasiaOnly", "bandit", "flies", "affinity", "vitality", "wits", "sex", "cycle", "traits", "stats", "coldBlooded", "attacks", "baseLevel", "proficiencies", "historyMagic", "historySkill",
                 "lineage", "statOffsets", "halfChance", "spawnHalf", "ecology", "juvenile", "pureOnly", .. extra]);
             string name = e.Required("name"), id = e.Required("body");
             if (!names.Add((role, name))) throw e.Error($"{role} の種族「{name}」が重複しています。");
@@ -243,17 +270,24 @@ internal static class CreatureDefinitions
             var type = new CreatureDefinition(name, e.Glyph(), body, e.Number("hp", 1, 999),
                 e.Number("attack", 0, 999), e.Number("defense", 0, 999), role, color)
             {
+                Id = e.Required("id"),
+                IsUnique = e.Flag("isUnique"),
                 EcologyId = e.Attribute("ecology") == null ? null : e.Required("ecology"),
                 Juvenile = e.Flag("juvenile"),
                 PureOnly = e.Flag("pureOnly"),
-                AvoidFatal = e.Flag("avoidFatal"),
+                WeaponRate = e.IntOr("weaponRate", role is Role.Player or Role.Demon or Role.Giant ? 100 : 0, 0, 100),
+                EquipRate = e.IntOr("equipRate", role is Role.Player or Role.Demon or Role.Giant ? 100 : 0, 0, 100),
+                WeaponId = (string?)e.Attribute("weaponID"),
+                Biomes = e.Attribute("biomes") != null ? Words(e, "biomes").Select(BiomeData.Parse).ToHashSet() : null,
+                FlasiaOnly = e.Flag("flasiaOnly"),
+                Bandit = e.Flag("bandit"),
                 SpawnHalf = Family.ReadHybrids(e),
                 HalfChance = Family.Chance(e),
                 StatOffsets = Family.Offsets(e),
                 BaseLevel = e.IntOr("baseLevel", 1, 1, 200),
                 Proficiencies = ReadSkills(e),
-                HistorySpells = e.IntOr("historySpells", 0, 0, 100),
-                HistoryArts = e.IntOr("historyArts", 0, 0, 100),
+                HistoryMagic = e.IntOr("historyMagic", 0, 0, 100),
+                HistorySkill = e.IntOr("historySkill", 0, 0, 100),
                 Wits = e.Attribute("wits") != null ? e.Choice<Intellect>("wits") :
                     role == Role.Animal ? Intellect.無し : Intellect.人間並み,
                 HasVitality = e.Attribute("vitality") == null || e.Flag("vitality"),
@@ -271,6 +305,12 @@ internal static class CreatureDefinitions
                 },
                 Territorial = e.Flag("territorial")
             };
+            if (type.IsUnique && (type.Named || type.Boss || type.Juvenile))
+                throw e.Error("IsUnique と Named・Boss・Juvenile は併用できません。");
+            if (type.FlasiaOnly && (role != Role.Monster || type.Boss || type.Bandit))
+                throw e.Error("FlasiaOnly はボスと盗賊を除く通常モンスターに指定してください。");
+            if (type.Bandit && (role != Role.Monster || type.Boss))
+                throw e.Error("Bandit はボスを除く通常モンスターに指定してください。");
             if (role == Role.Demon && type.Cycle != ActivityCycle.Tireless)
                 throw e.Error("悪魔の cycle は Tireless 固定です。", "cycle");
             if (type.Archer && !body.Armed) throw e.Error("archer には武器を持てる体型が必要です。");
@@ -282,7 +322,7 @@ internal static class CreatureDefinitions
                     throw e.Error("arrowAttack には archer と矢に塗布できる技が必要です。");
             }
             if (e.Attribute("sex") != null) type.SexRule = e.Choice<SexRule>("sex");
-            if (e.Attribute("passives") != null) type.Passives = Passives.Read(e);
+            if (e.Attribute("traits") != null) type.Traits = Traits.Read(e);
             if (e.Attribute("tier") != null) type.Tier = e.Number("tier", 1, 5);
             if (e.Attribute("lineage") != null) type.Lineage = e.Required("lineage");
             if (type.StatOffsets.Length > 0 && e.Attribute("stats") != null)
@@ -290,9 +330,8 @@ internal static class CreatureDefinitions
             if (role == Role.Player) type.NpcStats = ReadStats(e);
             else type.InitialStats = ReadStats(e);
             if (e.Attribute("mp") != null) type.Mp = e.Number("mp", 0, 999);
-            if (e.Attribute("minTemp") != null) type.MinTemp = e.Number("minTemp", -200, 200);
-            if (e.Attribute("maxTemp") != null) type.MaxTemp = e.Number("maxTemp", -200, 200);
-            if (type.MinTemp > type.MaxTemp) throw e.Error("適温の下限が上限を超えています。");
+            if (type.WeaponId is { } weapon && (!ItemDefinitions.All.TryGetValue(weapon, out var item) || item.Kind != Kind.Weapon))
+                throw e.Error($"未知の武器 {weapon} です。");
             if (role is Role.Player or Role.Animal) type.Diet = e.Choice<Diet>("diet");
             if (role == Role.Animal && type.Diet is not (Diet.Herbivore or Diet.Carnivore))
                 throw e.Error("動物の diet は Herbivore または Carnivore にしてください。");
@@ -343,7 +382,12 @@ internal static class CreatureDefinitions
                 if (type.BossName == type.Title || type.BossName == name)
                     throw e.Error("bossName は通常個体と異なる固有名にしてください。");
             }
-            if (role == Role.Boss) type.Description = Loc.Xml("UniqueNPC", UniqueNPC.BossId, "description", e.Required("description"));
+            if (role == Role.Boss)
+            {
+                type.Description = Loc.Xml("UniqueNPC", type.Id, "description", e.Required("description"));
+                if (e.Attribute("background") != null)
+                    type.Background = Loc.Xml("UniqueNPC", type.Id, "background", e.Required("background"));
+            }
             if (role is Role.Beast or Role.Demon or Role.Giant)
             {
                 type.MaxHp = e.Number("maxHp", type.Hp, 999);
@@ -364,30 +408,40 @@ internal static class CreatureDefinitions
             if ((e.Name == "Job" || e.Name == "Mutation") && e.HasElements) throw e.Error("子要素は指定できません。");
             switch (e.Name.ToString())
             {
+                case "Boss":
+                case "Resident":
+                    // Read the boss below. The profiles also need races and skills.
+                    break;
                 case "People":
-                    people.Add(new(Read(e, Role.Player), e.Number("weight", 1, 100),
-                        e.Number("goldBonus", 0, 9999), e.Flag("longEars"), e.Required("gift")));
+                    var raceType = Read(e, Role.Player);
+                    people.Add(new(raceType, e.Number("weight", 1, 100),
+                        raceType.Traits.Sum(id => Traits.Of(id).StartGold), e.Flag("longEars"), e.Required("gift")));
                     break;
                 case "Job":
-                    e.Only("role", "attack", "maxAttack", "defense", "colors", "baseLevel", "stats",
-                        "proficiencies", "historySpells", "historyArts", "spawnHalf", "halfChance", "pureOnly");
+                    e.Only("role", "races", "attack", "maxAttack", "defense", "colors", "baseLevel", "stats",
+                        "proficiencies", "historyMagic", "historySkill", "spawnHalf", "halfChance", "pureOnly");
                     var role = e.Choice<Role>("role");
                     int attack = e.Number("attack", 0, 999);
                     if (!townsfolk.Contains(role) || !jobs.TryAdd(role, new(attack, e.Number("maxAttack", attack, 999),
                         e.Number("defense", 0, 999), Words(e, "colors").Select(rgb => Color(e, rgb)).ToArray(),
                         e.IntOr("baseLevel", 1, 1, 200), ReadStats(e), ReadSkills(e),
-                        e.IntOr("historySpells", 0, 0, 100), e.IntOr("historyArts", 0, 0, 100), Family.ReadHybrids(e), Family.Chance(e), e.Flag("pureOnly"))))
+                        e.IntOr("historyMagic", 0, 0, 100), e.IntOr("historySkill", 0, 0, 100), Family.ReadHybrids(e), Family.Chance(e), e.Flag("pureOnly"),
+                        e.Attribute("races") == null ? [] : Words(e,"races").Distinct().ToArray())))
                         throw e.Error($"不正または重複した職業 {role} です。");
                     break;
                 case "Wildlife":
                     e.Only("biome", "color");
                     int biome = (int)BiomeData.Parse(e.Required("biome")), color = Color(e, e.Required("color"));
-                    if (wildlife[biome] != null || !e.HasElements) throw e.Error("同じ生息域の重複、または動物がいません。");
-                    wildlife[biome] = e.Elements().Select(animal => animal.Name == "Animal"
-                        ? Read(animal, Role.Animal, color) : throw animal.Error("Animal を指定してください。")).ToArray();
+                    if (wildlife[biome] != null || !e.HasElements && biome != (int)Biome.Ocean) throw e.Error("同じ生息域の重複、または動物がいません。");
+                    var animals = e.Elements().Select(animal => animal.Name == "Animal"
+                        ? ReadAnimal(animal, color) : throw animal.Error("Animal を指定してください。")).ToArray();
+                    fixedTypes.AddRange(animals.Where(a => a.IsUnique));
+                    wildlife[biome] = animals.Where(a => !a.IsUnique).ToArray();
+                    if (wildlife[biome].Length == 0 && biome != (int)Biome.Ocean) throw e.Error("生息域に自然生成できる動物が必要です。");
                     break;
                 case "Monster":
-                    monsters.Add(Read(e, Role.Monster));
+                    var monster = Read(e, Role.Monster);
+                    (monster.IsUnique ? fixedTypes : monsters).Add(monster);
                     break;
                 case "Unique":
                     Role kind = e.Choice<Role>("role");
@@ -401,7 +455,8 @@ internal static class CreatureDefinitions
                 default: throw e.Error("未定義の生物要素です。");
             }
         }
-        special.Add(Role.Boss, Read(UniqueNPC.ReadBoss(), Role.Boss));
+        special.Add(Role.Boss, Read(UniqueNPC.ReadBoss(root), Role.Boss));
+        fixedCreatures = fixedTypes.ToArray();
         if (people.Count < 2 || jobs.Count != townsfolk.Length) throw root.Error("選択できる種族が二つ以上と住民の各職業が必要です。");
         foreach (var def in BiomeData.All)
             if (def.Wildlife != null && wildlife[(int)def.Key] == null)
@@ -412,14 +467,20 @@ internal static class CreatureDefinitions
             throw root.Error("通常敵・幻獣・悪魔・巨人・竜の主と Mutation が必要です。");
         TownRaces = Playable = people.ToArray();
         Residents = people.SelectMany(r => Enumerable.Repeat(r, r.Weight)).ToArray();
+        foreach (var (role, job) in jobs)
+        {
+            job.Candidates = job.Races.Length == 0 ? Residents : Residents.Where(c => job.Races.Contains(c.Type.Lineage)).ToArray();
+            if (job.Candidates.Length == 0) throw root.Error($"職業「{role}」の住民候補がいません。");
+        }
         Jobs = jobs;
         Wildlife = wildlife;
-        Monsters = monsters.ToArray();
+        Bandits = monsters.Where(m => m.Bandit).ToArray();
+        Monsters = monsters.Where(m => !m.Bandit).ToArray();
         var fixedNames = new HashSet<string> { special[Role.Boss].Title };
         foreach (var def in monsters.Concat(wildlife.SelectMany(row => row)).Distinct())
             if (def.BossName.Length > 0 && !fixedNames.Add(def.BossName))
                 throw root.Error($"ボスの固有名「{def.BossName}」が重複しています。");
-        Enemies = [.. monsters, .. special.Values.Where(t => t.Role != Role.Boss)];
+        Enemies = [.. Monsters, .. special.Values.Where(t => t.Role != Role.Boss)];
         // Every entry remains eligible in its own tier. Custom, smaller catalogs
         // borrow the closest non-empty tier for any gap.
         Tiers = Enumerable.Range(1, 5).Select(t =>
@@ -427,9 +488,9 @@ internal static class CreatureDefinitions
             int gap = Monsters.Min(m => Math.Abs(m.Tier - t));
             return Monsters.Where(m => Math.Abs(m.Tier - t) == gap).ToArray();
         }).ToArray();
-        entries = people.Select(p => p.Type).Concat(Monsters).Concat(wildlife.SelectMany(row => row))
-            .Concat(special.Values).DistinctBy(c => c.Name).ToDictionary(c => c.Name);
         Special = special;
+        entries = All.DistinctBy(c => c.Name).ToDictionary(c => c.Name);
+        byId = All.ToDictionary(c => c.Id);
         Mutations = mutation;
     }
 }

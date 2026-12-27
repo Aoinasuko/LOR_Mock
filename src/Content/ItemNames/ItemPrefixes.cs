@@ -13,6 +13,13 @@ internal static class ItemPrefixes
 
     static string Name(Item item)
     {
+        if (item.PlantId != "" && item.FloraWorld is { } world && PlantKnowledge.Hidden(item) &&
+            world.Plants.Find(p => p.Id == item.PlantId) is { ColorIndex: >= 0 } species)
+        {
+            string label = species.Display(world.Player);
+            if (item.Kind == Kind.Seed) label = Loc.T("Plant.Seed", label);
+            return item.Spoiled ? Loc.T("Freshness.RottenName", label) : label;
+        }
         if (item.Kind == Kind.Gold) return Loc.T("Gold.Amount", item.Coins);
         if (item.Spoiled) return Loc.T("Freshness.RottenName", item.Identified ? IdentifiedName(item) : KindName(item.Kind));
         if (item.Identified) return IdentifiedName(item);
@@ -40,6 +47,10 @@ internal static class ItemPrefixes
             return Loc.T("Manual.Title", def?.Label ?? KindName(item.Kind), item.Name);
         if (item.Kind == Kind.Potion && item.Effect is "水" or "毒液")
             return Loc.T(item.Effect == "水" ? "Water.Plain" : "Water.Tainted");
+        if (item.Formula is { Spell: true } spell && item.Kind is Kind.Scroll or Kind.Book or Kind.Wand && !Wonders.IsArtifact(item))
+            return Loc.T("Magic.Written", Loc.Label(spell.Name), KindName(item.Kind));
+        if (item.Formula is { Spell: false } potion && item.Kind == Kind.Potion && potion.Id.StartsWith("potion-"))
+            return potion.Name;
         if (item.Rarity >= Rarity.Legendary || item.Effect == "白紙") return Original();
         switch (item.Kind)
         {

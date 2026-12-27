@@ -4,10 +4,9 @@
   <Text key="Rest.Tireless">Tireless</Text>
   <Text key="Rest.Label">Energy</Text>
   <Text key="Rest.Gauge">Energy {0}%</Text>
-  <Text key="Rest.AtZero">At 0% you fall asleep on the spot. [{0}] Rest</Text>
   <Text key="Rest.Preview">Estimated energy   {0}% → {1}%</Text>
   <Text key="Rest.Bedding">Bedding restores energy faster and doubles the frequency of natural healing.</Text>
-  <Text key="Rest.Help">Energy falls while you are awake. At 0% you fall asleep on the spot. Sleep in a bed or bedroll to regain energy faster.
+  <Text key="Rest.Help">Energy falls while awake and recovers during sleep. Sleep in a bed or bedroll to regain energy faster.
 
 Diurnal creatures rest at night. Nocturnal creatures rest by day. Demons never tire.</Text>
   <Text key="UI.Commands.Rest.01">Inn   /   5 G a night</Text>

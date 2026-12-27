@@ -2,7 +2,7 @@ namespace Resanagia;
 
 public static partial class ModApi
 {
-    /// <summary>Action IDs (without the Action: prefix) in the active Skills.xml.</summary>
+    /// <summary>Action IDs (without the Action: prefix) in the active SkillDef entries.</summary>
     public static IEnumerable<string> ActionSkills =>
         SkillDefinitions.All.Where(s => s.Kind == SkillKind.Action).Select(s => s.Id);
 

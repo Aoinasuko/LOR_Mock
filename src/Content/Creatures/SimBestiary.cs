@@ -3,7 +3,9 @@ namespace Resanagia;
 public partial class Actor
 {
     public bool Territorial, Marine, Flies, WingFlight;
-    public int Exposure, Cooldown, Alert;
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public int PackId;
+    public int Cooldown, Alert;
     public string[]? Anatomy;
 }
 
@@ -21,20 +23,23 @@ public static partial class Sim
     public static string BodyPart(Actor a, int slot) =>
         (a.Anatomy ?? CreatureDefinitions.TownRaces[0].Type.Body.Names)[slot];
 
-    public static bool CanFly(Actor a) => (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
+    public static bool CanFly(Actor a) => a.HasTrait("Floating") || (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
 
     internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0,
         BossBirth? boss = null, int packBaseLevel = 0, Actor? kindred = null, Parentage? parents = null, int born = -1)
     {
+        if (s.IsUnique && !g.SpawnedUniqueNpcs.Add(s.Id))
+            throw new InvalidOperationException($"固有個体「{s.Id}」は登場済みです。");
         int vital = s.Hp == s.MaxHp ? s.Hp : g.Roll(s.Hp, s.MaxHp + 1);
         Actor a = new()
         {
             Id = g.Id(),
             Role = s.Role,
-            UniqueNpcId = s.Role == Role.Boss ? UniqueNPC.BossId : null,
+            UniqueNpcId = s.IsUnique ? s.Id : null,
             Parents = parents, BornOn = born, AgedOn = Math.Max(0, born), Age = parents == null ? "" : "0",
             Name = s.Title,
             Description = s.Description,
+            Background = s.Background,
             Color = s.Color,
             X = x,
             HomeX = x,
@@ -51,6 +56,8 @@ public static partial class Sim
         if ((s.Named || a.IsPackLeader) && boss == null)
             a.Name = UniqueName(ModApi.RandomFor(g, "Core.Named", a.Id, site),
                 name => g.Actors.Any(t => t.Name == name) || g.BossBirths.Any(b => b.Name == name));
+        if (s.Id == "littleSister") a.Name = Loc.T("Bestiary.Sister", UniqueName(ModApi.RandomFor(g, s.Id, a.Id, site), _ => false));
+        if (a.HasTrait("HasMoney")) a.Gold = ModApi.RandomFor(g, "Core.Gold", a.Id, site).Next(10, 41);
         Speeds.Assign(g, a);
         Family.Wild(g, a, s);
         if (s.Role == Role.Animal)
@@ -121,9 +128,9 @@ public static partial class Sim
             if (SharedEffects.Skill(skill, out var trait))
                 Sim.Payload(g, trait, SharedEffects.Seed(g, skill, a.Id));
         if (s.InitialStats.Length == 0) Stats.Wild(a);
-        if (kindred == null) Passives.Roll(g, a);
+        if (kindred == null) Traits.Roll(g, a);
         boss?.Apply(a);
-        ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && s.Body.Armed, s, packBaseLevel);
+        ItemLevels.Spawn(g, a, a.Role is Role.Giant or Role.Demon || a.Role == Role.Monster && (s.Body.Armed || s.WeaponRate > 0 || s.EquipRate > 0), s, packBaseLevel);
         if (g.WildWorld) Tactics.Supply(g, a);
         g.AddInhabitant(a);
         return a;
@@ -155,6 +162,26 @@ public static partial class Sim
         return a;
     }
 
+    // Reserve cells at the same time as the ordinary spawn to avoid overlaps with stairs or later groups.
+    static int SmallPack(Game g, Actor leader, CreatureDefinition kind, Func<int, int, bool> reserve)
+    {
+        if (!leader.HasTrait("SmallPack") || leader.PackId != 0 || kind.IsUnique) return 0;
+        var rng = ModApi.RandomFor(g, "Core.SmallPack", leader.Id, leader.SiteId);
+        int companions = rng.Next(1, 3), placed = 0;
+        var directions = Steps.ToArray();
+        rng.Shuffle(directions);
+        foreach (var (dx, dy) in directions)
+        {
+            int x = leader.X + dx, y = leader.Y + dy;
+            if (!g.Inside(x, y, leader.Z) || g.Player.Distance(x, y, leader.Z) == 0 || !reserve(x, y)) continue;
+            var member = Create(g, kind, x, y, leader.SiteId, leader.Z);
+            member.PackId = leader.PackId = leader.Id;
+            if (placed == 0 && kind.FixedSex == null) member.Sex = leader.Sex == Sex.Female ? Sex.Male : Sex.Female;
+            if (++placed == companions) break;
+        }
+        return placed;
+    }
+
     public static void Spawn(Game g)
     {
         foreach (var site in g.Sites.Where(s => s.FixedPlan != null).ToArray()) FixBuild.SpawnAll(g, site);
@@ -162,11 +189,11 @@ public static partial class Sim
         // One founder per species plus each biome's legendary beast. Seed
         // neighboring prey and predators together, without scanning the world.
         int[] count = new int[Wildlife.Length];
-        for (int sample = 0, finished = 0; sample < 20_000 && finished < Wildlife.Length; sample++)
+        for (int sample = 0, finished = Wildlife.Count(row => row.Length == 0); sample < 20_000 && finished < Wildlife.Length; sample++)
         {
             int cx = g.Roll(Game.W), cy = g.Roll(Game.H);
             int i = (int)WorldGen.Natural(g, cx, cy).Biome;
-            if (count[i] > Wildlife[i].Length) continue;
+            if (Wildlife[i].Length == 0 || count[i] > Wildlife[i].Length) continue;
             for (int attempt = 0; attempt < 40; attempt++)
             {
                 int x = cx + g.Roll(-4, 5), y = cy + g.Roll(-4, 5);
@@ -175,7 +202,10 @@ public static partial class Sim
                 if ((int)t.Biome != i || !Habitat(t)) continue;
                 used.Add((x, y));
                 int species = count[i]++;
-                WildCreature(g, x, y, i, species == Wildlife[i].Length ? -1 : species);
+                var founder = WildCreature(g, x, y, i, species == Wildlife[i].Length ? -1 : species);
+                if (species < Wildlife[i].Length)
+                    SmallPack(g, founder, Wildlife[i][species], (nx, ny) => g.At(nx, ny).Biome == t.Biome &&
+                        Habitat(g.At(nx, ny)) && used.Add((nx, ny)));
                 if (count[i] > Wildlife[i].Length) { finished++; break; }
             }
         }
@@ -208,9 +238,18 @@ public static partial class Sim
                     var t = g.At(x, y);
                     if (!Habitat(t) || g.Occupant(x, y) != null) continue;
                     int i = (int)t.Biome;
+                    if (Wildlife[i].Length == 0) continue;
                     int species = g.Roll(Wildlife[i].Length);
                     var first = WildCreature(g, x, y, i, species);
                     remaining--;
+                    if (first.HasTrait("SmallPack"))
+                    {
+                        remaining -= SmallPack(g, first, Wildlife[i][species], (nx, ny) =>
+                            g.At(nx, ny).Biome == t.Biome && Habitat(g.At(nx, ny)) &&
+                            p.Distance(nx, ny) > 10 && g.Occupant(nx, ny) == null);
+                        paired |= first.PackId != 0;
+                        continue;
+                    }
                     // Include one pair in a newly explored region, within its existing head count.
                     if (paired || remaining == 0 || Wildlife[i][species] is not { FixedSex: null, Ecology.SeedPairs: true }) continue;
                     foreach (var (dx, dy) in new[] { (1,0), (0,1), (-1,0), (0,-1) })
@@ -238,7 +277,24 @@ public static partial class Sim
         occupied.Add((g.Player.X, g.Player.Y, g.Player.Z));
         int cave = g.Actors.Count(a => a.Role is Role.Demon or Role.Giant);
         var random = new Random(unchecked(g.Seed * 17341 + g.Actors.Count));
-        var decks = CreatureDefinitions.Tiers.Select(_ => new Queue<CreatureDefinition>()).ToArray();
+        Dictionary<(Biome, bool, int), Queue<CreatureDefinition>> decks = [];
+        CreatureDefinition? Draw(Site site, int tier)
+        {
+            var biome = g.At(site.X, site.Y).Biome;
+            var key = (biome, site.IsFlasia, tier);
+            if (!decks.TryGetValue(key, out var deck)) decks[key] = deck = [];
+            if (deck.Count == 0)
+            {
+                var native = CreatureDefinitions.Monsters.Where(m => !SpawnRules.Managed.Contains(m) &&
+                    m.Inhabits(biome, site.IsFlasia)).ToArray();
+                if (native.Length == 0) return null;
+                int gap = native.Min(m => Math.Abs(m.Tier - tier));
+                var available = native.Where(m => Math.Abs(m.Tier - tier) == gap).ToArray();
+                random.Shuffle(available);
+                foreach (var m in available) deck.Enqueue(m);
+            }
+            return deck.Dequeue();
+        }
         foreach (var site in sites)
         {
             if (site.IsTown || site.Kind == SiteKind.Tower && site.Wizard) continue;
@@ -294,16 +350,23 @@ public static partial class Sim
                 }
                 var (x, y, _) = safe.Length == 0 ? choices.MaxBy(Clearance) : g.Pick(safe);
                 occupied.Add((x, y, z));
+                Actor Populate(CreatureDefinition kind)
+                {
+                    var first = Create(g, kind, x, y, site.Id, z);
+                    if (first.HasTrait("SmallPack"))
+                        SmallPack(g, first, kind, (nx, ny) => safe.Any(c => c.X == nx && c.Y == ny &&
+                            !c.Tile.Aquatic && c.Tile.Trap == null) && occupied.Add((nx, ny, z)));
+                    return first;
+                }
                 if (site.IsFlasia && site.EndZ == z)
                 {
-                    var pool = CreatureDefinitions.Tiers[tier - 1];
-                    var free = pool.Where(c => !SpawnRules.Managed.Contains(c)).ToArray();
-                    var guardian = Create(g, g.Pick(free.Length == 0 ? pool : free), x, y, site.Id, z);
+                    if (Draw(site, tier) is not { } kind) continue;
+                    var guardian = Populate(kind);
                     site.FlasiaGuardianId = guardian.Id;
                 }
                 else if (lair)
                 {
-                    if (g.SpawnedUniqueNpcs.Add(UniqueNPC.BossId))
+                    if (!g.SpawnedUniqueNpcs.Contains(UniqueNPC.BossId))
                         Create(g, CreatureDefinitions.Special[Role.Boss], x, y, site.Id, z);
                 }
                 else if (unique && z == site.EndZ)
@@ -339,15 +402,7 @@ public static partial class Sim
                         }
                         continue;
                     }
-                    var deck = decks[tier - 1];
-                    if (deck.Count == 0)
-                    {
-                        var kinds = CreatureDefinitions.Tiers[tier - 1].ToArray();
-                        random.Shuffle(kinds);
-                        foreach (var kind in kinds) if (!SpawnRules.Managed.Contains(kind)) deck.Enqueue(kind);
-                        if (deck.Count == 0) continue;
-                    }
-                    Create(g, deck.Dequeue(), x, y, site.Id, z);
+                    if (Draw(site, tier) is { } kind) Populate(kind);
                 }
             }
         }

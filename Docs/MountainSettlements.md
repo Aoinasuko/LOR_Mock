@@ -31,25 +31,33 @@
 
 ## XMLで調整する
 
-[WorldTerrain.xml](../XML/WorldTerrain.xml) の `Land` が集落数を指定する。上限と下限を含めて抽選する。
+[SettlementRuleDef](../XML/SettlementRuleDef/WorldTerrain.xml) が集落数を指定する。上限と下限を含めて抽選する。
 
-| 属性 | 標準値 | 意味 |
+| 要素 | 標準値 | 意味 |
 | --- | ---: | --- |
-| `minTowns` | 50 | 元年の集落数の下限 |
-| `maxTowns` | 70 | 元年の集落数の上限 |
-| `minSurvivingTowns` | 120 | 500年後の現存数の下限 |
-| `maxSurvivingTowns` | 150 | 500年後の現存数の上限 |
+| `MinTowns` | 50 | 元年の集落数の下限 |
+| `MaxTowns` | 70 | 元年の集落数の上限 |
+| `MinSurvivingTowns` | 120 | 500年後の現存数の下限 |
+| `MaxSurvivingTowns` | 150 | 500年後の現存数の上限 |
 
-元年の範囲は8～120。500年後の範囲は `maxTowns + 4` 以上、300以下。最後に村・スラム・部族・離島の不足を補えるよう4枠を確保する。
+元年の範囲は8～120。500年後の範囲は `MaxTowns + 4` 以上、300以下。最後に村・スラム・部族・離島の不足を補えるよう4枠を確保する。
 
-[Structures.xml](../XML/Structures.xml) の `layout="Cave"` の `Family` に `Form` を追加する。生成先は [Biomes.xml](../XML/Biomes.xml) で `steep="true"` の地域を指定する。地表の形は `motif`、地下室の配置は `generator`、階数は `depth` が決める。
+MOD の `XML/StructureDef/Outpost.xml` に[横穴の親定義](../XML/StructureDef/Structures.xml)を継承した建物を加える。`breezeCavernFamily` は `Layout` が `Cave`、階数は `DepthBandID` が `den`、出現先は `Mountain` と `Alpine`。地域を変える場合は [BiomeDef](../XML/BiomeDef/Biomes.xml) で `<Steep>true</Steep>` の地域を `Biomes/li` にIDで指定する。
 
 ```xml
-<Family layout="Cave" kind="Dungeon" generator="burrows" depth="den"
-        minLevel="2" maxLevel="45" biomes="Mountain Alpine">
-  <Form id="goblinOutpost" name="ゴブリンの見張り穴" motif="2"
-        mountainside="Goblin" guards="ゴブリンの斥候 ゴブリンの弓兵" />
-</Family>
+<Defs>
+  <StructureDef Parents="breezeCavernFamily">
+    <ID>goblinOutpost</ID>
+    <Label>ゴブリンの見張り穴</Label>
+    <Motif>2</Motif>
+    <GeneratorID>burrows</GeneratorID>
+    <Mountainside>Goblin</Mountainside>
+    <Guards>
+      <li>goblinScout</li>
+      <li>goblinArcher</li>
+    </Guards>
+  </StructureDef>
+</Defs>
 ```
 
-`mountainside` は `Cave`（自然洞窟）、`Goblin`（地表と地下を守る住処）、`Bandit`（地表に盗賊の根城、地下に仲間）のいずれか。後者二つは `guards` に [Creatures.xml](../XML/Creatures.xml) の通常の敵の名前を空白区切りで指定する。固有名付き・ボス・別の出現規則に割り当てた生物は指定できない。横穴は `pack`、`small`、`memorial` と併用しない。1種類あたりの個数は[通常のダンジョンと同様](GeographyData.md#種類ごとの生成数)に設定できる。
+`Motif` は地表の意匠、`GeneratorID` は地下室の配置を決める。`Mountainside` は `Cave`（自然洞窟）、`Goblin`（地表と地下を守る住処）、`Bandit`（地表に盗賊の根城、地下に仲間）のいずれか。後者二つは `Guards/li` に [CreatureDef](../XML/CreatureDef/Creatures.xml) の通常の敵の ID を一つずつ指定する。上の例ではゴブリンの斥候と弓兵が守る。固有名付き・ボス・別の出現規則に割り当てた生物は指定できない。横穴は `Pack`、`Small`、`Memorial` と併用しない。1種類あたりの個数は[通常のダンジョンと同様](GeographyData.md#種類ごとの生成数)に設定できる。

@@ -60,9 +60,8 @@ internal sealed class ModCatalog
         if (settings.Name != "Mods") throw settings.Error("ルート要素は Mods です。");
         settings.Only();
         var overrides = new Dictionary<string, XElement>(StringComparer.OrdinalIgnoreCase);
-        foreach (var row in settings.Elements())
+        foreach (var row in Rows(settings))
         {
-            if (row.Name != "Mod" || row.HasElements) throw row.Error("Mod を指定してください。");
             row.Only("id", "enabled", "order", "code");
             if (!overrides.TryAdd(row.Required("id"), row)) throw row.Error("MOD ID が重複しています。");
         }
@@ -80,23 +79,30 @@ internal sealed class ModCatalog
             if (!id.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-') || !ids.Add(id))
                 throw entry.Error($"不正または重複した MOD ID「{id}」です。");
             var item = new Entry(folder, entry, overrides.GetValueOrDefault(id));
-            foreach (var req in entry.Elements())
+            HashSet<XName> sections = [];
+            foreach (var section in entry.Elements())
             {
-                if (req.HasElements) throw req.Error("子要素は指定できません。");
-                if (req.Name == "Requires")
+                if (section.Name != "Requires" && section.Name != "Conflicts")
+                    throw section.Error("Requires または Conflicts を指定してください。");
+                if (!sections.Add(section.Name)) throw section.Error($"{section.Name} は1件にまとめてください。");
+                section.Only();
+                HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
+                foreach (var req in Rows(section))
                 {
+                    var target = req.Required("id");
+                    if (!seen.Add(target)) throw req.Error($"MOD ID「{target}」が重複しています。");
+                    if (section.Name == "Conflicts")
+                    {
+                        req.Only("id");
+                        item.Conflicts.Add(target);
+                        continue;
+                    }
                     req.Only("id", "minVersion");
                     Version? minimum = null;
                     if (req.Attribute("minVersion") != null)
                         minimum = ParseVersion(req.Required("minVersion")) ?? throw req.Error("minVersion は 1 または 1.2.3 などの数値を指定してください。");
-                    item.Requires.Add(new(req.Required("id"), minimum));
+                    item.Requires.Add(new(target, minimum));
                 }
-                else if (req.Name == "Conflicts")
-                {
-                    req.Only("id");
-                    item.Conflicts.Add(req.Required("id"));
-                }
-                else throw req.Error("Requires または Conflicts を指定してください。");
             }
             Entries.Add(item);
         }
@@ -113,6 +119,15 @@ internal sealed class ModCatalog
     // Japanese; when opened from the title screen the same errors follow Loc.
     static InvalidDataException Error(string key, string japanese, params object[] args) =>
         new(Loc.Keys.ContainsKey("Mods." + key) ? Loc.T("Mods." + key, args) : string.Format(japanese, args));
+
+    static IEnumerable<XElement> Rows(XElement list)
+    {
+        foreach (var row in list.Elements())
+        {
+            if (row.Name != "li" || row.HasElements) throw row.Error($"{list.Name} の項目は li で指定してください。");
+            yield return row;
+        }
+    }
 
     internal List<ContentPack> Resolve()
     {
@@ -163,10 +178,10 @@ internal sealed class ModCatalog
             throw Error("Changed", "設定が別の場所で変更されました。一覧を開き直してください。");
         foreach (var item in Entries.Where(m => m.Changed))
         {
-            var row = xml.Elements("Mod").FirstOrDefault(e => string.Equals(e.Required("id"), item.Id, StringComparison.OrdinalIgnoreCase));
+            var row = xml.Elements("li").FirstOrDefault(e => string.Equals(e.Required("id"), item.Id, StringComparison.OrdinalIgnoreCase));
             if (row == null)
             {
-                row = new XElement("Mod", new XAttribute("id", item.Id));
+                row = new XElement("li", new XAttribute("id", item.Id));
                 xml.Add(row);
             }
             row.SetAttributeValue("enabled", item.Enabled);

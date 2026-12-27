@@ -22,9 +22,9 @@ internal static partial class Ecology
     {
         var population = new EcologyPopulation(g);
         foreach (var a in g.Actors.Where(a => a.Role == Role.Animal && a.Z == 0 && a.SiteId == 0 &&
-            a.Alive && !a.IsBoss && a.Sex != Sex.Unknown).ToArray())
+            a.Alive && a.PackId == 0 && !a.IsBoss && a.Sex != Sex.Unknown).ToArray())
         {
-            if (Family.Definition(a) is not { FixedSex: null, Ecology.SeedPairs: true } type ||
+            if (Family.Definition(a) is not { IsUnique: false, FixedSex: null, Ecology.SeedPairs: true } type ||
                 Space(g, a, population) is not { } cell) continue;
             var b = Sim.Create(g, type, cell.X, cell.Y);
             b.Sex = a.Sex == Sex.Male ? Sex.Female : Sex.Male;
@@ -37,7 +37,7 @@ internal static partial class Ecology
             var rng = ModApi.RandomFor(g, "Core.Courtship", group.First().BaseLevel, 0);
             var rule = group.First().Ecology!;
             var locals = g.Actors.Where(a => a.Role == Role.Resident && a.Sex == Sex.Male && a.SpouseId == 0 &&
-                a.Alive && Family.OfAge(a) && rule.Partners.Contains(Family.RaceId(a))).DistinctBy(a => a.SiteId)
+                a.Alive && Family.OfAge(a) && group.Any(c => c.Inhabits(g.At(a.X, a.Y).Biome, false)) && rule.Partners.Contains(Family.RaceId(a))).DistinctBy(a => a.SiteId)
                 .OrderBy(_ => rng.Next()).Take(3).ToList();
             foreach (Actor local in locals)
             {

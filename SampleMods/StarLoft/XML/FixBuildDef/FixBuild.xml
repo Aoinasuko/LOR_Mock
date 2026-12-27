@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FixBuildDef>
+    <ID>StarLoft.loft</ID>
+    <RadiusX>4</RadiusX>
+    <RadiusY>4</RadiusY>
+    <Floors>
+      <li><Z>0</Z><Map>
+,,,,,,,,,
+,,#####,,
+,#o...o#,
+,#.....#,
+,#.....#,
+,#.....#,
+,#o...o#,
+,,##+##,,
+,,,,R,,,,
+</Map></li>
+      <li><Z>1</Z><Map>
+_________
+__=====__
+_=======_
+_=======_
+_===.===_
+_=======_
+_=======_
+__=====__
+_________
+</Map></li>
+    </Floors>
+    <Stairs>
+      <li><ID>stairs</ID><X>0</X><Y>0</Y><Z>0</Z></li>
+    </Stairs>
+    <Fixtures>
+      <li><ID>scope</ID><ItemID>crownScope</ItemID><X>0</X><Y>-3</Y><Z>1</Z></li>
+      <li><ID>lamp</ID><ItemID>crownLamp</ItemID><X>2</X><Y>1</Y><Z>1</Z></li>
+    </Fixtures>
+    <Spawns>
+      <li><ID>hawk</ID><CreatureID>hawk</CreatureID><X>-2</X><Y>-1</Y><Z>1</Z></li>
+    </Spawns>
+  </FixBuildDef>
+</Defs>

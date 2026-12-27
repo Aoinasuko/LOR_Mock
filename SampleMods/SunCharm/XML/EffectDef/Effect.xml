@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EffectDef>
+    <ID>SunCharm.Sunlight</ID>
+    <Label>陽光の恵み</Label>
+    <Class>SunCharm.Effect_Sunlight</Class>
+    <Element>holy</Element>
+    <Harmful>false</Harmful>
+    <Risk>1</Risk>
+    <Pool>30</Pool>
+    <Description>暖かな光が MP を回復し、足元を少しの間照らす。</Description>
+  </EffectDef>
+</Defs>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StrongholdRuleDef>
+    <ID>default</ID>
+    <MinCaves>20</MinCaves>
+    <MaxCaves>30</MaxCaves>
+    <MinRuins>10</MinRuins>
+    <MaxRuins>15</MaxRuins>
+  </StrongholdRuleDef>
+</Defs>

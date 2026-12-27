@@ -9,7 +9,7 @@
   <Text key="Request.Travel.Missing">Missing parcel</Text>
   <Text key="Request.Travel.Uncharted">Unexplored</Text>
   <Text key="Request.Travel.Checked">Surveyed</Text>
-  <Text key="Request.Travel.DeliveryClue">Recipient  {1} in {0}  {2}{3}&#10;Keep the original parcel in your inventory. Stand beside the recipient and press [T].</Text>
+  <Text key="Request.Travel.DeliveryClue">Recipient  {1} in {0}  {2}{3}&#10;Keep the original parcel in your inventory. Stand beside the recipient and press [Shift+I].</Text>
   <Text key="Request.Travel.SurveyClue">Survey floor  {0}    Entrance  {1}&#10;Reach the target floor after accepting. No kills required.</Text>
   <Text key="Request.Travel.HandOver">Deliver parcel</Text>
   <Text key="Request.Travel.HandOverTo">Hand parcel to {0}</Text>

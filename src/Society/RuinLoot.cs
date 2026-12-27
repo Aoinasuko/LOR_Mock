@@ -71,7 +71,7 @@ internal static partial class Markets
         if (local.Length > 0 && rng.Next(2) == 0) patterns = local;
         if (patterns.Length > 0)
         {
-            var copy = patterns[rng.Next(patterns.Length)].MakeCopy(g, rng.Next(100) >= StockRules.Unknown);
+            var copy = patterns[rng.Next(patterns.Length)].MakeCopy(g, rng.Next(100) >= ShopProfiles.Default(use).Unknown);
             Gear.Enchant(g, copy);
             return copy;
         }

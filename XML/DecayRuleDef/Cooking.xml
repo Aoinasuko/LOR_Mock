@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DecayRuleDef>
+    <ID>default</ID>
+    <CorpseHours>24</CorpseHours>
+    <FleshHours>36</FleshHours>
+    <HarvestHours>72</HarvestHours>
+    <MaterialHours>96</MaterialHours>
+    <DecayHours>24</DecayHours>
+  </DecayRuleDef>
+</Defs>

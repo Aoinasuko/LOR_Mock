@@ -39,11 +39,9 @@ internal static partial class Farming
 
     static bool Soil(Tile tile) => tile.Terrain is Terrain.Grass or Terrain.Ground &&
         tile.Facility == Facility.None && tile.ShelfId == 0 && tile.BandId == 0 && !tile.Up && !tile.Down;
-    static bool Suitable(Plant species, int temperature) => temperature >= species.MinTemp && temperature <= species.MaxTemp;
 
     // Recover the natural species from the coordinates and world seed.
     // The save holds cultivation, spreading colonies and harvest cooldowns.
-    // Dormant wild plants return when the temperature is suitable again.
     public static Stand? At(Game g, int x, int y, int z) => z == 0 ? AtTime(g, x, y, g.Turn, g.Day, g.Minute) : null;
 
     static Stand? AtTime(Game g, int x, int y, long now, int day, int minute)
@@ -65,7 +63,6 @@ internal static partial class Farming
             var plant = g.Plants[(start + i) % g.Plants.Count];
             if (!plant.Biomes.Contains(tile.Biome) || settlement && (plant.Touch > 0 || plant.Airborne)) continue;
             if (!PlantHabitat.Accepts(g, plant, x, y, day)) continue;
-            if (!Suitable(plant, Sim.SurfaceTemperature(tile, day, minute))) return null;
             return new Stand(x, y, plant, null);
         }
         return null;
@@ -91,16 +88,13 @@ internal static partial class Farming
         g.Player.Bag.Contains(seed) ? g.Plants.Find(p => p.Id == seed.PlantId) : null;
 
     public static bool CanGrow(Game g, Plant species, int x, int y) =>
-        species.Biomes.Contains(g.At(x, y).Biome) && Suitable(species, Sim.Temperature(g, x, y)) &&
+        species.Biomes.Contains(g.At(x, y).Biome) &&
         PlantHabitat.Accepts(g, species, x, y, g.Day);
 
-    // Forecast once on sowing and once on watering. Hourly growth is counted
-    // only in suitable weather. The same seasonal and daytime function is used
-    // by the actors. A watered hour earns four units instead of three.
+    // Habitat rules may limit growing seasons. Watered hours count as four units instead of three.
     internal static long Forecast(Game g, Plant species, int x, int y, long sown, int hours, bool water)
     {
         const int year = 120 * 1440;
-        var tile = g.At(x, y);
         long end = sown;
         int target = hours * 3;
         int start = g.Day * 1440 + g.Minute;
@@ -110,8 +104,7 @@ internal static partial class Farming
             end += Hour;
             int moment = (int)((start + (end - g.Turn) * Game.MinutesPerTurn) % year);
             if (moment < 0) moment += year;
-            if (Suitable(species, Sim.SurfaceTemperature(tile, moment / 1440, moment % 1440)) &&
-                PlantHabitat.Accepts(g, species, x, y, moment / 1440))
+            if (PlantHabitat.Accepts(g, species, x, y, moment / 1440))
                 target -= water && end > g.Turn ? 4 : 3;
             if (target > 0 && (end - sown) % (120 * Day) == 0)
             {
@@ -146,7 +139,7 @@ internal static partial class Farming
         g.Plots.Add(key, new(x, y, plant.Id, g.Turn, ready, hours, Yield(plant, level), false, seed.Stolen, Sower: g.Player.Id));
         Observe(g);
         Talents.Train(g, g.Player, Talent.農業);
-        g.Log(Loc.T("Log.Farming.Sow.05", seed.Name));
+        g.Log(Loc.T("Log.Farming.Sow.05", seed.Label));
         return true;
     }
 
@@ -173,7 +166,7 @@ internal static partial class Farming
             Watered = true,
             Stolen = plot.Stolen || flask?.Stolen == true
         };
-        g.Log(Loc.T("Log.Farming.Water.03", stand.Species.Name, (plot.Ready - ready) / Hour));
+        g.Log(Loc.T("Log.Farming.Water.03", stand.Species.Display(g.Player), (plot.Ready - ready) / Hour));
         return true;
     }
 
@@ -209,7 +202,7 @@ internal static partial class Farming
             p.ReceiveItem(item);
         }
         Talents.Train(g, p, stand.Plot == null ? Talent.採食 : Talent.農業);
-        g.Log(Loc.T("Log.Farming.Reap.02", plant.Name, count, seed.Name, seeds));
+        g.Log(Loc.T("Log.Farming.Reap.02", plant.Display(g.Player), count, seed.Label, seeds));
         if (owner != null) Society.WitnessHarvest(g, owner, stand.X, stand.Y);
         return true;
     }
@@ -239,8 +232,12 @@ internal static partial class Farming
             {
                 if (WorldGen.Sample(g.Seed ^ (int)(g.Turn / Hour), x, y) % 4 != 0) continue;
                 if (At(g, x, y, 0) is not { Species.Airborne: true } source || !source.Mature(g)) continue;
-                Flora.Spores(g, actor, source.Species, Family.Member(g, source.Plot?.Sower ?? 0));
-                if (!actor.Alive) return;
+                var plant = source.Species;
+                string id = $"spore-{x}-{y}";
+                if (g.Fields.Any(f => f.OnAction && f.Formula.Id == id && f.Created == g.Turn)) continue;
+                var cloud = new Formula(id, plant.Display(g.Player), g.Year, 0, plant.Id, "",
+                    plant.Reactions.Where(d => Exposure.Air(d.Method)).ToArray(), "", false, true, 0, 0, 2, Shape.胞子);
+                Discipline.Spread(g, cloud, 0, Family.Member(g, source.Plot?.Sower ?? 0), x, y, 0);
             }
     }
 }

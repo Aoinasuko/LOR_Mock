@@ -91,7 +91,8 @@ internal sealed partial class Adventure
         (Loc.T("UI.Pause.Toggles.07"), Settings.Fullscreen ? Loc.T("UI.Pause.Toggles.08") : Loc.T("UI.Pause.Toggles.09"), ""),
         (Loc.T("UI.Pause.Toggles.11"), Settings.HighContrast ? Loc.T("UI.Pause.Toggles.12") : Loc.T("UI.Pause.Toggles.13"),
             Loc.T("UI.Pause.Toggles.14")),
-        (Loc.T("Settings.Language"), Loc.DisplayName(Settings.Language), Loc.T("Settings.Restart"))
+        (Loc.T("Settings.Language"), Loc.DisplayName(Settings.Language), Loc.T("Settings.Restart")),
+        (Loc.T("Settings.TraitDetails"), Loc.T(Settings.ShowTraitDetails ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), "")
     ];
 
     bool Apply(Preferences next)
@@ -225,6 +226,7 @@ internal sealed partial class Adventure
             (SettingTab.Graphics, 0) => Settings with { Fullscreen = !Settings.Fullscreen },
 
             (SettingTab.Graphics, 1) => Settings with { HighContrast = !Settings.HighContrast },
+            (SettingTab.Graphics, 3) => Settings with { ShowTraitDetails = !Settings.ShowTraitDetails },
             _ => Settings
         };
         if (Apply(changed)) MenuSignal();

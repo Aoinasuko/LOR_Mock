@@ -40,7 +40,7 @@ CoreData/                                 配布版。ソースの翻訳は XML/
 
 ## 定義の表示名を訳す
 
-[Items.xml](../XML/Items.xml) の松明なら `Language/English/XML/Items.xml` に次の行を書く。テーブル名は拡張子を除く元のファイル名と同じにする。
+[松明](../XML/ItemDef/Items.xml)の訳は [Language/English/XML/ItemDef.xml](../XML/Language/English/XML/ItemDef.xml) に置く。同じ型の定義を複数のファイルに分けても、翻訳先は型名で決まる。日本語の原文は各具体定義の `Label` などに置き、翻訳側の `id` は定義の `ID` とそろえる。
 
 ```xml
 <Language>
@@ -48,19 +48,38 @@ CoreData/                                 配布版。ソースの翻訳は XML/
 </Language>
 ```
 
-`Loc.Xml("Items", "torch", "name", original)` は該当する属性の訳、その訳がなければ original を返す。元の定義に `id` がないときは `name`、次いで `slot` を使う。例は [生物の名前と種族の特徴](../XML/Language/English/XML/Creatures.xml)、[部位名](../XML/Language/English/XML/Bodies.xml)、[技能名](../XML/Language/English/XML/Skills.xml) を参照。表示処理で `Loc.Label(value)` を使うと、読み込んだラベルと完全一致する場合に翻訳できる。複数の意味がある場合はテーブル、ID、属性を明示する。数値・判定・識別子は変更されない。記号を訳すことはできない。
+`Loc.Xml("ItemDef", "torch", "name", original)` は該当する訳を返す。訳がない場合は original を返す。[生物](../XML/Language/English/XML/CreatureDef.xml) や [技能](../XML/Language/English/XML/SkillDef.xml) も同じ形で訳せる。[部位名](../XML/Language/English/XML/Bodies.xml) など専用の語彙表は [言語データ一覧](XML/Language.md) を参照。
+
+表示処理で `Loc.Label(value)` を使うと登録したラベルと完全に一致する文字列を翻訳できる。同じラベルが複数の意味を持つ場合は型名、ID、属性を明示する。判定に使う値、識別子や表示記号は翻訳しない。
+
+## 複数の名前候補を訳す
+
+[神名の候補](../XML/Language/English/XML/FaithDef.xml) は `Names`、[武技の流派名と語尾](../XML/Language/English/XML/MartialArts.xml) は `Prefixes` と `Endings` に、候補を一つずつ `li` で書く。たとえば `Sky Wolf` は空白を含む一つの候補として扱う。
+
+```xml
+<Language>
+  <Def id="schools">
+    <Prefixes>
+      <li>Sky Wolf</li>
+      <li>Silver Moon</li>
+    </Prefixes>
+  </Def>
+</Language>
+```
+
+`Loc.XmlList("MartialArts", "schools", "prefixes", original)` で訳の一覧を取得できる。項目があればその一覧が置き換わる。翻訳を省略した項目には元の候補を使う。
 
 ## ランダム生成
 
 - [Vocabulary.xml](../XML/Language/Japanese/Strings/Vocabulary.xml) は人名、地名、住民の特徴、落書き、薬・植物・装備の語句など 30 組、計 432 語句。翻訳は同じグループと ID で上書きする。別 ID なら末尾に追加する。元の候補数を下回るような重複は受理しない。
-- [History.xml](../XML/Language/Japanese/Strings/History.xml) は年代記、[ItemNames.xml](../XML/Language/Japanese/Strings/ItemNames.xml) は品物の銘を定義する。これらはそれぞれ専用の書式とファイル名を使う。
+- [History.xml](../XML/Language/Japanese/Strings/History.xml) は年代記、[ItemNames.xml](../XML/Language/Japanese/Strings/ItemNames.xml) は品物の銘を定義する。[年代記の文章パーツ](HistoryStories.md) や [品名の語彙と接続](ItemNames.md) も `li` に候補を一つずつ書く。
 
 例えば、道端の落書きを追加するには MOD の `Language/Japanese/Strings/Vocabulary.xml` に次の内容を書く。
 
 ```xml
 <Vocabulary>
   <List key="TradeRoutes.Inscriptions">
-    <Word id="TrailFood.road" text="峠の宿まであと少し。焼き菓子は残しておいてくれ。" />
+    <li id="TrailFood.road">峠の宿まであと少し。焼き菓子は残しておいてくれ。</li>
   </List>
 </Vocabulary>
 ```

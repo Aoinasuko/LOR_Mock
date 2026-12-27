@@ -71,7 +71,7 @@ internal static class Nutrition
         Cooking.Penalty(g, eater, portion, source);
         if (portion?.Doses != null)
             foreach (var dose in portion.Doses)
-                Flora.Apply(g, eater, dose.Effect, dose.Power, source, seed: dose.Seed);
+                Flora.Apply(g, eater, dose.Effect, dose.Power, source, seed: dose.Seed, element: dose.Element, internalHit: true);
         if (portion is { Raw: true } && food.PlantId.Length != 0 && g.Plants.Find(p => p.Id == food.PlantId) is { } plant)
             foreach (var dose in plant.Reactions)
                 if (dose is { Method: Delivery.分泌液, When: Trigger.体内 })

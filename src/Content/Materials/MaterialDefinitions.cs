@@ -15,7 +15,7 @@ public static partial class ModApi
 }
 
 internal sealed record MaterialDef(string Id, string Name, string Kana, string Group, int Attack, int Defense,
-    int Insulation, bool Burns, bool Corrodes, bool Brittle, int WeightPercent, bool Conductive, bool WaterWeak)
+    bool Burns, bool Corrodes, bool Brittle, int WeightPercent, bool Conductive, bool WaterWeak)
 {
     public Material_Behavior? Behavior { get; init; }
     public int CollapseDamage { get; init; } = Group switch { "wood" => 10, "stone" => 16, "metal" => 22, _ => 12 };
@@ -52,7 +52,7 @@ internal static class MaterialDefinitions
         {
             if (e.Name != "Material" || e.HasElements || !string.IsNullOrWhiteSpace(e.Value))
                 throw e.Error("材質は <Material ... /> で指定してください。");
-            e.Only("id", "name", "kana", "group", "attack", "defense", "insulation", "burns", "corrodes", "brittle",
+            e.Only("id", "name", "kana", "group", "attack", "defense", "burns", "corrodes", "brittle",
                 "weightPercent", "conductive", "waterWeak", "tags", "class", "collapseDamage");
             string id = e.Required("id"), group = e.Required("group");
             var tags = e.Attribute("tags") == null ? [] : e.Required("tags").Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -61,7 +61,7 @@ internal static class MaterialDefinitions
             if (!IsGroup(group)) throw e.Error($"不明な材質系統「{group}」です。");
             if (IsGroup(id) || id.Any(char.IsWhiteSpace)) throw e.Error($"材質 ID「{id}」には系統名や空白を使えません。");
             var material = new MaterialDef(id, e.Required("name"), e.Required("kana"), group,
-                e.Number("attack", -2, 3), e.Number("defense", -2, 3), e.Number("insulation", 0, 12),
+                e.Number("attack", -2, 3), e.Number("defense", -2, 3),
                 e.Flag("burns"), e.Flag("corrodes"), e.Flag("brittle"), e.Number("weightPercent", 1, 1000),
                 e.Flag("conductive"), e.Flag("waterWeak")) { Tags = tags, Behavior = ModHooks.Bind<Material_Behavior>(e) };
             if (e.Attribute("collapseDamage") != null) material = material with { CollapseDamage = e.Number("collapseDamage", 1, 200) };

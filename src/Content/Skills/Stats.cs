@@ -10,6 +10,7 @@ public partial class Actor
     public int[]? MutationBonus;
     public int[]? HpAdjustments;
     public int MpAdjustment;
+    public int HpRate = 100, MpRate = 100;
 }
 
 internal static class Stats
@@ -49,8 +50,8 @@ internal static class Stats
         foreach (var item in Gear.Equipped(a)) sum += Contribution(item, stat, name);
         return sum;
     }
-    static int Raw(Actor a, Stat stat) => Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) + Faiths.Attribute(a, stat) +
-        (a.Passives.Count == 0 ? 0 : Passives.Bonus(a, PassiveKind.Stat, stat.ToString()));
+    static int Raw(Actor a, Stat stat) => Base(a, stat) + Mutation(a, stat) + Equipment(a, stat) + Faiths.Attribute(a, stat) + Auras.Attribute(a, stat) +
+        (a.Traits.Count == 0 ? 0 : Traits.Bonus(a, TraitKind.Stat, stat.ToString()));
     public static int Value(Actor a, Stat stat) => Math.Max(1, Raw(a, stat));
     public static int Delta(Actor a, Stat stat) => Value(a, stat) - 10;
     static int CombatBonus(Stat stat, int raw) => (Math.Max(1, raw) - 10) / (stat == Stat.筋力 ? 2 : 3);
@@ -115,13 +116,15 @@ internal static class Stats
     public static void Refresh(Actor a, bool starting = false)
     {
         int endurance = Delta(a, Stat.耐久);
-        if (endurance != 0 || a.EliteHealth || a.HpAdjustments != null)
+        int hpRate = Math.Max(1, a.HpRate + a.TraitHpRate);
+        if (endurance != 0 || a.EliteHealth || a.HpAdjustments != null || hpRate != 100)
         {
             var prior = a.HpAdjustments ??= new int[a.Hp.Length];
             for (int i = 0; i < a.Hp.Length; i++)
             {
                 int anatomy = a.MaxHp[i] - prior[i];
                 int max = Math.Max(1, anatomy + endurance * (i == 1 ? 2 : 1));
+                max = Math.Max(1, (max * hpRate + 50) / 100);
                 if (a.EliteHealth) max = (3 * max + 1) / 2;
                 int missing = a.MaxHp[i] - a.Hp[i];
                 // Wounds can exceed the reduced maximum. Keep their full severity
@@ -137,7 +140,7 @@ internal static class Stats
         }
         Sim.SyncVitality(a);
         int baseMana = a.MaxMp - a.MpAdjustment;
-        a.MaxMp = Math.Max(0, baseMana + 2 * Delta(a, Stat.魔力) + Delta(a, Stat.知力));
+        a.MaxMp = Math.Max(0, ((baseMana + 2 * Delta(a, Stat.魔力) + Delta(a, Stat.知力)) * a.MpRate + 50) / 100);
         a.MpAdjustment = a.MaxMp - baseMana;
         a.Mp = starting ? a.MaxMp : Math.Min(a.MaxMp, a.Mp);
     }

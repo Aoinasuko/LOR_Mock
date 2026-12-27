@@ -8,10 +8,17 @@ public partial class Actor
 
 public sealed class Effect_Charm : Effect_Behavior
 {
+    internal static bool Immune(Actor a) =>
+        a.Role is Role.Boss or Role.Demon or Role.Giant || a.IsBoss || a.UniqueNpcId != null ||
+        Justice.Citizen(a) || a.CharmRecovery > 0 || Sim.Controlled(a);
+
+    internal static bool CanTame(Game game, Actor target, Actor? source, int power) =>
+        source == target || source != game.Player && source is not { Companion: true } ||
+        !target.CanBePet || target.Companion || target.Level <= 6 * Math.Clamp(power, 1, 35);
+
     public override void Apply(Game game, Actor target, int power, Actor? source, bool magic, int seed)
     {
-        // Flora has already checked mental resistance and, for spells, magic resistance.
-        if (target.Role == Role.Boss || target.CharmRecovery > 0 || Sim.Controlled(target)) return;
+        if (Immune(target) || !CanTame(game, target, source, power)) return;
         bool party = source == game.Player || source is { Companion: true };
         bool directed = source is { Alive: true } && source != target;
         if (directed && party && target.CanBePet && !target.Companion && target.BandId == 0 &&
@@ -31,7 +38,11 @@ public sealed class Effect_Charm : Effect_Behavior
             target.CharmerId = source!.Id;
             target.ChargingSkill = null;
         }
-        else target.CharmTurns = Math.Max(target.CharmTurns, Math.Clamp(power * 2, 2, 12));
+        else
+        {
+            target.CharmTurns = Math.Max(target.CharmTurns, Math.Clamp(power * 2, 2, 12));
+            if (target == game.Player) target.CharmerId = target.Id;
+        }
 
         if (Sim.Witnessed(game, source, target))
             game.Log(Loc.T(directed ? "Charm.Control" : "Charm.Daze",
@@ -101,7 +112,7 @@ public static partial class Sim
                 }).ToArray();
                 if (steps.Length > 0)
                 {
-                    var step = steps.MinBy(s => caster.Distance(p.X + s.X, p.Y + s.Y, p.Z));
+                    var step = caster == p ? g.Pick(steps) : steps.MinBy(s => caster.Distance(p.X + s.X, p.Y + s.Y, p.Z));
                     Move(g, step.X, step.Y);
                 }
             }

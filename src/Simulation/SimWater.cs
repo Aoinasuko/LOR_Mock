@@ -108,7 +108,7 @@ public static partial class Sim
     static void Breathe(Game g, Actor a, Tile here)
     {
         if (!a.Alive) return;
-        if (a.Z >= 0 || a.Marine || a.Passives.Contains("Drownproof") || !here.Aquatic)
+        if (a.Z >= 0 || a.Marine || a.HasTrait("Drownproof") || a.HasTrait("Breathless") || !here.Aquatic)
         {
             a.Air = a == g.Player ? Talents.Breath(a) : MaxAir;
             return;

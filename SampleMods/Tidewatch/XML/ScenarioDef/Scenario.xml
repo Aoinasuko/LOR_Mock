@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenarioDef>
+    <ID>Tidewatch</ID>
+    <Label>潮読みの旅</Label>
+    <Glyph>~</Glyph>
+    <Goal>Skill</Goal>
+    <Target>fishing</Target>
+    <Count>6</Count>
+    <Reward>bag</Reward>
+    <Background>Tide.Born</Background>
+    <Welcome>Tide.Welcome</Welcome>
+    <Title>Tide.Title</Title>
+    <Speech>Tide.Speech</Speech>
+    <Ending>Tide.End</Ending>
+    <Log>Tide.Reward</Log>
+    <History>Tide.History</History>
+    <Event>Tide.Event</Event>
+    <Class>Tidewatch.Trial</Class>
+  </ScenarioDef>
+</Defs>

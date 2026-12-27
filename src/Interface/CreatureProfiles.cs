@@ -30,12 +30,27 @@ internal sealed partial class Adventure
             traits.Add(Loc.T(a.Lifestyle == BeastLifestyle.Nest ? "UI.CreatureProfiles.CreatureTraits.06" : "Beast.Defensive"));
         if (a.Flies || a.WingFlight) traits.Add(!Sim.CanFly(a) ? Loc.T("UI.CreatureProfiles.CreatureTraits.08") : a.WingFlight ? Loc.T("UI.CreatureProfiles.CreatureTraits.09") : Loc.T("UI.CreatureProfiles.CreatureTraits.10"));
         if (!a.HasVitality) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.11"));
-        if (a.HeadOnly) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.12"));
+        if (a.HeadOnly && CreatureLore.Certain(g, a)) traits.Add(Loc.T("UI.CreatureProfiles.CreatureTraits.12"));
         string moves = string.Join(Loc.T("UI.CreatureProfiles.CreatureTraits.14"),
             EnemySkills.KnownMoves(g, a).DefaultIfEmpty(Loc.T("UI.CreatureProfiles.CreatureTraits.13")));
-        string text = Loc.T("UI.CreatureProfiles.CreatureTraits.15", string.Join(Loc.T("UI.CreatureProfiles.CreatureTraits.14"), traits), a.Wits, a.MinTemp, a.MaxTemp) +
-            Loc.T("UI.CreatureProfiles.CreatureTraits.16", moves) +
-            Loc.T("UI.CreatureProfiles.CreatureTraits.17", Talents.Level(a, Talent.格闘), Talents.Level(a, Talent.回避));
+        string text = Loc.T("UI.CreatureProfiles.CreatureTraits.15", string.Join(Loc.T("UI.CreatureProfiles.CreatureTraits.14"), traits), a.Wits) +
+            Loc.T("UI.CreatureProfiles.CreatureTraits.16", moves);
+        if (a.HistoryMagic > 0) text += Loc.T("Bestiary.HistoryMagic", a.HistoryMagic) + "\n";
+        if (a.HistorySkill > 0) text += Loc.T("Bestiary.HistorySkill", a.HistorySkill) + "\n";
+        if (CreatureDefinitions.ForActor(a) is { } def)
+        {
+            if (def.WeaponRate > 0) text += Loc.T("Bestiary.WeaponRate", def.WeaponRate) + "\n";
+            if (def.EquipRate > 0) text += Loc.T("Bestiary.EquipRate", def.EquipRate) + "\n";
+        }
+        foreach (string name in a.Skills)
+        {
+            if (EnemySkills.Get(name) is { Effect: { } effect, OnHit: { } hit })
+                text += Loc.Label(name) + "  " + HitSpells.Describe(effect, hit) + "\n";
+            else if (a.Schools?.ContainsKey(name) == true && Discipline.Spell(g, name) is { } f)
+                foreach (var dose in f.Effects)
+                    if (dose.OnHit != null) text += name + "  " + HitSpells.Describe(dose) + "\n";
+        }
+        text += Loc.T("UI.CreatureProfiles.CreatureTraits.17", Talents.Level(a, Talent.格闘), Talents.Level(a, Talent.回避));
         foreach (var w in Society.Equipped(a).Where(i => i.Kind == Kind.Weapon).DistinctBy(i => i.BaseId))
             if (SkillDefinitions.Weapon(w.BaseId) is { } skill) text += $"   {Loc.Label(skill.Name)} Lv {skill.Level(a)}";
         return text;
@@ -47,7 +62,8 @@ internal sealed partial class Adventure
             .Select(name => (name, rank: ward(name))).Where(e => e.rank != 0)
             .Select(e => Loc.Label(e.name) + Signed(e.rank)).DefaultIfEmpty(Loc.T("UI.CreatureProfiles.Summary.01")));
         string text = Loc.T("UI.CreatureProfiles.CreatureWards.01") +
-            Loc.T("UI.CreatureProfiles.CreatureWards.02") + Summary(e => a.Innate.GetValueOrDefault(e)) +
+            Loc.T("UI.CreatureProfiles.CreatureWards.02") + Summary(e =>
+                Math.Clamp(a.Innate.GetValueOrDefault(e) + Traits.Bonus(a, TraitKind.Ward, e), -20, 20)) +
             Loc.T("UI.CreatureProfiles.CreatureWards.03") + Summary(e => Sim.Resistance(a, -1, e));
         for (int i = 0; i < a.Hp.Length; i++)
         {
@@ -69,7 +85,7 @@ internal sealed partial class Adventure
             Loc.T("UI.CreatureProfiles.FullCreatureStats.03", a.Level, CombatStats(a), CombatStats(bare)) +
             (bare.HasVitality ? Loc.T("UI.CreatureProfiles.FullCreatureStats.04", bare.MaxVitalHp) : "") + Loc.T("UI.CreatureProfiles.FullCreatureStats.05", bare.MaxMp) +
             Loc.T("UI.CreatureProfiles.FullCreatureStats.06", string.Join("\n", equipment));
-        foreach (var w in a.Wounds) text += $"\n{Loc.Label(Sim.BodyPart(a, w.Slot))}    {Loc.Label(w.Name)}  −{w.Loss} HP";
+        foreach (var w in a.Wounds) text += $"\n{Loc.Label(Sim.BodyPart(a, w.Slot))}    {Loc.Xml("Wounds", w.Id, "name", w.Name)}  −{w.Loss} HP";
         if (a.Mutations.Count > 0) text += Loc.T("UI.CreatureProfiles.FullCreatureStats.07") + string.Join(Loc.T("UI.CreatureProfiles.FullCreatureStats.08"), a.Mutations);
         return text;
     }
@@ -116,8 +132,8 @@ internal sealed partial class Adventure
                         MethodDetails(AttackMethods.ForWeapon(weapon, Gear.Bow(weapon))) + "\n";
             text += Loc.T("Battle.Natural") + "\n" + MethodDetails(AttackMethods.Available(a, null), a) + "\n";
             if (Faiths.Of(a) is { } god) text += Loc.T("Faith.Lives", Faiths.Name(g, god)) + "\n";
-            if (a.Passives.Count > 0)
-                text += Loc.T("UI.CreatureProfiles.CreatureProfile.14", Passives.Describe(a)) + string.Join("\n", Passives.Details(a)) + "\n";
+            if (stage == 3 && a.Traits.Count > 0)
+                text += Loc.T("UI.CreatureProfiles.CreatureProfile.14", Traits.Describe(a)) + string.Join("\n", Traits.Details(a, Settings.ShowTraitDetails)) + "\n";
             text += $"\n{CreatureWards(a)}\n";
         }
         if (stage == 3)
@@ -129,13 +145,13 @@ internal sealed partial class Adventure
             {
                 var school = a.Schools?.GetValueOrDefault(name)?.Basis ?? name;
                 if (SkillDefinitions.HasSpell(school))
-                    text += $"\n{Loc.Label(SharedEffects.SkillName(name))}  Lv {Talents.SpellLevel(a, name)}";
+                    text += $"\n{EnemySkills.Label(name)}  Lv {Talents.SpellLevel(a, name)}";
             }
             text += "\n";
         }
         if (a.Description != "" && (stage >= 2 || a.Role is Role.Resident or Role.Merchant or Role.Guard or Role.Recruit or Role.Captive))
             text += "\n" + a.Description;
-        if (a.Background != "") text += "\n" + a.Background;
+        if (a.Background != "" && (a.Role != Role.Boss || stage >= 2)) text += "\n" + a.Background;
         text += Family.Profile(a, g) + Detention.Profile(a);
         if (a.Flight is { } flight) text += Loc.T("UI.CreatureProfiles.CreatureProfile.16", g.Site(flight.Destination)?.Name);
         return text;

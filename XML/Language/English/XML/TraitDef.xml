@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="IsHuman" name="Human" desc="Its flesh counts as human meat." effectDesc="Starting gold +25 G. Mind resistance +1." />
+  <Def id="IsElf" name="Elf" desc="It is an elf." effectDesc="Cold resistance +3, magic resistance +1." />
+  <Def id="IsDwarf" name="Dwarf" desc="It is a dwarf." effectDesc="Fire and poison resistance +2." />
+  <Def id="IsGnome" name="Gnome" desc="It is a gnome." effectDesc="Lightning resistance +3." />
+  <Def id="IsHobbit" name="Hobbit" desc="It is a hobbit." effectDesc="Poison resistance +3." />
+  <Def id="IsFairy" name="Fairy" desc="It is a fairy." effectDesc="Cannot wear gear weighing 1 kg or more. Magic +3, mind and chaos resistance +5, magic resistance +10." />
+  <Def id="IsDragon" name="Dragon" desc="It is a dragon." effectDesc="Fire, cold and lightning resistance +5." />
+  <Def id="Painless" name="Painless" desc="It feels no pain." effectDesc="Wounds do not impair its actions through pain." />
+  <Def id="Breathless" name="Breathless" desc="It does not breathe." effectDesc="Unaffected by inhaled mist and spores." />
+  <Def id="Floating" name="Levitation" desc="It floats above the ground." effectDesc="Can float without wings." />
+  <Def id="ThickSkin" name="Thick skin" desc="It has thick skin." effectDesc="Fire resistance +3, cold resistance -3." />
+  <Def id="Ascetic" name="Ascetic" desc="It endures hardship." effectDesc="HP rate +10%." />
+  <Def id="IsUndead" name="Undead" desc="It is undead." effectDesc="Holy healing inflicts damage. Immune to sleep and bodily curses." />
+  <Def id="Telepathy" name="Telepathy" desc="It can sense other minds." effectDesc="Reveals invisible minds." />
+  <Def id="Reflect" name="Magic reflection" desc="It reflects some spells." effectDesc="Reflects magical arrows, rays and breath." />
+  <Def id="SmallPack" name="Small pack" desc="It travels in a small pack." />
+  <Def id="NoNeedFood" name="Needs no food" desc="It never needs to eat." />
+  <Def id="IsBeastman" name="Beastkin" desc="It is beastkin." />
+  <Def id="IsDevil" name="Demon" desc="It is a demon." />
+  <Def id="IsGoblin" name="Goblin" desc="It is a goblin." />
+  <Def id="HasMoney" name="Carries gold" desc="It drops gold when slain." />
+  <Def id="CantMove" name="Immobile" desc="It cannot move on its own." />
+  <Def id="Scavenger" name="Scavenger" desc="It prefers safe carrion." />
+  <Def id="IsStealth" name="Invisible" desc="It is invisible." />
+  <Def id="TouchRef_Poison" name="Toxic skin" desc="Its touch deals poison damage." />
+  <Def id="TouchRef_Paralysis" name="Paralyzing skin" desc="Its touch causes paralysis." />
+  <Def id="PoisonDef" name="Poison immunity" desc="Poison cannot build up in its body." />
+  <Def id="DeathDef" name="Death immunity" desc="It resists instant death." />
+  <Def id="SleepDef" name="Sleep immunity" desc="It cannot be put to sleep." />
+  <Def id="ParalysisDef" name="Paralysis immunity" desc="It cannot be paralyzed." />
+  <Def id="StoneDef" name="Petrification immunity" desc="It cannot be petrified." />
+</Language>

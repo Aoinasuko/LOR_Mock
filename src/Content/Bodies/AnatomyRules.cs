@@ -4,7 +4,7 @@ public partial class Actor
 {
     public BodySlot[]? Parts;
     public int BrainSlot = -1, NeckSlot = -1;
-    internal bool HeadOnly => Passives.Contains("HeadOnly");
+    internal bool HeadOnly => HasTrait("HeadOnly");
     public ulong Prostheses;
     public int? OrganSource;
     public int MindLimb;
@@ -128,12 +128,13 @@ internal static class AnatomyRules
     public static bool CanFit(Actor a, int slot) => a.Alive && slot is >= 2 and <= 5 &&
         Kind(a, slot) == (BodySlot)slot && (Missing(a, slot) || Missing(a, End(a, slot)));
 
-    static void Restore(Actor a, int i, bool artificial, Game? game)
+    static void Restore(Actor a, int i, bool artificial, Game? game, int percent = 100)
     {
         if (i < 0) return;
         if (artificial) a.Prostheses |= 1UL << i;
         else a.Prostheses &= ~(1UL << i);
-        a.Hp[i] = a.MaxHp[i];
+        a.OpenStumps &= ~(1UL << i);
+        a.Hp[i] = Math.Max(1, (int)((long)a.MaxHp[i] * percent / 100));
         a.Wounds.RemoveAll(w => w.Slot == i);
         PartRules.Changed(game, a, i, artificial ? PartChange.Prosthetic : PartChange.Regrown);
     }
@@ -147,9 +148,15 @@ internal static class AnatomyRules
         return true;
     }
 
-    internal static void Sever(Actor a, int i, Actor? cause, Game? game = null)
+    internal static void Sever(Actor a, int i, Actor? cause, Game? game = null, bool detached = false)
     {
+        bool biological = !detached && !Prosthetic(a, i);
         a.Prostheses &= ~(1UL << i);
+        if (biological && a.HasVitality && !a.HasTrait("Bloodless") && !a.HasTrait("IsUndead") && AnatomyRules.Surface(a, i) == i)
+        {
+            a.OpenStumps |= 1UL << i;
+            a.StumpSource = cause?.Id;
+        }
         if (a.CareWound?.Slot == i) a.CareWound = null;
         if (a.CareSlot == i) a.CareSlot = -1;
         a.Wounds.RemoveAll(w => w.Slot == i);
@@ -159,7 +166,7 @@ internal static class AnatomyRules
             if (a.Hp[end] > 0)
             {
                 a.Hp[end] = 0;
-                Sever(a, end, cause, game);
+                Sever(a, end, cause, game, detached: true);
             }
         }
         if (Vital(a, i) && Critical(a, i)) a.OrganSource = cause?.Id;
@@ -174,24 +181,29 @@ internal static class AnatomyRules
         a.Prostheses = 0;
         a.OrganSource = null;
         a.Wounds.Clear();
+        a.OpenStumps = 0;
+        a.StumpSource = null;
+        a.BleedReserve = a.PainOffset = 0;
         a.CareSlot = -1; a.CareWound = null;
         a.VitalLoss = 0;
         Sim.SyncVitality(a);
         foreach (int i in repaired) PartRules.Changed(game, a, i, PartChange.Regrown);
     }
 
-    public static int Regrow(Actor a, Game? game = null)
+    public static int Regrow(Actor a, Game? game = null, int power = 35)
     {
-        if (!a.Alive) return -1;
-        int i = Urgent(a).FirstOrDefault(slot => Missing(a, slot), -1);
-        if (i < 0) i = Enumerable.Range(0, a.Hp.Length).FirstOrDefault(slot => Prosthetic(a, slot), -1);
-        if (i < 0) return -1;
-        int root = Attachment(a, i);
-        if (root is >= 2 and <= 5 && (Missing(a, root) || Prosthetic(a, root)) && End(a, root) == i) i = root;
-        Restore(a, i, false, game);
-        if (i is >= 2 and <= 5 && End(a, i) is int end && end >= 0 && (Missing(a, end) || Prosthetic(a, end))) Restore(a, end, false, game);
+        if (!a.Alive) return 0;
+        int percent = 1 + 99 * (Math.Clamp(power, 1, 35) - 1) / 34;
+        int count = 0;
+        for (int i = 0; i < a.Hp.Length; ++i)
+        {
+            if (!Missing(a, i) && !Prosthetic(a, i)) continue;
+            Restore(a, i, false, game, percent);
+            count++;
+        }
         if (!Failing(a)) a.OrganSource = null;
-        return i;
+        if (a.OpenStumps == 0) a.StumpSource = null;
+        return count;
     }
 
     public static bool Wings(Actor a) => !Lost(a, BodySlot.LeftWing) && !Lost(a, BodySlot.RightWing);

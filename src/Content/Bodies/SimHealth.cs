@@ -4,11 +4,15 @@ public sealed class Wound
 {
     public int Slot, Loss;
     public int? InflictedBy;
-    public string Name = "", Source = "";
+    public string Id = "Bruise", Source = "";
     public long Turn;
-    public bool Permanent => Name == "凍傷";
-    public bool OpenCut;
-    public bool Bleeding => Name == "切傷" && (Loss >= 6 || OpenCut && Loss > 0);
+    public bool Permanent, Staunched, Resisted;
+    public int Healing, Deterioration, RegenBoost;
+    internal WoundRule Rule => WoundDefinitions.Get(Id);
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string Name { get => Rule.Label; set => Id = WoundDefinitions.Get(value).Id; }
+    public bool Bleeding => !Staunched && Loss > 0 && Rule.Bleeding > 0;
+    public int Pain => WoundRule.Scale(Loss, Rule.Pain * 100 / Rule.PartDamage);
 }
 
 public readonly record struct PoisonDose(int? Source, int Amount);
@@ -43,14 +47,17 @@ public static partial class Sim
     static Actor? Originator(Game g, int? id) => id == null ? null :
         id == g.Player.Id ? g.Player : g.Actors.Find(a => a.Id == id);
 
-    static void Injury(Game g, Actor a, int slot, int dealt, string name, string source, Wound? continuing, Actor? attacker, bool openCut = false)
+    static void Injury(Game g, Actor a, int slot, int dealt, WoundRule rule, string source, Wound? continuing, Actor? attacker, bool resisted)
     {
         if (continuing != null) { continuing.Loss += dealt; return; }
-        var wound = new Wound { Slot = slot, Loss = dealt, OpenCut = openCut, Name = name, Source = source, Turn = g.Turn, InflictedBy = attacker?.Id };
+        var wound = new Wound
+        {
+            Slot = slot, Loss = dealt, Id = rule.Id, Source = source, Turn = g.Turn, InflictedBy = attacker?.Id,
+            Resisted = resisted, Staunched = !a.HasVitality || a.HasTrait("Bloodless") || a.HasTrait("IsUndead")
+        };
         a.Wounds.Add(wound);
-        if (!Ally(a)) return;
-        if (wound.Bleeding) g.Log(Loc.T("Log.SimHealth.Injury.01", Who(g, a), Loc.Label(BodyPart(a, slot))), LogTone.Danger);
-        if (wound.Permanent) g.Log(Loc.T("Log.SimHealth.Injury.02", Who(g, a), Loc.Label(BodyPart(a, slot))), LogTone.Danger);
+        if (Ally(a) && wound.Bleeding && CanBleed(a))
+            g.Log(Loc.T("Log.SimHealth.Injury.01", Who(g, a), Loc.Label(BodyPart(a, slot))), LogTone.Danger);
     }
 
     static void Treat(Actor a, int slot, int amount, bool natural, Wound? selected = null)
@@ -109,15 +116,11 @@ public static partial class Sim
     internal static void Heal(Game g, Actor a, int amount, Actor? source, int? contactSlot)
     {
         if (!a.Alive || amount <= 0) return;
-        if (a.Passives.Contains("Undead"))
+        if (contactSlot is int slot)
         {
-            a.CareWound = null;
-            a.CareSlot = -1;
-            if (source == g.Player && source != a && !a.Hostile && !a.Companion) Provoke(g, a);
-            Harm(g, source, a, contactSlot ?? 1, amount, "反転治癒", wound: "聖痕", impact: false);
-            return;
+            RestoreVitality(a, amount * 2);
+            MendWounds(a, slot, amount);
         }
-        if (contactSlot is int slot) MendWounds(a, slot, amount);
         else Heal(a, amount);
     }
 
@@ -141,14 +144,13 @@ public static partial class Sim
         int amount = a.RegenReserve / 100;
         a.RegenReserve %= 100;
         RestoreVitality(a, amount * 2);
-        if (amount > 0)
-            for (int i = 0; i < a.Hp.Length; i++) Treat(a, i, amount, true);
+        if (amount > 0) HealNaturally(a, amount);
     }
 
     // Resolve doses in order. Curing one poison must not transfer its source to another dose.
     internal static void AddPoison(Actor a, int amount, Actor? source = null, bool delayed = false)
     {
-        if (amount <= 0 || Passives.Blocks(a, Essence.Poison)) return;
+        if (amount <= 0 || Traits.Blocks(a, Essence.Poison)) return;
         if (delayed && a.Onset == 0) a.Onset = 6;
         var doses = delayed ? a.LatentToxins ??= [] : a.Toxins ??= [];
         if (doses.Count > 0 && doses[^1].Source == source?.Id)
@@ -205,7 +207,7 @@ public static partial class Sim
 
     public static void Mutate(Game g, Actor a)
     {
-        if (Passives.Blocks(a, Essence.Mutation)) return;
+        if (Traits.Blocks(a, Essence.Mutation)) return;
         if (!a.Alive) return;
         var options = ElementData.Mutations.Values.Where(m => !a.Mutations.Contains(m.Name)).ToArray();
         if (options.Length == 0) return;
@@ -234,8 +236,6 @@ public static partial class Sim
             case Change.Accuracy: a.Precision += change; break;
             case Change.Evasion: a.Dodge += change; break;
             case Change.Regen: a.Regen += change; break;
-            case Change.Cold: a.MinTemp = Math.Min(a.MaxTemp, a.MinTemp - change); break;
-            case Change.Heat: a.MaxTemp = Math.Max(a.MinTemp, a.MaxTemp + change); break;
             case Change.Resist: a.Innate[m.Element] = a.Innate.GetValueOrDefault(m.Element) + change; break;
             case Change.Ability: Stats.Mutate(a, m.Target, change); break;
         }
@@ -246,6 +246,8 @@ public static partial class Sim
 
     static void Ailments(Game g, Actor a)
     {
+        if (OrganDeath(g, a)) return;
+        if (a.WetTurns > 0) a.WetTurns--;
         if (a.MindLimb > 0) a.MindLimb--;
         if (AnatomyRules.LossPerTurn(a) is > 0 and var loss)
         {
@@ -254,6 +256,7 @@ public static partial class Sim
                 // The alternative path uses Harm, which applies this itself.
                 loss = g.IncomingDamage(a, loss);
                 a.VitalLoss += loss;
+                SyncVitality(a);
                 if (OrganDeath(g, a)) return;
             }
             else Harm(g, Originator(g, a.OrganSource), a, 1, loss, "臓器不全", impact: false);
@@ -262,10 +265,12 @@ public static partial class Sim
         BodyEffects.Tick(g, a);
         if (!a.Alive) return;
         ExtraEffects.Tick(g, a);
-        Passives.Tick(g, a);
+        Traits.Tick(g, a);
         if (!a.Alive) return;
         if (a.Silenced > 0) a.Silenced--;
         if (a.Protection > 0 && --a.Protection == 0 && Ally(a)) g.Log(Loc.T("Log.SimHealth.Ailments.02", Who(g, a)));
+        WoundTick(g, a);
+        if (!a.Alive) return;
         RecoverConsciousness(g, a);
         if (a.Dizziness > 0) a.Dizziness--;
         if (a.Confusion > 0) a.Confusion--;
@@ -297,12 +302,6 @@ public static partial class Sim
             }
         }
         if (!a.Alive) return;
-        foreach (var w in a.Wounds.ToArray())
-        {
-            if (!w.Bleeding || a.Hp[w.Slot] == 0 || g.Turn <= w.Turn || (g.Turn - w.Turn) % 3 != 0) continue;
-            Harm(g, Originator(g, w.InflictedBy), a, w.Slot, Math.Clamp(w.Loss / 6, 1, 3), "出血", continuing: w);
-            if (!a.Alive) return;
-        }
         if (g.Clouds.Count > 0) BreatheClouds(g, a);
     }
 
@@ -322,7 +321,9 @@ public static partial class Sim
         if (a.Silenced > 0) text.Add(Loc.T("Text.SimHealth.Statuses.04", a.Silenced));
         if (BodyEffects.Status(a) is { Length: > 0 } state) text.Add(state);
         if (a.Burning > 0) text.Add(Loc.T("Text.SimHealth.Statuses.05") + a.Burning);
-        if (a.Wounds.Any(w => w.Bleeding && a.Hp[w.Slot] > 0)) text.Add(Loc.T("Text.SimHealth.Statuses.06"));
+        if (a.WetTurns > 0) text.Add(Loc.T("Wound.Wet", a.WetTurns));
+        if (a.Pain > 0) text.Add(Loc.T("Wound.Pain", a.Pain, a.PainLimit));
+        if ((a.OpenStumps != 0 || a.Wounds.Any(w => w.Bleeding)) && CanBleed(a)) text.Add(Loc.T("Text.SimHealth.Statuses.06"));
         if (a.Wounds.Any(w => w.Permanent)) text.Add(Loc.T("Text.SimHealth.Statuses.07"));
         if (a.Dizziness > 0) text.Add(Loc.T("Text.SimHealth.Statuses.08") + a.Dizziness);
         if (a.Confusion > 0) text.Add(Loc.T("Text.SimHealth.Statuses.09") + a.Confusion);

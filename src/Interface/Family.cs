@@ -65,7 +65,7 @@ internal sealed partial class Adventure
             string caption = $"{label}    {name}{relation}";
             string detail = alive ? $"\n\n{Whereabouts(other!)}" : Loc.T("UI.Family.Relative.03");
             string comparison = "";
-            if (subject != P && other != null && other != P && subject.Traits.Count > 0 && other.Traits.Count > 0)
+            if (subject != P && other != null && other != P && subject.PersonalityValues.Count > 0 && other.PersonalityValues.Count > 0)
             {
                 int fit = Personality.Compatibility(subject, other);
                 bool feud = subject.Bonds?.GetValueOrDefault(id) <= Personality.FeudThreshold;

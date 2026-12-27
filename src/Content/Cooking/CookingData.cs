@@ -18,7 +18,7 @@ public partial class Actor
 
 // A prepared meal keeps its own nutritional values and risks even if another
 // generation improves the recipe. Corpses carry the same origin until cut up.
-public sealed record PlantDose(Essence Effect, int Power, int Seed = 0);
+public sealed record PlantDose(Essence Effect, int Power, int Seed = 0, string Element = "");
 public sealed record Portion(string Type, string Source, bool Raw, bool Human, int Poison, int[]? Nutrition = null,
     PlantDose[]? Doses = null, bool Detox = false);
 public partial class Item
@@ -80,7 +80,7 @@ internal static partial class Cooking
                     break;
                 case "Wild":
                     e.Only("type", "names");
-                    var names = Words(e, "names");
+                    var names = e.Required("names").Split('|', StringSplitOptions.RemoveEmptyEntries);
                     if (names.Distinct().Count() < 6 || !wild.TryAdd(e.Required("type"), names.Distinct().ToArray()))
                         throw e.Error("種類ごとに 6 品種以上が必要です。");
                     break;
@@ -103,7 +103,7 @@ internal static partial class Cooking
         }
         if (!ItemDefinitions.All.TryGetValue(KnifeId, out var knife) || knife.Kind != Kind.Tool ||
             supplies.GetValueOrDefault("organ") is not { Type: "肉", Raw: true, Price: >= 4 })
-            throw root.Error("Items.xml にと殺用ナイフ、Cooking.xml に価格 4 G 以上の生の内臓が必要です。");
+            throw root.Error("ToolDef にと殺用ナイフ、IngredientDef に価格 4 G 以上の生の内臓が必要です。");
         if (foods.GetValueOrDefault("meat")?.Type != "肉" || foods.GetValueOrDefault("bread")?.Type != "パン" ||
             supplies.GetValueOrDefault("greens")?.Type != "野菜" || supplies.GetValueOrDefault("pot")?.Type != "調理器具" ||
             supplies.GetValueOrDefault("fish")?.Type != "魚" || supplies.GetValueOrDefault("nut")?.Type != "木の実" ||

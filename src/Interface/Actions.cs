@@ -63,7 +63,7 @@ internal sealed partial class Adventure
         {
             bool pay = P.Bag.Any(i => i.ShopId == a.Id);
             string intent = pay ? Loc.T("UI.Actions.NearbyChoices.01") : a.Hostile ? Loc.T("UI.Actions.NearbyChoices.02") : Loc.T("UI.Actions.NearbyChoices.03");
-            Add(a.DisplayName(g) + intent, Keys.T, (pay ? Loc.T("UI.Actions.NearbyChoices.04") + Society.Total(g, a) + "\n" : "") + Profile(a),
+            Add(a.DisplayName(g) + intent, Keys.Shift | Keys.I, (pay ? Loc.T("UI.Actions.NearbyChoices.04") + Society.Total(g, a) + "\n" : "") + Profile(a),
                 () => Meet(a), a.X, a.Y);
         }
         if (Here.Up || Here.Aquatic && P.Z < 0)
@@ -161,7 +161,8 @@ internal sealed partial class Adventure
                 Keys.M => (2, Loc.T("UI.Actions.AllChoices.19")),
                 Keys.F => (2, Loc.T("UI.Actions.AllChoices.20")),
                 Keys.Shift | Keys.O => (2, Loc.T("UI.Actions.AllChoices.21")),
-                Keys.T => (3, Loc.T("UI.Actions.AllChoices.22")),
+                Keys.T => (3, Loc.T("Tend.Help")),
+                Keys.Shift | Keys.F => (1, Loc.T("Throw.Help")),
                 Keys.Shift | Keys.I => (3, Loc.T("Interaction.Help")),
                 Keys.Shift | Keys.P => (3, Loc.T("UI.Actions.AllChoices.23")),
                 Keys.P => (3, Loc.T("Faith.Hint")),
@@ -175,7 +176,7 @@ internal sealed partial class Adventure
                 Keys.D1 => (4, Loc.T("UI.Actions.AllChoices.28")),
                 Keys.Shift | Keys.G => (4, Loc.T("Action.Angle.Help")),
                 Keys.Shift | Keys.T => (1, Loc.T("Action.Lock.Help")),
-                Keys.Shift | Keys.F => (4, Loc.T("UI.Actions.AllChoices.30")),
+                Keys.Shift | Keys.C => (4, Loc.T("UI.Actions.AllChoices.30")),
                 Keys.J => (5, Loc.T("UI.Actions.AllChoices.31")),
                 Keys.Shift | Keys.H => (5, Loc.T("UI.Actions.AllChoices.32")),
                 Keys.L => (5, Loc.T("UI.Actions.AllChoices.33")),
@@ -214,7 +215,7 @@ internal sealed partial class Adventure
             };
             result.Add(new(id, group, name, key, facts, run, why, terms));
         }
-        var work = Shortcut(Keys.Shift | Keys.F);
+        var work = Shortcut(Keys.Shift | Keys.C);
         Extra("theft", 3, Loc.T("Theft.Name"), Shortcut(Keys.M), Loc.T("Theft.Help"), () => TheftMenu(CloseMenu));
         Extra("wait-turn", 1, Loc.T("UI.Actions.AllChoices.45"), ".", Loc.T("UI.Actions.AllChoices.46"), () => ExecuteField(Keys.OemPeriod));
         Extra("run", 1, Loc.T("UI.Actions.AllChoices.47"), Loc.T("UI.Actions.AllChoices.48"), Loc.T("UI.Actions.AllChoices.49"), () => page = Page.RunDirection);

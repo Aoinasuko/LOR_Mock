@@ -1,10 +1,14 @@
 namespace Resanagia;
 
-public enum Shape { 通常, 罠, 発射物, 接触, 光線, 自己中心, 霧, 飛散, 液溜まり, 塗布 }
+public enum Shape { 通常, 罠, 発射物, 接触, 光線, 自己中心, 霧, 吐息, 円, 球, 胞子, 魔法陣, 飛散, 液溜まり, 塗布, 視線 }
 public sealed record Dose(Essence Effect, int Power, int Chance, Delivery Method = Delivery.直接, Trigger When = Trigger.接触)
 {
     public int Seed { get; init; }
+    public string Element { get; init; } = "";
+    public string Wound { get; init; } = "";
     public Essence? Content { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public HitSpell? OnHit { get; init; }
 }
 public sealed record Formula(string Id, string Name, int Year, int SiteId, string PlantId, string LiquidId,
     Dose[] Effects, string Parent, bool Spell, bool Offensive, int Cost, int Range, int Radius, Shape Form = Shape.通常, int Duration = 0)
@@ -16,6 +20,7 @@ public sealed record Liquid(string Id, string Name, string Source, Essence Effec
 public partial class Game
 {
     public List<Formula> Formulas = [];
+    public List<Formula> AncientSpells = [];
     public List<Liquid> Liquids = [];
 }
 
@@ -28,6 +33,33 @@ public partial class Item
 
 internal static partial class Discipline
 {
+    internal static Rarity ScriptRarity(Kind medium, Formula? f) =>
+        medium == Kind.Book && f is { Year: 0, Spell: true } && !f.Id.StartsWith("fixed-", StringComparison.Ordinal)
+            ? Rarity.Unique : Rarity.Common;
+
+    // Lost spells can be studied, but never enter shops, guilds or copying recipes.
+    internal static Item AncientBook(Game g)
+    {
+        int index = g.AncientSpells.Count + 1;
+        string id = $"ancient-spell-{index}";
+        var rng = ModApi.RandomFor(g, "AncientSpell", index, 0);
+        var first = SharedEffects.Pick(rng, SharedEffects.Pool, EffectSource.Spell);
+        var seed = new Formula(id, "", 0, 0, "", "", [new Dose(first, rng.Next(10, 16), 100)],
+            "", true, Harmful(first), 0, 0, 0);
+        var form = ShapeFormula(rng, seed with { Effects = ResearchSpell(rng, seed, seed.Offensive) });
+        string word = ItemNames.Title(g, new Item { Id = -index });
+        var spell = form with { Name = Title(g, SpellName(form, word)), Effects = SharedEffects.Stamp(g, id, form.Effects) };
+        spell = HitSpells.Roll(g, spell);
+        g.AncientSpells.Add(spell);
+        var book = Spellcraft.Inscribe(spell.Name, Kind.Book, rng.Next(6, 10), 0, formula: spell);
+        book.Recipe = Loc.T("Magic.AncientBook");
+        book.Identified = false;
+        return ItemDefinitions.Materialize(g, book);
+    }
+
+    static string SpellName(Formula f, string title) =>
+        $"{string.Join("と", f.Effects.Take(2).Select(d => Flora.Label(d.Effect)))}の{SpellShapes.Title(f.Form)}『{title}』";
+
     public static IEnumerable<Formula> Spells(Game g) => g.Formulas.Where(f => f.Spell && f.Year <= g.Year);
     internal static bool CanInscribe(Game g, string name, Kind kind) =>
         kind != Kind.Scroll || !g.Formulas.Any(f => f.Name == name && f.Spell && !SharedEffects.Allows(f, EffectSource.Scroll));
@@ -42,37 +74,41 @@ internal static partial class Discipline
         var extra = SharedEffects.Draw(rng, candidates.Where(id => Harmful(id) == original.Offensive), medium);
         if (extra is not { } effect) return original;
         string key = $"{original.Id}-{medium}-{itemId}";
-        var dose = original.Effects[0] with { Effect = effect, Seed = 0, Content = null };
+        var dose = original.Effects[0] with { Effect = effect, OnHit = null, Seed = 0, Wound = "", Content = null };
         var stamped = SharedEffects.Stamp(g, key, [dose])[0];
-        return original with { Id = key, Name = $"{original.Name}・{Flora.Label(effect)}",
-            Parent = original.Id, Effects = [.. original.Effects, stamped] };
+        var variant = original with { Id = key, Parent = original.Id, Effects = [.. original.Effects, stamped] };
+        string title = original.Name.Contains('『') ? original.Name.Split('『').Last().TrimEnd('』') : original.Name;
+        return variant with { Name = SpellName(variant, title) };
     }
     public static Formula? Spell(Game g, string name) =>
-        g.Formulas.Find(f => f.Spell && f.Year <= g.Year && f.Name == name) ?? FixedFormulas.Spell(g, name);
+        g.Formulas.Find(f => f.Spell && f.Year <= g.Year && f.Name == name) ??
+        g.AncientSpells.Find(f => f.Name == name) ?? FixedFormulas.Spell(g, name);
     public static IEnumerable<Formula> Potions(Game g) => g.Formulas.Where(f => !f.Spell && f.Year <= g.Year);
 
     public static string Describe(Formula f, int bonus = 0, bool fromWand = false) =>
-        DeliveryNotes(f, fromWand) + "\n" + string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus)));
+        DeliveryNotes(f, fromWand) + "\n" + string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus) +
+            (d.OnHit == null ? "" : "\n" + HitSpells.Describe(d with { Power = d.Power + bonus }))));
 
     internal static string DeliveryNotes(Formula f, bool noMana)
     {
         string area = f.Form == Shape.光線 ? Loc.T("Text.Discipline.Describe.01") : f.Radius > 0 ? Loc.T("Text.Discipline.Describe.02", f.Radius) : Loc.T("Text.Discipline.Describe.03");
-        string text = f.Spell ? Loc.T("Text.Discipline.Describe.04", f.Form, (noMana ? 0 : f.Cost), f.Range, area) : Loc.T("Text.Discipline.Describe.05", f.Form, f.Range, area);
+        string text = f.Spell ? Loc.T("Text.Discipline.Describe.04", SpellShapes.Title(f.Form), (noMana ? 0 : f.Cost), f.Range, area) : Loc.T("Text.Discipline.Describe.05", f.Form, f.Range, area);
         if (f.Duration > 0) text += Loc.T("Text.Discipline.Describe.06", f.Duration) + (f.Form == Shape.罠 ? Loc.T("Text.Discipline.Describe.07") : "");
         if (f.Effects.Any(d => d.When == Trigger.滞在))
             text += Loc.T("Text.Discipline.Describe.08");
         return text;
     }
 
-    public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null, int? hitSlot = null)
+    public static void Apply(Game g, Actor target, Formula f, int bonus, Actor? source = null, int? hitSlot = null, Item? appraisal = null)
     {
+        using var casting = new Traits.Casting(g, f);
         using var impact = new ItemGuard.Impact(g);
         foreach (var d in f.Effects)
         {
             if (!target.Alive) break;
             var route = f.Spell ? Encounter.Spell : source != null ? Encounter.Arrow : Encounter.Swallow;
             // Drinking an explosive mixture can hurt bystanders as well as its user.
-            Exposure.Apply(g, target, d, route, bonus, source ?? target, hitSlot: hitSlot);
+            Exposure.Apply(g, target, d, route, bonus, source ?? target, hitSlot: hitSlot, appraisal: appraisal);
         }
         FixedFormulas.Applied(g, target, source, f, bonus);
     }

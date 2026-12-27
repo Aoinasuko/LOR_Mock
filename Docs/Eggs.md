@@ -5,14 +5,14 @@
 | 入手方法 | 表示例 | 孵化 |
 | --- | --- | --- |
 | 野生の動物やモンスターの足元 | 卵（雌鶏・有精卵） | する |
-| ドラゴンの巣 | ドラゴンの卵（ファイアドラゴン・有精卵） | する |
+| ドラゴンの巣 | ドラゴンの卵（レッドドラゴン・有精卵） | する |
 | 雑貨屋や酒場 | 卵（無精卵） | しない |
 
 商店で売られる卵は食用の無精卵。売った有精卵を買い戻しても孵らない。ドラゴンの卵は通常の入荷品には含まれない。
 
 [持ち物で有精卵と無精卵を見分ける](Images/HatchlingEggs.png)　｜　[孵化後に名前を付ける](Images/HatchlingPet.png)
 
-![日付が変わり、ファイアドラゴンが卵から孵って旅人になついたところ](Images/HatchlingImprint.png)
+![日付が変わり、レッドドラゴンが卵から孵って旅人になついたところ](Images/HatchlingImprint.png)
 
 ## 産卵と成長
 
@@ -44,17 +44,53 @@
 
 ## XML の設定
 
-`XML/Races.xml` の種族または `XML/Creatures.xml` の個体定義から、`ecology` で `XML/Ecology.xml` の規則を参照する。
+[RaceDef](../XML/RaceDef/Races.xml) または [CreatureDef](../XML/CreatureDef) の `Ecology` に[生態の ID](Ecology.md)を書く。次は [EcologyDef](../XML/EcologyDef/Ecology.xml) から抜粋したドラゴンの産卵規則。
 
 ```xml
-<Rule id="dragon" patrolChance="20" nestRadius="7" nestEggs="true"
-      eggItem="dragonEgg" eggInterval="15" incubation="10"
-      range="14" populationLimit="4"/>
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EcologyDef>
+    <ID>dragon</ID>
+    <PatrolChance>20</PatrolChance>
+    <NestRadius>7</NestRadius>
+    <NestEggs>true</NestEggs>
+    <EggItem>dragonEgg</EggItem>
+    <EggInterval>15</EggInterval>
+    <Incubation>10</Incubation>
+    <Range>14</Range>
+    <PopulationLimit>4</PopulationLimit>
+  </EcologyDef>
+</Defs>
 ```
 
-- `eggInterval` は産卵間隔を日数で指定する。0で産卵しない。胎生用の `breedChance` と併用しない。
-- `incubation` は孵化までの日数。産卵する生態での既定値は4日。
-- `nestEggs="true"` は巣での産卵を指定する。`nestRadius` は普段の巡回範囲。
-- `range` は雄を探す範囲と同種の個体数を数える半径。`populationLimit` はその範囲の野生個体の上限。
-- `eggItem` は `XML/Items.xml` の `Food` の ID。省略時は `egg`。店の定番品に含めない食材には `wildOnly="true"` を付ける。`freshHours` は孵化までの日数の24倍より長くする。
-- 新しい卵を同じ料理に使うには、`XML/Cooking.xml` に `<Food base="追加したID" type="卵" raw="true" />` を追加する。
+- `EggInterval` は産卵間隔を日数で指定する。0で産卵しない。胎生用の `BreedChance` と併用しない。
+- `Incubation` は孵化までの日数。産卵する生態での既定値は4日。
+- `<NestEggs>true</NestEggs>` は巣での産卵を指定する。`NestRadius` は普段の巡回範囲。
+- `Range` は雄を探す範囲と同種の個体数を数える半径。`PopulationLimit` はその範囲の野生個体の上限。
+- `EggItem` は [FoodDef](../XML/FoodDef/Foods.xml) の ID。省略時は `egg`。店の定番品に含めない食材には `<WildOnly>true</WildOnly>` を付ける。`FreshHours` は孵化までの日数の 24 倍より長くする。
+- 新しい卵を既存の料理に使うには、同じ `FoodDef` の `Cooking` に食材の分類と生食の扱いを指定する。次はドラゴンの卵からの抜粋。
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FoodDef>
+    <ID>dragonEgg</ID>
+    <Weight>1800</Weight>
+    <Label>ドラゴンの卵</Label>
+    <Power>70</Power>
+    <Price>180</Price>
+    <Material>raw</Material>
+    <Nutrition>
+      <li><Stat>筋力</Stat><Value>20</Value></li>
+      <li><Stat>耐久</Stat><Value>25</Value></li>
+      <li><Stat>魔力</Stat><Value>30</Value></li>
+    </Nutrition>
+    <WildOnly>true</WildOnly>
+    <FreshHours>720</FreshHours>
+    <Cooking>
+      <Type>卵</Type>
+      <Raw>true</Raw>
+    </Cooking>
+  </FoodDef>
+</Defs>
+```

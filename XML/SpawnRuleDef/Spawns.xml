@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SpawnRuleDef>
+    <ID>default</ID>
+    <FloorsPerTier>4</FloorsPerTier>
+    <CaveGuardians>6</CaveGuardians>
+    <DefaultWeight>100</DefaultWeight>
+  </SpawnRuleDef>
+</Defs>

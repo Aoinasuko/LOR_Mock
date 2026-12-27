@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using System.Xml.Linq;
 
 namespace Resanagia;
 
@@ -10,28 +11,49 @@ public partial class Tile
 
 internal static class Altars
 {
-    internal static char Glyph { get; private set; }
+    static BuildingPlan plan = null!;
+    internal static char Glyph => plan.Glyph;
+    internal static int Color => plan.Color;
     static int dungeonChance, ruinChance;
+    static string naturalMaterial = "";
 
-    internal static void Load()
+    internal static void Configure(BuildingPlan altar, XElement row)
     {
-        var root = XmlData.Root("Altars.xml", "Altars");
-        root.Only("glyph", "dungeonChance", "ruinChance");
-        if (root.HasElements) throw root.Error("祭壇の設定は属性で指定してください。");
-        Glyph = root.Glyph();
-        dungeonChance = root.Number("dungeonChance", 0, 100);
-        ruinChance = root.Number("ruinChance", 0, 100);
+        string material = row.Required("naturalMaterial");
+        if (!altar.Choices.Any(p => p.Id == material))
+            throw row.Error("NaturalMaterial には祭壇に使える材質を指定してください。");
+        dungeonChance = row.Number("dungeonChance", 0, 100);
+        ruinChance = row.Number("ruinChance", 0, 100);
+        naturalMaterial = material;
+        plan = altar;
     }
+
+    // The tile records dedication for prayer and map lookups. The same
+    // furniture index as a player-built altar owns the plan and material.
+    static void Install(Game g, int x, int y, int z, Random random)
+    {
+        var tile = g.At(x,y,z);
+        var key = Game.Index(x,y,z);
+        var altar = new Furnishing { X = x, Y = y, Z = z, Original = tile.Terrain,
+            MaterialId = naturalMaterial, PlanId = plan.Id };
+        g.Furnishings.Add(key, altar);
+        tile.FaithAltar = Draw(random);
+        g.UpdateLight(key);
+        if (plan.Behavior is { } handler) WorldMod.Notify(g, handler, () => handler.OnBuilt(g, altar));
+    }
+
+    internal static void Dedicate(Game g, Tile tile, Furnishing f) =>
+        tile.FaithAltar = Faiths.Of(g.Player)?.Id ?? Draw(ModApi.RandomFor(g, "BuiltAltar", f.X, f.Y));
 
     internal static string Name(Game g, string id) => Loc.T("Altars.Name", Faiths.Name(g, Faiths.ById[id]));
     static string Draw(Random rng) => Faiths.All[rng.Next(Faiths.All.Length)].Id;
 
     // Furnishing has already left the entrance, beds, pillars and decorations out.
-    internal static void Church(Game g, Site town, List<(int X, int Y)> open)
+    internal static void Church(Game g, Site town, List<(int X, int Y)> open, int z)
     {
         var random = ModApi.RandomFor(g, "ChurchAltar", town.Id, town.Founded);
         var (x, y) = open[random.Next(open.Count)];
-        g.At(x, y).FaithAltar = Draw(random);
+        Install(g, x, y, z, random);
     }
 
     // Roll once per site rather than once per floor. A deep dungeon can still
@@ -50,12 +72,13 @@ internal static class Altars
     internal static void Ruin(Game g, Site ruin)
     {
         var random = ModApi.RandomFor(g, "RuinAltar", ruin.Id, ruin.Ruined);
-        var old = g.Cells(ruin, 0).FirstOrDefault(c => c.Tile.FaithAltar != null).Tile;
+        var old = g.Furnishings.Values.Where(f => f.BuilderId == 0 && f.PlanId == plan.Id &&
+            g.At(f.X, f.Y, f.Z).SiteId == ruin.Id).ToArray();
         if (random.Next(100) >= ruinChance)
         {
-            if (old != null) old.FaithAltar = null;
+            foreach (var altar in old) Construction.DestroyAt(g, altar.X, altar.Y, altar.Z);
         }
-        else if (old == null) Place(g, ruin, 0, random);
+        else if (old.Length == 0) Place(g, ruin, 0, random);
     }
 
     static bool Place(Game g, Site site, int z, Random random)
@@ -71,7 +94,7 @@ internal static class Altars
         {
             var (x, y, t) = floors[(start + n) % floors.Length];
             if (g.Ground.Any(i => i.X == x && i.Y == y && i.Z == z)) continue;
-            t.FaithAltar = Draw(random);
+            Install(g, x, y, z, random);
             return true;
         }
         return false;

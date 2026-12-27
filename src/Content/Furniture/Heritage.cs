@@ -159,7 +159,7 @@ internal static class Heritage
         if (open.Count > 0) Put(suite.Bed, left, bottom);
         if (open.Count >= 3 && use is Facility.Home or Facility.Barracks or Facility.Inn)
             Put(suite.Bed, right, top);
-        if (use == Facility.Church && open.Count > 0) Altars.Church(g, town, open);
+        if (use == Facility.Church && open.Count > 0) Altars.Church(g, town, open, z);
     }
 
     // Add a later commission to an existing room. A change of rulers should

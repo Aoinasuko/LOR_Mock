@@ -22,7 +22,7 @@
 
 ## 自分で作る
 
-1. 金属の地金を同じ種類で 6 個、樫の木材を 4 個用意する。
+1. 金属の地金を同じ種類で 6 個、オークの木材を 4 個用意する。
 2. 野外の平地で **B → 5 → 昇降機 → Enter**。足元と地上 2 階をつなぐ。
 3. **PgUp** で上がり、同じ場所で **B → 5 → 昇降機 → Enter**。地上 3 階まで延びる。
 4. 地上 3 階から **PgDn** で「地表」を選ぶと、中間階を通過して下りられる。
@@ -43,6 +43,6 @@
 
 ## XML と判定
 
-[Furniture.xml](../XML/Furniture.xml) に `treeWall`、`treePillar`、`sturdyFloor`、`lift` の工法を定義する。`Furniture` の `sturdySpan` が頑丈な床の最大距離。既定値は 14 で、指定範囲は 1～32。通常の床の最大距離（`supportRadius - 1`）を下回る値を指定すると通常の床と同じ距離になる。
+[BuildingPlanDef/Furniture.xml](../XML/BuildingPlanDef/Furniture.xml) に `treeWall`、`treePillar`、`sturdyFloor`、`lift` の工法を定義する。`Furniture` の `sturdySpan` が頑丈な床の最大距離。既定値は 14 で、指定範囲は 1～32。通常の床の最大距離（`supportRadius - 1`）を下回る値を指定すると通常の床と同じ距離になる。
 
 [Storeys.cs](../src/Content/Furniture/Storeys.cs) は同じ列の隣接する階ごとに昇降機を接続し、接続が連続する範囲だけを行き先にする。[Stability.cs](../src/Content/Furniture/Stability.cs) は床に壁や柱が載っていても、その床の種類から耐えられる距離を決める。

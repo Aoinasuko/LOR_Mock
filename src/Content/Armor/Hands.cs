@@ -20,12 +20,13 @@ internal static class Hands
         if (Gear.TwoHands(item))
             return Loc.T("Text.Hands.Restriction.01");
         string side = slot == WearSlot.MainHand ? Loc.T("Text.Hands.Restriction.02") : Loc.T("Text.Hands.Restriction.03");
-        return Loc.T("Text.Hands.Restriction.04", side, side);
+        return Loc.T("Text.Hands.Restriction.04", side);
     }
 
     // Validate the complete swap before removing the new item from any storage.
     public static string? Conflict(Actor a, WearSlot slot, Item item)
     {
+        if (Traits.EquipRestriction(a, item) is { } blocked) return blocked;
         if (Restriction(a, slot, item) is { } reason) return reason;
         if (Gear.At(a, slot) is { Cursed: true } current && current != item)
             return EquipmentCurse.Blocked(current);

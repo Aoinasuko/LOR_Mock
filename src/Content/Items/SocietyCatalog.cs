@@ -91,6 +91,7 @@ public static partial class Society
                 break;
         }
         if (school != null) Discipline.Imprint(g, i, school);
+        if (i.Kind is Kind.Book or Kind.Scroll) i.Rarity = Discipline.ScriptRarity(i.Kind, i.Formula);
         i.Price = EffectPrices.Base(i.Kind, i.Effect, i.Formula, i.Power, def.Price) * multiplier / 14;
         return i;
     }
@@ -247,7 +248,7 @@ public static partial class Society
             var wizard = Inhabitant(g, site, end, Role.Merchant, Facility.Magic);
             wizard.Knowledge = 3;
             wizard.Background = Loc.T("Gen.Wizard");
-            wizard.Bag.Add(Copy(g, Kind.Book, (int)Rarity.Legendary));
+            if (ShopProfiles.For(g, wizard).OpeningBook is { } rarity) wizard.Bag.Add(Copy(g, Kind.Book, (int)rarity));
             if (g.MarketsReady) Markets.Open(g, wizard);
             int arrival = Math.Max(site.Founded, g.Year - g.Roll(1, 10));
             g.History.Add(new(arrival, Loc.T("Gen.Dragon", wizard.Name, site.Name, Game.LevelName(end)), site.Id));

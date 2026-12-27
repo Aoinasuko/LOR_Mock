@@ -130,36 +130,22 @@ public static partial class Society
     // Ordinary armor absorbs blows as a set. Rings and neckwear contribute their
     // magical properties but don't behave like a second suit of plate.
     // Apply the flat enhancement after slot scaling, so even a +1 ring grants one point.
-    static int Guard(Item item) => item.Enhancement + (Gear.Slot(item) switch
+    static int Guard(Item item) => item.AdjustForCurse(item.Enhancement + (Gear.Slot(item) switch
     {
         WearSlot.Pet or WearSlot.Body => item.Power,
         WearSlot.Ring or WearSlot.Neck => item.Power / 4,
         _ => (item.Power + 1) / 2
-    });
+    }));
     internal static int EquipmentPower(Item item) => item.Kind == Kind.Armor ? Guard(item) : item.EffectivePower;
 
     public static int Defense(Actor a)
     {
-        int bonus = Stats.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
+        int bonus = Stats.Defense(a) + Auras.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "防御") +
             Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
         if (MartialArts.Guarding(a)) bonus += Math.Max(1, (Math.Max(0, a.Defense + bonus) * a.GuardPercent + 50) / 100);
         // Combat and character profiles add the innate value to this modifier.
         return a.DivineWrath <= 0 ? bonus : bonus - (Math.Max(0, a.Defense + bonus) + 1) / 2;
     }
-
-    internal static int Protection(Item armor)
-    {
-        int warmth = armor.Power * 2 + (MaterialDefinitions.Of(armor)?.Insulation ?? 0);
-        return Gear.Slot(armor) switch
-        {
-            WearSlot.Body or WearSlot.Pet => warmth,
-            WearSlot.Shield or WearSlot.Neck or WearSlot.Ring => 0,
-            _ => warmth / 5
-        };
-    }
-
-    public static int Insulation(Actor a) => Unarmed(a) ? 0 :
-        Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Protection);
 
     public static int SpellPower(Actor a) => a.SpellRanks.GetValueOrDefault("火矢") is > 0 and var power
         ? Talents.Power(a, "火矢", power) : 0;

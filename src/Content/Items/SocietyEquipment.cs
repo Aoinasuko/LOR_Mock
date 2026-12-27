@@ -5,9 +5,8 @@ public static partial class Society
     static string DescribeGear(Item item)
     {
         var material = MaterialDefinitions.Of(item);
-        string protection = item.Kind == Kind.Armor ? Loc.T("Text.SocietyEquipment.DescribeGear.01", Protection(item)) : "";
         int power = EquipmentPower(item);
-        string stats = item.Durability > 0 ? $"{item.Effect}+{power}{protection}" : Loc.T("Text.SocietyEquipment.DescribeGear.02");
+        string stats = item.Durability > 0 ? $"{item.Effect}+{power}" : Loc.T("Text.SocietyEquipment.DescribeGear.02");
         return Loc.T("Text.SocietyEquipment.DescribeGear.03", Loc.Label(item.Material), stats, item.Durability, material?.Properties);
     }
 
@@ -182,16 +181,11 @@ public static partial class Society
         Actor p = g.Player;
         if ((!p.Bag.Contains(item) && !Equipped(p).Contains(item)) || Markets.Unpaid(item)) return false;
         if (!PlantKnowledge.NeedsAppraisal(g, item)) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.01"));
-        int loss = 0;
         if (magic)
         {
             if (!p.Skills.Contains("鑑定")) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.02"));
-            int cost = Talents.Cost(p, "鑑定");
-            if (!p.Alive || p.Unconscious) return false;
-            if (!SpellStock.Check(g, p, "鑑定")) return false;
-            if (!Mana.CanPay(g, p, cost)) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.03", cost));
-            loss = Mana.Reserve(g, p, "鑑定", cost);
-            Talents.TrainSpell(g, p, "鑑定");
+            return Discipline.Spell(g, "鑑定") is { } spell &&
+                Arcana.CastAt(g, p, spell, p.X, p.Y, appraisal: item);
         }
         else
         {
@@ -200,8 +194,7 @@ public static partial class Society
             if (p.Gold < 8) return Fail(g, Loc.T("Log.SocietyEquipment.Identify.05"));
             p.Gold -= 8;
         }
-        Reveal(g, item);
-        return Mana.Complete(g, loss);
+        return Reveal(g, item);
     }
 
     static readonly string NoScrollTarget = Loc.T("Text.SocietyEquipment.NoScrollTarget.01");
@@ -305,10 +298,7 @@ public static partial class Society
             case Kind.Potion:
                 if (PotionMixing.Failed(item)) { g.Log(Loc.T("Mix.Inert")); break; }
                 if (Arrows.Oil(item.Effect)) return Fail(g, Loc.T("Log.SocietyEquipment.TryUse.05"));
-                if (item.Effect is "水" or "毒液" or "変異") Sim.Drink(g, item);
-                else if (item.Effect == "魔力") p.Mp = Math.Min(p.MaxMp, p.Mp + item.EffectivePower);
-                else if (item.Effect == "解毒") { Sim.Detox(p, item.EffectivePower); Sim.Heal(g, p, item.EffectivePower / 2); }
-                else Sim.Heal(g, p, item.EffectivePower);
+                PotionMixing.DrinkFixed(g, p, item);
                 g.Log(Loc.T("Log.SocietyEquipment.TryUse.04", item.Label));
                 break;
             case Kind.Manual:
@@ -354,6 +344,12 @@ public static partial class Society
         victim.OtherGear.Clear();
         foreach (var (slot, item) in removed) ModHooks.Equipment(g, victim, item, slot, false);
         if (Cooking.Corpse(g, victim) is { } body) Loot(body);
+        if (victim.Role != Role.Player && victim.Gold > 0 && (victim.HasTrait("HasMoney") ||
+            victim.Role == Role.Monster && victim.BandId == 0))
+        {
+            Loot(Coinage.Create(g, victim.Gold, false));
+            victim.Gold = 0;
+        }
         if (victim.Role is Role.Monster or Role.Beast or Role.Giant or Role.Demon)
         {
             if (LootData.Chance(g, LootData.EnemyTradeEvery)) Loot(TradeGood(g));

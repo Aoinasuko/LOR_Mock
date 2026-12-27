@@ -42,5 +42,5 @@
 ## 設定と実装
 
 - [構造物XMLと各型の生成設定](FlasiaStructures.md)で、専用の型、抽選回数、当選率、階数、地形、レベルを指定する。
-- [Services.xml](../XML/Services.xml) で情報料、[Requests.xml](../XML/Requests.xml) で攻略依頼と報酬を設定する。
+- [InformantDef/Services.xml](../XML/InformantDef/Services.xml) で情報料、[RequestDef/Requests.xml](../XML/RequestDef/Requests.xml) で攻略依頼と報酬を設定する。
 - [周期と警告](../src/Content/Structures/Flasias.cs)　｜　[土地選びと入口](../src/Content/Structures/FlasiaStructures.cs)　｜　[崩壊と後処理](../src/Content/Structures/FlasiaCollapse.cs)

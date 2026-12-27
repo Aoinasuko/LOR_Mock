@@ -2,7 +2,7 @@
 
 ## 最初の一射
 
-1. **V → 鍛冶屋** へ。棚の上で **g → 5** を押し、弓と矢を取ったら **T** で [店主に支払う](Markets.md)。矢は 1 束 8 本。重さと攻撃力が材質ごとに異なる。
+1. **V → 鍛冶屋** へ。棚の上で **g → 5** を押し、弓と矢を取ったら **Shift+I** で [店主に支払う](Markets.md)。矢は 1 束 8 本。重さと攻撃力が材質ごとに異なる。
 2. **W** で弓を装備する。弓は両手で扱うので、盾や左手の武器は先に外す。
 3. **Shift＋O → 矢の束** で選ぶ。選択中の束に ◆ が付く。**I** からも選択できる。鞄にしまっているときは手荷物に取り出す。
 4. **Shift＋T** で[標的を指定](Targeting.md)したら **f** で射撃する。指定がなければ **f** で相手を選び **Enter** で撃つ。弓を装備していて矢を選んでいなければ、先に矢の準備画面が開く。射線が通らず発射できないときは減らない。撃てば外れても 1 本使う。残りの本数に合わせて総重量と売値が減る。
@@ -52,19 +52,23 @@
 
 ## 定義を変更する
 
-- [Items.xml](../XML/Items.xml) の `Arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
-- [Arrows.xml](../XML/Arrows.xml) の `size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shaft` の `material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
-- `Coat` は近接武器と矢で共通。`effect` は薬の効能、`attack` は [Elements.xml](../XML/Elements.xml) にある攻撃名か「効能・ID」。`powerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。画面上の「麻痺毒」「冷気」は内部の攻撃名「麻痺毒の矢」「氷結」に対応する。
+- [ItemDef](../XML/ItemDef/Items.xml) の `arrow` が 1 本の原型。初期威力 2 に [材質](Materials.md) の攻撃補正を加え、最低 1 とする。1 本の重さは 40 g に材質の重量倍率を掛けた値。
+- [AmmunitionDef](../XML/AmmunitionDef/Arrows.xml) の `Size` で 1 束の本数を 1 ～ 99 本に変更できる。`Shafts/li/Material` には原型が許可した材質の ID を指定する。初期設定は 7 種類。
+- [CoatingDef](../XML/CoatingDef/Arrows.xml) は近接武器と矢で共通。薬から参照する塗布の `ID` を決め、`Effect` に効能名を書く。`Attack` は [ElementAttackDef](../XML/ElementAttackDef/Elements.xml) の攻撃IDか [EffectDef](../XML/EffectDef) の効能ID。`PowerPercent` は 1 ～ 200。薬の効能ごとに一つずつ設定する。画面上の「麻痺毒」「冷気」は攻撃ID `poison4`、`cold1` に対応する。
+
+火油の塗布IDは `fireOil` で、`Attack` は標準で `fire1`（火炎）。MOD で共通効能に変えるには `XML/Patches/FireOil.xml` に次の差分を置く。武器や矢が命中すると生き残った相手に「沈黙」が作用する。薬と効能の組み合わせは固定で、[装備の付与](Equipment.md)で使う候補の事前抽選は行わない。塗布の威力には薬の強さと調合技能が反映される。
 
 ```xml
-<Shaft material="dragonScale" />
-<Coat effect="火油" attack="火炎" powerPercent="100" />
-```
-
-共通効能を使う場合は、たとえば上の火油の行を次の行で置き換える。武器や矢が命中すると生き残った相手に「沈黙」が作用する。薬と効能の組み合わせは固定で、[装備の付与](Equipment.md)で使う候補の事前抽選は行わない。塗布の威力には薬の強さと調合技能が反映される。
-
-```xml
-<Coat effect="火油" attack="効能・Silence" powerPercent="100" />
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>CoatingDef</Type>
+    <ID>fireOil</ID>
+    <Set>
+      <Attack>Silence</Attack>
+    </Set>
+  </DefPatch>
+</DefPatches>
 ```
 
 [生成と加工](../src/Content/Arrows/Arrows.cs) ／ [射撃](../src/Content/Weapons/Weapons.cs) ／ [操作](../src/Interface/FieldTools.cs) ／ [検証](../Test/FieldChecks.cs) ／ [共通効能の検証](../Test/WeaponEffectChecks.cs)

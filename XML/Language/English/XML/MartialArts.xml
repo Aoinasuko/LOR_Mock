@@ -1,11 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="schools" prefixes="Hazy Moon|Evening Calm|Egret|Crimson Lotus|Sky Wolf|Heat Haze|Gale|Lion|Swallow|White Night|Silver Wolf|Blossom|Green Leaf|Falling Leaf|Thin Ice|Windmill|Iron|Stardust|Cicada|Cloud Sea|Still Water|Silver|Dawn|Obsidian|Asura|Grosbeak|Waning Moon|Golden|Flame|Cherry|Mirage|Dragon Scale|Fleeting|Spring Thunder|Echo|Mountain|Daybreak|Thunder|Dust|Spark|Dragonbone|Falcon|Jade|Beast King|Blue Sky|Ocean|Full Moon|Midnight|Thorn|Snowflake|Swift|Star River|Distant|Stormcloud|Panther|Silent|Hero|Wraith|Drizzle|Rainbow|Boulder|Solar|Steel|Eagle" />
-  <Def id="Sweep" endings="Whirl|Circle|Eightfold Gale|Surge|Reel|Wheel" />
-  <Def id="Flurry" endings="Barrage|Dance|Shower|Pursuit|Flutter|Fury" />
-  <Def id="Strike" endings="Flash|Bladewind|Cleave|Cut|Downstroke|Slash" />
-  <Def id="Wave" endings="Flying Edge|Windcutter|Far Strike|Sword Arc|Crescent|Windblade" />
-  <Def id="Guard" endings="Bastion|Bulwark|Stance|Greatshield|Resolve|Ward" />
-  <Def id="Breath" endings="Roar|Breath|Sigh|Twister|Cry|Dragonbreath" />
-  <Def id="Pierce" endings="Lance|Skewer|Piercer|Meteor|Rush|Thrust" />
-  <Def id="Bash" endings="Slam|Charge|Breaker|Siege|Shove|Ram" />
+  <Def id="schools">
+    <Prefixes>
+      <li>Hazy Moon</li>
+      <li>Evening Calm</li>
+      <li>Egret</li>
+      <li>Crimson Lotus</li>
+      <li>Sky Wolf</li>
+      <li>Heat Haze</li>
+      <li>Gale</li>
+      <li>Lion</li>
+      <li>Swallow</li>
+      <li>White Night</li>
+      <li>Silver Wolf</li>
+      <li>Blossom</li>
+      <li>Green Leaf</li>
+      <li>Falling Leaf</li>
+      <li>Thin Ice</li>
+      <li>Windmill</li>
+      <li>Iron</li>
+      <li>Stardust</li>
+      <li>Cicada</li>
+      <li>Cloud Sea</li>
+      <li>Still Water</li>
+      <li>Silver</li>
+      <li>Dawn</li>
+      <li>Obsidian</li>
+      <li>Asura</li>
+      <li>Grosbeak</li>
+      <li>Waning Moon</li>
+      <li>Golden</li>
+      <li>Flame</li>
+      <li>Cherry</li>
+      <li>Mirage</li>
+      <li>Dragon Scale</li>
+      <li>Fleeting</li>
+      <li>Spring Thunder</li>
+      <li>Echo</li>
+      <li>Mountain</li>
+      <li>Daybreak</li>
+      <li>Thunder</li>
+      <li>Dust</li>
+      <li>Spark</li>
+      <li>Dragonbone</li>
+      <li>Falcon</li>
+      <li>Jade</li>
+      <li>Beast King</li>
+      <li>Blue Sky</li>
+      <li>Ocean</li>
+      <li>Full Moon</li>
+      <li>Midnight</li>
+      <li>Thorn</li>
+      <li>Snowflake</li>
+      <li>Swift</li>
+      <li>Star River</li>
+      <li>Distant</li>
+      <li>Stormcloud</li>
+      <li>Panther</li>
+      <li>Silent</li>
+      <li>Hero</li>
+      <li>Wraith</li>
+      <li>Drizzle</li>
+      <li>Rainbow</li>
+      <li>Boulder</li>
+      <li>Solar</li>
+      <li>Steel</li>
+      <li>Eagle</li>
+    </Prefixes>
+  </Def>
+  <Def id="Sweep">
+    <Endings>
+      <li>Whirl</li>
+      <li>Circle</li>
+      <li>Eightfold Gale</li>
+      <li>Surge</li>
+      <li>Reel</li>
+      <li>Wheel</li>
+    </Endings>
+  </Def>
+  <Def id="Flurry">
+    <Endings>
+      <li>Barrage</li>
+      <li>Dance</li>
+      <li>Shower</li>
+      <li>Pursuit</li>
+      <li>Flutter</li>
+      <li>Fury</li>
+    </Endings>
+  </Def>
+  <Def id="Strike">
+    <Endings>
+      <li>Flash</li>
+      <li>Bladewind</li>
+      <li>Cleave</li>
+      <li>Cut</li>
+      <li>Downstroke</li>
+      <li>Slash</li>
+    </Endings>
+  </Def>
+  <Def id="Gaze">
+    <Endings>
+      <li>Glare</li>
+      <li>Gleam</li>
+      <li>Stare</li>
+      <li>Gaze</li>
+      <li>Eye</li>
+      <li>Glance</li>
+    </Endings>
+  </Def>
+  <Def id="Guard">
+    <Endings>
+      <li>Bastion</li>
+      <li>Bulwark</li>
+      <li>Stance</li>
+      <li>Greatshield</li>
+      <li>Resolve</li>
+      <li>Ward</li>
+    </Endings>
+  </Def>
+  <Def id="Breath">
+    <Endings>
+      <li>Roar</li>
+      <li>Breath</li>
+      <li>Sigh</li>
+      <li>Twister</li>
+      <li>Cry</li>
+      <li>Dragonbreath</li>
+    </Endings>
+  </Def>
+  <Def id="Mist">
+    <Endings>
+      <li>Veil</li>
+      <li>Cloud</li>
+      <li>Fog</li>
+      <li>Haze</li>
+      <li>Shroud</li>
+      <li>Mist</li>
+    </Endings>
+  </Def>
+  <Def id="Bash">
+    <Endings>
+      <li>Slam</li>
+      <li>Charge</li>
+      <li>Breaker</li>
+      <li>Siege</li>
+      <li>Shove</li>
+      <li>Ram</li>
+    </Endings>
+  </Def>
 </Language>

@@ -9,6 +9,8 @@ internal sealed partial class Adventure
     static readonly string[] Places = [Loc.T("UI.Field.Places.Town"), Loc.T("UI.Field.Places.Village"), Loc.T("UI.Field.Places.Slum"), Loc.T("UI.Field.Places.Tribe"), Loc.T("UI.Field.Places.Ruin"), Loc.T("UI.Field.Places.Dungeon"), Loc.T("UI.Field.Places.Tower"), Loc.T("UI.Field.Places.Fort"), Loc.T("UI.Field.Places.Lair")];
     static string TileName(Tile t) => t.Terrain switch
     {
+        Terrain.BurntGround => Loc.T("Fire.Ground"),
+        Terrain.BurntPlant => Loc.T("Fire.Plant"),
         Terrain.Door => Loc.T(t.DoorOpen ? "DoorState.OpenName" : "DoorState.ClosedName"),
         Terrain.Wall when t.WoodFence => Loc.T("Palisade.Name"),
         Terrain.Ground when t.Tilled => Loc.T("Fields.Name"),
@@ -33,12 +35,13 @@ internal sealed partial class Adventure
     static char StairGlyph(Tile t) => t.Up && t.Down ? '↕' : t.Up ? '<' : t.Down ? '>' : '=';
     internal static (char Ch, int Ink) TileStyle(Tile t, int hash)
     {
-        if (t.FaithAltar != null) return (Altars.Glyph, Gold);
+        if (t.FaithAltar != null) return (Altars.Glyph, Altars.Color);
         if (t.Rope != null && t.Terrain == Terrain.Stairs) return (StairGlyph(t), RopeColor);
         if (t.Pillar != null) return ('O', MaterialDefinitions.All[t.Pillar].Group == "wood" ? 0xe3ae70 : 0xd5dae9);
         int hue = Tints[(int)t.Biome];
         return t.Terrain switch
         {
+            Terrain.BurntPlant or Terrain.BurntGround => ('.', 0x969696),
             Terrain.Ground when t.Tilled => ('=', 0xd1955b),
             Terrain.Ground when t.TowerRubble => ('%', 0xb59d85),
             Terrain.Ground => (".,'."[hash % 4], Mix(hue, Base, .24)),
@@ -143,7 +146,7 @@ internal sealed partial class Adventure
                     if (t.FaithAltar != null) bg = 0x493111;
                     if (Farming.At(g, x, y, P.Z) is { } stand)
                     {
-                        (glyph, fg) = PlantGlyph(g, stand);
+                        (glyph, fg) = Illusion(stand) is { } mirage ? (mirage.Glyph, mirage.Color) : PlantGlyph(g, stand);
                         if (stand.Plot != null) bg = stand.Mature(g) ? 0x4b3620 : 0x15362c;
                     }
                     if (Errands.Board(g, t) != null) { glyph = '?'; fg = Gold; }
@@ -158,11 +161,12 @@ internal sealed partial class Adventure
                     }
                     if (g.Fields.Count > 0 && !t.Up && !t.Down && Discipline.At(g, x, y, P.Z) is { } area)
                     {
-                        glyph = area.Symbol; fg = area.Formula.Spell ? Lilac : Aqua; bg = area.Armed ? 0x552033 : 0x143849;
+                        glyph = area.GlyphAt(x,y); fg = area.Formula.Spell ? Lilac : Aqua; bg = area.Armed ? 0x552033 : 0x143849;
                     }
                     if (g.FlowFront.Count != 0 && Sim.FlowHint(g, x, y, P.Z).Length > 0)
                         bg = t.Terrain == Terrain.Lava ? 0x973f11 : 0x136795;
-                    if (Cooking.Burning(g, x, y, P.Z)) { glyph = '^'; fg = Sun; bg = 0x58240e; }
+                    if (Sim.Ablaze(g, x, y, P.Z)) { glyph = '*'; fg = 0xffb849; bg = 0x801f09; }
+                    else if (Cooking.Burning(g, x, y, P.Z)) { glyph = '^'; fg = Sun; bg = 0x58240e; }
                     if (t.Trap is { Found: true }) { glyph = '^'; fg = Coral; bg = 0x512327; }
                     else if (loot[(x, y)].Any(i => i.Trap is { Found: true })) { glyph = '='; fg = Coral; bg = 0x512327; }
                     if (actors[(x, y)].FirstOrDefault() is { } a)

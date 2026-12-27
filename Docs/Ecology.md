@@ -14,30 +14,53 @@
 
 同じ階で近くにいる成体を探し、雌ごとに受胎を抽選する。胎生の場合、周囲で誕生する予定の子も上限に数えてから受胎を抽選する。受胎時に出産日を決め、予定日に母親の近くの空きマスを探す。周囲に安全な空きがないときや、近くに同種の個体が十分いるときは翌日以降に再判定する。水生種の子には水域が必要。野生の有精卵の孵化にも場所と個体数の条件があるが、旅人が所持している卵には野生個体数の上限を適用しない。
 
-死亡・引退による 2 年の経過中も 240 日分の成長・繁殖・産卵・孵化を日ごとに処理する。生まれた日の年齢は 0 歳。種族ごとの `adultDays` に達すると `adultAge` 歳になり、以後 120 日ごとに 1 歳ずつ加齢する。人間は 60 日で 13 歳になり、自立する。婚姻と恋愛イベントは 18 歳から。
+死亡・引退による 2 年の経過中も 240 日分の成長・繁殖・産卵・孵化を日ごとに処理する。生まれた日の年齢は 0 歳。種族ごとの `AdultDays` に達すると `AdultAge` 歳になり、以後 120 日ごとに 1 歳ずつ加齢する。人間は 60 日で 13 歳になり、自立する。婚姻と恋愛イベントは 18 歳から。
 
 ## XML で生態を作る
 
-[Ecology.xml](../XML/Ecology.xml) の `Rule` に固有の `id` を付ける。[Races.xml](../XML/Races.xml) の `Race` に `ecology` を指定するとその種族の標準になる。[Creatures.xml](../XML/Creatures.xml) にも `ecology` があれば、その生物だけ別の規則を使う。
+[EcologyDef](../XML/EcologyDef/Ecology.xml) に生態ごとの `ID` を付ける。[RaceDef](../XML/RaceDef/Races.xml) の `Ecology` にその ID を指定すると種族の標準になる。[CreatureDef](../XML/CreatureDef) にも `Ecology` があれば、その生物だけ別の規則を使う。
+
+次は本編から草食動物とニンフの規則を抜粋したもの。MOD に新しい規則を追加するときは、`XML/EcologyDef/` にファイルを作り、重複しない ID を使う。
 
 ```xml
-<Rule id="grazer" breedChance="35" pregnancyMin="3" pregnancyMax="10"
-      range="18" populationLimit="8" seedPairs="true"/>
-<Rule id="nymph" partners="人間 エルフ" courtship="true" breedChance="8"
-      pregnancyMin="5" pregnancyMax="8" range="12" populationLimit="4"/>
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EcologyDef>
+    <ID>grazer</ID>
+    <BreedChance>35</BreedChance>
+    <PregnancyMin>3</PregnancyMin>
+    <PregnancyMax>10</PregnancyMax>
+    <Range>18</Range>
+    <PopulationLimit>8</PopulationLimit>
+    <SeedPairs>true</SeedPairs>
+  </EcologyDef>
+  <EcologyDef>
+    <ID>nymph</ID>
+    <Partners>
+      <li>human</li>
+      <li>elf</li>
+    </Partners>
+    <Courtship>true</Courtship>
+    <BreedChance>8</BreedChance>
+    <PregnancyMin>5</PregnancyMin>
+    <PregnancyMax>8</PregnancyMax>
+    <Range>12</Range>
+    <PopulationLimit>4</PopulationLimit>
+  </EcologyDef>
+</Defs>
 ```
 
-| 属性 | 意味 | 省略時 |
+| 子要素 | 意味 | 省略時 |
 |---|---|---|
-| `household` | 住民の家族・婚姻の対象にする | false |
-| `breedChance` | 成体の雌が 1 日に受胎する確率。0～100% | 0 |
-| `pregnancyMin`、`pregnancyMax` | 受胎から出産までの最短・最長日数。両端を含む | 3、10（最低日数が 10 を超えれば両方同じ） |
-| `range` | 同じ階で相手を探し個体数を数える半径。1～64 マス | 12 |
-| `populationLimit` | 半径内の同種族の個体数上限。1～100 | 6 |
-| `partners` | 相手の種族名。複数指定は空白で区切る | 同じ種族 |
-| `courtship` | 住民との出会いと年代記への記録。`partners` が必要 | false |
-| `seedPairs` | 野生動物の初期配置で性別がランダムな個体の近くに異性の同種を置く。新しく探索した地域では既定の頭数内で 1 組まで | false |
-| `eggInterval`、`incubation` | 産卵間隔・孵化までの日数。産卵する種族では胎生の `breedChance` を 0 とする | 産卵なし。産卵を指定した場合は 4 日で孵化 |
+| `Household` | 住民の家族・婚姻の対象にする | false |
+| `BreedChance` | 成体の雌が 1 日に受胎する確率。0～100% | 0 |
+| `PregnancyMin`、`PregnancyMax` | 受胎から出産までの最短・最長日数。両端を含む | 3、10（最低日数が 10 を超えれば両方同じ） |
+| `Range` | 同じ階で相手を探し個体数を数える半径。1～64 マス | 12 |
+| `PopulationLimit` | 半径内の同種族の個体数上限。1～100 | 6 |
+| `Partners` | 相手の [種族ID](../XML/RaceDef/Races.xml)。`li` に1件ずつ書く | 同じ種族 |
+| `Courtship` | 住民との出会いと年代記への記録。`Partners` が必要 | false |
+| `SeedPairs` | 野生動物の初期配置で性別がランダムな個体の近くに異性の同種を置く。新しく探索した地域では既定の頭数内で 1 組まで | false |
+| `EggInterval`、`Incubation` | 産卵間隔・孵化までの日数。産卵する種族では胎生の `BreedChance` を 0 とする | 産卵なし。産卵を指定した場合は 4 日で孵化 |
 
 | 生態 ID | 受胎率／日 | 出産まで | 地域上限 |
 |---|---:|---:|---:|

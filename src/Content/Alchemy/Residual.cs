@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-public sealed class Residue
+public sealed partial class Residue
 {
     public required Formula Formula { get; init; }
     public int X, Y, Z, Owner, Bonus;
@@ -66,7 +66,8 @@ internal static partial class Discipline
     // need a victim (inhalation, wounds, chance rolls) ignite on application.
     internal static bool ContactFire(Formula f) => f.Effects.Any(d =>
         d.When == Trigger.接触 && d.Chance >= 100 &&
-        d.Effect is Essence.Fire or Essence.Ignite or Essence.Pillar or Essence.Scorch or Essence.BurnPaper);
+        (d.Effect is Essence.Fire or Essence.Ignite or Essence.Pillar or Essence.Scorch or Essence.BurnPaper ||
+         d.Element == "火炎"));
 
     internal static bool BurningField(Residue field) =>
         !field.Armed && ContactField(field.Formula) && ContactFire(field.Formula);
@@ -90,6 +91,7 @@ internal static partial class Discipline
         var f = field.Formula;
         using var impact = new ItemGuard.Impact(g);
         bool entering = field.Entered.TryAdd(target.Id, g.Turn);
+        if (entering && !f.Spell && f.Form is Shape.液溜まり or Shape.飛散 or Shape.塗布) Sim.Wet(target);
         if (entering && field.Corrosion > 0) Sim.Corrode(g, target, field.Corrosion);
         if (field.Repeating)
         {
@@ -133,15 +135,17 @@ internal static partial class Discipline
         int radius = field.Formula.Radius;
         for (int y = field.Y - radius; y <= field.Y + radius; y++)
             for (int x = field.X - radius; x <= field.X + radius; x++)
-                if (g.At(x, y, field.Z).Rope != null && Within(g, field, x, y, field.Z))
-                    Sim.FlameContact(g, x, y, field.Z);
+                if (Within(g, field, x, y, field.Z))
+                    Sim.IgniteFormula(g, x, y, field.Z, Owner(g, field), field.Formula, field.Bonus);
     }
 
     // An entry may happen between ticks (a fast actor can leave again before
     // the next tick). Only this path records contact, never a dwell pulse.
     public static void Cross(Game g, Actor actor)
     {
-        foreach (var field in g.Fields.ToArray())
+        if (g.Fields.Count == 0) return;
+        if (g.IndexedFields != g.Fields.Count) Index(g);
+        foreach (var field in g.ContactFields)
             if (field.Armed || !field.Entered.ContainsKey(actor.Id) || !Affects(g, field, actor))
                 Visit(g, field, actor);
     }
@@ -149,10 +153,11 @@ internal static partial class Discipline
     public static void Tick(Game g)
     {
         if (g.Fields.Count == 0) return;
-        g.Fields.RemoveAll(f => f.End < g.Turn);
+        if (g.Fields.RemoveAll(f => f.OnAction ? f.End <= g.Turn : f.End < g.Turn) > 0) g.IndexedFields = -1;
         foreach (var field in g.Fields.ToArray())
         {
             if (field.End < g.Turn) continue;
+            if (field.OnAction) { Drift(g,field); continue; }
             Sim.DrainPotion(g, field);
             Pulse(g, field);
         }
@@ -160,6 +165,7 @@ internal static partial class Discipline
 
     public static void Place(Game g, Formula f, int bonus, Actor source, int x, int y, int z)
     {
+        if (f.Spell && f.Form is Shape.霧 or Shape.胞子 or Shape.魔法陣) { Spread(g,f,bonus,source,x,y,z); return; }
         bool trap = f.Spell && f.Form == Shape.罠;
         var field = new Residue
         {
@@ -179,6 +185,7 @@ internal static partial class Discipline
         {
             g.Fields.RemoveAll(r => r.X == x && r.Y == y && r.Z == field.Z && r.Formula.Id == f.Id && r.Owner == source.Id);
             g.Fields.Add(field);
+            g.IndexedFields = -1;
         }
         Pulse(g, field);
     }

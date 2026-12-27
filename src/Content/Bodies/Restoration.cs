@@ -8,11 +8,10 @@ internal static class Restoration
     public static bool IsProsthesis(Item item) => item.Kind == Kind.Tool && item.BaseId is Arm or Leg;
 
     // Only roll on opening and scheduled deliveries, independently of other stock.
-    public static void Stock(Game g, Actor merchant)
+    public static void Stock(Game g, Actor merchant, int chance)
     {
-        if (merchant.Facility != Facility.Market) return;
         uint draw = WorldGen.Sample(g.Seed ^ 0x5A91, merchant.Id, Markets.Date(g)) % 100;
-        if (draw < 20) merchant.Bag.Add(ItemDefinitions.Supply(g, draw < 10 ? Arm : Leg));
+        if (draw < chance) merchant.Bag.Add(ItemDefinitions.Supply(g, draw < chance / 2 ? Arm : Leg));
     }
 
     public static bool Matches(Actor a, Item item, int slot) =>

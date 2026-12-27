@@ -49,10 +49,10 @@ public static partial class Sim
         return true;
     }
 
-    internal readonly record struct HitContest(int Aim, int Dodge)
+    internal readonly record struct HitContest(int Aim, int Dodge, int Precision = 100)
     {
-        public int Chance => Math.Clamp(Aim - Dodge, 1, 100);
-        public bool Hits(int roll) => roll == 1 || Aim >= Dodge + roll;
+        public int Chance => Math.Max(1, Math.Clamp(Aim - Dodge, 1, 100) * Precision / 100);
+        public bool Hits(int roll) => roll <= Chance;
     }
 
     internal static int AimScore(Actor attacker, Item? weapon, bool second = false)
@@ -62,7 +62,7 @@ public static partial class Sim
     }
 
     internal static HitContest PhysicalContest(Actor attacker, Actor defender, Item? weapon, bool second = false) =>
-        new(AimScore(attacker, weapon, second), Evasion(defender));
+        new(AimScore(attacker, weapon, second), Evasion(defender), PainPercent(attacker));
 
     internal static void Blow(Game g, Actor attacker, Actor defender, Item? weapon, bool second, Item? arrow = null, MartialArt? art = null)
     {
@@ -72,12 +72,12 @@ public static partial class Sim
         // Snapshot the matchup before the opening attack wakes the target or awards experience.
         bool mobile = CanDodge(defender);
         bool sleeping = defender.Sleep > 0;
-        var method = art == null ? AttackMethods.Pick(g, attacker, weapon, arrow != null) : MartialArts.Method(art, weapon);
+        var method = art == null ? AttackMethods.Pick(g, attacker, weapon, arrow != null, defender) : MartialArts.Method(art, weapon);
         var contest = PhysicalContest(attacker, defender, weapon, second);
-        StrikeContext? strike = CombatRules.Active || ModHooks.Active ? new(attacker, defender, weapon, arrow, -1, "物理") { MethodId = method.Id, ArtId = art?.Id ?? 0 } : null;
+        StrikeContext? strike = CombatRules.Active || ModHooks.Active ? new(attacker, defender, weapon, arrow, -1, method.Element) { MethodId = method.Id, ArtId = art?.Id ?? 0 } : null;
         if (strike != null && CombatRules.Active)
             contest = new(CombatRules.Modify(g, strike, CombatStat.Aim, contest.Aim),
-                CombatRules.Modify(g, strike, CombatStat.Dodge, contest.Dodge));
+                CombatRules.Modify(g, strike, CombatStat.Dodge, contest.Dodge), contest.Precision);
         int power = weapon == null ? Society.SkillDamage(Talents.Level(attacker, Talent.格闘)) : Society.WeaponPower(attacker, weapon);
         if (attacker == g.Player && !second && !(Controlled(attacker) && defender.Companion)) Provoke(g, defender);
         else if (defender == g.Player) CreatureLore.Engage(g, attacker, defender);
@@ -133,8 +133,8 @@ public static partial class Sim
         }
         else attack = (attack * method.Percent + 50) / 100;
         if (second) attack = attack * 2 / 3;
-        if (attacker.Passives.Count > 0 || defender.Passives.Count > 0)
-            Passives.ModifyAttack(g, attacker, defender, weapon, arrow != null, blade, sleeping, slot, ref attack, ref armor);
+        if (attacker.Traits.Count > 0 || defender.Traits.Count > 0)
+            Traits.ModifyAttack(g, attacker, defender, weapon, arrow != null, blade, sleeping, slot, ref attack, ref armor);
         if (strike != null) strike = strike with { Part = slot };
         if (strike != null && CombatRules.Active)
         {
@@ -145,23 +145,37 @@ public static partial class Sim
         int damage = Math.Max(1, attack - armor);
         bool critical = Faiths.Critical(g, attacker);
         if (critical) damage *= 2;
-        Harm(g, attacker, defender, slot, damage, source, "物理", blade ? "切傷" : "打撲",
+        if (contest.Precision < 100)
+            damage = WoundRule.Scale(damage, g.Roll(contest.Precision, 101));
+        string element = method.Element;
+        if (element == "火炎")
+            Ignite(g, defender.X, defender.Y, defender.Z, attacker,
+                [new Dose(Essence.Damage, damage, 100) { Element = element, Wound = "Burn" }]);
+        Harm(g, attacker, defender, slot, damage, source, element,
+            element != "物理" ? WoundDefinitions.ForElement(element, slot) : method.Form switch
+        {
+            AttackForm.Pierce => "Puncture",
+            AttackForm.Cut => "Cut",
+            _ => "Bruise"
+        },
             method: method, critical: critical, strike: strike);
         if (strike != null) ModHooks.Strike(g, strike, true, Math.Max(0, hp - defender.Hp[slot]));
+        if (attacker.Alive && defender.Hp[slot] < hp && method.OnHit is { } follow)
+            HitSpells.Fire(g, attacker, defender, follow, SharedEffects.Seed(g, method.Id, attacker.Id));
         if (defender.Alive && defender.Hp[slot] < hp)
         {
             Stats.Gain(g, defender, Stat.耐久, 4);
             if (attacker.Alive && method.Effect is not ("" or "出血") && Applies(g, method.Chance, 0))
                 MethodEffect(g, attacker, defender, slot, method, source);
-            if (defender.Alive && attacker.Alive) Passives.Trigger(g, defender, PassiveKind.Retaliate, attacker);
-            if (defender.Alive && attacker.Alive) Passives.Trigger(g, attacker, PassiveKind.Hit, defender);
+            if (defender.Alive && attacker.Alive) Traits.Trigger(g, defender, TraitKind.Retaliate, attacker, arrow == null && attacker.Distance(defender) <= 1);
+            if (defender.Alive && attacker.Alive) Traits.Trigger(g, attacker, TraitKind.Hit, defender);
         }
         // Elemental and other martial impacts have their own resistance check.
         // A landed blow can ignite a foe even when its physical damage was absorbed.
         if (art != null && defender.Alive && attacker.Alive) MartialArts.OnHit(g, attacker, defender, slot, art);
         // A confirmed strike spends one layer, even if physical damage killed the target
         // or retaliation killed the attacker. Only the hand that hit loses a use.
-        if (arrow == null && weapon is { CoatHits: > 0 } && art?.Form != ArtForm.Wave)
+        if (arrow == null && weapon is { CoatHits: > 0 })
             CoatingHit(g, attacker, defender, slot, weapon);
         if (!attacker.Alive) return;
         if (arrow == null) Stats.Gain(g, attacker, Stat.筋力, 3);
@@ -176,7 +190,6 @@ public static partial class Sim
         foreach (var (f, itemId) in bursts)
         {
             if (!attacker.Alive || !defender.Alive) break;
-            if (FatalActions.Restricted(attacker) && FatalActions.Contains(f.Target)) continue;
             string name = f.Target == "火炎" ? "火柱" : SharedEffects.SkillName(f.Target) + "の追撃";
             if (Witnessed(g, attacker, defender)) g.Log(Loc.T("Log.Weapons.Blow.03", name));
             if (SharedEffects.Skill(f.Target, out var effect))
@@ -189,7 +202,7 @@ public static partial class Sim
     {
         if (method.Effect == "震盪")
         {
-            if (Passives.Blocks(target, Essence.Dizzy) || target.Dizziness >= method.Power) return;
+            if (Traits.Blocks(target, Essence.Dizzy) || target.Dizziness >= method.Power) return;
             if (target.Dizziness == 0 && Witnessed(g, attacker, target))
                 g.Log(Loc.T("Battle.Dizzy", Who(g, target)));
             target.Dizziness = method.Power;
@@ -208,7 +221,6 @@ public static partial class Sim
         var formula = Arrows.AppliedFormula(carrier);
         string effect = carrier.Coating;
         int power = carrier.CoatPower;
-        if (FatalActions.Restricted(attacker) && (formula != null ? FatalActions.Contains(formula) : FatalActions.Contains(effect))) return;
         if (carrier.Kind == Kind.Weapon && --carrier.CoatHits == 0)
         {
             carrier.CoatFormula = null;

@@ -4,7 +4,7 @@ internal static partial class Cooking
 {
     public const int BurnTime = 72;
     public static Portion? Food(Item i) => i.Kind == Kind.Food ? i.Serving ?? foods.GetValueOrDefault(i.BaseId) : null;
-    static bool People(Actor a) => a.Role is Role.Player or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive
+    static bool People(Actor a) => a.HasTrait("IsHuman") || a.Role is Role.Player or Role.Resident or Role.Guard or Role.Merchant or Role.Recruit or Role.Captive
         || a.Species == "妖精" || CreatureDefinitions.TownRaces.Any(p => p.Type.Name == CreatureDefinitions.RaceOf(a.Species));
 
     public static string Warning(Portion? f)

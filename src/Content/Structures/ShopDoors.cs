@@ -2,15 +2,15 @@ namespace Resanagia;
 
 public partial class Game
 {
-    public bool AfterClosing;
+    public int LastShopMinute = -1;
     public HashSet<int> PendingShopLocks = [];
 }
 
 internal static partial class Doors
 {
-    // Keep shop hours in step with the daytime merchants' sleeping hours.
-    internal static bool AfterHours(Game g) => g.Minute is >= 1320 or < 360;
-    internal static bool ShopClosed(Game g, Actor merchant) => Markets.Fixed(merchant) && AfterHours(g);
+    internal static bool AfterHours(Game g) => ShopProfiles.All.All(s => s.IsClosed(g.Minute));
+    internal static bool ShopClosed(Game g, Actor merchant) =>
+        Markets.Fixed(merchant) && ShopProfiles.For(g, merchant).IsClosed(g.Minute);
 
     internal static void RegisterShop(Game g, Actor owner)
     {
@@ -19,7 +19,7 @@ internal static partial class Doors
         tile.DoorShopId = owner.Id;
         tile.DoorOpen = true;
         tile.DoorLocked = false;
-        RequestLock(g, tile);
+        if (ShopClosed(g, owner)) g.PendingShopLocks.Add(owner.Id);
     }
 
     internal static void TransferShop(Game g, Actor owner, int successor)
@@ -35,10 +35,10 @@ internal static partial class Doors
 
     internal static void RequestLock(Game g, Tile tile, Actor? opener = null)
     {
-        if (tile.DoorShopId == 0 || !AfterHours(g)) return;
+        if (tile.DoorShopId == 0 || g.Actors.Find(a => a.Id == tile.DoorShopId) is not { } owner || !ShopClosed(g, owner)) return;
         g.PendingShopLocks.Add(tile.DoorShopId);
         // Opening a door costs an NPC one action. Allow its next movement attempt.
-        if (opener != null && opener != g.Player && g.Actors.Find(a => a.Id == tile.DoorShopId)?.Shop is { } shop)
+        if (opener != null && opener != g.Player && owner.Shop is { } shop)
             shop.DoorHoldUntil = Math.Max(shop.DoorHoldUntil, g.Turn + 1 + 99 / Sim.Speed(opener));
     }
 
@@ -52,7 +52,7 @@ internal static partial class Doors
             tile.DoorOpen && g.Player.Distance(x, y, z) == 1 && Markets.InsideShop(g, owner) ||
             (occupied?.Contains(Game.Index(x, y, z)) ?? g.Occupant(x, y, z) != null)))
         {
-            RequestLock(g, tile);
+            g.PendingShopLocks.Add(owner.Id);
             return;
         }
         tile.DoorLocked = close;
@@ -61,22 +61,30 @@ internal static partial class Doors
 
     internal static void StoreHours(Game g)
     {
-        bool close = AfterHours(g);
-        if (close != g.AfterClosing)
+        // Revisit only stores whose opening hours have changed. A shop whose
+        // threshold is blocked stays pending even while a different shop opens.
+        int previous = g.LastShopMinute;
+        g.LastShopMinute = g.Minute;
+        if (ShopProfiles.HoursChanged(previous, g.Minute))
         {
-            g.AfterClosing = close;
-            g.PendingShopLocks.Clear();
-            // One occupancy scan for all shops. Never close on a creature.
-            var occupied = close ? g.Actors.Where(a => a.Alive).Select(a => Game.Index(a.X, a.Y, a.Z)).ToHashSet() : null;
+            HashSet<long>? occupied = null;
             foreach (var owner in g.Actors)
-                if (Markets.Fixed(owner)) SetShopDoor(g, owner, close, occupied);
+            {
+                if (!Markets.Fixed(owner) || owner.Shop is not { DoorX: >= 0 }) continue;
+                var shop = ShopProfiles.For(g, owner);
+                bool close = shop.IsClosed(g.Minute);
+                if (previous >= 0 && shop.IsClosed(previous) == close && !g.PendingShopLocks.Contains(owner.Id)) continue;
+                if (close) occupied ??= g.Actors.Where(a => a.Alive).Select(a => Game.Index(a.X, a.Y, a.Z)).ToHashSet();
+                g.PendingShopLocks.Remove(owner.Id);
+                SetShopDoor(g, owner, close, occupied);
+            }
         }
-        else if (close && g.PendingShopLocks.Count != 0)
+        else if (g.PendingShopLocks.Count != 0)
         {
             foreach (int id in g.PendingShopLocks.ToArray())
             {
                 g.PendingShopLocks.Remove(id);
-                if (g.Actors.Find(a => a.Id == id) is { } owner) SetShopDoor(g, owner, true);
+                if (g.Actors.Find(a => a.Id == id) is { } owner) SetShopDoor(g, owner, ShopClosed(g, owner));
             }
         }
     }

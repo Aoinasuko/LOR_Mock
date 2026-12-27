@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DynastyDef>
+    <ID>default</ID>
+    <HeirChance>100</HeirChance>
+    <HeirAge>0</HeirAge>
+    <MaxResidents>22</MaxResidents>
+    <MaxChildren>2</MaxChildren>
+    <BirthOneIn>6</BirthOneIn>
+  </DynastyDef>
+</Defs>

@@ -37,6 +37,8 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
             if (homes.Length == 0) return;
             var type = schedule.Dequeue().Type;
             var rng = ModApi.RandomFor(g, "Boss.Home." + type.Name, (int)type.Role, g.Year);
+            var native = homes.Where(s => type.Inhabits(WorldGen.Natural(g, s.X, s.Y).Biome, false)).ToArray();
+            if (native.Length > 0) homes = native;
             var home = homes.OrderBy(s => g.BossBirths.Count(b => b.Home == s))
                 .ThenBy(s => Math.Abs(s.Difficulty - type.Tier)).ThenBy(_ => rng.Next()).First();
             string name = type.BossName;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SunCharmOfferingDef>
+    <ID>first</ID>
+    <ItemID>sunCharm</ItemID>
+  </SunCharmOfferingDef>
+</Defs>

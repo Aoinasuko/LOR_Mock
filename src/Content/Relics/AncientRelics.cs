@@ -101,7 +101,12 @@ public static partial class Society
                 for (int i = 0; i < count; i++)
                 {
                     Item? item = null;
-                    if (ancientWonderChance > 0 && (first.Count > 0 || firstArtifact || g.Roll(100) < ancientWonderChance))
+                    if (first.Count == 0 && !firstArtifact && i == count - 1)
+                    {
+                        item = Discipline.AncientBook(g);
+                        item.Origin = Draw(commonStories, common).Replace("{name}", GivenName(g));
+                    }
+                    else if (ancientWonderChance > 0 && (first.Count > 0 || firstArtifact || g.Roll(100) < ancientWonderChance))
                     {
                         if (first.Count == 0 && artifacts.Count > 0 && (firstArtifact || g.Roll(100) < Wonders.AncientChance))
                         {

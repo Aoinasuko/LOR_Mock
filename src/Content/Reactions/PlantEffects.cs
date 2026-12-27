@@ -8,8 +8,8 @@ internal static partial class Flora
     {
         Essence.Light => Loc.T("Text.PlantEffects.Amount.01", power * 12),
         Essence.Ward => Loc.T("Text.PlantEffects.Amount.02", power * 4),
-        Essence.Sleep => Loc.T("Text.PlantEffects.Amount.03", Math.Min(12, power)),
-        Essence.Paralysis => Loc.T("Text.PlantEffects.Amount.04", Label(effect), Math.Min(12, power)),
+        Essence.Sleep => Loc.T("Text.PlantEffects.Amount.03", power),
+        Essence.Paralysis => Loc.T("Text.PlantEffects.Amount.04", Label(effect), power),
         Essence.Drowsy => Loc.T("Text.PlantEffects.Amount.05", power * 2),
         Essence.Ignite => Loc.T("Text.PlantEffects.Amount.06", power),
         Essence.Blast => Loc.T("Text.PlantEffects.Amount.07", power),
@@ -22,90 +22,106 @@ internal static partial class Flora
         _ => $"{Label(effect)} +{power}"
     };
 
-    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true, int? contactSlot = null)
+    public static void Apply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true, int? contactSlot = null,
+        string? element = null, string? wound = null, bool internalHit = false, bool reflectable = true, Item? appraisal = null) =>
+        TryApply(g, a, effect, power, source, magic, seed, announce, contactSlot, element, wound, internalHit, reflectable, appraisal);
+
+    internal static bool TryApply(Game g, Actor a, Essence effect, int power, Actor? source = null, bool magic = false, int seed = 0, bool announce = true, int? contactSlot = null,
+        string? element = null, string? wound = null, bool internalHit = false, bool reflectable = true, Item? appraisal = null, HitSpell? followUp = null)
     {
-        if (!a.Alive || power <= 0 || g.ReactionDepth >= 6) return;
+        if (!a.Alive || power <= 0 || g.ReactionDepth >= 6) return false;
         using var impact = new ItemGuard.Impact(g);
         // A movement can cross a puddle, and a shock can create another
         // discharge. Bound these secondary effects without losing the source.
         g.ReactionDepth++;
         try
         {
-            ApplyCore(g, a, effect, power, source, magic,
-                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed, announce, contactSlot);
+            return ApplyCore(g, a, effect, power, source, magic,
+                seed == 0 ? SharedEffects.Seed(g, SharedEffects.Key(effect)) : seed, announce, contactSlot, element, wound, internalHit, reflectable, appraisal, followUp);
         }
         finally { g.ReactionDepth--; }
     }
 
-    static void ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true, int? contactSlot = null)
+    static bool ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true, int? contactSlot = null,
+        string? element = null, string? wound = null, bool internalHit = false, bool reflectable = true, Item? appraisal = null, HitSpell? followUp = null)
     {
-        if (magic && source != null && a.Passives.Count > 0 && Discipline.Harmful(effect) &&
-            Passives.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed))) return;
+        if (magic && reflectable && source != null && a.Traits.Count > 0 && Discipline.Harmful(effect) &&
+            Traits.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed,
+                announce, null, element, wound, internalHit, false, followUp: followUp))) return false;
         if (effect is Essence.Ignite or Essence.Scorch or Essence.BurnPaper)
-            Sim.FlameContact(g, a.X, a.Y, a.Z);
-        if (Passives.Blocks(a, effect)) return;
+            Sim.Ignite(g, a.X, a.Y, a.Z, source, [new Dose(effect, power, 100) { Element = "火炎", Seed = seed }], magic);
+        if (Traits.Blocks(a, effect) || effect == Essence.Charm && Effect_Charm.Immune(a)) return false;
         if (ModHooks.Active)
         {
             ModHooks.Effect(g, source, a, effect, ref power);
-            if (power <= 0 || !a.Alive) return;
+            if (power <= 0 || !a.Alive) return false;
         }
         var behavior = SharedEffects.Behavior(effect);
+        if (Auras.Curse(effect) && Auras.Repelled(a, power)) return false;
+        if (behavior == null && CommonEffects.Handles(effect))
+        {
+            bool landed = CommonEffects.Apply(g, a, effect, power, source, magic, seed, contactSlot, element, wound, internalHit, announce, appraisal, followUp);
+            if (a.Alive) Sim.OrganDeath(g, a, source);
+            if (a.Role == Role.Guard && Sim.Immobilized(a)) Justice.ResolveRaids(g);
+            return landed;
+        }
         if (behavior == null) switch (effect)
         {
             case <= Essence.Food or >= Essence.Air and <= Essence.Shelter:
                 Wonders.ApplyBlessing(g, a, effect, effect switch { Essence.Light => power * 12, Essence.Ward => power * 4, _ => power }, source: source, contactSlot: contactSlot);
-                if (effect == Essence.Heal && a.Passives.Contains("Undead")) return;
                 if (a == g.Player || a.Companion)
                 {
                     string who = a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : a.DisplayName(g);
-                    g.Log(effect == Essence.Heal ? Loc.T("Battle.Heal", who)
-                        : Loc.T("Battle.Blessing", who, Loc.Label(Label(effect))), LogTone.Recovery);
+                    g.Log(Loc.T("Battle.Blessing", who, Loc.Label(Label(effect))), LogTone.Recovery);
                 }
-                return;
+                return true;
             case Essence.Blast:
                 Sim.Blast(g, a, power, source, magic);
-                return;
+                return true;
             case Essence.Fire or Essence.Frost or Essence.Shock:
                 Sim.ElementHit(g, source, a, 1, power, Label(effect), Label(effect), magic);
-                return;
-            case <= Essence.Drowsy:
+                return true;
+            case Essence.Drowsy or Essence.Mutation or Essence.Ignite:
                 Sim.PlantHazard(g, a, effect, power, source, magic, Label(effect));
-                return;
+                return true;
         }
 
         var def = SharedEffects.Of(effect);
         if (def.Harmful)
         {
+            if (string.IsNullOrEmpty(element)) element = def.Element;
             CreatureLore.Engage(g, source, a);
             if (source == g.Player && a != source && !a.Hostile && !a.Companion) Sim.Provoke(g, a);
             if (!def.IgnoresResistance)
             {
-                int ward = Sim.Resistance(a, 1, def.Element);
-                int spell = magic && def.Element != "魔法" ? Sim.Resistance(a, 1, "魔法") : 0;
-                if (!Sim.Applies(g, 100, ward, spell)) return;
+                int ward = Sim.Resistance(a, contactSlot ?? 1, element);
+                int spell = magic && element != "魔法" ? Sim.Resistance(a, contactSlot ?? 1, "魔法") : 0;
+                if (!Sim.Applies(g, 100, ward, spell)) return false;
                 // Miasma checks for infection here. Its damage uses current wards on each turn.
                 if (effect != Essence.DeathClock && behavior is not Effect_Miasma)
                     power = Sim.Scale(Sim.Scale(power, ward), spell);
-                if (power <= 0) return;
+                if (power <= 0) return false;
             }
+            if (effect == Essence.Charm && !Effect_Charm.CanTame(g, a, source, power)) return false;
         }
         if (announce && behavior == null && Sim.Witnessed(g, source, a)) g.Log(Loc.T("Battle.Effect", a == g.Player ? Loc.T("Log.PlantEffects.ApplyCore.01") : effect == Essence.Invisibility ? Loc.T("Log.PlantEffects.ApplyCore.03") : a.DisplayName(g), Loc.Label(def.Name)));
         if (behavior != null)
         {
-            if (!ModHooks.Enabled(behavior)) return;
+            if (!ModHooks.Enabled(behavior)) return false;
             try { behavior.Apply(g, a, power, source, magic, seed); }
-            catch (Exception ex) { ModHooks.Failed(g, behavior, ex); }
-            if (Sim.OrganDeath(g, a, source)) return;
+            catch (Exception ex) { ModHooks.Failed(g, behavior, ex); return false; }
+            if (Sim.OrganDeath(g, a, source)) return true;
         }
         else if (effect >= Essence.Infrared) ExtraEffects.Apply(g, a, effect, power, source);
         else if (effect >= Essence.ShatterGear)
         {
             BodyEffects.Apply(g, a, effect, power, source, magic, seed);
-            if (Sim.OrganDeath(g, a, source)) return;
+            if (Sim.OrganDeath(g, a, source)) return true;
         }
         else if (effect >= Essence.Pillar) Sim.FieldEffect(g, a, effect, power, source, magic, seed);
         else Sim.LegacyEffect(g, a, effect, power, source, magic);
         if (a.Role == Role.Guard && Sim.Immobilized(a)) Justice.ResolveRaids(g);
+        return true;
     }
 
     public static void Touch(Game g, Actor a, Plant plant, Actor? source = null) => Exposure.Contact(g, a, plant, source);
@@ -141,18 +157,13 @@ public static partial class Sim
         CreatureLore.Engage(g, source, a);
         string element = effect switch
         {
-            Essence.Sleep or Essence.Drowsy => "精神",
+            Essence.Drowsy => "精神",
             Essence.Mutation => "混沌",
             Essence.Ignite => "火炎",
             _ => "毒"
         };
         int ward = Resistance(a, 1, element), spell = magic ? Resistance(a, 1, "魔法") : 0;
         int strength = Scale(Scale(power, ward), spell);
-        if (effect == Essence.Pain)
-        {
-            Harm(g, source, a, 1, strength, name, wound: "激痛", impact: false);
-            if (!a.Alive) return;
-        }
         if (!Applies(g, 100, ward, spell))
         {
             if (Ally(a)) g.Log(Loc.T("Log.PlantEffects.PlantHazard.01", Who(g, a), name));
@@ -161,14 +172,6 @@ public static partial class Sim
         switch (effect)
         {
             case Essence.Mutation: Mutate(g, a); return;
-            case Essence.Pain: if (!Passives.Blocks(a, Essence.Dizzy)) a.Dizziness = Math.Max(a.Dizziness, Math.Clamp(strength / 2, 2, 12)); break;
-            case Essence.Poison: AddPoison(a, power, source); break;
-            case Essence.Paralysis: a.NervePoison = Math.Max(a.NervePoison, Math.Min(12, strength)); break;
-            case Essence.Sleep:
-                if (!a.HasVitality || strength <= 0) return;
-                KnockOut(a, Math.Min(12, strength));
-                if (OrganDeath(g, a, source)) return;
-                break;
             case Essence.Drowsy: a.Drowsy = Math.Max(a.Drowsy, strength * 2); break;
             case Essence.Ignite:
                 if (g.At(a.X, a.Y, a.Z) is { Aquatic: true } or { Terrain: Terrain.Water or Terrain.Oasis or Terrain.Sea }) return;
@@ -181,8 +184,7 @@ public static partial class Sim
         if (a.Role == Role.Guard && Immobilized(a)) Justice.ResolveRaids(g);
         if (Witnessed(g, source, a)) Afflicted(g, a, effect switch
         {
-            Essence.Poison => "Poison", Essence.Pain => "Pain", Essence.Paralysis => "Paralyzed",
-            Essence.Drowsy => "Drowsy", Essence.Ignite => "Burning", Essence.Sleep => "Asleep",
+            Essence.Drowsy => "Drowsy", Essence.Ignite => "Burning",
             _ => ""
         });
     }

@@ -30,4 +30,6 @@
   <Text key="Settings.Music.Unavailable">再生できる曲がありません。MIDI 音源と Sound フォルダを確認してください。</Text>
   <Text key="Settings.Restart">言語の変更は再起動後に反映。</Text>
   <Text key="Save.ContentOrder">冒険の MOD 構成が異なります。保存時 [{0}] 現在 [{1}]</Text>
+  <Text key="Settings.TraitDetails">フィートの詳細説明を表示する</Text>
+  <Text key="Trait.Heavy">重すぎて装備できない。</Text>
 </Language>

@@ -17,7 +17,7 @@ public static partial class Sim
         a.Description = founder.Description;
         a.Resist = founder.Resist;
         a.Innate = new(founder.Innate);
-        a.Passives = new(founder.Passives);
+        a.Traits = new(founder.Traits);
         a.HasVitality = founder.HasVitality;
         a.Attack = founder.Attack;
         a.Defense = founder.Defense;

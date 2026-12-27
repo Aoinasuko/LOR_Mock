@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace Resanagia;
 
 public abstract class Stock_Behavior : DefinitionBehavior
@@ -7,52 +9,62 @@ public abstract class Stock_Behavior : DefinitionBehavior
 
 internal static class StockRules
 {
-    sealed record Entry(string Id, Facility[] Shops, string Item, string? Material, Rarity Grade, int Count, int Chance,
+    sealed record Entry(string Id, string Item, string? Material, Rarity Grade, int Count, int Chance,
         SiteKind? Town, string? Polity, int MinYear, int MinLevel, Kind? Tech, int Stage, Stock_Behavior? Handler);
-    static readonly List<Entry> entries = [];
-    static int minDays, maxDays;
-    public static int Unknown { get; private set; }
-    public static int Interval(Random rng, Actor merchant) =>
-        Math.Clamp(rng.Next(minDays, maxDays + 1) + Personality.Change(merchant, TraitEffect.Restock), minDays, maxDays);
+    static readonly Dictionary<ShopProfile, (Entry[] Stock, Entry[] Extras)> entries = [];
+
+    internal static int Interval(Random rng, Actor merchant, ShopProfile shop) =>
+        Math.Clamp(rng.Next(shop.MinDays, shop.MaxDays + 1) + Personality.Change(merchant, TraitEffect.Restock),
+            shop.MinDays, shop.MaxDays);
 
     internal static void Load()
     {
-        var root = XmlData.Root("ShopStocks.xml", "ShopStocks");
-        root.Only("minDays", "maxDays", "unknown");
-        minDays = root.Number("minDays", 1, 365);
-        maxDays = root.Number("maxDays", minDays, 365);
-        Unknown = root.Number("unknown", 0, 100);
         entries.Clear();
-        foreach (var e in root.Elements())
+        foreach (var shop in ShopProfiles.All)
         {
-            e.Only("id", "shops", "item", "material", "count", "chance", "class", "town", "polity", "minYear",
-                "minLevel", "tech", "stage", "rarity");
-            string id = e.Required("id"), item = e.Required("item");
-            string? material = (string?)e.Attribute("material");
-            var tech = e.Optional<Kind>("tech");
-            var grade = e.Optional<Rarity>("rarity") ?? Rarity.Common;
-            if (grade == Rarity.Unique) throw e.Error("唯一品は入荷で複製できません。");
-            if (tech is not (null or Kind.Potion or Kind.Armor) || tech == null && e.Attribute("stage") != null)
-                throw e.Error("商品に必要な技術は Potion または Armor です。");
-            if (e.Name != "Stock" || e.HasElements || entries.Any(r => r.Id == id) ||
-                !ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind == Kind.Blood ||
-                material != null && !def.Materials.Any(m => m.Id == material))
-                throw e.Error($"商品 {id} の品目・材質・重複を確認してください。");
-            var shops = e.Required("shops").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(s =>
-                Enum.TryParse<Facility>(s, out var f) && f.ToString() == s && Enum.IsDefined(f) && f != Facility.None
-                    ? f : throw e.Error($"施設 {s} が不明です。")).ToArray();
-            entries.Add(new(id, shops, item, material, grade, e.Number("count", 1, 99), e.Number("chance", 0, 100),
-                e.Optional<SiteKind>("town"), e.IfPresent("polity"), e.IntOr("minYear", 0, 0, 1000000),
-                e.IntOr("minLevel", 0, 0, ItemLevels.MaxLevel), tech, e.IntOr("stage", 1, 1, 10000),
-                ModHooks.Bind<Stock_Behavior>(e)));
+            var stock = shop.Entries("Stock").Select(Read).ToArray();
+            var extras = shop.Entries("Extras").Select(Read).ToArray();
+            if (stock.Select(e => e.Id).Intersect(extras.Select(e => e.Id)).Any())
+                throw shop.Source.Error("Stock と Extras に同じ行IDがあります。");
+            entries.Add(shop, (stock, extras));
         }
     }
 
-    internal static void Stock(Game g, Actor merchant, int day)
+    static Entry Read(XElement e)
     {
-        foreach (var r in entries)
+        e.Only("id", "item", "materialID", "count", "chance", "class", "townKind", "polity",
+            "minYear", "minMerchantLevel", "technologyKind", "minStage", "rarity");
+        string id = e.Required("id"), item = e.Required("item");
+        string? material = e.IfPresent("materialID");
+        var tech = e.Optional<Kind>("technologyKind");
+        var grade = e.Optional<Rarity>("rarity") ?? Rarity.Common;
+        if (grade == Rarity.Unique) throw e.Error("唯一品は入荷で複製できません。");
+        if (tech is not (null or Kind.Potion or Kind.Armor) || tech == null && e.Attribute("minStage") != null)
+            throw e.Error("商品に必要な技術は Potion または Armor です。");
+        if (!ItemDefinitions.All.TryGetValue(item, out var def) || def.Kind is Kind.Blood or Kind.Gold ||
+            material != null && !def.Materials.Any(m => m.Id == material))
+            throw e.Error($"商品 {id} の品目・材質を確認してください。");
+        return new(id, item, material, grade, e.Number("count", 1, 99), e.IntOr("chance", 100, 0, 100),
+            e.Optional<SiteKind>("townKind"), e.IfPresent("polity"), e.IntOr("minYear", 0, 0, 1000000),
+            e.IntOr("minMerchantLevel", 0, 0, ItemLevels.MaxLevel), tech, e.IntOr("minStage", 1, 1, 10000),
+            ModHooks.Bind<Stock_Behavior>(e));
+    }
+
+    internal static void Stock(Game g, Actor merchant, int day) =>
+        Supply(g, merchant, day, entries[ShopProfiles.For(g, merchant)].Stock);
+
+    internal static void Finish(Game g, Actor merchant, int day, ShopProfile shop)
+    {
+        if (shop.Keep.Count != 0)
+            merchant.Bag.RemoveAll(i => !shop.Keep.Contains(i.Kind) && i.Rarity != Rarity.Unique && i.DiscoveryId == 0);
+        Supply(g, merchant, day, entries[shop].Extras);
+    }
+
+    static void Supply(Game g, Actor merchant, int day, Entry[] rows)
+    {
+        foreach (var r in rows)
         {
-            if (!r.Shops.Contains(merchant.Facility) || merchant.Level < r.MinLevel || g.Year < r.MinYear ||
+            if (merchant.Level < r.MinLevel || g.Year < r.MinYear ||
                 r.Town != null && g.Site(merchant.SiteId)?.Kind != r.Town ||
                 r.Tech != null && !g.Discoveries.Any(d => d.Product.Kind == r.Tech && d.Stage >= r.Stage &&
                     d.Learned.TryGetValue(merchant.SiteId, out int year) && year <= g.Year) ||
@@ -73,6 +85,38 @@ internal static class StockRules
                     product.Price *= 1 << (int)r.Grade;
                 }
                 merchant.Bag.Add(product);
+            }
+        }
+    }
+
+    // Workshop components are registered after items. Resolve references only
+    // when all bench IDs and the material-specific parts are known.
+    internal static void LoadWorkshop()
+    {
+        foreach (var shop in ShopProfiles.All)
+        {
+            shop.Supplies.Clear();
+            shop.Rotation.Clear();
+            var fixedParts = new HashSet<WorkshopPart>();
+            foreach (var row in shop.Entries("Workshop"))
+            {
+                row.Only("id", "benchID", "part", "count");
+                bool bench = row.Attribute("benchID") != null;
+                if (bench == (row.Attribute("part") != null) ||
+                    !(bench ? Workshop.Benches : Workshop.Parts).TryGetValue(row.Required(bench ? "benchID" : "part"), out var part)
+                    || !fixedParts.Add(part)) throw row.Error("作業台または素材のIDが不正か重複しています。");
+                shop.Supplies.Add(new(part, row.Number("count", 1, 99)));
+            }
+            var groups = new HashSet<string>();
+            foreach (var row in shop.Entries("Rotation"))
+            {
+                row.Only("id", "materialGroup", "count");
+                var group = row.Required("materialGroup");
+                var pool = Workshop.Parts.Values.Where(p => p.Bench != "" && p.Material.Group == group).ToArray();
+                if (pool.Length == 0 || !groups.Add(group)) throw row.Error("材質系統が不明か重複しています。");
+                int count = row.Number("count", 1, 99);
+                var choices = pool.Where(p => !fixedParts.Contains(p)).ToArray();
+                if (choices.Length > 0) shop.Rotation.Add((choices, count));
             }
         }
     }

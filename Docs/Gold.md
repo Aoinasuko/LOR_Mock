@@ -21,7 +21,7 @@
 
 ## 実装と MOD
 
-- [Items.xml](../XML/Items.xml) の `gold` が金貨の定義。`Item.Coins` に枚数を保存し、ほかの品に適用する材質倍率の代わりに金貨専用の重量計算を使う。
+- [ItemDef/Items.xml](../XML/ItemDef/Items.xml) の `gold` が金貨の定義。`Item.Coins` に枚数を保存し、ほかの品に適用する材質倍率の代わりに金貨専用の重量計算を使う。
 - `Actor.Gold` はプレイヤーの場合、持ち物直下の支払い済み金貨だけを集計する。店の未払い品、容器の中身、足元の金貨は含まない。報酬を渡す MOD では `actor.ReceiveGold(game, amount)` で現物を作り、既存の束があれば加算する。
 - NPC の資金は商店の在庫や行商の積荷と区別して保存する。後継者として操作を始めるときに金貨に換える。
 - `Society.StoreIn`、`Society.TakeOut`、`Society.Drop` は最後の引数 `coins` で移動する枚数を指定できる。省略時は選択中の束を丸ごと移す。

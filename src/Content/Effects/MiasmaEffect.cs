@@ -1,33 +1,42 @@
 namespace Resanagia;
 
-// The carrier keeps the original attacker for deaths, crime and quest credit.
-public sealed record MiasmaCurse(Essence Effect, int Power, int Remaining, long LastTick, int? Source, bool Magic);
+// Each element has its own infection. Descendants inherit the remaining actions of the
+// first host and retain its attacker for experience, crime and kill credit.
+public sealed record MiasmaCurse(Essence Effect, string Element, int Power, int Remaining, long SpreadAt, int? Source, bool Magic);
 
 public sealed class Effect_Miasma : Effect_Behavior
 {
     public override void Apply(Game game, Actor target, int power, Actor? source, bool magic, int seed)
     {
-        if (target.BodyClock?.Miasma != null || !SharedEffects.TryResolve(Id, out var effect)) return;
+        if (SharedEffects.TryResolve(Id, out var effect))
+            Seed(game, target, effect, SharedEffects.Of(effect).Element, power, source, magic);
+    }
+
+    internal static bool Infected(Actor target, string element) =>
+        target.BodyClock?.Miasmas.Exists(m => m.Element == element) == true;
+
+    internal static void Seed(Game g, Actor target, Essence effect, string element, int power, Actor? source, bool magic)
+    {
+        if (Infected(target, element) || target.HasTrait("IsUndead")) return;
         power = Math.Clamp(power, 1, 35);
-        Infect(game, target, new(effect, power, Math.Min(9, 3 + power / 3), game.Turn, source?.Id, magic));
+        Infect(g, target, new(effect, element, power, 3 + power / 3, -1, source?.Id, magic));
     }
 
     internal static void Infect(Game g, Actor target, MiasmaCurse curse)
     {
-        (target.BodyClock ??= new()).Miasma = curse;
+        (target.BodyClock ??= new()).Miasmas.Add(curse);
         if (Sim.Witnessed(g, null, target))
             g.Log(Loc.T("Miasma.Begin", target == g.Player ? Loc.T("Text.SimCombat.Who.01") : target.DisplayName(g),
-                Loc.Label(Flora.Label(curse.Effect))), target == g.Player || target.Companion ? LogTone.Danger : LogTone.Normal);
+                Loc.Label(curse.Element) + Loc.Label(Flora.Label(Essence.Miasma))),
+                target == g.Player || target.Companion ? LogTone.Danger : LogTone.Normal);
     }
 
-    internal static IEnumerable<Actor> NearbyAllies(Game g, Actor carrier, Essence effect)
+    internal static IEnumerable<Actor> Nearby(Game g, Actor carrier, Essence effect, string element)
     {
-        bool party = carrier == g.Player || carrier.Companion;
         foreach (var a in g.Actors.Append(g.Player))
         {
-            if (!a.Alive || a == carrier || a.Z != carrier.Z || a.Distance(carrier) > 2 ||
-                a.BodyClock?.Miasma != null || party != (a == g.Player || a.Companion) ||
-                !party && a.Hostile != carrier.Hostile || Passives.Blocks(a, effect)) continue;
+            if (!a.Alive || a == carrier || a.Distance(carrier) > 2 || a.Z != carrier.Z ||
+                Infected(a, element) || a.HasTrait("IsUndead") || Traits.Blocks(a, effect)) continue;
             if (Sim.Clear(g, carrier.X, carrier.Y, a.X, a.Y, carrier.Z)) yield return a;
         }
     }
@@ -37,38 +46,38 @@ public static partial class Sim
 {
     internal static void TickMiasma(Game g, Actor carrier, BodyClock clock)
     {
-        // The player and all NPCs metabolize in sequence. A newly infected actor
-        // must not spread the same wave again until the next world turn.
-        if (clock.Miasma is not { } curse || curse.LastTick >= g.Turn) return;
-        var next = curse with { LastTick = g.Turn, Remaining = curse.Remaining - 1 };
-        clock.Miasma = next.Remaining > 0 ? next : null;
-        var source = Originator(g, curse.Source);
-        var def = SharedEffects.Of(curse.Effect);
-        int SpellWard(Actor a) => curse.Magic && def.Element != "魔法" ? Resistance(a, 1, "魔法") : 0;
-        int hp = carrier.Hp[1];
-        int damage = Scale(1 + curse.Power / 6, SpellWard(carrier));
-        Harm(g, source, carrier, 1, damage, def.Name, def.Element, impact: false);
-        if (!carrier.Alive) return;
-        if (next.Remaining == 0)
+        foreach (var curse in clock.Miasmas.ToArray())
         {
-            if (Ally(carrier)) g.Log(Loc.T("Miasma.End", Who(g, carrier), Loc.Label(def.Name)), LogTone.Recovery);
-            return;
+            // A fresh infection cannot continue spreading in the same world tick.
+            if (curse.SpreadAt >= g.Turn || !clock.Miasmas.Remove(curse)) continue;
+            var next = curse with { Remaining = curse.Remaining - 1 };
+            if (next.Remaining > 0) clock.Miasmas.Add(next);
+            var source = Originator(g, curse.Source);
+            var def = SharedEffects.Of(curse.Effect);
+            int slot = HitLocation(g, carrier);
+            int SpellWard(Actor a, int part) => curse.Magic && curse.Element != "魔法" ? Resistance(a, part, "魔法") : 0;
+            int damage = Scale(1 + curse.Power / 6, SpellWard(carrier, slot));
+            WoundHit(g, source, carrier, slot, damage, curse.Element, WoundDefinitions.ForElement(curse.Element, curse.Power), def.Name);
+            if (!carrier.Alive) return;
+            if (next.Remaining == 0)
+            {
+                if (Ally(carrier)) g.Log(Loc.T("Miasma.End", Who(g, carrier), Loc.Label(def.Name)), LogTone.Recovery);
+                continue;
+            }
+            if (curse.Power < 2) continue;
+            foreach (var recipient in Effect_Miasma.Nearby(g, carrier, curse.Effect, curse.Element).ToArray())
+            {
+                int power = curse.Power / 2;
+                if (!Applies(g, 100, Resistance(recipient, 1, curse.Element), SpellWard(recipient, 1)) ||
+                    Auras.Repelled(recipient, power)) continue;
+                if (ModHooks.Active) ModHooks.Effect(g, source, recipient, curse.Effect, ref power);
+                if (power <= 0 || !recipient.Alive || Effect_Miasma.Infected(recipient, curse.Element)) continue;
+                CreatureLore.Engage(g, source, recipient);
+                if (source == g.Player && recipient != source && !recipient.Hostile && !recipient.Companion)
+                    Provoke(g, recipient);
+                Effect_Miasma.Infect(g, recipient, next with { Power = Math.Min(power, 35), SpreadAt = g.Turn });
+            }
         }
-        if (carrier.Hp[1] >= hp || curse.Power < 2) return;
-
-        // Draw one nearby ally without building a second list or touching the
-        // movement RNG. The original deadline is shared by the whole outbreak.
-        Actor? recipient = null;
-        int count = 0;
-        foreach (var ally in Effect_Miasma.NearbyAllies(g, carrier, curse.Effect))
-            if (EffectRoll(g, ++count) == 0) recipient = ally;
-        if (recipient == null || !Applies(g, 100, Resistance(recipient, 1, def.Element), SpellWard(recipient))) return;
-        int power = curse.Power / 2;
-        if (ModHooks.Active) ModHooks.Effect(g, source, recipient, curse.Effect, ref power);
-        if (power <= 0 || !recipient.Alive || recipient.BodyClock?.Miasma != null) return;
-        CreatureLore.Engage(g, source, recipient);
-        if (source == g.Player && recipient != source && !recipient.Hostile && !recipient.Companion)
-            Provoke(g, recipient);
-        Effect_Miasma.Infect(g, recipient, next with { Power = Math.Min(power, 35) });
+        if (clock.Empty && carrier.BodyClock == clock) carrier.BodyClock = null;
     }
 }

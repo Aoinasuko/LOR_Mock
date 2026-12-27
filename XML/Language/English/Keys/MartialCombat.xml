@@ -3,10 +3,8 @@
   <Text key="ArtsUI.Strike">Strike one adjacent foe.</Text>
   <Text key="ArtsUI.Sweep">Sweep all eight adjacent squares.</Text>
   <Text key="ArtsUI.Flurry">Strike the same foe {0} times.</Text>
-  <Text key="ArtsUI.Wave">Launch a wave of force at one foe.</Text>
   <Text key="ArtsUI.Guard">Brace your shield. Defense +{0}% for {1} turns.</Text>
   <Text key="ArtsUI.Breath">Exhale in a cone.</Text>
-  <Text key="ArtsUI.Pierce">Pierce all foes in a line.</Text>
   <Text key="ArtsUI.Bash">Bash and push back with a shield.</Text>
   <Text key="ArtsUI.Need">{0} Lv{1}+</Text>
   <Text key="ArtsUI.Head">Headgear</Text>
@@ -30,4 +28,12 @@
   <Text key="ArtsUI.Confirm">Use {0}?</Text>
   <Text key="ArtsUI.Blocked">Someone is in the way.</Text>
   <Text key="ArtsUI.Inactive">You cannot move.</Text>
+  <Text key="ArtsUI.Stolen">You lost {0} G!</Text>
+  <Text key="ArtsUI.Gaze">Meet the target’s gaze.</Text>
+  <Text key="ArtsUI.Mist">Release a cloud of mist.</Text>
+  <Text key="ArtsUI.Self">Affect yourself.</Text>
+  <Text key="ArtsUI.Weapon">Melee weapon</Text>
+  <Text key="ArtsUI.Fixed">Traditional art</Text>
+  <Text key="ArtsUI.Range">Range {0}</Text>
+  <Text key="ArtsUI.Nature">Natural ability</Text>
 </Language>

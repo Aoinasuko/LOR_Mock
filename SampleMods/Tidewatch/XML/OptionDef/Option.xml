@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <OptionDef>
+    <ID>Tidewatch.Meter</ID>
+    <Label>潮読みの旅の進捗</Label>
+    <Info>右下に釣りと潮読みの技能を表示します。</Info>
+    <Default>true</Default>
+  </OptionDef>
+</Defs>

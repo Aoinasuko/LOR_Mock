@@ -1,14 +1,16 @@
 namespace Resanagia;
 
 public enum GuildService { Training, Magic, Fence, Custom }
-internal sealed record GuildRule(string Id, string Name, GuildService Service, int Chance, int Fee, int Turns, int Stock);
+internal sealed record GuildRule(string Id, string Name, GuildService Service, int Chance, int Fee, int Turns, int Stock, int ReservationLimit);
 public sealed record Lesson(string WeaponId, long End);
+public sealed record SpellReservation(string SpellId, Kind Kind);
 
 public sealed class Branch
 {
     public int SiteId, Delivery;
-    public string Guild = "", Order = "";
-    public Kind Requested;
+    public string Guild = "";
+    public string[] SpellIds = [];
+    public List<SpellReservation> Reservations = [];
     public List<Item> Goods = [];
     public List<Actor> People = [];
 }
@@ -27,41 +29,25 @@ public partial class Game
 internal static class Guilds
 {
     public static readonly Dictionary<string, GuildRule> Rules = [];
-    public static readonly List<string> Spells = [];
 
     public static void Load()
     {
         Rules.Clear();
-        Spells.Clear();
         var root = XmlData.Root("Guilds.xml", "Guilds");
         root.Only();
         foreach (var e in root.Elements())
         {
-            if (e.Name == "Spells")
-            {
-                e.Only();
-                foreach (var child in e.Elements())
-                {
-                    child.Only("name");
-                    string name = child.Required("name");
-                    if (child.Name != "Spell" || child.HasElements || Spells.Contains(name) ||
-                        !ItemDefinitions.Spells.Contains(name) && !Spellcraft.Attack(name))
-                        throw child.Error("未定義の術か重複です。");
-                    Spells.Add(name);
-                }
-                continue;
-            }
-            if (e.Name != "Guild" || e.HasElements) throw e.Error("Guild または Spells を指定してください。");
-            e.Only("id", "name", "service", "fee", "chance", "turns", "stock");
+            if (e.Name != "Guild" || e.HasElements) throw e.Error("GuildDef を指定してください。");
+            e.Only("id", "name", "service", "fee", "chance", "turns", "stock", "reservationLimit");
             var id = e.Required("id");
             var service = e.Choice<GuildService>("service");
             int turns = service == GuildService.Training ? e.Number("turns", 1, 34560) : 0;
             int stock = service == GuildService.Magic ? e.Number("stock", 1, 100) : 0;
+            int limit = service == GuildService.Magic ? e.Number("reservationLimit", 1, stock) : 0;
             if (!Rules.TryAdd(id, new(id, Loc.Xml("Guilds", id, "name", e.Required("name")), service, e.Number("chance", 0, 100),
-                e.Number("fee", 0, 10000), turns, stock))) throw e.Error("ギルド ID が重複しています。");
+                e.Number("fee", 0, 10000), turns, stock, limit))) throw e.Error("ギルド ID が重複しています。");
         }
-        if (Rules.Count == 0 || Rules.Values.Any(r => r.Stock > Spells.Count))
-            throw root.Error("支部の在庫数以上の術とギルドの定義が必要です。");
+        if (Rules.Count == 0) throw root.Error("ギルドの定義が必要です。");
     }
 
     public static IEnumerable<Branch> Branches(Game g, Site s) =>
@@ -78,23 +64,37 @@ internal static class Guilds
             {
                 if (first != s && rng.Next(100) >= rule.Chance) continue;
                 var branch = new Branch { SiteId = s.Id, Guild = rule.Id };
+                if (rule.Service == GuildService.Magic)
+                {
+                    // An opening selects the branch's permanent repertoire. Deliveries
+                    // change physical copies, never the list of discoveries it knows.
+                    var draw = ModApi.RandomFor(g, "GuildSpells." + rule.Id, s.Id, g.Year);
+                    branch.SpellIds = Discipline.Spells(g).Where(f => f.Year > 0)
+                        .Select(f => f.Id).Distinct().OrderBy(_ => draw.Next()).Take(rule.Stock).ToArray();
+                }
+                if (rule.Service == GuildService.Training)
+                {
+                    // The town hall hosts guild services. In a hamlet a trainer may work from the tavern.
+                    var trainer = g.Actors.Where(a => a.SiteId == s.Id && a.Alive && a.UniqueNpcId == null &&
+                        (a.Facility == Facility.Hall || a.Role == Role.Recruit || a.Role == Role.Guard))
+                        .OrderByDescending(a => a.Facility == Facility.Hall).FirstOrDefault();
+                    if (trainer != null && trainer.HistorySkill < 3)
+                    {
+                        EnemySkills.LearnHistory(g, trainer, 0, 3 - trainer.HistorySkill);
+                        trainer.HistorySkill = 3;
+                    }
+                }
                 g.Branches.Add(branch);
                 Restock(g, branch, rule, rng);
             }
         }
     }
 
-    public static IEnumerable<string> Catalogue(Game g) =>
-        Discipline.Spells(g).OrderByDescending(f => f.Year).Select(f => f.Name).Concat(Spells);
-
-    static IEnumerable<string> Selection(Game g, Branch b, Random rng, int slots)
+    internal static IEnumerable<Formula> Catalogue(Game g, Branch b)
     {
-        // Prioritize discoveries of this settlement, then studies from
-        // abroad. Keep a share of the stock for traditional spells.
-        var studies = Discipline.Spells(g).Where(f => f.Name != b.Order)
-            .OrderByDescending(f => f.SiteId == b.SiteId).ThenBy(_ => rng.Next())
-            .Take((slots * 2 + 2) / 3).Select(f => f.Name);
-        return studies.Concat(Spells.Where(s => s != b.Order).OrderBy(_ => rng.Next())).Take(slots);
+        foreach (var id in b.SpellIds)
+            if (g.Formulas.Find(f => f.Id == id && f.Spell && f.Year > 0 && f.Year <= g.Year) is { } spell)
+                yield return spell;
     }
 
     static void Restock(Game g, Branch b, GuildRule rule, Random rng)
@@ -103,11 +103,19 @@ internal static class Guilds
         if (rule.Service == GuildService.Magic)
         {
             b.Goods.Clear();
-            if (b.Order != "") b.Goods.Add(Spellcraft.Make(g, b.Order, b.Requested, rng.Next(1, 7)));
-            foreach (var spell in Selection(g, b, rng, rule.Stock - b.Goods.Count))
-                b.Goods.Add(Spellcraft.Make(g, spell, rng.Next(2) == 0 || !Discipline.CanInscribe(g, spell, Kind.Scroll) ? Kind.Book : Kind.Scroll, rng.Next(1, 7)));
-            if (b.Order != "") g.Log(Loc.T("Log.Guilds.Restock.01", g.Site(b.SiteId)!.Name, rule.Name, b.Order));
-            b.Order = "";
+            var spells = Catalogue(g, b).ToDictionary(f => f.Id);
+            foreach (var reservation in b.Reservations)
+            {
+                if (!spells.Remove(reservation.SpellId, out var spell)) continue;
+                b.Goods.Add(Spellcraft.Make(g, spell, reservation.Kind, rng.Next(1, 7)));
+                g.Log(Loc.T("Log.Guilds.Restock.01", g.Site(b.SiteId)!.Name, rule.Name, spell.Name));
+            }
+            b.Reservations.Clear();
+            foreach (var spell in spells.Values)
+            {
+                var kind = rng.Next(2) == 0 || !SharedEffects.Allows(spell, EffectSource.Scroll) ? Kind.Book : Kind.Scroll;
+                b.Goods.Add(Spellcraft.Make(g, spell, kind, rng.Next(1, 7)));
+            }
         }
         if (rule.Service == GuildService.Fence)
             while (b.People.Count < 2) b.People.Add(Society.GuildCaptive(g, b.People.Count, rng));
@@ -147,13 +155,15 @@ internal static class Guilds
         return true;
     }
 
-    public static bool Order(Game g, Branch b, string spell, Kind kind)
+    public static bool Order(Game g, Branch b, string spellId, Kind kind)
     {
-        if (!Available(g, b, GuildService.Magic) || !Catalogue(g).Contains(spell) || b.Order != "" ||
-            kind is not (Kind.Book or Kind.Scroll) || !Discipline.CanInscribe(g, spell, kind) || !Pay(g, Rules[b.Guild].Fee)) return false;
-        b.Order = spell;
-        b.Requested = kind;
-        g.Log(Loc.T("Log.Guilds.Order.03", spell, (kind == Kind.Book ? Loc.T("Log.Guilds.Order.01") : Loc.T("Log.Guilds.Order.02")), b.Delivery - Markets.Date(g)));
+        if (!Available(g, b, GuildService.Magic) || kind is not (Kind.Book or Kind.Scroll)) return false;
+        var rule = Rules[b.Guild];
+        if (b.Reservations.Count >= rule.ReservationLimit || b.Reservations.Any(r => r.SpellId == spellId) ||
+            Catalogue(g, b).FirstOrDefault(f => f.Id == spellId) is not { } spell ||
+            kind == Kind.Scroll && !SharedEffects.Allows(spell, EffectSource.Scroll) || !Pay(g, rule.Fee)) return false;
+        b.Reservations.Add(new(spell.Id, kind));
+        g.Log(Loc.T("Log.Guilds.Order.03", spell.Name, (kind == Kind.Book ? Loc.T("Log.Guilds.Order.01") : Loc.T("Log.Guilds.Order.02")), b.Delivery - Markets.Date(g)));
         return true;
     }
 
@@ -216,7 +226,7 @@ public static partial class Society
             Id = g.Id(),
             Role = Role.Resident,
             Name = $"{GivenName(g)}・{g.Pick(NamesStart)}{g.Pick(ClanEnd)}",
-            Description = Loc.T("Gen.Guild", g.Pick(Skin), g.Pick(Traits)),
+            Description = Loc.T("Gen.Guild", g.Pick(Skin), g.Pick(AppearanceDetails)),
             Age = Family.Age(g, race.Name),
             Color = Ink.Dim,
             Background = "盗賊ギルドに身柄を売られた。"

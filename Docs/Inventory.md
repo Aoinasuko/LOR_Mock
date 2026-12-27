@@ -24,7 +24,7 @@
 
 **q** で手持ちのポーション、採取した液体、水袋を選んで飲む。水辺では直接飲むこともできる。効能は同じ場所で採れる液体と共通。水辺で直接飲むか採取したマスは、どちらも1日後に再び使える。
 
-**r** で手持ちの魔法書・技術書・巻物を選んで読む。
+**r** で手持ちの魔法書・技能書・巻物を選んで読む。
 
 **A** では手持ちと足元の道具を選ぶ。薬を飲む、種をまく、看板に書く、足元の箱を開くといった操作ができる。[未鑑定でも試せる品](ItemKnowledge.md)は使うと同じ品を見分けられる。性能を鑑定するときや未払い品を返品するときは **I** を使う。
 
@@ -67,18 +67,18 @@
 
 | 操作 | 方法 |
 | --- | --- |
-| 容器を入手する | 市場の[商品棚](Markets.md)で g → 5 → 容器を取る。店主の隣で T → 代金を支払う |
+| 容器を入手する | 市場の[商品棚](Markets.md)で g → 5 → 容器を取る。店主の隣で Shift+I → 方角 → 代金を支払う |
 | 中身を取り出す | I → 容器を選んで Enter → 開く → 品物を選んで Enter |
 | 品物をしまう | 容器を開いて Tab → 品物を選んで Enter |
 | 床の宝箱を開く | 箱の上に立ち、a で箱を使う。箱は床に残る。Tab で手荷物を移せる |
 | 箱ごと持ち出す | g → 箱の方角。中身も一緒に運ぶ |
 | 中身ごと置く | d → 容器を選んで Enter |
 | 品物の強さを比べる | I → 鑑定済みの品を選ぶ。希少度、[品物 Lv](ItemLevels.md)、威力と付与を確認する |
-| 死体から食材を取る | 足元に立つか拾ってから Shift＋F → 料理 → 解体する。死体を運ぶ必要はない |
+| 死体から食材を取る | 足元に立つか拾ってから Shift＋C → 料理 → 解体する。死体を運ぶ必要はない |
 | 熱源を用意する | 松明 1 本で焚火をおこすか、火皿付きの旅鍋を手荷物に入れる。[料理の手順](Cooking.md) |
-| 種や種菌をまく | I → 支払い済みの種・種菌 → 種をまく。水やりと収穫は Shift＋F → [栽培・採取](Farming.md) |
-| 使わない装備を素材に戻す | 装備を外して Shift＋F → 装備を解体する。鑑定済みかつ支払済みの通常装備が対象 |
-| 作業台を置く | b → 方向 → 作業台を設置。足元か隣から Shift＋F で使う。b で回収できる。[製作の手順](Workshop.md) |
+| 種や種菌をまく | I → 支払い済みの種・種菌 → 種をまく。水やりと収穫は Shift＋C → [栽培・採取](Farming.md) |
+| 使わない装備を素材に戻す | 装備を外して Shift＋C → 装備を解体する。鑑定済みかつ支払済みの通常装備が対象 |
+| 作業台を置く | b → 方向 → 作業台を設置。足元か隣から Shift＋C で使う。b で回収できる。[製作の手順](Workshop.md) |
 | 唯一品の来歴を読む | I → 唯一品 → 製作の歴史を見る。容器の中なら先に取り出す |
 
 ![容器にしまう品を選ぶ。金貨は枚数を指定できる](Images/Storage.png)
@@ -117,7 +117,7 @@
 
 ## 重量と速度
 
-[Items.xml](../XML/Items.xml)・[Weapons.xml](../XML/Weapons.xml)・[Armor.xml](../XML/Armor.xml) の `weight` はグラム単位の基準重量。[Materials.xml](../XML/Materials.xml) の `weightPercent` は材質による百分率。製作時に二つを掛けて 100 で割り、端数を切り捨てて最低 1 g とする。たとえば牛革の旅鞄は 650 g × 70% で 455 g になる。
+[Items.xml](../XML/ItemDef/Items.xml)・[Weapons.xml](../XML/WeaponDef/Weapons.xml)・[Armor.xml](../XML/ArmorDef/Armor.xml) の `Weight` はグラム単位の基準重量。[Materials.xml](../XML/MaterialDef/Materials.xml) の `WeightPercent` は材質による百分率。製作時に二つを掛けて 100 で割り、端数を切り捨てて最低 1 g とする。たとえば革の旅鞄は 650 g × 70% で 455 g になる。
 
 | 容器 | 収容個数 | 空の重量 | 水損を防ぐ |
 | --- | ---: | ---: | --- |
@@ -137,7 +137,7 @@
 
 [ユニーク道具101種類](UniqueTools.md)のうち71種類は下表の効能から作る。残りの30種類は古代だけに生まれる。洞窟を降りるロープや燃料式ランタンの入手と使い方は [冒険の日用品](DailyTools.md) を参照。
 
-[Wonders.xml](../XML/Wonders.xml) では、独立した二つの効能や発動条件を組み合わせる。旅の手帳を含む392通りに、[UniqueTools.xml](../XML/UniqueTools.xml) の保冷の奇跡を加え、標準定義は**計 393 通り**。同じ効果の数値だけを変えた品はこの数に含めない。
+[Wonders.xml](../XML/WonderDef/Wonders.xml) では、独立した二つの効能や発動条件を組み合わせる。旅の手帳を含む392通りに、[UniqueTools.xml](../XML/UniqueToolDef/UniqueTools.xml) の保冷の奇跡を加え、標準定義は**計 393 通り**。同じ効果の数値だけを変えた品はこの数に含めない。
 
 | 系列 | 組み合わせ | 使い方 |
 | --- | --- | --- |
@@ -147,7 +147,7 @@
 | 時留めの氷櫃 | 1 通り | 食料の軽量化と豊穣の祝福に加え、持ち物の鮮度を守る |
 | 尽きぬ頁の旅の手帳 | 1 通り | 知識や覚え書きを件数の制限なく残せる |
 
-祝福には傷の治療、魔力回復、解毒、空腹の緩和、灯明、息の回復、守護、装備の修復、未知の遺跡の発見、仲間の治療、暑さや寒さの緩和がある。治療の霊薬を飲むと、全体HPと[全身の傷](Elements.md)が自動で回復する。鞄の自動治療は全身が対象。
+祝福には傷の治療、魔力回復、解毒、空腹の緩和、灯明、息の回復、守護、装備の修復、未知の遺跡の発見、仲間の治療、濡れの緩和がある。治療の霊薬を飲むと、全体HPと[全身の傷](Elements.md)が自動で回復する。鞄の自動治療は全身が対象。
 
 巻物の発動条件は常時、昼、夜、地下、地上 2 階以上、集落、野外、仲間と同行、一人旅、冬節、夏節、睡眠中。近くに仲間がいるかの判定は同じ階の 6 歩以内。生成物は食料 7 種、交換品 4 種、松明、薬 3 種、巻物 2 種。手荷物に同じ原型の普及品が 3 個あると生産を休む。満杯で新種を受け取れなければ、空きができるまで完成品を待機させる。
 
@@ -157,17 +157,42 @@
 
 [古代の唯一品](Relics.md)には霊薬、巻物、鞄、無限の旅の手帳が含まれる。開戦や亡国、薬の改良に応じて新たな道具が生まれる。採掘事業と通常の公共事業でも武具が作られなかった場合に 10% の確率で道具が生まれる。一度誕生した種類は、同じ世界で別の効能の組を使って再度発明することもない。
 
-製作年は事業年、職人と国の記録は [Relics.xml](../XML/Relics.xml) の `Wonder` から作る。作られた事情を [年代記と情報一覧](Relics.md) で確認できる。鑑定した後は博物館への登録にも対応する。
+製作年は事業年、職人と国の記録は [RelicWonderDef](../XML/RelicWonderDef/Relics.xml) の `Origin` から作る。作られた事情を [年代記と情報一覧](Relics.md) で確認できる。鑑定した後は博物館への登録にも対応する。
 
 ### XML で変更する例
 
-耐水鞄を軽くしたい場合は [Items.xml](../XML/Items.xml) の該当する行を変更する。次の例では基礎重量が 600 g、鮫肌の倍率が 65% なので空の重量は 390 g となる。
+[耐水鞄](../XML/ContainerDef/Containers.xml)を軽くするには MOD の `XML/Patches/DryBag.xml` に次の差分を置く。基礎重量が 600 g、革の倍率が 70% なので空の重量は 420 g となる。
 
 ```xml
-<Container id="dryBag" name="耐水鞄" power="8" price="23"
-           weight="600" material="sharkSkin" waterproof="true" />
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>ContainerDef</Type>
+    <ID>dryBag</ID>
+    <Set>
+      <Weight>600</Weight>
+    </Set>
+  </DefPatch>
+</DefPatches>
 ```
 
-物を生む巻物の候補を増やすには [Wonders.xml](../XML/Wonders.xml) の `Parchment` に `<Product base="mutation" />` のように品物の ID を追記する。発動条件が 12 種なら 12 通りの巻物が加わる。食料、松明、交換品、薬、魔法書、巻物を指定できる。
+物を生む巻物の候補を増やすには [WonderDef](../XML/WonderDef/Wonders.xml) の `Parchment` にある `Products` に品物を追加する。`li` ごとに `Base` に品物のIDを書く。例えば `XML/Patches/Products.xml` に次の差分を置く。
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>WonderDef</Type>
+    <ID>Parchment</ID>
+    <Append>
+      <Products>
+        <li><Base>mutation</Base></li>
+      </Products>
+    </Append>
+  </DefPatch>
+</DefPatches>
+```
+
+発動条件が 12 種なら 12 通りの巻物が加わる。食料、松明、交換品、薬、魔法書、巻物を指定できる。
 
 [重量と収納処理](../src/Content/Items/Inventory.cs) ／ [効能の読込](../src/Content/Wonders/WonderDefinitions.cs) ／ [発動処理](../src/Content/Wonders/Wonders.cs) ／ [検証項目](../Test/InventoryChecks.cs)

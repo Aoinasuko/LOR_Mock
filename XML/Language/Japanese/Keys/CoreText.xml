@@ -9,8 +9,6 @@
   <Text key="Text.ElementData.Effect.07">命中</Text>
   <Text key="Text.ElementData.Effect.08">回避</Text>
   <Text key="Text.ElementData.Effect.09">自然治癒力</Text>
-  <Text key="Text.ElementData.Effect.10">耐寒</Text>
-  <Text key="Text.ElementData.Effect.11">耐暑</Text>
   <Text key="Text.ElementData.Effect.12">耐性</Text>
   <Text key="Text.ElementData.Effect.13">段階</Text>
   <Text key="Text.Flora.Habit.01">落ち種</Text>
@@ -29,8 +27,7 @@
   <Text key="Text.Flora.Describe.03">{0}    {1}
 自生地    {2}
 </Text>
-  <Text key="Text.Flora.Describe.04">適温    {0} ～ {1} ℃
-成熟    {2} 日    収穫  {3} 個
+  <Text key="Text.Flora.Describe.04">成熟    {0} 日    収穫  {1} 個
 </Text>
   <Text key="Text.Flora.Describe.05">{0}
 食べたとき    {1}</Text>
@@ -94,14 +91,14 @@
   <Text key="Relics.Year">{0}年</Text>
   <Text key="Text.Museum.Register.01">{0}   {1}</Text>
   <Text key="Text.Museum.Register.02">{0}年   {1}が竜リザナギアから不老不死の血を授かった。</Text>
-  <Text key="Text.Passives.Text.01">{0}を無効化</Text>
-  <Text key="Text.Passives.Text.02">{0}耐性 +{1}</Text>
-  <Text key="Text.Passives.Text.03">武器・素手の命中時、敵へ</Text>
-  <Text key="Text.Passives.Text.04">武器・素手で負傷時、攻撃者へ</Text>
-  <Text key="Text.Passives.Text.05">敵を倒すと自分へ</Text>
-  <Text key="Text.Passives.Text.06">死亡時、攻撃者へ</Text>
-  <Text key="Text.Passives.Text.07">頭か胴のHPが3割未満で自分へ</Text>
-  <Text key="Text.Passives.Text.08">{0}ターンごとに自分へ</Text>
+  <Text key="Text.Traits.Text.01">{0}を無効化</Text>
+  <Text key="Text.Traits.Text.02">{0}耐性 +{1}</Text>
+  <Text key="Text.Traits.Text.03">武器・素手の命中時、敵へ</Text>
+  <Text key="Text.Traits.Text.04">武器・素手で負傷時、攻撃者へ</Text>
+  <Text key="Text.Traits.Text.05">敵を倒すと自分へ</Text>
+  <Text key="Text.Traits.Text.06">死亡時、攻撃者へ</Text>
+  <Text key="Text.Traits.Text.07">頭か胴のHPが3割未満で自分へ</Text>
+  <Text key="Text.Traits.Text.08">{0}ターンごとに自分へ</Text>
   <Text key="Text.Preferences.Load.01">無効な追加キーがあります。キーコンフィグを確認してください。</Text>
   <Text key="Text.Preferences.Load.02">設定を読めなかったので、初期設定で起動しました。</Text>
   <Text key="Text.SkillDefinitions.Progress.01">最高レベル</Text>
@@ -123,11 +120,11 @@
   <Text key="Text.WonderDefinitions.Text.08">最も傷んだ装備を {0} 修復</Text>
   <Text key="Text.WonderDefinitions.Text.09">付近の遺跡{0}か所を新たに発見</Text>
   <Text key="Text.WonderDefinitions.Text.10">付近の仲間全員の傷を{0}回復</Text>
-  <Text key="Text.WonderDefinitions.Text.11">暑さと寒さの蓄積を {0} 減らす</Text>
+  <Text key="Text.WonderDefinitions.Text.11">濡れを {0} ターン短縮する</Text>
   <Text key="Text.AnatomyRules.Detail.01">頭を壊されるまで不死</Text>
   <Text key="Text.AnatomyRules.Detail.02">失うと即死</Text>
   <Text key="Text.AnatomyRules.Detail.03">視野縮小。全て失うと周囲1マスのみ</Text>
-  <Text key="Text.AnatomyRules.Detail.04">欠損中は全体HPが急減。0で死亡</Text>
+  <Text key="Text.AnatomyRules.Detail.04">欠損中は全体HPが急減</Text>
   <Text key="Text.AnatomyRules.Detail.05">欠損中は中心部のHPが急減</Text>
   <Text key="Text.AnatomyRules.Detail.06">速度低下</Text>
   <Text key="Text.AnatomyRules.Detail.07">速度低下。両方の欠損で危篤</Text>
@@ -155,13 +152,13 @@
   <Text key="Text.Perception.DisplayName.01">何か</Text>
   <Text key="Text.PlantEffects.Amount.01">灯明 {0} ターン</Text>
   <Text key="Text.PlantEffects.Amount.02">守護 {0} ターン</Text>
-  <Text key="Text.PlantEffects.Amount.03">昏睡（全体HPを−{0}以下に）</Text>
+  <Text key="Text.PlantEffects.Amount.03">昏睡</Text>
   <Text key="Text.PlantEffects.Amount.04">{0} {1} ターン</Text>
   <Text key="Text.PlantEffects.Amount.05">眠気 {0} ターン（速度 −20）</Text>
   <Text key="Text.PlantEffects.Amount.06">炎上 {0} ターン</Text>
   <Text key="Text.PlantEffects.Amount.07">爆発 {0}（半径 1 歩）</Text>
   <Text key="Text.PlantEffects.Amount.08">毒 −{0}</Text>
-  <Text key="Text.PlantEffects.Amount.09">激痛 {0} とめまい</Text>
+  <Text key="Text.PlantEffects.Amount.09">痛み +{0}</Text>
   <Text key="Text.PlantEffects.PlantHazard.01">毒 +{0}</Text>
   <Text key="Text.PlantEffects.PlantHazard.02">激痛・めまい {0}</Text>
   <Text key="Text.PlantEffects.PlantHazard.03">麻痺 {0}</Text>
@@ -180,7 +177,7 @@
   <Text key="Text.SimHealth.Statuses.04">沈黙{0}</Text>
   <Text key="Text.SimHealth.Statuses.05">燃焼</Text>
   <Text key="Text.SimHealth.Statuses.06">出血</Text>
-  <Text key="Text.SimHealth.Statuses.07">凍傷</Text>
+  <Text key="Text.SimHealth.Statuses.07">傷跡</Text>
   <Text key="Text.SimHealth.Statuses.08">めまい</Text>
   <Text key="Text.SimHealth.Statuses.09">混乱</Text>
   <Text key="Text.SimHealth.Statuses.10">眠気</Text>
@@ -208,7 +205,7 @@
   <Text key="Text.Stability.Summary.07">最寄りの支え {0}歩{1}
 </Text>
   <Text key="Text.Traps.Type.01">仕掛け矢</Text>
-  <Text key="Text.Traps.Type.02">飛び出す矢。深い切傷で出血。</Text>
+  <Text key="Text.Traps.Type.02">飛び出す矢。刺し傷で出血。</Text>
   <Text key="Text.Traps.Type.03">投石の罠</Text>
   <Text key="Text.Traps.Type.04">飛び石で打撲。もろい装備に損傷。</Text>
   <Text key="Text.Traps.Type.05">腐食薬の罠</Text>
@@ -217,7 +214,7 @@
   <Text key="Text.Traps.Type.08">毒矢で一時的に麻痺。</Text>
   <Text key="Text.Traps.Type.09">火炎の魔法弾</Text>
   <Text key="Text.Traps.Type.10">引火の恐れ。着弾点から黒煙が広がる。</Text>
-  <Text key="Text.Traps.Type.11">氷結の魔法弾</Text>
+  <Text key="Text.Traps.Type.11">冷気の魔法弾</Text>
   <Text key="Text.Traps.Type.12">凍傷・持ち物の水損に注意。</Text>
   <Text key="Text.Traps.Type.13">雷光の魔法弾</Text>
   <Text key="Text.Traps.Type.14">水や導電性の装備を伝う。宝石破損の恐れ。</Text>
@@ -232,12 +229,12 @@
   <Text key="Text.Arcana.AimHint.01">地面を指定。味方も巻き込む。</Text>
   <Text key="Text.Arcana.AimHint.02">地面に設置。踏むと周囲に発動。</Text>
   <Text key="Text.Arcana.AimHint.03">視界内の1点に霧を出す。</Text>
-  <Text key="Text.Arcana.AimHint.04">周囲の敵に作用。</Text>
-  <Text key="Text.Arcana.AimHint.05">自分と周囲の仲間に有効。</Text>
-  <Text key="Text.Arcana.AimHint.06">隣の相手に触れる。</Text>
-  <Text key="Text.Arcana.AimHint.07">自分か隣の仲間に触れる。</Text>
-  <Text key="Text.Arcana.AimHint.08">射線上の最初の相手に命中。</Text>
-  <Text key="Text.Arcana.AimHint.09">壁か射程限界まで生物を貫く。</Text>
+  <Text key="Text.Arcana.AimHint.04">自分のみ。</Text>
+  <Text key="Text.Arcana.AimHint.05">自分のみ。</Text>
+  <Text key="Text.Arcana.AimHint.06">自分か隣の相手。</Text>
+  <Text key="Text.Arcana.AimHint.07">自分か隣の相手。</Text>
+  <Text key="Text.Arcana.AimHint.08">指定した相手のみ。</Text>
+  <Text key="Text.Arcana.AimHint.09">射線上の全員。</Text>
   <Text key="Text.Arcana.AimHint.10">視界内の相手に放つ。</Text>
   <Text key="Text.Arcana.AimHint.11">自分にかける。</Text>
   <Text key="Text.Arcana.Summary.01">失われた工房</Text>
@@ -362,10 +359,10 @@
 妊娠{0}期    出産まで{1}日</Text>
   <Text key="Text.Family.Profile.12">
 速度 {0}    回避 {1}%</Text>
-  <Text key="Text.Hands.Restriction.01">両手武器・弓には両腕と両手が要る。義手か欠損再生を。</Text>
+  <Text key="Text.Hands.Restriction.01">両手で持てない。</Text>
   <Text key="Text.Hands.Restriction.02">右</Text>
   <Text key="Text.Hands.Restriction.03">左</Text>
-  <Text key="Text.Hands.Restriction.04">{0}腕か{1}手がない。義手か欠損再生を。</Text>
+  <Text key="Text.Hands.Restriction.04">{0}手を使えない。</Text>
   <Text key="Text.Hands.Conflict.01">左手を使うなら先に両手武器や弓を外そう。</Text>
   <Text key="Text.Hands.Conflict.02">両手が要る。左手の武器か盾を外す。</Text>
   <Text key="Text.Hands.Conflict.03">盾と武器は同じ手に持てない。</Text>
@@ -413,7 +410,6 @@
   <Text key="Text.Personality.Summary.01">性格    </Text>
   <Text key="Text.Sharing.Status.01">共有</Text>
   <Text key="Text.Sharing.Status.02">非共有</Text>
-  <Text key="Text.SocietyEquipment.DescribeGear.01">  断熱+{0}</Text>
   <Text key="Text.SocietyEquipment.DescribeGear.02">破損・効果なし</Text>
   <Text key="Text.SocietyEquipment.DescribeGear.03">{0}製  {1}  耐久 {2}/100  {3}</Text>
   <Text key="Text.SocietyEquipment.Describe.01">見覚えはあるが、詳しい性能はわからない。</Text>
@@ -435,7 +431,7 @@
   <Text key="Text.SocietyEquipment.Describe.15">何かの突然変異を起こす。</Text>
   <Text key="Text.SocietyEquipment.Describe.16">ただの水。火を消せる。</Text>
   <Text key="Text.SocietyEquipment.Describe.17">有毒な液体。飲むと危険。</Text>
-  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全体HPと全身の傷</Text>
+  <Text key="Text.SocietyEquipment.Describe.18">回復量 {0}　全体HPと一部位の傷</Text>
   <Text key="Text.SocietyEquipment.Describe.19">
 術の強さ {0}</Text>
   <Text key="Text.SocietyEquipment.Describe.20">視界内の最寄りの敵を攻撃。</Text>

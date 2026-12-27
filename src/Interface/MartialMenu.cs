@@ -27,14 +27,14 @@ internal sealed partial class Adventure
             {
                 risk.Direct(victim);
                 if (art.OnHit != "") risk.Element(victim, art.OnHit, art.Strength, art.Id);
-                if (art.Form != ArtForm.Wave && gear is { Kind: Kind.Weapon, CoatHits: > 0 })
+                if (art.Power > 0 && gear is { Kind: Kind.Weapon, CoatHits: > 0 })
                     StrikeCoating(risk, victim, gear);
-                StrikeBursts(risk, victim, gear);
+                if (art.Power > 0) StrikeBursts(risk, victim, gear);
             }
             risk.Resolve(this, Loc.T("ArtsUI.Confirm", art.Name),
                 () => Act(() => MartialArts.Use(g, art, target)), Back);
         }
-        if (art.Form is ArtForm.Sweep or ArtForm.Guard) { Check(null); return; }
+        if (art.Form is ArtForm.Sweep or ArtForm.Guard or ArtForm.Self) { Check(null); return; }
         if (art.Range == 1)
         {
             void Again() => ChooseMartialArt(art, index);

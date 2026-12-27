@@ -1,180 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Stories>
   <Group id="layout" replace="true">
-    <Part id="p001" text="{fact} “{detail}” — {witness}" />
-    <Part id="p002" text="{fact} {detail}" />
-    <Part id="p003" text="{fact} A note in {source} reads, “{detail}”" />
-    <Part id="p004" text="{fact} “{detail}” This account was preserved by {witness}." />
+    <li id="p001">{fact} “{detail}” — {witness}</li>
+    <li id="p002">{fact} {detail}</li>
+    <li id="p003">{fact} A note in {source} reads, “{detail}”</li>
+    <li id="p004">{fact} “{detail}” This account was preserved by {witness}.</li>
   </Group>
   <Group id="witness" replace="true">
-    <Part id="p001" text="a traveling scholar" />
-    <Part id="p002" text="a merchant passing through" />
-    <Part id="p003" text="a local scribe" />
-    <Part id="p004" text="an itinerant healer" />
-    <Part id="p005" text="a pilgrim" />
-    <Part id="p006" text="a young apprentice" />
-    <Part id="p007" text="a shepherd" />
-    <Part id="p008" text="a court historian" />
-    <Part id="p009" text="a mapmaker" />
-    <Part id="p010" text="a storyteller" />
-    <Part id="p011" text="a peddler" />
-    <Part id="p012" text="a woodcarver" />
+    <li id="p001">a traveling scholar</li>
+    <li id="p002">a merchant passing through</li>
+    <li id="p003">a local scribe</li>
+    <li id="p004">an itinerant healer</li>
+    <li id="p005">a pilgrim</li>
+    <li id="p006">a young apprentice</li>
+    <li id="p007">a shepherd</li>
+    <li id="p008">a court historian</li>
+    <li id="p009">a mapmaker</li>
+    <li id="p010">a storyteller</li>
+    <li id="p011">a peddler</li>
+    <li id="p012">a woodcarver</li>
   </Group>
   <Group id="source" replace="true">
-    <Part id="p001" text="a faded ledger" />
-    <Part id="p002" text="a family chronicle" />
-    <Part id="p003" text="the back of a letter" />
-    <Part id="p004" text="a travel diary" />
-    <Part id="p005" text="the margins of a map" />
-    <Part id="p006" text="the archives" />
-    <Part id="p007" text="a yellowed notebook" />
-    <Part id="p008" text="a journal" />
-    <Part id="p009" text="an anonymous account" />
-    <Part id="p010" text="a trader’s memoirs" />
+    <li id="p001">a faded ledger</li>
+    <li id="p002">a family chronicle</li>
+    <li id="p003">the back of a letter</li>
+    <li id="p004">a travel diary</li>
+    <li id="p005">the margins of a map</li>
+    <li id="p006">the archives</li>
+    <li id="p007">a yellowed notebook</li>
+    <li id="p008">a journal</li>
+    <li id="p009">an anonymous account</li>
+    <li id="p010">a trader’s memoirs</li>
   </Group>
   <Group id="event.Capital" replace="true">
-    <Part id="p001" text="The realm of {1} was founded with {0} as its capital." />
+    <li id="p001">The realm of {1} was founded with {0} as its capital.</li>
   </Group>
   <Group id="event.Found" replace="true">
-    <Part id="p001" text="{0} founded {1} and established the realm of {2}." />
+    <li id="p001">{0} founded {1} and established the realm of {2}.</li>
   </Group>
   <Group id="event.Village" replace="true">
-    <Part id="p001" text="Settlers from {0} established {1}." />
+    <li id="p001">Settlers from {0} established {1}.</li>
   </Group>
   <Group id="event.Pact" replace="true">
-    <Part id="p001" text="Fearing famine at the hands of counterfeiters, {0} accepted only {1} in trade." />
+    <li id="p001">Fearing famine at the hands of counterfeiters, {0} accepted only {1} in trade.</li>
   </Group>
   <Group id="event.Abandon" replace="true">
-    <Part id="p001" text="Cut off from provisions from {1}, the garrison abandoned {0}." />
+    <li id="p001">Cut off from provisions from {1}, the garrison abandoned {0}.</li>
   </Group>
   <Group id="event.Fall" replace="true">
-    <Part id="p001" text="Deprived of its last lands, {0} fell." />
+    <li id="p001">Deprived of its last lands, {0} fell.</li>
   </Group>
   <Group id="event.Ruin" replace="true">
-    <Part id="p001" text="{0} was destroyed by {1}." />
+    <li id="p001">{0} was destroyed by {1}.</li>
   </Group>
   <Group id="event.War" replace="true">
-    <Part id="p001" text="The dispute over {0} led to war between {1} and {2}." />
+    <li id="p001">The dispute over {0} led to war between {1} and {2}.</li>
   </Group>
   <Group id="event.Treaty" replace="true">
-    <Part id="p001" text="Victorious {0} took control of {2} from {1} by treaty." />
+    <li id="p001">Victorious {0} took control of {2} from {1} by treaty.</li>
   </Group>
   <Group id="event.Revolt" replace="true">
-    <Part id="p001" text="{1} broke away from {0} to form {2}." />
+    <li id="p001">{1} broke away from {0} to form {2}.</li>
   </Group>
   <Group id="event.Mayor" replace="true">
-    <Part id="p001" text="{0} settled in {1} and became its first mayor." />
+    <li id="p001">{0} settled in {1} and became its first mayor.</li>
   </Group>
   <Group id="event.Refuge" replace="true">
-    <Part id="p001" text="A refuge was set up in {1} for those fleeing {0}." />
+    <li id="p001">A refuge was set up in {1} for those fleeing {0}.</li>
   </Group>
   <Group id="event.Building" replace="true">
-    <Part id="p001" text="{0} — {1}" />
+    <li id="p001">{0} — {1}</li>
   </Group>
   <Group id="event.Dragon" replace="true">
-    <Part id="p001" text="The legend of {0} begins here. {1}" />
+    <li id="p001">The legend of {0} begins here. {1}</li>
   </Group>
   <Group id="event.Memorial" replace="true">
-    <Part id="p001" text="At the memorial of {0} the inscription reads, “{1}”" />
+    <li id="p001">At the memorial of {0} the inscription reads, “{1}”</li>
   </Group>
   <Group id="event.Road" replace="true">
-    <Part id="p001" text="{0} opened to travelers. Milestones marked its {1} steps." />
+    <li id="p001">{0} opened to travelers. Milestones marked its {1} steps.</li>
   </Group>
   <Group id="event.Learn" replace="true">
-    <Part id="p001" text="Artisans of {0} adopted the technique of making “{2}” from {1}." />
+    <li id="p001">Artisans of {0} adopted the technique of making “{2}” from {1}.</li>
   </Group>
   <Group id="event.Discover" replace="true">
-    <Part id="p001" text="In {1}, {0}, artisans developed “{2}”. {3}." />
+    <li id="p001">In {1}, {0}, artisans developed “{2}”. {3}.</li>
   </Group>
   <Group id="event.Recipe" replace="true">
-    <Part id="p001" text="Cooks in {0} devised “{1}”. {2}. Nutrition +{3}%." />
+    <li id="p001">Cooks in {0} devised “{1}”. {2}. Nutrition +{3}%.</li>
   </Group>
   <Group id="event.Improve" replace="true">
-    <Part id="p001" text="Cooks in {0} refined “{1}”. {2}. Nutrition +{3}%." />
+    <li id="p001">Cooks in {0} refined “{1}”. {2}. Nutrition +{3}%.</li>
   </Group>
   <Group id="event.Founder" replace="true">
-    <Part id="p001" text="{1} became the first sovereign of {0}." />
+    <li id="p001">{1} became the first sovereign of {0}.</li>
   </Group>
   <Group id="event.Council" replace="true">
-    <Part id="p001" text="Left without an heir, the council of {0} elected {1} to rule." />
+    <li id="p001">Left without an heir, the council of {0} elected {1} to rule.</li>
   </Group>
   <Group id="event.Crown" replace="true">
-    <Part id="p001" text="{2}, child of {1}, succeeded to the throne of {0}." />
+    <li id="p001">{2}, child of {1}, succeeded to the throne of {0}.</li>
   </Group>
   <Group id="event.Wedding" replace="true">
-    <Part id="p001" text="{1}, ruler of {0}, married {2}." />
+    <li id="p001">{1}, ruler of {0}, married {2}.</li>
   </Group>
   <Group id="event.Loss" replace="true">
-    <Part id="p001" text="With the death of {1}, the throne of {0} was left without an heir." />
+    <li id="p001">With the death of {1}, the throne of {0} was left without an heir.</li>
   </Group>
   <Group id="event.Heir" replace="true">
-    <Part id="p001" text="In {0}, {1} and {2} welcomed an heir, {3}." />
+    <li id="p001">In {0}, {1} and {2} welcomed an heir, {3}.</li>
   </Group>
   <Group id="event.Birth" replace="true">
-    <Part id="p001" text="In {0}, a child named {3} was born to {1} and {2}." />
+    <li id="p001">In {0}, a child named {3} was born to {1} and {2}.</li>
   </Group>
   <Group id="Realm.detail" replace="true">
-    <Part id="p001" text="The first flag still smelled of fresh dye." />
-    <Part id="p002" text="The seal on the charter was still wet." />
+    <li id="p001">The first flag still smelled of fresh dye.</li>
+    <li id="p002">The seal on the charter was still wet.</li>
   </Group>
   <Group id="Village.detail" replace="true">
-    <Part id="p001" text="The first boundary was marked with a piece of twine." />
-    <Part id="p002" text="A shared hearth was the first to be built." />
+    <li id="p001">The first boundary was marked with a piece of twine.</li>
+    <li id="p002">A shared hearth was the first to be built.</li>
   </Group>
   <Group id="Pact.detail" replace="true">
-    <Part id="p001" text="Children learned the new prices by heart." />
-    <Part id="p002" text="A false coin went from hand to hand." />
+    <li id="p001">Children learned the new prices by heart.</li>
+    <li id="p002">A false coin went from hand to hand.</li>
   </Group>
   <Group id="War.detail" replace="true">
-    <Part id="p001" text="Arrows sold for twice their usual price." />
-    <Part id="p002" text="Children imitated the marching troops." />
+    <li id="p001">Arrows sold for twice their usual price.</li>
+    <li id="p002">Children imitated the marching troops.</li>
   </Group>
   <Group id="Ruins.detail" replace="true">
-    <Part id="p001" text="Empty thresholds lay open to the wind." />
-    <Part id="p002" text="Our old street names lived on in a song." />
+    <li id="p001">Empty thresholds lay open to the wind.</li>
+    <li id="p002">Our old street names lived on in a song.</li>
   </Group>
   <Group id="Treaty.detail" replace="true">
-    <Part id="p001" text="The first new maps bore a seam right through the fields." />
-    <Part id="p002" text="Passes changed color overnight." />
+    <li id="p001">The first new maps bore a seam right through the fields.</li>
+    <li id="p002">Passes changed color overnight.</li>
   </Group>
   <Group id="Revolt.detail" replace="true">
-    <Part id="p001" text="Someone covered the old crest with cloth." />
-    <Part id="p002" text="The watch learned a new password." />
+    <li id="p001">Someone covered the old crest with cloth.</li>
+    <li id="p002">The watch learned a new password.</li>
   </Group>
   <Group id="Build.detail" replace="true">
-    <Part id="p001" text="The crew marked the way back with stones." />
-    <Part id="p002" text="Even the hardness of the rock was recorded." />
+    <li id="p001">The crew marked the way back with stones.</li>
+    <li id="p002">Even the hardness of the rock was recorded.</li>
   </Group>
   <Group id="Dragon.detail" replace="true">
-    <Part id="p001" text="The old poem breaks off just before the last line." />
-    <Part id="p002" text="Travelers tied pale blue threads to their coats." />
+    <li id="p001">The old poem breaks off just before the last line.</li>
+    <li id="p002">Travelers tied pale blue threads to their coats.</li>
   </Group>
   <Group id="Road.detail" replace="true">
-    <Part id="p001" text="It took a song to remember the distances." />
-    <Part id="p002" text="The first wheel tracks filled with rain." />
+    <li id="p001">It took a song to remember the distances.</li>
+    <li id="p002">The first wheel tracks filled with rain.</li>
   </Group>
   <Group id="Craft.detail" replace="true">
-    <Part id="p001" text="The apprentice filled a notebook with failed attempts." />
-    <Part id="p002" text="Even the windows were crowded during the demonstration." />
+    <li id="p001">The apprentice filled a notebook with failed attempts.</li>
+    <li id="p002">Even the windows were crowded during the demonstration.</li>
   </Group>
   <Group id="Kitchen.detail" replace="true">
-    <Part id="p001" text="There was a queue just to taste it." />
-    <Part id="p002" text="One copy of the recipe bears a greasy fingerprint." />
+    <li id="p001">There was a queue just to taste it.</li>
+    <li id="p002">One copy of the recipe bears a greasy fingerprint.</li>
   </Group>
   <Group id="Crown.detail" replace="true">
-    <Part id="p001" text="A clerk turned a fresh page." />
-    <Part id="p002" text="They had to join two tables to spread out the genealogies." />
+    <li id="p001">A clerk turned a fresh page.</li>
+    <li id="p002">They had to join two tables to spread out the genealogies.</li>
   </Group>
   <Group id="Wedding.detail" replace="true">
-    <Part id="p001" text="Petals still lined the street the next day." />
-    <Part id="p002" text="Guests took home the little cards bearing their names." />
+    <li id="p001">Petals still lined the street the next day.</li>
+    <li id="p002">Guests took home the little cards bearing their names.</li>
   </Group>
   <Group id="Memory.detail" replace="true">
-    <Part id="p001" text="One chair stood empty." />
-    <Part id="p002" text="The mourners took turns tending the lamps." />
+    <li id="p001">One chair stood empty.</li>
+    <li id="p002">The mourners took turns tending the lamps.</li>
   </Group>
   <Group id="Birth.detail" replace="true">
-    <Part id="p001" text="Everyone spoke more softly at the door." />
-    <Part id="p002" text="Another line went into the family register." />
+    <li id="p001">Everyone spoke more softly at the door.</li>
+    <li id="p002">Another line went into the family register.</li>
   </Group>
 </Stories>

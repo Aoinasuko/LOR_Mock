@@ -32,5 +32,6 @@
   <Text key="Faith.NeedsGift">Make an offering before praying again.</Text>
   <Text key="Faith.Ignored">Your god ignored you.</Text>
   <Text key="Faith.Answer">{0} answered your prayer.</Text>
+  <Text key="Faith.Purified">{0} lifted every curse from your body.</Text>
   <Text key="Faith.Help">[p] Pray once per day. Give an offering before your next prayer. Stand on an altar to offer or convert.</Text>
 </Language>

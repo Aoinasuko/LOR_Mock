@@ -32,7 +32,7 @@ internal static class ExtraEffects
             case Essence.EvasionDance: a.Dodge -= p.Change; break;
             case Essence.FaminePact: Stats.Mutate(a, Stat.筋力, -p.Change); break;
             case Essence.Snare or Essence.BorrowedTime: a.MutationSpeed -= p.Change; break;
-            case Essence.Shiver: a.MinTemp -= p.Change; break;
+            case Essence.Shiver: a.Innate["冷気"] = a.Innate.GetValueOrDefault("冷気") + p.Change; break;
         }
     }
 
@@ -62,8 +62,8 @@ internal static class ExtraEffects
             case Essence.ManaDebt: p.Baseline = a.Mp; break;
             case Essence.Sanctuary: p.Baseline = a.Hunger; break;
             case Essence.Shiver:
-                p.Change = Math.Clamp(a.MaxTemp - a.MinTemp, 0, 15);
-                a.MinTemp += p.Change;
+                p.Change = Math.Clamp(n, 1, 5);
+                a.Innate["冷気"] = a.Innate.GetValueOrDefault("冷気") - p.Change;
                 break;
         }
     }
@@ -254,7 +254,7 @@ internal static class ExtraEffects
                 Society.DropAt(g, a, venom.Create(g));
                 break;
             case Essence.Molt:
-                foreach (var w in a.Wounds.Where(w => w.Permanent)) { w.Name = "脱皮痕"; a.Exposure += 2; }
+                foreach (var w in a.Wounds.Where(w => w.Permanent)) { w.Permanent = false; }
                 break;
             case Essence.Panic:
                 if (a.Confusion <= 0) { Miss(); break; }

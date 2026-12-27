@@ -33,6 +33,24 @@ internal sealed partial class Adventure
         return null;
     }
 
+    Mirage? Illusion(Farming.Stand stand)
+    {
+        if (P.Hallucination <= 0 || g.Plants.Count < 2) return null;
+        int start = (int)(VisionSeed(HashCodeForCell(stand.X, stand.Y)) % g.Plants.Count);
+        var actual = PlantGlyph(g, stand);
+        for (int i = 0; i < g.Plants.Count; i++)
+        {
+            var alternate = g.Plants[(start + i) % g.Plants.Count];
+            if (alternate.Id == stand.Species.Id) continue;
+            var fake = new Farming.Stand(stand.X, stand.Y, alternate, null);
+            var (glyph, tint) = PlantGlyph(g, fake);
+            if (glyph != actual.Glyph) return new(glyph, tint, alternate.Display(P));
+        }
+        return null;
+
+        static int HashCodeForCell(int x, int y) => unchecked(x * 73856093 ^ y * 19349663);
+    }
+
     Mirage? Illusion(Item item)
     {
         if (P.Hallucination <= 0) return null;

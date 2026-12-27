@@ -26,29 +26,32 @@ internal static class ItemNames
                 if (!File.Exists(file)) continue;
                 var root = XmlData.ReadFile(file);
                 if (root.Name != "ItemNames") throw root.Error("ItemNames が必要です。");
-                HashSet<string> seen = [];
-                foreach (var row in root.Elements())
+                root.Only();
+                HashSet<string> seen = [], sections = [];
+                foreach (var section in root.Elements())
                 {
-                    string id = row.Required("id");
-                    if (!seen.Add(id) || row.HasElements) throw row.Error($"語彙 {id} が重複しているか不正です。");
-                    if (row.Name == "Form")
+                    section.Only();
+                    if (section.Name.LocalName is not ("Forms" or "First" or "Second") || !sections.Add(section.Name.LocalName))
+                        throw section.Error("Forms、First、Second は1件ずつ指定してください。");
+                    foreach (var row in section.Elements())
                     {
-                        row.Only("id", "groups", "joins", "pattern");
-                        var pattern = row.Required("pattern");
-                        if (CompositeFormat.Parse(pattern).MinimumArgumentCount != 3 ||
-                            !pattern.Contains("{0}") || !pattern.Contains("{1}") || !pattern.Contains("{2}"))
-                            throw row.Error("pattern には {0}、{1}、{2} を指定してください。");
-                        forms[id] = new(row.Required("groups").Split(' ', StringSplitOptions.RemoveEmptyEntries),
-                            ((string?)row.Attribute("joins") ?? "").Split('|'), pattern);
-                    }
-                    else
-                    {
-                        row.Only("id", "text", "group");
-                        var dict = row.Name.LocalName switch
+                        string id = row.Required("id");
+                        if (row.Name != "li" || !seen.Add(id)) throw row.Error($"語彙 {id} が重複しているか不正です。");
+                        if (section.Name == "Forms")
                         {
-                            "First" => first, "Second" => second, _ => throw row.Error("Form、First、Second を使ってください。")
-                        };
-                        dict[id] = new(row.Required("text"), (string?)row.Attribute("group") ??
+                            row.Only("id", "pattern");
+                            if (row.Element("Groups") is not { } groups || row.Element("Joins") is not { } joins ||
+                                row.Elements().Count() != 2)
+                                throw row.Error("Groups と Joins が1つずつ必要です。");
+                            var pattern = row.Required("pattern");
+                            if (CompositeFormat.Parse(pattern).MinimumArgumentCount != 3 ||
+                                !pattern.Contains("{0}") || !pattern.Contains("{1}") || !pattern.Contains("{2}"))
+                                throw row.Error("pattern には {0}、{1}、{2} を指定してください。");
+                            forms[id] = new(LanguageList.Values(groups), LanguageList.Values(joins, connectors: true), pattern);
+                            continue;
+                        }
+                        var dict = section.Name == "First" ? first : second;
+                        dict[id] = new(LanguageList.Text(row, false, "id", "group"), (string?)row.Attribute("group") ??
                             dict.GetValueOrDefault(id)?.Group ?? throw row.Error("語の group が必要です。"));
                     }
                 }

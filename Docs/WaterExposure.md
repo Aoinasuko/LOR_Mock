@@ -24,17 +24,17 @@
 ![灯油を塗った旅鞄の基本情報](Images/Oiled.png)
 
 - 灯油瓶は1回に1本使う。鞄や箱、武器、防具に塗れる。品の基本情報に「それは油が塗られている」と出れば有効。
-- 油は水濡れと[氷結](Elements.md)による品の損傷を防ぐ。防いだときに **5%** の確率で剥がれる。鞄なら中身の数にかかわらず1回の判定。剥がれたときも、その一撃まで守られる。
+- 油は水濡れと[冷気](Elements.md)による品の損傷を防ぐ。防いだときに **5%** の確率で剥がれる。鞄なら中身の数にかかわらず1回の判定。剥がれたときも、その一撃まで守られる。
 - 耐水の品や油を塗った品には重ね塗りできない。もともと耐水の鞄は何度濡れても中身を守る。油も耐水鞄も[溶岩の熱](Lava.md)は防げない。
-- 冷気による水損が発動すると、濡れた武具は基本5の耐久を失う。氷結耐性や魔法耐性で軽減できる。水に弱い本・巻物・薬のうち変質するのは1点で、毒氷の槍なら薬は毒液になる。油を塗っても身に受ける冷傷や凍傷は防げない。
+- 冷気による水損が発動すると、濡れた武具は基本5の耐久を失う。冷気耐性や魔法耐性で軽減できる。水に弱い本・巻物・薬のうち変質するのは1点で、毒氷の槍なら薬は毒液になる。油を塗っても身に受ける冷傷や凍傷は防げない。
 
 ## XML と処理
 
 | 定義 | 指定する属性 | 適用先 |
 |---|---|---|
-| [Materials.xml](../XML/Materials.xml) | `waterWeak="true"` | この材質の本・巻物・薬は水損で変質する |
-| [Items.xml](../XML/Items.xml) | `waterproof="true"` | `Container` は中身を守る。`Book`、`Scroll`、`Potion` はその品を守る |
-| [Weapons.xml](../XML/Weapons.xml)・[Armor.xml](../XML/Armor.xml) | `waterproof="true"` | その武器・防具は水濡れで消耗しない |
-| [Elements.xml](../XML/Elements.xml) | `Soak`、`Taint` | 冷気による水損・毒液化の発生率を攻撃ごとに指定する |
+| [MaterialDef/Materials.xml](../XML/MaterialDef/Materials.xml) | `<WaterWeak>true</WaterWeak>` | この材質の本・巻物・薬は水損で変質する |
+| [ContainerDef](../XML/ContainerDef/Containers.xml)・[ItemDef](../XML/ItemDef/Items.xml) | `<Waterproof>true</Waterproof>` | `ContainerDef` は中身を守る。`Book`、`Scroll`、`Potion` はその品を守る |
+| [WeaponDef/Weapons.xml](../XML/WeaponDef/Weapons.xml)・[ArmorDef/Armor.xml](../XML/ArmorDef/Armor.xml) | `<Waterproof>true</Waterproof>` | その武器・防具は水濡れで消耗しない |
+| [ElementAttackDef](../XML/ElementAttackDef/Elements.xml) | `Soak`、`Taint` | 冷気による水損・毒液化の発生率を攻撃ごとに指定する |
 
 [水濡れの処理](../src/Simulation/WaterExposure.cs)は生物の入水状態を `Actor.Immersed` に、[油の保護](../src/Content/Items/ItemGuard.cs)は品ごとの状態を `Item.Oiled` に記録する。白紙化した本と巻物はそれぞれ `blankBook` と `blankScroll` を使う。

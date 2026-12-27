@@ -50,7 +50,7 @@ internal sealed partial class Adventure
 
     static string ItemAttribute(Stat stat) => stat == Stat.知力 ? Loc.T("ItemPage.Intellect") : Stats.Label(stat);
 
-    static string ResistanceLabel(string element) => Loc.T("ItemPage.Resistance", element == "氷結" ?
+    static string ResistanceLabel(string element) => Loc.T("ItemPage.Resistance", element == "冷気" ?
         Loc.T("ItemPage.Cold") : Loc.Xml("Elements", element, "name", element));
 
     static IEnumerable<string> ResistanceLines(Item item, bool whole)

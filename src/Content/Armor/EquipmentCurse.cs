@@ -7,6 +7,8 @@ public partial class Item
     // A binding belongs to this particular item, even after a forced drop.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool Cursed;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int CursePower;
 }
 
 public static class EquipmentCurse
@@ -25,6 +27,7 @@ public static class EquipmentCurse
             g.Log(victim == g.Player ? Loc.T("GearCurse.Applied", item.Label) :
                 Loc.T("GearCurse.OtherApplied", victim.DisplayName(g)), LogTone.Danger);
         item.Cursed = true;
+        item.CursePower = 1;
         return true;
     }
 
@@ -35,6 +38,7 @@ public static class EquipmentCurse
         {
             if (!item.Cursed) return;
             item.Cursed = false;
+            item.CursePower = 0;
             changed = true;
         }
         foreach (var item in Gear.Equipped(victim)) Lift(item);

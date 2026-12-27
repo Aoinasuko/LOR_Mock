@@ -1,6 +1,6 @@
 # 街や村の機能家具
 
-普通の街・村でも、[スペクウィング](TreeCity.md)で使われる15種類の家具を利用できる。足元か隣で **b** を押し、方角と家具を選ぶ。足元は **5** または **.** 。使い方と材料は[家具の一覧](TreeFurniture.md)を参照。
+普通の街・村でも、[スペクウィング](TreeCity.md)で使われる14種類の家具を利用できる。足元か隣で **b** を押し、方角と家具を選ぶ。足元は **5** または **.** 。使い方と材料は[家具の一覧](TreeFurniture.md)を参照。
 
 ## 戦士ギルドで稽古する
 
@@ -18,10 +18,10 @@
 | 魔術師ギルドのある集落 | 星見の筒。魔法店、役場の順に設置場所を探す |
 | 民家 | 暖炉か焼き台。30%で吊り鉢も置く |
 | 宿 | 吊り寝台。75%で腰掛けも置く |
-| 酒場 | 醸造樽、勘定台。65%で熟成棚、75%で腰掛けも置く |
-| 雑貨店 | 勘定台。65%で熟成棚も置く |
-| 鍛冶屋 | 炭焼き窯、勘定台 |
-| 魔法店 | 蛍灯、勘定台 |
+| 酒場 | 醸造樽。65%で熟成棚、75%で腰掛けも置く |
+| 雑貨店 | 65%で熟成棚を置く |
+| 鍛冶屋 | 炭焼き窯 |
+| 魔法店 | 蛍灯 |
 | 衛兵宿舎 | 糧食機 |
 | 役場 | 蛍灯 |
 | 寺院・教会 | 風鈴か吊り鉢 |
@@ -31,15 +31,46 @@
 
 ## 配置を変更する
 
-[TownFurniture.xml](../XML/TownFurniture.xml) の `Place` を上から順に処理する。住民の持ち場、商品棚、作業台、既存の家具、出入口の周囲などを避け、集落ごとに位置を決める。プレイヤーが新しく作る集落も対象。[固定図面](FixBuild.md)を使う都市は図面の配置に従う。
+[FurniturePlacementDef](../XML/FurniturePlacementDef/TownFurniture.xml) を上から順に処理する。住民の持ち場、商品棚、作業台、既存の家具、出入口の周囲などを避け、集落ごとに位置を決める。プレイヤーが新しく作る集落も対象。[固定図面](FixBuild.md)を使う都市は図面の配置に従う。
 
 ```xml
-<Place id="training" service="Training" rooms="Barracks Hall None" items="crownDummy" />
-<Place id="kitchen" rooms="Home" items="crownHearth crownGrill" />
-<Place id="garden" rooms="Home" items="crownHerb" chance="30" />
+<Defs>
+  <FurniturePlacementDef>
+    <ID>training</ID>
+    <Service>Training</Service>
+    <Rooms>
+      <li>Barracks</li>
+      <li>Hall</li>
+      <li>None</li>
+    </Rooms>
+    <Items>
+      <li>crownDummy</li>
+    </Items>
+  </FurniturePlacementDef>
+  <FurniturePlacementDef>
+    <ID>kitchen</ID>
+    <Rooms>
+      <li>Home</li>
+    </Rooms>
+    <Items>
+      <li>crownHearth</li>
+      <li>crownGrill</li>
+    </Items>
+  </FurniturePlacementDef>
+  <FurniturePlacementDef>
+    <ID>garden</ID>
+    <Rooms>
+      <li>Home</li>
+    </Rooms>
+    <Items>
+      <li>crownHerb</li>
+    </Items>
+    <Chance>30</Chance>
+  </FurniturePlacementDef>
+</Defs>
 ```
 
-- `id` は設定ごとに一意にする。`items` に [Items.xml](../XML/Items.xml) の機能家具のIDを空白区切りで書く。候補のうち1点を選ぶ。
-- `rooms` は対象の施設名。通常は該当する部屋ごとに配置する。`None` は広場。
-- `service` を指定すると、該当サービスの支部がある集落でだけ配置する。`rooms` の先頭から調べ、最初に置けた1点で終わる。
-- `chance` は空きのある部屋ごとの抽選率。0～100で指定し、省略時は100。
+- `ID` は設定ごとに一意にする。`Items` に [ToolDef](../XML/ToolDef/Tools.xml) の機能家具のIDを `li` ごとに1つ書く。候補のうち1点を選ぶ。
+- `Rooms` は対象の施設IDを `li` ごとに指定する。通常は該当する部屋ごとに配置する。`None` は広場。
+- `Service` を指定すると、該当サービスの支部がある集落でだけ配置する。`Rooms` の先頭から調べ、最初に置けた1点で終わる。
+- `Chance` は空きのある部屋ごとの抽選率。0～100で指定し、省略時は100。

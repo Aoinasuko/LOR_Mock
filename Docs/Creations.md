@@ -34,10 +34,20 @@
 
 ## MOD で形を追加する
 
-[Furniture.xml](../XML/Furniture.xml) の `Furniture` に `Design` を追加する。通常の工法を示す `Plan` と共通の範囲で、重複しない `id` を付ける。
+[FurnitureDesignDef](../XML/FurnitureDesignDef/Furniture.xml) に創作家具の例がある。MOD で追加する場合は `XML/FurnitureDesignDef/Moon.xml` に次のように書く。通常の工法を示す [BuildingPlanDef](../XML/BuildingPlanDef/Furniture.xml) とも重複しない `ID` を付ける。
 
 ```xml
-<Design id="moonGlass" name="月硝子の灯" kind="Ornament" glyph="*" color="7DD9FA" light="3" />
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FurnitureDesignDef>
+    <ID>moonGlass</ID>
+    <Label>月硝子の灯</Label>
+    <Kind>Ornament</Kind>
+    <Glyph>*</Glyph>
+    <Color>7DD9FA</Color>
+    <Light>3</Light>
+  </FurnitureDesignDef>
+</Defs>
 ```
 
-`kind` は `Ornament`（装飾）、`Bed`（寝具）、`Rack`（防具立て）から選ぶ。`glyph` は半角英数字か記号 1 文字、`color` は RGB 6 桁。`light` は 0～24 で、省略時は 0。`class` に `Furniture_Behavior` の派生クラスを指定すると、建築・通過・撤去時の処理を追加できる。英語名は翻訳用の `Furniture.xml` に同じ ID で指定する。
+`Kind` は `Ornament`（装飾）、`Bed`（寝具）、`Rack`（防具立て）から選ぶ。`Glyph` は半角英数字か記号 1 文字、`Color` は RGB 6 桁。`Light` は 0～24 で、省略時は 0。`Class` に `Furniture_Behavior` の派生クラスを指定すると、建築・通過・撤去時の処理を追加できる。英語名は [FurnitureDesignDef.xml](../XML/Language/English/XML/FurnitureDesignDef.xml) の `Def` に同じIDで指定する。

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="ArcPage.Shape.視線">視線型</Text>
+  <Text key="Aim.Gaze">目が合った相手のみ。</Text>
+  <Text key="Aim.NoEyes">目が合わない。</Text>
+  <Text key="Fire.Ground">燃えた地面</Text>
+  <Text key="Fire.Plant">燃えた植物</Text>
+  <Text key="Fire.Pillar">火柱</Text>
+</Language>

@@ -6,7 +6,7 @@
 
 ## 101種類の内訳
 
-[UniqueTools.xml](../XML/UniqueTools.xml) に道具の種類ごとに名前、ベースアイテムの ID と能力の参照先を記載する。世界ごとに同じ種類は1点まで。名称にはその世界で生まれた銘も付く。
+[UniqueToolDef](../XML/UniqueToolDef/UniqueTools.xml) に道具の種類ごとに名前、ベースアイテムの ID と能力の参照先を記載する。世界ごとに同じ種類は1点まで。名称にはその世界で生まれた銘も付く。
 
 | 対象 | 種類 | 能力 |
 | --- | ---: | --- |
@@ -30,10 +30,10 @@
 | 道具 | ID | 働き | 間隔 |
 | --- | --- | --- | ---: |
 | 錬金術の壺 | `goldUrn` | 鑑定済みの品を選んで金貨に換える | なし |
-| 消えない松明 | `sunTorch` | 燃料なしで半径12マスを照らす。防寒 +5 | なし |
+| 消えない松明 | `sunTorch` | 燃料なしで半径12マスを照らす | なし |
 | 消えないランタン | `moonLantern` | 燃料なしで半径16マスを照らす | なし |
 | 無尽の魔法杖 | `infiniteWand` | 誕生時に決まる古代の術を何度でも放てる | なし |
-| 不死鳥の羽根 | `phoenixFeather` | 欠損した部位を1か所再生する | 720 |
+| 不死鳥の羽根 | `phoenixFeather` | 失った部位をすべて再生する | 720 |
 | 水晶の義眼 | `glassEye` | 赤外線で透明な生物を見破る | 40 |
 | 風の笛 | `windFlute` | 一時的に行動速度を上げる | 48 |
 | 王の角笛 | `oakHorn` | 近くの仲間を隣に呼び寄せる | 36 |
@@ -57,7 +57,7 @@
 | 記憶の羽根ペン | `inkQuill` | 所持品を1点鑑定する | 72 |
 | 狼の仮面 | `wolfMask` | 思念を読んで透明な生物を見破る | 48 |
 | 魔力の蓄電器 | `arcBattery` | 手持ちの杖に魔力を補充する | 96 |
-| 炉心石 | `hearthStone` | 寒さや暑さの影響を軽くする | 36 |
+| 炉心石 | `hearthStone` | 濡れを和らげる | 36 |
 | 命の風鈴 | `lifeChime` | 近くの仲間の傷を癒す | 84 |
 
 ### 錬金術の壺
@@ -68,24 +68,21 @@
 
 ### 灯りと魔法杖
 
-松明とランタンは「灯す」「消す」で状態を切り替える。点灯中でも鞄に入れたり床に置いたりすると、手荷物に戻すまで光と防寒効果を失う。同時に使うと明るい方が優先される。
+松明とランタンは「灯す」「消す」で状態を切り替える。点灯中でも鞄に入れたり床に置いたりすると、手荷物に戻すまで光を失う。同時に使うと明るい方が優先される。
 
 [無尽の魔法杖](Wands.md)は誕生時に杖の軸、触媒、光線か魔法弾か、主効果と追加効果、威力、射程が決まる。使うたびに抽選し直すことはない。通常の杖と同じように照準を合わせて発射できる。MPも残り回数も消費しない。
 
 ## XMLで変更する
 
-```xml
-<Tool id="phoenixFeather" name="不死鳥の羽根" base="greatFeather"
-      source="Regrow" ancientOnly="true" power="1" interval="720" />
-```
+[UniqueToolDef](../XML/UniqueToolDef/UniqueTools.xml) の `phoenixFeather` が不死鳥の羽根。原型は [大羽根](../XML/ToolDef/Tools.xml) の `greatFeather`、効能は `RestoreParts`。`Power` は 1、`Interval` は 720 で、`AncientOnly` が有効。
 
-- `base` は [Items.xml](../XML/Items.xml) の ID。今回新設した原型は、古代限定品用が27点、日用品が20点。松明、魔法杖、ランタンは通常品と原型を共有する。
-- 通常の道具には出自別の専用文を設定できる。`ancientOrigin` は古代、`siteOrigin` は建設時、容器の `fallOrigin` は国の滅亡時の来歴になる。すべてに `{name}` が使える。建設時には `{nation}` と `{ruler}`、滅亡時には `{nation}` と `{town}` も使える。時留めの氷櫃が3種類の作例。
-- 通常の71種類のうち、`source="ColdStorage"` は `preserve="true"` の容器を指定する。食料を軽くし、`power` で豊穣の祝福の強さを決める。
-- 残る70種類の `source` には [Wonders.xml](../XML/Wonders.xml) が組み立てる能力IDを空白区切りで指定する。同じ種類の候補から1つを選ぶ。古代から伝わる品と後世の品の双方に使える。元の392通りの組み合わせは全て有効。[HistoryEvents.xml](../XML/HistoryEvents.xml) の `wonder` は道具IDか、個別の能力IDを指定できる。
-- `ancientOnly="true"` の場合、`source` は [共通効能](SharedEffects.md) の ID、または専用動作 `Transmute`、`Prospect`、`Storm`、`EternalTorch`、`EternalLantern`、`InfiniteWand`。共通効能は本人に作用し、`power` が強度、`interval` が再使用間隔。錬金術の壺の `power` は換金率、鉱脈の振り子は探索半径。
-- 道具を引く確率は [AncientWonders.xml](../XML/AncientWonders.xml) の `chance`、その中で古代限定を選ぶ確率は [UniqueTools.xml](../XML/UniqueTools.xml) の `ancientChance`。後者を0にすると古代限定の確定枠もなくなる。前者を0にすると全て武具になる。
-- [AncientToolOrigins.xml](../XML/AncientToolOrigins.xml) で `tool` に古代限定の道具IDを指定し、`origin` に専用の来歴を記述する。標準では各10話、計300話。新しい古代限定品には最低1話を用意する。
-- 古代の道具には [ToolOrigins.xml](../XML/ToolOrigins.xml) の汎用100話も使える。標準では20%で汎用、残りは専用の話を選ぶ。通常4系列が古代に生まれた場合は、専用の話として従来の各25話を使う。いずれも `{name}` にはランダムな人物名が入る。
+- `Base` はベースアイテムの ID。今回新設した原型は、古代限定品用が27点、日用品が20点。松明、魔法杖、ランタンは通常品と原型を共有する。
+- 通常の道具には出自別の専用文を設定できる。`AncientOrigin` は古代、`SiteOrigin` は建設時、容器の `FallOrigin` は国の滅亡時の来歴になる。すべてに `{name}` が使える。建設時には `{nation}` と `{ruler}`、滅亡時には `{nation}` と `{town}` も使える。時留めの氷櫃が3種類の作例。
+- 通常の71種類のうち、`<Source><li>ColdStorage</li></Source>` は `<Preserve>true</Preserve>` の容器を指定する。食料を軽くし、`Power` で豊穣の祝福の強さを決める。
+- 残る70種類の `Source` には [WonderDef](../XML/WonderDef/Wonders.xml) のIDと組み合わせを指定する。例は `<li><WonderID>Flask</WonderID><Boon>Heal</Boon><ElementID>fire</ElementID></li>`。同じ種類の候補から1つを選ぶ。古代から伝わる品と後世の品の双方に使える。元の392通りの組み合わせは全て有効。[HistoryEvents.xml](../XML/HistoryEventDef/HistoryEvents.xml) の `Wonder` は道具IDか、個別の能力IDを指定できる。
+- `<AncientOnly>true</AncientOnly>` の場合、`Source/li` は [共通効能](SharedEffects.md) の ID、または専用動作 `Transmute`、`Prospect`、`Storm`、`EternalTorch`、`EternalLantern`、`InfiniteWand`。共通効能は本人に作用し、`Power` が強度、`Interval` が再使用間隔。錬金術の壺の `Power` は換金率、鉱脈の振り子は探索半径。
+- [RelicRuleDef](../XML/RelicRuleDef/Relics.xml) の `AncientWonderChance` は道具を引く確率、`AncientExclusiveChance` はその中で古代限定を選ぶ確率。後者を0にすると古代限定の確定枠もなくなる。前者を0にすると全て武具になる。
+- [AncientToolOrigins.xml](../XML/RelicOriginDef/AncientToolOrigins.xml) で `Tool` に古代限定の道具IDを指定し、`Origin` に専用の来歴を記述する。標準では各10話、計300話。新しい古代限定品には最低1話を用意する。
+- 古代の道具には [ToolOrigins.xml](../XML/RelicOriginDef/ToolOrigins.xml) の汎用100話も使える。標準では20%で汎用、残りは専用の話を選ぶ。通常4系列が古代に生まれた場合は、専用の話として従来の各25話を使う。いずれも `{name}` にはランダムな人物名が入る。
 
 [定義の読込](../src/Content/Wonders/UniqueTools.cs) ／ [古代の抽選](../src/Content/Relics/AncientRelics.cs) ／ [専用動作](../src/Content/Wonders/ArtifactPowers.cs) ／ [灯りと杖](../src/Content/Wonders/EternalTools.cs)

@@ -6,10 +6,10 @@ public static partial class Society
     static string[] NamesEnd => Vocabulary.Get("SocietyTown.NamesEnd");
     static string[] ClanEnd => Vocabulary.Get("SocietyTown.ClanEnd");
     static string[] Skin => Vocabulary.Get("SocietyTown.Skin");
-    static string[] Traits => Vocabulary.Get("SocietyTown.Traits");
+    static string[] AppearanceDetails => Vocabulary.Get("SocietyTown.Traits");
     static string[] Bio => Vocabulary.Get("SocietyTown.Bio");
     internal static string AppearanceOf(Func<string[], string> pick) =>
-        Loc.T("Gen.Person", pick(Pigments), pick(Skin), pick(Pigments), pick(Traits));
+        Loc.T("Gen.Person", pick(Pigments), pick(Skin), pick(Pigments), pick(AppearanceDetails));
 
     static readonly string[] PrimitiveStories =
     [
@@ -34,10 +34,10 @@ public static partial class Society
             do name = $"{GivenName(g)}・{g.Pick(NamesStart)}{g.Pick(ClanEnd)}";
             while (g.Actors.Any(a => a.Name == name));
         }
-        var roll = g.Pick(CreatureDefinitions.Residents);
+        var job = CreatureDefinitions.Jobs[role];
+        var roll = g.Pick(job.Candidates);
         var race = profile?.Species ?? species ??
             (s.TreeCity && role is Role.Recruit or Role.Merchant ? roll.Type : ResidentType(s, roll));
-        var job = CreatureDefinitions.Jobs[role];
         var a = new Actor
         {
             Id = g.Id(),
@@ -59,7 +59,7 @@ public static partial class Society
             Knowledge = g.Roll(100) switch { < 3 => 3, < 25 => 2, _ => 1 }
         };
         race.Apply(a);
-        if (profile == null) Passives.Roll(g, a);
+        if (profile == null) Traits.Roll(g, a);
         Speeds.Assign(g, a);
         Family.Person(g, a);
         profile?.Apply(a);
@@ -77,7 +77,7 @@ public static partial class Society
     static readonly (string Base, string Material)[] HuntingWeapons =
         [("axe", "flint"), ("axe", "basalt"), ("spear", "oak"), ("spear", "flint"), ("dagger", "obsidian")];
     static readonly (string Base, string Material)[] HuntingArmor =
-        [("clothes", "deerhide"), ("tunic", "boarhide"), ("coat", "wolfPelt"), ("coat", "bearPelt"), ("cuirass", "oak")];
+        [("clothes", "leather"), ("tunic", "leather"), ("coat", "leather"), ("cuirass", "oak")];
 
     internal static Item? HuntingGear(Game g, Site village, Actor owner, Kind kind, Rarity rarity)
     {
@@ -102,10 +102,13 @@ public static partial class Society
     internal static void Restock(Game g, Actor a)
     {
         List<Item> stock = a.Bag;
-        switch (a.Facility)
+        // Initial goods come from this world's catalog. Respect the XML order so
+        // a custom stall only produces the types it actually offers.
+        foreach (var (product, quantity) in ShopProfiles.For(g, a).Products)
+        switch (product)
         {
-            case Facility.Smith:
-                for (int tier = 0; tier <= 3; tier++)
+            case ShopProduct.Equipment:
+                for (int tier = 0; tier < quantity; tier++)
                 {
                     stock.Add(Copy(g, Kind.Weapon, tier, basic: true));
                     stock.Add(Copy(g, Kind.Armor, tier, basic: true));
@@ -120,29 +123,31 @@ public static partial class Society
                     stock.Add(item);
                 }
                 break;
-            case Facility.Magic:
+            case ShopProduct.SpellCatalog:
                 foreach (string spell in ItemDefinitions.Spells)
                 {
                     if (FixedFormulas.Stock(spell, Kind.Book)) stock.Add(Copy(g, Kind.Book, effect: spell));
                     if (FixedFormulas.Stock(spell, Kind.Scroll) && Discipline.CanInscribe(g, spell, Kind.Scroll)) stock.Add(Copy(g, Kind.Scroll, g.Roll(1, 4), effect: spell));
                 }
                 stock.Add(Copy(g, Kind.Book, g.Roll(2, 4)));
-                stock.Add(Copy(g, Kind.Potion, effect: "魔力"));
-                stock.Add(Copy(g, Kind.Potion, effect: "変異"));
                 break;
-            case Facility.Market:
+            case ShopProduct.MagicPotion: stock.Add(Copy(g, Kind.Potion, effect: "魔力")); break;
+            case ShopProduct.MutationPotion: stock.Add(Copy(g, Kind.Potion, effect: "変異")); break;
+            case ShopProduct.Healing: stock.Add(Copy(g, Kind.Potion, effect: "治癒")); break;
+            case ShopProduct.Antidote: stock.Add(Copy(g, Kind.Potion, effect: "解毒")); break;
+            case ShopProduct.RandomPotion: stock.Add(Copy(g, Kind.Potion, g.Roll(1, 4))); break;
+            case ShopProduct.Tributes:
                 stock.AddRange(ItemDefinitions.Tributes.Select(t => ItemDefinitions.Supply(g, t.Id)));
-                stock.Add(Copy(g, Kind.Potion, effect: "治癒"));
-                stock.Add(Copy(g, Kind.Potion, effect: "解毒"));
-                stock.AddRange([ItemDefinitions.Supply(g, "torch"), ItemDefinitions.Supply(g, "torch")]);
+                break;
+            case ShopProduct.Torch:
+                for (int i = 0; i < quantity; i++) stock.Add(ItemDefinitions.Supply(g, "torch"));
+                break;
+            case ShopProduct.Containers:
                 foreach (var container in ItemDefinitions.All.Values.Where(t => t.Kind == Kind.Container))
                     stock.Add(ItemDefinitions.Supply(g, container.Id));
-                foreach (var food in ItemDefinitions.Foods) stock.Add(ItemDefinitions.Supply(g, food.Id));
                 break;
-            default: // Tavern
+            case ShopProduct.Foods:
                 foreach (var food in ItemDefinitions.Foods) stock.Add(ItemDefinitions.Supply(g, food.Id));
-                stock.Add(Copy(g, Kind.Potion, effect: "治癒"));
-                stock.Add(Copy(g, Kind.Potion, g.Roll(1, 4)));
                 break;
         }
     }
@@ -222,10 +227,12 @@ public static partial class Society
     }
 
     internal static bool Fail(Game g, string text) { g.Log(text); return false; }
-    static bool CanSpeak(Game g, Actor npc, bool acrossCounter = false) =>
-        (!g.Player.Unconscious && npc.Alive && !npc.Hostile && !Justice.Refuses(g, npc) &&
-            npc.Sleep <= 0 && !npc.Unconscious && (acrossCounter || npc.Distance(g.Player) <= 1))
-        || Fail(g, Loc.T("Log.SocietyTown.CanSpeak.01"));
+    static bool WithinSpeakingRange(Game g, Actor npc) =>
+        !g.Player.Unconscious && npc.Alive && !npc.Hostile && npc.Sleep <= 0 &&
+        !npc.Unconscious && npc.Distance(g.Player) <= 1;
+
+    static bool CanSpeak(Game g, Actor npc) =>
+        WithinSpeakingRange(g, npc) && !Justice.Refuses(g, npc) || Fail(g, Loc.T("Log.SocietyTown.CanSpeak.01"));
 
     internal static bool Join(Game g, Actor a)
     {

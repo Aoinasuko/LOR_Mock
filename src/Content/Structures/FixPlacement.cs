@@ -31,7 +31,7 @@ internal sealed partial class FixBuild
             if (Workshop.Benches.Values.FirstOrDefault(b => b.BaseId == f.Item) is { } bench)
                 Workstations.Install(g, bench.Create(g), sx + f.X, sy + f.Y, f.Z, 0, site.Id);
             else if (!TreeFurniture.Place(g, site, f.X, f.Y, f.Z, f.Item))
-                throw new InvalidDataException($"FixBuild.xml「{Id}」の家具 {f.Item} を ({f.X},{f.Y},{f.Z}) に配置できません。");
+                throw new InvalidDataException($"FixBuildDef「{Id}」の家具 {f.Item} を ({f.X},{f.Y},{f.Z}) に配置できません。");
         }
     }
 

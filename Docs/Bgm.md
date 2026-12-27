@@ -23,7 +23,8 @@
 LegendsOfResanagia.exe
 credits.txt
 CoreData/
-  XML/Bgm.xml
+  XML/PlaylistDef/Bgm.xml
+  XML/AudioRuleDef/Bgm.xml
   Language/
   Sound/Bach/85.mid
 Mods/
@@ -32,46 +33,90 @@ Mods/
 
 [Mutopia Project](https://www.mutopiaproject.org/collections.html) が Public Domain と表示するバッハの MIDI を 37 曲収録。底本は [Bach-Gesellschaft Ausgabe](https://imslp.org/wiki/Bach-Gesellschaft_Ausgabe_(Bach,_Johann_Sebastian)) の第 III 巻、第 XIII 巻第 2 部、第 XIV 巻。曲名、BWV 番号、担当者と各曲の参照先は [credits.txt](../credits.txt) に記載した。[配布元の利用条件](https://www.mutopiaproject.org/legal.html#publicdomain)
 
-開発時はリポジトリ直下で `./Tools/Get-Soundtrack.ps1` を実行すると、配布に使ったファイルを `Ref/Sound/Bach` に取得する。ファイルのハッシュを照合し、一致しない既存ファイルは上書きしない。外部素材を置く `Ref` は Git 管理外。ビルド時に [XML/Bgm.xml](../XML/Bgm.xml) と音源をそれぞれ `CoreData/XML` と `CoreData/Sound` にコピーする。配布版では取得作業もネット接続も不要。
+開発時はリポジトリ直下で `./Tools/Get-Soundtrack.ps1` を実行すると、配布に使ったファイルを `Ref/Sound/Bach` に取得する。ファイルのハッシュを照合し、一致しない既存ファイルは上書きしない。外部素材を置く `Ref` は Git 管理外。ビルド時に [選曲条件](../XML/PlaylistDef/Bgm.xml)・[共通設定](../XML/AudioRuleDef/Bgm.xml) と音源をそれぞれ `CoreData/XML` と `CoreData/Sound` にコピーする。配布版では取得作業もネット接続も不要。
 
 ## XML で曲を追加する
 
 例として `Mods/Wayfarer/Mod.xml` に `<Mod id="Wayfarer" name="旅の音楽" version="1"/>` と書く。自分で用意した曲を `Mods/Wayfarer/Sound/dawn.mid` と `Mods/Wayfarer/Sound/caves/deep.mid` に置く。[MOD の導入と切り替え](Modding.md)も参照。
 
-`Mods/Wayfarer/XML/Bgm.xml` を次のようにすると、朝の曲が 1 曲増え、地下 2 階以深では時間帯の曲より洞窟の曲を優先する。
+朝の曲を 1 曲増やすには `Mods/Wayfarer/XML/Patches/Dawn.xml` で既存の `Morning` に曲を追加する。
 
 ```xml
-<Bgm>
-  <Playlist id="Morning" op="merge">
-    <Track id="Wayfarer.Dawn" file="dawn.mid"/>
-  </Playlist>
-  <Playlist id="Wayfarer.Cave" scenes="World" maxZ="-2" priority="30">
-    <Track id="Wayfarer.Deep" file="caves/deep.mid"/>
-  </Playlist>
-</Bgm>
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>PlaylistDef</Type>
+    <ID>Morning</ID>
+    <Append>
+      <Tracks>
+        <li>
+          <ID>Wayfarer.Dawn</ID>
+          <File>dawn.mid</File>
+        </li>
+      </Tracks>
+    </Append>
+  </DefPatch>
+</DefPatches>
 ```
 
-- `file` はその属性を定義した MOD 自身の `Sound` からの相対パス。絶対パスや `..` は使用不可。既存のリストに曲を追加しても元の曲の検索先は変わらない。
-- `Playlist` の `id` は全体で、`Track` の `id` はリスト内で一意にする。既存のリストや曲を変更するときは `op="merge"`、置換は `op="replace"`、削除は `op="remove"` を使う。
-- `scenes` には `Title`、`Creation`、`World`、`GameOver` のいずれかを指定。複数はカンマ区切り。時間・階層・交戦条件は通常 `World` で使う。
-- `startHour` は開始時刻を含み、`endHour` は終了時刻を含まない。例として `startHour="18" endHour="6"` は夜間。両方を省略すると終日。
-- `minZ` と `maxZ` は両端を含む。地上は 0、地下は負の数。範囲は −100～100。 `combat` は `true` で戦闘時、`false` で非戦闘時、省略で両方。
-- 条件を全て満たし、再生候補のあるリストで最大の `priority` を採用。同順位なら候補を合わせる。標準は戦闘 100、それ以外 0。設定範囲は −10000～10000。
-- ルートの `fadeMs` はフェード片側の長さを 0～5000 ミリ秒で指定する。全リスト共通。
-- DLL を使わず定義が `Bgm.xml` だけの MOD は、世界の保存に必要な MOD 一覧に含めない。
+地下 2 階以深で時間帯の曲より洞窟の曲を優先するには `Mods/Wayfarer/XML/PlaylistDef/Cave.xml` に新しい選曲条件を書く。
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PlaylistDef>
+    <ID>Wayfarer.Cave</ID>
+    <Scenes>
+      <li>World</li>
+    </Scenes>
+    <MaxZ>-2</MaxZ>
+    <Priority>30</Priority>
+    <Tracks>
+      <li>
+        <ID>Wayfarer.Deep</ID>
+        <File>caves/deep.mid</File>
+      </li>
+    </Tracks>
+  </PlaylistDef>
+</Defs>
+```
+
+- `File` はその曲を定義した MOD 自身の `Sound` からの相対パス。絶対パスや `..` は使用不可。既存のリストに曲を追加しても元の曲の検索先は変わらない。
+- `PlaylistDef` の `ID` は全体で、`Tracks/li/ID` はリスト内で一意にする。各 `li` には1曲分の `ID` と `File` を書く。既存リストの曲を差し替えるときは `Set` に変更後の `Tracks` を全曲分書く。リストごと削除するには `<Remove/>` を使う。
+- `Scenes` には `Title`、`Creation`、`World`、`GameOver` から有効な場面を選び、1場面につき1つの `li` を書く。時間・階層・交戦条件は通常 `World` で使う。
+- `StartHour` は開始時刻を含み、`EndHour` は終了時刻を含まない。例として `<StartHour>18</StartHour>` と `<EndHour>6</EndHour>` は夜間。両方を省略すると終日。
+- `MinZ` と `MaxZ` は両端を含む。地上は 0、地下は負の数。範囲は −100～100。 `Combat` は `true` で戦闘時、`false` で非戦闘時、省略で両方。
+- 条件を全て満たし、再生候補のあるリストで最大の `Priority` を採用。同順位なら候補を合わせる。標準は戦闘 100、それ以外 0。設定範囲は −10000～10000。
+- `AudioRuleDef` の `default` にある `FadeMs` はフェード片側の長さを 0～5000 ミリ秒で指定する。全リスト共通。
+- DLL を使わず定義と差分が `PlaylistDef` と `AudioRuleDef` に限られる MOD は、世界の保存に必要な MOD 一覧に含めない。
 
 ## DLL で条件を追加する
 
 [DLL MOD の構成](ModHooks.md)に従い、公開クラスを `Bgm_Behavior` から派生させる。次の例では、XML の時間条件に加えて DLL が階層を判定する。
 
 ```xml
-<Bgm>
-  <Playlist id="Wayfarer.DeepDay" scenes="World" startHour="6" endHour="18"
-            priority="30" class="Example.Music_Deep">
-    <ModSettings depth="2"/>
-    <Track id="Wayfarer.Day" file="caves/deep.mid"/>
-  </Playlist>
-</Bgm>
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PlaylistDef>
+    <ID>Wayfarer.DeepDay</ID>
+    <Scenes>
+      <li>World</li>
+    </Scenes>
+    <StartHour>6</StartHour>
+    <EndHour>18</EndHour>
+    <Priority>30</Priority>
+    <Class>Example.Music_Deep</Class>
+    <ModSettings>
+      <Depth>2</Depth>
+    </ModSettings>
+    <Tracks>
+      <li>
+        <ID>Wayfarer.Day</ID>
+        <File>caves/deep.mid</File>
+      </li>
+    </Tracks>
+  </PlaylistDef>
+</Defs>
 ```
 
 ```csharp
@@ -86,7 +131,7 @@ public sealed class Music_Deep : Bgm_Behavior
 
     public override void Configure(XElement definition)
     {
-        depth = (int?)definition.Element("ModSettings")?.Attribute("depth") ?? 2;
+        depth = (int?)definition.Element("ModSettings")?.Element("Depth") ?? 2;
     }
 
     public override bool CanPlay(BgmContext context) => context.Z <= -depth;

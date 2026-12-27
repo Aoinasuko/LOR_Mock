@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StructureDef>
+    <Layout>Tower</Layout>
+    <Kind>Tower</Kind>
+    <MinLevel>1</MinLevel>
+    <MaxLevel>8</MaxLevel>
+    <Biomes>
+      <li>Forest</li>
+    </Biomes>
+    <ID>StarLoft.watchtower</ID>
+    <Label>星見やぐら</Label>
+    <Motif>2</Motif>
+    <Small>true</Small>
+    <MinCount>2</MinCount>
+    <MaxCount>4</MaxCount>
+    <FixBuildID>StarLoft.loft</FixBuildID>
+  </StructureDef>
+</Defs>

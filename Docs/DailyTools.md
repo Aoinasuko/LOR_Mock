@@ -31,8 +31,8 @@
 | 添え木 | 腕・脚で最も深い傷を最大 10 点手当てする。凍傷や欠損は治せない | 1 | 雑貨屋 |
 | 砥石 | 装備中で最も傷んだ武器の耐久を 20 戻す | 5 | 雑貨屋・鍛冶屋 |
 | 裁縫道具 | 装備中で最も傷んだ布製か革製の防具の耐久を 25 戻す | 5 | 雑貨屋 |
-| 水袋 | **q** で飲んで暑さの蓄積を 10 減らす。**A** で体にかけると火も消せる | 1 | 雑貨屋・酒場 |
-| 懐炉 | 寒さの蓄積を 12 減らす | 1 | 雑貨屋・酒場 |
+| 水袋 | **q** で飲む。**A** で体にかけると火も消せる | 1 | 雑貨屋・酒場 |
+| 懐炉 | 濡れを 12 ターン短くする | 1 | 雑貨屋・酒場 |
 | 空気袋 | 水中で息を 8 点まで補う | 1 | 雑貨屋 |
 | 気付け塩 | 眠気とめまいをそれぞれ 12 軽減する | 1 | 雑貨屋・酒場 |
 | 薬用炭 | 解毒力 5。強い毒は残る | 1 | 雑貨屋・酒場 |
@@ -44,15 +44,28 @@
 
 ## データと処理
 
-[Items.xml](../XML/Items.xml) の `Tool` で材質、基準重量、価格、効力を定義する。`class="Resanagia.Item_Expedition"` と `ModSettings` の `use` で [動作](../src/Content/Items/ExpeditionTools.cs) を指定する。[ShopStocks.xml](../XML/ShopStocks.xml) で取り扱う店、入荷数、入荷率を調整する。[ロープの設置・降下・焼失](../src/Content/Items/Rope.cs) は着地時に通常の地形接触処理を呼ぶ。
+[ToolDef](../XML/ToolDef/Tools.xml) で材質、基準重量、価格、効力を定義する。`Material` は [MaterialDef](../XML/MaterialDef/Materials.xml) のID。`Class` に `Resanagia.Item_Expedition`、`ModSettings` の `Use` で [動作](../src/Content/Items/ExpeditionTools.cs) を指定する。[ShopDef](../XML/ShopDef/General.xml) の `Stock` には、入荷する品ごとに `li` を置く。行ごとの `ID`、道具の `ItemID`、入荷数 `Count`、必要に応じて入荷率 `Chance` を書く。下の例のロープは `<ItemID>longRope</ItemID>` で参照する。[ロープの設置・降下・焼失](../src/Content/Items/Rope.cs) は着地時に通常の地形接触処理を呼ぶ。
+
+MOD の `XML/ToolDef/LongRope.xml` で長い麻ロープを追加する例。
 
 ```xml
-<Tool id="longRope" name="長い麻ロープ" appearance="大きな縄の束"
-      class="Resanagia.Item_Expedition" material="hemp" weight="3000"
-      power="10" price="19" effect="隣の穴や崖に設置し、{power}階下まで往復する。炎で燃え尽きる。">
-  <ModSettings use="Rope"/>
-</Tool>
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ToolDef>
+    <ID>longRope</ID>
+    <Label>長い麻ロープ</Label>
+    <Appearance>大きな縄の束</Appearance>
+    <Class>Resanagia.Item_Expedition</Class>
+    <Material>hemp</Material>
+    <Weight>3000</Weight>
+    <Power>10</Power>
+    <Price>19</Price>
+    <Effect>隣の穴や崖に設置し、{power}階下まで往復する。炎で燃え尽きる。</Effect>
+    <ModSettings>
+      <Use>Rope</Use>
+    </ModSettings>
+  </ToolDef>
+</Defs>
 ```
 
 使用回数が限られる道具は 1 点ずつ残量を記録する。耐久が 0 になると、ランタンを除き消費される。目的の傷がない場合など、使用できなかったときは残量が減らない。
-

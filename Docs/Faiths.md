@@ -16,7 +16,9 @@
 
 ### 祈り
 
-最初の祈りに供物は要らない。祈ると毒、出血、凍傷、麻痺、死の宣告などの異常や傷が消える。欠損した部位は HP 1 で再生する。その後、全体と全部位がそれぞれ最大 HP の **30～50％** を回復する。回復率は祈りごとに一度抽選し、再生した部位にも適用する。装着済みの義肢と有益な効果は残る。
+最初の祈りに供物は要らない。神が祈りに応えると、**死の宣告、瘴気、熱病、筋萎縮、再生封じ**など、体にかかった呪いがすべて解ける。死の宣告が残り1ターンでも、祈りが届けば間に合う。[装備の呪い](CursedGear.md)と改宗の神罰は残る。
+
+毒、出血、凍傷、麻痺などの異常や傷も消える。欠損した部位は HP 1 で再生する。その後、全体と全部位がそれぞれ最大 HP の **30～50％** を回復する。回復率は祈りごとに一度抽選し、再生した部位にも適用する。装着済みの義肢と有益な効果は残る。
 
 一度祈ったら、次の二つがそろうまで再び加護を受けられない。
 
@@ -63,22 +65,40 @@
 
 ## MODで神を追加する
 
-[Faiths.xml](../XML/Faiths.xml) に `God` を追加する。次は既存の魔法の加護を使う最小例。神名の候補は空白で区切る。標準の各神は能力・技能を各5件持つ。追加する神の件数は自由に決められる。
+MOD の `XML/FaithDef/Moon.xml` に [FaithDef](../XML/FaithDef/Faiths.xml) を追加する。次の例は既存の魔法の加護を使う。神名の候補は `Names` に1件ずつ `li` で書く。標準の各神は能力・技能を各5件持つ。追加する神の件数は自由に決められる。
 
 ```xml
-<Faiths>
-  <God id="Moon" name="月の神" names="ルアナ ネリエ" description="魔法の消費MPを半減する。"
-       likes="Scroll Book" items="torch" class="Resanagia.Faith_Magic">
-    <Stat id="知力" every="18"/>
-    <Skill id="Action:読書" every="12"/>
-    <Skill id="Spell:灯明" every="20"/>
-  </God>
-</Faiths>
+<Defs>
+  <FaithDef>
+    <ID>Moon</ID>
+    <Label>月の神</Label>
+    <Names>
+      <li>ルアナ</li>
+      <li>ネリエ</li>
+    </Names>
+    <Description>魔法の消費MPを半減する。</Description>
+    <Likes>
+      <li>Scroll</li>
+      <li>Book</li>
+    </Likes>
+    <Items>
+      <li>torch</li>
+    </Items>
+    <Class>Resanagia.Faith_Magic</Class>
+    <Stats>
+      <li><ID>知力</ID><Every>18</Every></li>
+    </Stats>
+    <Skills>
+      <li><ID>reading</ID><Every>12</Every></li>
+      <li><ID>light</ID><Every>20</Every></li>
+    </Skills>
+  </FaithDef>
+</Defs>
 ```
 
-`likes` には `Kind` の列挙名、`items` にはベースアイテムのIDを指定する。技能のキーは [Skills.xml](../XML/Skills.xml) の分類とIDをコロンでつなぐ。英訳は `Language/English/XML/Faiths.xml` の同じIDに `name`・`names`・`description` を記す。
+`Likes` には `Kind` の列挙名、`Items` にはベースアイテムのIDを `li` ごとに1つ書く。`Stats/li/ID` は能力名、`Skills/li/ID` は [SkillDef](../XML/SkillDef/Skills.xml) のIDを指定する。例の `reading` は読書、`light` は灯明を指す。`Every` は1段階上がるのに必要な信仰度。英訳は MOD の `Language/English/XML/FaithDef.xml` に置く。[本体の英訳](../XML/Language/English/XML/FaithDef.xml)と同様に、翻訳辞書では `Def` の `id` を `FaithDef` の `ID` に合わせ、表示名と説明は `name` と `description` 属性で、神名の候補は子要素 `Names` に `li` で記す。
 
-DLLで新しい加護を用意するには [Faith_Behavior](../src/Content/Faiths/Faiths.cs) を継承した公開クラスを作り、`class` に名前空間を含む型名を指定する。次の例なら `MoonMod.MoonBlessing` になる。
+DLLで新しい加護を用意するには [Faith_Behavior](../src/Content/Faiths/Faiths.cs) を継承した公開クラスを作り、`Class` に名前空間を含む型名を指定する。次の例なら `MoonMod.MoonBlessing` になる。
 
 ```csharp
 using Resanagia;

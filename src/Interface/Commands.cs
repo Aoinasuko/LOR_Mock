@@ -53,13 +53,14 @@ internal sealed partial class Adventure
             case Keys.D1: MiningMenu(); break;
             case Keys.H: Health(); break;
             case Keys.S: Act(() => Traps.Search(g)); break;
-            case Keys.C: case Keys.Shift | Keys.C: DisarmMenu(); break;
+            case Keys.C: DisarmMenu(); break;
             case Keys.W: Equipment(); break;
             case Keys.Shift | Keys.T: TargetMenu(); break;
+            case Keys.Shift | Keys.F: ThrowMenu(); break;
             case Keys.Shift | Keys.G: FishingMenu(); break;
             case Keys.F: ShootBow(); break;
             case Keys.Shift | Keys.O: Quiver(); break;
-            case Keys.Shift | Keys.F: CraftMenu(); break;
+            case Keys.Shift | Keys.C: CraftMenu(); break;
             case Keys.Shift | Keys.Q: AskRetire(); break;
             case Keys.Shift | Keys.S: SaveAtExit(); break;
             case Keys.Y: Act(() => Sim.ToggleBoat(g)); break;
@@ -68,7 +69,7 @@ internal sealed partial class Adventure
             case Keys.Shift | Keys.R: RestOptions(false); break;
             case Keys.Enter: ActionMenu(false); break;
             case Keys.Tab: ActionMenu(true); break;
-            case Keys.T: Interact(); break;
+            case Keys.T: TendMenu(); break;
             case Keys.Shift | Keys.I: Interact(); break;
             case Keys.V: Guide(); break;
             case Shortcuts.Civic: Civic(); break;
@@ -195,6 +196,8 @@ internal sealed partial class Adventure
             actions.Add(new(Loc.T("Page.Open"), details, () => JournalMenu(i, () => ItemMenu(i, index)), Aqua));
         else if (i.Identified && i.Rarity != Rarity.Unique && ItemDefinitions.Behavior(i) is Item_Expedition { IsRope: true })
             RopeActions(i, actions, details);
+        else if (ItemDefinitions.Behavior(i) is Item_Expedition { Dressing: true })
+            actions.Add(new(Loc.T("Tend.Action"), details, () => TendPart(i, () => ItemMenu(i, index))));
         else if (ItemDefinitions.Behavior(i) is Item_Usable)
             actions.Add(new(UseVerb(i.Kind) ?? Loc.T("UI.Commands.ItemMenu.01"), details, () => TryItem(i, () => Society.Use(g, i))));
         else if (i.Kind == Kind.Container)
@@ -337,7 +340,7 @@ internal sealed partial class Adventure
         if (!Mana.CanPay(g, P, cost)) return Loc.T("UI.Commands.CastWarning.02");
         int loss = Mana.VitalCost(g, P, cost);
         return Loc.T("UI.Commands.CastWarning.03", cost - P.Mp, loss) +
-            (loss >= P.VitalHp ? Loc.T("UI.Commands.CastWarning.04") : "");
+            (loss > P.VitalHp ? Loc.T("Wound.Overcast") : P.VitalHp - loss <= P.FaintHp ? Loc.T("UI.Commands.CastWarning.04") : "");
     }
 
     void ConfirmCastCost(string spell, Action cast, Action cancel)
@@ -423,7 +426,7 @@ internal sealed partial class Adventure
             Loc.T("UI.Commands.Profile.02", a.Hunger, a.Mp, a.MaxMp, PartVitals(a)) +
             $"{Sim.Statuses(a, false)}\n{Sim.HealthSummary(a)}" +
             (a.Skills.Count == 0 ? "" : Loc.T("UI.Commands.Profile.03") + string.Join(Loc.T("UI.Commands.Profile.04"), a.Skills.Select(s => SpellKnowledge.Label(a, s)))) +
-            (a.Passives.Count == 0 ? "" : Loc.T("UI.Commands.Profile.05") + Passives.Describe(a) + "\n" + string.Join("\n", Passives.Details(a))) +
+            (a.Traits.Count == 0 ? "" : Loc.T("UI.Commands.Profile.05") + Traits.Describe(a) + "\n" + string.Join("\n", Traits.Details(a, Settings.ShowTraitDetails))) +
             Family.Profile(a, g) + Detention.Profile(a);
     }
     void Party() => Open(Loc.T("UI.Commands.Party.01", g.Generation), new[] { P }.Concat(g.Actors.Where(a => a.Companion && a.Alive)).Select(a =>
@@ -465,7 +468,7 @@ internal sealed partial class Adventure
                 bool closed = Resanagia.Doors.ShopClosed(g, a);
                 if (!closed) menu.AddRange(ServiceRows(a, null));
                 if (closed)
-                    menu.Add(new(Loc.T("ShopHours.Closed"), Loc.T("ShopHours.Hours"), null, Dim));
+                    menu.Add(new(Loc.T("ShopHours.Closed"), ShopProfiles.For(g, a).Hours, null, Dim));
                 else if (a.Role == Role.Merchant)
                 {
                     MarketActions(a, menu);

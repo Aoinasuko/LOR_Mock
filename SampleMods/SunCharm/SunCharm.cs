@@ -6,10 +6,10 @@ public sealed class Gift : GameMod
 {
     string itemId = "";
     public override void RegisterDefinitions(ModRegistry registry) =>
-        registry.Table("SunCharm.Offerings", "Offerings", table =>
+        registry.Table("SunCharmOfferingDef", offerings =>
         {
-            var row = table.Elements("Gift").Single(e => (string?)e.Attribute("id") == "first");
-            itemId = (string?)row.Attribute("item") ?? "";
+            var row = offerings.Single(e => (string?)e.Element("ID") == "first");
+            itemId = (string?)row.Element("ItemID") ?? "";
             if (!ModApi.Items.Contains(itemId)) throw new InvalidDataException(itemId);
         });
 
@@ -20,7 +20,7 @@ public sealed class Gift : GameMod
         if (flags.ContainsKey("SunCharm.Gift")) return;
         var gift = ModApi.CreateItem(game, itemId);
         if (!Society.CanCarry(hero, [gift])) return;
-        hero.Bag.Add(gift);
+        hero.ReceiveItem(gift);
         flags["SunCharm.Gift"] = "1";
         game.Log(Loc.T("SunCharm.Gift", gift.Label));
     }
@@ -31,7 +31,7 @@ public sealed class Action_Bask : Action_Behavior
     public override string Unavailable(Game game)
     {
         var p = game.Player;
-        return p.Passives.Contains("SunCharm.SunTouched") && game.Minute is >= 360 and < 1080 &&
+        return p.HasTrait("SunCharm.SunTouched") && game.Minute is >= 360 and < 1080 &&
             p.Z == 0 && p.Mp < p.MaxMp ? "" : Loc.T("SunCharm.BaskUnavailable");
     }
 
@@ -51,7 +51,7 @@ public sealed class Item_SunCharm : Item_Usable
     {
         if (user == game.Player) game.Log(Loc.T("SunCharm.Use", item.Label));
         ModApi.ApplyEffect(game, user, "SunCharm.Sunlight", item.Power, user);
-        if (ModApi.GrantPassive(user, "SunCharm.SunTouched") && user == game.Player)
+        if (ModApi.GrantTrait(user, "SunCharm.SunTouched") && user == game.Player)
             game.Log(Loc.T("SunCharm.Learn"));
         return UseResult.Consume;
     }
@@ -66,13 +66,13 @@ public sealed class Effect_Sunlight : Effect_Behavior
     }
 }
 
-public sealed class Passive_SunTouched : Passive_Behavior
+public sealed class Trait_SunTouched : TraitBase
 {
     int interval;
     public override void Configure(System.Xml.Linq.XElement definition)
     {
-        interval = (int?)definition.Element("ModSettings")?.Attribute("interval") ?? 0;
-        if (interval < 1) throw new InvalidDataException("interval");
+        interval = (int?)definition.Element("ModSettings")?.Element("Interval") ?? 0;
+        if (interval < 1) throw new InvalidDataException("ModSettings/Interval");
     }
 
     public override void OnTick(Game game, Actor owner)

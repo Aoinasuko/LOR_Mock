@@ -25,4 +25,4 @@
 
 [共通の効能](SharedEffects.md)の `Teleport` は発動時に、同じ階の空きマスへ即座に移る。行き先はランダムで、壁の向こうにも移動できる。範囲は縦横それぞれ最大「強度 ＋ 2」マス。強度は1～35の範囲で計算し、強度1なら3マス、強度10なら12マスまで届く。移動先がない場合はその場にとどまる。
 
-[操作一覧](Controls.md) ｜ [世界と地図](World.md) ｜ [固定アイテムの定義](../XML/Items.xml) ｜ [効能の定義](../XML/Effects.xml)
+[操作一覧](Controls.md) ｜ [世界と地図](World.md) ｜ [固定アイテムの定義](../XML/ItemDef/Items.xml) ｜ [効能の定義](../XML/EffectDef/01_Effects.xml)

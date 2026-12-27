@@ -32,5 +32,6 @@
   <Text key="Faith.NeedsGift">次の祈りには奉納が必要だ。</Text>
   <Text key="Faith.Ignored">神はあなたを無視した</Text>
   <Text key="Faith.Answer">{0}は祈りに応えた。</Text>
+  <Text key="Faith.Purified">{0}が体の呪いをすべて解いた。</Text>
   <Text key="Faith.Help">[p] 祈りは1日1回。次の祈りには奉納が必要。祭壇の上なら奉納または改宗。</Text>
 </Language>

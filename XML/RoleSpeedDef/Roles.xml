@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RoleSpeedDef>
+    <ID>Player</ID>
+    <Min>100</Min>
+    <Max>100</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Resident</ID>
+    <Min>95</Min>
+    <Max>105</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Recruit</ID>
+    <Min>100</Min>
+    <Max>115</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Merchant</ID>
+    <Min>90</Min>
+    <Max>100</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Guard</ID>
+    <Min>100</Min>
+    <Max>110</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Captive</ID>
+    <Min>90</Min>
+    <Max>105</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Animal</ID>
+    <Min>75</Min>
+    <Max>125</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Monster</ID>
+    <Min>75</Min>
+    <Max>125</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Beast</ID>
+    <Min>65</Min>
+    <Max>155</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Giant</ID>
+    <Min>55</Min>
+    <Max>95</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Demon</ID>
+    <Min>95</Min>
+    <Max>150</Max>
+  </RoleSpeedDef>
+
+  <RoleSpeedDef>
+    <ID>Boss</ID>
+    <Min>100</Min>
+    <Max>100</Max>
+  </RoleSpeedDef>
+</Defs>

@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace Resanagia;
 
 internal sealed record BiomeDefinition(Biome Key, string Id, string Name, int Zone, int Weight,
-    char Glyph, int Color, int Temperature, int DaySwing, int Elevation, int PlantMin, int PlantMax,
+    char Glyph, int Color, int Elevation,
     bool Wet, bool Steep, bool Oasis, int Magma, string? Wildlife, Terrain[] Cover);
 
 internal static class BiomeData
@@ -35,7 +35,7 @@ internal static class BiomeData
         foreach (var e in root.Elements())
         {
             if (e.Name != "Biome" || e.HasElements) throw e.Error("Biome を指定してください。");
-            e.Only("id", "name", "zone", "weight", "glyph", "color", "temperature", "daySwing", "elevation", "plantMin", "plantMax",
+            e.Only("id", "name", "zone", "weight", "glyph", "color", "elevation",
                 "wet", "steep", "oasis", "magma", "wildlife", "cover");
             string id = e.Required("id"), color = e.Required("color");
             char glyph = e.Glyph();
@@ -61,10 +61,8 @@ internal static class BiomeData
             }
             if (zone != -1 && terrain.All(t => t is Terrain.Rock or Terrain.Lava))
                 throw e.Error("地表に歩ける地形が必要です。");
-            int min = e.Number("plantMin", -60, 80);
             rows.Add(new(key, id, e.Required("name"), zone, e.Number("weight", 1, 10000), glyph, rgb,
-                e.Number("temperature", -60, 90), e.Attribute("daySwing") == null ? 5 : e.Number("daySwing", 0, 40),
-                e.Number("elevation", 0, 90), min, e.Number("plantMax", min + 10, 90), e.Flag("wet"), e.Flag("steep"),
+                e.Number("elevation", 0, 90), e.Flag("wet"), e.Flag("steep"),
                 e.Flag("oasis"), e.Attribute("magma") == null ? -30 : e.Number("magma", -25, 0),
                 (string?)e.Attribute("wildlife"), terrain));
         }

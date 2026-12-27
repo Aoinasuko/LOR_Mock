@@ -49,7 +49,7 @@ internal static partial class Family
 
     internal static bool HasRace(string key) => Races.ContainsKey(key);
     internal static CreatureDefinition? Definition(Actor a) => CreatureDefinitions.Special.GetValueOrDefault(a.Role)
-        ?? CreatureDefinitions.Find(a.Species) ?? Races.GetValueOrDefault(a.Species)?.Body;
+        ?? CreatureDefinitions.ForActor(a) ?? Races.GetValueOrDefault(a.Species)?.Body;
     internal static string RaceId(Actor a) => a.RaceId.Length > 0 ? a.RaceId : Definition(a)?.Lineage ?? a.Species;
     internal static Dictionary<string, double>? BloodOf(Actor a) => a.Parents?.Blood ?? a.Ancestry;
 

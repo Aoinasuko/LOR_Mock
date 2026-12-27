@@ -14,7 +14,7 @@
 | 正体が見えない敵の攻撃 | 何かに切られた。 |
 | リザナギアの吐息 | リザナギアが「生滅のブレス」を吐いた！ |
 
-- [変愚蛮怒の戦闘メッセージの組み立て方](https://github.com/hengband/hengband/blob/master/src/monster-attack/monster-attack-describer.cpp#L59-L129)を参考に、攻撃した側と受けた側で動詞を使い分ける。各動詞は[攻撃手段のXML](../XML/AttackMethods.xml)で変更できる。
+- [変愚蛮怒の戦闘メッセージの組み立て方](https://github.com/hengband/hengband/blob/master/src/monster-attack/monster-attack-describer.cpp#L59-L129)を参考に、攻撃した側と受けた側で動詞を使い分ける。各動詞は[攻撃手段のXML](../XML/AttackMethodDef/AttackMethods.xml)で変更できる。
 - 一撃の命中は一文で伝える。部位ごとの HP 増減、臓器への伝播量、命中と回避の出目は表示しない。会心、状態異常、欠損、意識不明、死亡は判別できる。発生後に繰り返す出血、毒、燃焼などの損失も一回ごとの通知はない。
 - 見つけた生物の知識は右欄で更新される。能力を見切ったときに一度知らせる。**J** の生物一覧で、その相手の[技と耐性](CreatureLore.md)を確認できる。
 - 受けた攻撃や危険は赤、習得や重要な知らせは金、回復は緑で示す。食事や採取では食べた物や手に入れた物を短く伝える。能力の詳細は所持品や体調の画面に残る。

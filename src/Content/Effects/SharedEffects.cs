@@ -14,12 +14,14 @@ internal sealed record EffectDefinition(Essence Id, string Name, string Element,
     public EffectSource Sources { get; init; } = EffectSource.All;
     public Dictionary<(EffectSource, Shape?), EffectPrices.Range> Prices { get; init; } = [];
     public bool Fatal { get; init; }
-    public bool IgnoresResistance => Id == Essence.SoulBurn;
+    public string[] Elements { get; init; } = [Element];
+    public bool IgnoresResistance => Id is Essence.SoulBurn or Essence.Vulnerable;
 }
 
 internal static class SharedEffects
 {
     static readonly Essence[] core = Enum.GetValues<Essence>();
+    public static Essence[] All { get; private set; } = core;
     public static Essence[] Pool { get; private set; } = core;
     public static Essence[] RawPlants { get; private set; } = [];
     internal static Essence[] Refined { get; private set; } = [];
@@ -61,7 +63,7 @@ internal static class SharedEffects
     internal static bool Allows(Essence id, EffectSource source) => (Of(id).Sources & source) == source;
     internal static bool SkillAllowed(string key) => !Skill(key, out var id) || Allows(id, EffectSource.Skill);
     internal static bool Allows(Formula f, EffectSource source) =>
-        f.Effects.All(d => Allows(d.Effect, source) && (d.Content == null || Allows(d.Content.Value, source)));
+        f.Effects.All(d => Allows(d.Effect, source) && (d.OnHit == null || Allows(d.OnHit.Effect, source)) && (d.Content == null || Allows(d.Content.Value, source)));
 
     public static void Load()
     {
@@ -74,15 +76,14 @@ internal static class SharedEffects
             names.Add(id.ToString(), id);
             keys.Add(id, id.ToString());
         }
-        foreach (string file in new[] { "Effects.xml", "BodyEffects.xml", "ExtraEffects.xml" })
         {
-            var root = XmlData.Root(file, "Effects");
-            string table = Path.GetFileNameWithoutExtension(file);
+            var root = XmlData.Root("Effects.xml", "Effects");
+            const string table = "Effects";
             root.Only();
             foreach (var e in root.Elements())
             {
                 if (e.Name != "Effect") throw e.Error("Effect を指定してください。");
-                e.Only("id", "name", "itemName", "element", "harmful", "risk", "pool", "description", "class", "sources", "fatal");
+                e.Only("id", "name", "itemName", "element", "elements", "harmful", "risk", "pool", "description", "class", "sources", "fatal");
                 string key = e.Required("id");
                 var handler = ModHooks.Bind<Effect_Behavior>(e);
                 if (!TryResolve(key, out var id))
@@ -93,30 +94,34 @@ internal static class SharedEffects
                     if (!keys.TryAdd(id, key)) throw e.Error($"効能 ID の衝突 {key} / {keys[id]}");
                     names.Add(key, id);
                 }
-                if (id == Essence.Regrow) handler ??= new Effect_Regrow { Id = key };
+                if (id == Essence.RestoreParts) handler ??= new Effect_RestoreParts { Id = key };
                 if (id == Essence.Enhance) handler ??= new Effect_Enhance { Id = key };
                 if (id == Essence.Charm) handler ??= new Effect_Charm { Id = key };
                 if (id == Essence.Hallucination) handler ??= new Effect_Hallucination { Id = key };
                 if (handler != null && !behaviors.TryAdd(id, handler)) throw e.Error($"重複した効能 {key}");
-                var element = e.Required("element");
-                int pool = e.Number("pool", 30, 100);
-                if (pool is not (30 or 60 or 100)) throw e.Error("pool は 100、60、30 のいずれかです。");
-                if (!ElementData.Names.Contains(element)) throw e.Error("未定義の属性です。");
+                if ((e.Attribute("element") == null) == (e.Attribute("elements") == null))
+                    throw e.Error("Element か Elements の一方を指定してください。");
+                var elements = (e.IfPresent("elements") ?? e.Required("element")).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                int pool = e.Number("pool", 0, 100);
+                if (pool is not (0 or 30 or 60 or 100)) throw e.Error("pool は 100、60、30、0 のいずれかです。");
+                if (elements.Length == 0 || elements.Any(x => !ElementData.Names.Contains(x)) || elements.Distinct().Count() != elements.Length)
+                    throw e.Error("属性が未定義または重複しています。");
                 string name = e.Required("name");
                 string itemName = e.IfPresent("itemName") ?? Loc.Xml(table, key, "name", name);
-                var definition = new EffectDefinition(id, name, element, e.Flag("harmful"),
+                var definition = new EffectDefinition(id, name, elements[0], e.Flag("harmful"),
                     e.Number("risk", 1, 5), pool, e.Required("description"))
                 {
-                    Fatal = e.Flag("fatal"), Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
+                    Elements = elements, Fatal = e.Flag("fatal"), Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
                 };
                 if (!definitions.TryAdd(id, definition)) throw e.Error($"重複した効能 {id}");
             }
         }
         foreach (var id in core) if (!definitions.ContainsKey(id)) throw new InvalidDataException($"効能 {id} がありません。");
-        Pool = names.Values.ToArray();
+        All = names.Values.ToArray();
+        Pool = All.Where(id => Of(id).Pool > 0).ToArray();
         RawPlants = Pool.Where(id => Allows(id, EffectSource.Plant)).ToArray();
         Refined = Pool.Where(id => Allows(id, EffectSource.Potion) && !Allows(id, EffectSource.Plant) &&
-            id is not (Essence.Enhance or Essence.Regrow)).ToArray();
+            id != Essence.Enhance).ToArray();
         ScrollOnly = Pool.Where(id => Allows(id, EffectSource.Scroll) && !Allows(id, EffectSource.Spell)).ToArray();
         WandOnly = Pool.Where(id => Allows(id, EffectSource.Wand) && !Allows(id, EffectSource.Spell)).ToArray();
         if (RawPlants.Length == 0) throw new InvalidDataException("植物の抽選候補がありません。sources を確認してください。");
@@ -139,7 +144,7 @@ internal static class SharedEffects
 
     public static Essence Pick(Random rng, Essence[] choices, EffectSource source = EffectSource.Other)
     {
-        if (!choices.Any(id => Allows(id, source))) throw new InvalidDataException($"{source} の抽選候補がありません。sources を確認してください。");
+        if (!choices.Any(id => Allows(id, source) && Of(id).Pool > 0)) throw new InvalidDataException($"{source} の抽選候補がありません。sources を確認してください。");
         while (true)
             if (Draw(rng, choices, source) is { } id) return id;
     }
@@ -153,12 +158,22 @@ internal static class SharedEffects
         return (int)(WorldGen.Sample((int)h, index, g.Seed) & 0x7fffffff) | 1;
     }
 
-    public static Dose[] Stamp(Game g, string key, Dose[] doses) =>
-        doses.Select((d, i) =>
+    // An entire formula has one element, chosen once from the union of its effects.
+    public static Dose[] Stamp(Game g, string key, Dose[] doses)
+    {
+        if (doses.Length == 0) return [];
+        var elements = doses.SelectMany(d => Of(d.Effect).Elements).Distinct().ToArray();
+        var element = doses.Select(d => d.Element).FirstOrDefault(x => !string.IsNullOrEmpty(x))
+            ?? elements[Seed(g, key, -1) % elements.Length];
+        return doses.Select((d, i) =>
         {
             int seed = d.Seed != 0 ? d.Seed : Seed(g, key, i);
-            return d with { Seed = seed, Content = Sim.Payload(g, d.Effect, seed) };
+            var wound = d.Wound.Length != 0 ? d.Wound : d.Effect == Essence.Damage
+                ? WoundDefinitions.ForElement(element, seed) : "";
+            var hit = d.Effect == Essence.Tick ? HitSpells.Delay(d.Power, seed, d.OnHit) : d.OnHit;
+            return d with { Element = element, Wound = wound, Seed = seed, Content = Sim.Payload(g, d.Effect, seed), OnHit = hit };
         }).ToArray();
+    }
 
     public static bool Skill(string name, out Essence effect)
     {
@@ -190,7 +205,7 @@ internal static class SharedEffects
     // Built-in supplies without a Formula use their original XML keys.
     internal static Essence? Traditional(string name) => name switch
     {
-        "治癒" => Essence.Heal, "魔力" => Essence.Mana, "解毒" => Essence.Antidote,
+        "治癒" => Essence.Heal, "魔力" or "魔復" => Essence.ManaHeal, "解毒" => Essence.Antidote,
         "変異" => Essence.Mutation, "神経毒" => Essence.Paralysis, "灯明" => Essence.Light,
         "守護" => Essence.Ward, "鑑定" => Essence.Identify, Wands.ChargeSpell => Essence.Charge,
         "火矢" or "火油" => Essence.Fire, "雷油" => Essence.Shock,
@@ -201,7 +216,7 @@ internal static class SharedEffects
 
     public static string PickSkill(Random rng, string[] skills, IReadOnlyCollection<string> learned)
     {
-        var choices = skills.Where(s => SkillAllowed(s) && !learned.Contains(s)).ToArray();
+        var choices = skills.Where(s => SkillAllowed(s) && (!Skill(s, out var id) || Of(id).Pool > 0) && !learned.Contains(s)).ToArray();
         if (choices.Length == 0) throw new ArgumentException("未習得の技能がありません。", nameof(skills));
         while (true)
         {

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="cactus" name="Cactus"/>
+  <Def id="hinoki" name="Hinoki"/>
+  <Def id="birch" name="Birch"/>
+  <Def id="ashwood" name="Ashwood"/>
+  <Def id="oak" name="Oak"/>
+  <Def id="mangrove" name="Mangrove"/>
+  <Def id="rosewood" name="Rosewood"/>
+  <Def id="feywood" name="Feywood"/>
+  <Def id="hemp" name="Hemp"/>
+  <Def id="cotton" name="Cotton"/>
+  <Def id="wool" name="Wool"/>
+  <Def id="silk" name="Silk"/>
+  <Def id="spiritCloth" name="Spirit Cloth"/>
+  <Def id="leather" name="Leather"/>
+  <Def id="dragonScale" name="Dragon Scale"/>
+  <Def id="slate" name="Slate"/>
+  <Def id="limestone" name="Limestone"/>
+  <Def id="sandstone" name="Sandstone"/>
+  <Def id="pumice" name="Pumice"/>
+  <Def id="granite" name="Granite"/>
+  <Def id="marble" name="Marble"/>
+  <Def id="flint" name="Flint"/>
+  <Def id="basalt" name="Basalt"/>
+  <Def id="obsidian" name="Obsidian"/>
+  <Def id="mica" name="Mica"/>
+  <Def id="quartz" name="Crystal"/>
+  <Def id="amethyst" name="Amethyst"/>
+  <Def id="lupinus" name="Lupinus"/>
+  <Def id="opal" name="Opal"/>
+  <Def id="lapis" name="Lapis"/>
+  <Def id="emerald" name="Emerald"/>
+  <Def id="diamond" name="Diamond"/>
+  <Def id="copper" name="Copper"/>
+  <Def id="ether" name="Ether"/>
+  <Def id="iron" name="Iron"/>
+  <Def id="steel" name="Steel"/>
+  <Def id="silver" name="Silver"/>
+  <Def id="gold" name="Gold"/>
+  <Def id="cobalt" name="Cobalt"/>
+  <Def id="orichalcum" name="Orichalcum"/>
+  <Def id="mithril" name="Mithril"/>
+  <Def id="adamant" name="Adamantite"/>
+  <Def id="water" name="Water"/>
+  <Def id="paper" name="Paper"/>
+  <Def id="raw" name="Raw Flesh"/>
+  <Def id="grain" name="Grain"/>
+  <Def id="wax" name="Wax"/>
+  <Def id="salt" name="Salt"/>
+  <Def id="coral" name="Coral"/>
+  <Def id="blood" name="Blood"/>
+</Language>

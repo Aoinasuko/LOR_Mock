@@ -1,6 +1,6 @@
 namespace Resanagia;
 
-internal enum Change { HP, MP, Attack, Defense, Speed, Accuracy, Evasion, Regen, Cold, Heat, Resist, Ability }
+internal enum Change { HP, MP, Attack, Defense, Speed, Accuracy, Evasion, Regen, Resist, Ability }
 internal sealed record MutationDef(string Name, Change Kind, int Amount, int Slot, string Element, Stat Target)
 {
     public string Effect(Actor a)
@@ -15,14 +15,11 @@ internal sealed record MutationDef(string Name, Change Kind, int Amount, int Slo
             Change.Accuracy => Loc.T("Text.ElementData.Effect.07"),
             Change.Evasion => Loc.T("Text.ElementData.Effect.08"),
             Change.Regen => Loc.T("Text.ElementData.Effect.09"),
-            Change.Cold => Loc.T("Text.ElementData.Effect.10"),
-            Change.Heat => Loc.T("Text.ElementData.Effect.11"),
             Change.Ability => Target.ToString(),
             _ => Element + Loc.T("Text.ElementData.Effect.12")
         };
         string unit = Kind switch
         {
-            Change.Cold or Change.Heat => "℃",
             Change.Regen or Change.Accuracy or Change.Evasion => "%",
             Change.Resist => Loc.T("Text.ElementData.Effect.13"),
             _ => ""

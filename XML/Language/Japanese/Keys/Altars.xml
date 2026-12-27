@@ -2,4 +2,5 @@
 <Language>
   <Text key="Altars.Name">{0}の祭壇</Text>
   <Text key="Altars.Legend">祭壇</Text>
+  <Text key="Altars.Description">祭壇の上で捧げ物や改宗ができる。</Text>
 </Language>

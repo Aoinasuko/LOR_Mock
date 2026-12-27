@@ -59,10 +59,9 @@ internal static class HistoryStories
                 var keys = new HashSet<string>();
                 foreach (var part in group.Elements())
                 {
-                    part.Only("id", "text");
                     string key = part.Required("id");
-                    if (part.Name != "Part" || part.HasElements || !keys.Add(key)) throw part.Error($"{id}.{key}");
-                    string value = part.Required("text");
+                    if (!keys.Add(key)) throw part.Error($"{id}.{key}");
+                    string value = LanguageList.Text(part, false, "id");
                     if (value.Length > 512 || Slots.Replace(value, "").IndexOfAny(['{', '}']) >= 0)
                         throw part.Error($"{id}.{key} {value}");
                     pool[key] = part;
@@ -75,7 +74,7 @@ internal static class HistoryStories
             throw new InvalidDataException($"History.xml / {id}");
         // Split once at load. Odd positions are slot names; values inserted by the
         // game are opaque, including a player's literal braces and formatting.
-        string[] Split(XElement e) => Slots.Split(e.Required("text"));
+        string[] Split(XElement e) => Slots.Split(e.Value.Trim());
         IEnumerable<string> Keys(string[] parts) => parts.Where((_, i) => i % 2 != 0);
         var forms = Parts("layout").Select(e =>
         {
@@ -93,7 +92,7 @@ internal static class HistoryStories
             {
                 var fact = Split(e);
                 if (!Keys(fact).Order().SequenceEqual(Enumerable.Range(0, n).Select(i => i.ToString())))
-                    throw e.Error(id + " " + e.Required("text"));
+                    throw e.Error(id + " " + e.Value);
                 return fact;
             }).ToArray();
             var vocabulary = new Dictionary<string, string[]>();
@@ -102,7 +101,7 @@ internal static class HistoryStories
                 string local = theme + "." + slot;
                 vocabulary[slot] = Parts(groups.ContainsKey(local) ? local : slot).Select(e =>
                 {
-                    string value = e.Required("text");
+                    string value = e.Value.Trim();
                     if (value.Contains('{')) throw e.Error(value);
                     return value;
                 }).ToArray();

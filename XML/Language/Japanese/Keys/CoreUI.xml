@@ -135,7 +135,7 @@
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
   <Text key="UI.Actions.AllChoices.17">手持ちの食料を選んで1つ食べる。</Text>
   <Text key="UI.Actions.Drink">ポーションや水を選んで飲む。</Text>
-  <Text key="UI.Actions.Read">読書 魔法書 技術書 巻物 読む Read</Text>
+  <Text key="UI.Actions.Read">読書 魔法書 技能書 巻物 読む Read</Text>
   <Text key="UI.Actions.AllChoices.18">休息 休憩 睡眠 眠る Rest</Text>
   <Text key="UI.Actions.AllChoices.19">魔法を唱える。窃盗、探知、釣りなどの技能も使える。</Text>
   <Text key="UI.Actions.AllChoices.20">矢を選んで弓で撃つ。</Text>
@@ -310,7 +310,7 @@
   <Text key="UI.Captives.CaptiveMenu.05">今は面会できる。</Text>
   <Text key="UI.Captives.CaptiveMenu.06">意識不明</Text>
   <Text key="UI.Captives.CaptiveMenu.07">
-全体HPが半分以上に戻るまで面会できない。</Text>
+全体HPが30%以上に戻るまで面会できない。</Text>
   <Text key="UI.Captives.CaptiveMenu.08">話し合う</Text>
   <Text key="UI.Captives.CaptiveMenu.09">
 意志 −15、反乱度 −3</Text>
@@ -439,7 +439,7 @@
 技    </Text>
   <Text key="UI.Commands.Profile.04">・</Text>
   <Text key="UI.Commands.Profile.05">
-先天能力    </Text>
+フィート    </Text>
   <Text key="UI.Commands.Party.01">一行    /    第{0}代</Text>
   <Text key="UI.Commands.Party.02">何か</Text>
   <Text key="UI.Commands.Party.03">能力と技能</Text>
@@ -731,7 +731,7 @@
   <Text key="UI.Crafting.CraftMenu.11">液体の採取</Text>
   <Text key="UI.Crafting.CraftMenu.12">水辺で水、木から樹液、朝の草地で露を採る。市場・魔法店でも購入可。</Text>
   <Text key="UI.Crafting.CraftMenu.13">植物図鑑</Text>
-  <Text key="UI.Crafting.CraftMenu.14">植物・作物・キノコの自生地、適温、毒性、薬と術への用途を調べる。</Text>
+  <Text key="UI.Crafting.CraftMenu.14">植物・作物・キノコの自生地、毒性、薬と術への用途を調べる。</Text>
   <Text key="UI.Crafting.CraftMenu.15">武器鍛冶    {0}</Text>
   <Text key="UI.Crafting.CraftMenu.16">防具鍛冶    {0}</Text>
   <Text key="UI.Crafting.CraftMenu.17">製薬        {0}</Text>
@@ -871,7 +871,7 @@
   <Text key="UI.CreatureProfiles.CreatureTraits.13">なし</Text>
   <Text key="UI.CreatureProfiles.CreatureTraits.14">・</Text>
   <Text key="UI.CreatureProfiles.CreatureTraits.15">性質    {0}
-賢さ    {1}    適温 {2}～{3}℃
+賢さ    {1}
 </Text>
   <Text key="UI.CreatureProfiles.CreatureTraits.16">技・呪文    {0}
 </Text>
@@ -915,7 +915,7 @@
   <Text key="UI.CreatureProfiles.CreatureProfile.07">友好 {0}   {1}</Text>
   <Text key="UI.CreatureProfiles.CreatureProfile.08">   意識不明</Text>
   <Text key="UI.CreatureProfiles.CreatureProfile.09">   睡眠中</Text>
-  <Text key="UI.CreatureProfiles.CreatureProfile.14">先天能力    {0}
+  <Text key="UI.CreatureProfiles.CreatureProfile.14">フィート    {0}
 </Text>
   <Text key="UI.CreatureProfiles.CreatureProfile.15">
 技能レベル
@@ -1067,7 +1067,7 @@
   <Text key="UI.Errands.ErrandOptions.08">に目印を付ける</Text>
   <Text key="UI.Errands.ErrandOptions.09">
 
-掲示時の目撃地点。生物は移動し、植物は気温で消えることがある。</Text>
+掲示時の目撃地点。生物は移動し、植物は姿を消すことがある。</Text>
   <Text key="UI.Errands.ErrandOptions.10">・</Text>
   <Text key="UI.Errands.ErrandOptions.11">依頼人に目印を付ける</Text>
   <Text key="UI.Errands.ErrandOptions.12">依頼を辞退する</Text>
@@ -1197,13 +1197,13 @@
   <Text key="UI.Farming.FarmingMenu.02">種・種菌は市場で買うか、草原や村で採取。
 
 </Text>
-  <Text key="UI.Farming.FarmingMenu.03">足元と周囲8マスの草地・大地が対象。自生地と適温が合えば道具は不要。
+  <Text key="UI.Farming.FarmingMenu.03">足元と周囲8マスの草地・大地が対象。自生地が合えば道具は不要。
 
 </Text>
   <Text key="UI.Farming.FarmingMenu.04">農業 Lv {0}   成長時間 −{1}%   収量 +{2}
 種まきと収穫で上達。</Text>
   <Text key="UI.Farming.FarmingMenu.05">畑の記録    {0} 区画</Text>
-  <Text key="UI.Farming.FarmingMenu.06">適温なら離れていても育つ。収穫予定は季節と昼夜の気温を含む。</Text>
+  <Text key="UI.Farming.FarmingMenu.06">離れていても育つ。</Text>
   <Text key="UI.Farming.FarmingMenu.07">近くの自生地を探す</Text>
   <Text key="UI.Farming.FarmingMenu.08">視界内の野草・キノコに目印を付ける。
 
@@ -1228,7 +1228,7 @@ v 生育中  V 収穫期
   <Text key="UI.Farming.FarmingMenu.19">蒸留水を 1 本使う</Text>
   <Text key="UI.Farming.FarmingMenu.20">採取できる植物なし</Text>
   <Text key="UI.Farming.FarmingMenu.21">地表の w・h・m の隣で採取。</Text>
-  <Text key="UI.Farming.FarmingMenu.22">栽培・採取    /    農業 Lv {0}    /    {1}   {2} ℃</Text>
+  <Text key="UI.Farming.FarmingMenu.22">栽培・採取    /    農業 Lv {0}    /    {1}</Text>
   <Text key="UI.Farming.WeedMenu.01">畑に根の仕切りを施す</Text>
   <Text key="UI.Farming.WeedMenu.02">足元と周囲1マスの畑を3日間、地下茎・菌糸の侵食から守る。
 種まき直後も1日間は保護。仕切りは手入れの1日後に修理可。</Text>
@@ -1275,7 +1275,7 @@ v 生育中  V 収穫期
   <Text key="UI.Farming.PlantSeedMenu.01">収穫予定    </Text>
   <Text key="UI.Farming.PlantSeedMenu.02">
 収量    {0} 個と種 2 個</Text>
-  <Text key="UI.Farming.PlantSeedMenu.03">自生地か適温が合わない。</Text>
+  <Text key="UI.Farming.PlantSeedMenu.03">自生地が合わない。</Text>
   <Text key="UI.Farming.PlantSeedMenu.04">危険な植物を育てる</Text>
   <Text key="UI.Farming.PlantSeedMenu.05">耕せる場所がない</Text>
   <Text key="UI.Farming.PlantSeedMenu.06">地表の空いた草地か大地の隣で種をまく。
@@ -1410,9 +1410,9 @@ v 生育中  V 収穫期
   <Text key="UI.Frontispiece.Paint.01">リ ザ ナ ギ ア の 伝 説</Text>
   <Text key="UI.GuildMenu.GuildMenu.01">武器の熟練度が上がりやすくなる。
 1回 {0} G　{1}ターン　重ねがけ可</Text>
-  <Text key="UI.GuildMenu.GuildMenu.02">{0}種の術の魔法書・巻物を扱う。
-在庫 {1}点  {2}
-取り寄せ {3} G。品代は入荷後に支払う。</Text>
+  <Text key="UI.GuildMenu.GuildMenu.02">取扱い {0}種　販売中 {1}点
+{2}　{4}
+予約料 {3} G　品代は入荷後に支払う。</Text>
   <Text key="UI.GuildMenu.GuildMenu.03">盗品も買取可。未払い品は不可。
 奴隷売買の仲介料は1人 {0} G。</Text>
   <Text key="UI.GuildMenu.GuildMenu.04">支部なし</Text>
@@ -1437,22 +1437,21 @@ v 生育中  V 収穫期
   <Text key="UI.GuildMenu.TrainingHall.08">{0}Lv {1,2}     {2,2} 倍</Text>
   <Text key="UI.GuildMenu.TrainingHall.09">{0}    /    武器の訓練    /    {1} G</Text>
   <Text key="UI.GuildMenu.TrainingHall.10">{0} G で受講</Text>
-  <Text key="UI.GuildMenu.SpellUse.01">火炎の矢で攻撃。視界内の8歩まで。巻物は近くの敵を狙う。</Text>
-  <Text key="UI.GuildMenu.SpellUse.02">全身・部位・傷の回復。自然に治らない傷にも有効。</Text>
-  <Text key="UI.GuildMenu.SpellUse.03">夜間や地下の視界を広げる。強い術ほど長持ち。</Text>
-  <Text key="UI.GuildMenu.SpellUse.04">一時的に全身の耐性 +10段階。煙や荷物の損傷を防ぐ。</Text>
-  <Text key="UI.GuildMenu.SpellUse.05">品の正体と性能を明かす。巻物は最初の未鑑定品が対象。</Text>
   <Text key="UI.GuildMenu.SpellHall.01">販売中</Text>
   <Text key="UI.GuildMenu.SpellHall.02">魔法書を注文</Text>
   <Text key="UI.GuildMenu.SpellHall.03">巻物を注文</Text>
   <Text key="UI.GuildMenu.SpellHall.04">魔法書</Text>
   <Text key="UI.GuildMenu.SpellHall.05">巻物</Text>
-  <Text key="UI.GuildMenu.SpellHall.06">   予約中  {0}の{1}</Text>
+  <Text key="UI.GuildMenu.SpellHall.06">予約 {0}/{1}種</Text>
+  <Text key="UI.GuildMenu.Reserved">{0}を予約済み。</Text>
+  <Text key="UI.GuildMenu.MarkReserved">予約済　{0}</Text>
+  <Text key="UI.GuildMenu.NoSpells">取り扱いなし</Text>
   <Text key="UI.GuildMenu.Learned.01">習得済み   強さ {0}</Text>
   <Text key="UI.GuildMenu.Learned.02">未習得</Text>
   <Text key="UI.GuildMenu.SpellHall.07">読んで呪文を覚える。</Text>
   <Text key="UI.GuildMenu.SpellHall.08">使い切り。MP不要。</Text>
   <Text key="UI.GuildMenu.SpellHall.09">{0}
+呪文　{3}
 {1}    今回の強さ {2}</Text>
   <Text key="UI.GuildMenu.SpellHall.10">
 
@@ -1461,10 +1460,8 @@ v 生育中  V 収穫期
   <Text key="UI.GuildMenu.SpellHall.12">
 
 次の入荷分を予約できる。</Text>
-  <Text key="UI.GuildMenu.SpellHall.13">予約料 {0} G。支部ごとに1点まで。
-強さと品代は入荷時に決定。品代は別途必要。</Text>
-  <Text key="UI.GuildMenu.SpellHall.14">この支部では予約済み。
-入荷後に次の注文を受け付ける。</Text>
+  <Text key="UI.GuildMenu.SpellHall.13">予約料 {0} G　品代別</Text>
+  <Text key="UI.GuildMenu.SpellHall.14">次の入荷まで予約は満杯だ。</Text>
   <Text key="UI.GuildMenu.SpellHall.15">の魔法書</Text>
   <Text key="UI.GuildMenu.SpellHall.16">の巻物</Text>
   <Text key="UI.GuildMenu.SpellHall.17">[Tab] 在庫 / 魔法書を注文 / 巻物を注文</Text>
@@ -1497,78 +1494,48 @@ v 生育中  V 収穫期
   <Text key="UI.GuildMenu.ThievesHall.13">[Tab] 買取 / 奴隷の取引</Text>
   <Text key="UI.Healing.PartState.01">欠損</Text>
   <Text key="UI.Healing.PartState.02">出血</Text>
-  <Text key="UI.Healing.PartState.03">凍傷</Text>
+  <Text key="UI.Healing.PartState.03">傷跡</Text>
   <Text key="UI.Healing.PartState.04">義手</Text>
   <Text key="UI.Healing.PartState.05">義足</Text>
   <Text key="UI.Healing.FailureWarning.01">全体HP</Text>
   <Text key="UI.Healing.FailureWarning.02">コアHP</Text>
   <Text key="UI.Healing.FailureWarning.03">臓器不全  毎ターン{0} −{1}
-{2}が0で死亡。欠損再生が必要。
 </Text>
-  <Text key="UI.Healing.LossAdvice.01">義手</Text>
-  <Text key="UI.Healing.LossAdvice.02">義足</Text>
-  <Text key="UI.Healing.LossAdvice.03">
-雑貨屋の{0}は持ち物から装着。</Text>
-  <Text key="UI.Healing.LossAdvice.04">通常の治癒は無効。欠損再生の薬・術か教会で治す。</Text>
   <Text key="UI.Healing.InjuryLabel.01">    自然治癒不可</Text>
   <Text key="UI.Healing.InjuryLabel.02">    出血</Text>
-  <Text key="UI.Healing.InjuryDetail.01">{0}による傷    {1} 分前
-
+  <Text key="UI.Healing.InjuryDetail.01">{0}による傷　{1}分前
 </Text>
-  <Text key="UI.Healing.InjuryDetail.02">自然治癒しない。治癒薬か魔法が必要。</Text>
-  <Text key="UI.Healing.InjuryDetail.03">深い切傷。3ターンごとに出血し悪化。深さ5以下で止血。</Text>
-  <Text key="UI.Healing.InjuryDetail.04">休むと治る。睡眠で早まる。</Text>
   <Text key="UI.Healing.Part.01">部位を選ぶ</Text>
-  <Text key="UI.Healing.Part.02">この部位の古い傷から、通常の2倍まで治す。
+  <Text key="UI.Healing.Part.02">古い傷から治療　×2
 
 </Text>
   <Text key="UI.Healing.One.01">傷を選ぶ</Text>
-  <Text key="UI.Healing.One.02">選んだ傷を通常の 3 倍まで治す</Text>
-  <Text key="UI.Healing.Healing.01">欠損に通常の治癒は無効。</Text>
+  <Text key="UI.Healing.One.02">選択した傷 ×3</Text>
   <Text key="UI.Healing.Healing.02">治療対象を選ぶ</Text>
   <Text key="UI.Healing.Healing.03">全身を回復</Text>
-  <Text key="UI.Healing.Healing.04">全部位を通常量ずつ治療。凍傷にも有効。どの治療でも全体HPは通常の2倍回復。
-</Text>
+  <Text key="UI.Healing.Healing.04">各部位 ×1　全体HP ×2</Text>
   <Text key="UI.Healing.Healing.05">部位全体を回復</Text>
-  <Text key="UI.Healing.Healing.06">1部位の傷を通常の2倍まで治す。
-</Text>
-  <Text key="UI.Healing.Healing.07">治療できる部位がない。
-</Text>
+  <Text key="UI.Healing.Healing.06">選択した部位 ×2</Text>
+  <Text key="UI.Healing.Healing.07">対象の部位なし</Text>
   <Text key="UI.Healing.Healing.08">傷を選んで回復</Text>
-  <Text key="UI.Healing.Healing.09">傷1つを通常の3倍まで治す。深い切傷の止血向き。</Text>
-  <Text key="UI.Healing.Healing.10">治療できる傷がない。
-</Text>
-  <Text key="UI.Healing.Healing.11">決定するまで薬・MP・時間の消費なし</Text>
+  <Text key="UI.Healing.Healing.09">選択した傷 ×3</Text>
+  <Text key="UI.Healing.Healing.10">対象の傷なし</Text>
   <Text key="UI.Healing.LayerInfo.01">内層    {0}の内側
 </Text>
-  <Text key="UI.Healing.LayerInfo.02">{0}が攻撃を受けると {1}% で損傷。
-</Text>
-  <Text key="UI.Healing.LayerInfo.03">外層が失ったHPの50%を受ける。</Text>
+  <Text key="UI.Healing.LayerInfo.02">{0}から傷が貫通することがある。</Text>
   <Text key="UI.Healing.LayerInfo.04">外層    攻撃が直接当たる部位</Text>
   <Text key="UI.Healing.LayerInfo.05">
 
-内側に損傷が届く確率
+内側の部位
 </Text>
-  <Text key="UI.Healing.LayerInfo.06">
-
-内層には実際に失った HP の 50% が伝わる。</Text>
   <Text key="UI.Healing.HealthRows.01">体調と負傷</Text>
   <Text key="UI.Healing.HealthRows.02">毒 {0}   {1}
 
 </Text>
   <Text key="UI.Healing.HealthRows.03">
 
-自然治癒力  {0}%    傷 {1}件
-</Text>
-  <Text key="UI.Healing.HealthRows.04">欠損再生は薬・術・教会で。
-部位の働きと傷</Text>
+自然治癒力  {0}%    傷 {1}件</Text>
   <Text key="UI.Healing.HealthRows.05">【重要部位】</Text>
-  <Text key="UI.Healing.HealthRows.06">
-
-義肢を装着中。壊れると再び欠損する。</Text>
-  <Text key="UI.Healing.HealthRows.07">
-
-治癒薬・巻物・治癒の術</Text>
   <Text key="UI.Healing.Health.01">傷</Text>
   <Text key="UI.Healing.Health.02">属性耐性</Text>
   <Text key="UI.Healing.Health.03">突然変異</Text>
@@ -1583,14 +1550,10 @@ v 生育中  V 収穫期
   <Text key="UI.Healing.Health.08">{0}    {1:+0;-0;±0}段階    {2}%
 </Text>
   <Text key="UI.Healing.Health.09">{0}    全身 {1:+0;-0;±0} 段階</Text>
-  <Text key="UI.Healing.Health.10">
-1段階5%、上限・下限 ±20段階。
-魔法攻撃には魔法耐性も適用。</Text>
   <Text key="UI.Healing.Health.11">[変異]あなたの体は{0}。
 
 {1}</Text>
   <Text key="UI.Healing.Health.12">変異なし</Text>
-  <Text key="UI.Healing.Health.13">変異薬・混沌で体が永続的に変わることがある。</Text>
   <Text key="UI.Healing.Health.14">身体の記録    /    {0}    /    {1}</Text>
   <Text key="UI.Healing.Health.15">[Tab] 傷 / 属性耐性 / 突然変異</Text>
   <Text key="UI.Informants.JournalTabs.01">[Tab] 追跡中 / 不要な情報 / 生活の知恵 / 生物</Text>
@@ -2019,7 +1982,7 @@ v 生育中  V 収穫期
   <Text key="UI.Records.Service.04">松明・食料・薬・交換品。まれに義手・義足。製薬や道具作りを習える。</Text>
   <Text key="UI.Records.Service.05">食事付きの宿泊（5 G）。</Text>
   <Text key="UI.Records.Service.06">周辺地図の発行、他国への工作。</Text>
-  <Text key="UI.Records.Service.07">解毒・治療（12 G）。欠損再生は教会（{0}）で。</Text>
+  <Text key="UI.Records.Service.07">解毒・治療（12 G）。</Text>
   <Text key="UI.Records.Service.08">全身再生（{0} G）。傷と傷跡を癒し、欠損・義肢を生身に戻す。</Text>
   <Text key="UI.Records.Service.09">地元の住民が暮らす。</Text>
   <Text key="UI.Records.Service.10">衛兵の詰め所。昼夜交代で巡回。</Text>
@@ -2075,7 +2038,7 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.01">旅の手引き</Text>
   <Text key="UI.Records.Help.02">操作早見表</Text>
   <Text key="UI.Records.Help.03">右欄の見方</Text>
-  <Text key="UI.Records.Help.04">上段   世界・気温・日時・現在地
+  <Text key="UI.Records.Help.04">上段   世界・日時・現在地
 中段   HP・MP・満腹度・重傷3か所
 水中   息の残り
 下段   近くの生物。赤は敵、青緑は仲間。
@@ -2136,7 +2099,7 @@ o  食卓    h  腰掛け
 竜を倒し、不老不死の血を授かれば{0}。その後も旅は続く。</Text>
   <Text key="UI.Records.Help.14">02   最初の一日</Text>
   <Text key="UI.Records.Help.15">[V] 酒場へ
-[T] 隣の相手と話す。噂を聞くか、傭兵を雇う。
+[Shift+I] 隣の相手と話す。噂を聞くか、傭兵を雇う。
 [r] 鑑定の魔法書を読む
 [J] 確実な情報を選んで地図を開く</Text>
   <Text key="UI.Records.Help.16">03   歩く・調べる</Text>
@@ -2150,7 +2113,9 @@ o  食卓    h  腰掛け
 植物は食べると効能、鑑定すると繁殖方法も分かる。
 [/] ログ</Text>
   <Text key="UI.Records.Help.18">04   街と仲間</Text>
-  <Text key="UI.Records.Help.19">[T] 会話・売買・鑑定・救出・餌付け
+  <Text key="UI.Records.Help.19">[t] 薬や植物、包帯で部位を手当てする。
+[Shift+F] 品物を投げる。
+[Shift+I] 会話・売買・鑑定・救出・餌付け
 [Shift+I] → 方向で隣の相手に干渉。ペットの命名や攻撃もここから。
 [V] 街案内
 [@] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
@@ -2162,7 +2127,7 @@ o  食卓    h  腰掛け
 薬は近接武器と矢にも塗れる。近接武器は技能に応じて10～50回命中すると剥がれる。
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
-[r] 魔法書・技術書・巻物を読む
+[r] 魔法書・技能書・巻物を読む
 [d] 足元に置く　[g] 拾う。同じ品が複数なら個数を指定。矢は束数、金貨は枚数。空欄で全部。
 [m] 魔法・技能。Tabで切替。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
 窃盗は足元か隣の品・所持品・装備が対象。見つかると好感度が下がり、街では衛兵が追ってくる。
@@ -2253,11 +2218,10 @@ R 鉱石  ◆ 宝石  O 支柱
 [I] 手持ちの容器を開く
 [Tab] しまう・取り出す</Text>
   <Text key="UI.Records.Help.49">14   傷と治療</Text>
-  <Text key="UI.Records.Help.50">[h] 部位、傷、欠損と内傷の確率
-[Tab] 耐性・変異
+  <Text key="UI.Records.Help.50">[h] 部位・傷・痛みの確認   [Tab] 耐性・変異
+[t] 品と部位を選んで手当て
 
-内傷は外側の損傷の半分。
-飲むと全体HPと全身の傷が癒える。接触では触れた部位だけが癒える。
+出血には包帯や自治。治癒は全体HPと触れた部位を回復する。
 
 欠損は再生の薬・術か教会で治す。義手・義足は雑貨屋で買い [I] で装着。</Text>
   <Text key="UI.Records.Help.51">15   武具と熟練度</Text>
@@ -2290,19 +2254,19 @@ R 鉱石  ◆ 宝石  O 支柱
 灯油瓶で鞄や装備を水と冷気から守れる。</Text>
   <Text key="UI.Records.Help.59">19   棚と支払い</Text>
   <Text key="UI.Records.Help.60">金色の = は商品棚。
-[g] 棚の方角を選んで取る   [t] 店主の方角を選んで支払う
+[g] 棚の方角を選んで取る   [Shift+I] 店主の方角を選んで支払う
 [I] 返品
 
 未払いで外に出るか壁を壊すと、店主や衛兵が敵対する。</Text>
   <Text key="UI.Records.Help.61">20   街道と根城</Text>
   <Text key="UI.Records.Help.62">[X] 道標・遺体を調べる
 [A] 看板に書く
-[T] 行商人と取引。次の街を聞く。
+[Shift+I] 行商人と取引。次の街を聞く。
 
 盗賊は遺体から装備を奪う。根城を破壊すれば周囲の安全が戻る。</Text>
   <Text key="UI.Records.Help.63">21   家族と継承</Text>
   <Text key="UI.Records.Help.64">[Shift+P] 家系
-[T] 親しい成人に求婚
+[Shift+I] 親しい成人に求婚
 [Shift+R] 伴侶のそばで特別な休息
 
 死亡時は2秒待って [Enter] で墓碑へ。
@@ -2317,7 +2281,7 @@ R 鉱石  ◆ 宝石  O 支柱
 魔術師   魔法書と巻物。次回入荷分を注文可。
 盗賊     盗品の買取、奴隷の取引。</Text>
   <Text key="UI.Records.Help.67">23   捕虜と反乱</Text>
-  <Text key="UI.Records.Help.68">[Shift+I] → 方向 → 攻撃する。全体HPが0になると気絶。致命部位を失うと死亡する。
+  <Text key="UI.Records.Help.68">[Shift+I] → 方向 → 攻撃する。全体HPが20%以下になると気絶。致命部位を失うと死亡する。
 [Shift+P] 捕虜と待遇。隣で気絶・麻痺した成人を拘束。独房か檻に収容する。
 
 面会は1時間おき。意志が尽きると従う。待遇が悪いと反乱を招く。</Text>
@@ -2334,17 +2298,17 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Records.Help.74">[Shift+G] 海・川・池の岸で水面の方角を選んで釣る。
 竿と餌は市場で買える。一投に餌1個。
 
-[Shift+F] 料理・解体。焚火か旅鍋で焼く。食材2点と調味料で試作可。加熱後も毒や人肉に注意。
+[Shift+C] 料理・解体。焚火か旅鍋で焼く。食材2点と調味料で試作可。加熱後も毒や人肉に注意。
 
 [A] と殺用ナイフ。隣の気絶者を解体して肉と臓器を得る。相手は死ぬ。</Text>
   <Text key="UI.Records.Help.75">27   鍛冶と道具作り</Text>
-  <Text key="UI.Records.Help.76">[T] 鍛冶屋で武具、市場で道具の製法を習う。
-[Shift+F] 作業台と材料を確認して製作。
+  <Text key="UI.Records.Help.76">[Shift+I] 鍛冶屋で武具、市場で道具の製法を習う。
+[Shift+C] 作業台と材料を確認して製作。
 
 不要な装備は解体して材料にできる。鍛冶の上達で品質と品のLvが上がる。</Text>
   <Text key="UI.Records.Help.77">28   製薬・製本と読書</Text>
-  <Text key="UI.Records.Help.78">[T] 魔法店で製法を習う
-[Shift+F] 調薬台で製薬、写本机で製本
+  <Text key="UI.Records.Help.78">[Shift+I] 魔法店で製法を習う
+[Shift+C] 調薬台で製薬、写本机で製本
 
 [r] 魔法書を読む。成功で5～30回分。失敗すると混乱や暴走もある。
 通常の本は3～5回、強い術は1～2回で崩れる。
@@ -2352,14 +2316,14 @@ R 鉱石  ◆ 宝石  O 支柱
 [m] 灰色の術は残り0回。再読で補充。
 巻物は使い切り。</Text>
   <Text key="UI.Records.Help.79">29   栽培と繁殖</Text>
-  <Text key="UI.Records.Help.80">[Shift+F] 栽培・採取
+  <Text key="UI.Records.Help.80">[Shift+C] 栽培・採取
 
-草原や村で採取。市場でも種・種菌を買える。適温の土地で種まき、水やり、収穫。
+草原や村で採取。市場でも種・種菌を買える。自生地で種まき、水やり、収穫。
 
 地下茎の侵入には根の仕切りを。毒草や胞子に注意。</Text>
   <Text key="UI.Records.Help.81">30   薬と呪文の研究</Text>
   <Text key="UI.Records.Help.82">[Shift+H] → 研究で処方の由来を読む。
-[Shift+F] 液体を採取し、薬を作る。
+[Shift+C] 液体を採取し、薬を作る。
 
 薬と術は発生手段・発動条件・効能の組み合わせ。接触や吸入で作用が異なる。</Text>
   <Text key="UI.Records.Help.83">31   照準と残る効果</Text>
@@ -2373,11 +2337,11 @@ R 鉱石  ◆ 宝石  O 支柱
 光線は貫通。弾は手前で止まる。爆発や薬液は自分も巻き込む。</Text>
   <Text key="UI.Records.Help.85">32   依頼と報酬</Text>
   <Text key="UI.Records.Help.86">[Shift+J] 掲示板 ? の近くで依頼を見る。野外では受注分を表示。
-[T] 依頼人と話して受注・報告。
+[Shift+I] 依頼人と話して受注・報告。
 
 指定の品を届けるか、名指しの敵を倒す。期限内に報告すると報酬と好感度を得る。</Text>
   <Text key="UI.Records.Help.87">33   酒場の情報屋</Text>
-  <Text key="UI.Records.Help.88">[V] 酒場 → [T] 情報屋
+  <Text key="UI.Records.Help.88">[V] 酒場 → [Shift+I] 情報屋
 
 噂、確かな情報、生活の知恵を買える。鑑定も可能。
 目撃した生物なら調査を依頼できる。代金は相手のLv次第。
@@ -2395,23 +2359,23 @@ R 鉱石  ◆ 宝石  O 支柱
 
 掘っても梯子はできない。[B] で階段を作る。</Text>
   <Text key="UI.Records.Help.93">36   建築と家具</Text>
-  <Text key="UI.Records.Help.94">[T] 店主に工法を習う
+  <Text key="UI.Records.Help.94">[Shift+I] 店主に工法を習う
 [B] → 方向   [5] [.] 足元
 [Tab] 地形・家具
 工法と材質を選んで建築。設置済みのものを選んで利用・解体。
 
 前の工法を記憶。作業中も時間は進む。</Text>
   <Text key="UI.Records.Help.95">37   全体HPと気絶</Text>
-  <Text key="UI.Records.Help.96">全体HPが0で気絶。半分で復帰。
-頭・首・胴の傷は全体HPに2倍の被害。
+  <Text key="UI.Records.Help.96">全体HPが20%以下で気絶。30%以上で復帰。0未満で死亡。
 頭・首・胴・脳の欠損は即死。
 
-臓器不全は全体HPが0で死亡。欠損再生が必要。
+痛みは攻撃と詠唱を妨げる。出血は止血で抑えよう。
+濡れると火炎に強くなり、電撃に弱くなる。
 
-全体HPのない敵は気絶しない。「不死の骸」は頭を壊すまで動く。</Text>
+[h] 体調  [t] 手当て</Text>
   <Text key="UI.Records.Help.97">38   性格と賢さ</Text>
   <Text key="UI.Records.Help.98">[X] 目立つ性格3つと賢さ
-[T] 家族と交友関係
+[Shift+I] 家族と交友関係
 
 性格は相性と交渉に影響する。賢い敵ほど薬や術を使い分ける。</Text>
   <Text key="UI.Records.Help.99">39   魔法杖</Text>
@@ -2427,7 +2391,7 @@ R 鉱石  ◆ 宝石  O 支柱
 [X] 室内で家具を調査
 [Shift+H] 家具の来歴</Text>
   <Text key="UI.Records.Help.105">42   住民同士の争い</Text>
-  <Text key="UI.Records.Help.106">[T] 家族と交友関係
+  <Text key="UI.Records.Help.106">[Shift+I] 家族と交友関係
 
 親しさが−75以下なら険悪。喧嘩が決闘に発展することもある。住民を殺すと衛兵が鎮圧に向かう。</Text>
   <Text key="UI.Records.Help.107">43   橋の建設</Text>
@@ -2511,9 +2475,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Research.ResearchLine.03">液体    </Text>
   <Text key="UI.Research.ResearchLine.04">薬と呪文の系譜    /    </Text>
   <Text key="UI.Restoration.ProsthesisActions.01">{0}に{1}を装着</Text>
-  <Text key="UI.Restoration.ProsthesisActions.02">
-
-教会で全身再生を受けると生身に戻る。</Text>
   <Text key="UI.Restoration.ProsthesisActions.03">破損している</Text>
   <Text key="UI.Restoration.ProsthesisActions.04">装着できる欠損部位がない</Text>
   <Text key="UI.Restoration.ChurchService.01">全身再生の奇跡    {0} G</Text>
@@ -2620,9 +2581,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Sidebar.DrawConditions.04">意識不明  HP{0}で復帰</Text>
   <Text key="UI.Sidebar.DrawConditions.05">毒{0}</Text>
   <Text key="UI.Sidebar.DrawConditions.06">飢餓</Text>
-  <Text key="UI.Sidebar.DrawConditions.07">冷え</Text>
-  <Text key="UI.Sidebar.DrawConditions.08">熱気</Text>
-  <Text key="UI.Sidebar.DrawConditions.09">体温回復中</Text>
   <Text key="UI.Sidebar.DrawConditions.10">乗船</Text>
   <Text key="UI.Sidebar.DrawConditions.11">筏</Text>
   <Text key="UI.Sidebar.DrawConditions.12">灯{0}</Text>

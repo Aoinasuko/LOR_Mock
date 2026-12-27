@@ -101,7 +101,8 @@ internal static class CombatVisuals
     internal static void Cast(Game g, Actor caster, Formula f, Arcana.Aim aim)
     {
         if (g.Frames == null || caster.Z != g.Player.Z) return;
-        int color = styles.GetValueOrDefault(SharedEffects.Of(f.Effects[0].Effect).Element, styles["spell"]).Color;
+        int color = styles.GetValueOrDefault(f.Effects[0].Element.Length > 0 ? f.Effects[0].Element : SharedEffects.Of(f.Effects[0].Effect).Element, styles["spell"]).Color;
+        if (f.Form == Shape.吐息) { Burst(g, caster.Z, aim.Cells, color); return; }
         if (aim.Path.Count > 0) Flight(g, caster, aim.Path, f.Form == Shape.光線, color);
         else if (f.Form == Shape.通常 && f.Offensive)
             Flight(g, caster, Sim.Line(caster.X, caster.Y, aim.X, aim.Y), false, color);

@@ -15,13 +15,13 @@
 
 草原・森林・ジャングルでは世界シードに基づき、128 マス四方の区画ごとに確率 40% で池の候補を置く。川や街道などとの重なりで形や広さが変わる。地図の記号は水色の `~`。砂漠のオアシスも池と同じ魚群を使う。
 
-基本成功率は海 36%、川 42%、池 48%。これに「釣り Lv − 1」の 2 倍、「器用 − 10」の 2 倍、竿と餌の `power` を加え、5～95% に収める。道具を指定しない場合は使える竿と餌からそれぞれ `power` が最大のものを使う。使える手が 1 本あればよい。
+基本成功率は海 36%、川 42%、池 48%。これに「釣り Lv − 1」の 2 倍、「器用 − 10」の 2 倍、竿と餌の `Power` を加え、5～95% に収める。道具を指定しない場合は使える竿と餌からそれぞれ `power` が最大のものを使う。使える手が 1 本あればよい。
 
 成功時は釣り 2 点と器用 4 点、失敗時は釣り 1 点と器用 1 点を得る。釣りは標準で 4 点ごとに Lv が上がる。[種族適性](Skills.md)が初期 Lv と経験値の倍率に反映される。
 
 ## 鮮魚の納品
 
-集落の[依頼掲示板](Errands.md)で **Shift＋J**、または住民に **T** で話しかけて受注する。依頼の詳細に魚種、必要な尾数、期限、おすすめの水域が出る。指定の魚を釣るか、店で同じ種類の鮮魚を買い、調理せずに依頼人へ届ける。別の魚、解体した切り身、料理、未精算の魚や盗品は渡せない。
+集落の[依頼掲示板](Errands.md)で **Shift＋J**、または住民に **Shift+I** で話しかけて受注する。依頼の詳細に魚種、必要な尾数、期限、おすすめの水域が出る。指定の魚を釣るか、店で同じ種類の鮮魚を買い、調理せずに依頼人へ届ける。別の魚、解体した切り身、料理、未精算の魚や盗品は渡せない。
 
 掲示の更新は 15 日ごと。通常の配達枠を 1 件残して空きがある集落では、標準で 60% の確率で鮮魚の注文が出る。候補はその世界に存在する無毒の魚のうち、いずれかの水域で抽選の重みが正の品種。おすすめの水域は、その世界の魚種を対象に各水域内での重みの割合から選ぶ。
 
@@ -31,24 +31,30 @@
 
 | ファイル | 設定 |
 | --- | --- |
-| [Items.xml](../XML/Items.xml) | `fishingRod` と `fishingBait` を `Tool` として定義。追加道具も `Tool` を使う |
-| [ShopStocks.xml](../XML/ShopStocks.xml) | 販売する店、入荷数と確率 |
-| [Skills.xml](../XML/Skills.xml) | `<Action id="fishing" name="釣り" points="4" />` と種族ごとの `Action:fishing` 適性 |
-| [Cooking.xml](../XML/Cooking.xml) | `Wild type="魚"` が世界生成時の品種候補、`Supply id="fish"` が基本の食材 |
-| [Fishing.xml](../XML/Fishing.xml) | 技能 ID、必要面積、成功率と上限・下限、竿・餌の ID、池の生成、水域ごとの抽選、鮮魚の依頼 |
+| [ToolDef](../XML/ToolDef/Tools.xml) | 竿 `fishingRod` と餌 `fishingBait` |
+| [ShopDef](../XML/ShopDef/General.xml) | 販売する店、入荷数と確率 |
+| [SkillDef](../XML/SkillDef/Skills.xml)・[RaceDef](../XML/RaceDef/Races.xml) | `fishing` は `Kind` が `Action` の技能。種族ごとの `Aptitudes/li/Skill` も同じID `fishing` を使う |
+| [FoodSourceDef](../XML/FoodSourceDef/Cooking.xml)・[IngredientDef](../XML/IngredientDef/Cooking.xml) | `Kind` が `Wild` で `Type` が `魚` の品種候補、基本食材 `fish` |
+| [FishingRuleDef](../XML/FishingRuleDef/Fishing.xml)・[PondDef](../XML/PondDef/Fishing.xml) | 技能 ID、必要面積、成功率と上限・下限、竿・餌の ID、池の生成 |
+| [CatchTableDef](../XML/CatchTableDef/Fishing.xml) | 水域別の成功率と魚種の抽選 |
+| [RequestDef](../XML/RequestDef/Fishing.xml) | 鮮魚の依頼 `fishingDelivery` |
 
-`Delivery` の `chance` は集落ごとの発注確率、`minCount` と `maxCount` は尾数の範囲、`goldPerFish` は 1 尾の基本報酬、`goodwill` は好感度の増加量。`chance="0"` で新規の注文を停止できる。依頼作成時には投げ先や餌が決まっていないため、下記の DLL による一投ごとの補正は候補選定に含めない。
+鮮魚の依頼の `Chance` は集落ごとの発注確率、`MinCount` と `MaxCount` は尾数の範囲、`GoldPerFish` は 1 尾の基本報酬、`Goodwill` は好感度の増加量。`<Chance>0</Chance>` で新規の注文を停止できる。依頼作成時には投げ先や餌が決まっていないため、下記の DLL による一投ごとの補正は候補選定に含めない。
 
-`Water` は `Sea`、`River`、`Pond` の 3 件。各水域の `Fish` で指定した名前は `Cooking.xml` の品種と一致させる。世界に存在する品種を対象に `weight` の比で抽選し、指定がなければ `defaultWeight` を使う。重み 0 で抽選から外れ、全候補が 0 なら投げられない。
+`CatchTableDef` は `Sea`、`River`、`Pond` の 3 件。`FoodSourceDef` の魚種は `Names` の中に `li` を並べ、1種ごとに `ID` と `Label` を指定する。たとえば `<li><ID>moonTrout</ID><Label>ムーントラウト</Label></li>` を川の目録に加えるときは、`River` の `FishList` に `<li><FishID>moonTrout</FishID><Weight>6</Weight></li>` と書く。表示名を変更しても魚種のIDは保つ。世界に存在する品種を対象に `Weight` の比で抽選し、指定がなければ `DefaultWeight` を使う。重み 0 で抽選から外れ、全候補が 0 なら投げられない。
 
-追加の独立した `Action` は英字で始まる ID と `name` が必要。ID に使える文字は半角英数字と `.`、`-`、`_`。DLL からは `ModApi.ActionSkills` で ID を列挙し、`ModApi.ActionSkillLevel(actor, id)` と `ModApi.PracticeAction(game, actor, id)` で参照・練習できる。ID に `Action:` は付けない。
+独立した技能を追加するときは `SkillDef` の `Kind` を `Action` にし、英字で始まる `ID` と `Label` を設定する。ID に使える文字は半角英数字と `.`、`-`、`_`。DLL からは `ModApi.ActionSkills` で ID を列挙し、`ModApi.ActionSkillLevel(actor, id)` と `ModApi.PracticeAction(game, actor, id)` で参照・練習できる。ID に `Action:` は付けない。
 
-水域固有の処理を追加する場合は `Water` の `class` に [Fishing_Behavior](../src/Content/Fishing/FishingData.cs) の派生クラスを完全修飾名で指定する。次の例は夜に特定の魚を釣りやすくする。
+水域固有の処理を追加する場合は `CatchTableDef` の `Class` に [Fishing_Behavior](../src/Content/Fishing/FishingData.cs) の派生クラスを完全修飾名で指定する。次の例は `XML/Patches` のパッチで川に夜釣りの処理を加える。夜間は無毒の魚の抽選の重みが3倍になる。
 
 ```xml
-<Fishing>
-  <Water id="River" op="merge" class="Example.NightFishing" />
-</Fishing>
+<DefPatches>
+  <DefPatch>
+    <Type>CatchTableDef</Type>
+    <ID>River</ID>
+    <Set><Class>Example.NightFishing</Class></Set>
+  </DefPatch>
+</DefPatches>
 ```
 
 ```csharp
@@ -59,7 +65,7 @@ namespace Example;
 public sealed class NightFishing : Fishing_Behavior
 {
     public override int Weight(FishingContext context, WildFood fish, int weight) =>
-        (context.Minute < 360 || context.Minute >= 1080) && fish.Name == "ムーントラウト"
+        (context.Minute < 360 || context.Minute >= 1080) && fish.Poison == 0
             ? weight * 3 : weight;
 }
 ```

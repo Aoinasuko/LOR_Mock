@@ -52,7 +52,7 @@ internal static class Exposure
             var trigger = e.Choice<Trigger>("trigger");
             var plant = Flora.Founder(id) ?? throw e.Error($"未知の植物 {id} です。");
             if ((Air(method) ? plant.Spores : plant.Touch) == 0)
-                throw e.Error($"{id} の放出強度を Plants.xml に指定してください。");
+                throw e.Error($"{id} の放出強度を PlantDef に指定してください。");
             if ((!Air(method) && !surfaces.Contains(method)) || !paths[method].Contains(trigger) ||
                 !known.TryAdd((id, Air(method)), new(e.Choice<Essence>("effect"), 1, 100, method, trigger)))
                 throw e.Error("発生手段と発動条件の不一致、または同じ種で経路が重複しています。");
@@ -80,7 +80,7 @@ internal static class Exposure
                 {
                     var path = known.GetValueOrDefault((plant.Id, airborne)) ?? (airborne ?
                         new(Essence.Poison, 1, 100, Delivery.胞子, Trigger.吸入) : new(Essence.Pain, 1, 100, Delivery.分泌液, Trigger.接触));
-                    recipes.Add(path with { Power = strength });
+                    recipes.Add(path with { Power = strength, Element = plant.Element });
                     return;
                 }
                 Delivery[] routes = !airborne ? surfaces : plant.Type == "キノコ" ?
@@ -138,7 +138,7 @@ internal static class Exposure
 
     internal static bool Enters(Game g, Actor a, Dose d, Encounter eventKind)
     {
-        bool inhaled = eventKind is Encounter.Drift or Encounter.Spell &&
+        bool inhaled = eventKind is Encounter.Drift or Encounter.Spell or Encounter.Stay && !a.HasTrait("Breathless") &&
             (Air(d.Method) || d.Method == Delivery.飛沫) && a.Protection <= 0 &&
             !a.Marine && !(a.Z < 0 && g.At(a.X, a.Y, a.Z).Aquatic);
         bool wound = a.Wounds.Count > 0 || a.Hp.Where((hp, slot) => hp < a.MaxHp[slot]).Any();
@@ -148,8 +148,8 @@ internal static class Exposure
             Trigger.滞在 => eventKind == Encounter.Stay,
             Trigger.吸入 => inhaled,
             Trigger.傷口 => wound,
-            Trigger.高温 => a.Burning > 0 || Sim.Temperature(g, a.X, a.Y, a.Z) >= 35,
-            Trigger.水濡れ => g.At(a.X, a.Y, a.Z).Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis,
+            Trigger.高温 => a.Burning > 0 || Sim.FireAt(g, a.X, a.Y, a.Z),
+            Trigger.水濡れ => a.WetTurns > 0 || g.At(a.X, a.Y, a.Z).Terrain is Terrain.Water or Terrain.Sea or Terrain.Oasis,
             Trigger.体内 => eventKind is Encounter.Swallow or Encounter.Arrow ||
                 d.Method == Delivery.魔力波 || inhaled || wound ||
                 d.Method == Delivery.棘 && Gear.At(a, WearSlot.Arms) is not { Durability: > 0 },
@@ -160,15 +160,17 @@ internal static class Exposure
     public static bool LocalHealing(Dose dose, Encounter encounter) =>
         dose.Effect == Essence.Heal && dose.When == Trigger.接触 && encounter != Encounter.Swallow;
 
-    public static bool Apply(Game g, Actor target, Dose d, Encounter encounter, int bonus = 0, Actor? source = null, bool magic = false, int? hitSlot = null)
+    public static bool Apply(Game g, Actor target, Dose d, Encounter encounter, int bonus = 0, Actor? source = null, bool magic = false, int? hitSlot = null, bool reflectable = true, Item? appraisal = null)
     {
         if (!target.Alive || !Enters(g, target, d, encounter) || d.Chance < 100 && g.Roll(100) >= d.Chance)
             return false;
         if (d.Content is { } content) g.Payloads.TryAdd(Sim.PayloadKey(d.Effect, d.Seed), content);
-        // Drinking also activates contact doses. Once swallowed, even these
-        // heal internally. An internal dose on an arrow likewise ignores the hit slot.
-        int? contact = LocalHealing(d, encounter) ? hitSlot ?? Sim.HealingContact(g, target) : null;
-        Flora.Apply(g, target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), source, magic || encounter == Encounter.Spell, d.Seed, contactSlot: contact);
+        bool internalHit = encounter == Encounter.Swallow || d.When is Trigger.体内 or Trigger.吸入;
+        int? contact = d.When == Trigger.吸入 ? CommonEffects.InternalPart(g, target) : internalHit ? null : hitSlot;
+        bool landed = Flora.TryApply(g, target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), source, magic || encounter == Encounter.Spell,
+            d.Seed, contactSlot: contact, element: d.Element, wound: d.Wound, internalHit: internalHit, reflectable: reflectable, appraisal: appraisal, followUp: d.OnHit);
+        if (landed && d.Effect != Essence.Tick && d.OnHit != null && source != null)
+            HitSpells.Fire(g, source, target, d.OnHit, d.Seed);
         return true;
     }
 
@@ -180,7 +182,7 @@ internal static class Exposure
             if (!a.Alive) break;
             if (Air(d.Method) != air) continue;
             if (Apply(g, a, d, air ? Encounter.Drift : Encounter.Handle, source: source) && a == g.Player)
-                g.Log(Loc.T("Battle.Exposed", plant.Name, Loc.Label(d.Method.ToString())));
+                g.Log(Loc.T("Battle.Exposed", plant.Display(g.Player), Loc.Label(d.Method.ToString())));
         }
     }
 

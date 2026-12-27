@@ -1,10 +1,14 @@
 namespace Resanagia;
 
-public enum ArtForm { Strike, Sweep, Flurry, Wave, Guard, Breath, Pierce, Bash }
+public enum ArtForm { Strike, Sweep, Flurry, Guard, Breath, Bash, Gaze, Mist, Self }
 
 public sealed record MartialArt(int Id, string Name, int Year, int SiteId, string Origin, ArtForm Form,
     string Equipment, int Level, int Cooldown, int Power, int Range, int Hits, string OnUse,
-    string OnHit, int Strength, int Chance, int Duration, bool Ancient);
+    string OnHit, int Strength, int Chance, int Duration, bool Ancient)
+{
+    public string? Ability { get; init; }
+    public bool HasManual => Form is not (ArtForm.Gaze or ArtForm.Mist);
+}
 
 public partial class Game
 {

@@ -111,7 +111,7 @@ internal sealed partial class Adventure
         Facility.Market => Loc.T("UI.Records.Service.04"),
         Facility.Inn => Loc.T("UI.Records.Service.05"),
         Facility.Hall => Loc.T("UI.Records.Service.06"),
-        Facility.Temple => Loc.T("UI.Records.Service.07", FacilityMark(Facility.Church).Glyph),
+        Facility.Temple => Loc.T("UI.Records.Service.07"),
         Facility.Church => Loc.T("UI.Records.Service.08", Restoration.Fee),
         Facility.Home => Loc.T("UI.Records.Service.09"),
         _ => Loc.T("UI.Records.Service.10")

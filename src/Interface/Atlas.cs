@@ -134,7 +134,7 @@ internal sealed partial class Adventure
         else
         {
             string height = t0.Aquatic ? Loc.T("UI.Atlas.DrawAtlas.21", t0.Depth) : Loc.T("UI.Atlas.DrawAtlas.22", t0.Height);
-            c.Print(102, 7, $"{Biomes[(int)t0.Biome]}  {height}  {Sim.Temperature(g, lookX, lookY, 0)}℃", Paper);
+            c.Print(102, 7, $"{Biomes[(int)t0.Biome]}  {height}", Paper);
             var place = sites.FirstOrDefault(s => s.Id == t0.SiteId);
             if (place != null)
             {

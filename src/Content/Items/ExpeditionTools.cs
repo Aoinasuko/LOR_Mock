@@ -27,6 +27,8 @@ public sealed class Item_Expedition : Item_Usable
         use = settings.Choice<Action>("use");
     }
 
+    internal bool Dressing => use is Action.Bandage or Action.Splint;
+    internal bool Bandage => use == Action.Bandage;
     internal bool IsRope => use == Action.Rope;
     internal int Strength(Item item) => use switch
     {
@@ -140,10 +142,8 @@ public sealed class Item_Expedition : Item_Usable
                 game.Log(Loc.T("Daily.Repaired", worn.Label, worn.Durability));
                 break;
             case Action.Waterskin:
-                bool hot = user.Exposure > 0 && Sim.ThermalStress(game, user).Heat > 0;
-                if (!item.DrinkingWater && !hot && user.Burning == 0) return Cannot();
+                if (!item.DrinkingWater && user.Burning == 0) return Cannot();
                 if (!item.DrinkingWater) Sim.Extinguish(game, user);
-                if (hot) user.Exposure = Math.Max(0, user.Exposure - power);
                 if (item.DrinkingWater)
                 {
                     game.Log(Loc.T("Drink.Skin"));
@@ -151,8 +151,8 @@ public sealed class Item_Expedition : Item_Usable
                 }
                 return Used("Daily.Splash");
             case Action.HandWarmer:
-                if (user.Exposure <= 0 || Sim.ThermalStress(game, user).Cold <= 0) return Cannot();
-                user.Exposure = Math.Max(0, user.Exposure - power);
+                if (user.WetTurns <= 0) return Cannot();
+                user.WetTurns = Math.Max(0, user.WetTurns - power);
                 return Used("Daily.Warm");
             case Action.CharcoalTablets:
                 if (user.Poison + user.NervePoison + user.HiddenPoison <= 0) return Cannot();
@@ -202,9 +202,16 @@ public static partial class Sim
 
     internal static bool DressWound(Game g, Actor a, bool splint, int amount)
     {
-        var injury = a.Wounds.Where(w => !w.Permanent && !AnatomyRules.Missing(a, w.Slot) &&
-            (splint ? w.Slot is >= 2 and <= 5 : w.Name == "切傷")).MaxBy(w => w.Loss);
+        if (!splint && a.CareSlot >= 0 && (a.OpenStumps & 1UL << a.CareSlot) != 0)
+        {
+            Regenerate(a, a.CareSlot, 1);
+            g.Log(Loc.T("Daily.Treat", Loc.Label(BodyPart(a, a.CareSlot))));
+            return true;
+        }
+        var injury = a.Wounds.Where(w => (a.CareSlot < 0 || w.Slot == a.CareSlot) && !w.Permanent && !AnatomyRules.Missing(a, w.Slot) &&
+            (splint ? w.Slot is >= 2 and <= 5 : w.Id is "Cut" or "Puncture" || w.Bleeding)).MaxBy(w => w.Loss);
         if (injury == null) return false;
+        injury.Staunched = true;
         int old = a.Hp[injury.Slot];
         Treat(a, injury.Slot, amount, natural: true, injury);
         int restored = a.Hp[injury.Slot] - old;

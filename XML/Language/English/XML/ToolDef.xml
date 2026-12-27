@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="fishingRod" name="Fishing Rod" appearance="Slender rod" effect="Use with bait from the shore of a sea, river or pond." />
+  <Def id="fishingBait" name="Fishing Bait" appearance="Packet of bait" effect="Use with a fishing rod. Each cast consumes one bait, even on a miss." />
+  <Def id="lantern" name="Lantern" appearance="Copper lamp" effect="Burns for {power} turns per 25 durability. Refill with lamp oil." />
+  <Def id="rope" name="Hemp rope" appearance="Coiled rope" effect="Descend a nearby shaft or cliff up to {power} floors. The rope stays for return trips. If it burns, climbers fall." />
+  <Def id="tinderbox" name="Tinderbox" appearance="Scorched box" effect="Light a cooking fire for {power} turns without a torch." />
+  <Def id="compass" name="Compass" appearance="Dial with a needle" effect="On the surface, find the bearing and distance to the nearest other known settlement." />
+  <Def id="spyglass" name="Spyglass" appearance="Collapsible tube" effect="Survey up to {power} map cells away from high ground by daylight." />
+  <Def id="bandage" name="Bandage" appearance="Roll of white cloth" effect="Treat up to {power} points of the deepest cut. Single use." />
+  <Def id="splint" name="Splint" appearance="Cloth-bound board" effect="Treat one arm or leg wound for up to {power} points. Cannot treat frostbite or missing limbs. Single use." />
+  <Def id="whetstone" name="Whetstone" appearance="Flat stone" effect="Restore {power} durability to the most worn equipped weapon." />
+  <Def id="sewingKit" name="Sewing kit" appearance="Needle and thread" effect="Restore {power} durability to the most worn equipped cloth or hide armor." />
+  <Def id="waterskin" name="Waterskin" appearance="Stoppered skin" effect="Douse yourself to put out flames and reduce heat stress by {power}. Single use." />
+  <Def id="bedroll" name="Bedroll" appearance="Thick roll of fur" effect="When carried directly, sleep as well as in a bed. Sleep duration: {power} h." />
+  <Def id="handbell" name="Handbell" appearance="Small bell" effect="Wake all sleeping creatures within {power} steps, friend or foe." />
+  <Def id="airBladder" name="Air bladder" appearance="Inflated skin" effect="Recover up to {power} breath underwater. Single use." />
+  <Def id="smellingSalts" name="Smelling salts" appearance="Pungent vial" effect="Reduce drowsiness and dizziness by {power} each. Single use." />
+  <Def id="lampOil" name="Lamp oil" appearance="Vial of oil" effect="Refill a lantern or oil gear and containers against water and frost. Single use." />
+  <Def id="charcoalTablets" name="Medicinal charcoal" appearance="Black pellets" effect="Reduce poisoning by {power} points. Single use." />
+  <Def id="handLens" name="Hand lens" appearance="Quartz with a handle" effect="Search for traps and hidden doors once with a bonus of {power}." />
+  <Def id="trailChalk" name="Trail chalk" appearance="White stick" effect="Set your current surface location as a travel destination, replacing any previous marker." />
+  <Def id="handWarmer" name="Hand warmer" appearance="Warm pouch" effect="Reduce cold stress by {power}. Single use." />
+  <Def id="baitNet" name="Bait net" appearance="Small net" effect="Collect {power} pieces of bait at a fishing spot." />
+  <Def id="loggingAxe" name="Wood Axe" />
+  <Def id="butcherKnife" name="Butcher's Knife" />
+  <Def id="shovel" name="Shovel" effect="[D] Dig a pit beneath your feet. Descend using a rope or build stairs." />
+  <Def id="hoe" name="Hoe" appearance="Long-handled farm tool" effect="Till grass or soil underfoot. Wild plants cannot invade tilled ground." />
+  <Def id="pickaxe" name="Pickaxe" />
+  <Def id="prosthetic-arm" name="Prosthetic Arm" />
+  <Def id="prosthetic-leg" name="Prosthetic Leg" />
+  <Def id="alchemyUrn" name="Crucible" effect="Ancient vessel" />
+  <Def id="greatFeather" name="Flight Feather" effect="Ancient vessel" />
+  <Def id="artificialEye" name="Glass Eye" effect="Ancient vessel" />
+  <Def id="flute" name="Flute" effect="Ancient vessel" />
+  <Def id="warHorn" name="Horn" effect="Ancient vessel" />
+  <Def id="foldingFan" name="Fan" effect="Ancient vessel" />
+  <Def id="astrolabe" name="Astrolabe" effect="Ancient vessel" />
+  <Def id="pendulum" name="Pendulum" effect="Ancient vessel" />
+  <Def id="hourglass" name="Hourglass" effect="Ancient vessel" />
+  <Def id="rainChime" name="Bell" effect="Ancient vessel" />
+  <Def id="seedPurse" name="Seed Pouch" effect="Ancient vessel" />
+  <Def id="chalice" name="Cup" effect="Ancient vessel" />
+  <Def id="conch" name="Conch" effect="Ancient vessel" />
+  <Def id="linenVeil" name="Linen Cloth" effect="Ancient vessel" />
+  <Def id="fang" name="Fang" effect="Ancient vessel" />
+  <Def id="bronzeMirror" name="Mirror" effect="Ancient vessel" />
+  <Def id="needle" name="Needle" effect="Ancient vessel" />
+  <Def id="wardKey" name="Key" effect="Ancient vessel" />
+  <Def id="pillow" name="Pillow" effect="Ancient vessel" />
+  <Def id="carvedDie" name="Die" effect="Ancient vessel" />
+  <Def id="drum" name="Drum" effect="Ancient vessel" />
+  <Def id="stamp" name="Seal" effect="Ancient vessel" />
+  <Def id="quill" name="Quill" effect="Ancient vessel" />
+  <Def id="wolfVisor" name="Mask" effect="Ancient vessel" />
+  <Def id="manaCell" name="Capacitor" effect="Ancient vessel" />
+  <Def id="worryStone" name="Polished Stone" effect="Ancient vessel" />
+  <Def id="windChimes" name="Wind Chime" effect="Ancient vessel" />
+  <Def id="crownSeat" name="Rainbow mushroom stool" effect="Rest on a soft mushroom cap." />
+  <Def id="crownHerb" name="Hanging dew garden" effect="Dewdrops on the leaves ease poisoning." />
+  <Def id="crownBed" name="Petal hammock" effect="Sleep among petals to heal faster." />
+  <Def id="crownLamp" name="Floating firefly lamp" effect="Lights up the surroundings." />
+  <Def id="crownScope" name="Skywatch telescope" effect="Chart distant lands. Higher floors offer a wider view." />
+  <Def id="crownNectar" name="Nectar cask" effect="Ferment nuts or vegetables into a mana-restoring drink." />
+  <Def id="crownDummy" name="Bough dummy" effect="Practice with a weapon or bare hands." />
+  <Def id="crownChime" name="Lily bell" effect="Its clear tone grants a protective ward." />
+  <Def id="crownAging" name="Wind-curing rack" effect="Hang meat or fish to cure it." />
+  <Def id="crownHearth" name="Stump hearth" effect="Warms nearby creatures and provides a cooking fire." />
+  <Def id="crownGrill" name="Leaf grill" effect="Grill ingredients over hot coals." />
+  <Def id="crownRation" name="Trail press" effect="Press bread, nuts, vegetables or eggs into trail rations." />
+  <Def id="crownWell" name="Canopy well" effect="Cool water puts out flames and eases heat stress." />
+  <Def id="crownKiln" name="Root-clay kiln" effect="Turn wood into charcoal for campfires." />
+  <Def id="crownCoal" name="Kiln charcoal" effect="Light a campfire." />
+</Language>

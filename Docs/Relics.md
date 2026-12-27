@@ -15,7 +15,7 @@
 **J → Tab** で「不要な情報」を開くと、売却や投棄の後も「入手済」の項目から製作記録を読み返せる。
 
 - **Shift+H の年代記**で赤い製作記録を選ぶと、品名、来歴、関連する建物とその由来を読める。所在地が判明していれば Enter で地図を開ける。
-- **T で聞き込み**を行う。証言が確実になると、**J の情報一覧**に由来、地表の入口、目的階とその階の中央から見た位置、未鑑定時の外見が表示される。拾った装備の情報は「不要な情報」へ移る。
+- **Shift+I で聞き込み**を行う。証言が確実になると、**J の情報一覧**に由来、地表の入口、目的階とその階の中央から見た位置、未鑑定時の外見が表示される。拾った装備の情報は「不要な情報」へ移る。
 - 装備はその世界で一点限り。売却、拾得、落命によって所持者が変わっても、年代記の製作記録には同じ品物の ID が残る。
 
 鑑定後は **I → 品物を選んで Enter → 博物館に登録** で保存できる。次の世界からもタイトルの **M** で参照できる。[博物館の操作と保存先](Museum.md)
@@ -34,16 +34,21 @@
 | 技量の神 | 20 | 夜盗がこれを奉納した翌朝、宝物庫の警備を任された。最初の仕事は自分の抜け道を塞ぐことだった。 |
 | 豊穣の神 | 20 | 神の豊年祭で一番大きな南瓜を割ると、種に埋もれたこの品が転がり出た。 |
 
-[FaithOrigins.xml](../XML/FaithOrigins.xml) の `relicChance` は古代や建設事業・戦争・滅亡・研究から生まれた唯一品に逸話を添える確率。標準は 30%。工房が伝えた一組の製法と技術の改良品には `workshopChance` の 15% で添える。同じ工房が一緒に発表した五つの品や、流通する同じ型の複製には同じ話が伝わる。
+[RelicRuleDef](../XML/RelicRuleDef/Relics.xml) の `FaithRelicChance` は古代や建設事業・戦争・滅亡・研究から生まれた唯一品に逸話を添える確率。標準は 30%。工房が伝えた一組の製法と技術の改良品には `FaithWorkshopChance` の 15% で添える。同じ工房が一緒に発表した五つの品や、流通する同じ型の複製には同じ話が伝わる。
 
-神を一柱選び、`sharedChance` の 40% で共通の話、残りでその神固有の話を選ぶ。専用の話がない神にも共通の話を使える。同じ神名で同じ逸話をすでに語っていれば同じ組の次の候補を使い、全て語り終えていれば元の来歴だけを残す。来歴の抽選は世界の歴史や品物の性能の乱数に影響しない。
+神を一柱選び、`FaithSharedChance` の 40% で共通の話、残りでその神固有の話を選ぶ。専用の話がない神にも共通の話を使える。同じ神名で同じ逸話をすでに語っていれば同じ組の次の候補を使い、全て語り終えていれば元の来歴だけを残す。来歴の抽選は世界の歴史や品物の性能の乱数に影響しない。
 
-MOD の `XML/FaithOrigins.xml` に以下のような要素を追加できる。`id` は重複しない名前、`faith` は [Faiths.xml](../XML/Faiths.xml) の神の ID。共通の話では `faith` を省く。`origin` には置換語 `{god}` を入れる。たとえば `Magic` の神がセレノアなら「セレノアの塔」と表示される。[英訳](../XML/Language/English/XML/FaithOrigins.xml)も同じ ID で指定できる。
+MOD の `XML/RelicOriginDef/Stories.xml` に[信仰にまつわる来歴](../XML/RelicOriginDef/FaithOrigins.xml)を追加できる。`ID` はほかの `RelicOriginDef` と重ならない名前にする。`Category` は `Faith`、`Faith` は [FaithDef](../XML/FaithDef/Faiths.xml) の神の ID。共通の話では `Faith` 要素を省く。`Origin` には置換語 `{god}` を入れる。たとえば `Magic` の神がセレノアなら「セレノアの塔」と表示される。[英訳](../XML/Language/English/XML/RelicOriginDef.xml)も同じ ID で指定できる。
 
 ```xml
-<FaithOrigins>
-  <Origin id="Example.Ink" faith="Magic" origin="{god}の塔でこれを記録した書記は、夜ごと色を変えるインクに悩まされた。"/>
-</FaithOrigins>
+<Defs>
+  <RelicOriginDef>
+    <ID>Example.Ink</ID>
+    <Category>Faith</Category>
+    <Faith>Magic</Faith>
+    <Origin>{god}の塔でこれを記録した書記は、夜ごと色を変えるインクに悩まされた。</Origin>
+  </RelicOriginDef>
+</Defs>
 ```
 
 ## 古代の唯一品
@@ -83,27 +88,41 @@ MOD の `XML/FaithOrigins.xml` に以下のような要素を追加できる。`
 | Prospect | 14% | 20% | 採掘隊の戦鎚や鎧 |
 | Charter | 6% | 20% | 巡察使の板金鎧、測量師の短剣など |
 
-採掘事業と通常の公共事業では、武具が生まれなかった場合に 10% の確率で道具が作られる。501 年以降も事件や発明に応じた抽選が続く。旅人の密告や集落の破壊でも同じ規則が働く。道具は古代から全世代を通して [Wonders.xml](../XML/Wonders.xml) の同じ効能の組み合わせを再使用しない。
+採掘事業と通常の公共事業では、武具が生まれなかった場合に 10% の確率で道具が作られる。501 年以降も事件や発明に応じた抽選が続く。旅人の密告や集落の破壊でも同じ規則が働く。道具は古代から全世代を通して [WonderDef](../XML/WonderDef/Wonders.xml) の同じ効能の組み合わせを再使用しない。
 
 ## XML の編集
 
-[Relics.xml](../XML/Relics.xml) の `ancientMin` と `ancientMax` で古代の品の点数を決める。下限は 1、上限は 1,000。各 `Ancient` は一意の `id`、装備の `base`、由来の `origin` を持つ。置換語は人名の `{name}` のみ。標準では 37 種の由来をひと通り使ってから再び抽選する。
+[RelicRuleDef](../XML/RelicRuleDef/Relics.xml) の `AncientMin` と `AncientMax` で古代の品の点数を決める。下限は 1、上限は 1,000。[AncientRelicDef](../XML/AncientRelicDef/Relics.xml) は一意の `ID`、装備の `Base`、由来の `Origin` を持つ。置換語は人名の `{name}` のみ。標準では 37 種の由来をひと通り使ってから再び抽選する。
 
-[AncientWonders.xml](../XML/AncientWonders.xml) の `chance` は標準の確定枠 5 点以外で道具を引く確率。0 の場合は古代の品をすべて武具にする。通常の道具用の来歴は霊薬・巻物・鞄・旅の手帳の 4 系列に各 25 種、計 100 種。各 `Origin` の `kind` と `id` で系列と翻訳を指定する。古代限定品の専用来歴は [AncientToolOrigins.xml](../XML/AncientToolOrigins.xml) に計 300 話ある。全ての古代の道具で [汎用の100話](../XML/ToolOrigins.xml) も 20% の確率で使う。
+同じ `RelicRuleDef` の `AncientWonderChance` は、標準の確定枠 5 点以外で道具を引く確率。0 の場合は古代の品をすべて武具にする。[通常の道具用の来歴](../XML/RelicOriginDef/AncientWonders.xml)は霊薬・巻物・鞄・旅の手帳の 4 系列に各 25 種、計 100 種。`RelicOriginDef` の `Category` に `AncientWonder`、`Kind` に系列を指定する。[古代限定品の専用来歴](../XML/RelicOriginDef/AncientToolOrigins.xml)は `Category` が `AncientTool` で、計 300 話ある。全ての古代の道具で `Category` が `Tool` の[汎用の100話](../XML/RelicOriginDef/ToolOrigins.xml) も `GenericToolChance` の確率で使う。標準は 20%。
 
-[RelicIncidents.xml](../XML/RelicIncidents.xml) の `Event` で事件別の `chance` と改良による加算 `stageBonus` を定義する。確率の上限は 100%。来歴には `{nation}`、`{town}`、`{name}` が使える。戦争では `{enemy}`、研究では `{product}` と `{stage}` も使える。
+[RelicIncidentDef](../XML/RelicIncidentDef/RelicIncidents.xml) で事件別の `Chance` と改良による加算 `StageBonus` を定義する。確率の上限は 100%。来歴には `{nation}`、`{town}`、`{name}` が使える。戦争では `{enemy}`、研究では `{product}` と `{stage}` も使える。
 
-[Relics.xml](../XML/Relics.xml) の歴史上の事業は各 `Event` に一つ以上の `Relic` を置く。例えば、開戦時に出陣用の剣と近衛隊の槍を等確率で選ぶには `Frontier` の項目を次の内容に置き換える。
+[RelicEventDef](../XML/RelicEventDef/Relics.xml) は歴史上の事業ごとに `Relics` の下へ一つ以上の `Relic` を置く。開戦時に出陣用の剣と近衛隊の槍を等確率で選ぶには、MOD の `XML/Patches/Frontier.xml` で次のように候補を置き換える。
 
 ```xml
-<Event project="Frontier" chance="18" laterChance="100">
-  <Relic base="sword" origin="{nation}の{ruler}{name}が出陣のために特注した剣。"/>
-  <Relic base="spear" origin="{nation}の近衛隊長{name}が砦の守備を命じられた際に授かった槍。"/>
-</Event>
+<DefPatches>
+  <DefPatch>
+    <Type>RelicEventDef</Type>
+    <ID>Frontier</ID>
+    <Set>
+      <Relics>
+        <li>
+          <Base>sword</Base>
+          <Origin>{nation}の{ruler}{name}が出陣のために特注した剣。</Origin>
+        </li>
+        <li>
+          <Base>spear</Base>
+          <Origin>{nation}の近衛隊長{name}が砦の守備を命じられた際に授かった槍。</Origin>
+        </li>
+      </Relics>
+    </Set>
+  </DefPatch>
+</DefPatches>
 ```
 
-- `project` は上表の七区分を一回ずつ指定する。`chance` は 1～500 年、`laterChance` は 501 年以降に武具が生まれる確率。`wonderChance` は武具が生まれなかった場合に道具が生まれる確率で、指定しないと 0%。いずれも 0～100 の整数。
-- `base` は [Weapons.xml](../XML/Weapons.xml) または [Armor.xml](../XML/Armor.xml) にある装備の ID を参照する。使える材質と呼び名は各ベースの定義に従う。
-- `origin` は品名に続けて表示する文。`{name}` は人物名、`{nation}` は事業当時の国名、`{ruler}` は国王、大公、皇帝、執政官など、その国に合う役職名に置き換わる。歴史上の人名は記録として残り、現代の住民とは別に扱う。
+- `Project` は上表の七区分を一回ずつ指定する。`Chance` は 1～500 年、`LaterChance` は 501 年以降に武具が生まれる確率。`WonderChance` は武具が生まれなかった場合に道具が生まれる確率で、指定しないと 0%。いずれも 0～100 の整数。
+- `Base` は [WeaponDef](../XML/WeaponDef/Weapons.xml) または [ArmorDef](../XML/ArmorDef/Armor.xml) にある装備の ID を参照する。使える材質と呼び名は各ベースの定義に従う。
+- `Origin` は品名に続けて表示する文。`{name}` は人物名、`{nation}` は事業当時の国名、`{ruler}` は国王、大公、皇帝、執政官など、その国に合う役職名に置き換わる。歴史上の人名は記録として残り、現代の住民とは別に扱う。
 
 [古代の品](../src/Content/Relics/AncientRelics.cs) ／ [事件と発明](../src/Content/Relics/RelicIncidents.cs) ／ [事業の生成](../src/Content/Structures/WorldStructures.cs) ／ [製作と来歴](../src/Content/Relics/SocietyRelics.cs) ／ [証言](../src/Society/SocietyRumors.cs) ／ [動作検証](../Test/RelicChecks.cs)

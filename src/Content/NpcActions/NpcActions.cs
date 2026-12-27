@@ -56,7 +56,7 @@ internal static class NpcActions
             if (r.Combat != (target != null) ||
                 r.Role != null && r.Role != actor.Role || r.Species != null && r.Species != actor.Species ||
                 r.Mind > actor.Wits || actor.Hunger > r.MaxHunger || r.Hurt != null && r.Hurt != Tactics.Hurt(actor) ||
-                r.Trait != null && (!actor.Traits.TryGetValue(r.Trait, out int trait) || trait < r.TraitMin)) continue;
+                r.Trait != null && (!actor.PersonalityValues.TryGetValue(r.Trait, out int trait) || trait < r.TraitMin)) continue;
             var handler = r.Handler;
             if (handler != null && !ModHooks.Enabled(handler)) continue;
             Actor? candidate = target;

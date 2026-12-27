@@ -5,7 +5,7 @@ namespace Resanagia;
 public partial class Actor
 {
     // Values are keyed by XML ID so an axis keeps its meaning when the list is reordered.
-    public Dictionary<string, int> Traits = [];
+    public Dictionary<string, int> PersonalityValues = [];
 }
 
 internal enum TraitEffect
@@ -53,15 +53,15 @@ internal static class Personality
     {
         if (a.Role == Role.Player) return;
         foreach (var axis in Axes)
-            a.Traits.TryAdd(axis.Id, (int)(WorldGen.Sample(g.Seed, a.Id, axis.Salt) % 201) - 100);
+            a.PersonalityValues.TryAdd(axis.Id, (int)(WorldGen.Sample(g.Seed, a.Id, axis.Salt) % 201) - 100);
     }
 
     internal static int Change(Actor a, TraitEffect effect)
     {
-        if (a.Traits.Count == 0) return 0;
+        if (a.PersonalityValues.Count == 0) return 0;
         long total = 0;
         foreach (var axis in effects[(int)effect])
-            total += axis.Amount * a.Traits.GetValueOrDefault(axis.Id);
+            total += axis.Amount * a.PersonalityValues.GetValueOrDefault(axis.Id);
         return (int)Math.Round(total / 100.0, MidpointRounding.AwayFromZero);
     }
 
@@ -73,8 +73,8 @@ internal static class Personality
 
     internal static string Summary(Actor a)
     {
-        if (a.Traits.Count == 0 || a.Role == Role.Player) return "";
-        var names = Axes.Select(axis => (Axis: axis, Strength: a.Traits.GetValueOrDefault(axis.Id)))
+        if (a.PersonalityValues.Count == 0 || a.Role == Role.Player) return "";
+        var names = Axes.Select(axis => (Axis: axis, Strength: a.PersonalityValues.GetValueOrDefault(axis.Id)))
             .OrderByDescending(x => Math.Abs(x.Strength)).Take(3)
             .Select(x => x.Strength < 0 ? x.Axis.Left : x.Strength > 0 ? x.Axis.Right : "中庸");
         return Loc.T("Text.Personality.Summary.01") + string.Join("・", names) + "\n";
@@ -87,7 +87,7 @@ internal static class Personality
         long total = 0, weight = 0;
         foreach (var axis in Axes)
         {
-            if (!a.Traits.TryGetValue(axis.Id, out int x) || !b.Traits.TryGetValue(axis.Id, out int y)) continue;
+            if (!a.PersonalityValues.TryGetValue(axis.Id, out int x) || !b.PersonalityValues.TryGetValue(axis.Id, out int y)) continue;
             total += axis.Weight * Math.Abs(axis.Complementary ? x + y : x - y);
             weight += axis.Weight;
         }

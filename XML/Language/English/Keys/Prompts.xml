@@ -10,5 +10,5 @@
   <Text key="Prompt.Retired">You retired… (Enter to continue)</Text>
   <Text key="Drink.Source">Drink {0}  {1}</Text>
   <Text key="Drink.Skin">You drank from your waterskin.</Text>
-  <Text key="Drink.SkinInfo">Reduces heat stress by up to {0}.</Text>
+  <Text key="Drink.SkinInfo">Contains water.</Text>
 </Language>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>ShopDef</Type>
+    <ID>Smith</ID>
+    <Append>
+      <Stock>
+        <li><ID>rangerAxe</ID><ItemID>rangerAxe</ItemID><Count>1</Count></li>
+      </Stock>
+    </Append>
+  </DefPatch>
+</DefPatches>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="HitSpell.Name">{0} {1}</Text>
+  <Text key="HitSpell.Trigger">[On hit with {0}]
+{1}  {2}  Power {3}</Text>
+  <Text key="Delay.Trigger">[{0}, after 5–10 turns]
+{1}  {2}  Power {3}</Text>
+  <Text key="Delay.Pending">Delay ({0}) </Text>
+</Language>

@@ -28,11 +28,9 @@ internal static class Vocabulary
                     if (!pools.TryGetValue(key, out var words)) pools[key] = words = [];
                     foreach (var row in group.Elements())
                     {
-                        if (row.Name != "Word" || row.HasElements) throw row.Error("Word を指定してください。");
-                        row.Only("id", "text");
                         string id = row.Required("id");
                         if (!seen.Add((key, id))) throw row.Error($"語彙 {key} / {id} が重複しています。");
-                        words[id] = row.Required("text");
+                        words[id] = LanguageList.Text(row, false, "id");
                     }
                 }
             }

@@ -7,10 +7,11 @@
 | 剣 | 斬撃 76%、刺突 16%、柄打ち 8% |
 | 短剣 | 引き切り 46%、刺突 48%、柄打ち 6% |
 | 弓 | 射撃 88%、貫通射撃 12% |
-| グラスウルフ | 噛みつき 54%、引っかき 28%、食いちぎり 18% |
-| レッドドラゴン | 炎の牙 38%、鉤爪 30%、尾払い 19%、翼打ち 13% |
+| 狼 | 噛みつき 54%、引っかき 28%、食いちぎり 18% |
+| レッドドラゴン | 噛みつき 38%、鉤爪 30%、尾払い 19%、翼打ち 13% |
+| [リザナギア](UniqueNPC.md#不老不死の竜リザナギア) | 角突き 30%、蹴り 30%、翼の斬撃 40% |
 
-例えば柄打ちは威力 85% の打撃で、命中すると 18% の確率で震盪を起こす。震盪はめまいを2ターン分与え、相手の次の行動時にも速度・命中・回避が下がる。グラスウルフが前脚を片方失っても、残った前脚で引っかくことができる。両前脚を失うと頭を使う二つの技だけが残り、その重みの比は 54 対 18 になる。必要な部位が一つも残らない場合だけ、威力 45% の「あがき」を使う。部位が再生すると技も戻る。
+例えば柄打ちは威力 85% の打撃で、命中すると 18% の確率で震盪を起こす。震盪はめまいを2ターン分与え、相手の次の行動時にも速度・命中・回避が下がる。狼が前脚を片方失っても、残った前脚で引っかくことができる。両前脚を失うと頭を使う二つの技だけが残り、その重みの比は 54 対 18 になる。必要な部位が一つも残らない場合だけ、威力 45% の「あがき」を使う。部位が再生すると技も戻る。
 
 ## 画面で確認する
 
@@ -24,7 +25,7 @@
 
 ## 生物の生成
 
-固定種は [種別ごとの攻撃リスト](CreatureRoster.md) に必要な部位と基礎攻撃力を記す。例えば同じ四足の体型でも、狼は牙と爪、馬は蹄や体当たりを使う。コアデータの武器 16 種、通常の敵 350 種、野生動物 120 種、プレイヤー種族 6 種、リザナギアにはそれぞれ 2 種以上の技がある。
+固定種は [種別ごとの攻撃リスト](CreatureRoster.md) に必要な部位と基礎攻撃力を記す。例えば同じ四足の体型でも、狼は牙と爪、馬は蹄や体当たりを使う。コアデータの武器 17 種、通常の敵 79 種、野生動物 38 種、プレイヤー種族 6 種、リザナギアにはそれぞれ 2 種以上の技がある。
 
 幻獣・巨人・悪魔は生成時に次の四つの特徴から技を決める。
 
@@ -41,29 +42,58 @@
 
 ## XML と MOD
 
-`XML/AttackMethods.xml` に個々の技を `Method`、抽選候補の組を `Set` で定義する。コアデータには 76 の技と 93 の組がある。次は MOD で剣の柄打ちを別の打撃に差し替える例。
+個々の技は [AttackMethodDef](../XML/AttackMethodDef/AttackMethods.xml)、抽選候補の組は [AttackSetDef](../XML/AttackSetDef/AttackMethods.xml) で定義する。標準では 76 の技と 93 の組がある。剣の柄打ちを鍔打ちに差し替える MOD では、まず `XML/AttackMethodDef/Guard.xml` に新しい技を追加する。
 
 ```xml
-<AttackMethods>
-  <Method id="guardStrike" name="鍔打ち" active="鍔で打った" passive="鍔で打たれた"
-          form="Blunt" part="Weapon" percent="90" effect="震盪" chance="15" power="2" />
-  <Set op="merge" id="sword" methods="slash:76 thrust:16 guardStrike:8" />
-</AttackMethods>
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AttackMethodDef>
+    <ID>guardStrike</ID>
+    <Label>鍔打ち</Label>
+    <Active>鍔で打った</Active>
+    <Passive>鍔で打たれた</Passive>
+    <Form>Blunt</Form>
+    <Part>Weapon</Part>
+    <Percent>90</Percent>
+    <Effect>震盪</Effect>
+    <Chance>15</Chance>
+    <Power>2</Power>
+  </AttackMethodDef>
+</Defs>
+```
+
+続いて `XML/Patches/Sword.xml` に剣の抽選候補を指定する。
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>AttackSetDef</Type>
+    <ID>sword</ID>
+    <Set>
+      <Methods>
+        <li><MethodID>slash</MethodID><Weight>76</Weight></li>
+        <li><MethodID>thrust</MethodID><Weight>16</Weight></li>
+        <li><MethodID>guardStrike</MethodID><Weight>8</Weight></li>
+      </Methods>
+    </Set>
+  </DefPatch>
+</DefPatches>
 ```
 
 | 項目 | 内容 |
 | --- | --- |
-| `id` | 技または組の識別子。技の ID に空白と `:` は使えない。 |
-| `name`、`active`、`passive` | 表示名、攻撃側の「相手を～」、被攻撃側の「相手に～」に続く過去形の文言。句点を除く。訳は `Language/English/XML/AttackMethods.xml` の `Def` に記載する。 |
-| `form` | `Cut` 斬撃、`Pierce` 刺突、`Blunt` 打撃。斬撃と刺突は切傷、打撃は打撲になる。 |
-| `percent` | 防御を引く前に掛ける攻撃力の割合。1～500、省略時 100。 |
-| `effect` | 任意。切傷の出血を促す「出血」、めまいを起こす「震盪」、`Elements.xml` の `Attack` 名、または `効能・Acid` などの共通効能。 |
-| `chance`、`power` | 効果があるときに指定する発動率 1～100% と強度 1～999。出血の強度は 1 固定。属性・効能の耐性や無効化は各効果の処理に従う。 |
-| `methods` | `技ID:重み` を空白で区切る。重みは各 1～10000。合計を 100 にそろえる必要はない。 |
+| `ID` | 技または組の識別子。技の ID に空白と `:` は使えない。 |
+| `Label`、`Active`、`Passive` | 表示名、攻撃側の「相手を～」、被攻撃側の「相手に～」に続く過去形の文言。句点を除く。訳は [英語の AttackMethodDef.xml](../XML/Language/English/XML/AttackMethodDef.xml) の `Def` に記載する。 |
+| `Form` | `Cut` 斬撃、`Pierce` 刺突、`Blunt` 打撃。斬撃と刺突は切傷、打撃は打撲になる。 |
+| `Percent` | 防御を引く前に掛ける攻撃力の割合。1～500、省略時 100。 |
+| `Effect` | 任意。切傷の出血を促す「出血」、めまいを起こす「震盪」、[ElementAttackDef](../XML/ElementAttackDef/Elements.xml) の `<AttackID>fire1</AttackID>`、または共通効能の `<EffectID>Acid</EffectID>` などを入れる。 |
+| `Chance`、`Power` | 効果があるときに指定する発動率 1～100% と強度 1～999。出血の強度は 1 固定。属性・効能の耐性や無効化は各効果の処理に従う。 |
+| `Methods` | 各 `li` に技の ID `MethodID` と重み `Weight` を書く。重みは各 1～10000。合計を 100 にそろえる必要はない。 |
 
 ### 必要な部位
 
-`part` の指定は、実際に個体が持っていて HP が残っている部位に照らして確認する。
+技の `Part` と生物側の `Attacks/li/PartID` は、実際に個体が持っていて HP が残っている部位に照らして確認する。
 
 | 値 | 使用条件 |
 | --- | --- |
@@ -77,8 +107,8 @@
 
 ### 割り当て
 
-- `Weapons.xml` の `Weapon attacks` に武器用の組を指定する。省略時は `Blade` が `sword`、`Blunt` が `mace`、`Bow` が `arrows`。
-- `Bodies.xml` の `Body attacks` が体型の標準。省略時は `unarmed`。`Creatures.xml` の個別の種族に `attacks` を指定するとこちらを優先する。個別の `Attack` 要素がある場合は、そのリストを最優先する。
-- `Bodies.xml` の `Front method` と `Rear method` は、生成個体の前後の肢それぞれが使う技の ID。前肢は `part="Front"`、翼なら `part="Wing"`、後肢は `part="Rear"` の技を使う。
-- `Creatures.xml` の `Mutation formMethods` は `forms` と同じ順で形態ごとに一つずつ技の ID を並べる。動作に必要な部位が体型にある技を選ぶ。
+- [WeaponDef](../XML/WeaponDef/Weapons.xml) の `AttackSetID` に武器用の組を指定する。省略時は `Blade` が `sword`、`Blunt` が `mace`、`Bow` が `arrows`。
+- [BodyDef](../XML/BodyDef/Bodies.xml) の `AttackSetID` が体型の標準。省略時は `unarmed`。[CreatureDef](../XML/CreatureDef) の `Attacks` に `li` を並べると、個体の技を体型の標準より優先する。
+- [BeastLimbDef](../XML/BeastLimbDef/Bodies.xml) の `Method` に生成個体の前肢・後肢が使う技の ID を記す。技の `Part` は前肢なら `Front`、翼なら `Wing`、後肢なら `Rear`。
+- [CreatureMutationDef](../XML/CreatureMutationDef/Mutations.xml) の `FormMethods` は `Forms` と同じ順で形態ごとに一つずつ技の ID を並べる。動作に必要な部位が体型にある技を選ぶ。
 - DLL からは物理攻撃の `StrikeContext.MethodId` で選ばれた技を識別できる。

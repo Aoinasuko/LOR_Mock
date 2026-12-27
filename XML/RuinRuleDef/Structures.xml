@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RuinRuleDef>
+    <ID>ruins</ID>
+    <MinLevel>2</MinLevel>
+    <MaxLevel>14</MaxLevel>
+    <Difficulty>2</Difficulty>
+    <WallSurvival>3</WallSurvival>
+    <MinRemnants>1</MinRemnants>
+    <MaxRemnants>3</MaxRemnants>
+  </RuinRuleDef>
+</Defs>

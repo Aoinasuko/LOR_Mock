@@ -57,7 +57,8 @@
   <Text key="ArcPage.OnCast">[On cast]</Text>
   <Text key="ArcPage.OnSet">[On placement]&#10;The trap stays armed for up to 72 turns.</Text>
   <Text key="ArcPage.OnTrap">[When triggered or entering the activated area]</Text>
-  <Text key="ArcPage.OnMist">[On entering the mist]</Text>
+  <Text key="ArcPage.OnMist">[End an action in mist]</Text>
+  <Text key="ArcPage.OnField">[End an action in the area]</Text>
   <Text key="ArcPage.OnHit">[On impact]</Text>
   <Text key="ArcPage.OnRay">[As the ray passes through]</Text>
   <Text key="ArcPage.OnContact">[On touch]</Text>

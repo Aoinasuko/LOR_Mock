@@ -6,11 +6,14 @@ public sealed class BodyClock
 {
     public int Doom, Fever, Still, Haste, Wither, Lifeline, Grounded, Shield, Barrier, CatsEye;
     public int? DoomSource, FeverSource;
-    public MiasmaCurse? Miasma;
+    public int DoomPower;
+    public List<MiasmaCurse> Miasmas = [];
+    public List<Aura> Auras = [];
+    public List<DelayedSpell>? Delayed;
     public bool Flies, WingFlight;
     internal int CurseCount => (Doom > 0 ? 1 : 0) + (Wither > 0 ? 1 : 0) + (Fever > 0 ? 1 : 0) +
-        (Still > 0 ? 1 : 0) + (Miasma != null ? 1 : 0);
-    internal bool Empty => Miasma == null && (Doom | Fever | Still | Haste | Wither | Lifeline | Grounded | Shield | CatsEye) == 0;
+        (Still > 0 ? 1 : 0) + Miasmas.Count + Auras.Count(entry => Resanagia.Auras.Curse(entry.Effect));
+    internal bool Empty => Delayed is not { Count: > 0 } && Miasmas.Count == 0 && Auras.Count == 0 && (Doom | Fever | Still | Haste | Wither | Lifeline | Grounded | Shield | CatsEye) == 0;
 }
 
 public partial class Actor
@@ -44,13 +47,13 @@ public static partial class Society
 
 internal static class BodyEffects
 {
-    // XML/BodyEffects.xml: ShatterGear, InstantHeal, InstantDeath, DeathClock, EraseSpecies,
+    // XML/EffectDef/02_BodyEffects.xml: ShatterGear, InstantHeal, InstantDeath, DeathClock, EraseSpecies,
     // BreakCurse, Purify, Staunch, PurgeStone, DeepScar, LifeDrain, ShareWounds, VitalSurge, LastBreath,
     // ManaBurn, ManaSiphon, BloodPrice, Dispel, ToxicBloom, Petrify, Vertigo, Lacerate,
     // Knockout, SnuffLight, Disarm, MendGear, InvertAffix, StripRune, Appraise, BlankPage,
     // Dilute, SealBag, ScatterPack, RechargeWand, DrainWand, Fletching, SpoilFood, HoneBlade,
     // TemperArmor, Salvage, NullPoison, Awaken, Haste, Wither, Fever, StillBlood, TrainTalent,
-    // Amnesia, Growth, Reforge, ManaShield.
+    // Amnesia, Growth, ManaShield.
     static readonly Talent[] talents = Enum.GetValues<Talent>();
     static int Index(int seed, int count) => (int)(WorldGen.Sample(seed, 83, 107) % (uint)count);
     static Talent TalentOf(int seed) => talents[Index(seed, talents.Length)];
@@ -72,7 +75,11 @@ internal static class BodyEffects
         List<string> states = [];
         void Show(string name, int turns) { if (turns > 0) states.Add(name + turns); }
         Show(Loc.T("Log.BodyEffects.Status.01"), b.Doom);
-        if (b.Miasma is { } curse) Show(Loc.Label(Flora.Label(curse.Effect)) + " ", curse.Remaining);
+        foreach (var curse in b.Miasmas) Show(Loc.Label(curse.Element) + Loc.Label(Flora.Label(Essence.Miasma)) + " ", curse.Remaining);
+        foreach (var entry in b.Auras) Show(Loc.Label(Flora.Label(entry.Effect)) + " ", entry.Remaining);
+        if (b.Delayed != null)
+            foreach (var entry in b.Delayed)
+                Show(Loc.T("Delay.Pending", HitSpells.Name(entry.Spell)), entry.Remaining);
         Show(Loc.T("Log.BodyEffects.Status.02"), b.Fever);
         Show(Loc.T("Log.BodyEffects.Status.03"), b.Still);
         Show(Loc.T("Log.BodyEffects.Status.04"), b.Wither);
@@ -97,7 +104,9 @@ internal static class BodyEffects
         if (b.Wither > 0) Stats.Mutate(a, Stat.筋力, 5);
         b.Doom = b.Still = b.Fever = b.Wither = 0;
         b.DoomSource = b.FeverSource = null;
-        b.Miasma = null;
+        b.Miasmas.Clear();
+        b.DoomPower = 0;
+        if (b.Auras.RemoveAll(x => Auras.Curse(x.Effect)) > 0) Stats.Refresh(a);
         if (restoreFlight && b.Grounded > 0) RestoreFlight(a, b);
         if (b.Empty) a.BodyClock = null;
     }
@@ -113,11 +122,17 @@ internal static class BodyEffects
     public static void Tick(Game g, Actor a)
     {
         if (a.BodyClock is not { } b || !a.Alive) return;
+        Auras.Tick(a, b);
+        if (b.Delayed != null)
+        {
+            HitSpells.Advance(g, a, b);
+            if (!a.Alive || a.BodyClock != b) return;
+        }
         if (b.Doom > 0)
         {
             if (--b.Doom == 0)
             {
-                Sim.FatalHit(g, Sim.BodySource(g, b.DoomSource), a, "死の宣告");
+                Sim.KillByVitality(g, Sim.BodySource(g, b.DoomSource), a, "死の宣告");
                 return;
             }
             if (a == g.Player && b.Doom <= 3) g.Log(Loc.T("Log.BodyEffects.Tick.01", b.Doom));
@@ -130,11 +145,6 @@ internal static class BodyEffects
                 Sim.BodyHit(g, Sim.BodySource(g, b.FeverSource), a, 0, 1, "熱病", "高熱", impact: false);
                 if (!a.Alive) return;
             }
-        }
-        if (b.Miasma != null)
-        {
-            Sim.TickMiasma(g, a, b);
-            if (!a.Alive) return;
         }
         if (b.Lifeline > 0)
         {
@@ -165,7 +175,7 @@ internal static class BodyEffects
             .Where(a => a.Alive && a.Species == race && a.Distance(center) <= 3).Distinct().ToArray();
         foreach (var a in victims)
         {
-            if (Passives.Blocks(a, Essence.EraseSpecies)) continue;
+            if (Traits.Blocks(a, Essence.EraseSpecies)) continue;
             if (a != center)
             {
                 int ward = Sim.Resistance(a, 1, SharedEffects.Of(Essence.EraseSpecies).Element);
@@ -189,7 +199,7 @@ internal static class BodyEffects
         a.Hp[leg] -= shift;
         w.Loss -= shift;
         if (w.Loss == 0) a.Wounds.Remove(w);
-        a.Wounds.Add(new() { Name = w.Name, Source = w.Source, Turn = w.Turn, InflictedBy = w.InflictedBy, Slot = leg, Loss = shift });
+        a.Wounds.Add(new() { Id = w.Id, Permanent = w.Permanent, Staunched = w.Staunched, Resisted = w.Resisted, Source = w.Source, Turn = w.Turn, InflictedBy = w.InflictedBy, Slot = leg, Loss = shift });
     }
 
     static void ChangeVitality(Actor a, int amount)
@@ -201,7 +211,7 @@ internal static class BodyEffects
 
     public static void Apply(Game g, Actor target, Essence effect, int power, Actor? source, bool magic, int seed)
     {
-        if (!target.Alive || power <= 0 || Passives.Blocks(target, effect)) return;
+        if (!target.Alive || power <= 0 || Traits.Blocks(target, effect)) return;
         Actor a = target;
         int n = Math.Min(power, 100);
         int turns = Math.Clamp(n, 2, 60);
@@ -213,9 +223,15 @@ internal static class BodyEffects
         switch (effect)
         {
             case Essence.InstantHeal:
-                if (a.Passives.Contains("Undead")) { Sim.Heal(g, a, a.MaxHp[1], source); return; }
+                if (a.HasTrait("IsUndead"))
+                {
+                    Sim.WoundHit(g, source, a, 1, a.MaxHp[1], "神聖", "Burn", name);
+                    return;
+                }
                 for (int i = 0; i < a.Hp.Length; i++) if (a.Hp[i] > 0) a.Hp[i] = a.MaxHp[i];
                 a.Wounds.Clear();
+                a.OpenStumps = 0;
+                a.BleedReserve = a.PainOffset = 0;
                 a.CareSlot = -1;
                 a.CareWound = null;
                 a.VitalLoss = 0;
@@ -230,6 +246,7 @@ internal static class BodyEffects
                 int delay = Math.Min(60, n);
                 if (clock.Doom > 0 && clock.Doom <= delay) return;
                 clock.Doom = delay;
+                clock.DoomPower = n;
                 clock.DoomSource = source?.Id;
                 Tell(Loc.T("Log.BodyEffects.Apply.01", a.DisplayName(g), delay));
                 return;
@@ -243,7 +260,8 @@ internal static class BodyEffects
                 ClearCurses(a);
                 break;
             case Essence.Staunch:
-                foreach (var w in a.Wounds.Where(w => w.Bleeding)) w.Name = "縫合傷";
+                foreach (var w in a.Wounds) w.Staunched = true;
+                a.OpenStumps = 0;
                 break;
             case Essence.PurgeStone:
                 if (a.Stone <= 0) return;
@@ -252,7 +270,8 @@ internal static class BodyEffects
                 break;
             case Essence.DeepScar:
                 if (a.Wounds.Where(w => !w.Permanent).MaxBy(w => w.Loss) is not { } scar) return;
-                scar.Name = "凍傷";
+                scar.Permanent = true;
+                scar.Staunched = true;
                 break;
             case Essence.LifeDrain:
                 if (!a.HasVitality) return;
@@ -280,6 +299,7 @@ internal static class BodyEffects
                 int stock = Math.Min(n, 10);
                 a.SpellStocks[spell] += stock;
                 ChangeVitality(a, -g.IncomingDamage(a, 3 * stock));
+                Sim.OrganDeath(g, a, source);
                 break;
             case Essence.Dispel:
                 a.Protection = 0;
@@ -288,6 +308,7 @@ internal static class BodyEffects
                     if (blessed.Haste > 0) a.MutationSpeed -= 30;
                     blessed.Haste = blessed.Lifeline = blessed.CatsEye = 0;
                     ReleaseShield(a, blessed);
+                    if (blessed.Auras.RemoveAll(x => !Auras.Curse(x.Effect)) > 0) Stats.Refresh(a);
                     if (blessed.Empty) a.BodyClock = null;
                 }
                 break;
@@ -309,13 +330,14 @@ internal static class BodyEffects
                 break;
             case Essence.Lacerate:
                 if (a.Wounds.Where(w => !w.Permanent && w.Loss < 6 && a.Hp[w.Slot] > 0).MaxBy(w => w.Loss) is not { } cut) return;
-                cut.Name = "切傷";
+                cut.Id = "Cut";
+                cut.Staunched = false;
                 cut.InflictedBy = source?.Id;
                 Sim.ReopenCut(g, source, a, cut, n);
                 return;
             case Essence.Knockout:
                 Hit(0, Math.Max(1, n / 3), "打撲");
-                ChangeVitality(a, -(a.MaxHp[0] - a.Hp[0]) * 2);
+                ChangeVitality(a, -Math.Min(Math.Max(0, a.VitalHp), (a.MaxHp[0] - a.Hp[0]) * 2));
                 break;
             case Essence.SnuffLight:
                 if (source != null) source.Mp = Math.Min(source.MaxMp, source.Mp + (a.Torch + 9) / 10);
@@ -512,14 +534,6 @@ internal static class BodyEffects
                 part.Stolen = scrap.Stolen;
                 if (a == g.Player) a.RecordAcquisition(part);
                 a.Bag[a.Bag.IndexOf(scrap)] = part;
-                break;
-            case Essence.Reforge:
-                if (Pick(worn) is not { } relic) return false;
-                if (ItemGuard.Blocks(g, a, relic)) break;
-                var copy = relic.MakeCopy(g, relic.Identified);
-                Gear.Enchant(g, copy);
-                relic.Affixes = copy.Affixes;
-                Stats.Refresh(a);
                 break;
             default: throw new ArgumentOutOfRangeException(nameof(effect));
         }

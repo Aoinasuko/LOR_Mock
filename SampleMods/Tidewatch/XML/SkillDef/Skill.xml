@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SkillDef>
+    <Kind>Action</Kind>
+    <ID>tideWatch</ID>
+    <Label>潮読み</Label>
+    <Points>2</Points>
+    <Step>1</Step>
+    <Stat>器用</Stat>
+    <Reward>2</Reward>
+    <Class>Tidewatch.TideSkill</Class>
+  </SkillDef>
+</Defs>

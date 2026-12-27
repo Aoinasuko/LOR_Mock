@@ -29,10 +29,11 @@ public abstract class DefinitionBehavior
     public virtual void Configure(XElement definition) { }
 }
 
-public abstract class Passive_Behavior : DefinitionBehavior
+public abstract class TraitBase : DefinitionBehavior
 {
+    public virtual string? EquipRestriction(Actor owner, Item item) => null;
     public virtual void OnTick(Game game, Actor owner) { }
-    public virtual void OnTrigger(Game game, Actor owner, PassiveKind trigger, Actor recipient) { }
+    public virtual void OnTrigger(Game game, Actor owner, TraitKind trigger, Actor recipient) { }
 }
 
 public abstract class Item_Behavior : DefinitionBehavior
@@ -59,17 +60,16 @@ public abstract class Effect_Behavior : DefinitionBehavior
 
 public static partial class ModApi
 {
-    public const int Version = 1;
+    public const int Version = 2;
     public static IEnumerable<string> Items => ItemDefinitions.All.Keys;
-    public static IEnumerable<string> Passives => Resanagia.Passives.All.Select(p => p.Id);
-    public static IEnumerable<string> Effects => SharedEffects.Pool.Select(SharedEffects.Key);
+    public static IEnumerable<string> Traits => Resanagia.Traits.All.Select(p => p.Id);
+    public static IEnumerable<string> Effects => SharedEffects.All.Select(SharedEffects.Key);
     public static bool AllowsEffect(string id, EffectSource source) => source != 0 &&
         SharedEffects.TryResolve(id, out var effect) && SharedEffects.Allows(effect, source);
 
     public static string ItemName(string id) => ItemDefinitions.All[id].Name;
-    public static string PassiveName(string id) => Resanagia.Passives.Of(id).Name;
-    public static bool IsFatalEffect(string id) => FatalActions.Fatal(Effect(id));
-    public static bool AvoidsFatalEffects(Actor actor, bool learned = false) => FatalActions.Restricted(actor, learned);
+    public static string TraitName(string id) => Resanagia.Traits.Of(id).Name;
+    public static bool IsFatalEffect(string id) => SharedEffects.Of(Effect(id)).Fatal;
     public static string EffectName(string id) => Flora.Label(Effect(id));
 
     public static Item CreateItem(Game game, string id, string? materialId = null)
@@ -101,24 +101,24 @@ public static partial class ModApi
         Sim.BodyHit(game, source, target, bodyIndex, amount, cause, impact: impact);
     }
 
-    public static bool GrantPassive(Actor owner, string id)
+    public static bool GrantTrait(Actor owner, string id)
     {
-        var definition = Resanagia.Passives.Of(id);
+        var definition = Resanagia.Traits.Of(id);
         // A handler may grant a trait during OnTick or OnTrigger. The current
         // dispatch must finish iterating the original set without invalidation.
-        if (owner.Passives.Contains(id)) return false;
-        owner.Passives = new(owner.Passives) { id };
-        if (definition.Kind == PassiveKind.Stat) Stats.Refresh(owner);
+        if (owner.HasTrait(id)) return false;
+        owner.Traits = new(owner.Traits) { id };
+        if (definition.AffectsVitals) Stats.Refresh(owner);
         return true;
     }
 
-    public static bool RemovePassive(Actor owner, string id)
+    public static bool RemoveTrait(Actor owner, string id)
     {
-        var definition = Resanagia.Passives.Of(id);
-        if (!owner.Passives.Contains(id)) return false;
-        owner.Passives = new(owner.Passives);
-        owner.Passives.Remove(id);
-        if (definition.Kind == PassiveKind.Stat) Stats.Refresh(owner);
+        var definition = Resanagia.Traits.Of(id);
+        if (!owner.HasTrait(id)) return false;
+        owner.Traits = new(owner.Traits);
+        owner.Traits.Remove(id);
+        if (definition.AffectsVitals) Stats.Refresh(owner);
         return true;
     }
 }

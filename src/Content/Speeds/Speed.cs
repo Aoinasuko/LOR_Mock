@@ -58,7 +58,7 @@ public static partial class Sim
 
     internal static int Speed(Actor a, int loadGrams)
     {
-        int speed = a.Speed + Family.Speed(a) + SpeedModifier(a) + Society.Bonus(a, "速度");
+        int speed = a.Speed + Auras.Speed(a) + Family.Speed(a) + SpeedModifier(a) + Society.Bonus(a, "速度");
         if (a.Role == Role.Player)
         {
             long extra = Math.Max(0, loadGrams - FreeLoad);
@@ -75,6 +75,9 @@ public static partial class Sim
         g.PendingTime += (double)Difficulty.Time(g) / speed;
         int count = (int)Math.Floor(g.PendingTime + 1e-9);
         g.PendingTime = Math.Max(0, g.PendingTime - count);
-        for (int j = 0; j < count && g.Player.Alive; j++) Tick(g);
+        Discipline.EndAction(g, g.Player);
+        g.SpendingAction = true;
+        try { for (int j = 0; j < count && g.Player.Alive; j++) Tick(g); }
+        finally { g.SpendingAction = false; }
     }
 }

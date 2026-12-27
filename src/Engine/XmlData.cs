@@ -21,6 +21,7 @@ internal static class XmlData
         CombatVisuals.Load();
         Bgm.Load();
 
+        ShopProfiles.Load();
         BiomeData.Load();
         FixBuild.Load();
         StructureCatalog.Load();
@@ -30,10 +31,10 @@ internal static class XmlData
         Wands.Load();
         ToolUses.Load();
         StockRules.Load();
-        ShopProfiles.Load();
         ElementData.Index();
         SharedEffects.Load();
-        Passives.Load();
+        SpellShapes.Load(XmlData.Root("SpellShapes.xml", "SpellShapes"));
+        Traits.Load();
         ElementData.Load();
         AttackMethods.Load();
         CreatureDefinitions.Load();
@@ -53,7 +54,6 @@ internal static class XmlData
         MartialArts.Load();
         Faiths.Load();
         FaithOrigins.Load();
-        Altars.Load();
         Cooking.Load();
         Workshop.Load();
         Construction.Load();

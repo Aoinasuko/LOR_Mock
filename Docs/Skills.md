@@ -1,41 +1,53 @@
 # 種族の得意・不得意と技能の定義
 
-旅人の登録画面で種族を変えると、得意な技能と不得意な技能を最大 2 つずつ確認できる。旅を始めたら **N → PgDn を 3 回** で「種族適性」を開く。初期レベルと経験倍率を確認でき、緑は得意、赤は不得意を表す。未習得の術も適性を持ち、巻物を使ったときから働く。
+旅人の登録画面で種族を変えると、得意な技能と不得意な技能を最大 2 つずつ確認できる。旅を始めたら **n → PgDn を 3 回** で「種族適性」を開く。初期レベルと経験倍率を確認でき、緑は得意、赤は不得意を表す。未習得の術も適性を持ち、巻物を使ったときから働く。
 
 ![種族ごとの初期レベルと経験倍率](Images/Aptitudes.png)
 
 | 見たい内容 | 操作 |
 |---|---|
-| [読書](Reading.md)の成功率と獲得ストック | **I** で鑑定済みの魔法書を選択。残りの詠唱回数は **m** |
-| [探知](Traps.md)の技能と器用を使った探索・解除 | **N → Tab** で技能、**s** で探索、**c** で解除 |
-| 行動技能、料理や鍛冶の補正、派生技能 | **N → Tab** |
-| 習得済みの術、巻物で練習した術 | **N → Tab → Tab** |
-| 武器の命中・威力、指導込みの獲得点 | **W → Tab** |
+| [読書](Reading.md)の成功率と獲得ストック | **i** で鑑定済みの魔法書を選択。残りの詠唱回数は **m** |
+| [探知](Traps.md)の技能と器用を使った探索・解除 | **n → Tab** で技能、**s** で探索、**c** で解除 |
+| 行動技能、料理や鍛冶の補正、派生技能 | **n → Tab** |
+| 習得済みの術、巻物で練習した術 | **n → Tab → Tab** |
+| 武器の命中・威力、指導込みの獲得点 | **w → Tab** |
 | 武器の指導による獲得点の変化 | **@ → ギルド支部を訪れる → 戦士ギルド** |
-| [農業](Farming.md)、料理、鍛冶、製薬、道具製作、製本 | **Shift＋F** |
-| [伐採・採掘](Mining.md) の回収量、岩の種類、実際の作業 | **N → Tab**、`;`、**Shift+D → 方向** |
+| [農業](Farming.md)、料理、鍛冶、製薬、道具製作、製本 | **Shift＋C** |
+| [伐採・採掘](Mining.md) の回収量、岩の種類、実際の作業 | **n → Tab**、`;`、**Shift+D → 方向** |
 
-[歴史上の呪文](Arcana.md) には主な効能に応じた系統がある。同じ「治癒」系なら初期値と成長率を共用し、上達度は術ごとに記録する。巻物を使っただけの術も **N → Tab → Tab** に表示される。
+[歴史上の呪文](Arcana.md) には主な効能に応じた系統がある。同じ「治癒」系なら初期値と成長率を共用し、上達度は術ごとに記録する。巻物を使っただけの術も **n → Tab → Tab** に表示される。
 
 ## 魔法と技能を使う
 
 **m** で「魔法・技能」を開く。**Tab** で `= 魔法 =` と `= 技能 =` の先頭へ移り、英字キーか上下と **Enter** で選ぶ。魔法を一つも覚えていなくても技能は使える。
 
-[技術書から学んだ武技](MartialArts.md)が技能の先頭に並ぶ。必要な武器や防具を装備して使う。MP を消費せず、再使用までに時間がかかる。
+[技能書から学んだ武技](MartialArts.md)が技能の先頭に並ぶ。必要な武器や防具を装備して使う。MP を消費せず、再使用までに時間がかかる。
 
-技能からは窃盗、探知、釣り、農業、料理、武器鍛冶、防具鍛冶、製薬、道具製作、製本を使える。格闘や回避など自動で働く技能の熟練度は **N → Tab** で確認しよう。
+技能からは窃盗、探知、釣り、農業、料理、武器鍛冶、防具鍛冶、製薬、道具製作、製本を使える。格闘や回避など自動で働く技能の熟練度は **n → Tab** で確認しよう。
 
 ## 装備の技能補正
 
 [装備](Equipment.md#装備時効果の読み方)に「窃盗技能 +2」があれば、装備している間は窃盗の実効レベルが 2 上がる。同じ技能への補正は合算する。実効レベルは 1 ～ 99 の範囲で、装備を外したり耐久が尽きたりすると補正が消える。訓練で得た経験は残る。[近接武器に塗る薬](Arrows.md)の使用回数は、塗った時点の武器技能の実効レベルで決まる。
 
-MOD から候補を増やす場合は [Enchantments.xml](../XML/Enchantments.xml) の `Normal` または `Special` に次の要素を追加する。標準の抽選候補には技能補正を含めていない。
+本編の抽選候補には技能補正を含めていない。追加する場合は、MOD の `XML/EnchantmentDef/` に次の例を置く。`Pool` は[通常効果](../XML/EnchantmentDef/Normal.xml)なら `Normal`、[ユニーク専用効果](../XML/EnchantmentDef/Special.xml)なら `Special` にする。
 
 ```xml
-<Skill target="Action:窃盗" min="2" max="2" weight="1" />
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EnchantmentDef>
+    <ID>skilledThief</ID>
+    <Pool>Normal</Pool>
+    <Kind>Skill</Kind>
+    <Target>theft</Target>
+    <Min>2</Min>
+    <Max>2</Max>
+    <Weight>1</Weight>
+    <ItemName>盗賊</ItemName>
+  </EnchantmentDef>
+</Defs>
 ```
 
-`target` は [Skills.xml](../XML/Skills.xml) の技能を `種類:ID` で指定する。武器なら `Weapon:sword`、呪文なら `Spell:治癒`。同じ武器に筋力と剣の技能補正が付けば、それぞれ「筋力」「剣技能」として表示する。
+`Target` は [SkillDef](../XML/SkillDef/Skills.xml) の技能 ID を指定する。剣なら `sword`、治癒の呪文なら `heal`。同じ武器に筋力と剣の技能補正が付けば、それぞれ「筋力」「剣技能」として表示する。
 
 ## 窃盗
 
@@ -66,51 +78,83 @@ MOD から候補を増やす場合は [Enchantments.xml](../XML/Enchantments.xml
 
 ## Skills.xml の編集
 
-[XML/Skills.xml](../XML/Skills.xml) を編集して再起動する。技能は種類と ID の組で識別する。同じ名前でも、種類が違えば経験は別になる。
+[SkillDef](../XML/SkillDef/Skills.xml) の各定義は固有の `ID` と技能の種類を表す `Kind` を持つ。種族の適性や装備からは `bow` などの ID だけを指定する。
 
-| 要素 | `id` の指定 |
+| `Kind` | `ID` の指定 |
 |---|---|
-| `Action` | [組み込みの行動](../src/Content/Skills/Talents.cs) はすべてに 1 件ずつ必要。[釣り](Fishing.md)のように独立した行動も追加可能 |
-| `Weapon` | [Weapons.xml](../XML/Weapons.xml) の武器 ID。材質と品質が違っても同種なら共通 |
-| `Spell` | 呪文・属性攻撃・特技の名前。魔法書と巻物で共通 |
-| `Technique` | 自分で決めた派生技能の ID。`source` に指定した技能を使うと、同時に練習する |
+| `Action` | `Talent` で実際の動作を指定する。[組み込みの行動](../src/Content/Skills/Talents.cs)にはそれぞれ 1 件必要。[釣り](Fishing.md)のように独立した行動も追加可能 |
+| `Weapon` | [WeaponDef](../XML/WeaponDef/Weapons.xml) の武器 ID。材質と品質が違っても同種なら共通 |
+| `Spell` | 呪文には `Label`、属性攻撃には `AttackID` を指定する。魔法書と巻物で共通 |
+| `Technique` | 自分で決めた派生技能の ID。`Source` に指定した技能を使うと、同時に練習する |
 
-武器や属性攻撃を各 XML に追加すると、対応する技能も標準値で作られる。個別の指定が必要なときに `Weapon` や `Spell` を記載する。[行動や呪文の具体的な効果](Progression.md) は対応する処理が決める。
+武器や属性攻撃を各 XML に追加すると、対応する技能も標準値で作られる。個別の指定が必要なときに `Weapon` や `Spell` の定義を追加する。[行動や呪文の具体的な効果](Progression.md) は対応する処理が決める。
 
-| 属性 | 意味 |
+| 子要素 | 意味 |
 |---|---|
-| `points` | Lv +1 に必要な整数点。1 ～ 999。各技能で省略すると先頭の `Skills` の値を使う |
-| `name` | 表示名。派生技能では必須。省略時は武器名、または行動・呪文の ID |
-| `start` | 初期レベル。1 ～ 99。省略時は 1 |
-| `rate` | 1 回の獲得率。1 ～ 500 の整数で、100 が 1 点。省略時は 100 |
+| `Points` | Lv +1 に必要な整数点。1 ～ 999。省略時は [SkillGrowthDef](../XML/SkillGrowthDef/Skills.xml) の `Points` |
+| `Step` | レベルが 1 上がるごとに次の必要点に加算する数。0 ～ 999。省略時は 0。派生技能には指定しない |
+| `Label` | 表示名。派生技能では必須。省略時は武器名、または行動・呪文の ID |
+| `Start` | 初期レベル。1 ～ 99。省略時は 1 |
+| `Rate` | 1 回の獲得率。1 ～ 500 の整数で、100 が 1 点。省略時は 100 |
 
 ### 既存技能の調整
 
-次の例では `Skills` 直下にある同じ ID の定義を置き換える。料理は 8 点で上達し、弓は全種族の初期値を Lv 2 にする。種族別の指定があればそちらが優先される。
+MOD の `XML/Patches/Skills.xml` に次の例を置くと、料理は 8 点で上達し、弓の初期値が Lv 2、火矢の経験倍率が 110% になる。種族別の指定があればそちらが優先される。
 
 ```xml
-<Action id="料理" points="8" />
-<Weapon id="bow" start="2" />
-<Spell id="火矢" rate="110" />
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>SkillDef</Type>
+    <ID>cooking</ID>
+    <Set><Points>8</Points></Set>
+  </DefPatch>
+  <DefPatch>
+    <Type>SkillDef</Type>
+    <ID>bow</ID>
+    <Set><Start>2</Start></Set>
+  </DefPatch>
+  <DefPatch>
+    <Type>SkillDef</Type>
+    <ID>fireArrow</ID>
+    <Set><Rate>110</Rate></Set>
+  </DefPatch>
+</DefPatches>
 ```
 
-種族ごとの変更は、該当する `Race` の中に `Aptitude` を置く。[Races.xml](../XML/Races.xml) の種族名を使う。魔物や動物にも [Creatures.xml](../XML/Creatures.xml) の生物名で適性を追加できる。指定した項目だけを上書きし、1 種族につき同じ技能を 2 回は指定できない。
+### 種族ごとの適性
+
+[RaceDef](../XML/RaceDef/Races.xml) の `Aptitudes` に技能ごとに `li` を 1 件ずつ書く。各行の `Skill` に技能 ID を指定し、`Start`、`Rate` のうち記入した項目を上書きする。魔物や動物も種族の適性を使う。生物の初期熟練度は別途 [CreatureDef](Creatures.md) の `Proficiencies` で調整できる。
+
+次はエルフの適性から 2 件を抜粋したもの。`Set` で `Aptitudes` を置き換える場合は残したい技能もすべて書く。
 
 ```xml
-<Race name="エルフ">
-  <Aptitude skill="Weapon:bow" start="4" rate="150" />
-  <Aptitude skill="Action:防具鍛冶" rate="75" />
-</Race>
+<Aptitudes>
+  <li><Skill>bow</Skill><Start>4</Start><Rate>150</Rate></li>
+  <li><Skill>armorSmith</Skill><Rate>75</Rate></li>
+</Aptitudes>
 ```
 
 ### 派生技能の追加
 
-同梱の「書道」は製本で練習し、5 点ごとに Lv が上がり、知力の経験を 10 点得る。次の 1 行を `Skills` 直下に加えると、料理と同時に伸びる「味見」を追加できる。
+同梱の「書道」は製本で練習し、5 点ごとに Lv が上がり、知力の経験を 10 点得る。次の例を MOD の `XML/SkillDef/` に置くと、料理と同時に伸びる「味見」を追加できる。
 
 ```xml
-<Technique id="tasting" name="味見" source="Action:料理" stat="知力" reward="12" points="3" rate="150" />
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SkillDef>
+    <ID>tasting</ID>
+    <Kind>Technique</Kind>
+    <Label>味見</Label>
+    <Source>cooking</Source>
+    <Stat>知力</Stat>
+    <Reward>12</Reward>
+    <Points>3</Points>
+    <Rate>150</Rate>
+  </SkillDef>
+</Defs>
 ```
 
-味見は標準で料理 1 回につき 1.5 点、2 回で Lv が 1 上がる。昇級するたび `stat` に指定した[六大能力](Progression.md)へ `reward` の経験を与える。範囲は 1 ～ 100 点。種族別の指定には `skill="Technique:tasting"` を使う。`source` は `Action`・`Weapon`・`Spell` が対象。元の技能が上限に達しても、派生技能はそれぞれ Lv 99 まで成長する。
+味見は標準で料理 1 回につき 1.5 点、2 回で Lv が 1 上がる。昇級するたび `Stat` に指定した[六大能力](Progression.md)へ `Reward` の経験を与える。範囲は 1 ～ 100 点。種族別の指定には `<Skill>tasting</Skill>` を使う。`Source` は `Action`・`Weapon`・`Spell` が対象。元の技能が上限に達しても、派生技能はそれぞれ Lv 99 まで成長する。
 
-[読込と経験の計算](../src/Content/Skills/SkillDefinitions.cs) ／ [検証項目](../Test/SkillChecks.cs)
+[読込と経験の計算](../src/Content/Skills/SkillDefinitions.cs)

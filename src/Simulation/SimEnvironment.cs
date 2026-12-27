@@ -13,34 +13,6 @@ public partial class Game
 public static partial class Sim
 {
 
-    static readonly int[] Seasons = [0, 6, -3, -11];
-    public static int Temperature(Game g, int x, int y) => Temperature(g, x, y, g.Player.Z);
-    public static int Temperature(Game g, int x, int y, int z)
-    {
-        Tile t = g.At(x, y, z);
-        int modifier = Liquid(t) ? (t.Terrain == Terrain.Lava ? FlowRules.Lava : FlowRules.Water).Temperature : 0;
-        return modifier + Ambient(t, z, g);
-    }
-
-    static int Ambient(Tile t, int z, Game g)
-    {
-        if (t.Facility != Facility.None && t.Terrain == Terrain.Floor) return 19;
-        if (z < 0 && t.Aquatic) return Math.Max(3, BiomeData.Of(t.Biome).Temperature - 5 + z / 2);
-        if (z < 0 && (t.SiteId != 0 || t.Mine))
-            return t.Terrain == Terrain.Lava ? 60 : 12 + Math.Min(4, -z) + (-z / 8) + (z < -50 ? 5 : 0);
-        if (z > 0 && t.SiteId != 0) return 18 - z / 8;
-        return SurfaceTemperature(t, g.Day, g.Minute);
-    }
-
-    internal static int SurfaceTemperature(Tile t, int day, int minute)
-    {
-        int ground = BiomeData.Of(t.Biome).Temperature - Math.Max(0, t.Height - 6) / 2;
-        int diurnal = BiomeData.Of(t.Biome).DaySwing;
-        int cycle = (int)Math.Round(diurnal * Math.Cos((minute - 840) * Math.PI / 720.0));
-        int bonus = t.Terrain switch { Terrain.Lava => 35, Terrain.Water or Terrain.Oasis => -5, _ => 0 };
-        return ground + Seasons[day / 30] + cycle + bonus;
-    }
-
     public static int Radius(Game g)
     {
         var p = g.Player;
@@ -56,7 +28,7 @@ public static partial class Sim
         };
         if (p.Torch > 0) radius = Math.Max(12, radius);
         if (radius < 16) radius = Math.Max(radius, Wonders.EternalRadius(p));
-        return Math.Min(vision, radius);
+        return Math.Clamp(radius + Auras.Perception(p), 1, vision);
     }
 
     // Integer ray excludes its origin and includes the destination. The first
@@ -125,7 +97,7 @@ public static partial class Sim
             other.CustodyState is Custody.Cage or Custody.Cell or Custody.Escort) return false;
         // A friendly step must not push a bystander into a fall or strand a swimmer.
         if (!to.Walkable || to.Terrain == Terrain.Lava || other.Marine && !to.Aquatic) return false;
-        if (Drop(from, to) > 0 && !CanFly(other) && !other.Passives.Contains("Feather")) return false;
+        if (Drop(from, to) > 0 && !CanFly(other) && !other.HasTrait("Feather")) return false;
         return !to.Aquatic || CanFloat(other) || other.Companion && g.Player.Boat && other.Z == 0;
     }
 
@@ -145,6 +117,8 @@ public static partial class Sim
             FlameContact(g, a.X, a.Y, a.Z);
             if (rope.Hanging && g.At(a.X, a.Y, a.Z).Rope == null) return; // LandFall resolved contact.
         }
+        TouchFire(g, a);
+        if (!a.Alive) return;
         if (g.Furnishings.Count != 0) Construction.Enter(g, a);
         if (a == g.Player)
         {
@@ -161,7 +135,7 @@ public static partial class Sim
 
     static void FallDamage(Game g, Actor a, int fall)
     {
-        if (fall > 0 && !CanFly(a) && !a.Passives.Contains("Feather"))
+        if (fall > 0 && !CanFly(a) && !a.HasTrait("Feather"))
         {
             if (Witnessed(g, null, a)) Afflicted(g, a, "Fell");
             ExposeGear(g, a, Hazard.Impact, fall * 4);
@@ -276,15 +250,6 @@ public static partial class Sim
         return true;
     }
 
-    public static (int Cold, int Heat) ThermalStress(Game g, Actor a)
-    {
-        int temp = Temperature(g, a.X, a.Y, a.Z);
-        int protection = Society.Insulation(a);
-        int warmth = temp < a.MinTemp - protection && TreeFurniture.Nearby(g, a) ? 8 : 0;
-        return (a.Passives.Contains("Fur") ? 0 : a.MinTemp - temp - protection - warmth - (a.Torch > 0 || Wonders.EternalHeat(a) ? 5 : 0),
-            a.Passives.Contains("Heatproof") ? 0 : temp - a.MaxTemp - protection);
-    }
-
     static void Environment(Game g, Actor a)
     {
         Tile tile = g.At(a.X, a.Y, a.Z);
@@ -296,17 +261,6 @@ public static partial class Sim
         {
             LavaContact(g, a, tile);
             return;
-        }
-        if (a.MaxTemp >= 100 || (!Ally(a) && tile.SiteId == a.SiteId)) return;
-        var (cold, heat) = ThermalStress(g, a);
-        if (Math.Max(cold, heat) <= 0) { a.Exposure = Math.Max(0, a.Exposure - 3); return; }
-        if (a.Exposure == 0 && a == g.Player)
-            g.Log(cold > 0 ? Loc.T("Log.SimEnvironment.Environment.01") : Loc.T("Log.SimEnvironment.Environment.02"));
-        a.Exposure += Math.Max(cold, heat) >= 15 ? 2 : 1;
-        if (a.Exposure >= 16)
-        {
-            a.Exposure -= 6;
-            Harm(g, null, a, 1, 1, cold > 0 ? "低体温症" : "熱中症", cold > 0 ? "氷結" : "火炎", impact: false);
         }
     }
 
@@ -321,13 +275,6 @@ public static partial class Sim
         if (a.Alert > 0) a.Alert--;
         if (a.Torch > 0 && --a.Torch == 0 && a == g.Player && Wonders.EternalRadius(a) == 0)
             g.Log(Loc.T("Log.SimEnvironment.Metabolize.01"));
-        if (a.Toxins is { Count: > 0 } doses)
-        {
-            var source = Originator(g, doses[0].Source);
-            RemovePoison(ref a.Toxins, 1);
-            Harm(g, source, a, 1, 2, "毒", "毒", impact: false);
-        }
-        if (!a.Alive) return;
         Environment(g, a);
         if (!a.Alive) return;
         if (g.HungerTick && (a.Diet != Diet.None || a == g.Player))
@@ -353,7 +300,7 @@ public static partial class Sim
         else
         {
             if (g.Turn % 10 == 0) a.Mp = Math.Min(a.MaxMp, a.Mp + 1);
-            if (g.Turn % (3 * Game.TurnsPerHour) == 0 && a.Hunger >= 20 && a.Alert == 0 && a.Exposure == 0) NaturalHeal(a);
+            if (g.Turn % (3 * Game.TurnsPerHour) == 0 && a.Hunger >= 20 && a.Alert == 0) NaturalHeal(a);
         }
     }
 
@@ -370,6 +317,11 @@ public static partial class Sim
 
     static void AdvanceWorld(Game g, bool plannedSleep, bool inn)
     {
+        // A sleeping turn earns rest before poison or a lingering field can wake
+        // the sleeper. Otherwise a collapse at zero rest would repeat immediately.
+        bool resting = !g.SpendingAction && g.Player.Sleep > 0;
+        if (!g.SpendingAction && !resting) Discipline.EndAction(g, g.Player);
+        if (!g.Player.Alive) return;
         Farming.Observe(g);
         g.Turn++;
         if (ModHooks.Active) ModHooks.Start(g);
@@ -398,9 +350,11 @@ public static partial class Sim
         }
         Flasias.Warn(g);
         AdvanceFlow(g);
+        AdvanceFire(g);
         Sim.TickEchoes(g);
         Discipline.Tick(g);
         if (g.Player.Alive) Metabolize(g, g.Player, inn);
+        if (resting) Discipline.EndAction(g, g.Player);
         if (g.Player.Alive)
         {
             Wonders.Tick(g);

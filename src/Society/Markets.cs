@@ -22,6 +22,7 @@ public partial class Item
 
 public sealed class Shopfront
 {
+    public string DefinitionId = "";
     public int X, Y, Z, NextDelivery;
     public int DoorX = -1, DoorY;
     public long DoorHoldUntil;
@@ -48,7 +49,7 @@ internal static partial class Markets
         a.Facility is Facility.Smith or Facility.Magic or Facility.Market or Facility.Tavern;
 
     // Cardinal connectivity prevents two diagonal plots of the same kind from
-    // sharing a till. Do not let occupants or furniture split a single plot.
+    // sharing a sales zone. Do not let occupants or furniture split a single plot.
     internal static long Zone(Game g, Site town, int x, int y, int z, Tile start)
     {
         if (start.ShopZone != 0 || start.Facility is not (Facility.Smith or Facility.Magic or Facility.Market or Facility.Tavern))
@@ -125,7 +126,7 @@ internal static partial class Markets
         g.Ground.Add(item);
     }
 
-    static (int X, int Y, int DoorX, int DoorY) Counter(Game g, Actor merchant, Site site)
+    static (int X, int Y, int DoorX, int DoorY) ShelfPosition(Game g, Actor merchant, Site site)
     {
         var plan = site.FixedPlan;
         // A passing animal can be standing in the doorway when a new village
@@ -170,8 +171,12 @@ internal static partial class Markets
     {
         if (!merchant.Alive || !LocalTrader(merchant) || merchant.Shop != null ||
             g.Site(merchant.SiteId) is not { } town) return;
-        var (x, y, doorX, doorY) = Counter(g, merchant, town);
-        var shelf = merchant.Shop = new Shopfront { X = x, Y = y, Z = merchant.HomeZ, DoorX = doorX, DoorY = doorY };
+        var (x, y, doorX, doorY) = ShelfPosition(g, merchant, town);
+        var shelf = merchant.Shop = new Shopfront
+        {
+            DefinitionId = ShopProfiles.For(g, merchant).Id, X = x, Y = y, Z = merchant.HomeZ,
+            DoorX = doorX, DoorY = doorY
+        };
         Doors.RegisterShop(g, merchant);
         g.At(x, y, shelf.Z).ShelfId = merchant.Id;
         if (!generating) MartialArts.Restock(g, merchant);
@@ -184,7 +189,8 @@ internal static partial class Markets
     {
         int day = Date(g);
         var rng = new Random(unchecked(g.Seed * 59 + 1889 * merchant.Id + day * 7841));
-        shelf.NextDelivery = day + StockRules.Interval(rng, merchant);
+        var shop = ShopProfiles.For(g, merchant);
+        shelf.NextDelivery = day + StockRules.Interval(rng, merchant, shop);
         uint state = g.State;
         // Initial stock is already in the merchant's bag after world generation.
         // Later deliveries must leave their personal belongings untouched.
@@ -194,21 +200,18 @@ internal static partial class Markets
         {
             g.State = (uint)rng.Next() | 1u;
             if (!opening) Society.Restock(g, merchant);
-            switch (merchant.Facility)
-            {
-                case Facility.Smith: Arrows.Stock(g, merchant); break;
-                case Facility.Magic: Spellcraft.AddStock(g, merchant, rng); break;
-                case Facility.Market: FieldGoods.Stock(g, merchant); break;
-            }
-            if (merchant.Facility is Facility.Market or Facility.Tavern) Cooking.Stock(g, merchant);
+            if (shop.Has(ShopProduct.Arrows)) Arrows.Stock(g, merchant);
+            if (shop.Has(ShopProduct.SpellSchool)) Spellcraft.AddStock(g, merchant, rng, shop.Value(ShopProduct.SpellSchool));
+            if (shop.Has(ShopProduct.FieldGoods)) FieldGoods.Stock(g, merchant);
+            if (shop.Has(ShopProduct.Cooking)) Cooking.Stock(g, merchant);
             Smithing.Stock(g, merchant, rng);
             StockRules.Stock(g, merchant, day);
-            if (merchant.Facility == Facility.Market) Farming.Stock(g, merchant, rng);
-            Discipline.Stock(g, merchant, rng);
-            if (merchant.Facility == Facility.Magic) Wands.Stock(g, merchant, rng);
-            Restoration.Stock(g, merchant);
+            if (shop.Has(ShopProduct.Seeds)) Farming.Stock(g, merchant, rng);
+            if (shop.Has(ShopProduct.Research)) Discipline.Stock(g, merchant, rng);
+            if (shop.Has(ShopProduct.Wands)) Wands.Stock(g, merchant, rng, shop.Value(ShopProduct.Wands));
+            if (shop.Has(ShopProduct.Prosthesis)) Restoration.Stock(g, merchant, shop.Value(ShopProduct.Prosthesis));
             if (!opening) MartialArts.Restock(g, merchant);
-            ShopProfiles.Deliver(g, merchant);
+            StockRules.Finish(g, merchant, day, shop);
             if (ModHooks.Active) ModHooks.Delivery(g, merchant, opening);
             // A delivery replaces unsold workshop stock, never traded goods,
             // regional designs, unique items or goods already held by the player.
@@ -220,7 +223,7 @@ internal static partial class Markets
                 // Roll once per new piece, never on return, checkout or resale.
                 if (!Journals.IsPage(item) && item.Kind is Kind.Weapon or Kind.Armor or Kind.Potion or Kind.Book or Kind.Scroll or Kind.Wand)
                 {
-                    item.Identified = WorldGen.Sample(g.Seed, merchant.Id, item.Id) % 100 >= StockRules.Unknown;
+                    item.Identified = WorldGen.Sample(g.Seed, merchant.Id, item.Id) % 100 >= shop.Unknown;
                     if (!item.Identified && (item.Appearance.Length == 0 || item.Appearance == item.Name))
                         item.Appearance = item.Kind switch
                         {
@@ -427,23 +430,20 @@ internal static partial class Markets
 
 public static partial class Society
 {
-    internal static bool PayAtCounter(Game g, Actor owner, int x, int y, int z)
+    internal static string? PaymentBlock(Game g, Actor merchant)
     {
-        if (g.Player.Distance(x, y, z) > 1 ||
-            TreeFurniture.Of(Construction.At(g, x, y, z)?.StationItem)?.Use != TreeUse.Counter ||
-            !Markets.InsideShop(g, owner, x, y, z) || !Markets.InsideShop(g, owner) ||
-            !Markets.InsideShop(g, owner, owner.X, owner.Y, owner.Z)) return false;
-        return Checkout(g, owner, null, true);
+        if (Doors.ShopClosed(g, merchant)) return "ShopHours.Closed";
+        if (Justice.Refuses(g, merchant)) return "Log.Markets.Pay.01";
+        if (!Markets.Fixed(merchant) || merchant.Detained || !WithinSpeakingRange(g, merchant) ||
+            !Markets.InsideShop(g, merchant) || !Markets.InsideShop(g, merchant, merchant.X, merchant.Y, merchant.Z))
+            return "Log.SocietyTown.CanSpeak.01";
+        return null;
     }
 
-    public static bool Pay(Game g, Actor merchant, Item? selected = null) => Checkout(g, merchant, selected, false);
-
-    static bool Checkout(Game g, Actor merchant, Item? selected, bool counter)
+    public static bool Pay(Game g, Actor merchant, Item? selected = null)
     {
-        if (Doors.ShopClosed(g, merchant)) return Fail(g, Loc.T("ShopHours.Closed"));
-        if (Justice.Refuses(g, merchant)) return Fail(g, Loc.T("Log.Markets.Pay.01"));
+        if (PaymentBlock(g, merchant) is { } reason) return Fail(g, Loc.T(reason));
         var p = g.Player;
-        if (!Markets.Fixed(merchant) || merchant.Detained || !CanSpeak(g, merchant, counter)) return false;
         var order = p.Bag.Where(i => i.ShopId == merchant.Id && (selected == null || selected == i)).ToList();
         if (order.Count == 0) return Fail(g, Loc.T("Log.Markets.Pay.02"));
         string paid;

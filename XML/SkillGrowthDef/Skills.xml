@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SkillGrowthDef>
+    <ID>default</ID>
+    <Points>6</Points>
+  </SkillGrowthDef>
+</Defs>

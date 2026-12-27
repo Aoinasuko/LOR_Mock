@@ -7,7 +7,7 @@ public enum FishingWater { Sea, River, Pond }
 public readonly record struct FishingContext(FishingWater Water, int Seed, int X, int Y, int Year, int Day,
     int Minute, int SkillLevel, int Dexterity, string RodId, string BaitId);
 
-/// <summary>Optional class on a Fishing.xml Water. Weight is called once per local species on a real cast.</summary>
+/// <summary>Optional class on a CatchTableDef. Weight is called once per local species on a real cast.</summary>
 public abstract class Fishing_Behavior : DefinitionBehavior
 {
     public virtual int Weight(FishingContext context, WildFood fish, int weight) => weight;
@@ -75,7 +75,7 @@ internal static partial class Fishing
                         if (fish.Name != "Fish" || fish.HasElements) throw fish.Error("Fish を指定してください。");
                         string name = fish.Required("name");
                         if (!Cooking.IsFish(name) || !weights.TryAdd(name, fish.Number("weight", 0, 10000)))
-                            throw fish.Error($"魚「{name}」が Cooking.xml にないか重複しています。");
+                            throw fish.Error($"魚「{name}」が FoodSourceDef にないか、CatchTableDef の一覧に重複しています。");
                     }
                     if (!waters.TryAdd(water, new(e.Number("chance", 0, 100), e.Number("defaultWeight", 0, 10000),
                             weights, ModHooks.Bind<Fishing_Behavior>(e))))

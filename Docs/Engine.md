@@ -14,13 +14,13 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 | --- | --- |
 | [src](../src) | [プロジェクト](../src/LegendsOfResanagia.csproj)と本体の C# ソース |
 | [XML](../XML) | 本体の定義、[翻訳とランダム生成の語彙](../XML/Language) |
-| [SampleMods](../SampleMods) | XML だけの作例 2 件と、外部 DLL を使う作例 3 件 |
+| [SampleMods](../SampleMods) | XML だけの作例 3 件と、外部 DLL を使う作例 4 件 |
 | [Mods](../Mods) | ソースから起動したときに有効化する MOD とその設定 |
 | `Ref/Sound/` | [BGM 素材](Bgm.md)。外部素材は `Ref/` に置き、Git の管理から除外 |
 | `Test/` | 開発環境専用の検証ソース。Git 管理と配布から除外 |
 | [Docs](.) | ゲームの仕様、操作、検証手順 |
 
-[Content](../src/Content) の下に本体の XML と同名のフォルダを設け、読み込み処理と関連するゲーム内処理をまとめている。例えば [Items](../src/Content/Items)、[Passives](../src/Content/Passives)、[Effects](../src/Content/Effects) が対応する。これに加えて [History](../src/Content/History) と [ItemNames](../src/Content/ItemNames) がランダム生成を担当する。画面は Interface、共通状態と読込は Engine、複数の定義にまたがる処理は Simulation、Society、World に置く。
+[Content](../src/Content) の下に本体の XML と同名のフォルダを設け、読み込み処理と関連するゲーム内処理をまとめている。例えば [Items](../src/Content/Items)、[Traits](../src/Content/Traits)、[Effects](../src/Content/Effects) が対応する。これに加えて [History](../src/Content/History) と [ItemNames](../src/Content/ItemNames) がランダム生成を担当する。画面は Interface、共通状態と読込は Engine、複数の定義にまたがる処理は Simulation、Society、World に置く。
 
 起動時は言語設定を読み、[前提・競合と読込順](Modding.md)を検査してから、許可された [DLL のクラス](ModHooks.md) を読み込む。`RegisterDefinitions` で有効な MOD が独自の XML を登録した後、XML の対応表、[翻訳](Localization.md)、語彙を準備する。各定義を読み込んで検査が済むと `OnDefinitionsLoaded` を通知する。保存時は世界に関わる MOD の構成とバイオーム・構造物の識別子の並びも記録し、再開時には一致を確認してから `OnLoaded` を通知する。
 
@@ -41,7 +41,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 | [src/Interface/Pause.cs](../src/Interface/Pause.cs) | [一時停止とオプション](Options.md)の画面と入力、設定の変更、通知音を鳴らす条件 |
 | [src/Engine/Preferences.cs](../src/Engine/Preferences.cs) と [src/Engine/Shortcuts.cs](../src/Engine/Shortcuts.cs) | 設定の保存、フィールドの追加キー、競合検査と早見表の元データ |
 | [src/Engine/Model.cs](../src/Engine/Model.cs) | 世界の状態、座標、各オブジェクトの ID と乱数列 |
-| [XML](../XML) と [src/Engine/XmlData.cs](../src/Engine/XmlData.cs) | 起動時に本体と MOD の定義を検査。生物・品物・世界の定義に加え、[道具の用途](../XML/ToolUses.xml)、[店の在庫](../XML/ShopStocks.xml)、[釣り](../XML/Fishing.xml)、[戦闘演出](../XML/CombatVisuals.xml)を読み込む。[XML の編集方法](Data.md) |
+| [XML](../XML) と [src/Engine/XmlData.cs](../src/Engine/XmlData.cs) | 起動時に本体と MOD の定義を検査。生物・品物・世界の定義に加え、[道具の用途](../XML/ToolDef/Tools.xml)、[店の在庫](../XML/ShopDef/General.xml)、[釣り](../XML/FishingRuleDef/Fishing.xml)、[戦闘演出](../XML/CombatStyleDef/CombatVisuals.xml)を読み込む。[XML の編集方法](Data.md) |
 | [Flora.cs](../src/Content/Plants/Flora.cs) と [PlantSpread.cs](../src/Content/Plants/PlantSpread.cs) | [品種](Flora.md) の生成、[畑と野生株](Farming.md) の成長、侵食と繁殖、[くわで耕した土地と集落の作物](../src/Content/Plants/Fields.cs)の管理 |
 | [Alchemy.cs](../src/Content/Alchemy/Alchemy.cs) と [Apothecary.cs](../src/Content/Alchemy/Apothecary.cs) | 年ごとの[薬と呪文の発見](Alchemy.md)、原料と製法、店頭への供給 |
 | [Arcana.cs](../src/Content/Alchemy/Arcana.cs) と [Residual.cs](../src/Content/Alchemy/Residual.cs) | [照準と射線](Arcana.md)、投擲、全階の罠・残留効果と滞在記録 |
@@ -123,7 +123,7 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 [自動移動](../src/Interface/Travel.cs) は地表の 400 歩以内で経路を探す。通常の世界地図では照準、目印、歩行を扱い、[帰還](../src/Content/Alchemy/Recall.cs)の巻物または魔法を使うと訪問済みの拠点を選ぶ地図を開く。転移には 5 回の世界更新を要する。
 
-自動移動は現在の階で八方向の A* を使う。街道、橋、階段を優先し、溶岩、吹き抜け、危険な植物や有害な残留効果、崖や負傷する下り坂は避ける。地下や上階は見たことのあるマスに限る。階段に着いたら次の操作を待つ。1 歩ごとに通常の移動とターン処理を呼び、視界内 8 歩以内の敵、進路の生物、負傷、満腹度 15 以下で止まる。待ち時間中のキー入力でも止まる。戦闘や気温を含む目的地までの無傷の到達は保証しない。
+自動移動は現在の階で八方向の A* を使う。街道、橋、階段を優先し、溶岩、吹き抜け、危険な植物や有害な残留効果、崖や負傷する下り坂は避ける。地下や上階は見たことのあるマスに限る。階段に着いたら次の操作を待つ。1 歩ごとに通常の移動とターン処理を呼び、視界内 8 歩以内の敵、進路の生物、負傷、満腹度 15 以下で止まる。待ち時間中のキー入力でも止まる。目的地までの無傷の到達は保証しない。
 
 ### キー操作と行動の選択
 
@@ -156,13 +156,13 @@ Windows x64、C#、.NET 10。ゲームの描画単位、地形生成、経路探
 
 **開発中は変更前のセーブデータとの互換性を維持する必要はない。** 互換性のない変更では [開発方針](../AGENTS.md) に従って `src/Program.cs` の `Store.Version` を更新する。旧版の読み込みや変換は行わず、新しい世界で開始する。同一版では保存・再開と世代交代を検証する。
 
-生物は[固定種](Bestiary.md)をもとに生成し、性別、能力値、[生まれつきのパッシブ](Passives.md)の ID、使い切った救命能力、[透明と看破](Perception.md)の残り時間を記録する。本名は内部で維持し、観察者に応じて表示名を決める。
+生物は[固定種](Bestiary.md)をもとに生成し、性別、能力値、[生まれつきのフィート](Traits.md)の ID、使い切った救命能力、[透明と看破](Perception.md)の残り時間を記録する。本名は内部で維持し、観察者に応じて表示名を決める。
 
 魔法書ごとの読書回数、本人の術ごとのストック、発動待ちの余震や死の宣告、火柱や液体の中身を保存する。[効能の抽選と発動](SharedEffects.md) は別々に処理する。
 
 [部位別の身体](Anatomy.md)は個体ごとに部位の種類・名前・HP と最大 HP、外層と内層の対応・損傷確率、脳と首の位置、義肢の位置、臓器不全の原因となった攻撃者を保存する。欠損は部位 HP が 0 かどうかで判定する。
 
-開発版の保存形式 42 は[建物の図面ID](FixBuild.md)、[生物の配置済み記録](FixSpawn.md)、[固有NPCの登場済みID](UniqueNPC.md)、[樹上都市と住民](TreeCity.md)、[昇降機の接続と頑丈な床](TreeBuilding.md)、[瘴気と感染源](Miasma.md)、[種族と血統](RaceCatalog.md)、[生態・妊娠・成長](Ecology.md)、[集団襲撃](SpeciesActions.md)、[産卵・孵化の予定と親](Eggs.md)、[フラシア](Flasias.md)の出現周期・警告段階・守り手・古代の遺物・塔の崩落跡に加え、[入水状態と油の保護](WaterExposure.md)、[混ぜた薬](PotionMixing.md)の処方、[罠](Traps.md)に封じた呪文と落とし穴、[装備の呪い](CursedGear.md)、[溶岩](Lava.md)に触れたターン、[武技](MartialArts.md)の来歴・習得状況・再使用時刻、[扉](Traps.md)の開閉・施錠と店主、[幻獣の種族・生態・群れ](BeastSpecies.md)、[生物の初期技能・成長と強敵の体力補正](CreatureGrowth.md)、生物の攻撃手段、傷ごとの出血、場所の証言、ログの色、旅人ごとの入手順、[世界設定](Registration.md)と近接武器の塗布処方・残り命中回数を含む。識別子 `LOR42` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-42.lor` を置き換える。直前の保存は `world-42.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-42.lor` という名前で戻す。v0.08 と v0.09 公開版の `world-41.lor` など旧版の記録はそのまま残す。
+v0.10の保存形式 48 は延焼と草地の再生、遅効の発動予定、[命中時の追加呪文](Arcana.md#命中時に発動する呪文)、[傷・フィート・古代魔法](NewSystems/Report.md)、[支部ごとの呪文IDと予約](Guilds.md)、[家具として設置した祭壇](Altars.md)、[建物の図面ID](FixBuild.md)、[生物の配置済み記録](FixSpawn.md)、[固有NPCの登場済みID](UniqueNPC.md)、[樹上都市と住民](TreeCity.md)、[昇降機の接続と頑丈な床](TreeBuilding.md)、[瘴気と感染源](Miasma.md)、[種族と血統](RaceCatalog.md)、[生態・妊娠・成長](Ecology.md)、[集団襲撃](SpeciesActions.md)、[産卵・孵化の予定と親](Eggs.md)、[フラシア](Flasias.md)の出現周期・警告段階・守り手・古代の遺物・塔の崩落跡に加え、[入水状態と油の保護](WaterExposure.md)、[混ぜた薬](PotionMixing.md)の処方、[罠](Traps.md)に封じた呪文と落とし穴、[装備の呪い](CursedGear.md)、[溶岩](Lava.md)に触れたターン、[武技](MartialArts.md)の来歴・習得状況・再使用時刻、[扉](Traps.md)の開閉・施錠と店主、[幻獣の種族・生態・群れ](BeastSpecies.md)、[生物の初期技能・成長と強敵の体力補正](CreatureGrowth.md)、生物の攻撃手段、傷ごとの出血、場所の証言、ログの色、旅人ごとの入手順、[世界設定](Registration.md)と近接武器の塗布処方・残り命中回数を含む。識別子 `LOR48` と UTF-8 JSON をまとめて Brotli で圧縮する。新しい内容を一時ファイルに書き終えてから `world-48.lor` を置き換える。直前の保存は `world-48.lor.bak`。手動で戻す場合はゲームを閉じ、両方を別の場所にコピーしてからバックアップを `world-48.lor` という名前で戻す。旧開発版の `world-47.lor`、`world-46.lor`、`world-45.lor`、`world-44.lor`、`world-43.lor`、`world-42.lor` と v0.08・v0.09 公開版の `world-41.lor` など旧版の記録はそのまま残す。
 
 [博物館](Museum.md) は別ファイルの `museum.json` を用いる。登録時に現物のデータと表示文を保存する。新しい世界を生成するときに発行する `Game.WorldId` と品物の ID で展示を区別し、種が同じ世界も別に扱う。
 
@@ -206,7 +206,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | MonsterArtsChecks・MonsterArtsWorldChecks | 固有技の範囲と属性、歴史上の魔法と武技の抽選・使用・成長 |
 | BeastBirthChecks・BeastMigrationChecks・BeastRaidChecks | 幻獣の種族と生態、フラシアの発生と崩壊、旅・食事・睡眠・集落の襲撃と迎撃 |
 | [BestiaryChecks](../Test/BestiaryChecks.cs) | 固定種 350 種と動物 120 種の生成、性別、速度と六大能力、技能・部位別攻撃の定義、危険度別の候補、食用判定 |
-| [PassiveChecks](../Test/PassiveChecks.cs) | 能力の割り当て、抽選の境界、反射・治癒の反転、反撃、死亡時の発動、救命状態の保存 |
+| [TraitChecks](../Test/TraitChecks.cs) | 能力の割り当て、抽選の境界、反射・治癒の反転、反撃、死亡時の発動、救命状態の保存 |
 | [PerceptionChecks](../Test/PerceptionChecks.cs) | 姿・名前の秘匿、調査・図鑑・射撃・AI・装備と再開 |
 | [ExtraEffectChecks](../Test/ExtraEffectChecks.cs) | 新規効能 60 種、時間経過、アイテムや栽培への作用 |
 | [SharedEffectChecks](../Test/SharedEffectChecks.cs) | XML 全件と抽選率の境界、共通の発動経路、耐性、滞在と即時発動 |
@@ -216,7 +216,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | [AtlasChecks](../Test/AtlasChecks.cs) | 地図の初期範囲、未踏地の案内、旅人の交代と再開 |
 | [CreatureLoreChecks](../Test/CreatureLoreChecks.cs) | 発見と個体別の知識、交戦による開示、調査の料金・上限、継承 |
 | [TrapChecks](../Test/TrapChecks.cs) | 隠し扉、床と容器にある罠の生成・探知・解除・作動・保存 |
-| [SearchControls](../Test/SearchControls.cs) | s、c、Shift+C、h、Shift+H、正確な 1 ターンの待機、開封時の警告と中断 |
+| [SearchControls](../Test/SearchControls.cs) | s、c、h、Shift+H、正確な 1 ターンの待機、開封時の警告と中断 |
 | [HudChecks](../Test/HudChecks.cs) | 右欄の配置、全体HP・頭部HP・コア部位HP、視界と表示上限、画面端の調査、座標の非表示 |
 | GlyphChecks | XML の記号と生成した物の検査、地図・階層図の描画セルに漢字が混じらないこと |
 | BridgeChecks | 橋幅・材質、仲間との渡河、水中、橋上の建物と収納、橋の破壊と再建 |
@@ -273,7 +273,7 @@ Get-Content -Encoding utf8 artifacts/report.txt
 | LevelChecks | ダンジョンの深さが通常は 3 ～ 50 階、小型は 2 ～ 3 階であること、最深部の下に通路がないこと、新設分を含む全階の階段、着地先、床の接続を検査。別途、塔を登り、最上階で保存・再開し、吹き抜けと崖を落ちて渓谷から帰還する操作を確認 |
 | SocietyChecks | 製法、伝説級の配置、商取引、未鑑定品、唯一品、証言者、雇用・救出・餌付け |
 | CreatureChecks | 種族による能力差、部位名と HP の変更、翼の負傷、重複した急所の拒否 |
-| MaterialChecks | 材質の断熱・燃焼・腐食・割れの条件、破損後の効果と再装備の制限 |
+| MaterialChecks | 材質の燃焼・腐食・割れの条件、破損後の効果と再装備の制限 |
 | TimeChecks | 速度による行動回数、空腹と時刻、過積載、睡眠、個体差 |
 | TechnologyChecks | 薬と鎧の世代をまたぐ改良、発明国と普及年、地域限定の商品、旅立ち後の発展 |
 | ArtifactChecks、EternalChecks、DailyChecks | 道具101種、古代限定30種、専用・汎用の来歴、壺の変換と取消、灯り・照準・無限使用と保存、日用品20種、ロープの設置・往復・焼失・複数生物の落下と保存再開。`--check-tools --preview` で個別実行 |
@@ -307,5 +307,4 @@ dotnet publish src -c Release -p:IncludeChecks=false -r win-x64 --self-contained
 - [標準 XML](GeographyData.md) では恒久建造物 54 種と[フラシア専用の形](FlasiaStructures.md) 4 種に地勢 30 種を組み合わせる。[横穴](MountainSettlements.md)を含む通常のダンジョン 38 種、砦 5 種、塔 6 種は各 10～20 か所。竜の住処 1 か所、群れの洞窟、滅亡した集落の廃墟は別に数える。501 年以降も歴史に応じて建物を追加する。[種類別の設定と生成例](StructureCounts.md)を参照。
 - 生成済みの全生物をターンごとに処理し、野生動物は初めて訪れる地域で追加する。戦争は年単位の領土と外交で扱う。
 - [家族](Family.md)、[商店](Markets.md)、[ギルド](Guilds.md)、[街道](Roads.md)、[矢](Arrows.md)、[拘束](Detention.md) の設計書には、それぞれの操作と各実装へのリンクを掲載している。
-- [体型](Creatures.md)ごとに内臓、感覚器、翼などの構成を持ち、固有種の前肢や後肢の種類、耐久、技、耐性を抽選する。薬品や装備の来歴は歴史と鑑定で読める。住民に製法を教わり、Shift+F で食材を調理したり、作業台と材料を使って武器・防具・薬・道具・魔法書・巻物を作ったりできる。
-
+- [体型](Creatures.md)ごとに内臓、感覚器、翼などの構成を持ち、固有種の前肢や後肢の種類、耐久、技、耐性を抽選する。薬品や装備の来歴は歴史と鑑定で読める。住民に製法を教わり、Shift+C で食材を調理したり、作業台と材料を使って武器・防具・薬・道具・魔法書・巻物を作ったりできる。

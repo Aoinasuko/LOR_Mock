@@ -2,4 +2,5 @@
 <Language>
   <Text key="Altars.Name">Altar of {0}</Text>
   <Text key="Altars.Legend">Altar</Text>
+  <Text key="Altars.Description">Stand on the altar to make an offering or change faith.</Text>
 </Language>

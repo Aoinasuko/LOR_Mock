@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Bestiary.HistoryMagic">それは最大{0}個までの歴史上の魔法を覚えていることがある。</Text>
+  <Text key="Bestiary.HistorySkill">それは最大{0}個までの歴史上の技能を覚えていることがある。</Text>
+  <Text key="Bestiary.WeaponRate">それは武器を装備していることがある({0}%)。</Text>
+  <Text key="Bestiary.EquipRate">それは防具を装備していることがある({0}%)。</Text>
+  <Text key="Bestiary.Resistant">{0}耐性</Text>
+  <Text key="Bestiary.Wound">それは{0}に耐性を持つ。</Text>
+  <Text key="Bestiary.WoundInfo">被害半減、自然治癒が速い</Text>
+  <Text key="Bestiary.Sister">妹の{0}</Text>
+</Language>

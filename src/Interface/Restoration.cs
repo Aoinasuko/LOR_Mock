@@ -12,7 +12,7 @@ internal sealed partial class Adventure
             int slot = i;
             if (!Restoration.Matches(P, item, slot)) continue;
             string limb = Restoration.FittingName(P, slot);
-            actions.Add(new(Loc.T("UI.Restoration.ProsthesisActions.01", limb, item.Label), details + Loc.T("UI.Restoration.ProsthesisActions.02"),
+            actions.Add(new(Loc.T("UI.Restoration.ProsthesisActions.01", limb, item.Label), details,
                 () => Act(() => Restoration.Attach(g, item, slot)), Aqua));
         }
         if (actions.Count == before)

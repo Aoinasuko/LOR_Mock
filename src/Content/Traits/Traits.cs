@@ -1,0 +1,230 @@
+using System.Xml.Linq;
+
+namespace Resanagia;
+
+public partial class Actor
+{
+    public HashSet<string> Traits = [];
+    public bool HasTrait(string id) => Traits.Contains(id);
+    internal int TraitHpRate
+    {
+        get
+        {
+            int total = 0;
+            foreach (var id in Traits) total += Resanagia.Traits.Of(id).HpRate;
+            return total;
+        }
+    }
+    public bool HeartSpent, WindSpent;
+}
+
+public enum TraitKind { Special, Block, Ward, Stat, Combat, Hit, Retaliate, Kill, Death, Crisis, Pulse }
+
+internal sealed record Trait(string Id, string Name, TraitKind Kind, bool Random, int Chance, int Proc,
+    string Target, int Amount, int Interval, Essence? Effect, string Desc, string EffectDesc, TraitBase? Behavior,
+    Dictionary<string, int>? Stats, Dictionary<string, int>? Wards, int HpRate, int StartGold)
+{
+    public bool AffectsVitals => Kind == TraitKind.Stat || Stats != null || HpRate != 0;
+}
+
+internal static partial class Traits
+{
+    static readonly Dictionary<string, Trait> catalog = [];
+    static Trait[] randomPool = [];
+    static int maxRandom;
+    public static IEnumerable<Trait> All => catalog.Values;
+    public static Trait Of(string id) => catalog[id];
+    static readonly HashSet<string> combat = ["Rage", "Finisher", "Hunter", "NightFang", "Dayblade", "Ambusher", "Sniper", "Brawler", "Duellist", "Pack", "GiantSlayer", "Skyhunter", "Witchbane", "ToxicFang", "BloodScent", "ArmorPierce", "ShieldBreak", "Cleave", "Maul", "FirstStrike", "CrownGuard", "HeartGuard", "Brace", "Greaves", "ArrowGuard", "DuelGuard", "IronHide", "Elastic", "Aegis", "DeepGuard"];
+
+    public static void Load() => Load(XmlData.Root("Traits.xml", "Traits"));
+    internal static void Load(XElement root)
+    {
+        root.Only("maxRandom");
+        int limit = root.Number("maxRandom", 0, 20);
+        Dictionary<string, Trait> next = [];
+        foreach (var e in root.Elements())
+        {
+            if (e.Name != "Trait" || e.Elements().Any(x => x.Name != "StatusFix" && x.Name != "ElementDefFix"))
+                throw e.Error("Trait の指定を確認してください。");
+            e.Only("id", "name", "type", "target", "amount", "randomApply", "chance", "proc", "interval", "desc", "effectDesc", "class", "hpRateFix", "startGold");
+            string id = e.Required("id");
+            string Label(string field) => Loc.Xml("Traits", id, field, (string?)e.Attribute(field) ?? "");
+            string name = Loc.Xml("Traits", id, "name", e.Required("name"));
+            if (id.Any(char.IsWhiteSpace)) throw e.Error("ID には空白を使えません。");
+            var kind = e.Attribute("type") == null ? TraitKind.Special : e.Choice<TraitKind>("type");
+            var behavior = ModHooks.Bind<TraitBase>(e);
+            if (behavior != null && kind != TraitKind.Special)
+                throw e.Error("class を使う能力は Special を指定してください。");
+            if (combat.Contains(id) != (kind == TraitKind.Combat))
+                throw e.Error($"専用の能力 {id} と type が一致しません。");
+            string target = kind is TraitKind.Special or TraitKind.Combat ? "" : e.Required("target");
+            int amount = kind is TraitKind.Special or TraitKind.Combat or TraitKind.Block ? 0 : e.Number("amount", 1, kind == TraitKind.Ward ? 20 : 35);
+            int interval = kind == TraitKind.Pulse ? e.Number("interval", 1, 2880) : 0;
+            int proc = kind >= TraitKind.Hit ? e.Number("proc", 1, 100) : 100;
+            if (kind == TraitKind.Ward && !ElementData.Names.Contains(target)) throw e.Error("耐性に未知の属性があります。");
+            if (kind == TraitKind.Stat) _ = e.Choice<Stat>("target");
+            Essence? effect = kind is TraitKind.Block or >= TraitKind.Hit ? e.Choice<Essence>("target") : null;
+            Dictionary<string, int>? modifiers = null, wards = null;
+            if (e.Element("StatusFix") is { } stats)
+            {
+                modifiers = [];
+                foreach (var field in stats.Attributes())
+                {
+                    string key = field.Name.LocalName;
+                    Stat stat = key switch
+                    {
+                        "STR" => Stat.筋力, "END" => Stat.耐久, "DEX" => Stat.器用,
+                        "INT" => Stat.知力, "MAG" => Stat.魔力, "CHA" => Stat.魅力,
+                        _ => throw stats.Error($"未知の能力値 {key}", key)
+                    };
+                    modifiers.Add(stat.ToString(), stats.Number(key, -100, 100));
+                }
+            }
+            if (e.Element("ElementDefFix") is { } elements)
+                wards = elements.Attributes().ToDictionary(a => a.Name.LocalName,
+                    a => elements.Number(a.Name.LocalName, -20, 20));
+            var rule = new Trait(id, name, kind, e.Flag("randomApply"), e.IntOr("chance", 1, 0, 100), proc, target, amount, interval, effect,
+                Label("desc"), Label("effectDesc"), behavior, modifiers, wards, e.IntOr("hpRateFix", 0, -100, 1000), e.IntOr("startGold", 0, 0, 9999));
+            if (!next.TryAdd(id, rule)) throw e.Error($"能力 {id} が重複しています。");
+        }
+        foreach (var wound in DefinitionCatalog.Rows("WoundDef"))
+        {
+            string key = wound.Element("ID")!.Value;
+            string label = Loc.Xml("Wounds", key, "name", wound.Element("Label")!.Value);
+            string id = WoundDefinitions.TraitId(key);
+            next.Add(id, new(id, Loc.T("Bestiary.Resistant", label), TraitKind.Special, false, 0, 100,
+                "", 0, 0, null, Loc.T("Bestiary.Wound", label), Loc.T("Bestiary.WoundInfo"), null, null, null, 0, 0));
+        }
+        catalog.Clear();
+        foreach (var entry in next) catalog.Add(entry.Key, entry.Value);
+        maxRandom = limit;
+        randomPool = catalog.Values.Where(p => p.Random && p.Chance > 0).ToArray();
+    }
+
+    public static string[] Read(XElement e)
+    {
+        if (e.Attribute("traits") == null) return [];
+        string[] ids = e.Required("traits").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (ids.Distinct().Count() != ids.Length) throw e.Error("同じ能力が重複しています。");
+        foreach (string id in ids) if (!catalog.ContainsKey(id)) throw e.Error($"未知の能力 {id}");
+        return ids;
+    }
+
+    // Use an independent stream for birth traits. A cap after uniform sampling
+    // prevents entries near the top of the XML from crowding out the others.
+    public static void Roll(Game g, Actor a)
+    {
+        bool wild = a.Role is Role.Beast or Role.Giant or Role.Demon;
+        bool citizen = a.Role is Role.Resident or Role.Recruit or Role.Merchant or Role.Guard or Role.Captive;
+        if ((!wild && !citizen) || maxRandom == 0) return;
+        var rng = new Random(SharedEffects.Seed(g, "traits", a.Id));
+        if (citizen && rng.Next(100) >= 25) return;
+        int count = 0, limit = citizen ? 1 : maxRandom;
+        var selected = new Trait[limit];
+        foreach (var p in randomPool)
+        {
+            if (citizen && p.Kind is not (TraitKind.Stat or TraitKind.Combat or TraitKind.Ward or TraitKind.Block)) continue;
+            if (a.HasTrait(p.Id) || rng.Next(100) >= p.Chance) continue;
+            int put = count < limit ? count : rng.Next(count + 1);
+            if (put < limit) selected[put] = p;
+            count++;
+        }
+        bool stats = false;
+        for (int i = 0; i < Math.Min(count, limit); i++)
+        {
+            var p = selected[i];
+            a.Traits.Add(p.Id);
+            if (p.AffectsVitals) stats = true;
+        }
+        if (stats) Stats.Refresh(a, true);
+    }
+
+    public static string Describe(Actor a) => string.Join("・", a.Traits.Select(id => Of(id).Name));
+    public static IEnumerable<string> Details(Actor a, bool detailed = true)
+    {
+        foreach (var id in a.Traits)
+        {
+            var p = Of(id);
+            yield return p.Desc.Length > 0 ? p.Desc : p.Name;
+            if (detailed && Text(p) is { Length: > 0 } detail) yield return $"（{detail}）";
+        }
+    }
+    internal static string Text(Trait p)
+    {
+        if (p.EffectDesc.Length > 0) return p.EffectDesc;
+        string label = p.Effect is { } id ? Flora.Label(id) : Loc.Label(p.Target);
+        string when = p.Kind switch
+        {
+            TraitKind.Block => Loc.T("Text.Traits.Text.01", label),
+            TraitKind.Ward => Loc.T("Text.Traits.Text.02", label, p.Amount),
+            TraitKind.Stat => $"{label} +{p.Amount}",
+            TraitKind.Hit => Loc.T("Text.Traits.Text.03"),
+            TraitKind.Retaliate => Loc.T("Text.Traits.Text.04"),
+            TraitKind.Kill => Loc.T("Text.Traits.Text.05"),
+            TraitKind.Death => Loc.T("Text.Traits.Text.06"),
+            TraitKind.Crisis => Loc.T("Text.Traits.Text.07"),
+            TraitKind.Pulse => Loc.T("Text.Traits.Text.08", p.Interval),
+            _ => ""
+        };
+        return p.Kind >= TraitKind.Hit ? $"{when}{label} {p.Amount}（{p.Proc}％）" : when;
+    }
+
+    public static bool Blocks(Actor a, Essence effect)
+    {
+        if (a.Traits.Count == 0) return false;
+        if (a.HeadOnly && effect is Essence.InstantDeath or Essence.DeathClock or Essence.EraseSpecies or Essence.Death or Essence.DeathSentence) return true;
+        if (effect is Essence.InstantDeath or Essence.Death && a.HasTrait("Deathless")) return true;
+        if (effect is Essence.Death or Essence.InstantDeath && a.HasTrait("DeathDef") ||
+            effect is Essence.Stone or Essence.Petrify && a.HasTrait("StoneDef") ||
+            effect is Essence.Sleep or Essence.Drowsy && a.HasTrait("SleepDef")) return true;
+        if (a.HasTrait("IsUndead") && (effect == Essence.Sleep || Auras.Curse(effect))) return true;
+        if (a.HasTrait("Painless") && effect is Essence.Pain or Essence.Relief) return true;
+        if (a.HasTrait("Breathless") && effect is Essence.Choke or Essence.FloodLungs) return true;
+        var blocked = effect switch
+        {
+            Essence.DeathSentence => Essence.DeathClock,
+            Essence.Death => Essence.InstantDeath,
+            Essence.Stone => Essence.Petrify,
+            _ => effect
+        };
+        foreach (var id in a.Traits)
+            if (Of(id) is { Kind: TraitKind.Block } p && (p.Effect == effect || p.Effect == blocked)) return true;
+        return false;
+    }
+
+    public static int Bonus(Actor a, TraitKind kind, string target)
+    {
+        int bonus = 0;
+        foreach (var id in a.Traits)
+        {
+            var p = Of(id);
+            if (p.Kind == kind && p.Target == target) bonus += p.Amount;
+            if (kind == TraitKind.Stat && p.Stats != null) bonus += p.Stats.GetValueOrDefault(target);
+            if (kind == TraitKind.Ward && p.Wards != null) bonus += p.Wards.GetValueOrDefault(target);
+        }
+        return bonus;
+    }
+
+    internal static int NativeWard(CreatureDefinition type, string element)
+    {
+        int points = type.Affinities.GetValueOrDefault(element);
+        foreach (var id in type.Traits)
+        {
+            var p = Of(id);
+            if (p.Kind == TraitKind.Ward && p.Target == element) points += p.Amount;
+            if (p.Wards != null) points += p.Wards.GetValueOrDefault(element);
+        }
+        return points;
+    }
+
+    internal static string? EquipRestriction(Actor a, Item item)
+    {
+        foreach (var id in a.Traits)
+        {
+            if (Of(id).Behavior is not { } handler || !ModHooks.Enabled(handler)) continue;
+            try { if (handler.EquipRestriction(a, item) is { } reason) return reason; }
+            catch (Exception ex) { ModHooks.Failed(null, handler, ex); }
+        }
+        return null;
+    }
+}

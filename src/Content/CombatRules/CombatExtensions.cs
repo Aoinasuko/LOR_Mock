@@ -9,7 +9,7 @@ internal static class CombatExtensions
         SpawnRules.Load(XmlData.Root("Spawns.xml", "Spawns"));
         foreach (var design in StructureCatalog.Forms)
             foreach (string guard in design.Guards)
-                if (!CreatureDefinitions.Monsters.Any(m => m.Name == guard && !m.Boss && !m.Named && !SpawnRules.Managed.Contains(m)))
+                if (!CreatureDefinitions.Monsters.Concat(CreatureDefinitions.Bandits).Any(m => m.Name == guard && !m.Boss && !m.Named && !SpawnRules.Managed.Contains(m)))
                     throw new InvalidDataException($"横穴「{design.Id}」の住人「{guard}」に通常の敵を指定してください。");
         Strongholds.Load(XmlData.Root("Strongholds.xml", "Strongholds"));
         NpcActions.Load(XmlData.Root("NpcActions.xml", "NpcActions"));
@@ -53,7 +53,7 @@ internal static partial class ModHooks
 
 internal static class CombatRules
 {
-    internal sealed record Rule(CombatStat Stat, string? Species, string? Passive, string? Item, string? Element,
+    internal sealed record Rule(CombatStat Stat, string? Species, string? Trait, string? Item, string? Element,
         bool? Ranged, int Chance, int Add, int Percent, int Min, int Max, Combat_Behavior? Handler);
     static readonly List<Rule> rules = [];
     internal static bool Active => rules.Count != 0;
@@ -64,15 +64,15 @@ internal static class CombatRules
         HashSet<string> seen = [];
         foreach (var e in root.Elements())
         {
-            e.Only("id", "stat", "species", "passive", "item", "element", "ranged", "chance", "add", "percent", "min", "max", "class");
+            e.Only("id", "stat", "species", "trait", "item", "element", "ranged", "chance", "add", "percent", "min", "max", "class");
             var stat = e.Choice<CombatStat>("stat");
-            string? passive = (string?)e.Attribute("passive"), item = (string?)e.Attribute("item"), element = (string?)e.Attribute("element");
+            string? trait = (string?)e.Attribute("trait"), item = (string?)e.Attribute("item"), element = (string?)e.Attribute("element");
             if (e.Name != "Rule" || e.HasElements || !seen.Add(e.Required("id")) ||
-                passive != null && !ModApi.Passives.Contains(passive) ||
+                trait != null && !ModApi.Traits.Contains(trait) ||
                 item != null && !ItemDefinitions.All.ContainsKey(item) || element != null && !ElementData.Names.Contains(element))
                 throw e.Error("戦闘補正の重複・参照先を確認してください。");
             int min = e.IntOr("min", -100000, -100000, 100000);
-            rules.Add(new(stat, (string?)e.Attribute("species"), passive, item, element,
+            rules.Add(new(stat, (string?)e.Attribute("species"), trait, item, element,
                 e.Attribute("ranged") == null ? null : e.Flag("ranged"), e.IntOr("chance", 100, 0, 100),
                 e.IntOr("add", 0, -100000, 100000), e.IntOr("percent", 100, 0, 1000), min,
                 e.IntOr("max", 100000, min, 100000), ModHooks.Bind<Combat_Behavior>(e)));
@@ -90,7 +90,7 @@ internal static class CombatRules
             {
                 if (stat != rule.Stat || rule.Element != null && rule.Element != context.Element ||
                     rule.Species != null && rule.Species != actor.Species && rule.Species != CreatureDefinitions.RaceOf(actor.Species) ||
-                    rule.Passive != null && !actor.Passives.Contains(rule.Passive) ||
+                    rule.Trait != null && !actor.HasTrait(rule.Trait) ||
                     rule.Ranged != null && rule.Ranged != (context.Arrow != null) ||
                     rule.Item != null && !Society.Equipped(actor).Any(i => i.Durability > 0 && i.BaseId == rule.Item) ||
                     rule.Chance < 100 && g.Roll(100) >= rule.Chance) continue;

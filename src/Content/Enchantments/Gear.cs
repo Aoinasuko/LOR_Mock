@@ -54,7 +54,7 @@ internal static class Gear
         }
         if (!shapes.Values.Any(s => s.Slot == WearSlot.MainHand && s.Style != WeaponStyle.Bow) ||
             !shapes.Values.Any(s => s.Slot == WearSlot.Body))
-            throw new InvalidDataException("初期装備には Weapons.xml に弓以外の武器、Armor.xml に胴防具が必要です。");
+            throw new InvalidDataException("初期装備には WeaponDef に弓以外の武器、ArmorDef に胴防具が必要です。");
         LoadEnchantments(XmlData.Root("Enchantments.xml", "Enchantments"));
     }
 
@@ -117,7 +117,7 @@ internal static class Gear
                 (kind != AffixKind.Burst && e.Attribute("chance") != null) ||
                 (kind == AffixKind.Resist && (min < -20 || max > 20)))
                 throw e.Error("whole は耐性のみ、chance は追加発動のみです。耐性は −20 ～ 20 です。");
-            if (shared is { } effect && !SharedEffects.Allows(effect, EffectSource.Other)) continue;
+            if (shared is { } effect && (SharedEffects.Of(effect).Pool == 0 || !SharedEffects.Allows(effect, EffectSource.Other))) continue;
             result.Add(new(kind, target, min, max, e.Number("weight", 1, 1000), e.Flag("whole"),
                 kind == AffixKind.Burst ? e.Number("chance", 1, 100) : 0, shared, itemName));
         }
@@ -287,8 +287,6 @@ internal static class Gear
             : Slot(item) == WearSlot.Ring ? Loc.T("Text.Gear.Details.06") : Label(Slot(item));
         int specials = item.Affixes.Count(f => f.Special);
         List<string> lines = [Loc.T("Text.Gear.Details.07", usage, item.Affixes.Length - specials) + (specials == 0 ? "" : Loc.T("Text.Gear.Details.08", specials))];
-        if (item.Kind == Kind.Armor)
-            lines.Add(Loc.T("ItemPage.Warmth", item.Durability > 0 ? Society.Protection(item) : 0));
         var (stat, amount) = ItemLevels.Attribute(item);
         if (amount > 0)
             lines.Add(Loc.T("Gear.LevelBonus", BonusLabel(item.Kind == Kind.Weapon ? "攻撃" : "防御"),

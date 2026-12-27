@@ -81,7 +81,7 @@ internal static class Sharing
         if (a.Wits == Intellect.無し || Family.Child(a)) return false;
         if (i.Kind is Kind.Weapon or Kind.Armor) return Upgrade(a, i);
         if (i.Kind == Kind.Torch) return a.Torch == 0 && (g.Minute is < 360 or >= 1080 || a.Z < 0);
-        if (i.Kind == Kind.Book) return a.Wits >= Intellect.人間並み && i.ReadsLeft > 0 && !FatalActions.Forbidden(a, i) &&
+        if (i.Kind == Kind.Book) return a.Wits >= Intellect.人間並み && i.ReadsLeft > 0 &&
             a.SpellRanks.GetValueOrDefault(i.Effect) < i.Power;
         return Tactics.Useful(g, a, i) && !a.Bag.Exists(other => other.Kind == i.Kind && other.Effect == i.Effect &&
             (i.Kind != Kind.Wand || other.Charges > 0)) && Society.CanCarry(a, [i]);

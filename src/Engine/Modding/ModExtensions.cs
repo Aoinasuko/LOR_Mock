@@ -16,27 +16,49 @@ public sealed class ModRegistry
     readonly string owner;
     internal ModRegistry(string id) => owner = id;
     internal bool Closed;
-    public void Table(string name, string root, Action<XElement> read)
+    public void Table(string type, Action<IReadOnlyList<XElement>> read)
     {
         ArgumentNullException.ThrowIfNull(read);
-        if (Closed || string.IsNullOrEmpty(name) || !char.IsAsciiLetter(name[0]) ||
-            !name.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-') || name.EndsWith('.'))
-            throw new InvalidOperationException($"Invalid XML table: {name}");
-        System.Xml.XmlConvert.VerifyNCName(root);
-        XmlDefinitions.Register(owner, name + ".xml", root, read);
+        if (Closed) throw new InvalidOperationException("定義型は RegisterDefinitions 内で登録してください。");
+        if (string.IsNullOrEmpty(type) || type.Length <= 3 || !type.EndsWith("Def", StringComparison.Ordinal) ||
+            !char.IsAsciiLetter(type[0]) || !type.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '.'))
+            throw new InvalidDataException($"定義型には英字で始まり Def で終わる名前を指定してください。{type}");
+        ModHooks.RegisterTable(owner, type, read);
     }
 }
 
 internal static partial class ModHooks
 {
+    sealed record CustomTable(string Owner, Action<IReadOnlyList<XElement>> Read);
+    static readonly Dictionary<string, CustomTable> tables = new(StringComparer.OrdinalIgnoreCase);
+    internal static IEnumerable<string> RegisteredTypes => tables.Keys;
+
+    internal static void RegisterTable(string owner, string type, Action<IReadOnlyList<XElement>> read)
+    {
+        if (DefinitionTables.Types.Contains(type, StringComparer.OrdinalIgnoreCase))
+            throw new InvalidDataException($"定義型 {type} は本体が登録済みです。");
+        if (!tables.TryAdd(type, new(owner, read)))
+            throw new InvalidDataException($"定義型 {type} は {tables[type].Owner} が登録済みです。");
+    }
+
     internal static void RegisterTables()
     {
+        tables.Clear();
         foreach (var mod in mods)
         {
             var registry = new ModRegistry(mod.Id);
             try { mod.RegisterDefinitions(registry); }
             catch (Exception ex) { throw new InvalidDataException($"MOD {mod.Id} / {ex.GetBaseException().Message}"); }
             finally { registry.Closed = true; }
+        }
+    }
+
+    internal static void FinishTables()
+    {
+        foreach (var (type, table) in tables)
+        {
+            try { table.Read(ModApi.ReadDefinitions(type)); }
+            catch (Exception ex) { throw new InvalidDataException($"MOD {table.Owner} / {type} / {ex.GetBaseException().Message}"); }
         }
     }
 
@@ -65,7 +87,9 @@ public static partial class ModApi
         return new Random((int)hash);
     }
 
-    public static XElement ReadDefinitions(string table) => XmlDefinitions.Copy(table + ".xml");
+    // Callers own their copies. A plug-in cannot edit another reader's input.
+    public static IReadOnlyList<XElement> ReadDefinitions(string type) =>
+        DefinitionCatalog.Rows(type).Select(row => new XElement(row)).ToArray();
 }
 
 public partial class Game

@@ -5,23 +5,21 @@ internal static partial class Discipline
     sealed record Source(string Id, string Name, string Habitat, Essence[] Effects, int Min, int Max);
     static readonly List<Source> sources = [];
     static SpellShapes.Profile[] spellForms = [], potionForms = [];
+    internal static IEnumerable<SpellShapes.Profile> SpellForms => spellForms;
     static int interval, doubleSpell, tripleSpell;
     static string[] Colours => Vocabulary.Get("Alchemy.Colours");
-    static string[] Omens => Vocabulary.Get("Alchemy.Omens");
     static string[] Methods => Vocabulary.Get("Alchemy.Methods");
-    static string[] Forms => Vocabulary.Get("Alchemy.Forms");
-    static string[] Blessings => Vocabulary.Get("Alchemy.Blessings");
-    static string[] Curses => Vocabulary.Get("Alchemy.Curses");
 
     public static void Load()
     {
         var root = XmlData.Root("Alchemy.xml", "Alchemy");
-        root.Only("interval", "spells", "potions", "doubleSpell", "tripleSpell");
+        root.Only("interval", "spells", "potions", "doubleSpell", "tripleSpell", "onHitChance");
+        HitSpells.Chance = root.IntOr("onHitChance", 3, 0, 100);
         doubleSpell = root.IntOr("doubleSpell", 30, 0, 100);
         tripleSpell = root.IntOr("tripleSpell", 10, 0, 100);
         if (doubleSpell + tripleSpell > 100)
             throw root.Error("2効能と3効能の呪文の合計確率は100％以下にしてください。");
-        SpellShapes.Load(XmlData.Root("SpellShapes.xml", "SpellShapes"));
+        SpellShapes.ValidateSchools();
         SpellShapes.Profile[] FormsFor(string key, bool spell) =>
             root.Required(key).Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Select(name => SpellShapes.Find(root, name, spell)).ToArray();
@@ -43,7 +41,7 @@ internal static partial class Discipline
             var effects = e.Required("effects").Split(' ', StringSplitOptions.RemoveEmptyEntries)
                 .Select(s => SharedEffects.TryResolve(s, out var op)
                     ? op : throw e.Error($"未知の効能「{s}」です。")).Distinct().ToArray();
-            if (!effects.Any(id => SharedEffects.Allows(id, EffectSource.Other)))
+            if (!effects.Any(id => SharedEffects.Of(id).Pool > 0 && SharedEffects.Allows(id, EffectSource.Other)))
                 throw e.Error("液体の効能を一つ以上指定してください。sources で制限した効能は原液には使えません。");
             sources.Add(new(id, e.Required("name"), place, effects, min, e.Number("max", min, 15)));
         }
@@ -79,7 +77,7 @@ internal static partial class Discipline
     static string Title(Game g, string proposed)
     {
         string name = proposed;
-        for (int i = 2; g.Formulas.Any(r => r.Name == name) || Guilds.Spells.Contains(name) || FixedFormulas.Has(name); i++)
+        for (int i = 2; g.Formulas.Any(r => r.Name == name) || g.AncientSpells.Any(r => r.Name == name) || ItemDefinitions.Spells.Contains(name) || Spellcraft.Attack(name) || FixedFormulas.Has(name); i++)
             name = proposed + $"〈{i}〉";
         return name;
     }
@@ -89,7 +87,7 @@ internal static partial class Discipline
         var effects = new List<Dose>();
         void Add(Essence effect, int power, int chance)
         {
-            if (!SharedEffects.Allows(effect, EffectSource.Potion)) return;
+            if (SharedEffects.Of(effect).Pool == 0 || !SharedEffects.Allows(effect, EffectSource.Potion)) return;
             int i = effects.FindIndex(d => d.Effect == effect);
             if (i < 0) effects.Add(new(effect, power, chance));
             else effects[i] = effects[i] with { Power = Math.Min(25, effects[i].Power + power) };
@@ -122,12 +120,9 @@ internal static partial class Discipline
     static Dose[] ResearchSpell(Random rng, Formula parent, bool offensive)
     {
         int count = SpellEffectCount(rng.Next(100));
-        var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive && SharedEffects.Allows(d.Effect, EffectSource.Spell))
+        var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive &&
+            SharedEffects.Of(d.Effect).Pool > 0 && SharedEffects.Allows(d.Effect, EffectSource.Spell))
             .Select(d => d.Effect).Distinct().ToList();
-        // A newly discovered regeneration or enhancement remedy must still
-        // produce its corresponding spell even on a single-effect roll.
-        int rare = related.FindIndex(e => e is Essence.Regrow or Essence.Enhance);
-        if (rare >= count) (related[count - 1], related[rare]) = (related[rare], related[count - 1]);
         while (related.Count < count)
         {
             var candidates = SharedEffects.Pool.Where(e => SharedEffects.Allows(e, EffectSource.Spell) &&
@@ -155,21 +150,17 @@ internal static partial class Discipline
         var older = g.Formulas.Where(f => f.Year < y && !f.Spell).ToArray();
         var baseDrug = older.LastOrDefault();
         Formula f;
-        string text;
+        string discovery;
         if (write && baseDrug != null)
         {
             var prior = g.Formulas.Where(x => x.Spell && x.Year < y && x.SiteId == site.Id).ToArray();
             var parent = prior.Length > 0 && rng.Next(4) == 0 ? Pick(rng, prior) : baseDrug;
-            if (!baseDrug.Offensive && baseDrug.Effects.Any(d => d.Effect is Essence.Regrow or Essence.Enhance)) parent = baseDrug;
             bool offensive = Harmful(parent.Effects[0].Effect);
             var doses = ResearchSpell(rng, parent, offensive);
             if (doses.Length == 0) return;
-            var signature = doses.Any(d => d.Effect == Essence.Enhance) ? Essence.Enhance : doses[0].Effect;
-            string title = Title(g, Pick(rng, Omens) + "・" + Flora.Label(signature) +
-                Pick(rng, offensive ? Curses : Blessings));
-            f = new($"spell-{y}", title, y, site.Id, parent.PlantId, parent.LiquidId, doses, parent.Id,
+            discovery = $"「{parent.Name}」の研究から呪文";
+            f = new($"spell-{y}", "", y, site.Id, parent.PlantId, parent.LiquidId, doses, parent.Id,
                 true, offensive, 0, 0, 0);
-            text = $"「{parent.Name}」の研究から呪文「{title}」を編み出した";
         }
         else
         {
@@ -182,48 +173,28 @@ internal static partial class Discipline
             var liquids = g.Liquids.Where(l => !older.Any(p => p.PlantId == herb.Id && p.LiquidId == l.Id)).ToArray();
             var liquid = y == 1 ? g.Liquids.Single(l => l.Id == "water") :
                 Pick(rng, liquids.Length > 0 ? liquids : g.Liquids.ToArray());
-            // The first generation of alchemists discovers a coating. Its
-            // spell inherits the actual two ingredients in the next cycle.
-            bool coating = SharedEffects.Allows(Essence.Enhance, EffectSource.Potion) && y >= 10 && y < 50 && !older.Any(Effect_Enhance.Targeted) &&
-                (y + interval >= 50 || SharedEffects.Admitted(Essence.Enhance, (int)(WorldGen.Sample(g.Seed, y, 6182) % 100)));
-            if (coating)
-            {
-                liquid = g.Liquids.First(l => !Harmful(l.Effect));
-                var safe = g.Plants.Where(p => p.Effect == liquid.Effect).ToArray();
-                herb = safe.Length > 0 ? Pick(rng, safe) : g.Plants.First(p => !Harmful(p.Effect));
-            }
-            // Reserve the last research cycle of the founding history for a
-            // remedy if no laboratory has discovered one by then.
-            bool needsRemedy = SharedEffects.Allows(Essence.Regrow, EffectSource.Potion) && y >= 50 && y <= g.HistoryYears - 2 && !older.Any(o => !o.Offensive && o.Effects.Any(d => d.Effect == Essence.Regrow));
-            bool finalCycle = needsRemedy && y + interval > g.HistoryYears - 2;
-            if (finalCycle)
-            {
-                herb = g.Plants.First(p => !Harmful(p.Effect));
-                liquid = g.Liquids.First(l => !Harmful(l.Effect));
-            }
             var prior = older.LastOrDefault(p => p.PlantId == herb.Id || p.LiquidId == liquid.Id && p.SiteId == site.Id);
             var doses = Extract(rng, herb, liquid, prior);
-            if (coating)
-                doses = doses.Where(d => d.Effect == herb.Effect || d.Effect == liquid.Effect)
-                    .Append(new Dose(Essence.Enhance, 1, 100)).ToArray();
-            // A discovery from refining two safe ingredients, then inherited
-            // by the following spell. Preserve both actual source effects.
-            if (needsRemedy && !Harmful(herb.Effect) && !Harmful(liquid.Effect) &&
-                (finalCycle || SharedEffects.Admitted(Essence.Regrow, (int)(WorldGen.Sample(g.Seed, y, 6181) % 100))))
-                doses = doses.Take(2).Where(d => !Harmful(d.Effect)).Append(new Dose(Essence.Regrow, 1, 100)).DistinctBy(d => d.Effect).ToArray();
             if (doses.Length == 0) return;
-            string title = Title(g, Pick(rng, Colours) + "・" + herb.Name + "の" +
-                (coating ? Flora.Label(Essence.Enhance) : "") + Pick(rng, Forms));
-            f = new($"potion-{y}", title, y, site.Id, herb.Id, liquid.Id, doses, prior?.Id ?? "",
+            f = new($"potion-{y}", "", y, site.Id, herb.Id, liquid.Id, doses, prior?.Id ?? "",
                 false, Harmful(doses[0].Effect), 0, 0, 0);
-            text = $"{herb.Name}と{liquid.Name}の{Pick(rng, Methods)}で「{title}」を発見した";
+            discovery = $"{herb.Name}と{liquid.Name}の{Pick(rng, Methods)}で";
         }
         f = ShapeFormula(rng, f);
-        if (f.Effects.Any(d => d.Effect == Essence.Regrow))
-            f = f with { Effects = f.Effects.Select(d => d.Effect == Essence.Regrow ? d with { When = Trigger.接触, Chance = 100 } : d).ToArray() };
+        string effects = string.Join("と", f.Effects.Take(2).Select(d => Flora.Label(d.Effect)));
+        var ruler = g.Nations.Find(n => n.Id == site.NationId)?.Sovereign;
+        string titleWord = ruler != null && rng.Next(8) == 0 ? ruler.Name :
+            ItemNames.Title(g, new Item { Id = y }, site.Id);
+        string fullName = Title(g, f.Spell ? SpellName(f, titleWord)
+            : $"{titleWord}の{effects}のポーション");
+        string text = $"{discovery}「{fullName}」を{(f.Spell ? "編み出した" : "発見した")}";
+        f = f with { Name = fullName };
+        if (f.Effects.Any(d => d.Effect == Essence.RestoreParts))
+            f = f with { Effects = f.Effects.Select(d => d.Effect == Essence.RestoreParts ? d with { When = Trigger.接触, Chance = 100 } : d).ToArray() };
         f = f with { Effects = SharedEffects.Stamp(g, f.Id, f.Effects) };
+        if (f.Spell) f = HitSpells.Roll(g, f);
         g.Formulas.Add(f);
-        g.History.Add(new(y, $"{site.Name}で{text}。{f.Form}型の{Flora.Label(f.Effects[0].Effect)}。", site.Id));
+        g.History.Add(new(y, $"{site.Name}で{text}。{SpellShapes.Title(f.Form)}型の{Flora.Label(f.Effects[0].Effect)}。", site.Id));
     }
 
     static Formula ShapeFormula(Random rng, Formula f)
@@ -241,9 +212,14 @@ internal static partial class Discipline
         int radius = profile.Radius(rng);
         int range = profile.Range(rng, f.Spell);
         var doses = Exposure.Compose(rng, f.Effects, form);
+        if (f.Spell)
+        {
+            doses = doses.Select(d => d with { When = form == Shape.霧 && rng.Next(2) == 0 ?
+                Trigger.吸入 : Trigger.接触 }).ToArray();
+        }
         if (targeted)
             doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.接触, Power = 1, Chance = 100 } : d).ToArray();
-        bool field = form is Shape.霧 or Shape.罠 or Shape.液溜まり || doses.Any(d => d.When == Trigger.滞在);
+        bool field = form is Shape.霧 or Shape.魔法陣 or Shape.罠 or Shape.液溜まり || doses.Any(d => d.When == Trigger.滞在);
         return f with
         {
             Form = form,
@@ -251,8 +227,8 @@ internal static partial class Discipline
             Effects = doses,
             Range = range,
             Radius = radius,
-            Duration = field ? rng.Next(profile.MinTurns, profile.MaxTurns + 1) : 0,
-            Cost = f.Spell ? Math.Clamp(1 + radius + doses.Length + doses[0].Power / 5 + (field ? 1 : 0), 3, 10) : 0
+            Duration = f.Spell && form is Shape.霧 or Shape.魔法陣 ? Discipline.FieldDuration(form, doses.Max(d => d.Power)) : field ? rng.Next(profile.MinTurns, profile.MaxTurns + 1) : 0,
+            Cost = f.Spell ? SpellShapes.Cost(form, Math.Clamp(1 + doses.Length + doses[0].Power / 5, 3, 10)) : 0
         };
     }
 }

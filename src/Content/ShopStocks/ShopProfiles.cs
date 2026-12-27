@@ -1,58 +1,150 @@
+using System.Xml.Linq;
+
 namespace Resanagia;
 
-// Profiles narrow a particular lot's scheduled deliveries, without changing
-// which facilities teach skills or accepting/rejecting a player's resale.
+// These are generators for goods whose designs depend on the history, site or keeper.
+// Ordinary items and supplies belong to Stock, Extras and Workshop instead.
+internal enum ShopProduct
+{
+    Tributes, Healing, Antidote, Torch, Containers, Foods, RandomPotion, MagicPotion, MutationPotion,
+    Equipment, SpellCatalog, Arrows, FieldGoods, Cooking, SpellSchool, Seeds, Research, Wands, Prosthesis, Manual
+}
+
+internal sealed class ShopProfile
+{
+    internal readonly XElement Source;
+    internal readonly string Id, Label;
+    internal readonly Facility Facility;
+    internal readonly int Open, Close, MinDays, MaxDays, Unknown, TreeFurniture;
+    internal readonly bool Default, Tower;
+    internal readonly Rarity? OpeningBook;
+    internal readonly HashSet<Kind> Keep = [];
+    internal readonly Dictionary<ShopProduct, int> Products = [];
+    internal readonly List<PartCost> Supplies = [];
+    internal readonly List<(WorkshopPart[] Pool, int Count)> Rotation = [];
+
+    internal ShopProfile(XElement row)
+    {
+        Source = row;
+        var h = DefinitionFields.Row(row, "Shop", "Generators", "KeepKinds", "Stock", "Extras", "Workshop", "Rotation");
+        if (h.HasElements) throw row.Error("店に不明な設定があります。");
+        h.Only("id", "name", "facilityID", "default", "wizardTower", "openMinute", "closeMinute",
+            "minDays", "maxDays", "unidentifiedPercent", "treeFurniture", "openingBook");
+        Id = h.Required("id");
+        Label = Loc.Xml("ShopDef", Id, "name", h.Required("name"));
+        Facility = h.Choice<Facility>("facilityID");
+        Default = h.Flag("default");
+        Tower = h.Flag("wizardTower");
+        Open = h.Number("openMinute", 0, 1439);
+        Close = h.Number("closeMinute", 1, 1440);
+        MinDays = h.Number("minDays", 1, 365);
+        MaxDays = h.Number("maxDays", MinDays, 365);
+        Unknown = h.Number("unidentifiedPercent", 0, 100);
+        TreeFurniture = h.IntOr("treeFurniture", 0, 0, 99);
+        OpeningBook = h.Optional<Rarity>("openingBook");
+        if (Open == Close || OpeningBook == Rarity.Unique || Tower && (Default || Facility != Facility.Magic))
+            throw row.Error("開閉時刻・初回の魔法書・魔術師の塔の設定を確認してください。");
+
+        foreach (var entry in Entries("Generators"))
+        {
+            var id = entry.Choice<ShopProduct>("id");
+            bool odds = id is ShopProduct.Prosthesis or ShopProduct.SpellSchool;
+            int value;
+            if (odds)
+            {
+                entry.Only("id", "chance");
+                value = entry.Number("chance", 0, 100);
+            }
+            else if (id is ShopProduct.Wands or ShopProduct.Torch or ShopProduct.Equipment)
+            {
+                entry.Only("id", "count");
+                value = entry.Number("count", 1, id == ShopProduct.Equipment ? 5 : 99);
+            }
+            else { entry.Only("id"); value = 1; }
+            if (!Products.TryAdd(id, value)) throw entry.Error($"入荷処理「{id}」が重複しています。");
+        }
+        if (row.Element("KeepKinds") is { } kinds)
+        {
+            kinds.Only();
+            foreach (var e in DefinitionLists.Entries(kinds))
+                if (e.HasElements || !Enum.TryParse<Kind>(e.Value.Trim(), out var kind)
+                    || !Enum.IsDefined(kind) || kind.ToString() != e.Value.Trim() || !Keep.Add(kind))
+                    throw e.Error("KeepKinds に重複のない商品分類を指定してください。");
+        }
+    }
+
+    static string Time(int minute) => $"{minute / 60:00}:{minute % 60:00}";
+    internal string Hours => Loc.T("ShopHours.Hours", Time(Open), Time(Close));
+    internal bool IsClosed(int minute) => Open < Close
+        ? minute < Open || minute >= Close : minute >= Close && minute < Open;
+    internal bool Has(ShopProduct id) => Products.ContainsKey(id);
+    internal int Value(ShopProduct id) => Products.GetValueOrDefault(id);
+
+    internal IEnumerable<XElement> Entries(string name)
+    {
+        if (Source.Element(name) is not { } list) yield break;
+        list.Only();
+        var seen = new HashSet<string>();
+        string entryName = name == "Generators" ? "Generator" : "Entry";
+        foreach (var row in DefinitionLists.Entries(list))
+        {
+            if (row.HasAttributes || !seen.Add(row.Element("ID")?.Value.Trim() ?? ""))
+                throw row.Error($"{name} にはIDの異なる li を指定してください。");
+            var entry = DefinitionFields.Row(row, entryName);
+            if (entry.Elements().Any(e => e.Name != "ModSettings")) throw row.Error("不明な入荷設定です。");
+            if (entry.Attribute("id") == null || row.Element("ModSettings") != null && entry.Attribute("class") == null)
+                throw row.Error("入荷行の ID と Class を確認してください。");
+            entry.Required("id");
+            yield return entry;
+        }
+    }
+}
+
 internal static class ShopProfiles
 {
-    sealed record Profile(string Name, HashSet<Kind> Keep, List<(string Id, int Count)> Supplies);
-    static readonly Dictionary<string, Profile> profiles = [];
+    static readonly Dictionary<string, ShopProfile> profiles = [];
+    static readonly Dictionary<Facility, ShopProfile> defaults = [];
+    static ShopProfile tower = null!;
+    internal static IEnumerable<ShopProfile> All => profiles.Values;
 
     internal static void Load()
     {
-        var root = XmlData.Root("ShopProfiles.xml", "ShopProfiles");
-        root.Only();
         profiles.Clear();
-        foreach (var row in root.Elements())
+        defaults.Clear();
+        ShopProfile? wizard = null;
+        foreach (var row in DefinitionCatalog.Rows("ShopDef"))
         {
-            row.Only("id", "name", "keep");
-            string id = row.Required("id");
-            var profile = new Profile(Loc.Xml("ShopProfiles", id, "name", row.Required("name")), [], []);
-            if (row.Name != "Profile" || !profiles.TryAdd(id, profile))
-                throw row.Error($"品揃え「{id}」の定義が重複しているか不正です。");
-            if (row.Attribute("keep") != null)
-                foreach (var word in row.Required("keep").Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                {
-                    if (!Enum.TryParse<Kind>(word, out var kind) || !Enum.IsDefined(kind) ||
-                        kind.ToString() != word || !profile.Keep.Add(kind))
-                        throw row.Error($"商品分類「{word}」が重複しているか不正です。");
-                }
-            foreach (var entry in row.Elements())
-            {
-                entry.Only("item", "count");
-                string key = entry.Required("item");
-                if (entry.Name != "Supply" || entry.HasElements || !ItemDefinitions.All.TryGetValue(key, out var item)
-                    || item.Kind is Kind.Blood or Kind.Gold || item.Materials.Length != 1)
-                    throw entry.Error($"商品「{key}」には単一の材質の一般品を指定してください。");
-                profile.Supplies.Add((key, entry.Number("count", 1, 99)));
-            }
-            if (profile.Supplies.Count == 0 && profile.Keep.Count == 0) throw row.Error("品揃えが空です。");
+            var shop = new ShopProfile(row);
+            if (shop.Facility is not (Facility.Market or Facility.Magic or Facility.Smith or Facility.Tavern))
+                throw row.Error($"施設「{shop.Facility}」には店主がいません。");
+            if (!profiles.TryAdd(shop.Id, shop) || shop.Default && !defaults.TryAdd(shop.Facility, shop)
+                || shop.Tower && wizard != null)
+                throw row.Error($"店「{shop.Id}」のID、既定店、塔の指定が重複しています。");
+            if (shop.Tower) wizard = shop;
         }
-        foreach (var lot in FixBuild.Plans.SelectMany(f => f.Lots))
-            if (lot.Stock != null && (!profiles.ContainsKey(lot.Stock) ||
-                lot.Facility is not (Facility.Market or Facility.Magic or Facility.Smith or Facility.Tavern)))
-                throw root.Error($"FixBuild.xml の店舗と品揃え「{lot.Stock}」を確認してください。");
+        foreach (var f in new[] { Facility.Market, Facility.Magic, Facility.Smith, Facility.Tavern })
+            if (!defaults.ContainsKey(f)) throw new InvalidDataException($"ShopDef に {f} の既定店が必要です。");
+        tower = wizard ?? defaults[Facility.Magic];
     }
 
-    internal static string Name(Tile tile) =>
-        tile.StockProfile is { } id && profiles.TryGetValue(id, out var profile) ? profile.Name : "";
+    internal static ShopProfile Default(Facility facility) => defaults[facility];
 
-    internal static void Deliver(Game g, Actor keeper)
+    internal static Facility Resolve(XElement lot, string id) =>
+        profiles.TryGetValue(id, out var shop) ? shop.Facility : throw lot.Error($"未定義の店舗「{id}」です。");
+
+    internal static ShopProfile For(Game g, Actor merchant)
     {
-        if (g.At(keeper.HomeX, keeper.HomeY, keeper.HomeZ).StockProfile is not { } id) return;
-        if (!profiles.TryGetValue(id, out var p)) throw new InvalidDataException($"未定義の品揃え「{id}」です。");
-        keeper.Bag.RemoveAll(i => !p.Keep.Contains(i.Kind) && i.Rarity != Rarity.Unique && i.DiscoveryId == 0);
-        foreach (var (item, count) in p.Supplies)
-            for (int i = 0; i < count; i++)
-                keeper.Bag.Add(ItemDefinitions.Supply(g, item));
+        if (merchant.Shop?.DefinitionId is { Length: > 0 } known) return profiles[known];
+        if (merchant.Facility == Facility.Magic && g.Site(merchant.SiteId)?.Kind == SiteKind.Tower) return tower;
+        if (g.At(merchant.HomeX, merchant.HomeY, merchant.HomeZ).StockProfile is { } id) return profiles[id];
+        // A scripted or displaced trader can own a shelf before being assigned
+        // a facility. Such a stall follows the general store's rules.
+        return merchant.Facility == Facility.None ? Default(Facility.Market) : Default(merchant.Facility);
     }
+
+    internal static string Name(Tile tile) => tile.StockProfile is { } id
+        ? profiles[id].Label : defaults.GetValueOrDefault(tile.Facility)?.Label ?? "";
+
+    internal static bool HoursChanged(int previousMinute, int now) =>
+        previousMinute < 0 || profiles.Values.Any(p => p.IsClosed(previousMinute) != p.IsClosed(now));
 }

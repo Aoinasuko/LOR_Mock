@@ -65,6 +65,7 @@ internal sealed partial class Adventure
 
     bool UsableItem(Item item, bool carried)
     {
+        if (ItemDefinitions.Behavior(item) is Item_Expedition { Dressing: true }) return false;
         if (Markets.Unpaid(item) || item.Kind == Kind.Wand || ReadingKind(item.Kind)) return false;
         if (Wonders.IsArtifact(item)) return carried;
         if (Journals.IsPage(item)) return carried;

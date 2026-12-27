@@ -110,7 +110,7 @@ internal static class ItemDefinitions
                 if (kind == Kind.Potion && !Supported(kind).Contains(effect) && effect.Any(char.IsAsciiLetter))
                     FixedFormulas.SimplePotion(e, effect);
                 if (magic && !(kind is Kind.Scroll or Kind.Book && effect == "白紙") && (FixedFormulas.Has(effect) ?
-                    !FixedFormulas.Is(kind, effect) || Supported(kind).Contains(effect) :
+                    !FixedFormulas.Is(kind, effect) :
                     !Supported(kind).Contains(effect)))
                     throw e.Error($"効果「{effect}」は {kind} に設定できません。");
                 var def = new ItemDef(id, kind, name, gear ? e.Required("kana") : "",
@@ -188,7 +188,7 @@ internal static class ItemDefinitions
             if (MaterialDefinitions.All.TryGetValue(key, out var material)) result.Add(material);
             else if (gear && MaterialDefinitions.All.Values.Any(m => m.Matches(key)))
                 result.AddRange(MaterialDefinitions.All.Values.Where(m => m.Matches(key)));
-            else throw e.Error($"材質「{key}」は Materials.xml にありません。");
+            else throw e.Error($"材質「{key}」は MaterialDef にありません。");
         }
         return result.Distinct().ToArray();
     }

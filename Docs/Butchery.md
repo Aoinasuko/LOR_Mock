@@ -4,9 +4,9 @@
 
 ## 操作
 
-1. 雑貨屋の棚で **g → 5** を押し、と殺用ナイフを取る。店主に **T** で支払う。基本価格は 18 G。鞄にしまった場合は手荷物へ戻す。
+1. 雑貨屋の棚で **g → 5** を押し、と殺用ナイフを取る。店主に **Shift+I** で支払う。基本価格は 18 G。鞄にしまった場合は手荷物へ戻す。
 2. 同じ階で、姿を確認できる意識不明の相手の隣に立つ。斜めも選べる。眠っているだけの相手や、麻痺していても意識がある相手は対象外。
-3. **A** または **I** → **と殺用ナイフ** → **意識不明の相手を解体する** で相手のいる方角を指定する。**Shift＋F → 料理 → 解体する** からも同じ操作ができる。
+3. **A** または **I** → **と殺用ナイフ** → **意識不明の相手を解体する** で相手のいる方角を指定する。**Shift＋C → 料理 → 解体する** からも同じ操作ができる。
 4. ログで取れる肉の種類と内臓の数を確認する。**y** で実行、**n** か **Esc** で取り消す。取り消してもターンは経過しない。
 
 肉体のない生物、全体 HP のない生物は対象外。破損したナイフや未払いのナイフは使えない。使ったナイフは手元に残る。
@@ -33,8 +33,8 @@
 
 ## データと検証
 
-[Items.xml](../XML/Items.xml) の `butcherKnife` でナイフの定価と材質を変更できる。[Cooking.xml](../XML/Cooking.xml) の `organ` は内臓の重さ・栄養・価格を定義する。買取額は通常の販売ルールに従い、基本価格の半額。体の部位は [Bodies.xml](../XML/Bodies.xml) を参照。
+[ToolDef/Tools.xml](../XML/ToolDef/Tools.xml) の `butcherKnife` でナイフの定価と材質を変更できる。[IngredientDef](../XML/IngredientDef/Cooking.xml) の `organ` は内臓の重さ・栄養・価格を定義する。買取額は通常の販売ルールに従い、基本価格の半額。体の部位は [BodyDef/Bodies.xml](../XML/BodyDef/Bodies.xml) を参照。
 
-`Cooking` の属性で死体の基本価格を調整できる。通常は `corpsePrice`（既定 2 G）、ボスは `corpsePrice × bossCorpseMultiplier + 討伐時のレベル × bossCorpsePerLevel`。倍率の既定値は 3、レベル当たりの加算額は 10 G。
+[CorpseValueDef](../XML/CorpseValueDef/Cooking.xml) の設定で死体の基本価格を調整できる。通常は `CorpsePrice`（既定 2 G）、ボスは `CorpsePrice × BossCorpseMultiplier + 討伐時のレベル × BossCorpsePerLevel`。倍率の既定値は 3、レベル当たりの加算額は 10 G。
 
 [解体処理](../src/Content/Cooking/Butchery.cs)　｜　[対象選択と確認](../src/Interface/Cooking.cs)　｜　[検証](../Test/ButcheryChecks.cs)

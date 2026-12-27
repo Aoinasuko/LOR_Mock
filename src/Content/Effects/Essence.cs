@@ -29,6 +29,11 @@ public enum Essence
     NullStrike, PackStrike, WallPin, FrostShock, Rescribe, SpellTrade,
     Unbind, Temper, Featherweight, BrittleWand, CollectTithe, DryRation,
     Germinate, Distill, TreasureTax, Kindling, Fumigate, Pollinate,
-    Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, Regrow, Enhance,
+    Mildew, FallFruit, Prolong, Inversion, Discharge, Deflection, RestoreParts, Enhance,
     Charm, Hallucination, ShockMiasma, PoisonMiasma, FireMiasma, FrostMiasma,
+    Regen, AllHeal, Damage, Stone, Shield, Vulnerable, ElementShield,
+    ElementScar, Hero, Frailty, Lucid, Dementia, EagleEye, Numbness,
+    Slow, Relief, DeathSentence, Death, HolyVeil, ItemCurse, RemoveCurse,
+    RemoveItemCurse, TurnUndead, ManaHeal, ManaLost, EquipBreak, HolyShield, Sword,
+    ShutterHex, Shutter, Tick,
 }

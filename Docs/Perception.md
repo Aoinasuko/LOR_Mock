@@ -6,7 +6,7 @@
 
 - 姿を捉えていない相手は、地図の記号、右欄の生物、会話・弓・直接指定の呪文の候補に出ない。**;** の調査では同じマスの地形や落ちている品をいつもどおり調べられる。
 - 透明でもそこに体はある。移動しようとして敵とぶつかれば、近接武器や素手で戦える。光線の通り道や爆発の範囲にいた場合も巻き込まれる。弓では姿を捉えた相手を狙おう。
-- 姿が見えないまま交戦しても[生物の知識](CreatureLore.md)は進まない。既に知っていた相手は、看破できるようになるか透明が解けると以前の知識が戻る。**J → Shift+Tab** の記録や、**; → Enter** の詳細で「具体的」以上なら先天能力と働きも分かる。
+- 姿が見えないまま交戦しても[生物の知識](CreatureLore.md)は進まない。既に知っていた相手は、看破できるようになるか透明が解けると以前の知識が戻る。**J → Shift+Tab** の記録や、**; → Enter** の詳細で「確信的」ならフィートと働きも分かる。
 - 自分が透明になった場合、地図の自分の記号は引き続き **@**。敵は目の前にいる旅人を見失うが、直前の目撃地点や残った足跡まで追うことがある。看破できる敵には見つかる。仲間や野生動物も自分の能力で相手を見分ける。
 
 ## 二つの感覚
@@ -20,19 +20,14 @@
 
 ### 感覚を得る方法
 
-1. 薬や術などから[共通の効能](../XML/ExtraEffects.xml)を得る。赤外線は威力の 5 倍、テレパシーは 4 倍、透明は 3 倍のターン数続く。重ねて受けたときは長いほうが残る。**h** で残り時間を確認できる。
+1. 薬や術などから[共通の効能](../XML/EffectDef/03_ExtraEffects.xml)を得る。赤外線は威力の 5 倍、テレパシーは 4 倍、透明は 3 倍のターン数続く。重ねて受けたときは長いほうが残る。**h** で残り時間を確認できる。
 2. **W** で[看破能力が付いた装備](Equipment.md)を身につける。装備ごとに有効な距離が決まる。たとえば赤外線 4 歩の兜と 3 歩の指輪を一緒に装備すれば、最大 7 歩先まで看破できる。外したり耐久が 0 になったりすると、その分が消える。
 3. 生まれつき赤外線やテレパシーを持つ者は常時使える。先天能力と一時的な効能は通常の視界の端まで、最大 20 歩。装備だけで同じ感覚を重ねる場合も上限は 20 歩。
 
 ## XML での指定
 
-[Passives.xml](../XML/Passives.xml) の `Invisible`、`Infrared`、`Telepathy` は先天能力の ID。[Creatures.xml](../XML/Creatures.xml) で `passives="Invisible Telepathy"` のように並べる。冷血の生物には `coldBlooded="true"` を指定できる。生身の有無には[死体を残す種族の定義](../XML/Cooking.xml)も使う。
+[TraitDef](../XML/TraitDef/Traits.xml) の `Invisible`、`Infrared`、`Telepathy` は先天能力の ID。[CreatureDef](../XML/CreatureDef) で `<Traits><li>Invisible</li><li>Telepathy</li></Traits>` のように並べる。冷血の生物には `<ColdBlooded>true</ColdBlooded>` を指定できる。生身の有無には[死体を残す種族の定義](../XML/FoodSourceDef/Cooking.xml)も使う。
 
-[Enchantments.xml](../XML/Enchantments.xml) の `Normal` と `Special` に次の形式で候補を追加できる。`min` と `max` は 1〜20 歩、`weight` は同じ表のほかの付与効果に対する重みを表す。
+[通常の付与候補](../XML/EnchantmentDef/Normal.xml) では `normalSenseInfrared` が赤外線 4～9 歩、`normalSenseTelepathy` がテレパシー 3～7 歩に対応する。[ユニーク専用候補](../XML/EnchantmentDef/Special.xml) も同じ `EnchantmentDef` で、`Pool` に `Special` を指定する。`Kind` は `Sense`、`Target` は赤外線かテレパシー。`Min` と `Max` は 1〜20 歩、`Weight` は同じ表のほかの付与効果に対する重みを表す。
 
-```xml
-<Sense target="赤外線" min="4" max="9" weight="5" />
-<Sense target="テレパシー" min="3" max="7" weight="3" />
-```
-
-[看破判定](../src/Content/Passives/Perception.cs)　｜　[追跡](../src/Simulation/SimAi.cs)　｜　[装備の定義](../src/Content/Enchantments/Gear.cs)　｜　[検証](../Test/PerceptionChecks.cs)
+[看破判定](../src/Content/Traits/Perception.cs)　｜　[追跡](../src/Simulation/SimAi.cs)　｜　[装備の定義](../src/Content/Enchantments/Gear.cs)　｜　[検証](../Test/PerceptionChecks.cs)

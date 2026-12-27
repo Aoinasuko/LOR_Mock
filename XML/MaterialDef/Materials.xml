@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MaterialDef AbstractID="woodBase">
+    <Group>wood</Group>
+  </MaterialDef>
+  <MaterialDef AbstractID="clothBase">
+    <Group>cloth</Group>
+  </MaterialDef>
+  <MaterialDef AbstractID="hideBase">
+    <Group>hide</Group>
+  </MaterialDef>
+  <MaterialDef AbstractID="stoneBase">
+    <Group>stone</Group>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef AbstractID="gemBase">
+    <Group>gem</Group>
+  </MaterialDef>
+  <MaterialDef AbstractID="metalBase">
+    <Group>metal</Group>
+    <Conductive>true</Conductive>
+  </MaterialDef>
+  <MaterialDef AbstractID="otherBase">
+    <Group>other</Group>
+    <WeightPercent>100</WeightPercent>
+    <Attack>0</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>cactus</ID>
+    <WeightPercent>45</WeightPercent>
+    <Label>サボテン</Label>
+    <Kana>カクタス</Kana>
+    <Attack>-1</Attack>
+    <Defense>-1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>hinoki</ID>
+    <WeightPercent>50</WeightPercent>
+    <Label>ヒノキ</Label>
+    <Kana>ヒノキ</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>birch</ID>
+    <WeightPercent>65</WeightPercent>
+    <Label>白樺</Label>
+    <Kana>バーチ</Kana>
+    <Attack>0</Attack>
+    <Defense>-1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>ashwood</ID>
+    <WeightPercent>78</WeightPercent>
+    <Label>アッシュウッド</Label>
+    <Kana>アッシュウッド</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>oak</ID>
+    <WeightPercent>80</WeightPercent>
+    <Label>オーク</Label>
+    <Kana>オーク</Kana>
+    <Attack>0</Attack>
+    <Defense>1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>mangrove</ID>
+    <WeightPercent>86</WeightPercent>
+    <Label>マングローブ</Label>
+    <Kana>マングローブ</Kana>
+    <Attack>0</Attack>
+    <Defense>1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>rosewood</ID>
+    <WeightPercent>90</WeightPercent>
+    <Label>ローズウッド</Label>
+    <Kana>ローズウッド</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="woodBase">
+    <ID>feywood</ID>
+    <WeightPercent>30</WeightPercent>
+    <Label>フェイウッド</Label>
+    <Kana>フェイウッド</Kana>
+    <Attack>2</Attack>
+    <Defense>1</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="clothBase">
+    <ID>hemp</ID>
+    <WeightPercent>35</WeightPercent>
+    <Label>麻布</Label>
+    <Kana>ヘンプ</Kana>
+    <Attack>-2</Attack>
+    <Defense>-1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="clothBase">
+    <ID>cotton</ID>
+    <WeightPercent>30</WeightPercent>
+    <Label>木綿</Label>
+    <Kana>コットン</Kana>
+    <Attack>-2</Attack>
+    <Defense>-1</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="clothBase">
+    <ID>wool</ID>
+    <WeightPercent>46</WeightPercent>
+    <Label>羊毛</Label>
+    <Kana>ウール</Kana>
+    <Attack>-2</Attack>
+    <Defense>0</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="clothBase">
+    <ID>silk</ID>
+    <WeightPercent>22</WeightPercent>
+    <Label>絹</Label>
+    <Kana>シルク</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="clothBase">
+    <ID>spiritCloth</ID>
+    <WeightPercent>20</WeightPercent>
+    <Label>霊布</Label>
+    <Kana>スピリットクロス</Kana>
+    <Attack>0</Attack>
+    <Defense>1</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="hideBase">
+    <ID>leather</ID>
+    <WeightPercent>70</WeightPercent>
+    <Label>革</Label>
+    <Kana>レザー</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+    <Burns>true</Burns>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="hideBase">
+    <ID>dragonScale</ID>
+    <WeightPercent>70</WeightPercent>
+    <Label>竜鱗</Label>
+    <Kana>ドラゴンスケイル</Kana>
+    <Attack>2</Attack>
+    <Defense>3</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>slate</ID>
+    <WeightPercent>125</WeightPercent>
+    <Label>粘板岩</Label>
+    <Kana>スレート</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>limestone</ID>
+    <WeightPercent>110</WeightPercent>
+    <Label>石灰岩</Label>
+    <Kana>ライムストーン</Kana>
+    <Attack>0</Attack>
+    <Defense>0</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>sandstone</ID>
+    <WeightPercent>115</WeightPercent>
+    <Label>砂岩</Label>
+    <Kana>サンドストーン</Kana>
+    <Attack>0</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>pumice</ID>
+    <WeightPercent>45</WeightPercent>
+    <Label>軽石</Label>
+    <Kana>パミス</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>granite</ID>
+    <WeightPercent>150</WeightPercent>
+    <Label>花崗岩</Label>
+    <Kana>グラナイト</Kana>
+    <Attack>1</Attack>
+    <Defense>2</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>marble</ID>
+    <WeightPercent>145</WeightPercent>
+    <Label>大理石</Label>
+    <Kana>マーブル</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>flint</ID>
+    <WeightPercent>120</WeightPercent>
+    <Label>火打石</Label>
+    <Kana>フリント</Kana>
+    <Attack>2</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>basalt</ID>
+    <WeightPercent>155</WeightPercent>
+    <Label>玄武岩</Label>
+    <Kana>バサルト</Kana>
+    <Attack>1</Attack>
+    <Defense>2</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="stoneBase">
+    <ID>obsidian</ID>
+    <WeightPercent>115</WeightPercent>
+    <Label>黒曜石</Label>
+    <Kana>オブシディアン</Kana>
+    <Attack>3</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>mica</ID>
+    <WeightPercent>52</WeightPercent>
+    <Label>ミカ</Label>
+    <Kana>ミカ</Kana>
+    <Attack>0</Attack>
+    <Defense>0</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>quartz</ID>
+    <WeightPercent>110</WeightPercent>
+    <Label>クリスタル</Label>
+    <Kana>クリスタル</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>amethyst</ID>
+    <WeightPercent>105</WeightPercent>
+    <Label>アメジスト</Label>
+    <Kana>アメジスト</Kana>
+    <Attack>2</Attack>
+    <Defense>1</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>lupinus</ID>
+    <WeightPercent>100</WeightPercent>
+    <Label>ルピナス</Label>
+    <Kana>ルピナス</Kana>
+    <Attack>2</Attack>
+    <Defense>1</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>opal</ID>
+    <WeightPercent>90</WeightPercent>
+    <Label>オパール</Label>
+    <Kana>オパール</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>lapis</ID>
+    <WeightPercent>110</WeightPercent>
+    <Label>ラピス</Label>
+    <Kana>ラピス</Kana>
+    <Attack>1</Attack>
+    <Defense>2</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>emerald</ID>
+    <WeightPercent>95</WeightPercent>
+    <Label>エメラルド</Label>
+    <Kana>エメラルド</Kana>
+    <Attack>2</Attack>
+    <Defense>2</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="gemBase">
+    <ID>diamond</ID>
+    <WeightPercent>125</WeightPercent>
+    <Label>ダイアモンド</Label>
+    <Kana>ダイアモンド</Kana>
+    <Attack>3</Attack>
+    <Defense>3</Defense>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>copper</ID>
+    <WeightPercent>145</WeightPercent>
+    <Label>銅</Label>
+    <Kana>カッパー</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>ether</ID>
+    <WeightPercent>38</WeightPercent>
+    <Label>エーテル</Label>
+    <Kana>エーテル</Kana>
+    <Attack>3</Attack>
+    <Defense>1</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>iron</ID>
+    <Tags>
+      <li>ferrous</li>
+    </Tags>
+    <WeightPercent>125</WeightPercent>
+    <Label>鉄</Label>
+    <Kana>アイアン</Kana>
+    <Attack>0</Attack>
+    <Defense>1</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>steel</ID>
+    <Tags>
+      <li>ferrous</li>
+    </Tags>
+    <WeightPercent>120</WeightPercent>
+    <Label>鋼</Label>
+    <Kana>スチール</Kana>
+    <Attack>1</Attack>
+    <Defense>1</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>silver</ID>
+    <WeightPercent>155</WeightPercent>
+    <Label>銀</Label>
+    <Kana>シルバー</Kana>
+    <Attack>1</Attack>
+    <Defense>0</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>gold</ID>
+    <WeightPercent>220</WeightPercent>
+    <Label>金</Label>
+    <Kana>ゴールド</Kana>
+    <Attack>-1</Attack>
+    <Defense>0</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>cobalt</ID>
+    <WeightPercent>130</WeightPercent>
+    <Label>コバルト</Label>
+    <Kana>コバルト</Kana>
+    <Attack>1</Attack>
+    <Defense>2</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>orichalcum</ID>
+    <WeightPercent>135</WeightPercent>
+    <Label>オリハルコン</Label>
+    <Kana>オリハルコン</Kana>
+    <Attack>3</Attack>
+    <Defense>2</Defense>
+    <Corrodes>true</Corrodes>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>mithril</ID>
+    <WeightPercent>65</WeightPercent>
+    <Label>ミスリル</Label>
+    <Kana>ミスリル</Kana>
+    <Attack>2</Attack>
+    <Defense>2</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="metalBase">
+    <ID>adamant</ID>
+    <WeightPercent>145</WeightPercent>
+    <Label>アダマンタイト</Label>
+    <Kana>アダマンタイト</Kana>
+    <Attack>2</Attack>
+    <Defense>3</Defense>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>water</ID>
+    <Conductive>true</Conductive>
+    <WaterWeak>true</WaterWeak>
+    <Label>水</Label>
+    <Kana>ウォーター</Kana>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>paper</ID>
+    <WaterWeak>true</WaterWeak>
+    <Label>紙</Label>
+    <Kana>ペーパー</Kana>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>raw</ID>
+    <Label>生もの</Label>
+    <Kana>ロウ</Kana>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>grain</ID>
+    <Label>穀物</Label>
+    <Kana>グレイン</Kana>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>wax</ID>
+    <Label>蝋</Label>
+    <Kana>ワックス</Kana>
+    <Burns>true</Burns>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>salt</ID>
+    <Label>塩</Label>
+    <Kana>ソルト</Kana>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>coral</ID>
+    <Label>珊瑚</Label>
+    <Kana>コーラル</Kana>
+    <Brittle>true</Brittle>
+  </MaterialDef>
+  <MaterialDef Parents="otherBase">
+    <ID>blood</ID>
+    <Conductive>true</Conductive>
+    <Label>血液</Label>
+    <Kana>ブラッド</Kana>
+  </MaterialDef>
+</Defs>

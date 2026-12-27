@@ -186,7 +186,7 @@ internal static partial class Roads
     {
         if (trader.Distance(town.X, town.Y, 0) > 5 || !town.IsTown || trader.Detained || Doors.AfterHours(g)) return;
         var rng = new Random(unchecked(g.Seed * 5569 + c.Id + c.Visits * 7927));
-        var shops = g.Actors.Where(a => a.SiteId == town.Id && Markets.Fixed(a) && a.Alive && !a.Hostile && !a.Detained)
+        var shops = g.Actors.Where(a => a.SiteId == town.Id && Markets.Fixed(a) && !Doors.ShopClosed(g, a) && a.Alive && !a.Hostile && !a.Detained)
             .OrderBy(_ => rng.Next()).ToArray();
         if (shops.Length == 0) return;
         var purchase = shops.SelectMany(a => Markets.Stock(g, a).Where(i => i.Rarity != Rarity.Unique &&

@@ -17,6 +17,7 @@ internal sealed record Preferences
     public Dictionary<string, bool> ModOptions { get; init; } = [];
     public HashSet<string> Favorites { get; init; } = [];
     public bool HighContrast { get; init; }
+    public bool ShowTraitDetails { get; init; } = true;
     public Dictionary<Keys, Keys> Bindings { get; init; } = [];
 
     // Resolve the language before shortcut validation initializes translated action names.
@@ -73,7 +74,7 @@ internal sealed record Preferences
                     Keys.F4 => Keys.W,
                     Keys.F5 => Keys.Shift | Keys.S,
                     Keys.F6 => Keys.Shift | Keys.O,
-                    Keys.F12 => Keys.Shift | Keys.F,
+                    Keys.F12 => Keys.Shift | Keys.C,
                     _ => previous
                 };
                 if (command == key) continue;

@@ -280,7 +280,7 @@ public static class StructureCatalog
         {
             e.Only("hazard", "hint", "names");
             int rank = 0;
-            foreach (string name in e.Required("names").Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            foreach (string name in e.Required("names").Split('|', StringSplitOptions.RemoveEmptyEntries))
                 aspects.Add((name, e.Choice<Feature>("hazard"), Math.Min(4, rank++), e.Required("hint")));
         }
         PackForms = forms.Where(d => d.Pack != "").Select(d => d.Pack).ToArray();

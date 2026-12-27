@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DefPatches>
+  <DefPatch>
+    <Type>ShopDef</Type>
+    <ID>Tavern</ID>
+    <Append>
+      <Stock>
+        <li><ID>RiverFair.Basket</ID><TownKind>Town</TownKind><MinYear>500</MinYear><ItemID>fishingBait</ItemID><Count>3</Count></li>
+      </Stock>
+    </Append>
+  </DefPatch>
+</DefPatches>

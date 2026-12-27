@@ -10,7 +10,6 @@
 
 | 記号 | 名前 | ベースアイテムID | 待ち時間 | 用途 |
 |---|---|---|---:|---|
-| `C` | 枝編みの勘定台 | `crownCounter` | — | 店主が露店にいる時、その売り場で取った未払い品をまとめて精算する。 |
 | `h` | 虹傘茸の腰掛け | `crownSeat` | 30 | 疲れを30回復する。 |
 | `v` | 露摘みの吊り鉢 | `crownHerb` | 90 | 滴る露を飲み、強度10の解毒を受ける。 |
 | `)` | 花織りの吊り寝台 | `crownBed` | — | 吊り寝台の上か隣で眠ると、ベッドの回復効果を受ける。 |
@@ -23,7 +22,7 @@
 | `{` | 切り株の暖炉 | `crownHearth` | — | 調理に使える。隣と足元で冷えを8緩和し、周囲3マスを照らす。 |
 | `%` | 木の葉の焼き台 | `crownGrill` | — | 調理に使える。周囲1マスを照らす。 |
 | `R` | 木の実の糧食機 | `crownRation` | 18 | パン、木の実、野菜、無精卵のどれかを、軽くて腹持ちのよい旅糧に加工する。 |
-| `O` | 樹上のつるべ井戸 | `crownWell` | — | 水を浴びて火を消す。飲んでも浴びても暑さの蓄積を15減らす。 |
+| `O` | 樹上のつるべ井戸 | `crownWell` | — | 水を浴びて火を消す。 |
 | `K` | 根土の炭焼き窯 | `crownKiln` | 60 | 木材を窯焼きの木炭に変える。取り出した木炭は120ターン続く焚火に使える。 |
 
 ## 食材や木材の加工
@@ -36,7 +35,7 @@
 
 ## 所有と保存
 
-地上の雑貨屋は露店で、開店時と入荷日に樹上の家具が1点並ぶ。勘定台を除く14種から抽選する。商品棚の家具を `g` で拾ったら、売り場を出る前に店主に支払うか、同じ露店の勘定台 `C` で精算する。入荷で交換するのは売れ残った店の在庫だけ。店主の私物、旅人の手元にある品、買い取った品には触れない。
+地上の雑貨屋は露店で、開店時と入荷日に樹上の家具が1点並ぶ。14種から抽選する。商品棚の家具を `g` で拾ったら、売り場を出る前に店主の隣で **Shift+I** を押し、店主の方角を選んで「代金を支払う」。入荷で交換するのは売れ残った店の在庫だけ。店主の私物、旅人の手元にある品、買い取った品には触れない。
 
 街に備え付けた物は自由に使える。持ち去るには窃盗の判定がある。所持した家具は建築できる場所で `b` から設置し、自分で置いた家具は回収できる。作りかけの品、完成予定、再使用までの時間は、その家具に記録して保存する。移動やゲームの再開で待ち時間はリセットされない。
 
@@ -44,11 +43,11 @@
 
 ## XMLと処理
 
-[Items.xml](../XML/Items.xml) の `Tool` に `class="Resanagia.Item_TreeFurniture"` を指定する。`ModSettings` の `use` は表のIDから `crown` を除いた用途名。`glyph` は表示記号1文字、`color` は6桁のRGB、`turns` は待ち時間、`light` は照明の半径。効果の強さは `Tool` の `power` で指定する。木炭は `crownCoal` で、使用時の処理は `Resanagia.Item_TreeCoal`。
+[ToolDef](../XML/ToolDef/Tools.xml) の `Class` に `Resanagia.Item_TreeFurniture` を指定する。`ModSettings` の `Use` は表のIDから `crown` を除いた用途名。`Glyph` は表示記号1文字、`Color` は6桁のRGB、`Turns` は待ち時間、`Light` は照明の半径。効果の強さは `ToolDef` の `Power` で指定する。木炭は `crownCoal` で、使用時の処理は `Resanagia.Item_TreeCoal`。
 
-[固定図面](FixBuild.md)では [FixBuild.xml](../XML/FixBuild.xml) の `Fixture` が配置を決める。`item` でベースアイテムを指定し、街の中心からの位置を `x`、`y`、地上からの高さを `z` に書く。[家具の処理](../src/Content/Furniture/TreeFurniture.cs)で階段、柱、別の家具などに重なる配置を防ぐ。
+[固定図面](FixBuild.md)では [FixBuildDef](../XML/FixBuildDef/FixBuild.xml) の `Fixtures/Fixture` が配置を決める。`ItemID` でベースアイテムを指定し、街の中心からの位置を `X`、`Y`、地上からの高さを `Z` に書く。[家具の処理](../src/Content/Furniture/TreeFurniture.cs)で階段、柱、別の家具などに重なる配置を防ぐ。
 
-[一般の街や村での配置](TownFurniture.md)は [TownFurniture.xml](../XML/TownFurniture.xml) で変更できる。
+[一般の街や村での配置](TownFurniture.md)は [FurniturePlacementDef/TownFurniture.xml](../XML/FurniturePlacementDef/TownFurniture.xml) で変更できる。
 
 ## 参考にした施設
 

@@ -44,7 +44,7 @@ internal static partial class Mining
         var root = XmlData.Root("Geology.xml", "Geology");
         foreach (string id in new[] { Axe, Shovel, Pick })
             if (ItemDefinitions.All.GetValueOrDefault(id)?.Kind != Kind.Tool)
-                throw root.Error($"Items.xml に道具「{id}」が必要です。");
+                throw root.Error($"ToolDef に道具「{id}」が必要です。");
         Read(root);
     }
 
@@ -78,7 +78,7 @@ internal static partial class Mining
             else e.Only("material", "name", "weight", "minZ", "maxZ", "minHeight", "maxHeight", "biomes", "color", "yield", "glyph");
             var part = Workshop.Parts.GetValueOrDefault(e.Required("material"));
             if (part?.Material.Group != group || part.Bench == "")
-                throw e.Error($"Workshop.xml にある {group} の材質を指定してください。");
+                throw e.Error($"StockMaterialDef にある {group} の材質を指定してください。");
             int low = e.Attribute("minHeight") == null ? -100 : e.Number("minHeight", -100, 100);
             int high = e.Attribute("maxHeight") == null ? 100 : e.Number("maxHeight", low, 100);
             var biomes = e.Attribute("biomes") == null ? [] : e.Required("biomes")

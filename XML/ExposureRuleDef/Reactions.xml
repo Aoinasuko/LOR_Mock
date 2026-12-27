@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ExposureRuleDef>
+    <ID>default</ID>
+    <Airborne>15</Airborne>
+    <Linger>25</Linger>
+    <ZoneLinger>70</ZoneLinger>
+  </ExposureRuleDef>
+</Defs>

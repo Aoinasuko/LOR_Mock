@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LawDef>
+    <ID>default</ID>
+    <Alert>36</Alert>
+    <InitialDelay>12</InitialDelay>
+    <DistancePerTurn>1000</DistancePerTurn>
+    <Expedition>3</Expedition>
+    <Broadcast>true</Broadcast>
+    <Dispatch>true</Dispatch>
+  </LawDef>
+</Defs>
