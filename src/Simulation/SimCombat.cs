@@ -13,7 +13,9 @@ public partial class Game
             ? Math.Clamp(PlayerDamagePercent, 50, 200) : 100;
         if (target.Stone > 0) percent *= 2;
         if (Auras.Has(target, Essence.HolyShield)) percent /= 2;
-        return (int)Math.Clamp((amount * percent + 50) / 100, 1, int.MaxValue);
+        int toughness = Traits.Bonus(target, TraitKind.Toughness, "");
+        if (toughness == 0) toughness = 100;
+        return (int)Math.Clamp((amount * percent * toughness + 5000) / 10000, 1, int.MaxValue);
     }
 
     // During a single action the player can both take damage and regain HP.
@@ -39,19 +41,18 @@ public static partial class Sim
         loss = Math.Min(100, loss + ends * 25);
         return a.MindLimb > 0 ? loss / 2 : loss;
     }
-    // A score of ten in each ability preserves the ordinary 95 vs. 20 contest.
-    static int Coordination(Actor a, Stat supporting) =>
-        2 * Stats.Delta(a, Stat.Dexterity) + Stats.Delta(a, supporting);
-    public static int Accuracy(Actor a) => Accuracy(a, a.Weapon);
+    public static int Accuracy(Actor a) => Accuracy(a, a.Weapon ?? Gear.At(a, WearSlot.OffHand));
     static int Accuracy(Actor a, Item? weapon) =>
-        Math.Clamp(95 + Coordination(a, Gear.Range(weapon) > 1 ? Stat.Intellect : Stat.Strength) - Impairment(a, 2) * 55 / 100 +
-            a.Precision + Society.Bonus(a, "Accuracy") - (a.Dizziness > 0 ? 25 : 0) - (a.Confusion > 0 ? 30 : 0), 0, 150);
+        Society.WeaponAim(weapon) + Stats.Value(a, Stat.Dexterity) / 3 + Society.Proficiency(a, weapon) -
+        Impairment(a, 2) * 55 / 100 + a.Precision + Society.Bonus(a, "Accuracy") -
+        (a.Dizziness > 0 ? 25 : 0) - (a.Confusion > 0 ? 30 : 0);
     static bool CanDodge(Actor a) => a.Sleep <= 0 && !Immobilized(a);
     public static int Evasion(Actor a) => !CanDodge(a) ? 0 :
-        Math.Clamp(20 + Coordination(a, Stat.Endurance) + (Talents.Level(a, Talent.Evasion) - 1) / 3 - Impairment(a, 4) / 5 +
+        Math.Max(0, 5 + Stats.Value(a, Stat.Dexterity) / 3 + 2 * Talents.Level(a, Talent.Evasion) +
+            Gear.Equipped(a).Sum(Society.ArmorEvasion) - Impairment(a, 4) / 5 +
             a.Dodge + Family.Evasion(a) + Society.Bonus(a, "Evasion") - (a.Dizziness > 0 ? 10 : 0)
             - 4 * AnatomyRules.MissingPair(a, BodySlot.LeftEar, BodySlot.RightEar)
-            - (AnatomyRules.Lost(a, BodySlot.Tail) ? 8 : 0) - (AnatomyRules.Lost(a, BodySlot.Spine) ? 15 : 0), 0, 95);
+            - (AnatomyRules.Lost(a, BodySlot.Tail) ? 8 : 0) - (AnatomyRules.Lost(a, BodySlot.Spine) ? 15 : 0));
     static bool Ally(Actor a) => a.Role == Role.Player || a.Companion;
     static string Who(Game g, Actor a) => a.Role == Role.Player ? Loc.T("Text.SimCombat.Who.01") : a.DisplayName(g);
     internal static bool Witnessed(Game g, Actor? attacker, Actor victim) =>
@@ -122,15 +123,16 @@ public static partial class Sim
         WoundRule injury = continuing?.Rule ?? WoundDefinitions.Get(wound);
         if (rule != DamageRule.Fatal)
             damage = g.IncomingDamage(target, WetDamage(target, element, damage));
-        if (continuing == null && rule != DamageRule.Fatal && target.HasTrait(injury.Trait))
-            damage = WoundRule.Scale(damage, 50);
         int local = continuing == null ? WoundRule.Scale(damage, injury.PartDamage) : damage;
+        // A wound resistance protects the struck part without halving the vital hit.
+        if (rule != DamageRule.Fatal && target.HasTrait(injury.Trait))
+            local = WoundRule.Scale(local, 50);
         int dealt = Math.Min(local, target.Hp[slot] - (rule == DamageRule.Mercy ? 1 : 0));
-        if (rule != DamageRule.Fatal && slot == 1 && dealt == target.Hp[1] && !target.HeadOnly && !target.HeartSpent && target.HasTrait("SpareHeart"))
+        if (dealt > 0 && rule == DamageRule.Normal && continuing == null &&
+            Society.Bonus(target, "Luck") is > 0 and var luck && EffectRoll(g, 100) < luck)
         {
-            target.HeartSpent = true;
-            if (Witnessed(g, attacker, target)) g.Log(Loc.T("Log.SimCombat.Harm.01", Who(g, target)));
-            dealt--;
+            if (Witnessed(g, attacker, target)) g.Log(Loc.T("Battle.Lucky", Who(g, target)));
+            return;
         }
         if (dealt <= 0)
         {
@@ -290,7 +292,6 @@ public static partial class Sim
     static string? ApplyWear(Game g, Actor owner, Item item, Hazard hazard, int amount, bool magic, int? wholeWard)
     {
         if (amount <= 0 || item.Durability <= 0 || item.Rarity == Rarity.Unique ||
-            item.Kind is Kind.Weapon or Kind.Armor && owner.HasTrait("IronGrip") ||
             MaterialDefinitions.Of(item) is not { } material) return null;
         string? damage = hazard switch
         {
@@ -303,7 +304,7 @@ public static partial class Sim
         if (damage == null || owner.Protection > 0) return null;
         var element = hazard switch { Hazard.Fire => "fire", Hazard.Corrosion => "poison", Hazard.Lightning => "lightning", _ => "physical" };
         int ItemWard(string name, int? ward = null) => (ward ?? Society.Resistance(owner, -1, name)) +
-            item.Affixes.Where(f => f.Kind == AffixKind.Resist && f.Target == name && !f.Whole).Sum(f => f.Value);
+            item.GearEffects.Where(f => f.Kind == AffixKind.Resist && f.Target == name && !f.Whole).Sum(f => f.Value);
         amount = Scale(amount, ItemWard(element, wholeWard));
         if (magic) amount = Scale(amount, ItemWard("magic"));
         return ItemGuard.Damage(g, owner, item, amount) ? damage : null;
@@ -317,7 +318,7 @@ public static partial class Sim
     internal static void Strike(Game g, Actor attacker, Actor defender)
     {
         if (!attacker.Alive || attacker.Unconscious || !defender.Alive || defender.Distance(attacker) > 1) return;
-        Item? right = attacker.Weapon is { Durability: > 0 } main && !Gear.Bow(main) &&
+        Item? right = attacker.Weapon is { Durability: > 0 } main &&
             Hands.CanHold(attacker, WearSlot.MainHand, main) ? main : null;
         Item? left = Gear.At(attacker, WearSlot.OffHand) is { Durability: > 0 } off && Hands.CanHold(attacker, WearSlot.OffHand, off) ? off : null;
         if ((right ?? left) != null && attacker.NaturalAttacks != null && EffectRoll(g, 4) == 0)
@@ -334,7 +335,6 @@ public static partial class Sim
     public static bool Attack(Game g, Actor target)
     {
         if (g.Player.Unconscious || target == g.Player || !target.Alive || target.Distance(g.Player) > 1) return false;
-        if (Gear.Range(g.Player.Weapon) > 1) return Shoot(g, target);
         Strike(g, g.Player, target);
         return true;
     }
@@ -359,9 +359,9 @@ public static partial class Sim
             return false;
         }
         Provoke(g, target);
-        CombatVisuals.Spell(g, g.Player, target, "fireArrow");
         if (!practice || Talents.AimSpell(g, g.Player, "fireArrow"))
         {
+            CombatVisuals.Spell(g, g.Player, target, "fireArrow");
             g.Log(Loc.T("Battle.FireArrow", Who(g, target)));
             ElementHit(g, g.Player, target, HitLocation(g, target), power, "fire", "fireArrow", true);
         }
@@ -421,6 +421,7 @@ public static partial class Sim
             EnemySkills.Cast(g, caster, target, rule);
             return true;
         }
+        using var casting = new Traits.Casting(g, known == "fireArrow" ? Shape.Projectile : EnemySkills.Form(rule));
         string skill = known;
         if (SharedEffects.Skill(known, out var trait))
         {
@@ -429,12 +430,13 @@ public static partial class Sim
             var victim = Discipline.Harmful(trait) ? target : caster;
             caster.Cooldown = rule.Cooldown(g);
             caster.Mp -= Faiths.Cost(caster, rule.Cost);
+            int basis = g.Roll(4, 9);
+            int amount = Talents.Power(caster, basis);
+            if (!Talents.AimSpell(g, caster, known, Witnessed(g, caster, victim), Talents.Difficulty(basis, trait))) return true;
             if (Witnessed(g, caster, victim)) g.Log(Loc.T("Log.SimCombat.Skill.01", Who(g, caster), Loc.Label(Flora.Label(trait))),
                 victim != caster && Ally(victim) ? LogTone.Danger : LogTone.Normal);
             CombatVisuals.Spell(g, caster, victim, known);
-            int amount = Talents.Power(caster, known, g.Roll(4, 9));
             if (AnatomyRules.Lost(caster, BodySlot.Gland)) amount = Math.Max(1, amount / 2);
-            Talents.TrainSpell(g, caster, known);
             Flora.Apply(g, victim, trait, SpellAmplification.Apply(caster, amount), caster, true, SharedEffects.Seed(g, known, caster.Id), announce: false);
             return true;
         }
@@ -451,17 +453,12 @@ public static partial class Sim
         {
             caster.Mp -= Faiths.Cost(caster, rule.Cost);
             int rank = caster.SpellRanks.GetValueOrDefault(known, 1);
-            power += Talents.Power(caster, known, rank) - 1;
-            if (skill == "HealingSong") Talents.TrainSpell(g, caster, known);
-            else
+            power += rank - 1;
+            if (skill is "HealingSong" || known == "fireArrow" || ElementData.Attacks.GetValueOrDefault(skill)?.Magic == true)
             {
-                int chance = Talents.SpellChance(caster, known);
-                Talents.TrainSpell(g, caster, known);
-                if (chance < 100 && g.Roll(100) >= chance)
-                {
-                    if (Witnessed(g, caster, target)) g.Log(source + Loc.T("Log.SimCombat.Skill.02"));
-                    return true;
-                }
+                int difficulty = Talents.Difficulty(power, skill == "HealingSong" ? Essence.AllHeal : null);
+                power += Talents.SpellBonus(caster);
+                if (!Talents.AimSpell(g, caster, known, Witnessed(g, caster, target), difficulty)) return true;
             }
         }
         if (skill != "HealingSong" && Witnessed(g, caster, target))
@@ -494,7 +491,6 @@ public static partial class Sim
                     "magic2" => 0,
                     _ => power
                 };
-                if (skill == "poison4" && caster.HasTrait("Sniper")) intensity += 4;
                 if (known == "fireArrow" || ElementData.Attacks[skill].Magic)
                     intensity = SpellAmplification.Apply(caster, intensity);
                 CombatVisuals.Spell(g, caster, target, known);

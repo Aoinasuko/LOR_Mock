@@ -253,7 +253,7 @@ internal static class Construction
             int dx = x - lamp.X, dy = y - lamp.Y;
             if (Math.Max(Math.Abs(dx), Math.Abs(dy)) <= plan.Light &&
                 (plan.Kind != BuildingKind.Sconce || dx == 0 && dy == 0 || dx * lamp.FacingX + dy * lamp.FacingY > 0) &&
-                Sim.Clear(g, lamp.X, lamp.Y, x, y, z)) return true;
+                Sim.Clear(g, lamp.X, lamp.Y, x, y, z, sight: true)) return true;
         }
         return false;
     }

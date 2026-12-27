@@ -12,9 +12,9 @@ internal sealed partial class Adventure
     static string ScopeText(string range, string radius, int duration) =>
         ArcText("Scope", range, radius, duration > 0 ? ArcText("Turns", duration) : ArcText("Instant"));
 
-    sealed record SpellView(string Shape, string Scope, string Target, string Traits, string Effects)
+    sealed record SpellView(string Shape, string Scope, string Target, string Traits, string Effects, string Summary = "")
     {
-        public string Overview(string resources, string warning = "") => ArcLines(SpellShape(Shape), resources, Scope, warning,
+        public string Overview(string resources, string warning = "") => ArcLines(Summary, SpellShape(Shape), resources, Scope, warning,
             ArcText("Target"), Target, Traits.Length == 0 ? "" : ArcText("Traits"), Traits);
     }
 
@@ -22,8 +22,7 @@ internal sealed partial class Adventure
     {
         if (!P.Skills.Contains(name)) return "";
         bool empty = SpellStock.Remaining(P, name) == 0;
-        string alert = P.Silenced > 0 || !empty && P.Mp < cost ? CastWarning(cost) : "";
-        return ArcLines(empty ? Loc.T("UI.SpellStocks.StockNotes.02") : "", alert);
+        return P.Silenced > 0 || !empty && P.Mp < cost ? CastWarning(cost) : "";
     }
 
     string SpellSummary(string name, int? bookRank = null)
@@ -35,14 +34,15 @@ internal sealed partial class Adventure
         }
 
         var f = Discipline.Spell(g, name);
-        var skill = f == null ? SkillDefinitions.Spell(name) : Arcana.Skill(f);
-        int rank = bookRank ?? P.SpellRanks.GetValueOrDefault(name, 1);
-        int modifier = Talents.SpellBonus(P, skill);
-        int strength = Math.Max(1, rank + modifier);
+        var skill = SkillDefinitions.Action(Talent.Casting);
+        int basis = f?.Effects[0].Power ?? bookRank ?? P.SpellRanks.GetValueOrDefault(name, 1);
+        int modifier = Talents.SpellBonus(P);
+        int strength = Math.Max(1, basis + modifier);
+        int chance = Talents.SpellChance(P, f == null ? basis : Talents.Difficulty(f));
         var view = f == null
             ? StandardSpell(name, SpellAmplification.Strength(P, name, strength, false))
-            : FormulaView(SpellAmplification.ForCast(P, f, strength, null), strength,
-                Arcana.Aimed(f) ? Talents.SpellChance(P, skill) : null);
+            : FormulaView(SpellAmplification.ForCast(P, f, modifier, null), modifier);
+        view = view with { Traits = ArcLines(ArcText("CastRate", chance), view.Traits) };
 
         if (bookRank != null) return ArcLines(view.Overview(""), view.Effects);
         int cost = f == null ? Talents.Cost(P, name) : Faiths.Cost(P, f.Cost);
@@ -50,9 +50,8 @@ internal sealed partial class Adventure
         string overview = view.Overview(resources, SpellWarning(name, cost));
         int rate = name is "identify" or Recall.Spell ? 0 : SpellAmplification.Rate(P);
         string practice = ArcLines(
-            $"Lv {skill.Level(P)}    {skill.Progress(P)}", skill.Describe(P),
-            name is "identify" or Recall.Spell ? "" :
-                Loc.T(f == null ? "UI.Progression.SpellSummary.12" : "UI.Progression.SpellSummary.04", rank, Signed(modifier), strength),
+            $"{skill.Name} Lv {skill.Level(P)}    {skill.Progress(P)}", skill.Describe(P),
+            ArcText("Power", basis, Signed(modifier), strength),
             rate == 0 ? "" : $"{Loc.T("Gear.CastAmplification")} {Signed(rate)}%");
         string pages = string.Join('\f', overview, view.Effects, practice);
         return f is { Year: > 0 } ? pages + "\f" + ResearchHistory(f) : pages;
@@ -60,7 +59,7 @@ internal sealed partial class Adventure
 
     string ScrollPreview(Item item)
     {
-        int power = Talents.Power(P, item.Effect, item.EffectivePower);
+        int power = item.EffectivePower;
         int amount = SpellAmplification.Strength(P, item.Effect, power, true);
         string details = item.Effect switch
         {
@@ -98,7 +97,6 @@ internal sealed partial class Adventure
     SpellView AttackSpell(string name, int amount)
     {
         string id = name == "fireArrow" ? "fire" : name;
-        string hit = ArcText("Attack", Talents.SpellChance(P, name), amount);
         var lines = new List<string> { ArcText("OnHit") };
         if (ElementData.Attacks.TryGetValue(id, out var data))
         {
@@ -117,19 +115,19 @@ internal sealed partial class Adventure
         }
         else lines.Add(ArcText("Element", Loc.Label(name), amount));
         return new(ArcText("Single"), ScopeText(StepsText(8), StepsText(0), 0), ArcText("OneVisible"),
-            ArcLines(name == "fireArrow" ? ArcText("FlameTraits") : "", hit), string.Join('\n', lines));
+            name == "fireArrow" ? ArcText("FlameTraits") : "", string.Join('\n', lines));
     }
 
-    static SpellView FormulaView(Formula f, int bonus, int? hit = null)
+    static SpellView FormulaView(Formula f, int bonus)
     {
         bool item = Effect_Enhance.Targeted(f);
         string shape = item ? ArcText("Item") : ArcText("Shape." + f.Form);
         string range = item ? "―" : StepsText(Arcana.Centered(f) ? 0 : f.Range);
         string target = item ? ArcText("EnhanceTarget") : Arcana.AimHint(f);
         string traits = ArcLines(Loc.Label(f.Effects[0].Element.Length == 0 ? SharedEffects.Of(f.Effects[0].Effect).Element : f.Effects[0].Element),
-            hit is int chance ? ArcText("HitRate", chance) : "",
             f.Effects.Any(d => d.Effect == Essence.Blast) ? Loc.T("Text.Arcana.Summary.04") : "");
-        return new(shape, ScopeText(range, item ? "―" : StepsText(f.Radius), f.Duration), target, traits, FormulaEffects(f, bonus));
+        return new(shape, ScopeText(range, item ? "―" : StepsText(f.Radius), f.Duration), target, traits,
+            FormulaEffects(f, bonus), Discipline.SummaryLine(f));
     }
 
     static string SpellTiming(Formula f) => f.Form switch
@@ -174,12 +172,13 @@ internal sealed partial class Adventure
 
     static string ReactionText(Dose d, int bonus = 0, Encounter encounter = Encounter.Spell)
     {
-        int power = Math.Clamp(d.Power + bonus, 1, 35);
+        int power = Math.Max(1, d.Power + bonus);
         var effect = SharedEffects.Of(d.Effect);
         // Flora.Amount already includes the text for extended effects.
         string result = d.Effect >= Essence.Air
             ? Loc.T("ItemPage.Power", power, Loc.Xml("EffectDef", SharedEffects.Key(d.Effect), "name", Loc.Label(effect.Name)))
             : Flora.Amount(d.Effect, power);
+        if (d.Effect == Essence.Damage) result += "  " + CommonEffects.DamageText(power);
         string description = d.Effect != Essence.Heal ? Loc.Label(effect.Description) :
             encounter == Encounter.Swallow ? Loc.T("Potion.InternalHeal", 2 * power, power) :
             Exposure.LocalHealing(d, encounter) ? Loc.T("ItemPage.ContactHealing", power, 2 * power) :

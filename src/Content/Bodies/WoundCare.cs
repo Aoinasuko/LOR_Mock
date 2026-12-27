@@ -6,6 +6,8 @@ public partial class Actor
     public ulong OpenStumps;
     public int? StumpSource;
 
+    internal bool HasBlood => HasVitality && !HasTrait("Bloodless") && !HasTrait("IsUndead");
+
     public int PainLimit => Math.Max(1, Stats.Value(this, Stat.Endurance) * 3);
 
     public int Pain
@@ -52,12 +54,24 @@ public static partial class Sim
         a.Wounds.RemoveAll(w => w.Loss <= 0);
     }
 
+    internal static void RegenerateTrait(Game g, Actor a)
+    {
+        if (g.Turn % 3 != 0 || !a.Alive) return;
+        RestoreVitality(a, 1);
+        foreach (var w in a.Wounds)
+        {
+            if (w.Loss <= 0 || a.Hp[w.Slot] <= 0) continue;
+            w.Loss--;
+            a.Hp[w.Slot] = Math.Min(a.MaxHp[w.Slot], a.Hp[w.Slot] + 1);
+        }
+        a.Wounds.RemoveAll(w => w.Loss <= 0);
+    }
+
     internal static int HealRate(Actor a, Wound w)
     {
         int rate = w.Rule.HealingRate(w.Loss, a.MaxHp[w.Slot]);
-        if (a.HasTrait(w.Rule.Trait)) rate = Math.Max(20, rate * 2);
-        bool resisted = w.Resisted || w.Id == "Frost" && Traits.Blocks(a, Essence.Frostbite) ||
-            w.Rule.Bleeding > 0 && a.HasTrait("Bloodless");
+        if (a.HasTrait(w.Rule.Trait)) rate = Math.Max(100, rate * 2);
+        bool resisted = w.Resisted || w.Id == "Frost" && Traits.Blocks(a, Essence.Frostbite);
         return (resisted ? Math.Max(10, rate) : rate) + w.RegenBoost;
     }
 
@@ -84,7 +98,15 @@ public static partial class Sim
                 a.Hp[i] += Math.Clamp(a.MaxHp[i] - a.Hp[i] - accounted[i], 0, amount);
     }
 
-    static bool CanBleed(Actor a) => a.HasVitality && a.Stone <= 0 && !a.HasTrait("Bloodless") && !a.HasTrait("IsUndead");
+    static bool CanBleed(Actor a) => a.HasBlood && a.Stone <= 0;
+
+    internal static void StopBleeding(Actor a)
+    {
+        foreach (var wound in a.Wounds) wound.Staunched = true;
+        a.OpenStumps = 0;
+        a.StumpSource = null;
+        a.BleedReserve = 0;
+    }
 
     static void WoundTick(Game g, Actor a)
     {

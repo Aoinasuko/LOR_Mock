@@ -28,7 +28,7 @@
 | `Ecology.xml` | [EcologyDef/Ecology.xml](../../XML/EcologyDef/Ecology.xml) |
 | `Effects.xml` | [EffectDef/01_Effects.xml](../../XML/EffectDef/01_Effects.xml) |
 | `Elements.xml` | [ElementDef/Elements.xml](../../XML/ElementDef/Elements.xml)、[ElementAttackDef/Elements.xml](../../XML/ElementAttackDef/Elements.xml) |
-| `Enchantments.xml` | [EnchantmentDef/Normal.xml](../../XML/EnchantmentDef/Normal.xml)、[EnchantmentDef/Special.xml](../../XML/EnchantmentDef/Special.xml)、[RarityDef/Display.xml](../../XML/RarityDef/Display.xml) |
+| `Enchantments.xml` | [EnchantmentDef/Enchantments.xml](../../XML/EnchantmentDef/Enchantments.xml)、[RarityDef/Display.xml](../../XML/RarityDef/Display.xml) |
 | `EnemySkills.xml` | [AbilityDef/EnemySkills.xml](../../XML/AbilityDef/EnemySkills.xml)、[AbilityRuleDef/EnemySkills.xml](../../XML/AbilityRuleDef/EnemySkills.xml) |
 | `ExtraEffects.xml` | [EffectDef/03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml) |
 | `FaithOrigins.xml` | [RelicOriginDef/FaithOrigins.xml](../../XML/RelicOriginDef/FaithOrigins.xml)、[RelicRuleDef/Relics.xml](../../XML/RelicRuleDef/Relics.xml) |

@@ -48,6 +48,11 @@ internal static class Wands
         spell.Spell && spell.Form is Shape.Touch or Shape.Projectile or Shape.Beam &&
         SharedEffects.Allows(spell, EffectSource.Wand);
 
+    // Aiming a wand can miss, independently of the spellcasting check for learnt magic.
+    internal static int Accuracy(Actor a, Formula spell) =>
+        Math.Clamp(88 + 2 * Stats.Delta(a, Stat.Intellect) + Arcana.Skill(spell).Level(a) - 1 -
+            (a.Confusion > 0 ? 25 : 0), 35, 100) * Sim.PainPercent(a) / 100;
+
     static IEnumerable<Formula> Candidates(Game g) => Discipline.Spells(g).Where(CanBind);
     internal static bool Available(Game g) => fixedDesigns.Length > 0 || Candidates(g).Any();
 
@@ -82,7 +87,7 @@ internal static class Wands
         wand.Power += gem.Power + (int)wand.Rarity;
         wand.Price = EffectPrices.Base(Kind.Wand, wand.Effect, spell, wand.Power, def.Price)
             + wand.MaxCharges * 2 + (wand.Power - def.Power) * 4;
-        wand.Name = def.Effect.Length == 0 ? ItemNames.Named(g, wand, def.Label) : def.Name;
+        wand.Name = def.Effect.Length == 0 ? spell.ItemName(Kind.Wand) : def.Name;
         wand.Appearance = Loc.T("Wand.Appearance", Loc.Label(gem.Gem.Name), Loc.Label(shaft.Name));
         wand.Recipe = spell.Id.StartsWith("fixed-", StringComparison.Ordinal)
             ? Loc.T("Wand.FixedRecipe", Loc.Label(shaft.Name), Loc.Label(gem.Gem.Name), Loc.Label(spell.Name))
@@ -110,11 +115,12 @@ internal static class Wands
         var shape = rng.Next(2) == 0 ? Shape.Beam : Shape.Projectile;
         var method = shape == Shape.Beam ? Delivery.Ray : Delivery.Wave;
         var id = $"ancient-wand-{wand.Id}";
+        int power = Discipline.RollSpellPower(rng, ancient: true);
         var effects = SharedEffects.Stamp(g, id, [
-            new(main, rng.Next(14, 21), 100, method),
-            new(secondary, rng.Next(3, 8), rng.Next(5, 9) * 10, method)
+            new(main, power, 100, method),
+            new(secondary, power, rng.Next(5, 9) * 10, method)
         ]);
-        wand.Effect = Loc.T(shape == Shape.Beam ? "Eternal.Ray" : "Eternal.Bolt", Loc.Label(Flora.Label(main)));
+        wand.Effect = ItemNames.Title(g, wand, variant: 1);
         wand.Formula = new(id, wand.Effect, 0, 0, "", "", effects, "", true, true, 0, rng.Next(8, 11), 0, shape);
     }
 
@@ -139,7 +145,7 @@ internal static class Wands
     }
 
     public static string Describe(Item wand, Formula f) =>
-        MountNotes(wand, f) + Discipline.Describe(f, wand.EffectivePower, fromWand: true);
+        MountNotes(wand, f).TrimEnd() + "\n" + Discipline.Describe(f, wand.EffectivePower, fromWand: true);
 
     internal static string MountNotes(Item wand, Formula f) =>
         Wonders.InfiniteWand(wand)
@@ -147,13 +153,13 @@ internal static class Wands
             Loc.Label(MaterialDefinitions.All[wand.CatalystId].Name), Arcana.AimHint(f))
         :
         Loc.T("Text.Wands.Describe.01", wand.Charges, wand.MaxCharges, wand.EffectivePower, Loc.Label(wand.Material), Loc.Label(MaterialDefinitions.All[wand.CatalystId].Name)) +
-        Loc.T("Text.Wands.Describe.02", Arcana.AimHint(f));
+        Arcana.AimHint(f);
 
     public static bool NeedsCharge(Item i) => i is { Kind: Kind.Wand, Identified: true, Formula.Spell: true } &&
         !Wonders.InfiniteWand(i) && !Markets.Unpaid(i) && i.Charges < i.MaxCharges;
 
     public static int Recovery(Actor actor, int rank, bool fromItem = false) =>
-        SpellAmplification.Strength(actor, ChargeSpell, Talents.Power(actor, ChargeSpell, rank), fromItem);
+        SpellAmplification.Strength(actor, ChargeSpell, fromItem ? rank : Talents.Power(actor, rank), fromItem);
 
     public static int Price(Item wand) => (wand.MaxCharges - wand.Charges) * Fee;
 
@@ -188,7 +194,9 @@ internal static class Wands
             else if (scroll.Kind != Kind.Scroll || scroll.Effect != ChargeSpell || (!player && !scroll.Identified) ||
                 scroll.WonderId.Length > 0 || Markets.Unpaid(scroll) || !actor.Bag.Remove(scroll)) return false;
             amount = Math.Min(amount, Recovery(actor, scroll?.Power ?? actor.SpellRanks.GetValueOrDefault(ChargeSpell, 1), scroll != null));
-            Talents.TrainSpell(g, actor, ChargeSpell);
+            if (scroll != null) Talents.TrainSpell(g, actor, ChargeSpell, fromItem: true);
+            else if (!Talents.AimSpell(g, actor, ChargeSpell, Sim.Witnessed(g, actor, actor)))
+                return Mana.Complete(g, loss);
         }
         wand.Charges += amount;
         if (player || Sim.Witnessed(g, actor, actor))

@@ -10,7 +10,9 @@
   <Text key="Supply.Empty">使える品がない。</Text>
   <Text key="Plant.Mask">{0}の{1}</Text>
   <Text key="Plant.Seed">{0}の種</Text>
-  <Text key="Magic.Fizzle">痛みで詠唱が途切れた。</Text>
+  <Text key="Magic.Fizzle">詠唱に失敗した。</Text>
+  <Text key="Magic.EffectJoin">と</Text>
+  <Text key="Magic.EffectShape">{0}の{1}</Text>
   <Text key="Magic.Written">{0}の{1}</Text>
   <Text key="Wand.Appearance">{0}を嵌めた{1}の魔法杖</Text>
   <Text key="Wand.FixedRecipe">{0}の軸に{1}を嵌め、{2}を刻む。</Text>

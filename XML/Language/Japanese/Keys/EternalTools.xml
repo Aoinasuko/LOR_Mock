@@ -8,8 +8,6 @@
   <Text key="Eternal.Sun">燃え尽きず、周囲 {0} マスを照らす。</Text>
   <Text key="Eternal.Moon">燃料不要。周囲 {0} マスを照らす。</Text>
   <Text key="Eternal.Glow">常夜灯</Text>
-  <Text key="Eternal.Ray">古代の{0}光線</Text>
-  <Text key="Eternal.Bolt">古代の{0}弾</Text>
   <Text key="Eternal.Description">{0}    回数無限    術の強さ {1}
 軸    {2}    触媒    {3}
 {4}

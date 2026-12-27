@@ -864,9 +864,7 @@ Research based on this species</Text>
   <Text key="UI.Sidebar.DrawNearbyHp.02">None in sight</Text>
   <Text key="UI.Traps.SearchHint.01">Search visible tiles within {0} steps and containers in your pack. Detection and dexterity improve your chances.</Text>
   <Text key="UI.Traps.TrapInfo.01">[Found] {0}
-{1}
-
-Press [c] and a direction to disarm. Use [5] or [.] for your square and carried traps.</Text>
+{1}</Text>
   <Text key="UI.Traps.DisarmMenu.01">Doors and traps    /    Detection Lv {0}    Theft Lv {2}    Dexterity {1}</Text>
   <Text key="UI.Traps.DisarmMenu.02">Carried</Text>
   <Text key="UI.Traps.DisarmMenu.03">Here</Text>

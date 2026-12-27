@@ -1,6 +1,6 @@
 # 効能別の基礎価格
 
-[全244種の価格表](EffectPriceTable.md)　｜　[効能の抽選先](EffectFilters.md)　｜　[MODの作り方](Modding.md)
+[全245種の価格表](EffectPriceTable.md)　｜　[効能の抽選先](EffectFilters.md)　｜　[MODの作り方](Modding.md)
 
 同じレアリティの魔法書でも、術の効能と強度で値段が変わる。
 

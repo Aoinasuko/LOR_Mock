@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <EnchantmentDef AbstractID="stat">
+    <Kind>Stat</Kind>
+    <Admission>100</Admission>
+    <Min>1</Min>
+    <Max>2</Max>
+    <UniqueMin>4</UniqueMin>
+    <UniqueMax>6</UniqueMax>
+    <NegativeChance>25</NegativeChance>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statStrength</ID>
+    <Target>Strength</Target>
+    <ItemName>筋力</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statEndurance</ID>
+    <Target>Endurance</Target>
+    <ItemName>耐久</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statDexterity</ID>
+    <Target>Dexterity</Target>
+    <ItemName>器用</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statIntellect</ID>
+    <Target>Intellect</Target>
+    <ItemName>知力</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statMagic</ID>
+    <Target>Magic</Target>
+    <ItemName>魔力</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="stat">
+    <ID>statCharisma</ID>
+    <Target>Charisma</Target>
+    <ItemName>魅力</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="resource">
+    <Kind>Bonus</Kind>
+    <Admission>10</Admission>
+    <Min>3</Min>
+    <Max>9</Max>
+    <UniqueMin>12</UniqueMin>
+    <UniqueMax>24</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resource">
+    <ID>bonusVitality</ID>
+    <Target>Vitality</Target>
+    <ItemName>体力</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resource">
+    <ID>bonusMana</ID>
+    <Target>Mana</Target>
+    <ItemName>マナ</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="resist">
+    <Kind>Resist</Kind>
+    <Admission>100</Admission>
+    <Min>1</Min>
+    <Max>3</Max>
+    <UniqueMin>4</UniqueMin>
+    <UniqueMax>7</UniqueMax>
+    <NegativeChance>25</NegativeChance>
+    <WholeChance>25</WholeChance>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistFire</ID>
+    <Target>fire</Target>
+    <ItemName>火炎</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistCold</ID>
+    <Target>cold</Target>
+    <ItemName>冷気</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistLightning</ID>
+    <Target>lightning</Target>
+    <ItemName>電撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistPoison</ID>
+    <Target>poison</Target>
+    <ItemName>毒</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistMental</ID>
+    <Target>mental</Target>
+    <ItemName>精神</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistChaos</ID>
+    <Target>chaos</Target>
+    <ItemName>混沌</ItemName>
+    <Admission>60</Admission>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistHoly</ID>
+    <Target>holy</Target>
+    <ItemName>神聖</ItemName>
+    <Admission>60</Admission>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistMagic</ID>
+    <Target>magic</Target>
+    <ItemName>魔法</ItemName>
+    <Admission>10</Admission>
+    <WholeChance>10</WholeChance>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="resist">
+    <ID>resistPhysical</ID>
+    <Target>physical</Target>
+    <ItemName>物理</ItemName>
+    <Admission>10</Admission>
+    <WholeChance>10</WholeChance>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="bonus">
+    <Kind>Bonus</Kind>
+    <Admission>30</Admission>
+    <Min>1</Min>
+    <Max>3</Max>
+    <UniqueMin>4</UniqueMin>
+    <UniqueMax>7</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bonus">
+    <ID>bonusDefense</ID>
+    <Target>Defense</Target>
+    <ItemName>加護</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bonus">
+    <ID>bonusDefenseDown</ID>
+    <Target>Defense</Target>
+    <ItemName>不運</ItemName>
+    <NegativeChance>100</NegativeChance>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="combatSkill">
+    <Kind>Skill</Kind>
+    <Admission>60</Admission>
+    <Min>1</Min>
+    <Max>3</Max>
+    <UniqueMin>4</UniqueMin>
+    <UniqueMax>7</UniqueMax>
+    <ItemName>技量</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="lifeSkill">
+    <Kind>Skill</Kind>
+    <Admission>60</Admission>
+    <Min>1</Min>
+    <Max>3</Max>
+    <UniqueMin>4</UniqueMin>
+    <UniqueMax>7</UniqueMax>
+    <ItemName>生活</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillUnarmed</ID>
+    <Target>unarmed</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillEvasion</ID>
+    <Target>evasion</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillLightArmor</ID>
+    <Target>lightArmor</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillHeavyArmor</ID>
+    <Target>heavyArmor</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillCasting</ID>
+    <Target>casting</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillNegotiation</ID>
+    <Target>negotiation</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillTaming</ID>
+    <Target>taming</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillForaging</ID>
+    <Target>foraging</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillMixing</ID>
+    <Target>mixing</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillSubdue</ID>
+    <Target>subdue</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillSwimming</ID>
+    <Target>swimming</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillBreakfall</ID>
+    <Target>breakfall</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillCooking</ID>
+    <Target>cooking</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillWeaponSmith</ID>
+    <Target>weaponSmith</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillArmorSmith</ID>
+    <Target>armorSmith</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillAlchemy</ID>
+    <Target>alchemy</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillToolmaking</ID>
+    <Target>toolmaking</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillBinding</ID>
+    <Target>binding</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillFarming</ID>
+    <Target>farming</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillFelling</ID>
+    <Target>felling</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillMining</ID>
+    <Target>mining</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillDetection</ID>
+    <Target>detection</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillReading</ID>
+    <Target>reading</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillTheft</ID>
+    <Target>theft</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillFishing</ID>
+    <Target>fishing</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillSword</ID>
+    <Target>sword</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillDagger</ID>
+    <Target>dagger</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillMace</ID>
+    <Target>mace</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillSpear</ID>
+    <Target>spear</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="combatSkill">
+    <ID>skillBow</ID>
+    <Target>bow</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillCalligraphy</ID>
+    <Target>calligraphy</Target>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bonus">
+    <ID>bonusDiceSides</ID>
+    <Target>DiceSides</Target>
+    <ItemName>物激</ItemName>
+    <Max>2</Max>
+    <UniqueMin>3</UniqueMin>
+    <UniqueMax>5</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bonus">
+    <ID>bonusMagic</ID>
+    <Target>Magic</Target>
+    <ItemName>魔激</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="immunity">
+    <Kind>Immunity</Kind>
+    <Admission>30</Admission>
+    <Min>1</Min>
+    <Max>1</Max>
+    <UniqueMin>1</UniqueMin>
+    <UniqueMax>1</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityPoison</ID>
+    <Target>Poison</Target>
+    <ItemName>対毒</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunitySleep</ID>
+    <Target>Sleep</Target>
+    <ItemName>対睡眠</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityParalysis</ID>
+    <Target>Paralysis</Target>
+    <ItemName>対麻痺</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityPetrification</ID>
+    <Target>Petrification</Target>
+    <ItemName>対石化</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityHallucination</ID>
+    <Target>Hallucination</Target>
+    <ItemName>対幻覚</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityBlind</ID>
+    <Target>Blind</Target>
+    <ItemName>対盲目</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="elemental">
+    <Kind>Elemental</Kind>
+    <Slot>MainHand</Slot>
+    <Admission>30</Admission>
+    <Min>1</Min>
+    <Max>4</Max>
+    <UniqueMin>5</UniqueMin>
+    <UniqueMax>9</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalFire</ID>
+    <Target>fire</Target>
+    <ItemName>火炎追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalCold</ID>
+    <Target>cold</Target>
+    <ItemName>冷気追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalLightning</ID>
+    <Target>lightning</Target>
+    <ItemName>電撃追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalPoison</ID>
+    <Target>poison</Target>
+    <ItemName>毒追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalMental</ID>
+    <Target>mental</Target>
+    <ItemName>精神追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalChaos</ID>
+    <Target>chaos</Target>
+    <ItemName>混沌追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalHoly</ID>
+    <Target>holy</Target>
+    <ItemName>神聖追撃</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="elemental">
+    <ID>elementalMagic</ID>
+    <Target>magic</Target>
+    <ItemName>魔法追撃</ItemName>
+    <Admission>10</Admission>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="slayer">
+    <Kind>Slayer</Kind>
+    <Slot>MainHand</Slot>
+    <Admission>30</Admission>
+    <Min>2</Min>
+    <Max>6</Max>
+    <UniqueMin>7</UniqueMin>
+    <UniqueMax>14</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="slayer">
+    <ID>slayerHuman</ID>
+    <Target>IsHuman</Target>
+    <ItemName>人間特攻</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="slayer">
+    <ID>slayerFairy</ID>
+    <Target>IsFairy</Target>
+    <ItemName>妖精特攻</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="slayer">
+    <ID>slayerUndead</ID>
+    <Target>IsUndead</Target>
+    <ItemName>不死特攻</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="slayer">
+    <ID>slayerDragon</ID>
+    <Target>IsDragon</Target>
+    <ItemName>竜特攻</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="sense">
+    <Kind>Sense</Kind>
+    <Slot>Head</Slot>
+    <Admission>30</Admission>
+    <Min>3</Min>
+    <Max>6</Max>
+    <UniqueMin>7</UniqueMin>
+    <UniqueMax>12</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="sense">
+    <ID>senseInfrared</ID>
+    <Target>Infrared</Target>
+    <ItemName>赤外線</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="sense">
+    <ID>senseTelepathy</ID>
+    <Target>Telepathy</Target>
+    <ItemName>テレパシー</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="immunity">
+    <ID>immunityMist</ID>
+    <Target>Mist</Target>
+    <ItemName>対霧</ItemName>
+    <Slot>Head</Slot>
+  </EnchantmentDef>
+  <EnchantmentDef AbstractID="bodyBonus">
+    <Kind>Bonus</Kind>
+    <Slot>Body</Slot>
+    <Admission>30</Admission>
+    <Min>5</Min>
+    <Max>15</Max>
+    <UniqueMin>16</UniqueMin>
+    <UniqueMax>30</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bodyBonus">
+    <ID>bonusReflection</ID>
+    <Target>Reflection</Target>
+    <ItemName>反射</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bodyBonus">
+    <ID>bonusLuck</ID>
+    <Target>Luck</Target>
+    <ItemName>幸運</ItemName>
+    <Admission>10</Admission>
+    <Min>1</Min>
+    <Max>4</Max>
+    <UniqueMin>5</UniqueMin>
+    <UniqueMax>10</UniqueMax>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="bonus">
+    <ID>bonusLevitation</ID>
+    <Target>Levitation</Target>
+    <ItemName>浮遊</ItemName>
+    <Slot>Feet</Slot>
+    <Max>1</Max>
+    <UniqueMin>1</UniqueMin>
+    <UniqueMax>1</UniqueMax>
+  </EnchantmentDef>
+</Defs>

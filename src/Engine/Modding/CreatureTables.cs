@@ -56,14 +56,26 @@ internal static class CreatureTables
                     throw def.Error(Loc.Text("Runtime.CreatureTables.Build.03"));
                 row.SetAttributeValue("biomes", string.Join(' ', biomes));
             }
-            if (def.Element("Lineage") is { } race && raceTraits.TryGetValue(race.Value.Trim(), out var inherited))
+            var own = ((string?)row.Attribute("traits") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var inherited = raceTraits.GetValueOrDefault(def.Element("Lineage")?.Value.Trim() ?? "", []);
+            if (own.Distinct().Count() != own.Length || inherited.Distinct().Count() != inherited.Length)
+                throw def.Error(Loc.Text("Runtime.CreatureTables.Build.04"));
+            var traits = inherited.Union(own).ToList();
+            bool unique = row.Flag("isUnique");
+            if (tag is "Animal" or "Monster")
             {
-                var own = ((string?)row.Attribute("traits") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                if (own.Distinct().Count() != own.Length || inherited.Distinct().Count() != inherited.Length)
-                    throw def.Error(Loc.Text("Runtime.CreatureTables.Build.04"));
-                row.SetAttributeValue("traits", string.Join(' ', inherited.Union(own)));
+                if (traits.Contains("IsUnique"))
+                {
+                    unique = true;
+                    row.SetAttributeValue("isUnique", true);
+                }
+                // One named individual is born in history. The rest of the species stays ordinary.
+                if (traits.Remove("RandomUnique")) row.SetAttributeValue("boss", true);
             }
-            var unique = row.Flag("isUnique");
+            if (unique && !traits.Contains("IsUnique")) traits.Add("IsUnique");
+            if (traits.Contains("IsUnique") != unique || traits.Contains("RandomUnique") && tag != "Unique")
+                throw def.Error(Loc.T("Runtime.CreatureTables.Build.07", role));
+            row.SetAttributeValue("traits", traits.Count == 0 ? null : string.Join(' ', traits));
             if (id == "random") throw def.Error(Loc.Text("Runtime.CreatureTables.Build.05"));
             if (tag is "Resident" or "Boss" && !unique)
                 throw def.Error(Loc.T("Runtime.CreatureTables.Build.06", role));

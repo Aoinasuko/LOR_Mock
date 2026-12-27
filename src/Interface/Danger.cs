@@ -22,7 +22,7 @@ internal sealed partial class Adventure
         }
     }
 
-    void CheckStrike(Actor target, Action perform, Action? back, string? spell = null, bool concealed = false)
+    void CheckStrike(Actor target, Action perform, Action? back, string? spell = null, bool concealed = false, bool shooting = false)
     {
         var risk = new AttackRisk(g);
         risk.Direct(target);
@@ -34,7 +34,7 @@ internal sealed partial class Adventure
         }
         else
         {
-            if (Gear.Range(P.Weapon) > 1)
+            if (shooting)
             {
                 if (Arrows.Ready(P) is not { } arrow) { Quiver(); return; }
                 verb = Loc.T("UI.Danger.CheckStrike.04");
@@ -62,7 +62,7 @@ internal sealed partial class Adventure
     {
         foreach (var item in Society.Equipped(P))
             if (item.Durability > 0 && (martialGear == null || item.Kind != Kind.Weapon || item == martialGear))
-                foreach (var effect in item.Affixes)
+                foreach (var effect in item.GearEffects)
                     if (effect.Kind == AffixKind.Burst && effect.Chance > 0)
                         risk.Element(target, effect.Target, effect.Value, item.Id);
     }

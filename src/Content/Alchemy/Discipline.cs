@@ -14,6 +14,10 @@ public sealed record Formula(string Id, string Name, int Year, int SiteId, strin
     Dose[] Effects, string Parent, bool Spell, bool Offensive, int Cost, int Range, int Radius, Shape Form = Shape.Normal, int Duration = 0)
 {
     public string Profile { get; init; } = "";
+
+    // Preserve one intrinsic title across study, casting and every physical copy.
+    internal string ItemName(Kind kind) => Loc.T("Magic.Written",
+        Id.StartsWith("fixed-", StringComparison.Ordinal) ? Loc.Label(Name) : Name, ItemPrefixes.KindName(kind));
 }
 public sealed record Liquid(string Id, string Name, string Source, Essence Effect, int Power);
 
@@ -44,11 +48,11 @@ internal static partial class Discipline
         string id = $"ancient-spell-{index}";
         var rng = ModApi.RandomFor(g, "AncientSpell", index, 0);
         var first = SharedEffects.Pick(rng, SharedEffects.Pool, EffectSource.Spell);
-        var seed = new Formula(id, "", 0, 0, "", "", [new Dose(first, rng.Next(10, 16), 100)],
+        var seed = new Formula(id, "", 0, 0, "", "", [new Dose(first, 1, 100)],
             "", true, Harmful(first), 0, 0, 0);
-        var form = ShapeFormula(rng, seed with { Effects = ResearchSpell(rng, seed, seed.Offensive) });
+        var form = ShapeFormula(rng, seed with { Effects = ResearchSpell(rng, seed, seed.Offensive, ancient: true) });
         string word = ItemNames.Title(g, new Item { Id = -index });
-        var spell = form with { Name = Title(g, SpellName(form, word)), Effects = SharedEffects.Stamp(g, id, form.Effects) };
+        var spell = form with { Name = Title(g, word), Effects = SharedEffects.Stamp(g, id, form.Effects) };
         spell = HitSpells.Roll(g, spell);
         g.AncientSpells.Add(spell);
         var book = Spellcraft.Inscribe(spell.Name, Kind.Book, rng.Next(6, 10), 0, formula: spell);
@@ -57,13 +61,23 @@ internal static partial class Discipline
         return ItemDefinitions.Materialize(g, book);
     }
 
-    static string SpellName(Formula f, string title) =>
-        Loc.T("Runtime.Discipline.SpellName.02", string.Join(Loc.Text("Runtime.Discipline.SpellName.01"), f.Effects.Take(2).Select(d => Flora.Label(d.Effect))), SpellShapes.Title(f.Form), title);
+    internal static string Summary(Formula f)
+    {
+        static string Label(Essence effect)
+        {
+            string key = SharedEffects.Key(effect);
+            return Loc.Xml("EffectDef", key, "name", Loc.Xml("EffectDef", key, "itemName", Flora.Label(effect)));
+        }
+        var effects = f.Effects.Where(d => d.Chance > 0).Select(d => d.Effect).Distinct().Select(Label);
+        string names = string.Join(Loc.Text("Magic.EffectJoin"), effects);
+        string form = SpellShapes.Title(f.Form);
+        return names.Length == 0 ? form : Loc.T("Magic.EffectShape", names, form);
+    }
 
     public static IEnumerable<Formula> Spells(Game g) => g.Formulas.Where(f => f.Spell && f.Year <= g.Year);
     internal static bool CanInscribe(Game g, string name, Kind kind) =>
         kind != Kind.Scroll || Scrolls.HasDesign(name) ||
-        Spells(g).Any(f => f.Name == name && SharedEffects.Allows(f, EffectSource.Scroll));
+        Spells(g).Any(f => f.Name == name && Scrolls.CanBind(f));
 
     // Some effects exist only on a physical medium. Only random workshop
     // products get these variants. Orders and copies preserve the named spell.
@@ -77,18 +91,24 @@ internal static partial class Discipline
         string key = $"{original.Id}-{medium}-{itemId}";
         var dose = original.Effects[0] with { Effect = effect, OnHit = null, Seed = 0, Wound = "", Content = null };
         var stamped = SharedEffects.Stamp(g, key, [dose])[0];
-        var variant = original with { Id = key, Parent = original.Id, Effects = [.. original.Effects, stamped] };
-        string title = original.Name.Contains('『') ? original.Name.Split('『').Last().TrimEnd('』') : original.Name;
-        return variant with { Name = SpellName(variant, title) };
+        return original with { Id = key, Parent = original.Id, Effects = [.. original.Effects, stamped] };
     }
     public static Formula? Spell(Game g, string name) =>
         g.Formulas.Find(f => f.Spell && f.Year <= g.Year && f.Name == name) ??
         g.AncientSpells.Find(f => f.Name == name) ?? FixedFormulas.Spell(g, name);
     public static IEnumerable<Formula> Potions(Game g) => g.Formulas.Where(f => !f.Spell && f.Year <= g.Year);
 
-    public static string Describe(Formula f, int bonus = 0, bool fromWand = false) =>
-        DeliveryNotes(f, fromWand) + "\n" + string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus) +
-            (d.OnHit == null ? "" : "\n" + HitSpells.Describe(d with { Power = d.Power + bonus }))));
+    internal static string SummaryLine(Formula? f) =>
+        f is { Effects.Length: > 0 } && !f.Id.StartsWith("fixed-", StringComparison.Ordinal)
+            ? Loc.T("Formula.Summary", Summary(f)) : "";
+
+    public static string Describe(Formula f, int bonus = 0, bool fromWand = false)
+    {
+        string summary = SummaryLine(f);
+        return (summary.Length == 0 ? "" : summary + "\n") + DeliveryNotes(f, fromWand) + "\n" +
+            string.Join("\n", f.Effects.Select(d => Exposure.Description(d, bonus) +
+                (d.OnHit == null ? "" : "\n" + HitSpells.Describe(d with { Power = d.Power + bonus }))));
+    }
 
     internal static string DeliveryNotes(Formula f, bool noMana)
     {

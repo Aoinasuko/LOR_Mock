@@ -1,6 +1,6 @@
 # MOD を導入する・作る
 
-開発版45、MOD API 2の導入手順。[32 項目の対応表と作例](ModExpansion22.md)から分野別に探せる。道具の追加と入荷、独自 XML、行動、DLL 通知は [拡張手順](ModExtensions.md) にまとめた。開発版 20 の調査と拡張候補は [MOD 拡張調査](ModExpansionAudit.md) を参照。
+v0.12、MOD API 2の導入手順。[32 項目の対応表と作例](ModExpansion22.md)から分野別に探せる。道具の追加と入荷、独自 XML、行動、DLL 通知は [拡張手順](ModExtensions.md) にまとめた。開発版 20 の調査と拡張候補は [MOD 拡張調査](ModExpansionAudit.md) を参照。
 
 [データ定義一覧](Data.md)　｜　[翻訳](Localization.md)　｜　[DLL の作り方とイベント一覧](ModHooks.md)　｜　[年代記](HistoryStories.md)　｜　[品物の命名](ItemNames.md)
 

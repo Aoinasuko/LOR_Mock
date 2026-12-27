@@ -6,6 +6,6 @@
   <Text key="Bestiary.EquipRate">It may wear armor ({0}%).</Text>
   <Text key="Bestiary.Resistant">{0} resistance</Text>
   <Text key="Bestiary.Wound">It resists {0}.</Text>
-  <Text key="Bestiary.WoundInfo">Half damage and faster natural healing</Text>
+  <Text key="Bestiary.WoundInfo">Half damage to body parts and faster natural healing</Text>
   <Text key="Bestiary.Sister">{0}, little sister</Text>
 </Language>

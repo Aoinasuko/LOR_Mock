@@ -8,6 +8,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>MPを回復する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -26,6 +27,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>防護で身体と荷物を守る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -44,6 +46,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>満腹度を回復する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>5</Min><Max>7</Max></li>
@@ -62,6 +65,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>炎で焼き煙を残す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>11</Min><Max>14</Max></li>
@@ -81,6 +85,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>氷で凍らせる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -99,6 +104,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>電撃で打ち通電する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
@@ -117,6 +123,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>身体に未知の変化が生じる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>14</Min><Max>18</Max></li>
@@ -135,6 +142,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>炎が体に燃え移る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -153,6 +161,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>衝撃波が周囲を襲う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
@@ -171,6 +180,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>眠気で速度が低下する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>5</Min><Max>6</Max></li>
@@ -189,6 +199,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>残りの息を回復</Description>
     <Prices>
       <li><Source>Potion</Source><Min>5</Min><Max>6</Max></li>
@@ -207,6 +218,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>最も傷んだ装備を修復</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
@@ -225,6 +237,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>未知の遺跡の場所を知る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>16</Min><Max>20</Max></li>
@@ -243,6 +256,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の仲間を癒す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>18</Max></li>
@@ -261,6 +275,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>濡れを和らげる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -279,6 +294,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>可燃装備を焦がす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -297,6 +313,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>可燃物を焼き払う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -315,6 +332,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>装備を腐食させる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>11</Min><Max>14</Max></li>
@@ -333,6 +351,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>煙で胸を傷つける</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -351,6 +370,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>書物や薬が水に侵される</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>8</Max></li>
@@ -369,6 +389,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>水に弱い薬が毒液に変わる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -387,6 +408,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>自然治癒しない凍傷</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>16</Max></li>
@@ -405,6 +427,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>液体や金属へ電流を流す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>11</Max></li>
@@ -423,6 +446,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>宝石を壊す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -441,6 +465,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>電撃で一時的に動けなくなる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>11</Min><Max>13</Max></li>
@@ -459,6 +484,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>しばらくたって毒が回る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -477,6 +503,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>ふらついて命中が低下</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>7</Max></li>
@@ -495,6 +522,7 @@
     <Element>holy</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>聖なる火傷を負う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>11</Max></li>
@@ -513,6 +541,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>切傷を負う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -531,6 +560,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>相手のMPを奪う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>11</Max></li>
@@ -549,6 +579,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>装備と両脚を打つ</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
@@ -567,6 +598,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>対象を傷つけ発生者が回復する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>19</Min><Max>24</Max></li>
@@ -585,6 +617,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>耐性を無視して命中部位を傷つける</Description>
     <Prices>
       <li><Source>Potion</Source><Min>28</Min><Max>35</Max></li>
@@ -603,6 +636,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>身にまとった炎を消す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>3</Min><Max>5</Max></li>
@@ -621,6 +655,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>円柱状の炎が立ち炎の中身が毎ターン発動する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>21</Min><Max>28</Max></li>
@@ -639,6 +674,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>生成時に組成が決まった液溜まりが足元に残る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>14</Max></li>
@@ -657,6 +693,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>周囲の生物に電流と固有の効能が走る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>23</Min><Max>30</Max></li>
@@ -675,6 +712,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の床に踏むと切り裂く印を置く</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
@@ -693,6 +731,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>発生者と対象を結ぶ床に凍傷を招く霜が残る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>16</Max></li>
@@ -711,6 +750,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>地面に電撃の罠を設置する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>11</Min><Max>14</Max></li>
@@ -729,6 +769,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>治癒する泉を湧かせ滞在で解毒もする</Description>
     <Prices>
       <li><Source>Potion</Source><Min>11</Min><Max>14</Max></li>
@@ -747,6 +788,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>壁越しには届かない防護の陣を張る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>17</Min><Max>21</Max></li>
@@ -765,6 +807,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>霧に入った生物を光らせ魔力を与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -783,6 +826,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>同じ階の空いた床へ短距離転移</Description>
     <Prices>
       <li><Source>Potion</Source><Min>14</Min><Max>17</Max></li>
@@ -801,6 +845,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>発生者と対象の位置を交換する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>17</Min><Max>21</Max></li>
@@ -819,6 +864,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>発生者から離れる向きに押し障害に衝突すると負傷</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -837,6 +883,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>発生者の方へ対象を引き寄せる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -855,6 +902,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の生物を中心へ引き込む</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
@@ -873,6 +921,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの生物を放射状に押し出す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>11</Max></li>
@@ -891,6 +940,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの味方を隣へ呼び寄せる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>16</Max></li>
@@ -909,6 +959,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>最も近い敵から離れた安全な床に飛ぶ</Description>
     <Prices>
       <li><Source>Potion</Source><Min>20</Min><Max>25</Max></li>
@@ -927,6 +978,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>見通せる最寄りの階段の側へ移る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -945,6 +997,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>敵の隣に飛び込む</Description>
     <Prices>
       <li><Source>Potion</Source><Min>15</Min><Max>19</Max></li>
@@ -963,6 +1016,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>同じ生物を二度打たずに近くの標的へ跳ねる雷</Description>
     <Prices>
       <li><Source>Potion</Source><Min>21</Min><Max>27</Max></li>
@@ -981,6 +1035,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>燃えている生物の残り火が近くに移る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>13</Max></li>
@@ -999,6 +1054,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>水に浸かった対象の周囲で水蒸気が破裂</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -1017,6 +1073,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>遠くの眠りを破り近距離で強烈なめまいを与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -1035,6 +1092,7 @@
     <Element>holy</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>日中の地表で特に強い聖光が降る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>16</Max></li>
@@ -1053,6 +1111,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>夜間や地下ではMPを補給し日中なら満腹を補う</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -1071,6 +1130,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>山岳や地下ではより重い石が頭に落ちる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>14</Min><Max>18</Max></li>
@@ -1089,6 +1149,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>脚を傷つけ足元に投石の罠が残る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>11</Max></li>
@@ -1107,6 +1168,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>数ターン後に元の地点が爆発する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>14</Min><Max>19</Max></li>
@@ -1125,6 +1187,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>足元に焚火が現れて可燃物が燃える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -1143,6 +1206,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの畑が一斉に成長</Description>
     <Prices>
       <li><Source>Potion</Source><Min>13</Min><Max>17</Max></li>
@@ -1161,6 +1225,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの作物の成熟を遅らせる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>5</Min><Max>7</Max></li>
@@ -1179,6 +1244,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>発生源に固有の植物の種を地面に落とす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>8</Max></li>
@@ -1197,6 +1263,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの成長した植物から実を得る</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -1215,6 +1282,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>凍結中の蒸気を一斉に解放</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>8</Max></li>
@@ -1233,6 +1301,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の気体と霧を散らす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -1251,6 +1320,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>地面の薬液を洗い流し周囲の生物の火を消す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>
@@ -1269,6 +1339,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の味方に空腹を分け隔てなく満たす食事を与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>10</Min><Max>12</Max></li>
@@ -1287,6 +1358,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>満腹を奪い飢えを招く</Description>
     <Prices>
       <li><Source>Potion</Source><Min>8</Min><Max>10</Max></li>
@@ -1305,6 +1377,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>水中の息を急激に減らす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -1323,6 +1396,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の罠と隠し扉をあばく</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>15</Max></li>
@@ -1341,6 +1415,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の魔法罠と床の仕掛けを消す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>23</Max></li>
@@ -1359,6 +1434,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの敵を覚醒させ警戒させる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>5</Min><Max>6</Max></li>
@@ -1377,6 +1453,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>一時的に声を奪い呪文を封じる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -1395,6 +1472,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>方向感覚を乱す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>9</Min><Max>12</Max></li>
@@ -1413,6 +1491,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲の明かりと焚火をかき消す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>8</Max></li>
@@ -1431,6 +1510,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>別の単純な効能を数ターン後に再び起こす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>14</Min><Max>18</Max></li>
@@ -1449,6 +1529,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>近くの液溜まりを足元に複製する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>19</Min><Max>24</Max></li>
@@ -1467,6 +1548,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>自らのMPを近くの味方に均等に分け与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>7</Min><Max>9</Max></li>

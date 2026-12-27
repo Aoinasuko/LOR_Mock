@@ -100,7 +100,6 @@ internal static class Auras
 
     internal static bool Repelled(Actor a, int power)
     {
-        if (a.HasTrait("IsUndead")) return true;
         int ward = Power(a, Essence.HolyVeil);
         if (ward <= 0) return false;
         if (power > ward) a.BodyClock!.Auras.RemoveAll(x => x.Effect == Essence.HolyVeil);

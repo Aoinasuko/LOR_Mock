@@ -150,11 +150,15 @@ internal static partial class EnemySkills
     internal static bool CanCast(Game g, Actor a, Actor foe, Technique r, bool requireMp, out int impacts)
     {
         impacts = 1;
+        if (!r.Self && a.Blind > 0 && a.Distance(foe) > 0) return false;
         if (a.Silenced > 0 && r.NeedsVoice || requireMp && a.Mp < Faiths.Cost(a, r.Cost) ||
             a.Distance(foe) > r.Range || r.Hurt && !Tactics.Hurt(a)) return false;
         if ((r.Shape == Pattern.Gaze || r.Attack != null && ElementData.Attacks[r.Attack].Gaze) && !Sim.GazeHits(g, a, foe)) return false;
         if (r.Effect == Essence.TurnUndead && (!foe.HasTrait("IsUndead") || foe.IsBoss || foe.IsPackLeader ||
             foe.UniqueNpcId != null || foe.Role is Role.Boss or Role.Demon or Role.Giant)) return false;
+        if (!r.Self && a.Wits == Intellect.High &&
+            (r.Magic && Traits.Reflects(foe, Form(r)) ||
+             r.Attack == null && r.Effect is { } effect && Traits.Blocks(foe, effect))) return false;
         if (r.Self && r.Effect == Essence.Relief && a.Pain <= 0) return false;
         if (r.Self && r.Effect is { } buff && (Auras.Has(a, buff) || buff == Essence.Haste && a.BodyClock?.Haste > 0)) return false;
         if (r.Self && r.Effect is { } selfEffect && Tactics.Inverted(a, selfEffect, r.Element)) return false;
@@ -165,8 +169,8 @@ internal static partial class EnemySkills
         if (!r.Self && r.Effect == Essence.Sleep && r.Attack == null && r.Shape == Pattern.Direct &&
             (foe.Sleep > 0 || foe.Unconscious || Traits.Blocks(foe, Essence.Sleep))) return false;
         if (r.Effect is { } curse && r.Attack == null && SharedEffects.Behavior(curse) is Effect_Miasma &&
-            (Effect_Miasma.Infected(foe, SharedEffects.Of(curse).Element) || foe.HasTrait("IsUndead") || a.Wits == Intellect.High &&
-                (Traits.Blocks(foe, curse) || Sim.Resistance(foe, 1, SharedEffects.Of(curse).Element) == 20))) return false;
+            (Effect_Miasma.Infected(foe, SharedEffects.Of(curse).Element) || Traits.Blocks(foe, curse) ||
+             a.Wits == Intellect.High && Sim.Resistance(foe, 1, SharedEffects.Of(curse).Element) == 20)) return false;
         if (r.Shape != Pattern.Direct)
         {
             var aim = Trace(g, a, foe, r);
@@ -197,15 +201,26 @@ internal static partial class EnemySkills
     internal static void Cast(Game g, Actor a, Actor foe, Technique r, MartialArt? manual = null)
     {
         if (r.Shape == Pattern.Gaze && !Sim.GazeHits(g, a, foe)) return;
-        using var casting = new Traits.Casting(g, Form(r));
+        using var casting = new Traits.Casting(g, r.Magic ? Form(r) : Shape.Normal);
         var target = r.Self ? a : foe;
         a.Mp -= Faiths.Cost(a, r.Cost);
         if (manual == null) a.Cooldown = r.Cooldown(g);
-        if (r.Magic && Sim.PainPercent(a) is int chance && chance < 100 && g.Roll(100) >= chance)
+        if (r.Magic)
         {
-            if (Sim.Witnessed(g,a,target)) g.Log(Loc.T("Magic.Fizzle"));
-            return;
+            int difficulty = Talents.Difficulty(r.EffectPower > 0 ? r.EffectPower : r.Power, r.Effect, r.OnHit);
+            int bonus = Talents.SpellBonus(a);
+            int Strength(int value) => SpellAmplification.Apply(a, Math.Max(1, value + bonus));
+            if (!Talents.AimSpell(g, a, r.Id, Sim.Witnessed(g, a, target), Math.Max(r.Power, difficulty))) return;
+            r = r with
+            {
+                Power = Strength(r.Power),
+                PowerMax = r.Breath ? Strength(r.PowerMax) : r.PowerMax,
+                EffectPower = r.EffectPower > 0 ? Strength(r.EffectPower) : 0,
+                OnHit = r.OnHit is { } hit ? hit with { Power = Strength(hit.Power) } : null
+            };
         }
+        else if (SkillDefinitions.HasSpell(r.Id))
+            SkillDefinitions.Spell(r.Id).Practice(g, a);
         if (r.Breath && r.Effect is { } breath)
         {
             Sim.Breath(g, a, foe, r, breath);
@@ -224,15 +239,9 @@ internal static partial class EnemySkills
             if (r.Radius > 0) CombatVisuals.Burst(g, a.Z, aim.Cells, Ink.Aqua);
         }
         int power = r.Power;
-        if (SkillDefinitions.HasSpell(r.Id) && r.Handler == null)
-        {
-            power = Talents.Power(a, r.Id, power);
-            if (r.Magic) power = SpellAmplification.Apply(a, power);
-            Talents.TrainSpell(g, a, r.Id);
-        }
         if (r.WeaponSkill is { } weapon)
         {
-            power += Society.SkillDamage(Society.WeaponLevel(a, weapon));
+            power = Society.TrainedDamage(power, Society.WeaponLevel(a, weapon));
             SkillDefinitions.Weapon(weapon)?.Practice(g, a);
         }
         if (r.Shape == Pattern.Mist)
@@ -253,8 +262,7 @@ internal static partial class EnemySkills
                 continue;
             }
             if (victim != a && !aid) CreatureLore.Engage(g, a, victim);
-            int Scale(int value) => SpellShapes.Strength(r.Shape switch {
-                Pattern.Cone => Shape.Breath, Pattern.Burst => Shape.Ball, _ => Shape.Normal }, value, victim.Distance(target));
+            int Scale(int value) => SpellShapes.Strength(Form(r), value, victim.Distance(target));
             if (r.Attack != null)
                 Sim.ElementHit(g, a, victim, Sim.HitLocation(g, victim), Scale(power), r.Attack, r.Id, r.Magic);
             if (victim.Alive && r.Effect is { } effect && Sim.Applies(g, r.Chance, 0))
@@ -272,7 +280,6 @@ internal static partial class EnemySkills
         int seed = SharedEffects.Seed(g, rule.Id, caster.Id);
         bool hit = Flora.TryApply(g, victim, effect, power, caster, rule.Magic, seed, announce: false,
             element: rule.Element, wound: rule.Wound,
-            reflectable: rule.Breath || rule.Shape is Pattern.Cone or Pattern.Projectile or Pattern.Ray or Pattern.Gaze,
             followUp: rule.OnHit);
         if (hit && effect != Essence.Tick && rule.OnHit is { } spell)
             HitSpells.Fire(g, caster, victim, spell, seed);

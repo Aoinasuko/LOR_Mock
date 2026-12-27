@@ -32,13 +32,13 @@
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>harbor</ID>
-    <Base>axe</Base>
-    <Origin>古代の船大工{name}が、大洪水を前に方舟を造った手斧。</Origin>
+    <Base>cutlass</Base>
+    <Origin>古代の船大工{name}が、大洪水の夜、方舟をつなぐ綱を断った海賊刀。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>gate</ID>
     <Base>hammer</Base>
-    <Origin>古代の石工{name}が、山の都へ通じる門を岩壁から彫り出した戦鎚。</Origin>
+    <Origin>古代の石工{name}が、山の都へ通じる門を岩壁から彫り出した槌。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>dusk</ID>
@@ -47,18 +47,18 @@
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>mask</ID>
-    <Base>rapier</Base>
-    <Origin>古代の剣士{name}が、仮面舞踏会の決闘に持ち込んだ細剣。</Origin>
+    <Base>scimitar</Base>
+    <Origin>古代の剣士{name}が、仮面舞踏会の決闘に持ち込んだシミター。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>thorn</ID>
-    <Base>greataxe</Base>
-    <Origin>古代の木こり{name}が、百年の茨を払い城を掘り出した大斧。</Origin>
+    <Base>naginata</Base>
+    <Origin>古代の木こり{name}が、百年の茨を払い城を掘り出した薙刀。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>orchard</ID>
-    <Base>cleaver</Base>
-    <Origin>古代の庭師{name}が、枯れぬ果樹の最後の枝を切り取った鉈。</Origin>
+    <Base>kukri</Base>
+    <Origin>古代の庭師{name}が、枯れぬ果樹の最後の枝を切り取ったククリ。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>moon</ID>
@@ -67,8 +67,8 @@
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>sowing</ID>
-    <Base>scythe</Base>
-    <Origin>古代の農夫{name}が、飢饉の終わりに最初の麦を刈った鎌。</Origin>
+    <Base>kitchenKnife</Base>
+    <Origin>古代の料理人{name}が、飢饉の明けた日に祝宴の肉を切り分けた包丁。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>pass</ID>
@@ -93,17 +93,17 @@
   <AncientRelicDef>
     <ID>abyss</ID>
     <Base>mail</Base>
-    <Origin>古代の潜り手{name}が、湖底の神殿へ沈むために誂えた胴鎧。</Origin>
+    <Origin>古代の潜り手{name}が、湖底の神殿へ沈むために誂えた合成鎧。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>pilgrim</ID>
-    <Base>plate</Base>
+    <Base>knightShield</Base>
     <Origin>古代の聖騎士{name}が、巡礼地を一つ巡るたびに紋章を加えた。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>snow</ID>
-    <Base>coat</Base>
-    <Origin>古代の織師{name}が、大雪原を渡る使者のために織った外套。</Origin>
+    <Base>gloves</Base>
+    <Origin>古代の織師{name}が、大雪原を渡る使者のために織った手袋。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>dawn</ID>
@@ -113,7 +113,7 @@
   <AncientRelicDef>
     <ID>nest</ID>
     <Base>cuirass</Base>
-    <Origin>古代の竜使い{name}が、雛の爪痕を記念に残した胸甲。</Origin>
+    <Origin>古代の竜使い{name}が、雛の爪痕を記念に残した軽鎧。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>river</ID>
@@ -122,13 +122,13 @@
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>chain</ID>
-    <Base>chain</Base>
-    <Origin>古代の鍛冶師{name}が、解放された囚人たちの足枷を集めて編んだ帷子。</Origin>
+    <Base>chausses</Base>
+    <Origin>古代の鍛冶師{name}が、解放された囚人たちの足枷を集めて編んだショース。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>coal</ID>
-    <Base>mantle</Base>
-    <Origin>古代の火守{name}が、火山の神への供物を運ぶ際に着けた肩鎧。</Origin>
+    <Base>compositeGauntlets</Base>
+    <Origin>古代の火守{name}が、火山の神への供物を運ぶ際に着けた合成籠手。</Origin>
   </AncientRelicDef>
   <AncientRelicDef>
     <ID>sun</ID>

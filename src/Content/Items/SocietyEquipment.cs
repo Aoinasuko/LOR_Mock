@@ -23,15 +23,15 @@ public static partial class Society
                 ? summary + "\n\n" + string.Join("\n", notes.Take(3).Select(n => Grid.Cut(n.Title, 44)))
                 : summary;
         }
-        if (!item.Identified) return (item.NameKnown ? Loc.T("Text.SocietyEquipment.Describe.01") : Loc.T("Text.SocietyEquipment.Describe.02")) +
-            Loc.T("Text.SocietyEquipment.Describe.03", SocialServices.Appraisal) + Journals.Reference(item);
+        if (!item.Identified)
+            return Loc.T(item.NameKnown ? "Text.SocietyEquipment.Describe.01" : "Text.SocietyEquipment.Describe.02") + Journals.Reference(item);
         if (PotionMixing.Failed(item)) return Loc.T("Mix.Inert");
         if (item.Kind == Kind.Arrow) return Arrows.Describe(item);
         if (item.Kind == Kind.Seed && item.FloraWorld is { } world)
             return PlantKnowledge.Details(world, item);
         if (item.Kind == Kind.Potion && item.Formula is { Spell: false } medicine)
             return Discipline.Describe(medicine, Discipline.Bonus(item)) +
-                (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : Loc.T("Text.SocietyEquipment.Describe.04"));
+                (Effect_Enhance.Targeted(medicine) ? "\n" + Arcana.AimHint(medicine) : "");
         if (item.Kind == Kind.Corpse)
             return item.Spoiled || item.Serving == null ? Loc.T("Corpse.NoMeat") :
                 Cooking.Warning(item.Serving) + Loc.T("Text.SocietyEquipment.Describe.05");
@@ -200,7 +200,8 @@ public static partial class Society
     static bool Invoke(Game g, string effect, int power, bool fromScroll = false)
     {
         Actor p = g.Player;
-        int strength = SpellAmplification.Strength(p, effect, Talents.Power(p, effect, power), fromScroll);
+        int strength = SpellAmplification.Strength(p, effect, fromScroll ? power : Talents.Power(p, power), fromScroll);
+        if (!fromScroll && effect is "heal" or "ward" or "light" && !Talents.AimSpell(g, p, effect)) return true;
         switch (effect)
         {
             case "fireArrow":
@@ -244,7 +245,6 @@ public static partial class Society
             return Spellcraft.Cast(g, target, skill);
         }
         if (!Invoke(g, skill, p.SpellRanks.GetValueOrDefault(skill, 1))) return false;
-        if (skill != "fireArrow") Talents.TrainSpell(g, p, skill);
         return Mana.Pay(g, p, skill, cost);
     }
 
@@ -301,7 +301,7 @@ public static partial class Society
                 if (item.Formula is { Spell: true } spell)
                     return Arcana.CastAt(g, p, spell, p.X, p.Y, item, appraisal: appraisal);
                 if (item.Effect is not ("light" or "ward" or "heal") || !Invoke(g, item.Effect, item.EffectivePower, true)) return false;
-                Talents.TrainSpell(g, p, item.Effect);
+                Talents.TrainSpell(g, p, item.Effect, fromItem: true);
                 break;
             default: return Fail(g, Describe(item));
         }

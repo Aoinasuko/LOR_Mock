@@ -7,6 +7,7 @@
 | 定義 | 子要素 | 意味 |
 |---|---|---|
 | `RaceDef` | `ID`、`Label`、`Playable` | 種族 ID、種族名、キャラクター作成時の選択可否。`true` の種族が記載順に並ぶ。住民の出現比率は [Humans.xml](../XML/CreatureDef/Humans.xml) の `Weight` で決まる |
+| `RaceDef`・`CreatureDef` | `Traits` | [フィート](Traits.md)を ID で列挙する。種族と生物の両方の指定を適用し、同じ ID は一度だけ数える。 [割当一覧](NewSystems/TraitAssignments.md) |
 | `RaceDef` | 筋力・耐久・器用・知力・魔力・魅力 | 種族共通の六大能力。各 1～99 |
 | `RaceDef` | `MinAge`、`MaxAge`、`Life`、`Spread` | 通常の生成時年齢の下限と上限、寿命の基準年数とばらつき |
 | `RaceDef` | `AdultDays`、`AdultAge` | 生まれてから成体になるまでの日数と、成体になった日の年齢 |

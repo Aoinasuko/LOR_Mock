@@ -39,7 +39,9 @@ public static partial class Society
             if (g.Occupant(x, y, p.Z) is { Alive: true } victim)
             {
                 Sim.Provoke(g, victim);
-                Sim.WoundHit(g, p, victim, Sim.HitLocation(g, victim), Math.Clamp(1 + item.Weight / 400, 1, 15),
+                int part = Sim.HitLocation(g, victim);
+                int power = Protection.Absorb(g, victim, part, Math.Clamp(1 + item.Weight / 400, 1, 15));
+                Sim.WoundHit(g, p, victim, part, power,
                     "physical", "Bruise", item.Label);
             }
         }

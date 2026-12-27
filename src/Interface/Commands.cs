@@ -15,9 +15,6 @@ internal sealed partial class Adventure
         {
             if (shift) { StartRun(dx, dy); return; }
             var a = g.Occupant(P.X + dx, P.Y + dy, P.Z);
-            if (a is { Hostile: true } && !Perception.Hidden(g, a) && Gear.Range(P.Weapon) > 1 &&
-                g.At(a.X, a.Y, P.Z) is { Walkable: true, Open: false } destination &&
-                (P.Z == 0 || Sim.WaterPassage(Here, destination))) { Attack(a, false); return; }
             void Move() => Act(() => Sim.Move(g, dx, dy));
             if (a is not { Hostile: true } && g.At(P.X + dx, P.Y + dy, P.Z).Trap is { Found: true } trap)
                 Confirm(Loc.T("UI.Commands.PlayKey.01"), TrapInfo(trap) + Loc.T("UI.Commands.PlayKey.02"), Move);
@@ -341,7 +338,7 @@ internal sealed partial class Adventure
         if (!Mana.CanPay(g, P, cost)) return Loc.T("UI.Commands.CastWarning.02");
         int loss = Mana.VitalCost(g, P, cost);
         return Loc.T("UI.Commands.CastWarning.03", cost - P.Mp, loss) +
-            (loss > P.VitalHp ? Loc.T("Wound.Overcast") : P.VitalHp - loss <= P.FaintHp ? Loc.T("UI.Commands.CastWarning.04") : "");
+            (loss > P.VitalHp ? Loc.T("Wound.Overcast") : !P.HasTrait("Unyielding") && P.VitalHp - loss <= P.FaintHp ? Loc.T("UI.Commands.CastWarning.04") : "");
     }
 
     void ConfirmCastCost(string spell, Action cast, Action cancel)

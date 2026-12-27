@@ -59,7 +59,7 @@ internal static class StartingKits
                         var part = Gear.Slot(sample);
                         if (def.Kind is not (Kind.Weapon or Kind.Armor) || part != slot &&
                             !(slot == WearSlot.LeftRing && part == WearSlot.Ring) &&
-                            !(slot == WearSlot.OffHand && part == WearSlot.MainHand && !Gear.TwoHands(sample)))
+                            !(slot == WearSlot.OffHand && part == WearSlot.MainHand))
                             throw line.Error(Loc.T("Runtime.StartingKits.Load.06", item, slot));
                     }
                     kit.Items.Add(new(slot, item, slot == WearSlot.MainHand ? Kind.Weapon : Kind.Armor, null, 1));

@@ -14,12 +14,14 @@ internal static partial class HitSpells
 
     internal static string Describe(Dose dose) =>
         dose.OnHit is { } hit ? Describe(dose.Effect, dose.Effect == Essence.Tick
-            ? hit with { Power = Math.Clamp(dose.Power, 1, 35) } : hit) : "";
+            ? hit with { Power = Math.Max(1, dose.Power) } : hit) : "";
 
     internal static string Describe(Essence trigger, HitSpell hit)
     {
         string element = hit.Element.Length == 0 ? SharedEffects.Of(hit.Effect).Element : hit.Element;
+        int power = SpellShapes.Strength(Form(hit), hit.Power);
         return Loc.T(trigger == Essence.Tick ? "Delay.Trigger" : "HitSpell.Trigger", EffectLabel(trigger), Name(hit),
-            Loc.Xml("Elements", element, "name", element), SpellShapes.Strength(Form(hit), hit.Power));
+            Loc.Xml("Elements", element, "name", element), power) +
+            (hit.Effect == Essence.Damage ? "  " + CommonEffects.DamageText(power) : "");
     }
 }

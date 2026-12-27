@@ -75,7 +75,7 @@ internal sealed partial class Adventure
             c.Put(SidebarX, 21, image?.Glyph ?? enemy.Glyph, image?.Color ?? enemy.Color);
             c.Print(SidebarX + 3, 21, Grid.Cut(image?.Name ?? enemy.DisplayName(g), SidebarWidth - 3), White);
             c.Print(SidebarX, 22, Loc.T("Target.Distance", P.Distance(enemy)), Paper);
-            if (Gear.Range(P.Weapon) > 1)
+            if (Gear.Range(Gear.Ranged(P)) > 1)
             {
                 bool clear = Sim.ShotClear(g, enemy);
                 c.Paragraph(SidebarX, 23, SidebarWidth, Loc.T(clear ? "Target.BowClear" : "Target.BowBlocked"),

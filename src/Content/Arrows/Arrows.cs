@@ -57,7 +57,7 @@ internal static class Arrows
     {
         var material = MaterialDefinitions.All[arrow.MaterialId];
         arrow.Weight = Math.Max(1, Arrow.Weight * material.WeightPercent / 100) * arrow.ArrowCount;
-        arrow.Price = (Arrow.Price + Math.Max(0, material.Attack)) * arrow.ArrowCount;
+        arrow.Price = (Arrow.Price + Math.Max(0, material.ArrowBonus)) * arrow.ArrowCount;
         arrow.Name = (arrow.Coating == "" ? "" : "〈" + CoatingName(arrow.Coating) + "〉") +
             material.Name + Loc.Text("Runtime.Arrows.Update.01") + arrow.ArrowCount + Loc.Text("Runtime.Arrows.Update.02");
     }
@@ -66,8 +66,8 @@ internal static class Arrows
     {
         var material = shafts[index % shafts.Count];
         var arrow = Arrow.Create(g, material);
-        arrow.MaterialBonus = material.Attack;
-        arrow.Power = Math.Max(1, Arrow.Power + material.Attack);
+        arrow.MaterialBonus = material.ArrowBonus;
+        arrow.Power = Math.Max(1, Arrow.Power + material.ArrowBonus);
         arrow.ArrowCount = size;
         if (attack.Length != 0)
         {

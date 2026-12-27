@@ -8,8 +8,6 @@
   <Text key="Eternal.Sun">Never burns out. Light radius {0}.</Text>
   <Text key="Eternal.Moon">Needs no fuel. Light radius {0}.</Text>
   <Text key="Eternal.Glow">Everlight</Text>
-  <Text key="Eternal.Ray">Ancient {0} Ray</Text>
-  <Text key="Eternal.Bolt">Ancient {0} Bolt</Text>
   <Text key="Eternal.Description">{0}    Unlimited uses    Power {1}
 Shaft    {2}    Catalyst    {3}
 {4}

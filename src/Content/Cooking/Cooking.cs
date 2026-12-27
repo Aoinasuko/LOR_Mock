@@ -27,8 +27,7 @@ internal static partial class Cooking
             if (f.Raw) dose++;
             if (f.Human) dose += 2;
         }
-        if (dose == 0) return;
-        Sim.AddPoison(eater, dose, source);
+        if (!Sim.AddPoison(eater, dose, source)) return;
         if (eater == g.Player) g.Log(Loc.T("Log.Cooking.Penalty.01"), LogTone.Danger);
     }
 

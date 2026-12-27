@@ -10,7 +10,7 @@
 | [探知](Traps.md)の技能と器用を使った探索・解除 | **n → Tab** で技能、**s** で探索、**c** で解除 |
 | 行動技能、料理や鍛冶の補正、派生技能 | **n → Tab** |
 | 習得済みの術、巻物で練習した術 | **n → Tab → Tab** |
-| 武器の命中・威力、指導込みの獲得点 | **w → Tab** |
+| 武器系統ごとの命中・威力、指導込みの獲得点 | **w → Tab** |
 | 武器の指導による獲得点の変化 | **@ → ギルド支部を訪れる → 戦士ギルド** |
 | [農業](Farming.md)、料理、鍛冶、製薬、道具製作、製本 | **Shift＋C** |
 | [伐採・採掘](Mining.md) の回収量、岩の種類、実際の作業 | **n → Tab**、`;`、**Shift+D → 方向** |
@@ -29,25 +29,18 @@
 
 [装備](Equipment.md#装備時効果の読み方)に「窃盗技能 +2」があれば、装備している間は窃盗の実効レベルが 2 上がる。同じ技能への補正は合算する。実効レベルは 1 ～ 99 の範囲で、装備を外したり耐久が尽きたりすると補正が消える。訓練で得た経験は残る。[近接武器に塗る薬](Arrows.md)の使用回数は、塗った時点の武器技能の実効レベルで決まる。
 
-本編の抽選候補には技能補正を含めていない。追加する場合は、MOD の `XML/EnchantmentDef/` に次の例を置く。`Pool` は[通常効果](../XML/EnchantmentDef/Normal.xml)なら `Normal`、[ユニーク専用効果](../XML/EnchantmentDef/Special.xml)なら `Special` にする。
+[EnchantmentDef](../XML/EnchantmentDef/Enchantments.xml) に戦闘技能10種と生活技能21種の候補がある。品名は戦闘技能なら「技量の」、生活技能なら「生活の」。個々の技能はそれぞれ60％の確率で候補に入る。
+
+[SkillDef](../XML/SkillDef/Skills.xml) の技能IDを `Target` に指定する。次は窃盗の定義。共通の親 `lifeSkill` から候補入り確率、品名、通常の強度1～3とユニークの高強度4～7を引き継ぐ。
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <EnchantmentDef>
-    <ID>skilledThief</ID>
-    <Pool>Normal</Pool>
-    <Kind>Skill</Kind>
+  <EnchantmentDef Parents="lifeSkill">
+    <ID>skillTheft</ID>
     <Target>theft</Target>
-    <Min>2</Min>
-    <Max>2</Max>
-    <Weight>1</Weight>
-    <ItemName>盗賊</ItemName>
   </EnchantmentDef>
 </Defs>
 ```
-
-`Target` は [SkillDef](../XML/SkillDef/Skills.xml) の技能 ID を指定する。剣なら `sword`、治癒の呪文なら `heal`。同じ武器に筋力と剣の技能補正が付けば、それぞれ「筋力」「剣技能」として表示する。
 
 ## 窃盗
 
@@ -65,7 +58,7 @@
 
 | 種族 | 得意な技能 | 不得意な技能 |
 |---|---|---|
-| 人間 | 長剣 Lv 3・135%、伐採 Lv 3・125% | 毒氷の槍 80% |
+| 人間 | 剣 Lv 3・135%、伐採 Lv 3・125% | 毒氷の槍 80% |
 | エルフ | 弓 Lv 4・150% | 防具鍛冶 75% |
 | ドワーフ | 武器鍛冶・防具鍛冶 Lv 4・150%、採掘 Lv 5・150% | 水泳 70% |
 | ノーム | 製薬 Lv 4・150%、採掘 Lv 3・130% | 制圧 75% |
@@ -83,11 +76,11 @@
 | `Kind` | `ID` の指定 |
 |---|---|
 | `Action` | `Talent` で実際の動作を指定する。[組み込みの行動](../src/Content/Skills/Talents.cs)にはそれぞれ 1 件必要。[釣り](Fishing.md)のように独立した行動も追加可能 |
-| `Weapon` | [WeaponDef](../XML/WeaponDef/Weapons.xml) の武器 ID。材質と品質が違っても同種なら共通 |
+| Weapon | [WeaponDef](../XML/WeaponDef/Weapons.xml) の WeaponSkill が指定する代表武器の ID。同じ系統で熟練度を共有 |
 | `Spell` | 呪文には `Label`、属性攻撃には `AttackID` を指定する。魔法書と巻物で共通 |
 | `Technique` | 自分で決めた派生技能の ID。`Source` に指定した技能を使うと、同時に練習する |
 
-武器や属性攻撃を各 XML に追加すると、対応する技能も標準値で作られる。個別の指定が必要なときに `Weapon` や `Spell` の定義を追加する。[行動や呪文の具体的な効果](Progression.md) は対応する処理が決める。
+新しい武器系統を作るには代表武器自身の ID を WeaponSkill に指定する。対応する技能は標準値で作られる。個別の指定が必要なときに `Weapon` や `Spell` の定義を追加する。[行動や呪文の具体的な効果](Progression.md) は対応する処理が決める。
 
 | 子要素 | 意味 |
 |---|---|

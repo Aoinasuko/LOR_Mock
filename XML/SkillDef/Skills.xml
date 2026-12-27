@@ -17,6 +17,24 @@
     <Kind>Action</Kind>
   </SkillDef>
   <SkillDef>
+    <ID>lightArmor</ID>
+    <Talent>LightArmor</Talent>
+    <Label>軽防具</Label>
+    <Kind>Action</Kind>
+  </SkillDef>
+  <SkillDef>
+    <ID>heavyArmor</ID>
+    <Talent>HeavyArmor</Talent>
+    <Label>重防具</Label>
+    <Kind>Action</Kind>
+  </SkillDef>
+  <SkillDef>
+    <ID>casting</ID>
+    <Talent>Casting</Talent>
+    <Label>詠唱</Label>
+    <Kind>Action</Kind>
+  </SkillDef>
+  <SkillDef>
     <ID>negotiation</ID>
     <Talent>Negotiation</Talent>
     <Label>交渉</Label>
@@ -149,55 +167,12 @@
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
-    <ID>greatsword</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
     <ID>mace</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>staff</ID>
+    <Label>鈍器</Label>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
     <ID>spear</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>axe</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>hammer</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>longsword</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>rapier</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>greataxe</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>cleaver</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>katana</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>scythe</ID>
-    <Kind>Weapon</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>halberd</ID>
     <Kind>Weapon</Kind>
   </SkillDef>
   <SkillDef>
@@ -352,9 +327,5 @@
     <ID>manaDrain</ID>
     <AttackID>magic2</AttackID>
     <Kind>Spell</Kind>
-  </SkillDef>
-  <SkillDef>
-    <ID>kitchenKnife</ID>
-    <Kind>Weapon</Kind>
   </SkillDef>
 </Defs>

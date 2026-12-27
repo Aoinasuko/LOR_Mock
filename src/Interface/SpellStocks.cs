@@ -10,7 +10,6 @@ internal sealed partial class Adventure
     string StockNotes(string spell)
     {
         string text = Loc.T("UI.SpellStocks.StockNotes.01", StockLabel(spell));
-        if (SpellStock.Remaining(P, spell) == 0) text += Loc.T("UI.SpellStocks.StockNotes.02");
         if (P.Silenced > 0) text += Loc.T("UI.SpellStocks.StockNotes.03", P.Silenced);
         return text + "\n\n";
     }

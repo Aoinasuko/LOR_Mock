@@ -31,7 +31,6 @@ public static partial class Sim
     public static int Resistance(Actor a, int slot, string element)
     {
         int native = a.Innate.GetValueOrDefault(element) + Auras.Resistance(a);
-        if (element == "fire" && a.HasTrait("Heatproof") || element == "cold" && a.HasTrait("Fur")) native += 3;
         if (element == "poison") native -= 4 * AnatomyRules.MissingPair(a, BodySlot.LeftKidney, BodySlot.RightKidney);
         if (a.Traits.Count > 0) native += Traits.Bonus(a, TraitKind.Ward, element);
         return Math.Clamp(native + Society.Resistance(a, slot, element) + (a.Protection > 0 ? 10 : 0), -20, 20);
@@ -67,7 +66,9 @@ public static partial class Sim
         if (attack.Gaze && (attacker == null || !GazeHits(g, attacker, target))) return;
         CreatureLore.Engage(g, attacker, target);
         magic |= attack.Magic;
-        if (magic && attacker != null && target.Traits.Count > 0 && Traits.Intercept(g, attacker, target, damage,
+        if (!magic && attack.Element == "physical" && attacker != null && attacker != target)
+            damage = Protection.Absorb(g, target, slot, damage);
+        if (magic && attacker != null && target.Traits.Count > 0 && Traits.Intercept(g, attacker, target,
             () =>
             {
                 // Reflected magic hits the corresponding surface of the caster.
@@ -143,13 +144,13 @@ public static partial class Sim
 
     static void Ail(Game g, Actor? caster, Actor target, int slot, EffectRule rule, string source)
     {
-        if (target.Traits.Count > 0 && rule.Op switch
+        if (rule.Op switch
         {
             EffectOp.Ignite => Traits.Blocks(target, Essence.Ignite),
             EffectOp.Dizzy => Traits.Blocks(target, Essence.Dizzy),
             EffectOp.Petrify => Traits.Blocks(target, Essence.Petrify),
             EffectOp.Stun => Traits.Blocks(target, Essence.Stun),
-            EffectOp.Nerve => Traits.Blocks(target, Essence.Paralysis),
+            EffectOp.Nerve => Traits.Blocks(target, Essence.Paralysis) || Traits.Blocks(target, Essence.Poison),
             _ => false
         }) return;
         int n = rule.Amount;
@@ -165,7 +166,9 @@ public static partial class Sim
             case EffectOp.Stun: target.Paralysis = Math.Max(n, target.Paralysis); break;
             case EffectOp.Petrify: target.Stone = Math.Max(n, target.Stone); break;
             case EffectOp.Nerve: target.NervePoison = Math.Max(n, target.NervePoison); break;
-            case EffectOp.Venom: AddPoison(target, n, caster); break;
+            case EffectOp.Venom:
+                if (!AddPoison(target, n, caster)) return;
+                break;
             case EffectOp.SlowPoison:
                 AddPoison(target, n, caster, delayed: true);
                 return;
@@ -246,7 +249,8 @@ public static partial class Sim
         foreach (var (target, loss) in Conducted(g, first))
         {
             int ward = Resistance(target, 1, "lightning"), spell = magic ? Resistance(target, 1, "magic") : 0;
-            if (Applies(g, 20, ward, spell)) target.Paralysis = Math.Max(2, target.Paralysis);
+            if (Applies(g, 20, ward, spell) && !Traits.Blocks(target, Essence.Paralysis))
+                target.Paralysis = Math.Max(2, target.Paralysis);
             Harm(g, attacker, target, 1, WetDamage(target, "lightning", Scale(Scale(Math.Max(1, power / 2 - loss), ward), spell)), Loc.Text("Runtime.SimElements.Conduct.01"), wound: "Burn");
         }
     }
@@ -284,7 +288,7 @@ public static partial class Sim
 
     static void BreatheClouds(Game g, Actor a)
     {
-        if (a.Protection > 0 || a.Marine || a.HasTrait("Breathless") || a.Z < 0 && g.At(a.X, a.Y, a.Z).Aquatic) return;
+        if (!Exposure.CanInhale(g, a)) return;
         foreach (var c in g.Clouds.ToArray())
         {
             if (c.Frozen || g.Turn < c.Start) continue;

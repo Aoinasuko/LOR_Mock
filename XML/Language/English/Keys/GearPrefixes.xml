@@ -3,4 +3,24 @@
   <Text key="Gear.Weakness">{0} Vulnerability</Text>
   <Text key="Gear.Slayer">{0} Slaying</Text>
   <Text key="Gear.Decrease">Reduced {0}</Text>
+  <Text key="Gear.OnHit">On hit: {0} {1:+0;-0;0}</Text>
+  <Text key="Gear.GlobalDefense">Global defense</Text>
+  <Text key="Gear.Vitality">Vitality</Text>
+  <Text key="Gear.Mana">Maximum MP</Text>
+  <Text key="Gear.DiceSides">Physical die sides</Text>
+  <Text key="Gear.Reflection">Reflection</Text>
+  <Text key="Gear.Luck">Luck</Text>
+  <Text key="Gear.Levitation">Levitation</Text>
+  <Text key="Gear.Immunity.Poison">Poison immunity</Text>
+  <Text key="Gear.Immunity.Sleep">Sleep immunity</Text>
+  <Text key="Gear.Immunity.Paralysis">Paralysis immunity</Text>
+  <Text key="Gear.Immunity.Petrification">Petrification immunity</Text>
+  <Text key="Gear.Immunity.Hallucination">Hallucination immunity</Text>
+  <Text key="Gear.Immunity.Blind">Blindness immunity</Text>
+  <Text key="Gear.Immunity.Mist">Inhalation immunity</Text>
+  <Text key="Gear.Elemental">{0} strike</Text>
+  <Text key="Gear.Slayer.IsHuman">Human slaying</Text>
+  <Text key="Gear.Slayer.IsFairy">Fairy slaying</Text>
+  <Text key="Gear.Slayer.IsUndead">Undead slaying</Text>
+  <Text key="Gear.Slayer.IsDragon">Dragon slaying</Text>
 </Language>

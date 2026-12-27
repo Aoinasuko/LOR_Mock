@@ -48,7 +48,7 @@ internal sealed partial class Adventure
 
     void TrainingHall(Branch b, GuildRule rule)
     {
-        var choices = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Weapon).Select(weapon =>
+        var choices = SkillDefinitions.WeaponGroups.Select(weapon =>
         {
             int level = Society.WeaponLevel(P, weapon.Id);
             int rate = Guilds.PracticeBonus(g, P, weapon.Id) + 1;
@@ -62,7 +62,7 @@ internal sealed partial class Adventure
                 Loc.T("UI.GuildMenu.TrainingHall.05", rule.Fee, rule.Turns) +
                 Loc.T("UI.GuildMenu.TrainingHall.06", gain * rate, gain * (rate + 1)) +
                 Loc.T("UI.GuildMenu.TrainingHall.07"));
-            return new Row(Loc.T("UI.GuildMenu.TrainingHall.08", Column(weapon.Name, 12), level, rate), details,
+            return new Row(Loc.T("UI.GuildMenu.TrainingHall.08", Column(Loc.Label(SkillDefinitions.Weapon(weapon.Id)!.Name), 12), level, rate), details,
                 level >= Society.MaxWeaponLevel ? null : () => Act(() => Guilds.Train(g, b, weapon)), rate > 1 ? Gold : Paper);
         });
         var dummy = g.Furnishings.Values.FirstOrDefault(f => f.ShopOwnerId == b.SiteId && f.Z == P.Z &&
@@ -100,7 +100,7 @@ internal sealed partial class Adventure
         else
         {
             Kind kind = tab == 1 ? Kind.Book : Kind.Scroll;
-            foreach (var spell in Guilds.Catalogue(g, b).Where(f => kind == Kind.Book || SharedEffects.Allows(f, EffectSource.Scroll)))
+            foreach (var spell in Guilds.Catalogue(g, b).Where(f => kind == Kind.Book || Scrolls.CanBind(f)))
             {
                 var reserved = b.Reservations.FirstOrDefault(r => r.SpellId == spell.Id);
                 bool canOrder = reserved == null && b.Reservations.Count < rule.ReservationLimit;
@@ -108,7 +108,7 @@ internal sealed partial class Adventure
                     ? Loc.T("UI.GuildMenu.Reserved", Loc.T(reserved.Kind == Kind.Book ? "UI.GuildMenu.SpellHall.04" : "UI.GuildMenu.SpellHall.05"))
                     : canOrder ? Loc.T("UI.GuildMenu.SpellHall.13", rule.Fee) : Loc.T("UI.GuildMenu.SpellHall.14");
                 string details = $"{timing}\n{terms}\n{Learned(spell.Name)}\n{Arcana.Summary(g, spell)}";
-                string label = spell.Name + Loc.T(kind == Kind.Book ? "UI.GuildMenu.SpellHall.15" : "UI.GuildMenu.SpellHall.16");
+                string label = spell.ItemName(kind);
                 choices.Add(new(reserved != null ? Loc.T("UI.GuildMenu.MarkReserved", label) : label, details,
                     canOrder ? () => Act(() => Guilds.Order(g, b, spell.Id, kind)) : null,
                     reserved != null ? Gold : canOrder ? Sky : Dim));

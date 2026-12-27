@@ -88,6 +88,7 @@ internal sealed record BossBirth(CreatureDefinition Type, string Name, Site Home
     {
         actor.Name = Name;
         actor.IsBoss = true;
+        actor.Traits.Add("RandomUnique");
         actor.BossYear = Year;
         actor.Hostile = true;
         actor.Affinity = -100;

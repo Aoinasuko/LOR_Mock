@@ -9,7 +9,8 @@
   <Text key="ArcPage.Target">[Target]</Text>
   <Text key="ArcPage.Traits">[Properties]</Text>
   <Text key="ArcPage.Practice">Practice</Text>
-  <Text key="ArcPage.Unknown">Untried. The name and effects are still unknown.</Text>
+  <Text key="ArcPage.Unknown">Name and effects unknown.</Text>
+  <Text key="ArcPage.LiquidSource">Source  {0}  Recovery time  {1} turns</Text>
   <Text key="ArcPage.Self">Self</Text>
   <Text key="ArcPage.Item">Item</Text>
   <Text key="ArcPage.Care">Self or injury</Text>
@@ -35,7 +36,8 @@
   <Text key="ArcPage.Single">Single target</Text>
   <Text key="ArcPage.OneVisible">One visible creature.</Text>
   <Text key="ArcPage.FlameTraits">A fiery bolt leaves black smoke on impact.</Text>
-  <Text key="ArcPage.HitRate">Hit chance {0}%</Text>
+  <Text key="ArcPage.CastRate">Cast success {0}%</Text>
+  <Text key="ArcPage.Power">Base power {0}  Casting, magic, gear {1}  Power {2}</Text>
   <Text key="ArcPage.Element">{0}  Power {1}</Text>
   <Text key="ArcPage.AfterHit">[After impact]</Text>
   <Text key="ArcPage.Cloud">{0} lingers for {2} turns within {1} tiles.</Text>
@@ -82,6 +84,5 @@
   <Text key="ArcPage.Parent">[Earlier research]&#10;Year {0}  Derived from {1}</Text>
   <Text key="ArcPage.SkillConditions">[Requirements]</Text>
   <Text key="ArcPage.TheftOutcome">[On success]&#10;The stolen item goes in your pack.&#10;[When spotted]&#10;Affinity drops by 30 for the owner and 15 for witnesses.&#10;Town guards will pursue you.</Text>
-  <Text key="ArcPage.Attack">Hit chance {0}%  Power {1}</Text>
   <Text key="ArcPage.ScrollHeal">Restore {0} overall HP and heal each body part by {1}.</Text>
 </Language>

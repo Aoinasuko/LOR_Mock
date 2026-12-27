@@ -2,13 +2,14 @@
 
 [一覧の書き方](Lists.md)　｜　[定義型ごとのファイル](Catalog.md)　｜　[項目の一覧](Fields.md)
 
-まず参照先の型を選び、ページ内検索で名称を探す。IDのリンクから定義ファイルを開ける。たとえば「火炎」は、耐性に指定するときは属性の `fire`、命中時の攻撃に指定するときは属性攻撃の `fire1` を使う。
+まず参照先の型を選び、ページ内検索で名称を探す。IDのリンクから定義ファイルを開ける。たとえば火炎耐性や火炎追撃の `Target` は属性の `fire`、黒煙を伴う火炎攻撃には属性攻撃の `fire` を使う。
 
 | 参照先 | 主な用途 | 件数 |
 | --- | --- | ---: |
 | [種族](#racedef) | 生物の血統、ハーフの候補、求愛相手 | 59 |
 | [生物](#creaturedef) | 守備役、固定図面、食用にできない生物 | 133 |
-| [技能](#skilldef) | 技能レベル、種族適性、信仰の補正、製法に必要な呪文 | 68 |
+| [フィート](#traitdef) | 種族や生物の特徴、傷への耐性 | 87 |
+| [技能](#skilldef) | 技能レベル、種族適性、信仰の補正、製法に必要な呪文 | 59 |
 | [固有技](#abilitydef) | 生物が使う固有技、技ごとの初期レベル | 44 |
 | [属性](#elementdef) | 耐性、変異、攻撃の属性 | 9 |
 | [属性攻撃](#elementattackdef) | 固有技や矢で使う攻撃、罠の攻撃 | 25 |
@@ -18,6 +19,7 @@
 | [固定処方](#formuladef) | 決まった効能を持つ魔法書・巻物の処方 | 45 |
 | [攻撃方法](#attackmethoddef) | 攻撃の組み合わせ、必要部位と攻撃方法 | 86 |
 | [魚種](#foodsourcedef) | 水域別の釣果表 | 10 |
+| [エンチャント](#enchantmentdef) | 素材固有の補正、部位別の追加効果 | 76 |
 
 ## RaceDef
 
@@ -89,7 +91,7 @@
 
 生物のID。守備役、固定図面、食用にできない生物に使う。
 
-悪魔の[フィート](Fields.md#traitdef) `IsDevil` は7種が持つ。`U` はサキュバス、インキュバス、レッサーデーモン、グレーターデーモン。`u` はインプ、グレムリン、ガーゴイル。
+[悪魔のフィート](#traitdef) `IsDevil` は種族 `demon` の全個体と、`u` のうちインプ、グレムリン、ガーゴイルが持つ。`demon` には `U` の4種とランダム生成の悪魔が含まれる。
 
 | 名称 | ID |
 | --- | --- |
@@ -233,30 +235,23 @@
 
 | 名称 | ID |
 | --- | --- |
-| メイス | [`mace`](../../XML/SkillDef/Skills.xml) |
+| 鈍器 | [`mace`](../../XML/SkillDef/Skills.xml) |
 | 交渉 | [`negotiation`](../../XML/SkillDef/Skills.xml) |
 | 伐採 | [`felling`](../../XML/SkillDef/Skills.xml) |
 | 冷気 | [`frost`](../../XML/SkillDef/Skills.xml) |
 | 凍傷の息 | [`freezingBreath`](../../XML/SkillDef/Skills.xml) |
-| 刀 | [`katana`](../../XML/SkillDef/Skills.xml) |
 | 制圧 | [`subdue`](../../XML/SkillDef/Skills.xml) |
 | 剣 | [`sword`](../../XML/SkillDef/Skills.xml) |
-| 包丁 | [`kitchenKnife`](../../XML/SkillDef/Skills.xml) |
 | 受け身 | [`breakfall`](../../XML/SkillDef/Skills.xml) |
 | 回避 | [`evasion`](../../XML/SkillDef/Skills.xml) |
-| 大剣 | [`greatsword`](../../XML/SkillDef/Skills.xml) |
-| 大斧 | [`greataxe`](../../XML/SkillDef/Skills.xml) |
 | 守護 | [`ward`](../../XML/SkillDef/Skills.xml) |
 | 帰還 | [`recall`](../../XML/SkillDef/Skills.xml) |
 | 弓 | [`bow`](../../XML/SkillDef/Skills.xml) |
-| 戦鎚 | [`hammer`](../../XML/SkillDef/Skills.xml) |
-| 手斧 | [`axe`](../../XML/SkillDef/Skills.xml) |
 | 採掘 | [`mining`](../../XML/SkillDef/Skills.xml) |
 | 採食 | [`foraging`](../../XML/SkillDef/Skills.xml) |
 | 探知 | [`detection`](../../XML/SkillDef/Skills.xml) |
 | 料理 | [`cooking`](../../XML/SkillDef/Skills.xml) |
 | 書道 | [`calligraphy`](../../XML/SkillDef/Skills.xml) |
-| 杖 | [`staff`](../../XML/SkillDef/Skills.xml) |
 | 格闘 | [`unarmed`](../../XML/SkillDef/Skills.xml) |
 | 槍 | [`spear`](../../XML/SkillDef/Skills.xml) |
 | 武器鍛冶 | [`weaponSmith`](../../XML/SkillDef/Skills.xml) |
@@ -272,13 +267,11 @@
 | 灼熱の息 | [`scorchingBreath`](../../XML/SkillDef/Skills.xml) |
 | 目眩の呪文 | [`vertigo`](../../XML/SkillDef/Skills.xml) |
 | 眠れる毒煙 | [`sleepingSmoke`](../../XML/SkillDef/Skills.xml) |
-| 矛 | [`halberd`](../../XML/SkillDef/Skills.xml) |
 | 短剣 | [`dagger`](../../XML/SkillDef/Skills.xml) |
 | 石化の視線 | [`petrifyingGaze`](../../XML/SkillDef/Skills.xml) |
 | 神経毒の霧 | [`nerveMist`](../../XML/SkillDef/Skills.xml) |
 | 神聖 | [`holy`](../../XML/SkillDef/Skills.xml) |
 | 窃盗 | [`theft`](../../XML/SkillDef/Skills.xml) |
-| 細剣 | [`rapier`](../../XML/SkillDef/Skills.xml) |
 | 腐炎 | [`corrosiveFlame`](../../XML/SkillDef/Skills.xml) |
 | 致死毒の呪い | [`deadlyCurse`](../../XML/SkillDef/Skills.xml) |
 | 製本 | [`binding`](../../XML/SkillDef/Skills.xml) |
@@ -290,10 +283,7 @@
 | 農業 | [`farming`](../../XML/SkillDef/Skills.xml) |
 | 道具製作 | [`toolmaking`](../../XML/SkillDef/Skills.xml) |
 | 釣り | [`fishing`](../../XML/SkillDef/Skills.xml) |
-| 鉈 | [`cleaver`](../../XML/SkillDef/Skills.xml) |
-| 鎌 | [`scythe`](../../XML/SkillDef/Skills.xml) |
 | 鑑定 | [`identify`](../../XML/SkillDef/Skills.xml) |
-| 長剣 | [`longsword`](../../XML/SkillDef/Skills.xml) |
 | 防具鍛冶 | [`armorSmith`](../../XML/SkillDef/Skills.xml) |
 | 雷光 | [`thunder`](../../XML/SkillDef/Skills.xml) |
 | 電撃 | [`shock`](../../XML/SkillDef/Skills.xml) |
@@ -301,6 +291,10 @@
 | 風切りの息 | [`razorWind`](../../XML/SkillDef/Skills.xml) |
 | 魔力充填 | [`recharge`](../../XML/SkillDef/Skills.xml) |
 | 魔力吸収 | [`manaDrain`](../../XML/SkillDef/Skills.xml) |
+| 軽防具 | [`lightArmor`](../../XML/SkillDef/Skills.xml) |
+| 重防具 | [`heavyArmor`](../../XML/SkillDef/Skills.xml) |
+| 詠唱 | [`casting`](../../XML/SkillDef/Skills.xml) |
+
 
 ## AbilityDef
 
@@ -375,30 +369,30 @@
 
 | 名称 | ID |
 | --- | --- |
-| 冷気 | [`cold1`](../../XML/ElementAttackDef/Elements.xml) |
+| 冷気 | [`cold`](../../XML/ElementAttackDef/Elements.xml) |
 | 凍傷の息 | [`cold2`](../../XML/ElementAttackDef/Elements.xml) |
 | 歪みの呪い | [`chaos2`](../../XML/ElementAttackDef/Elements.xml) |
-| 毒 | [`poison1`](../../XML/ElementAttackDef/Elements.xml) |
+| 毒 | [`poison`](../../XML/ElementAttackDef/Elements.xml) |
 | 毒氷の槍 | [`cold3`](../../XML/ElementAttackDef/Elements.xml) |
 | 浄化の光 | [`holy2`](../../XML/ElementAttackDef/Elements.xml) |
-| 混沌 | [`chaos1`](../../XML/ElementAttackDef/Elements.xml) |
-| 火炎 | [`fire1`](../../XML/ElementAttackDef/Elements.xml) |
+| 混沌 | [`chaos`](../../XML/ElementAttackDef/Elements.xml) |
+| 火炎 | [`fire`](../../XML/ElementAttackDef/Elements.xml) |
 | 灼熱の息 | [`fire2`](../../XML/ElementAttackDef/Elements.xml) |
-| 物理 | [`physical1`](../../XML/ElementAttackDef/Elements.xml) |
+| 物理 | [`physical`](../../XML/ElementAttackDef/Elements.xml) |
 | 目眩の呪文 | [`mental2`](../../XML/ElementAttackDef/Elements.xml) |
 | 眠れる毒煙 | [`poison6`](../../XML/ElementAttackDef/Elements.xml) |
 | 石化の視線 | [`mental3`](../../XML/ElementAttackDef/Elements.xml) |
 | 神経毒の霧 | [`poison5`](../../XML/ElementAttackDef/Elements.xml) |
-| 神聖 | [`holy1`](../../XML/ElementAttackDef/Elements.xml) |
-| 精神 | [`mental1`](../../XML/ElementAttackDef/Elements.xml) |
+| 神聖 | [`holy`](../../XML/ElementAttackDef/Elements.xml) |
+| 精神 | [`mental`](../../XML/ElementAttackDef/Elements.xml) |
 | 腐炎 | [`fire3`](../../XML/ElementAttackDef/Elements.xml) |
 | 致死毒の呪い | [`poison3`](../../XML/ElementAttackDef/Elements.xml) |
 | 雷光 | [`lightning2`](../../XML/ElementAttackDef/Elements.xml) |
-| 電撃 | [`lightning1`](../../XML/ElementAttackDef/Elements.xml) |
+| 電撃 | [`lightning`](../../XML/ElementAttackDef/Elements.xml) |
 | 革を蝕む霧 | [`poison2`](../../XML/ElementAttackDef/Elements.xml) |
 | 風切りの息 | [`physical2`](../../XML/ElementAttackDef/Elements.xml) |
 | 魔力吸収 | [`magic2`](../../XML/ElementAttackDef/Elements.xml) |
-| 魔法 | [`magic1`](../../XML/ElementAttackDef/Elements.xml) |
+| 魔法 | [`magic`](../../XML/ElementAttackDef/Elements.xml) |
 | 麻痺毒の矢 | [`poison4`](../../XML/ElementAttackDef/Elements.xml) |
 
 ## CoatingDef
@@ -616,3 +610,180 @@
 | ミストアユ | [`mistAyu`](../../XML/FoodSourceDef/Cooking.xml) |
 | ムーントラウト | [`moonTrout`](../../XML/FoodSourceDef/Cooking.xml) |
 | レッドカープ | [`redCarp`](../../XML/FoodSourceDef/Cooking.xml) |
+
+## EnchantmentDef
+
+[素材](../Materials.md)の `InnateEnchant` には全装備用のプラス効果を指定できる。[付与の条件と値](../Equipment.md)を参照。
+
+| 名称 | ID |
+| --- | --- |
+| 筋力 | [`statStrength`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 耐久 | [`statEndurance`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 器用 | [`statDexterity`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 知力 | [`statIntellect`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 魔力 | [`statMagic`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 魅力 | [`statCharisma`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 体力 | [`bonusVitality`](../../XML/EnchantmentDef/Enchantments.xml) |
+| マナ | [`bonusMana`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 火炎 | [`resistFire`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 冷気 | [`resistCold`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 電撃 | [`resistLightning`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 毒 | [`resistPoison`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 精神 | [`resistMental`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 混沌 | [`resistChaos`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 神聖 | [`resistHoly`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 魔法 | [`resistMagic`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 物理 | [`resistPhysical`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 加護 | [`bonusDefense`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 不運 | [`bonusDefenseDown`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（格闘） | [`skillUnarmed`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（回避） | [`skillEvasion`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（軽防具） | [`skillLightArmor`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（重防具） | [`skillHeavyArmor`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（詠唱） | [`skillCasting`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（交渉） | [`skillNegotiation`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（調教） | [`skillTaming`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（採食） | [`skillForaging`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（調合） | [`skillMixing`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（制圧） | [`skillSubdue`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（水泳） | [`skillSwimming`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（受け身） | [`skillBreakfall`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（料理） | [`skillCooking`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（武器鍛冶） | [`skillWeaponSmith`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（防具鍛冶） | [`skillArmorSmith`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（製薬） | [`skillAlchemy`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（道具製作） | [`skillToolmaking`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（製本） | [`skillBinding`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（農業） | [`skillFarming`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（伐採） | [`skillFelling`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（採掘） | [`skillMining`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（探知） | [`skillDetection`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（読書） | [`skillReading`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（窃盗） | [`skillTheft`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（釣り） | [`skillFishing`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（剣） | [`skillSword`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（短剣） | [`skillDagger`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（鈍器） | [`skillMace`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（槍） | [`skillSpear`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 技量（弓） | [`skillBow`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 生活（書道） | [`skillCalligraphy`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 物激 | [`bonusDiceSides`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 魔激 | [`bonusMagic`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対毒 | [`immunityPoison`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対睡眠 | [`immunitySleep`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対麻痺 | [`immunityParalysis`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対石化 | [`immunityPetrification`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対幻覚 | [`immunityHallucination`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対盲目 | [`immunityBlind`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 火炎追撃 | [`elementalFire`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 冷気追撃 | [`elementalCold`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 電撃追撃 | [`elementalLightning`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 毒追撃 | [`elementalPoison`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 精神追撃 | [`elementalMental`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 混沌追撃 | [`elementalChaos`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 神聖追撃 | [`elementalHoly`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 魔法追撃 | [`elementalMagic`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 人間特攻 | [`slayerHuman`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 妖精特攻 | [`slayerFairy`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 不死特攻 | [`slayerUndead`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 竜特攻 | [`slayerDragon`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 赤外線 | [`senseInfrared`](../../XML/EnchantmentDef/Enchantments.xml) |
+| テレパシー | [`senseTelepathy`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 対霧 | [`immunityMist`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 反射 | [`bonusReflection`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 幸運 | [`bonusLuck`](../../XML/EnchantmentDef/Enchantments.xml) |
+| 浮遊 | [`bonusLevitation`](../../XML/EnchantmentDef/Enchantments.xml) |
+
+## TraitDef
+
+`RaceDef` と `CreatureDef` の `Traits/li` で指定する。[割当表](../NewSystems/TraitAssignments.md)には種族と生物の両方の設定を反映した。末尾の9件は傷ごとに生成される。刺し傷 `Puncture` の耐性は `WoundDef_Poke`。
+
+| 名称 | ID |
+| --- | --- |
+| 人間 | [`IsHuman`](../../XML/TraitDef/Traits.xml) |
+| 妖精 | [`IsFairy`](../../XML/TraitDef/Traits.xml) |
+| アンデッド | [`IsUndead`](../../XML/TraitDef/Traits.xml) |
+| ドラゴン | [`IsDragon`](../../XML/TraitDef/Traits.xml) |
+| ゴブリン | [`IsGoblin`](../../XML/TraitDef/Traits.xml) |
+| 野生動物 | [`IsWildlife`](../../XML/TraitDef/Traits.xml) |
+| 頑丈1 | [`Toughness1`](../../XML/TraitDef/Traits.xml) |
+| 頑丈2 | [`Toughness2`](../../XML/TraitDef/Traits.xml) |
+| 頑丈3 | [`Toughness3`](../../XML/TraitDef/Traits.xml) |
+| 会心1 | [`Critical1`](../../XML/TraitDef/Traits.xml) |
+| 会心2 | [`Critical2`](../../XML/TraitDef/Traits.xml) |
+| 会心3 | [`Critical3`](../../XML/TraitDef/Traits.xml) |
+| 筋力成長 | [`GrowthStrength`](../../XML/TraitDef/Traits.xml) |
+| 耐久成長 | [`GrowthEndurance`](../../XML/TraitDef/Traits.xml) |
+| 器用成長 | [`GrowthDexterity`](../../XML/TraitDef/Traits.xml) |
+| 学習成長 | [`GrowthIntellect`](../../XML/TraitDef/Traits.xml) |
+| 魔力成長 | [`GrowthMagic`](../../XML/TraitDef/Traits.xml) |
+| 魅力成長 | [`GrowthCharisma`](../../XML/TraitDef/Traits.xml) |
+| 必中1 | [`SureHit1`](../../XML/TraitDef/Traits.xml) |
+| 必中2 | [`SureHit2`](../../XML/TraitDef/Traits.xml) |
+| 必中3 | [`SureHit3`](../../XML/TraitDef/Traits.xml) |
+| 魔法威力1 | [`SpellPower1`](../../XML/TraitDef/Traits.xml) |
+| 魔法威力2 | [`SpellPower2`](../../XML/TraitDef/Traits.xml) |
+| 魔法威力3 | [`SpellPower3`](../../XML/TraitDef/Traits.xml) |
+| 毒無効 | [`PoisonDef`](../../XML/TraitDef/Traits.xml) |
+| 睡眠無効 | [`SleepDef`](../../XML/TraitDef/Traits.xml) |
+| 麻痺無効 | [`ParalysisDef`](../../XML/TraitDef/Traits.xml) |
+| 石化無効 | [`StoneDef`](../../XML/TraitDef/Traits.xml) |
+| 幻覚無効 | [`HallucinationDef`](../../XML/TraitDef/Traits.xml) |
+| 盲目無効 | [`BlindDef`](../../XML/TraitDef/Traits.xml) |
+| 即死無効 | [`DeathDef`](../../XML/TraitDef/Traits.xml) |
+| 呪い無効 | [`CurseDef`](../../XML/TraitDef/Traits.xml) |
+| 不屈 | [`Unyielding`](../../XML/TraitDef/Traits.xml) |
+| 呼吸不要 | [`Breathless`](../../XML/TraitDef/Traits.xml) |
+| 無痛 | [`Painless`](../../XML/TraitDef/Traits.xml) |
+| 無血 | [`Bloodless`](../../XML/TraitDef/Traits.xml) |
+| 魔法反射 | [`Reflect`](../../XML/TraitDef/Traits.xml) |
+| 火炎耐性 | [`WardFire`](../../XML/TraitDef/Traits.xml) |
+| 冷気耐性 | [`WardCold`](../../XML/TraitDef/Traits.xml) |
+| 電撃耐性 | [`WardLightning`](../../XML/TraitDef/Traits.xml) |
+| 毒耐性 | [`WardPoison`](../../XML/TraitDef/Traits.xml) |
+| 精神耐性 | [`WardMental`](../../XML/TraitDef/Traits.xml) |
+| 混沌耐性 | [`WardChaos`](../../XML/TraitDef/Traits.xml) |
+| 神聖耐性 | [`WardHoly`](../../XML/TraitDef/Traits.xml) |
+| 魔法耐性 | [`WardMagic`](../../XML/TraitDef/Traits.xml) |
+| 物理耐性 | [`WardPhysical`](../../XML/TraitDef/Traits.xml) |
+| 火炎免疫 | [`ImmuneFire`](../../XML/TraitDef/Traits.xml) |
+| 冷気免疫 | [`ImmuneCold`](../../XML/TraitDef/Traits.xml) |
+| 電撃免疫 | [`ImmuneLightning`](../../XML/TraitDef/Traits.xml) |
+| 毒免疫 | [`ImmunePoison`](../../XML/TraitDef/Traits.xml) |
+| 精神免疫 | [`ImmuneMental`](../../XML/TraitDef/Traits.xml) |
+| 混沌免疫 | [`ImmuneChaos`](../../XML/TraitDef/Traits.xml) |
+| 神聖免疫 | [`ImmuneHoly`](../../XML/TraitDef/Traits.xml) |
+| 魔法免疫 | [`ImmuneMagic`](../../XML/TraitDef/Traits.xml) |
+| 物理免疫 | [`ImmunePhysical`](../../XML/TraitDef/Traits.xml) |
+| 火炎反撃 | [`CounterFire`](../../XML/TraitDef/Traits.xml) |
+| 冷気反撃 | [`CounterCold`](../../XML/TraitDef/Traits.xml) |
+| 電撃反撃 | [`CounterLightning`](../../XML/TraitDef/Traits.xml) |
+| 毒反撃 | [`CounterPoison`](../../XML/TraitDef/Traits.xml) |
+| 精神反撃 | [`CounterMental`](../../XML/TraitDef/Traits.xml) |
+| 混沌反撃 | [`CounterChaos`](../../XML/TraitDef/Traits.xml) |
+| 神聖反撃 | [`CounterHoly`](../../XML/TraitDef/Traits.xml) |
+| 魔法反撃 | [`CounterMagic`](../../XML/TraitDef/Traits.xml) |
+| 浮遊 | [`Floating`](../../XML/TraitDef/Traits.xml) |
+| 赤外線視 | [`Infrared`](../../XML/TraitDef/Traits.xml) |
+| テレパシー | [`Telepathy`](../../XML/TraitDef/Traits.xml) |
+| 再生 | [`Regeneration`](../../XML/TraitDef/Traits.xml) |
+| ユニーク | [`IsUnique`](../../XML/TraitDef/Traits.xml) |
+| ランダムユニーク | [`RandomUnique`](../../XML/TraitDef/Traits.xml) |
+| 悪魔 | [`IsDevil`](../../XML/TraitDef/Traits.xml) |
+| 不死の骸 | [`HeadOnly`](../../XML/TraitDef/Traits.xml) |
+| 隠密 | [`IsStealth`](../../XML/TraitDef/Traits.xml) |
+| 金持ち | [`HasMoney`](../../XML/TraitDef/Traits.xml) |
+| 食事不要 | [`NoNeedFood`](../../XML/TraitDef/Traits.xml) |
+| 移動不可 | [`CantMove`](../../XML/TraitDef/Traits.xml) |
+| 集団行動 | [`SmallPack`](../../XML/TraitDef/Traits.xml) |
+| 腐肉食 | [`Scavenger`](../../XML/TraitDef/Traits.xml) |
+| 麻痺の体 | [`TouchRef_Paralysis`](../../XML/TraitDef/Traits.xml) |
+| 切り傷耐性 | [`WoundDef_Cut`](../../XML/WoundDef/Wounds.xml) |
+| 刺し傷耐性 | [`WoundDef_Poke`](../../XML/WoundDef/Wounds.xml) |
+| 打撲痕耐性 | [`WoundDef_Bruise`](../../XML/WoundDef/Wounds.xml) |
+| 火傷耐性 | [`WoundDef_Burn`](../../XML/WoundDef/Wounds.xml) |
+| 凍傷耐性 | [`WoundDef_Frost`](../../XML/WoundDef/Wounds.xml) |
+| 幻傷耐性 | [`WoundDef_Phantom`](../../XML/WoundDef/Wounds.xml) |
+| 酸火傷耐性 | [`WoundDef_Acid`](../../XML/WoundDef/Wounds.xml) |
+| 混沌裂傷耐性 | [`WoundDef_Chaos`](../../XML/WoundDef/Wounds.xml) |
+| 魂傷耐性 | [`WoundDef_Soul`](../../XML/WoundDef/Wounds.xml) |

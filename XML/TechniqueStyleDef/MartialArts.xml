@@ -5,9 +5,9 @@
     <Equipment>
       <li>sword</li>
       <li>greatsword</li>
-      <li>axe</li>
-      <li>greataxe</li>
-      <li>scythe</li>
+      <li>scimitar</li>
+      <li>cutlass</li>
+      <li>naginata</li>
       <li>halberd</li>
     </Equipment>
     <Debut>1</Debut>
@@ -27,7 +27,9 @@
     <Equipment>
       <li>mace</li>
       <li>hammer</li>
+      <li>greatHammer</li>
       <li>dagger</li>
+      <li>kitchenKnife</li>
       <li>sword</li>
       <li>staff</li>
       <li>katana</li>
@@ -51,8 +53,10 @@
       <li>longsword</li>
       <li>greatsword</li>
       <li>katana</li>
-      <li>cleaver</li>
-      <li>axe</li>
+      <li>kukri</li>
+      <li>spear</li>
+      <li>lance</li>
+      <li>cutlass</li>
     </Equipment>
     <Debut>15</Debut>
     <Min>118</Min>

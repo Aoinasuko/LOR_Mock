@@ -50,7 +50,7 @@ internal static class ItemLevels
         Stat stat = Gear.Slot(item) switch
         {
             WearSlot.MainHand when item.BaseId == "staff" => Stat.Magic,
-            WearSlot.MainHand when item.BaseId == "dagger" || Gear.Bow(item) => Stat.Dexterity,
+            WearSlot.MainHand when ItemDefinitions.All.GetValueOrDefault(item.BaseId)?.WeaponSkill is "dagger" or "bow" => Stat.Dexterity,
             WearSlot.MainHand => Stat.Strength,
             WearSlot.Arms or WearSlot.Feet => Stat.Dexterity,
             WearSlot.Head => Stat.Intellect,

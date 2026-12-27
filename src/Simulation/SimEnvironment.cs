@@ -17,10 +17,13 @@ public static partial class Sim
     {
         var p = g.Player;
         int vision = AnatomyRules.Sight(p);
+        if (vision == 0) return 0;
         if (p.Z < 0 && g.At(p.X, p.Y, p.Z).Aquatic) return Math.Min(4, vision);
         if (p.BodyClock is { CatsEye: > 0 }) return vision;
-        bool underground = p.Z < 0 && g.At(p.X, p.Y, p.Z) is { SiteId: not 0 } or { Mine: true };
-        int radius = underground ? 4 : g.Minute switch
+        // The open bottom of a ravine receives daylight. An unowned tunnel does not.
+        bool valley = p.Z == -1 && g.At(p.X, p.Y, p.Z) is { SiteId: 0, Mine: false } &&
+            g.RavineAt(p.X, p.Y) != null;
+        int radius = p.Z < 0 && !valley ? 4 : g.Minute switch
         {
             >= 360 and < 1080 => 20,
             >= 300 and < 1140 => 10,
@@ -46,29 +49,37 @@ public static partial class Sim
         }
     }
 
-    internal static bool Clear(Game g, int x, int y, int toX, int toY, int z)
+    internal static bool Clear(Game g, int x, int y, int toX, int toY, int z, bool sight = false)
     {
         foreach (var (cx, cy) in Line(x, y, toX, toY))
         {
+            // A ray cannot slip diagonally between two opaque corners.
+            if (sight && cx != x && cy != y && g.At(cx, y, z).Opaque && g.At(x, cy, z).Opaque) return false;
             if (cx == toX && cy == toY) return true;
             if (g.At(cx, cy, z).Opaque) return false;
+            (x, y) = (cx, cy);
         }
         return true;
     }
 
     public static bool CanSee(Game g, int x, int y) => CanSee(g, x, y, g.Player.Z);
-    public static bool CanSee(Game g, int x, int y, int z)
+    public static bool CanSee(Game g, int x, int y, int z) =>
+        WithinSight(g, x, y, z) && g.Inside(x, y, z);
+
+    // Also test empty space so a vanished floor is forgotten only when it comes into view.
+    internal static bool WithinSight(Game g, int x, int y, int z)
     {
         Actor p = g.Player;
-        if (z != p.Z || !g.Inside(x, y, z)) return false;
-        int radius = Radius(g);
+        if (z != p.Z || !g.Inside(x, y)) return false;
         int dx = x - p.X, dy = y - p.Y;
         if (Math.Abs(dx) > 20 || Math.Abs(dy) > 20) return false;
-        if (radius == 1) return Math.Abs(dx) <= 1 && Math.Abs(dy) <= 1;
+        int radius = Radius(g);
+        if (radius == 0) return dx == 0 && dy == 0;
+        if (radius == 1) return Math.Abs(dx) <= 1 && Math.Abs(dy) <= 1 && Clear(g, p.X, p.Y, x, y, z, sight: true);
         int squared = dx * dx + dy * dy;
         if (squared > 100 && AnatomyRules.Sight(p) < 20) return false;
         return (squared <= radius * radius || squared <= 400 && Construction.Lit(g, x, y, z)) &&
-            Clear(g, p.X, p.Y, x, y, z);
+            Clear(g, p.X, p.Y, x, y, z, sight: true);
     }
 
     static bool Protected(Tile t) => t.BridgeMaterial != null || t.Terrain is Terrain.Stairs or Terrain.Bridge or Terrain.Road;
@@ -97,7 +108,7 @@ public static partial class Sim
             other.CustodyState is Custody.Cage or Custody.Cell or Custody.Escort) return false;
         // A friendly step must not push a bystander into a fall or strand a swimmer.
         if (!to.Walkable || to.Terrain == Terrain.Lava || other.Marine && !to.Aquatic) return false;
-        if (Drop(from, to) > 0 && !CanFly(other) && !other.HasTrait("Feather")) return false;
+        if (Drop(from, to) > 0 && !CanFly(other)) return false;
         return !to.Aquatic || CanFloat(other) || other.Companion && g.Player.Boat && other.Z == 0;
     }
 
@@ -135,7 +146,7 @@ public static partial class Sim
 
     static void FallDamage(Game g, Actor a, int fall)
     {
-        if (fall > 0 && !CanFly(a) && !a.HasTrait("Feather"))
+        if (fall > 0 && !CanFly(a))
         {
             if (Witnessed(g, null, a)) Afflicted(g, a, "Fell");
             ExposeGear(g, a, Hazard.Impact, fall * 4);

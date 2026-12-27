@@ -13,6 +13,7 @@ internal static partial class Flora
         Essence.Drowsy => Loc.T("Text.PlantEffects.Amount.05", power * 2),
         Essence.Ignite => Loc.T("Text.PlantEffects.Amount.06", power),
         Essence.Blast => Loc.T("Text.PlantEffects.Amount.07", power),
+        Essence.Damage => $"{Label(effect)} {power}  {CommonEffects.DamageText(power)}",
         Essence.Mutation => Label(effect),
         Essence.Enhance => Loc.T("Infusion.Effect", Enhancement.Max),
         Essence.Antidote => Loc.T("Text.PlantEffects.Amount.08", power),
@@ -45,8 +46,8 @@ internal static partial class Flora
     static bool ApplyCore(Game g, Actor a, Essence effect, int power, Actor? source, bool magic, int seed, bool announce = true, int? contactSlot = null,
         string? element = null, string? wound = null, bool internalHit = false, bool reflectable = true, Item? appraisal = null, HitSpell? followUp = null)
     {
-        if (magic && reflectable && source != null && a.Traits.Count > 0 && Discipline.Harmful(effect) &&
-            Traits.Intercept(g, source, a, power, () => ApplyCore(g, source, effect, power, a, true, seed,
+        if (magic && reflectable && source != null && a.Traits.Count > 0 &&
+            Traits.Intercept(g, source, a, () => ApplyCore(g, source, effect, power, a, true, seed,
                 announce, null, element, wound, internalHit, false, followUp: followUp))) return false;
         if (effect is Essence.Ignite or Essence.Scorch or Essence.BurnPaper)
             Sim.Ignite(g, a.X, a.Y, a.Z, source, [new Dose(effect, power, 100) { Element = "fire", Seed = seed }], magic);

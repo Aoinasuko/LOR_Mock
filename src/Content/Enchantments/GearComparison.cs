@@ -54,7 +54,7 @@ internal static class GearComparison
         static int Attack(Actor a) => a.Attack + Society.Attack(a);
         static int Defense(Actor a) => a.Defense + Society.Defense(a);
         return new(null, Attack(wearer), Attack(after), Defense(wearer), Defense(after),
-            Resistances(wearer, after).ToArray(), Modifiers(wearer, after).Where(x => x.Delta != 0).ToArray(),
+            Resistances(wearer, after).ToArray(), Modifiers(wearer, after, slot).Where(x => x.Delta != 0).ToArray(),
             Abilities(wearer, after).OrderByDescending(x => x.Change).ToArray());
     }
 
@@ -85,19 +85,24 @@ internal static class GearComparison
         }
     }
 
-    static IEnumerable<GearChange> Modifiers(Actor before, Actor after)
+    static IEnumerable<GearChange> Modifiers(Actor before, Actor after, WearSlot slot)
     {
+        int Local(Actor a) => Gear.At(a, slot) is { Kind: Kind.Armor, Durability: > 0 } item ? Society.EquipmentPower(item) : 0;
+        yield return new(Loc.T("Combat.Local"), Local(before), Local(after));
+        yield return new(Gear.BonusLabel("Accuracy"), Sim.Accuracy(before), Sim.Accuracy(after));
+        yield return new(Gear.BonusLabel("Evasion"), Sim.Evasion(before), Sim.Evasion(after));
+        yield return new(Loc.T("Combat.Dual"), -Society.DualPenalty(before), -Society.DualPenalty(after), Unit: "%");
         foreach (var stat in Stats.All)
             yield return new(stat == Stat.Intellect ? Loc.T("ItemPage.Intellect") : Stats.Label(stat),
                 Stats.Value(before, stat), Stats.Value(after, stat));
 
-        var effects = Active(before).Concat(Active(after)).SelectMany(i => i.Affixes)
+        var effects = Active(before).Concat(Active(after)).SelectMany(i => i.GearEffects)
             .Select(f => (f.Kind, f.Target)).Distinct();
         foreach (var (kind, target) in effects)
         {
-            if (kind == AffixKind.Bonus && target is not ("Attack" or "Defense"))
+            if (kind == AffixKind.Bonus && target is not ("Attack" or "Defense" or "Accuracy" or "Evasion" or "Levitation"))
                 yield return new(Gear.BonusLabel(target), Society.Bonus(before, target), Society.Bonus(after, target),
-                    Unit: target == SpellAmplification.Target ? "%" : "");
+                    Unit: EnchantDisplay.Unit(target));
             if (kind == AffixKind.Skill && SkillDefinitions.All.FirstOrDefault(d => d.Key == target) is { } skill)
                 yield return new(Gear.SkillLabel(target), skill.Level(before), skill.Level(after));
         }
@@ -108,13 +113,20 @@ internal static class GearComparison
         foreach (bool infrared in new[] { true, false })
         {
             string key = infrared ? "Infrared" : "Telepathy";
-            int Range(Actor a) => Math.Min(20, Active(a).SelectMany(i => i.Affixes)
+            int Range(Actor a) => Math.Min(20, Active(a).SelectMany(i => i.GearEffects)
                 .Where(f => f.Kind == AffixKind.Sense && f.Target == key).Sum(f => f.Value));
             int oldRange = Range(before), newRange = Range(after);
             if (oldRange == 0 && newRange == 0) continue;
             string label = Loc.T(infrared ? "Gear.Infrared" : "Gear.Telepathy");
             yield return new(label, Loc.T("Comparison.Range", label, oldRange, newRange), newRange.CompareTo(oldRange));
         }
+
+        static HashSet<string> Flags(Actor a) => Active(a).SelectMany(i => i.GearEffects)
+            .Where(EnchantDisplay.Flag).Select(Gear.EffectLabel).ToHashSet();
+        var oldFlags = Flags(before);
+        var newFlags = Flags(after);
+        foreach (string label in oldFlags.Union(newFlags))
+            yield return new(label, label, newFlags.Contains(label).CompareTo(oldFlags.Contains(label)));
 
         // Match identical effects one by one. Two independent on-hit rolls must
         // not be merged into one higher chance, even if their names match.
@@ -128,11 +140,10 @@ internal static class GearComparison
     {
         foreach (var item in Active(actor))
         {
-            foreach (var effect in item.Affixes)
+            foreach (var effect in item.GearEffects)
             {
-                if (effect.Kind is not (AffixKind.Slayer or AffixKind.Burst)) continue;
-                string label = effect.Kind == AffixKind.Slayer
-                    ? Loc.T("Gear.Slayer", Loc.Label(effect.Target))
+                if (effect.Kind is not (AffixKind.Slayer or AffixKind.Elemental or AffixKind.Burst)) continue;
+                string label = effect.Kind != AffixKind.Burst ? Gear.EffectLabel(effect)
                     : effect.Target == "fire" ? Loc.T("ItemPage.Pillar") : Loc.Label(SharedEffects.SkillName(effect.Target));
                 yield return (label, Gear.StrikeText(effect));
             }

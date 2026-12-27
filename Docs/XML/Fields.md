@@ -26,7 +26,7 @@
 - `PersonalityValues` の中　`li`
 - `PersonalityValues/li` の中　`AxisID`、`Value`
 
-[悪魔4種](ReferenceIDs.md#creaturedef)は `devilBase` から記号 `U` と `Traits/li` の `IsDevil` を継承する。サキュバスとインキュバスの親は `charmingDevil`、レッサーデーモンとグレーターデーモンの親は `volcanicDevil`。
+[悪魔4種](ReferenceIDs.md#creaturedef)は `devilBase` から記号 `U` と種族 `demon` を継承する。`IsDevil` はこの種族が持つ。サキュバスとインキュバスの親は `charmingDevil`、レッサーデーモンとグレーターデーモンの親は `volcanicDevil`。
 
 ## WildlifeDef
 
@@ -186,9 +186,9 @@
 
 ## EffectDef
 
-効能、抽選率、対象媒体、致命性、媒体・形態別の価格。[00_Common.xml](../../XML/EffectDef/00_Common.xml)、[01_Effects.xml](../../XML/EffectDef/01_Effects.xml)、[02_BodyEffects.xml](../../XML/EffectDef/02_BodyEffects.xml)、[03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml)
+効能、詠唱難度、抽選率、対象媒体、致命性、媒体・形態別の価格。[00_Common.xml](../../XML/EffectDef/00_Common.xml)、[01_Effects.xml](../../XML/EffectDef/01_Effects.xml)、[02_BodyEffects.xml](../../XML/EffectDef/02_BodyEffects.xml)、[03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml)、[05_Blind.xml](../../XML/EffectDef/05_Blind.xml)
 
-- 直下　`Class`、`Description`、`Element`、`Elements`、`Fatal`、`Harmful`、`ID`、`ItemName`、`Label`、`Pool`、`Prices`、`Risk`、`Sources`
+- 直下　`CastDifficulty`、`Class`、`Description`、`Element`、`Elements`、`Fatal`、`Harmful`、`ID`、`ItemName`、`Label`、`Pool`、`Prices`、`Risk`、`Sources`
 - `Elements` の中　`li`
 - `Prices` の中　`li`
 - `Prices/li` の中　`Max`、`Min`、`Shape`、`Source`
@@ -212,12 +212,22 @@
 
 ## TraitDef
 
-生来のフィート、能力・耐性の補正と固有の動作。[Traits.xml](../../XML/TraitDef/Traits.xml) の229種と [WoundDef](#wounddef) から生成する耐性9種で計238種。
+生来のフィート。[Traits.xml](../../XML/TraitDef/Traits.xml) の78種と [WoundDef](#wounddef) から生成する傷への耐性9種で計87種。[フィートID一覧](ReferenceIDs.md#traitdef)・[種族と生物への割当](../NewSystems/TraitAssignments.md)
 
-- 直下　`Amount`、`Chance`、`Desc`、`EffectDesc`、`ElementDefFix`、`HPRateFix`、`ID`、`Interval`、`Label`、`Proc`、`RandomApply`、`StartGold`、`StatusFix`、`Target`、`TraitClass`、`Type`
-- `ElementDefFix` の中　`chaos`、`cold`、`fire`、`lightning`、`magic`、`mental`、`poison`
-- `StatusFix` の中　`MAG`
-- `ElementDefFix` の子要素名は[属性ID](ReferenceIDs.md#elementdef)。
+- 直下　`Amount`、`Chance`、`Desc`、`EffectDesc`、`ElementDefFix`、`ID`、`Label`、`RandomApply`、`Target`、`TraitClass`、`Type`
+- `ElementDefFix` の子要素名は[属性ID](ReferenceIDs.md#elementdef)。本体では `chaos`、`cold`、`fire`、`magic`、`mental` を使う。
+- `RandomApply` が `true` なら個体生成時に `Chance` ％で候補に入る。種族や生物の `Traits/li` に指定したものは必ず付く。
+
+| Type | Target | Amount |
+| --- | --- | --- |
+| `Special` | なし | なし。個別の挙動はIDや `TraitClass` で指定 |
+| `Toughness` | なし | 被ダメージ倍率（％） |
+| `Critical` | なし | 物理攻撃の会心率（％） |
+| `Growth` | `Strength`、`Endurance`、`Dexterity`、`Intellect`、`Magic`、`Charisma` のいずれか | 成長倍率（％） |
+| `SureHit` | なし | 物理攻撃の必中率（％） |
+| `SpellPower` | なし | 魔法威力の増加率（％） |
+| `Ward` | 属性ID | 耐性の段階数 |
+| `Counter` | 属性ID | 近接攻撃に対する反撃の強度 |
 
 ## TraitRollDef
 
@@ -227,9 +237,9 @@
 
 ## EnchantmentDef
 
-通常・ユニークの付与候補と補正。[Normal.xml](../../XML/EnchantmentDef/Normal.xml)、[Special.xml](../../XML/EnchantmentDef/Special.xml)
+装備別の付与候補と素材固有効果。[Enchantments.xml](../../XML/EnchantmentDef/Enchantments.xml)
 
-- 直下　`Chance`、`ID`、`ItemName`、`Kind`、`Max`、`Min`、`Pool`、`Target`、`Weight`、`Whole`
+- 直下　`Admission`、`ID`、`ItemName`、`Kind`、`Max`、`Min`、`NegativeChance`、`Slot`、`Target`、`UniqueMax`、`UniqueMin`、`WholeChance`
 
 ## RarityDef
 
@@ -349,25 +359,25 @@ DLLなどで追加する戦闘補正。[CombatRules.xml](../../XML/CombatRuleDef
 
 ## WeaponDef
 
-片手・両手、基礎威力、材質、攻撃セット。[Weapons.xml](../../XML/WeaponDef/Weapons.xml)
+[武器の技能、ダイス、命中、攻撃の組](Equipment.md#武器)。[Weapons.xml](../../XML/WeaponDef/Weapons.xml)
 
-- 直下　`AttackSetID`、`Hands`、`ID`、`Kana`、`Label`、`Materials`、`Power`、`Price`、`Range`、`Style`、`Weight`
+- 直下　`Accuracy`、`AttackSetID`、`DiceBonus`、`DiceCount`、`DiceSides`、`ID`、`Kana`、`Label`、`Materials`、`Price`、`Range`、`Style`、`WeaponSkill`、`Weight`
 - `Materials` の中　`li`
 - `Materials/li` の中　`Group`、`MaterialID`
 
 ## ArmorDef
 
-防具・装飾品、装備箇所、材質。[Armor.xml](../../XML/ArmorDef/Armor.xml)
+[防具の枠、防御、回避、分類、最低品質](Equipment.md#防具)。[Armor.xml](../../XML/ArmorDef/Armor.xml)
 
-- 直下　`ID`、`Kana`、`Label`、`Materials`、`Power`、`Price`、`Slot`、`Weight`
+- 直下　`Evasion`、`Heavy`、`ID`、`Kana`、`Label`、`Materials`、`Power`、`Price`、`Rare`、`Slot`、`Weight`
 - `Materials` の中　`li`
-- `Materials/li` の中　`Group`
+- `Materials/li` の中　`Group`、`MaterialID`
 
 ## MaterialDef
 
-材質名、読み、重量、攻撃・防御補正、燃焼・腐食・通電・水への弱さ。[Materials.xml](../../XML/MaterialDef/Materials.xml)
+[材質の倍率、固有効果、性質](../Materials.md)。[Materials.xml](../../XML/MaterialDef/Materials.xml)
 
-- 直下　`Attack`、`Brittle`、`Burns`、`Conductive`、`Corrodes`、`Defense`、`Group`、`ID`、`Kana`、`Label`、`Tags`、`WaterWeak`、`WeightPercent`
+- 直下　`AccuracyPercent`、`AttackPercent`、`Brittle`、`Burns`、`Conductive`、`Corrodes`、`DefensePercent`、`EvasionPercent`、`Group`、`ID`、`InnateEnchant`、`InnateValue`、`Kana`、`Label`、`Tags`、`WaterWeak`、`WeightPercent`
 - `Tags` の中　`li`
 
 ## AmmunitionDef

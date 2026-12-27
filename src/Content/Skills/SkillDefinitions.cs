@@ -170,7 +170,11 @@ internal static class SkillDefinitions
     public static SkillDefinition Action(string id) => ByKey["Action:" + id];
     public static IEnumerable<SkillDefinition> AdditionalActions =>
         All.Where(s => s.Kind == SkillKind.Action && !Actions.Contains(s));
-    public static SkillDefinition? Weapon(string id) => Weapons.GetValueOrDefault(id);
+    internal static string WeaponKey(string id) =>
+        ItemDefinitions.All.GetValueOrDefault(id)?.WeaponSkill is { Length: > 0 } skill ? skill : id;
+    internal static IEnumerable<ItemDef> WeaponGroups =>
+        ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Weapon && WeaponKey(d.Id) == d.Id);
+    public static SkillDefinition? Weapon(string id) => Weapons.GetValueOrDefault(WeaponKey(id));
     internal static bool HasSpell(string name) => Spells.ContainsKey(name);
     public static SkillDefinition Spell(string name) => Spells[name];
     public static SkillDefinition Spell(Actor a, string name) =>
@@ -207,7 +211,8 @@ internal static class SkillDefinitions
                 _ => throw e.Error(Loc.T("Runtime.SkillDefinitions.Load.02", id))
             };
             string name = e.Attribute("name") != null ? e.Required("name") :
-                kind == SkillKind.Weapon ? ItemDefinitions.All[id].Name : id;
+                kind == SkillKind.Weapon ? ItemDefinitions.All[id].Label : id;
+            if (kind == SkillKind.Weapon) name = Loc.Xml("SkillDef", id, "name", name);
             if (e.Attribute("reward") != null && e.Attribute("stat") == null) throw e.Error(Loc.Text("Runtime.SkillDefinitions.Load.03"));
             var skill = new SkillDefinition(kind, id, name, Cost(e), Read(e, new(1, 100)))
             {
@@ -238,8 +243,9 @@ internal static class SkillDefinitions
 
         // Adding a weapon or an elemental attack in another XML file should
         // be enough for it to have a usable, independent skill.
+        foreach (var w in WeaponGroups) Default(Weapons, SkillKind.Weapon, w.Id, w.Label);
         foreach (var w in ItemDefinitions.All.Values.Where(w => w.Kind == Kind.Weapon))
-            Default(Weapons, SkillKind.Weapon, w.Id, w.Name);
+            if (Weapon(w.Id) == null) throw root.Error(Loc.T("Runtime.SkillDefinitions.Load.02", w.WeaponSkill));
         foreach (string spell in spells) Default(Spells, SkillKind.Spell, spell, SharedEffects.SkillName(spell));
 
         foreach (var e in root.Elements("Technique"))

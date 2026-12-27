@@ -101,7 +101,7 @@ internal static class FixedFormulas
                 if (d.Name != "Dose" || d.HasElements || trigger == Trigger.Stay && duration < profile.Delay ||
                     trigger == Trigger.Inhaled && !Exposure.Air(method) && method != Delivery.Spray)
                     throw d.Error(Loc.Text("Runtime.FixedFormulas.Load.04"));
-                return new Dose(d.Choice<Essence>("effect"), d.Number("power", 1, 35),
+                return new Dose(d.Choice<Essence>("effect"), d.Number("power", 1, entry.Spell ? 40 : 35),
                     d.IntOr("chance", 100, 1, 100), method, trigger) { OnHit = onHit, Element = (string?)d.Attribute("element") ?? "", Wound = (string?)d.Attribute("wound") ?? "" };
             }).ToArray();
             bool offensive = e.Attribute("offensive") == null ? doses.Any(d => Discipline.Harmful(d.Effect)) : e.Flag("offensive");

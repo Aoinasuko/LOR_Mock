@@ -145,8 +145,8 @@ internal static class DefinitionReferences
             ("Exposure" or "Doses","Method") => Resolve(field, "ExposurePathDef"),
             ("MutationDef" or "EffectDef" or "Strikes","Element") => Resolve(field, "ElementDef"),
             ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Burst" && index.ContainsKey(("EffectDef",field.Value)) => "Effect:" + Resolve(field,"EffectDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") is "Resist" or "Burst" => Resolve(field, "ElementDef"),
-            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Slayer" => Resolve(field, index.ContainsKey(("RaceDef",field.Value)) ? "RaceDef" : "CreatureDef"),
+            ("EnchantmentDef","Target") when (string?)row.Element("Kind") is "Resist" or "Burst" or "Elemental" => Resolve(field, "ElementDef"),
+            ("EnchantmentDef","Target") when (string?)row.Element("Kind") == "Slayer" && !Gear.SlayerFlag(field.Value) => Resolve(field, index.ContainsKey(("RaceDef",field.Value)) ? "RaceDef" : "CreatureDef"),
             ("TraitDef","Target") when index.ContainsKey(("ElementDef", field.Value)) => Resolve(field, "ElementDef"),
             ("ItemDef" or "Supplies","Effect") when (string?)row.Element("Kind") is "Book" or "Scroll"
                 && field.Value != "Blank" && !index.ContainsKey(("FormulaDef",field.Value)) => Resolve(field,"SkillDef"),

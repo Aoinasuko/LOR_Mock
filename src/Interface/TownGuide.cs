@@ -28,8 +28,7 @@ internal sealed partial class Adventure
         return Markets.Fixed(resident) ? ShopProfiles.For(g, resident).Label : Facilities[(int)resident.Facility];
     }
 
-    static int StallColor(Tile t, bool visible) =>
-        Mix(Ink.Void, FacilityMark(t.Facility).Color, visible ? .19 : .09);
+    static int StallColor(Tile t) => Mix(Ink.Void, FacilityMark(t.Facility).Color, .19);
 
     IEnumerable<TownPlace> Doors(Site town) => TownPlaces(town, P.Z).Where(p => p.Enclosed);
 

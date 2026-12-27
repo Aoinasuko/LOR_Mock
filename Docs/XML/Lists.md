@@ -52,7 +52,7 @@
 | --- | --- |
 | `CreatureDef/Lineage`、`SpawnHalf/li/RaceID`、`EcologyDef/Partners/li` | [種族](../../XML/RaceDef) の `elf` など。ハーフの候補は同じ行の `Chance` に確率を指定 |
 | `StructureDef/Guards/li`、食用外の `FoodSourceDef/Names/li` | [生物](../../XML/CreatureDef) の `goblinScout`、`slime` など |
-| `CreatureDef/Traits/li`、`RaceDef/Traits/li` | [特殊能力](../../XML/TraitDef) の `StoneSkin` など |
+| `CreatureDef/Traits/li`、`RaceDef/Traits/li` | [フィート](ReferenceIDs.md#traitdef) の `Toughness1` など |
 | `RaceDef/Aptitudes/li/Skill`、`FaithDef/Skills/li/ID` | [技能](../../XML/SkillDef) の `theft`、`sword`、`heal` など。技能の種類は参照先が持つ |
 | `EffectDef/Element`、`Affinity/li/ElementID` | [属性](../../XML/ElementDef) の `fire`、`cold` など |
 | `AbilityDef/Attack`、`CreatureDef/ArrowAttack` | [属性攻撃](../../XML/ElementAttackDef) のID。属性と攻撃は別の型 |

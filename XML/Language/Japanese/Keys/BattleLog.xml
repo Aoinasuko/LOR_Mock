@@ -57,6 +57,11 @@
   <Text key="Battle.Lava">溶岩が{0}を焼いた！</Text>
   <Text key="Battle.Drowning">{0}は溺れ始めた！</Text>
   <Text key="Battle.Starving">{0}は飢えている！</Text>
+  <Text key="Battle.Lucky">{0}は運よく無傷だ。</Text>
+  <Text key="Battle.Reflected">{0}は打撃を跳ね返した。</Text>
+  <Text key="Battle.MaterialOnly">（素材固有）</Text>
+  <Text key="Battle.MaterialPart">（うち素材 +{0}）</Text>
+  <Text key="Battle.Innate">素材固有　{0}</Text>
   <Text key="Battle.Resisted">{0}は攻撃をものともしない。</Text>
   <Text key="Battle.Hand">【{0}の武器】</Text>
 </Language>

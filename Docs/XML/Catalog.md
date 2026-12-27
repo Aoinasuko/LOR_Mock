@@ -25,7 +25,7 @@
 | [HitDistributionDef](Fields.md#hitdistributiondef) | 頭・胴・その他への命中配分 | 1 | 0 | [Anatomy.xml](../../XML/HitDistributionDef/Anatomy.xml) |
 | [MutationDef](Fields.md#mutationdef) | 突然変異の文言と補正 | 112 | 0 | [Mutations.xml](../../XML/MutationDef/Mutations.xml) |
 | [PersonalityAxisDef](Fields.md#personalityaxisdef) | 性格軸の両端・相性・行動への補正 | 10 | 0 | [Personality.xml](../../XML/PersonalityAxisDef/Personality.xml) |
-| [SkillDef](Fields.md#skilldef) | 行動・武器・呪文・武技の技能 | 68 | 0 | [Skills.xml](../../XML/SkillDef/Skills.xml) |
+| [SkillDef](Fields.md#skilldef) | 行動・武器・呪文・武技の技能 | 59 | 0 | [Skills.xml](../../XML/SkillDef/Skills.xml) |
 | [SkillGrowthDef](Fields.md#skillgrowthdef) | 技能の必要経験値の既定値 | 1 | 0 | [Skills.xml](../../XML/SkillGrowthDef/Skills.xml) |
 
 ## 攻撃・効能・魔法
@@ -35,13 +35,13 @@
 | [AbilityDef](Fields.md#abilitydef) | 生物の固有技・威力・範囲・再使用・命中時の追加呪文 | 44 | 5 | [EnemySkills.xml](../../XML/AbilityDef/EnemySkills.xml)、[InnateArts.xml](../../XML/AbilityDef/InnateArts.xml) |
 | [AbilityRuleDef](Fields.md#abilityruledef) | 技の既定値と使用の見送り | 1 | 0 | [EnemySkills.xml](../../XML/AbilityRuleDef/EnemySkills.xml) |
 | [AttackMethodDef](Fields.md#attackmethoddef) | 攻撃手段、部位と命中時の効果 | 86 | 0 | [AttackMethods.xml](../../XML/AttackMethodDef/AttackMethods.xml) |
-| [AttackSetDef](Fields.md#attacksetdef) | 生物や武器から選ぶ攻撃の組 | 93 | 0 | [AttackMethods.xml](../../XML/AttackSetDef/AttackMethods.xml) |
-| [EffectDef](Fields.md#effectdef) | 効能、抽選率、対象媒体、致命性、媒体・形態別の価格 | 244 | 0 | [00_Common.xml](../../XML/EffectDef/00_Common.xml)、[01_Effects.xml](../../XML/EffectDef/01_Effects.xml)、[02_BodyEffects.xml](../../XML/EffectDef/02_BodyEffects.xml)、[03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml) |
+| [AttackSetDef](Fields.md#attacksetdef) | 生物や武器から選ぶ攻撃の組 | 90 | 0 | [AttackMethods.xml](../../XML/AttackSetDef/AttackMethods.xml) |
+| [EffectDef](Fields.md#effectdef) | 効能、詠唱難度、抽選率、対象媒体、致命性、媒体・形態別の価格 | 245 | 0 | [00_Common.xml](../../XML/EffectDef/00_Common.xml)、[01_Effects.xml](../../XML/EffectDef/01_Effects.xml)、[02_BodyEffects.xml](../../XML/EffectDef/02_BodyEffects.xml)、[03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml)、[05_Blind.xml](../../XML/EffectDef/05_Blind.xml) |
 | [ElementDef](Fields.md#elementdef) | 属性と傷 | 9 | 0 | [Elements.xml](../../XML/ElementDef/Elements.xml) |
 | [ElementAttackDef](Fields.md#elementattackdef) | 属性別の接触と吸入、残留物 | 25 | 0 | [Elements.xml](../../XML/ElementAttackDef/Elements.xml) |
-| [TraitDef](Fields.md#traitdef) | 生来のフィート、能力・耐性の補正と固有の動作 | 229 | 0 | [Traits.xml](../../XML/TraitDef/Traits.xml) |
+| [TraitDef](Fields.md#traitdef) | 生来のフィート、能力・耐性の補正と固有の動作 | 78 | 0 | [Traits.xml](../../XML/TraitDef/Traits.xml) |
 | [TraitRollDef](Fields.md#traitrolldef) | ランダムな特殊能力の個数 | 1 | 0 | [Traits.xml](../../XML/TraitRollDef/Traits.xml) |
-| [EnchantmentDef](Fields.md#enchantmentdef) | 通常・ユニークの付与候補と補正 | 99 | 0 | [Normal.xml](../../XML/EnchantmentDef/Normal.xml)、[Special.xml](../../XML/EnchantmentDef/Special.xml) |
+| [EnchantmentDef](Fields.md#enchantmentdef) | 装備別の付与候補と素材固有効果 | 76 | 11 | [Enchantments.xml](../../XML/EnchantmentDef/Enchantments.xml) |
 | [RarityDef](Fields.md#raritydef) | 表示色と装備への付与数 | 6 | 0 | [Display.xml](../../XML/RarityDef/Display.xml) |
 | [CombatRuleDef](Fields.md#combatruledef) | DLLなどで追加する戦闘補正 | 0 | 0 | [CombatRules.xml](../../XML/CombatRuleDef/CombatRules.xml) |
 | [NpcActionDef](Fields.md#npcactiondef) | 標準AIより前に試す行動 | 0 | 0 | [NpcActions.xml](../../XML/NpcActionDef/NpcActions.xml) |
@@ -62,9 +62,9 @@
 | [ToolDef](Fields.md#tooldef) | 日用品、機能家具、採掘・伐採の用途と消耗 | 71 | 0 | [Tools.xml](../../XML/ToolDef/Tools.xml) |
 | [FoodDef](Fields.md#fooddef) | 食べ物、栄養、鮮度、調理できる材料 | 9 | 0 | [Foods.xml](../../XML/FoodDef/Foods.xml) |
 | [ContainerDef](Fields.md#containerdef) | 容器と保存性能 | 5 | 0 | [Containers.xml](../../XML/ContainerDef/Containers.xml) |
-| [WeaponDef](Fields.md#weapondef) | 片手・両手、基礎威力、材質、攻撃セット | 17 | 3 | [Weapons.xml](../../XML/WeaponDef/Weapons.xml) |
-| [ArmorDef](Fields.md#armordef) | 防具・装飾品、装備箇所、材質 | 26 | 9 | [Armor.xml](../../XML/ArmorDef/Armor.xml) |
-| [MaterialDef](Fields.md#materialdef) | 材質名、読み、重量、攻撃・防御補正、燃焼・腐食・通電・水への弱さ | 50 | 7 | [Materials.xml](../../XML/MaterialDef/Materials.xml) |
+| [WeaponDef](Fields.md#weapondef) | [武器](Equipment.md#武器)の技能、ダイス、命中、材質、攻撃の組 | 21 | 5 | [Weapons.xml](../../XML/WeaponDef/Weapons.xml) |
+| [ArmorDef](Fields.md#armordef) | [防具](Equipment.md#防具)・装飾品の枠、防御、回避、重さの分類、最低品質 | 37 | 9 | [Armor.xml](../../XML/ArmorDef/Armor.xml) |
+| [MaterialDef](Fields.md#materialdef) | [材質](../Materials.md)の倍率、固有効果、性質 | 50 | 7 | [Materials.xml](../../XML/MaterialDef/Materials.xml) |
 | [AmmunitionDef](Fields.md#ammunitiondef) | 矢束の本数と軸の材質候補 | 1 | 0 | [Arrows.xml](../../XML/AmmunitionDef/Arrows.xml) |
 | [CoatingDef](Fields.md#coatingdef) | 薬の塗布と攻撃時の威力倍率 | 9 | 0 | [Arrows.xml](../../XML/CoatingDef/Arrows.xml) |
 | [WandRuleDef](Fields.md#wandruledef) | 魔法杖の使用回数・チャージ費用・宝箱 | 1 | 0 | [Wands.xml](../../XML/WandRuleDef/Wands.xml) |

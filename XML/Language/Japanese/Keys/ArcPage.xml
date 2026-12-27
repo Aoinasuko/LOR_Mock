@@ -9,7 +9,8 @@
   <Text key="ArcPage.Target">【対象】</Text>
   <Text key="ArcPage.Traits">【術の特性】</Text>
   <Text key="ArcPage.Practice">熟練</Text>
-  <Text key="ArcPage.Unknown">まだ一度も唱えていない。名前と効果は不明。</Text>
+  <Text key="ArcPage.Unknown">名前と効果は不明。</Text>
+  <Text key="ArcPage.LiquidSource">採取地  {0}  再採取まで {1}ターン</Text>
   <Text key="ArcPage.Self">自己型</Text>
   <Text key="ArcPage.Item">所持品指定型</Text>
   <Text key="ArcPage.Care">自己指定型</Text>
@@ -35,7 +36,8 @@
   <Text key="ArcPage.Single">単体指定型</Text>
   <Text key="ArcPage.OneVisible">視界内の生物1体。</Text>
   <Text key="ArcPage.FlameTraits">火炎の矢を放つ。命中後に黒煙が残る。</Text>
-  <Text key="ArcPage.HitRate">命中率 {0}%</Text>
+  <Text key="ArcPage.CastRate">詠唱成功率 {0}%</Text>
+  <Text key="ArcPage.Power">基礎威力 {0}  詠唱・魔力・装備 {1}  威力 {2}</Text>
   <Text key="ArcPage.Element">{0}  威力{1}</Text>
   <Text key="ArcPage.AfterHit">【命中後】</Text>
   <Text key="ArcPage.Cloud">半径{1}歩に{0}が{2}ターン残る。</Text>
@@ -82,6 +84,5 @@
   <Text key="ArcPage.Parent">【先行研究】&#10;{0}年  研究のもと  {1}</Text>
   <Text key="ArcPage.SkillConditions">【実行条件】</Text>
   <Text key="ArcPage.TheftOutcome">【成功時】&#10;盗品として持ち物に加わる。&#10;【発覚時】&#10;持ち主の好感度 -30、目撃者の好感度 -15。&#10;街や村の衛兵に追われる。</Text>
-  <Text key="ArcPage.Attack">命中率 {0}%  威力 {1}</Text>
   <Text key="ArcPage.ScrollHeal">全体HPを{0}回復し、各部位の傷を{1}ずつ癒す。</Text>
 </Language>

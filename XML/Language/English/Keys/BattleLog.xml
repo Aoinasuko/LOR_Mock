@@ -57,6 +57,11 @@
   <Text key="Battle.Lava">Lava scorched {0}!</Text>
   <Text key="Battle.Drowning">{0} started drowning!</Text>
   <Text key="Battle.Starving">{0} began to starve!</Text>
+  <Text key="Battle.Lucky">Luck spared {0}.</Text>
+  <Text key="Battle.Reflected">{0} reflected the blow.</Text>
+  <Text key="Battle.MaterialOnly"> (material)</Text>
+  <Text key="Battle.MaterialPart"> (includes +{0} from material)</Text>
+  <Text key="Battle.Innate">Material trait  {0}</Text>
   <Text key="Battle.Resisted">{0} shrugged off the blow.</Text>
   <Text key="Battle.Hand">[{0} weapon]</Text>
 </Language>

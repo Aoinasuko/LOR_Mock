@@ -28,7 +28,6 @@
   <Text key="Log.SimVertical.Climb.08">{0} stayed on {1}.</Text>
   <Text key="Log.PlantEffects.ApplyCore.01">You</Text>
   <Text key="Log.PlantEffects.ApplyCore.03">Something</Text>
-  <Text key="Log.SimCombat.Harm.01">A second heart saved {0}!</Text>
   <Text key="Log.SimCombat.DamagePart.02">{0} lost {1}!</Text>
   <Text key="Log.SimCombat.DamagePart.03">{0} suffered organ failure!</Text>
   <Text key="Log.SimCombat.Harm.03">{0} (through {1})</Text>
@@ -73,4 +72,6 @@
   <Text key="Log.Fieldwork.Complete.01">You stop {0} after {1} minutes.</Text>
   <Text key="Log.Fieldwork.Complete.02">You spent {1} minutes {0}.</Text>
   <Text key="Log.SimHealth.Injury.02">A scar remains on the {1} of {0}.</Text>
+  <Text key="Log.TraitActions.Intercept.01">{0} reflected the spell!</Text>
+  <Text key="Log.TraitActions.Trigger.01">{0} triggered {1}.</Text>
 </Language>

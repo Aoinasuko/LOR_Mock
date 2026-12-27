@@ -130,7 +130,8 @@ internal sealed partial class Adventure
             preview = Arcana.Impact(preview, power, 0);
             power = 0;
         }
-        string chance = Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Talents.SpellChance(P, Arcana.Skill(f))) : "";
+        string chance = item == null && f.Spell ? ArcText("CastRate", Talents.SpellChance(P, Talents.Difficulty(f))) + "    " :
+            item?.Kind == Kind.Wand && Arcana.Aimed(f) ? Loc.T("UI.ArcaneAim.DrawAim.21", Wands.Accuracy(P, f)) : "";
         string linger = f.Duration > 0 ? Loc.T("UI.ArcaneAim.DrawAim.22", f.Duration) : "";
         if (chance.Length + linger.Length > 0) c.Print(3, line++, chance + linger, Paper);
         foreach (var dose in preview.Effects.OrderBy(d => d.When == Trigger.Stay).Take(5))

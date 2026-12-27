@@ -5,10 +5,12 @@ public partial class Actor
     // Deficits survive equipment changes. HP rates are already included in both maxima.
     public bool HasVitality = true, Unconscious;
     public int VitalLoss;
-    public int MaxVitalHp => HasVitality ? MaxHp[0] + MaxHp[1] : 0;
+    public int MaxVitalHp => HasVitality ? Math.Max(1, MaxHp[0] + MaxHp[1] + Society.Bonus(this, "Vitality")) : 0;
     public int VitalHp => HasVitality ? MaxVitalHp - VitalLoss : 0;
-    public int FaintHp => MaxVitalHp / 5;
-    public int WakeHp => (3 * MaxVitalHp + 9) / 10;
+    internal static int FaintThreshold(int max) => max / 5;
+    internal static int WakeThreshold(int max) => (3 * max + 9) / 10;
+    public int FaintHp => FaintThreshold(MaxVitalHp);
+    public int WakeHp => WakeThreshold(MaxVitalHp);
 }
 
 public static partial class Sim
@@ -18,14 +20,9 @@ public static partial class Sim
 
     internal static void SyncVitality(Actor a)
     {
-        a.Unconscious = a.HasVitality && a.Alive && a.VitalHp >= 0 &&
-            (a.VitalHp <= a.FaintHp || a.Unconscious && a.VitalHp < a.WakeHp);
-        if (a.Unconscious && !AnatomyRules.Failing(a) && !a.WindSpent && a.HasTrait("SecondWind"))
-        {
-            a.WindSpent = true;
-            a.VitalLoss = a.MaxVitalHp / 2;
-            a.Unconscious = false;
-        }
+        int max = a.MaxVitalHp, hp = max - a.VitalLoss;
+        a.Unconscious = a.HasVitality && a.Alive && hp >= 0 && !a.HasTrait("Unyielding") &&
+            (hp <= Actor.FaintThreshold(max) || a.Unconscious && hp < Actor.WakeThreshold(max));
         if (a.Unconscious) a.Sleep = 0;
     }
 

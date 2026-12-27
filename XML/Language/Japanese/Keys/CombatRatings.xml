@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Combat.ArmorUse">{0}で物理攻撃を受ける</Text>
+  <Text key="Combat.ArmorTraining">軽減ダイス数 +{0}　面数 +{1}</Text>
+  <Text key="Combat.Casting">魔法を唱える</Text>
+  <Text key="Combat.CastTraining">詠唱判定 {0}　威力 +{1}</Text>
+  <Text key="Combat.WeightPenalty">二刀流　命中率 −{0}%</Text>
+  <Text key="Combat.WeaponType">それは{0}だ。技能は{1}。</Text>
+  <Text key="Combat.Armor">{0}　部位防御力 {1}　回避力 {2}</Text>
+  <Text key="Combat.Global">全体防御力 {0}</Text>
+  <Text key="Combat.Local">部位防御力</Text>
+  <Text key="Combat.Dual">二刀命中率</Text>
+  <Text key="Combat.Roll">{0}　素材 {1}%　技能 +{2}%　命中度 {3}</Text>
+  <Text key="Combat.Bash">近接 {0}</Text>
+</Language>

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <ArmorDef AbstractID="headBase">
+    <Slot>Head</Slot>
+  </ArmorDef>
   <ArmorDef AbstractID="bodyBase">
     <Slot>Body</Slot>
   </ArmorDef>
   <ArmorDef AbstractID="armsBase">
     <Slot>Arms</Slot>
   </ArmorDef>
-  <ArmorDef AbstractID="shieldBase">
-    <Slot>Shield</Slot>
-  </ArmorDef>
-  <ArmorDef AbstractID="headBase">
-    <Slot>Head</Slot>
-  </ArmorDef>
   <ArmorDef AbstractID="legsBase">
     <Slot>Legs</Slot>
   </ArmorDef>
   <ArmorDef AbstractID="feetBase">
     <Slot>Feet</Slot>
+  </ArmorDef>
+  <ArmorDef AbstractID="shieldBase">
+    <Slot>Shield</Slot>
   </ArmorDef>
   <ArmorDef AbstractID="ringBase">
     <Slot>Ring</Slot>
@@ -27,332 +27,545 @@
   <ArmorDef AbstractID="petBase">
     <Slot>Pet</Slot>
   </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>clothes</ID>
-    <Label>服</Label>
-    <Kana>シャツ</Kana>
-    <Power>1</Power>
-    <Price>11</Price>
-    <Materials>
-      <li><Group>cloth</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>480</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>armor</ID>
-    <Label>鎧</Label>
-    <Kana>アーマー</Kana>
-    <Power>2</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>metal</Group></li>
-      <li><Group>hide</Group></li>
-      <li><Group>wood</Group></li>
-      <li><Group>stone</Group></li>
-    </Materials>
-    <Weight>4400</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>mail</ID>
-    <Label>胴鎧</Label>
-    <Kana>メイル</Kana>
-    <Power>2</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>hide</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>gem</Group></li>
-    </Materials>
-    <Weight>3750</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>plate</ID>
-    <Label>板金鎧</Label>
-    <Kana>プレート</Kana>
-    <Power>3</Power>
-    <Price>16</Price>
-    <Materials>
-      <li><Group>metal</Group></li>
-    </Materials>
-    <Weight>5900</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>coat</ID>
-    <Label>外套</Label>
-    <Kana>コート</Kana>
-    <Power>1</Power>
-    <Price>12</Price>
-    <Materials>
-      <li><Group>cloth</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>1200</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>robe</ID>
-    <Label>法衣</Label>
-    <Kana>ローブ</Kana>
-    <Power>1</Power>
-    <Price>13</Price>
-    <Materials>
-      <li><Group>cloth</Group></li>
-    </Materials>
-    <Weight>550</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>cuirass</ID>
-    <Label>胸甲</Label>
-    <Kana>キュイラス</Kana>
-    <Power>2</Power>
-    <Price>14</Price>
-    <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>hide</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>stone</Group></li>
-      <li><Group>gem</Group></li>
-    </Materials>
-    <Weight>3100</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>tunic</ID>
-    <Label>胴着</Label>
-    <Kana>チュニック</Kana>
-    <Power>1</Power>
-    <Price>12</Price>
-    <Materials>
-      <li><Group>cloth</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>800</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="bodyBase">
-    <ID>chain</ID>
-    <Label>帷子</Label>
-    <Kana>チェインメイル</Kana>
-    <Power>2</Power>
-    <Price>14</Price>
-    <Materials>
-      <li><Group>metal</Group></li>
-    </Materials>
-    <Weight>3600</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="armsBase">
-    <ID>mantle</ID>
-    <Label>肩鎧</Label>
-    <Kana>ポールドロン</Kana>
-    <Power>2</Power>
-    <Price>14</Price>
-    <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>hide</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>stone</Group></li>
-    </Materials>
-    <Weight>1400</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="shieldBase">
-    <ID>shield</ID>
-    <Label>盾</Label>
-    <Kana>シールド</Kana>
-    <Power>2</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>1750</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="shieldBase">
-    <ID>buckler</ID>
-    <Label>小盾</Label>
-    <Kana>バックラー</Kana>
-    <Power>1</Power>
-    <Price>11</Price>
-    <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>metal</Group></li>
-    </Materials>
-    <Weight>650</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="headBase">
-    <ID>helmet</ID>
-    <Label>兜</Label>
-    <Kana>ヘルム</Kana>
-    <Power>2</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>wood</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>1450</Weight>
-  </ArmorDef>
   <ArmorDef Parents="headBase">
     <ID>hat</ID>
     <Label>帽子</Label>
     <Kana>ハット</Kana>
     <Power>1</Power>
-    <Price>11</Price>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Price>9</Price>
+    <Weight>150</Weight>
     <Materials>
       <li><Group>cloth</Group></li>
       <li><Group>hide</Group></li>
     </Materials>
-    <Weight>180</Weight>
+  </ArmorDef>
+  <ArmorDef Parents="headBase">
+    <ID>helmet</ID>
+    <Label>ヘルム</Label>
+    <Kana>ヘルム</Kana>
+    <Power>6</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>18</Price>
+    <Weight>1400</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="headBase">
+    <ID>fairyHat</ID>
+    <Label>フェアリーハット</Label>
+    <Kana>フェアリーハット</Kana>
+    <Power>2</Power>
+    <Evasion>3</Evasion>
+    <Heavy>false</Heavy>
+    <Price>19</Price>
+    <Weight>220</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="headBase">
+    <ID>bunnyEars</ID>
+    <Label>バニーガールの耳</Label>
+    <Kana>バニーイヤー</Kana>
+    <Power>2</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Rare>true</Rare>
+    <Price>30</Price>
+    <Weight>95</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>tunic</ID>
+    <Label>シャツ</Label>
+    <Kana>シャツ</Kana>
+    <Power>1</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Price>10</Price>
+    <Weight>230</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>clothes</ID>
+    <Label>服</Label>
+    <Kana>ドレス</Kana>
+    <Power>2</Power>
+    <Evasion>3</Evasion>
+    <Heavy>false</Heavy>
+    <Price>11</Price>
+    <Weight>480</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>robe</ID>
+    <Label>ローブ</Label>
+    <Kana>ローブ</Kana>
+    <Power>3</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>15</Price>
+    <Weight>720</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>armor</ID>
+    <Label>鎧</Label>
+    <Kana>アーマー</Kana>
+    <Power>10</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>24</Price>
+    <Weight>4800</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+      <li><Group>wood</Group></li>
+      <li><Group>stone</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>mail</ID>
+    <Label>合成鎧</Label>
+    <Kana>コンポジットメイル</Kana>
+    <Power>8</Power>
+    <Evasion>1</Evasion>
+    <Heavy>true</Heavy>
+    <Price>26</Price>
+    <Weight>3400</Weight>
+    <Materials>
+      <li><Group>hide</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>gem</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>cuirass</ID>
+    <Label>軽鎧</Label>
+    <Kana>ライトアーマー</Kana>
+    <Power>5</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>18</Price>
+    <Weight>1800</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>hide</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>stone</Group></li>
+      <li><Group>gem</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>bunnySuit</ID>
+    <Label>バニーガールの衣装</Label>
+    <Kana>バニースーツ</Kana>
+    <Power>3</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Rare>true</Rare>
+    <Price>43</Price>
+    <Weight>370</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="bodyBase">
+    <ID>swimsuit</ID>
+    <Label>スクール水着</Label>
+    <Kana>スクールスイムスーツ</Kana>
+    <Power>2</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Rare>true</Rare>
+    <Price>41</Price>
+    <Weight>200</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="armsBase">
+    <ID>gloves</ID>
+    <Label>手袋</Label>
+    <Kana>グローブ</Kana>
+    <Power>2</Power>
+    <Evasion>3</Evasion>
+    <Heavy>false</Heavy>
+    <Price>10</Price>
+    <Weight>200</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="armsBase">
+    <ID>lightGloves</ID>
+    <Label>軽い手袋</Label>
+    <Kana>ライトグローブ</Kana>
+    <Power>1</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Price>12</Price>
+    <Weight>90</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
   </ArmorDef>
   <ArmorDef Parents="armsBase">
     <ID>bracer</ID>
     <Label>籠手</Label>
     <Kana>ガントレット</Kana>
-    <Power>1</Power>
-    <Price>13</Price>
+    <Power>6</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>15</Price>
+    <Weight>1050</Weight>
     <Materials>
       <li><Group>metal</Group></li>
       <li><Group>hide</Group></li>
       <li><Group>cloth</Group></li>
     </Materials>
-    <Weight>700</Weight>
   </ArmorDef>
-  <ArmorDef Parents="legsBase">
-    <ID>greaves</ID>
-    <Label>脛当て</Label>
-    <Kana>グリーヴ</Kana>
-    <Power>2</Power>
-    <Price>15</Price>
+  <ArmorDef Parents="armsBase">
+    <ID>compositeGauntlets</ID>
+    <Label>合成籠手</Label>
+    <Kana>コンポジットガントレット</Kana>
+    <Power>5</Power>
+    <Evasion>1</Evasion>
+    <Heavy>true</Heavy>
+    <Price>18</Price>
+    <Weight>870</Weight>
     <Materials>
-      <li><Group>wood</Group></li>
       <li><Group>metal</Group></li>
       <li><Group>hide</Group></li>
+      <li><Group>wood</Group></li>
     </Materials>
-    <Weight>1200</Weight>
   </ArmorDef>
   <ArmorDef Parents="legsBase">
     <ID>trousers</ID>
-    <Label>脚衣</Label>
+    <Label>パンツ</Label>
     <Kana>パンツ</Kana>
     <Power>1</Power>
-    <Price>11</Price>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Price>10</Price>
+    <Weight>340</Weight>
     <Materials>
       <li><Group>cloth</Group></li>
       <li><Group>hide</Group></li>
     </Materials>
-    <Weight>430</Weight>
   </ArmorDef>
-  <ArmorDef Parents="feetBase">
-    <ID>boots</ID>
-    <Label>長靴</Label>
-    <Kana>ブーツ</Kana>
-    <Power>1</Power>
-    <Price>13</Price>
+  <ArmorDef Parents="legsBase">
+    <ID>greaves</ID>
+    <Label>グリーヴ</Label>
+    <Kana>グリーヴ</Kana>
+    <Power>7</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>17</Price>
+    <Weight>1550</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="legsBase">
+    <ID>chausses</ID>
+    <Label>ショース</Label>
+    <Kana>ショース</Kana>
+    <Power>4</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>14</Price>
+    <Weight>910</Weight>
     <Materials>
       <li><Group>metal</Group></li>
       <li><Group>hide</Group></li>
       <li><Group>cloth</Group></li>
     </Materials>
-    <Weight>920</Weight>
+  </ArmorDef>
+  <ArmorDef Parents="legsBase">
+    <ID>tights</ID>
+    <Label>タイツ</Label>
+    <Kana>タイツ</Kana>
+    <Power>2</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Rare>true</Rare>
+    <Price>28</Price>
+    <Weight>145</Weight>
+    <Materials>
+      <li><Group>cloth</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="feetBase">
+    <ID>boots</ID>
+    <Label>ブーツ</Label>
+    <Kana>ブーツ</Kana>
+    <Power>3</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>12</Price>
+    <Weight>720</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+      <li><Group>cloth</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="feetBase">
+    <ID>plateBoots</ID>
+    <Label>プレートブーツ</Label>
+    <Kana>プレートブーツ</Kana>
+    <Power>6</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>18</Price>
+    <Weight>1400</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><MaterialID>dragonScale</MaterialID></li>
+    </Materials>
   </ArmorDef>
   <ArmorDef Parents="feetBase">
     <ID>shoes</ID>
-    <Label>靴</Label>
-    <Kana>シューズ</Kana>
-    <Power>1</Power>
-    <Price>12</Price>
+    <Label>合成靴</Label>
+    <Kana>コンポジットシューズ</Kana>
+    <Power>4</Power>
+    <Evasion>1</Evasion>
+    <Heavy>true</Heavy>
+    <Price>15</Price>
+    <Weight>820</Weight>
     <Materials>
       <li><Group>wood</Group></li>
       <li><Group>hide</Group></li>
       <li><Group>cloth</Group></li>
     </Materials>
-    <Weight>450</Weight>
+  </ArmorDef>
+  <ArmorDef Parents="feetBase">
+    <ID>sandals</ID>
+    <Label>わらじ</Label>
+    <Kana>サンダル</Kana>
+    <Power>1</Power>
+    <Evasion>4</Evasion>
+    <Heavy>false</Heavy>
+    <Price>6</Price>
+    <Weight>160</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>cloth</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="shieldBase">
+    <ID>buckler</ID>
+    <Label>バックラー</Label>
+    <Kana>バックラー</Kana>
+    <Power>2</Power>
+    <Evasion>3</Evasion>
+    <Heavy>false</Heavy>
+    <Price>13</Price>
+    <Weight>860</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>metal</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="shieldBase">
+    <ID>shield</ID>
+    <Label>シールド</Label>
+    <Kana>シールド</Kana>
+    <Power>4</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>16</Price>
+    <Weight>1900</Weight>
+    <Materials>
+      <li><Group>wood</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="shieldBase">
+    <ID>knightShield</ID>
+    <Label>騎士盾</Label>
+    <Kana>ナイトシールド</Kana>
+    <Power>6</Power>
+    <Evasion>1</Evasion>
+    <Heavy>true</Heavy>
+    <Price>20</Price>
+    <Weight>2900</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><Group>wood</Group></li>
+      <li><MaterialID>dragonScale</MaterialID></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="shieldBase">
+    <ID>towerShield</ID>
+    <Label>タワーシールド</Label>
+    <Kana>タワーシールド</Kana>
+    <Power>8</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>25</Price>
+    <Weight>4500</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><Group>wood</Group></li>
+      <li><Group>stone</Group></li>
+    </Materials>
   </ArmorDef>
   <ArmorDef Parents="ringBase">
     <ID>ringGuard</ID>
     <Label>指輪</Label>
     <Kana>リング</Kana>
     <Power>1</Power>
+    <Evasion>1</Evasion>
+    <Heavy>false</Heavy>
     <Price>16</Price>
+    <Weight>25</Weight>
     <Materials>
       <li><Group>gem</Group></li>
       <li><Group>metal</Group></li>
     </Materials>
-    <Weight>10</Weight>
+  </ArmorDef>
+  <ArmorDef Parents="ringBase">
+    <ID>compositeRing</ID>
+    <Label>合成指輪</Label>
+    <Kana>コンポジットリング</Kana>
+    <Power>2</Power>
+    <Evasion>0</Evasion>
+    <Heavy>false</Heavy>
+    <Price>22</Price>
+    <Weight>50</Weight>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><Group>gem</Group></li>
+      <li><Group>stone</Group></li>
+    </Materials>
   </ArmorDef>
   <ArmorDef Parents="ringBase">
     <ID>signet</ID>
-    <Label>印章指輪</Label>
-    <Kana>シグネット</Kana>
+    <Label>装飾の指輪</Label>
+    <Kana>オーナメントリング</Kana>
     <Power>1</Power>
-    <Price>16</Price>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>24</Price>
+    <Weight>38</Weight>
     <Materials>
       <li><Group>stone</Group></li>
       <li><Group>metal</Group></li>
       <li><Group>gem</Group></li>
     </Materials>
-    <Weight>18</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="neckBase">
-    <ID>amulet</ID>
-    <Label>護符</Label>
-    <Kana>アミュレット</Kana>
-    <Power>1</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>gem</Group></li>
-      <li><Group>wood</Group></li>
-      <li><Group>metal</Group></li>
-    </Materials>
-    <Weight>45</Weight>
-  </ArmorDef>
-  <ArmorDef Parents="neckBase">
-    <ID>necklace</ID>
-    <Label>首飾り</Label>
-    <Kana>ネックレス</Kana>
-    <Power>1</Power>
-    <Price>15</Price>
-    <Materials>
-      <li><Group>gem</Group></li>
-      <li><Group>metal</Group></li>
-      <li><Group>hide</Group></li>
-    </Materials>
-    <Weight>75</Weight>
   </ArmorDef>
   <ArmorDef Parents="neckBase">
     <ID>collar</ID>
     <Label>首輪</Label>
     <Kana>カラー</Kana>
-    <Power>1</Power>
-    <Price>13</Price>
+    <Power>2</Power>
+    <Evasion>1</Evasion>
+    <Heavy>false</Heavy>
+    <Price>14</Price>
+    <Weight>200</Weight>
     <Materials>
       <li><Group>hide</Group></li>
       <li><Group>metal</Group></li>
       <li><Group>cloth</Group></li>
     </Materials>
-    <Weight>120</Weight>
+  </ArmorDef>
+  <ArmorDef Parents="neckBase">
+    <ID>brooch</ID>
+    <Label>ブローチ</Label>
+    <Kana>ブローチ</Kana>
+    <Power>1</Power>
+    <Evasion>2</Evasion>
+    <Heavy>false</Heavy>
+    <Price>16</Price>
+    <Weight>45</Weight>
+    <Materials>
+      <li><Group>gem</Group></li>
+      <li><Group>metal</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="neckBase">
+    <ID>necklace</ID>
+    <Label>ネックレス</Label>
+    <Kana>ネックレス</Kana>
+    <Power>1</Power>
+    <Evasion>1</Evasion>
+    <Heavy>false</Heavy>
+    <Price>18</Price>
+    <Weight>130</Weight>
+    <Materials>
+      <li><Group>gem</Group></li>
+      <li><Group>metal</Group></li>
+      <li><Group>hide</Group></li>
+    </Materials>
+  </ArmorDef>
+  <ArmorDef Parents="neckBase">
+    <ID>amulet</ID>
+    <Label>アミュレット</Label>
+    <Kana>アミュレット</Kana>
+    <Power>2</Power>
+    <Evasion>1</Evasion>
+    <Heavy>false</Heavy>
+    <Price>20</Price>
+    <Weight>160</Weight>
+    <Materials>
+      <li><Group>gem</Group></li>
+      <li><Group>wood</Group></li>
+      <li><Group>metal</Group></li>
+    </Materials>
   </ArmorDef>
   <ArmorDef Parents="petBase">
     <ID>barding</ID>
     <Label>獣鎧</Label>
     <Kana>バーディング</Kana>
-    <Power>3</Power>
-    <Price>16</Price>
+    <Power>8</Power>
+    <Evasion>0</Evasion>
+    <Heavy>true</Heavy>
+    <Price>22</Price>
+    <Weight>3000</Weight>
     <Materials>
       <li><Group>hide</Group></li>
       <li><Group>metal</Group></li>
       <li><Group>wood</Group></li>
     </Materials>
-    <Weight>2300</Weight>
   </ArmorDef>
   <ArmorDef Parents="petBase">
     <ID>petVest</ID>
     <Label>獣衣</Label>
     <Kana>ペットベスト</Kana>
-    <Power>2</Power>
+    <Power>3</Power>
+    <Evasion>3</Evasion>
+    <Heavy>false</Heavy>
     <Price>14</Price>
+    <Weight>650</Weight>
     <Materials>
       <li><Group>cloth</Group></li>
       <li><Group>hide</Group></li>
     </Materials>
-    <Weight>550</Weight>
   </ArmorDef>
 </Defs>

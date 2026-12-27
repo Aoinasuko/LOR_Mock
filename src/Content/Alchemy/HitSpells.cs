@@ -24,7 +24,7 @@ internal static partial class HitSpells
             throw row.Error(Loc.Text("Runtime.HitSpells.Read.02"));
         if (wound.Length > 0 && effect != Essence.Damage)
             throw row.Error(Loc.Text("Runtime.HitSpells.Read.03"));
-        return new(profile.Id, effect, row.Number("onHitPower", 1, 35), element, wound);
+        return new(profile.Id, effect, row.Number("onHitPower", 1, 40), element, wound);
     }
 
     internal static Formula Roll(Game g, Formula f)
@@ -55,7 +55,7 @@ internal static partial class HitSpells
         string profile = shapes.First(p => (shapeRoll -= p.Weight) < 0).Id;
         int i = rng.Next(f.Effects.Length);
         var doses = f.Effects.ToArray();
-        int power = Math.Clamp(doses[i].Power + rng.Next(-2, 3), 1, 35);
+        int power = doses[i].Power;
         string wound = effect == Essence.Damage ? WoundDefinitions.ForElement(element, doses[i].Seed) : "";
         doses[i] = doses[i] with { OnHit = new(profile, effect, power, element, wound) };
         return f with { Effects = doses };

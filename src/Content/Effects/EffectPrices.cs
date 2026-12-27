@@ -9,7 +9,7 @@ internal static class EffectPrices
     const int Maximum = 20_000;
     internal readonly record struct Range(int Min, int Max)
     {
-        // Use the same strength scale as Exposure.Apply.
+        // The pricing scale saturates independently of amplified spell strength.
         public int At(int power) => Min + ((Max - Min) * (Math.Clamp(power, 1, 35) - 1) + 17) / 34;
     }
 

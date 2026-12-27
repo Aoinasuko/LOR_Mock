@@ -260,8 +260,7 @@ internal static class BodyEffects
                 ClearCurses(a);
                 break;
             case Essence.Staunch:
-                foreach (var w in a.Wounds) w.Staunched = true;
-                a.OpenStumps = 0;
+                Sim.StopBleeding(a);
                 break;
             case Essence.PurgeStone:
                 if (a.Stone <= 0) return;
@@ -316,7 +315,8 @@ internal static class BodyEffects
                 if (a.LatentToxins != null) (a.Toxins ??= []).AddRange(a.LatentToxins);
                 a.LatentToxins = null;
                 a.Onset = 0;
-                a.NervePoison = Math.Max(a.NervePoison, Math.Min(a.Poison, turns));
+                if (!Traits.Blocks(a, Essence.Paralysis))
+                    a.NervePoison = Math.Max(a.NervePoison, Math.Min(a.Poison, turns));
                 break;
             case Essence.Petrify:
                 a.Stone = Math.Max(a.Stone, turns);
@@ -502,7 +502,7 @@ internal static class BodyEffects
                 if (Pick(wands.Where(i => i.Charges > 0)) is not { } discharge) return false;
                 int lost = Math.Min(n, discharge.Charges);
                 discharge.Charges -= lost;
-                a.Paralysis = Math.Max(a.Paralysis, lost);
+                if (!Traits.Blocks(a, Essence.Paralysis)) a.Paralysis = Math.Max(a.Paralysis, lost);
                 break;
             case Essence.ManaSiphon:
                 if (a.Mp == 0 || Pick(wands.Where(i => i.Charges < i.MaxCharges)) is not { } siphon) return false;

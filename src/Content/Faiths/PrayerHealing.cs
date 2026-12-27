@@ -9,7 +9,7 @@ public static partial class Sim
         a.Onset = a.NervePoison = a.Paralysis = a.Stone = 0;
         a.Burning = a.BurnSlot = 0;
         a.IgnitedBy = null;
-        a.Dizziness = a.Confusion = a.Silenced = a.Hallucination = 0;
+        a.Dizziness = a.Confusion = a.Silenced = a.Hallucination = a.Blind = 0;
         a.Drowsy = a.Sleep = 0;
         if (a.CharmTurns > 0 || a.CharmerId != null) ReleaseCharm(g, a);
         // Equipment curses and the penalty for changing faith are separate.

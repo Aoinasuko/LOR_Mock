@@ -66,13 +66,10 @@ internal static partial class DefinitionTables
             Set(counts, "rarity", Id(def), def);
             Table("Enchantments").Add(counts);
         }
-        foreach (string name in new[] { "Normal", "Special" }) Table("Enchantments").Add(new XElement(name));
+        var candidates = new XElement("Candidates");
         foreach (var def in Rows("EnchantmentDef"))
-        {
-            var pool = Table("Enchantments").Element(Value(def,"Pool"));
-            if (pool == null || pool.Name == "Count") throw def.Error(Loc.Text("Runtime.DefinitionJoins.Join.05"));
-            pool.Add(Row(def, Value(def,"Kind"), "Kind", "Pool"));
-        }
+            candidates.Add(Row(def, Value(def, "Kind"), "Kind"));
+        Table("Enchantments").Add(candidates);
 
         foreach (var def in Rows("BeastLimbDef"))
             Table("Bodies").Add(Row(def, Value(def, "Side"), "ID", "Side"));

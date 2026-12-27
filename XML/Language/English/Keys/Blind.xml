@@ -1,0 +1,5 @@
+<Language>
+  <Text key="Blind.Begin">You are blinded!</Text>
+  <Text key="Blind.End">Your sight returns.</Text>
+  <Text key="Blind.Status">Blind {0}</Text>
+</Language>

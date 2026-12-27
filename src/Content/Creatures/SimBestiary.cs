@@ -22,7 +22,8 @@ public static partial class Sim
     public static string BodyPart(Actor a, int slot) =>
         (a.Anatomy ?? CreatureDefinitions.TownRaces[0].Type.Body.Names)[slot];
 
-    public static bool CanFly(Actor a) => a.HasTrait("Floating") || (a.Flies || a.WingFlight) && AnatomyRules.Wings(a);
+    public static bool CanFly(Actor a) => a.HasTrait("Floating") || (a.Flies || a.WingFlight) && AnatomyRules.Wings(a) ||
+        Society.Bonus(a, "Levitation") > 0;
 
     internal static Actor Create(Game g, CreatureDefinition s, int x, int y, int site = 0, int z = 0,
         BossBirth? boss = null, int packBaseLevel = 0, Actor? kindred = null, Parentage? parents = null, int born = -1)

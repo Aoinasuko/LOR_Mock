@@ -14,6 +14,7 @@ internal sealed record EffectDefinition(Essence Id, string Name, string Element,
     public EffectSource Sources { get; init; } = EffectSource.All;
     public Dictionary<(EffectSource, Shape?), EffectPrices.Range> Prices { get; init; } = [];
     public bool Fatal { get; init; }
+    public int CastDifficulty { get; init; }
     public string[] Elements { get; init; } = [Element];
     public bool IgnoresResistance => Id is Essence.SoulBurn or Essence.Vulnerable;
 }
@@ -83,7 +84,7 @@ internal static class SharedEffects
             foreach (var e in root.Elements())
             {
                 if (e.Name != "Effect") throw e.Error(Loc.Text("Runtime.SharedEffects.Load.01"));
-                e.Only("id", "name", "itemName", "element", "elements", "harmful", "risk", "pool", "description", "class", "sources", "fatal");
+                e.Only("id", "name", "itemName", "element", "elements", "harmful", "risk", "pool", "description", "class", "sources", "fatal", "castDifficulty");
                 string key = e.Required("id");
                 var handler = ModHooks.Bind<Effect_Behavior>(e);
                 if (!TryResolve(key, out var id))
@@ -111,6 +112,7 @@ internal static class SharedEffects
                 var definition = new EffectDefinition(id, name, elements[0], e.Flag("harmful"),
                     e.Number("risk", 1, 5), pool, e.Required("description"))
                 {
+                    CastDifficulty = e.IntOr("castDifficulty", 0, 0, 30),
                     Elements = elements, Fatal = e.Flag("fatal"), Sources = ReadSources(e), Prices = EffectPrices.Read(e), ItemName = Loc.Xml(table, key, "itemName", itemName)
                 };
                 if (!definitions.TryAdd(id, definition)) throw e.Error(Loc.T("Runtime.SharedEffects.Load.04", id));

@@ -55,7 +55,6 @@ public sealed class EnemySkill_StealGold : EnemySkill_Behavior
         if (amount <= 0) return;
         target.Gold -= amount;
         caster.ReceiveGold(game, amount);
-        Talents.TrainSpell(game, caster, Id);
         if (target == game.Player) game.Log(Loc.T("ArtsUI.Stolen", amount), LogTone.Danger);
     }
 }

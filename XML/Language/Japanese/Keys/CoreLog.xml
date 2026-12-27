@@ -13,7 +13,6 @@
   <Text key="Log.Commands.Rest.02">宿代が足りない。</Text>
   <Text key="Log.Commands.Meet.01">姿は見えないが、何かいる。</Text>
   <Text key="Log.Containers.GroundItems.01">何も落ちていない。</Text>
-  <Text key="Log.Equipment.ShootBow.01">弓を引くには両手が要る。</Text>
   <Text key="Log.Equipment.ShootBow.02">弓を装備していない。</Text>
   <Text key="Log.Equipment.ShootBow.03">射線が塞がれたか、標的が見えない。</Text>
   <Text key="Log.Errands.Withdraw.01">{0}の依頼を断った。</Text>
@@ -70,9 +69,7 @@
   <Text key="Log.Mana.Reserve.01">{0}を使い切った。</Text>
   <Text key="Log.Mana.Complete.01">魔力が尽き、命を削った！</Text>
   <Text key="Log.Mana.Complete.02">意識を失った。</Text>
-  <Text key="Log.TraitActions.Intercept.01">跳ね返した</Text>
-  <Text key="Log.TraitActions.Intercept.02">吸収した</Text>
-  <Text key="Log.TraitActions.Intercept.03">{0}は魔法を{1}！</Text>
+  <Text key="Log.TraitActions.Intercept.01">{0}は魔法を跳ね返した！</Text>
   <Text key="Log.TraitActions.Trigger.01">{0}の「{1}」が働いた。</Text>
   <Text key="Log.PlantEffects.ApplyCore.01">あなた</Text>
   <Text key="Log.PlantEffects.ApplyCore.03">何か</Text>
@@ -86,7 +83,6 @@
   <Text key="Log.SimAi.Companion.01">{0}は腹をすかせている。</Text>
   <Text key="Log.SimAi.Hunt.01">{0}が獲物を狙っている。</Text>
   <Text key="Log.SimAi.WildlifeTurn.01">{0}の縄張りに入った！</Text>
-  <Text key="Log.SimCombat.Harm.01">{0}は第二心臓で生き延びた！</Text>
   <Text key="Log.SimCombat.DamagePart.02">{0}は{1}を失った！</Text>
   <Text key="Log.SimCombat.DamagePart.03">{0}は臓器不全に陥った！</Text>
   <Text key="Log.SimCombat.Harm.03">{0}（{1}から貫通）</Text>
@@ -181,7 +177,6 @@
   <Text key="Log.Traps.Disarm.01">{0}を解除した。</Text>
   <Text key="Log.Traps.Disarm.02">手元が狂った！</Text>
   <Text key="Log.Vitality.RecoverConsciousness.01">{0}は意識を取り戻した。</Text>
-  <Text key="Log.Weapons.Shoot.01">両手が使えず弓を引けない。</Text>
   <Text key="Log.Weapons.Shoot.02">射線が通らない。</Text>
   <Text key="Log.Weapons.Shoot.03">射る矢を選んでいない。</Text>
   <Text key="Log.Weapons.Blow.03">{0}が発動した！</Text>

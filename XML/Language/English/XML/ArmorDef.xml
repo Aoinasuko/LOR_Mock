@@ -1,29 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="clothes" name="Clothes" />
-  <Def id="armor" name="Armor" />
-  <Def id="mail" name="Mail" />
-  <Def id="plate" name="Plate Armor" />
-  <Def id="coat" name="Coat" />
-  <Def id="robe" name="Robe" />
-  <Def id="cuirass" name="Cuirass" />
-  <Def id="tunic" name="Tunic" />
-  <Def id="chain" name="Chain Shirt" />
-  <Def id="mantle" name="Pauldrons" />
-  <Def id="shield" name="Shield" />
-  <Def id="buckler" name="Buckler" />
-  <Def id="helmet" name="Helmet" />
   <Def id="hat" name="Hat" />
+  <Def id="helmet" name="Helm" />
+  <Def id="fairyHat" name="Fairy hat" />
+  <Def id="bunnyEars" name="Bunny ears" />
+  <Def id="tunic" name="Shirt" />
+  <Def id="clothes" name="Clothes" />
+  <Def id="robe" name="Robe" />
+  <Def id="armor" name="Armor" />
+  <Def id="mail" name="Composite mail" />
+  <Def id="cuirass" name="Light armor" />
+  <Def id="bunnySuit" name="Bunny suit" />
+  <Def id="swimsuit" name="School swimsuit" />
+  <Def id="gloves" name="Gloves" />
+  <Def id="lightGloves" name="Light gloves" />
   <Def id="bracer" name="Gauntlets" />
+  <Def id="compositeGauntlets" name="Composite gauntlets" />
+  <Def id="trousers" name="Pants" />
   <Def id="greaves" name="Greaves" />
-  <Def id="trousers" name="Trousers" />
+  <Def id="chausses" name="Chausses" />
+  <Def id="tights" name="Tights" />
   <Def id="boots" name="Boots" />
-  <Def id="shoes" name="Shoes" />
+  <Def id="plateBoots" name="Plate boots" />
+  <Def id="shoes" name="Composite shoes" />
+  <Def id="sandals" name="Sandals" />
+  <Def id="buckler" name="Buckler" />
+  <Def id="shield" name="Shield" />
+  <Def id="knightShield" name="Knight shield" />
+  <Def id="towerShield" name="Tower shield" />
   <Def id="ringGuard" name="Ring" />
-  <Def id="signet" name="Signet Ring" />
-  <Def id="amulet" name="Amulet" />
-  <Def id="necklace" name="Necklace" />
+  <Def id="compositeRing" name="Composite ring" />
+  <Def id="signet" name="Ornate ring" />
   <Def id="collar" name="Collar" />
+  <Def id="brooch" name="Brooch" />
+  <Def id="necklace" name="Necklace" />
+  <Def id="amulet" name="Amulet" />
   <Def id="barding" name="Barding" />
-  <Def id="petVest" name="Pet Vest" />
+  <Def id="petVest" name="Pet vest" />
 </Language>

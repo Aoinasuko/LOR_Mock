@@ -1,6 +1,6 @@
 # 共通の効能と抽選率
 
-[共通の効能48種](NewSystems/Effects.md)のうち46種がランダム抽選に入る。[用途の指定](EffectFilters.md)　｜　[基礎価格](EffectPrices.md)
+[共通の効能49種](NewSystems/Effects.md)のうち47種がランダム抽選に入る。[用途の指定](EffectFilters.md)　｜　[基礎価格](EffectPrices.md)
 
 ## 魂消耗と生滅のブレス
 
@@ -306,3 +306,9 @@
 | `PoisonMiasma` | 毒の瘴気 | 毒 | 0% | 毎ターン毒ダメージを受け、周囲2マスの仲間にうつる。浄化で治る |
 | `FireMiasma` | 炎の瘴気 | 火炎 | 0% | 毎ターン火炎ダメージを受け、周囲2マスの仲間にうつる。浄化で治る |
 | `FrostMiasma` | 氷の瘴気 | 冷気 | 0% | 毎ターン冷気ダメージを受け、周囲2マスの仲間にうつる。浄化で治る |
+
+## [05_Blind.xml](../XML/EffectDef/05_Blind.xml)　1種
+
+| ID | 名称 | 属性 | 候補入り | 働き |
+|---|---|---|---:|---|
+| `Blind` | [盲目](Perception.md) | 魔法・精神 | 60% | 強度×2ターン、自分のいるマスしか見えなくなる。 |

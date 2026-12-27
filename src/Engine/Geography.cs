@@ -23,31 +23,14 @@ public partial class Game
     };
 
     // Only authored or modified cells are saved. Unmodified countryside and
-    // water are reproducible samples. Each explored 32x32 block costs 128 bytes.
+    // water are reproducible samples. Map memories are independent of this cache.
     public Dictionary<long, Tile> Surface = [], Levels = [];
-    public Dictionary<long, byte[]> Explored = [];
     readonly Dictionary<long, Tile> cache = [];
     static readonly Tile Bedrock = new() { Terrain = Terrain.Rock };
-    static long Block(int x, int y, int z) => Index(x >> 5, y >> 5, z);
-    static int Bit(int x, int y) => (y & 31) * 32 + (x & 31);
 
-    public void Remember(int x, int y, int z, Tile t)
-    {
-        if (t.Seen) return;
-        t.Seen = true;
-        if (t.SiteId != 0 || z != 0 && !t.Aquatic) return;
-        long k = Block(x, y, z);
-        if (!Explored.TryGetValue(k, out var mask)) Explored[k] = mask = new byte[128];
-        int n = Bit(x, y);
-        mask[n >> 3] |= (byte)(1 << (n & 7));
-    }
     Tile Sample(long id, Tile t, int x, int y, int z)
     {
-        if (Explored.TryGetValue(Block(x, y, z), out var mask))
-        {
-            int n = Bit(x, y);
-            t.Seen = (mask[n >> 3] & (1 << (n & 7))) != 0;
-        }
+        t.Seen = Recalled(x, y, z).HasValue;
         return cache[id] = t;
     }
     public Tile Pin(int x, int y)

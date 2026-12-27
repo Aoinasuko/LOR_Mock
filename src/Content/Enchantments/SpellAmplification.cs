@@ -1,12 +1,12 @@
 namespace Resanagia;
 
-// Apply the sum of the equipped percentages once, after additive bonuses.
+// Apply trait and equipment percentages once after additive bonuses.
 // The caster's equipment at the time of casting determines lingering effects.
 internal static class SpellAmplification
 {
     public const string Target = "SpellAmplification";
 
-    public static int Rate(Actor caster) => Society.Bonus(caster, Target);
+    public static int Rate(Actor caster) => Society.Bonus(caster, Target) + Traits.Bonus(caster, TraitKind.SpellPower, "");
 
     static int Scale(int amount, int percent) => amount <= 0 ? amount :
         Math.Max(1, amount + (int)Math.Ceiling(amount * (double)percent / 100));
@@ -31,7 +31,7 @@ internal static class SpellAmplification
     {
         if (!formula.Spell || source != null) return formula;
         int percent = Rate(caster);
-        if (percent == 0) return formula;
+        if (percent == 0 && !formula.Effects.Any(d => d.OnHit != null)) return formula;
         // Exposure adds bonus when each dose actually lands. Store only the
         // difference on a cast-local copy so fields and aim previews agree.
         return formula with
@@ -39,7 +39,7 @@ internal static class SpellAmplification
             Effects = formula.Effects.Select(d => d with
             {
                 Power = Scale(d.Power + bonus, percent) - bonus,
-                OnHit = d.OnHit is { } hit ? hit with { Power = Math.Min(35, Scale(hit.Power, percent)) } : null
+                OnHit = d.OnHit is { } hit ? hit with { Power = Scale(Math.Max(1, hit.Power + bonus), percent) } : null
             }).ToArray()
         };
     }

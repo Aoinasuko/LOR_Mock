@@ -31,11 +31,11 @@ internal sealed partial class Adventure
             var spot = near.FirstOrDefault(s => s.Liquid == l);
             int count = P.Bag.Count(i => !Markets.Unpaid(i) && Discipline.Contents(g, i) == l);
             string label = Column(l.Name, 22) + (spot == null ? SourceName(l) : Loc.T("UI.Research.GatherLiquids.02"));
-            string details = Loc.T("UI.Research.GatherLiquids.03", Flora.Amount(l.Effect, l.Power), count) +
-                Loc.T("UI.Research.GatherLiquids.04", Discipline.Potions(g).Count(f => f.LiquidId == l.Id)) +
-                (l.Id == "water" ? Loc.T("UI.Research.GatherLiquids.05") :
-                Loc.T("UI.Research.GatherLiquids.06", SourceName(l))) +
-                (spot == null ? "" : Loc.T("UI.Research.GatherLiquids.07", Bearing(spot.X, spot.Y)));
+            string details = ArcLines(
+                Loc.T("UI.Research.GatherLiquids.03", Flora.Amount(l.Effect, l.Power), count),
+                Loc.T("UI.Research.GatherLiquids.04", Discipline.Potions(g).Count(f => f.LiquidId == l.Id)),
+                l.Id == "water" ? "" : ArcText("LiquidSource", SourceName(l), Game.TurnsPerDay),
+                spot == null ? "" : Loc.T("UI.Research.GatherLiquids.07", Bearing(spot.X, spot.Y)));
             return new Row(label, details, spot == null ? null : GatherLiquids, spot == null ? Paper : Aqua);
         }), CraftMenu);
     }
@@ -91,8 +91,7 @@ internal sealed partial class Adventure
                 s.LiquidId == f.LiquidId && KnowsSpell(s.Name)) ? Loc.T("UI.Research.ResearchNotes.05") : Loc.T("UI.Research.ResearchNotes.06");
         string plant = g.Plants.Exists(p => p.Id == f.PlantId) ? Discipline.Materials(g, f) : "";
         return ArcLines(ArcText("Origin"), Loc.T("UI.Research.ResearchNotes.07", f.Year, town, known, plant),
-            parent == null ? "" : ArcText("Parent", parent.Year, parent.Name),
-            f.Spell ? Loc.T("UI.Research.ResearchNotes.09") : Loc.T("UI.Research.ResearchNotes.10"));
+            parent == null ? "" : ArcText("Parent", parent.Year, parent.Name));
     }
 
     Row ResearchRecord(Formula f, Action cancel) =>

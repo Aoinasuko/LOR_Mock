@@ -29,6 +29,7 @@
 | `Abilities` | 各 `li` に[固有技](EnemySkills.md)の `AbilityID` または[固定魔法](../XML/FormulaDef/FixedFormulas.xml)の `FormulaID` |
 | `HistoryMagic`・`HistorySkill` | 歴史上の魔法・技能を0個から指定数まで習得。魔法店の魔法使いは魔法、戦士ギルドは技能が最大3個 |
 | `WeaponRate`・`EquipRate` | 武器・防具の所持率。0～100％。武器を固定する場合は `WeaponID` に[武器ID](../XML/WeaponDef/Weapons.xml)を指定 |
+| `Traits` | [種族と生物のフィート](NewSystems/TraitAssignments.md)の ID を `li` に1件ずつ指定する。耐性フィートと生得耐性は合算する |
 | `ElementDef` | 子要素名に[属性ID](../XML/ElementDef/Elements.xml)、値に −20～20 の生得耐性を指定 |
 | `Biomes`・`FlasiaOnly` | 各 `li` に [BiomeDef](../XML/BiomeDef) のIDを指定。`FlasiaOnly` が `true` の敵はフラシアでのみ抽選 |
 | `Bandit` | `true` の敵を盗賊団の候補にする。ダンジョンの通常抽選からは除く |

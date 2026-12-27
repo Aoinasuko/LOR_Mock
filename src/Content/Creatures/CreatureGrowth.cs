@@ -52,6 +52,8 @@ internal static class CreatureGrowth
         }
         foreach (var item in Gear.Equipped(a))
             if (item.Kind == Kind.Weapon && SkillDefinitions.Weapon(item.BaseId) is { } weapon) TrainDefault(weapon);
+            else if (item.Kind == Kind.Armor) TrainDefault(SkillDefinitions.Action(Society.ArmorSkill(item)));
+        if (a.Skills.Count > 0 || a.HistoryMagic > 0) TrainDefault(SkillDefinitions.Action(Talent.Casting));
         foreach (string name in a.Skills)
         {
             string basis = a.Schools?.GetValueOrDefault(name)?.Basis ?? name;

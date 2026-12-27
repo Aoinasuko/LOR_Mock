@@ -26,7 +26,7 @@
     <Chance>12</Chance>
     <LaterChance>100</LaterChance>
     <Relics>
-      <li><Base>coat</Base><Origin>織師{name}が故郷を失い、亡き家族の名を縫い込んで慰霊の場に捧げた。</Origin></li>
+      <li><Base>gloves</Base><Origin>織師{name}が故郷を失い、亡き家族の名を縫い込んで慰霊の場に捧げた。</Origin></li>
       <li><Base>mail</Base><Origin>生き残った鍛冶師{name}が犠牲者を弔うため、仲間の形見を集めて仕立てた。</Origin></li>
     </Relics>
   </RelicEventDef>
@@ -45,7 +45,7 @@
     <Chance>45</Chance>
     <LaterChance>100</LaterChance>
     <Relics>
-      <li><Base>coat</Base><Origin>天文学者{name}が航海の安全を願い、諸島から見える星の並びを刺繍した。</Origin></li>
+      <li><Base>gloves</Base><Origin>天文学者{name}が航海の安全を願い、諸島から見える星の並びを刺繍した。</Origin></li>
     </Relics>
   </RelicEventDef>
   <RelicEventDef>
@@ -66,7 +66,7 @@
     <WonderChance>10</WonderChance>
     <LaterChance>20</LaterChance>
     <Relics>
-      <li><Base>plate</Base><Origin>{nation}の巡察使{name}が検分の旅に備え、名工を招いて作らせた。</Origin></li>
+      <li><Base>knightShield</Base><Origin>{nation}の巡察使{name}が検分の旅に備え、名工を招いて作らせた。</Origin></li>
       <li><Base>dagger</Base><Origin>{nation}の測量師{name}が新しい地図に境界線を刻むために誂えた。</Origin></li>
       <li><Base>spear</Base><Origin>{nation}の護衛隊長{name}が最初の巡回を記念して守護神に奉納した。</Origin></li>
       <li><Base>clothes</Base><Origin>職人{name}が事業の完成を祝い、働いた仲間全員の印を袖に入れた。</Origin></li>

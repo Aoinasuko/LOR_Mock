@@ -34,7 +34,7 @@ public partial class Actor
 
 internal static class Perception
 {
-    internal static bool Invisible(Actor actor) => actor.Invisibility > 0 || actor.HasTrait("Invisible") || actor.HasTrait("IsStealth");
+    internal static bool Invisible(Actor actor) => actor.Invisibility > 0 || actor.HasTrait("IsStealth");
 
     // An innate or temporary sense reaches as far as normal sight. Ranges
     // from different pieces of equipment add together up to the same cap.
@@ -46,7 +46,7 @@ internal static class Perception
         int range = 0;
         foreach (var item in Gear.Equipped(observer))
             if (item.Durability > 0)
-                foreach (var affix in item.Affixes)
+                foreach (var affix in item.GearEffects)
                     if (affix.Kind == AffixKind.Sense && affix.Target == key)
                         range += affix.Value;
         return Math.Min(20, range);
@@ -58,7 +58,7 @@ internal static class Perception
     {
         if (observer == target) return false;
         int distance = sightingDistance ?? observer.Distance(target);
-        if (distance > 1 && AnatomyRules.Sight(observer) is < 20 and var sight && distance > sight) return true;
+        if (distance > 0 && AnatomyRules.Sight(observer) is < 20 and var sight && distance > sight) return true;
         if (!Invisible(target)) return false;
         if (distance > 20) return true;
         if (observer.BodyClock is { CatsEye: > 0 }) return false;
@@ -69,7 +69,7 @@ internal static class Perception
 
     // A sense does not reveal someone through a wall or in an unlit room.
     public static bool Hidden(Game g, Actor target) =>
-        target != g.Player && Invisible(target) && !Sim.CanSee(g, target);
+        target != g.Player && (g.Player.Blind > 0 || Invisible(target)) && !Sim.CanSee(g, target);
 
     // Journals keep historical identity by id. Only the current label is masked.
     public static bool Hidden(Game g, int actorId) => actorId != 0 &&
@@ -77,7 +77,7 @@ internal static class Perception
 
     internal static void Status(Actor a, List<string> lines)
     {
-        if (Invisible(a)) lines.Add(a.HasTrait("Invisible") || a.HasTrait("IsStealth") ? Loc.Text("Runtime.Perception.Status.01") : Loc.Text("Runtime.Perception.Status.01") + a.Invisibility);
+        if (Invisible(a)) lines.Add(a.HasTrait("IsStealth") ? Loc.Text("Runtime.Perception.Status.01") : Loc.Text("Runtime.Perception.Status.01") + a.Invisibility);
         void Add(bool infrared, string label, int turns)
         {
             if (a.HasTrait(infrared ? "Infrared" : "Telepathy")) lines.Add(label);

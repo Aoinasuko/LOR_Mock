@@ -20,8 +20,6 @@
   <Text key="UI.GuildMenu.SpellHall.12">&#10;Reserve a copy for the next delivery.</Text>
   <Text key="UI.GuildMenu.SpellHall.13">Reservation fee {0} G, item sold separately.</Text>
   <Text key="UI.GuildMenu.SpellHall.14">Orders are full until the next delivery.</Text>
-  <Text key="UI.GuildMenu.SpellHall.15"> (book)</Text>
-  <Text key="UI.GuildMenu.SpellHall.16"> (scroll)</Text>
   <Text key="UI.GuildMenu.SpellHall.17">[Tab] Stock / Reserve a book / Reserve a scroll</Text>
   <Text key="Log.Guilds.Restock.01">The {1} in {0} has received “{2}”.</Text>
   <Text key="Log.Guilds.Order.01">book</Text>
@@ -35,8 +33,6 @@
   <Text key="ItemPage.Defense">Defence {0}</Text>
   <Text key="ItemPage.Hunger">Hunger restored {0}</Text>
   <Text key="ItemPage.Type">Type: {0}.</Text>
-  <Text key="ItemPage.OneHand">one hand</Text>
-  <Text key="ItemPage.TwoHands">both hands</Text>
   <Text key="ItemPage.Armor">It is worn on: {0}.</Text>
   <Text key="ItemPage.Coin">These are gold coins.</Text>
   <Text key="ItemPage.Furniture">It is a piece of storage furniture.</Text>

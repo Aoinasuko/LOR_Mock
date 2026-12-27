@@ -2,9 +2,14 @@ namespace Resanagia;
 
 internal static class Scrolls
 {
-    // Printing changes how a spell is delivered, never its original formula or cost of study.
+    // Check the original research before preparing a copy for the reader.
+    internal static bool CanBind(Formula spell) =>
+        spell.Spell && spell.Form == Shape.Self && SharedEffects.Allows(spell, EffectSource.Scroll);
+
     internal static Formula Bind(Formula spell)
     {
+        if (!spell.Id.StartsWith("fixed-", StringComparison.Ordinal) && !CanBind(spell))
+            throw new InvalidOperationException(Loc.T("Runtime.Spellcraft.Inscribe.01", spell.Name));
         if (spell.Form == Shape.Self && spell.Profile == "self" &&
             spell.Range == 0 && spell.Radius == 0 && spell.Duration == 0 &&
             spell.Effects.All(d => d.When == Timing(d) && d.Method == Delivery.Wave &&

@@ -45,11 +45,11 @@ public static partial class Sim
         int magicWard = magic ? Society.Resistance(a, -1, "magic") : 0;
         void WetGear(Item item)
         {
-            if (a.HasTrait("IronGrip") || item.Durability <= 0) return;
+            if (item.Durability <= 0) return;
             int wear = 5;
             if (cold)
             {
-                int Local(string element) => item.Affixes.Where(f => f.Kind == AffixKind.Resist &&
+                int Local(string element) => item.GearEffects.Where(f => f.Kind == AffixKind.Resist &&
                     f.Target == element && !f.Whole).Sum(f => f.Value);
                 wear = Scale(wear, frostWard + Local("cold"));
                 if (magic) wear = Scale(wear, magicWard + Local("magic"));

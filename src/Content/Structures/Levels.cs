@@ -4,6 +4,13 @@ public record Ravine(int X, int Y);
 public partial class Game
 {
     public List<Ravine> Ravines = [];
+    internal Ravine? RavineAt(int x, int y)
+    {
+        foreach (var valley in Ravines)
+            if (Math.Abs(valley.X - x) <= 4 && Math.Abs(valley.Y - y) <= 3) return valley;
+        return null;
+    }
+
     public int DropDepth(int x, int y, int z)
     {
         int depth = 0;

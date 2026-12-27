@@ -1,6 +1,6 @@
 <Language>
   <Text key="Station.Portable">Set it up here. You can pack it up again.</Text>
-  <Text key="Station.Description">Craft on or beside it. Obtaining one teaches its design.</Text>
+  <Text key="Station.Description">Craft on or beside it.</Text>
   <Text key="Station.Shop">Shop equipment. Free to use during business hours. Removing it is theft.</Text>
   <Text key="Station.Own">Craft here or one step away. You can pack it up.</Text>
   <Text key="Station.Closed">Unavailable right now.</Text>

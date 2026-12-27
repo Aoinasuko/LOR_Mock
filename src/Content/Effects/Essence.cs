@@ -35,5 +35,5 @@ public enum Essence
     ElementScar, Hero, Frailty, Lucid, Dementia, EagleEye, Numbness,
     Slow, Relief, DeathSentence, Death, HolyVeil, ItemCurse, RemoveCurse,
     RemoveItemCurse, TurnUndead, ManaHeal, ManaLost, EquipBreak, HolyShield, Sword,
-    ShutterHex, Shutter, Tick,
+    ShutterHex, Shutter, Tick, Blind,
 }

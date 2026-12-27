@@ -51,10 +51,9 @@ internal static class ItemPrefixes
             def is { Effect.Length: > 0 } && def.Effect == item.Effect && !Wonders.IsArtifact(item) &&
             (item.Formula == null || item.Formula.Id.StartsWith("fixed-", StringComparison.Ordinal)))
             return def.Label;
-        if (item.Formula is { Spell: true } spell && item.Kind is Kind.Scroll or Kind.Book or Kind.Wand && !Wonders.IsArtifact(item))
-            return Loc.T("Magic.Written", Loc.Label(spell.Name), KindName(item.Kind));
-        if (item.Formula is { Spell: false } potion && item.Kind == Kind.Potion && potion.Id.StartsWith("potion-"))
-            return potion.Name;
+        if (item.Formula is { } formula && item.Kind is Kind.Scroll or Kind.Book or Kind.Wand or Kind.Potion &&
+            !Wonders.IsArtifact(item) && item.WonderId.Length == 0)
+            return formula.ItemName(item.Kind);
         if (item.Rarity >= Rarity.Legendary || item.Effect == "Blank") return Original();
         switch (item.Kind)
         {

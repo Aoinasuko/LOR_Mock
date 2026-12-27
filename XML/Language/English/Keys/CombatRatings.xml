@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Combat.ArmorUse">Take physical hits in {0}</Text>
+  <Text key="Combat.ArmorTraining">Absorption dice +{0}   Sides +{1}</Text>
+  <Text key="Combat.Casting">Cast spells</Text>
+  <Text key="Combat.CastTraining">Casting {0}   Power +{1}</Text>
+  <Text key="Combat.WeightPenalty">Dual wielding   Hit chance −{0}%</Text>
+  <Text key="Combat.WeaponType">It is a {0}. Skill · {1}</Text>
+  <Text key="Combat.Armor">{0}   Local defense {1}   Evasion {2}</Text>
+  <Text key="Combat.Global">Global defense {0}</Text>
+  <Text key="Combat.Local">Local defense</Text>
+  <Text key="Combat.Dual">Dual hit rate</Text>
+  <Text key="Combat.Roll">{0}   Material {1}%   Skill +{2}%   Aim {3}</Text>
+  <Text key="Combat.Bash">Bash {0}</Text>
+</Language>

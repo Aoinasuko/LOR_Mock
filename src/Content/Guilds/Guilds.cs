@@ -113,7 +113,7 @@ internal static class Guilds
             b.Reservations.Clear();
             foreach (var spell in spells.Values)
             {
-                var kind = rng.Next(2) == 0 || !SharedEffects.Allows(spell, EffectSource.Scroll) ? Kind.Book : Kind.Scroll;
+                var kind = rng.Next(2) == 0 || !Scrolls.CanBind(spell) ? Kind.Book : Kind.Scroll;
                 b.Goods.Add(Spellcraft.Make(g, spell, kind, rng.Next(1, 7)));
             }
         }
@@ -143,15 +143,15 @@ internal static class Guilds
         return true;
     }
 
-    public static int PracticeBonus(Game g, Actor a, string id) => a.Lessons.Count(l => l.WeaponId == id && l.End > g.Turn);
+    public static int PracticeBonus(Game g, Actor a, string id) => a.Lessons.Count(l => l.WeaponId == SkillDefinitions.WeaponKey(id) && l.End > g.Turn);
 
     public static bool Train(Game g, Branch b, ItemDef weapon)
     {
         if (weapon.Kind != Kind.Weapon || !Available(g, b, GuildService.Training)) return false;
         var rule = Rules[b.Guild];
         if (!Pay(g, rule.Fee)) return false;
-        g.Player.Lessons.Add(new(weapon.Id, g.Turn + rule.Turns));
-        g.Log(Loc.T("Log.Guilds.Train.01", weapon.Name, 1 + PracticeBonus(g, g.Player, weapon.Id)));
+        g.Player.Lessons.Add(new(SkillDefinitions.WeaponKey(weapon.Id), g.Turn + rule.Turns));
+        g.Log(Loc.T("Log.Guilds.Train.01", Loc.Label(SkillDefinitions.Weapon(weapon.Id)!.Name), 1 + PracticeBonus(g, g.Player, weapon.Id)));
         return true;
     }
 
@@ -161,7 +161,7 @@ internal static class Guilds
         var rule = Rules[b.Guild];
         if (b.Reservations.Count >= rule.ReservationLimit || b.Reservations.Any(r => r.SpellId == spellId) ||
             Catalogue(g, b).FirstOrDefault(f => f.Id == spellId) is not { } spell ||
-            kind == Kind.Scroll && !SharedEffects.Allows(spell, EffectSource.Scroll) || !Pay(g, rule.Fee)) return false;
+            kind == Kind.Scroll && !Scrolls.CanBind(spell) || !Pay(g, rule.Fee)) return false;
         b.Reservations.Add(new(spell.Id, kind));
         g.Log(Loc.T("Log.Guilds.Order.03", spell.Name, (kind == Kind.Book ? Loc.T("Log.Guilds.Order.01") : Loc.T("Log.Guilds.Order.02")), b.Delivery - Markets.Date(g)));
         return true;

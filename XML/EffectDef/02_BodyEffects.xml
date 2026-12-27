@@ -7,6 +7,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>装備中の武具を一つ破損させる。唯一品は壊れない</Description>
     <Prices>
@@ -25,6 +26,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>凍傷を含む傷と全体HPを全快する。欠損は残る</Description>
     <Prices>
@@ -44,6 +46,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>耐性で防げなければ命を失う</Description>
     <Prices>
@@ -63,6 +66,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>肉体のある生物は威力と同じターン後に死亡する。上限60。浄化で解除できる</Description>
     <Prices>
@@ -82,6 +86,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>同じ階の中心から3マス以内にいる指定種族を消滅させる。遺体は残らない</Description>
     <Prices>
@@ -100,6 +105,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Sources>
       <li>Spell</li>
@@ -120,6 +126,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>死の宣告、瘴気、筋萎縮、熱病、再生封じをまとめて解く</Description>
     <Prices>
@@ -138,6 +145,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>傷の深さを変えずに出血を全て止める</Description>
     <Prices>
@@ -156,6 +164,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>石化を解き、残っていた時間を守護に変える</Description>
     <Prices>
@@ -174,6 +183,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も深い自然治癒可能な傷を、治療が必要な凍傷に変える</Description>
     <Prices>
@@ -192,6 +202,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>部位を傷つけず全体HPを奪い、発生者の意識を回復させる</Description>
     <Prices>
@@ -210,6 +221,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>頭や胴の重傷を、最も余力のある手足に移す。手足には1HPを残す</Description>
     <Prices>
@@ -228,6 +240,7 @@
     <Element>lightning</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>傷を残したまま全体HPを全快し、意識を取り戻す</Description>
     <Prices>
@@ -246,6 +259,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、頭か胴が4分の1以下になると一度だけその部位を治す。死亡後は効かない</Description>
     <Prices>
@@ -264,6 +278,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>残っているMPを燃やし、燃えた量に応じて胴に火傷を負わせる</Description>
     <Prices>
@@ -282,6 +297,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手持ちの杖に持ち主のMPが流れ込み、杖が満ちるまでMPを失う</Description>
     <Prices>
@@ -300,6 +316,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>全体HPを支払い、最もストックの少ない魔法を補充する</Description>
     <Prices>
@@ -318,6 +335,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>守護、命綱、加速、魔力障壁、猫の目を打ち消す</Description>
     <Prices>
@@ -336,6 +354,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>遅効毒を直ちに発症させ、体内の毒の量に応じて神経を麻痺させる</Description>
     <Prices>
@@ -354,6 +373,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、全身が石に変わり行動できなくなる</Description>
     <Prices>
@@ -372,6 +392,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、飛行能力を失い、高所から落ちる危険が生じる</Description>
     <Prices>
@@ -390,6 +411,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>既にある浅い傷を切り広げる。深さ6以上で出血する</Description>
     <Prices>
@@ -408,6 +430,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>頭に打撲を負い、頭の負傷が重いほど全体HPへの衝撃が増す</Description>
     <Prices>
@@ -426,6 +449,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>携帯する明かりを消し、残り時間に応じて発生者のMPを回復する</Description>
     <Prices>
@@ -444,6 +468,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手にした武器を足元に落とす</Description>
     <Prices>
@@ -462,6 +487,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一番丈夫な装備から一番傷んだ装備へ耐久を分ける</Description>
     <Prices>
@@ -480,6 +506,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>武具の負の付与効果を一つ正に変える</Description>
     <Prices>
@@ -498,6 +525,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>武具から有利な付与効果を一つ取り除く</Description>
     <Prices>
@@ -516,6 +544,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物と装備のうち、名前を覚えた品をまとめて鑑定する</Description>
     <Prices>
@@ -534,6 +563,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>魔法書か巻物を白紙に変え、失われた文字から発生者がMPを得る</Description>
     <Prices>
@@ -552,6 +582,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>水の届く薬の効能を残しながら威力を半減する</Description>
     <Prices>
@@ -570,6 +601,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一つの容器に防水性を与え、中身を水から守る</Description>
     <Prices>
@@ -588,6 +620,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物から数点を足元に落とす。容器、使用中の檻、唯一品は残る</Description>
     <Prices>
@@ -606,6 +639,7 @@
     <Element>lightning</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>残量の多い杖から空の杖へ使用回数を移す</Description>
     <Prices>
@@ -624,6 +658,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>杖の残り回数を放電させ、失った回数だけ持ち主を感電させる</Description>
     <Prices>
@@ -642,6 +677,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>術ごとに決まった材質の矢を一束、足元に作る</Description>
     <Prices>
@@ -660,6 +696,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>食料一つが腐り、満腹度の回復量が半減して毒を帯びる</Description>
     <Prices>
@@ -678,6 +715,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手にした刃物の耐久を5削って武器レベルを上げる</Description>
     <Prices>
@@ -696,6 +734,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>防具の部位耐性を一つ、全身を守る耐性に変える</Description>
     <Prices>
@@ -714,6 +753,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物の鑑定済みの壊れた武具を一つ、作業台なしで素材に戻す</Description>
     <Prices>
@@ -732,6 +772,7 @@
     <Element>poison</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>体内の毒と遅効毒を消化し、満腹度を回復する。麻痺毒は残る</Description>
     <Prices>
@@ -750,6 +791,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲2マスの敵味方を問わず、眠りと眠気を取り除く</Description>
     <Prices>
@@ -768,6 +810,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、筋力が5低下する</Description>
     <Prices>
@@ -786,6 +829,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>3ターンごとに頭を熱が襲う。水に入ると治まる</Description>
     <Prices>
@@ -804,6 +848,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、睡眠中も含めて傷の自然治癒を止める</Description>
     <Prices>
@@ -822,6 +867,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>効能ごとに決まった行動技能の経験を得る</Description>
     <Prices>
@@ -840,6 +886,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も訓練した行動技能から経験の一部を失う</Description>
     <Prices>
@@ -858,6 +905,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>基礎値が最も低い能力に経験を得る</Description>
     <Prices>
@@ -876,6 +924,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最大10MPを消費し、一定時間、消費量と同じ段階の魔法耐性を得る</Description>
     <Prices>

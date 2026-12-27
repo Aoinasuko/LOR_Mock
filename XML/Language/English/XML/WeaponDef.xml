@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Def id="sword" name="Sword" />
-  <Def id="dagger" name="Dagger" />
-  <Def id="greatsword" name="Greatsword" />
-  <Def id="mace" name="Mace" />
-  <Def id="staff" name="Staff" />
-  <Def id="spear" name="Spear" />
-  <Def id="axe" name="Hatchet" />
-  <Def id="hammer" name="Warhammer" />
   <Def id="longsword" name="Longsword" />
-  <Def id="rapier" name="Rapier" />
-  <Def id="greataxe" name="Greataxe" />
-  <Def id="cleaver" name="Machete" />
+  <Def id="greatsword" name="Greatsword" />
   <Def id="katana" name="Katana" />
-  <Def id="scythe" name="Scythe" />
-  <Def id="halberd" name="Halberd" />
-  <Def id="bow" name="Bow" />
+  <Def id="dagger" name="Dagger" />
+  <Def id="scimitar" name="Scimitar" />
+  <Def id="kukri" name="Kukri" />
+  <Def id="cutlass" name="Cutlass" />
   <Def id="kitchenKnife" name="Kitchen knife" />
+  <Def id="staff" name="Staff" />
+  <Def id="mace" name="Mace" />
+  <Def id="hammer" name="Hammer" />
+  <Def id="greatHammer" name="Maul" />
+  <Def id="spear" name="Spear" />
+  <Def id="halberd" name="Halberd" />
+  <Def id="naginata" name="Naginata" />
+  <Def id="lance" name="Lance" />
+  <Def id="bow" name="Bow" />
+  <Def id="shortbow" name="Shortbow" />
+  <Def id="longbow" name="Longbow" />
+  <Def id="crossbow" name="Crossbow" />
 </Language>

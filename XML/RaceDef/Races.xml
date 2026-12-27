@@ -4,6 +4,7 @@
     <ID>human</ID>
     <Traits>
       <li>IsHuman</li>
+      <li>GrowthStrength</li>
     </Traits>
     <Label>人間</Label>
     <HPRate>100</HPRate>
@@ -28,17 +29,18 @@
     <Aptitudes>
       <li><Skill>felling</Skill><Start>3</Start><Rate>125</Rate></li>
       <li><Skill>subdue</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>longsword</Skill><Start>3</Start><Rate>135</Rate></li>
-      <li><Skill>katana</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li><Skill>sword</Skill><Start>3</Start><Rate>135</Rate></li>
       <li><Skill>cleansingLight</Skill><Start>2</Start><Rate>120</Rate></li>
       <li><Skill>venomIceSpear</Skill><Rate>80</Rate></li>
-      <li><Skill>scythe</Skill><Rate>85</Rate></li>
+      <li><Skill>spear</Skill><Rate>85</Rate></li>
+      <li><Skill>heavyArmor</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
     <ID>elf</ID>
     <Traits>
-      <li>IsElf</li>
+      <li>GrowthIntellect</li>
+      <li>WardCold</li>
     </Traits>
     <Label>エルフ</Label>
     <HPRate>80</HPRate>
@@ -66,20 +68,22 @@
       <li><Skill>detection</Skill><Start>2</Start><Rate>120</Rate></li>
       <li><Skill>farming</Skill><Start>3</Start><Rate>125</Rate></li>
       <li><Skill>bow</Skill><Start>4</Start><Rate>150</Rate></li>
-      <li><Skill>rapier</Skill><Start>3</Start><Rate>125</Rate></li>
+      <li><Skill>sword</Skill><Start>3</Start><Rate>125</Rate></li>
       <li><Skill>taming</Skill><Start>3</Start><Rate>130</Rate></li>
       <li><Skill>alchemy</Skill><Start>2</Start><Rate>120</Rate></li>
       <li><Skill>heal</Skill><Start>3</Start><Rate>140</Rate></li>
       <li><Skill>frost</Skill><Start>2</Start><Rate>120</Rate></li>
-      <li><Skill>hammer</Skill><Rate>70</Rate></li>
+      <li><Skill>mace</Skill><Rate>70</Rate></li>
       <li><Skill>armorSmith</Skill><Rate>75</Rate></li>
       <li><Skill>scorchingBreath</Skill><Rate>85</Rate></li>
+      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
     <ID>dwarf</ID>
     <Traits>
-      <li>IsDwarf</li>
+      <li>GrowthEndurance</li>
+      <li>WardFire</li>
     </Traits>
     <Label>ドワーフ</Label>
     <HPRate>100</HPRate>
@@ -110,18 +114,19 @@
       <li><Skill>weaponSmith</Skill><Start>4</Start><Rate>150</Rate></li>
       <li><Skill>armorSmith</Skill><Start>4</Start><Rate>150</Rate></li>
       <li><Skill>toolmaking</Skill><Start>3</Start><Rate>125</Rate></li>
-      <li><Skill>hammer</Skill><Start>4</Start><Rate>145</Rate></li>
-      <li><Skill>greataxe</Skill><Start>3</Start><Rate>130</Rate></li>
+      <li><Skill>mace</Skill><Start>4</Start><Rate>145</Rate></li>
       <li><Skill>scorchingBreath</Skill><Start>2</Start><Rate>115</Rate></li>
       <li><Skill>swimming</Skill><Rate>70</Rate></li>
       <li><Skill>bow</Skill><Rate>80</Rate></li>
       <li><Skill>thunder</Skill><Rate>70</Rate></li>
+      <li><Skill>heavyArmor</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
     <ID>gnome</ID>
     <Traits>
-      <li>IsGnome</li>
+      <li>GrowthMagic</li>
+      <li>WardLightning</li>
     </Traits>
     <Label>ノーム</Label>
     <HPRate>100</HPRate>
@@ -151,17 +156,19 @@
       <li><Skill>toolmaking</Skill><Start>4</Start><Rate>145</Rate></li>
       <li><Skill>binding</Skill><Start>3</Start><Rate>130</Rate></li>
       <li><Skill>mixing</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>staff</Skill><Start>2</Start><Rate>120</Rate></li>
+      <li><Skill>mace</Skill><Start>2</Start><Rate>120</Rate></li>
       <li><Skill>identify</Skill><Start>4</Start><Rate>140</Rate></li>
       <li><Skill>calligraphy</Skill><Start>2</Start><Rate>125</Rate></li>
-      <li><Skill>greatsword</Skill><Rate>65</Rate></li>
+      <li><Skill>sword</Skill><Rate>65</Rate></li>
       <li><Skill>subdue</Skill><Rate>75</Rate></li>
+      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
     <ID>hobbit</ID>
     <Traits>
-      <li>IsHobbit</li>
+      <li>GrowthDexterity</li>
+      <li>WardPoison</li>
     </Traits>
     <Label>ホビット</Label>
     <HPRate>100</HPRate>
@@ -194,14 +201,16 @@
       <li><Skill>dagger</Skill><Start>3</Start><Rate>130</Rate></li>
       <li><Skill>light</Skill><Start>2</Start><Rate>120</Rate></li>
       <li><Skill>weaponSmith</Skill><Rate>80</Rate></li>
-      <li><Skill>halberd</Skill><Rate>65</Rate></li>
+      <li><Skill>spear</Skill><Rate>65</Rate></li>
       <li><Skill>shock</Skill><Rate>75</Rate></li>
+      <li><Skill>lightArmor</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
     <ID>fairy</ID>
     <Traits>
       <li>IsFairy</li>
+      <li>GrowthCharisma</li>
     </Traits>
     <Label>フェアリー</Label>
     <HPRate>50</HPRate>
@@ -231,11 +240,11 @@
       <li><Skill>thunder</Skill><Start>3</Start><Rate>145</Rate></li>
       <li><Skill>binding</Skill><Start>3</Start><Rate>135</Rate></li>
       <li><Skill>taming</Skill><Start>3</Start><Rate>130</Rate></li>
-      <li><Skill>staff</Skill><Start>2</Start><Rate>125</Rate></li>
+      <li><Skill>mace</Skill><Start>2</Start><Rate>125</Rate></li>
       <li><Skill>weaponSmith</Skill><Rate>60</Rate></li>
       <li><Skill>armorSmith</Skill><Rate>65</Rate></li>
-      <li><Skill>greataxe</Skill><Rate>50</Rate></li>
       <li><Skill>leatherMist</Skill><Rate>75</Rate></li>
+      <li><Skill>casting</Skill><Start>2</Start><Rate>120</Rate></li>
     </Aptitudes>
   </RaceDef>
   <RaceDef>
@@ -262,10 +271,14 @@
     <Heritage>夜目の利く大きな瞳</Heritage>
     <Traits>
       <li>IsGoblin</li>
+      <li>Infrared</li>
     </Traits>
   </RaceDef>
   <RaceDef>
     <ID>orc</ID>
+    <Traits>
+      <li>GrowthStrength</li>
+    </Traits>
     <Label>オーク</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -289,6 +302,9 @@
   </RaceDef>
   <RaceDef>
     <ID>nymph</ID>
+    <Traits>
+      <li>GrowthCharisma</li>
+    </Traits>
     <Label>ニンフ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -387,6 +403,10 @@
   </RaceDef>
   <RaceDef>
     <ID>giant</ID>
+    <Traits>
+      <li>GrowthStrength</li>
+      <li>Toughness1</li>
+    </Traits>
     <Label>巨人</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -410,6 +430,9 @@
   </RaceDef>
   <RaceDef>
     <ID>demon</ID>
+    <Traits>
+      <li>IsDevil</li>
+    </Traits>
     <Label>悪魔</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -455,6 +478,7 @@
     <Heritage>伸び縮みする粘体</Heritage>
     <Traits>
       <li>Painless</li>
+      <li>Bloodless</li>
       <li>WoundDef_Cut</li>
       <li>WoundDef_Poke</li>
     </Traits>
@@ -540,6 +564,7 @@
       <li>Painless</li>
       <li>Floating</li>
       <li>IsStealth</li>
+      <li>Bloodless</li>
     </Traits>
     <Label>亡霊</Label>
     <HPRate>100</HPRate>
@@ -568,6 +593,7 @@
       <li>IsUndead</li>
       <li>Breathless</li>
       <li>Painless</li>
+      <li>Bloodless</li>
     </Traits>
     <Label>ゾンビ</Label>
     <HPRate>100</HPRate>
@@ -596,6 +622,7 @@
       <li>IsUndead</li>
       <li>Breathless</li>
       <li>Painless</li>
+      <li>Bloodless</li>
     </Traits>
     <Label>骸骨</Label>
     <HPRate>100</HPRate>
@@ -759,7 +786,7 @@
   <RaceDef>
     <ID>elephant</ID>
     <Traits>
-      <li>ThickSkin</li>
+      <li>Toughness1</li>
     </Traits>
     <Label>ゾウ</Label>
     <HPRate>100</HPRate>
@@ -1083,6 +1110,9 @@
   </RaceDef>
   <RaceDef>
     <ID>bat</ID>
+    <Traits>
+      <li>BlindDef</li>
+    </Traits>
     <Label>コウモリ</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -1339,6 +1369,10 @@
   </RaceDef>
   <RaceDef>
     <ID>mindFlayer</ID>
+    <Traits>
+      <li>Telepathy</li>
+      <li>HallucinationDef</li>
+    </Traits>
     <Label>マインドフレア</Label>
     <HPRate>100</HPRate>
     <MPRate>100</MPRate>
@@ -1386,6 +1420,7 @@
       <li>CantMove</li>
       <li>Painless</li>
       <li>NoNeedFood</li>
+      <li>Bloodless</li>
     </Traits>
   </RaceDef>
   <RaceDef>

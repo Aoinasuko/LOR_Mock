@@ -72,6 +72,14 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
             body.Flag("armed"), slots, optional, parents, chances) { Attacks = AttackMethods.SetId(body, "unarmed") };
     }
 
+    // Scale the anatomical base before endurance and race modifiers. A small
+    // creature's head and organs remain correspondingly small.
+    internal int BaseHealth(int hp, int index)
+    {
+        int scale = index switch { 0 => 140, 1 => 150, _ => 125 };
+        return Math.Max(1, (int)(((long)hp * Percent[index] * scale + 5000) / 10000));
+    }
+
     public void Build(Actor a, int hp, bool flies)
     {
         int n = Slots.Length - (OptionalWings && !flies ? 2 : 0);
@@ -87,6 +95,6 @@ internal sealed record BodyDefinition(string[] Names, int[] Percent, bool Armed,
         a.Prostheses = 0;
         a.OrganSource = null;
         a.MindLimb = 0;
-        for (int i = 0; i < n; i++) a.Hp[i] = a.MaxHp[i] = Math.Max(1, hp * Percent[i] / 100);
+        for (int i = 0; i < n; i++) a.Hp[i] = a.MaxHp[i] = BaseHealth(hp, i);
     }
 }

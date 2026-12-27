@@ -196,6 +196,7 @@
   <Def id="Enhance" itemName="Enhancement" />
   <Def id="Charm" name="Charm" itemName="Charm" description="Tame an animal or monster. Townsfolk and unique creatures are immune. On yourself, lose control of your actions." />
   <Def id="Hallucination" name="Hallucination" itemName="Hallucination" description="Creatures and plants appear in different guises. Others stagger at random." />
+  <Def id="Blind" name="Blindness" itemName="Blindness" description="Only your own tile is visible." />
   <Def id="ShockMiasma" name="Lightning Miasma" itemName="Lightning Miasma" description="Deals lightning damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
   <Def id="PoisonMiasma" name="Venomous Miasma" itemName="Venomous Miasma" description="Deals poison damage each turn and spreads to allies within two tiles. Purification lifts the curse." />
   <Def id="FireMiasma" name="Flame Miasma" itemName="Flame Miasma" description="Deals fire damage each turn and spreads to allies within two tiles. Purification lifts the curse." />

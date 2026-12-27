@@ -53,7 +53,7 @@ public static partial class Sim
         var wound = new Wound
         {
             Slot = slot, Loss = dealt, Id = rule.Id, Source = source, Turn = g.Turn, InflictedBy = attacker?.Id,
-            Resisted = resisted, Staunched = !a.HasVitality || a.HasTrait("Bloodless") || a.HasTrait("IsUndead")
+            Resisted = resisted, Staunched = !a.HasBlood
         };
         a.Wounds.Add(wound);
         if (Ally(a) && wound.Bleeding && CanBleed(a))
@@ -148,14 +148,15 @@ public static partial class Sim
     }
 
     // Resolve doses in order. Curing one poison must not transfer its source to another dose.
-    internal static void AddPoison(Actor a, int amount, Actor? source = null, bool delayed = false)
+    internal static bool AddPoison(Actor a, int amount, Actor? source = null, bool delayed = false)
     {
-        if (amount <= 0 || Traits.Blocks(a, Essence.Poison)) return;
+        if (amount <= 0 || Traits.Blocks(a, Essence.Poison)) return false;
         if (delayed && a.Onset == 0) a.Onset = 6;
         var doses = delayed ? a.LatentToxins ??= [] : a.Toxins ??= [];
         if (doses.Count > 0 && doses[^1].Source == source?.Id)
             doses[^1] = new(source?.Id, doses[^1].Amount + amount);
         else doses.Add(new(source?.Id, amount));
+        return true;
     }
 
     static int RemovePoison(ref List<PoisonDose>? doses, int power)
@@ -290,6 +291,8 @@ public static partial class Sim
         if (a.Confusion > 0) a.Confusion--;
         if (a.Hallucination > 0 && --a.Hallucination == 0 && a == g.Player)
             g.Log(Loc.T("Hallucination.End"));
+        if (a.Blind > 0 && --a.Blind == 0 && a == g.Player)
+            g.Log(Loc.T("Blind.End"));
         if (a.Drowsy > 0) a.Drowsy--;
         TickCharm(g, a);
         if (a.Paralysis > 0) a.Paralysis--;
@@ -327,6 +330,7 @@ public static partial class Sim
         if (MartialArts.Guarding(a)) text.Add(Loc.T("ArtsUI.Guarding", a.GuardTurns));
         if (a.DivineWrath > 0) text.Add(Loc.T("Faith.Wrath", a.DivineWrath));
         if (a.Hallucination > 0) text.Add(Loc.T("Hallucination.Status", a.Hallucination));
+        if (a.Blind > 0) text.Add(Loc.T("Blind.Status", a.Blind));
         if (includeVitals && AnatomyRules.Failing(a)) text.Add(Loc.T("Text.SimHealth.Statuses.01", AnatomyRules.LossPerTurn(g, a)));
         if (a.MindLimb > 0) text.Add(Loc.T("Text.SimHealth.Statuses.02", a.MindLimb));
         if (AnatomyRules.Sight(a) == 1) text.Add(Loc.T("Text.SimHealth.Statuses.03"));

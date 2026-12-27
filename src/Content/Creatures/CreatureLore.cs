@@ -43,7 +43,7 @@ internal static class CreatureLore
     };
 
     static bool Awake(Game g) => !g.AwaitingHeir && g.Player.Alive && !g.Player.Unconscious &&
-        g.Player.Sleep == 0 && g.Player.Hallucination == 0;
+        g.Player.Sleep == 0 && g.Player.Hallucination == 0 && g.Player.Blind == 0;
 
     public static void Observe(Game g, Actor a)
     {

@@ -59,13 +59,12 @@ internal static partial class ModHooks
         Register(typeof(Effect_Enhance));
         Register(typeof(Effect_Charm));
         Register(typeof(Effect_Hallucination));
+        Register(typeof(Effect_Blind));
         Register(typeof(Effect_Miasma));
         Register(typeof(EnemySkill_CatsEye));
         Register(typeof(EnemySkill_ShatterHex));
         Register(typeof(EnemySkill_StealGold));
-        Register(typeof(Trait_Regenerate));
         Register(typeof(Trait_IsFairy));
-        Register(typeof(Trait_FastMind));
         foreach (var pack in ContentPacks.Ordered)
         {
             if (pack.IsCore || !pack.AllowCode) continue;

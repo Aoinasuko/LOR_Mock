@@ -6,7 +6,7 @@ internal sealed partial class Adventure
 {
     int diagramZ, stair;
     const int StairPage = 5;
-    Ravine? Valley => g.Ravines.Find(r => Math.Abs(r.X - P.X) <= 4 && Math.Abs(r.Y - P.Y) <= 3);
+    Ravine? Valley => g.RavineAt(P.X, P.Y);
     bool HasLevels => !Here.Aquatic && (Here.Rope != null || Here.BuiltSteps || Here.Mine || P.Z != 0 || Local?.EndZ is < 0 or > 0 || Valley != null);
     bool PlayerStorey => P.Z > 0 && Local == null || Here.StairAbove != null && P.Z == 0 && Local?.EndZ is null or 0;
     string LevelSite => PlayerStorey ? Loc.T("UI.Floors.LevelSite.01") : Here.Mine ? Loc.T("UI.Floors.LevelSite.02") : Local?.Name ?? Loc.T("UI.Floors.LevelSite.03");
@@ -39,36 +39,32 @@ internal sealed partial class Adventure
         }
     }
 
-    // The current town plan is public. Other floors still require exploration.
-    bool Charted(int x, int y, int z)
+    bool OnChart(int x, int y, int z, TerrainMark mark)
     {
-        if (!g.Inside(x, y, z)) return false;
-        var t = g.At(x, y, z);
-        bool onRope = x == P.X && y == P.Y && Here.Rope?.Connects(z) == true;
-        bool same = Here.Mine || PlayerStorey
-            ? z == 0 || (z < 0 ? t.Mine : t.BuiltLevel || t.Open && t.SiteId == 0 || t.BridgeMaterial != null)
-            : t.SiteId == Here.SiteId && (z == 0 || t.Mine == Here.Mine);
-        return (same || onRope) && (t.Seen || z == P.Z && (Local?.IsTown == true || Sim.CanSee(g, x, y)));
+        if (x == P.X && y == P.Y && Here.Rope?.Connects(z) == true) return true;
+        return Here.Mine || PlayerStorey
+            ? z == 0 || (z < 0 ? mark.Mine : mark.Built)
+            : mark.SiteId == Here.SiteId && (z == 0 || mark.Mine == Here.Mine);
     }
+
     List<(int X, int Y, int Dz)> Stairs(int z)
     {
         var (cx, cy, _, _) = Bounds3D;
+        var site = Local;
+        bool town = site is { IsTown: true };
+        var signs = town && z == P.Z ? TownSigns(site!, z) : [];
+        int rx = town ? site!.RadiusX : 6, ry = town ? site!.RadiusY : 5;
+        if (town) (cx, cy) = (site!.X, site.Y);
         List<(int X, int Y, int Dz)> list = [];
-        if (Local is { IsTown: true } town)
-        {
-            foreach (var (x, y, tile) in g.Cells(town, z)) Add(x, y, tile);
-        }
-        else
-            for (int y = cy - 5; y <= cy + 5; y++) for (int x = cx - 6; x <= cx + 6; x++)
-                Add(x, y, g.At(x, y, z));
+        for (int y = cy - ry; y <= cy + ry; y++)
+            for (int x = cx - rx; x <= cx + rx; x++)
+            {
+                if (TerrainAt(x, y, z, site, signs, out _) is not { } mark ||
+                    !mark.Up && !mark.Down || !OnChart(x, y, z, mark)) continue;
+                if (mark.Up) list.Add((x, y, 1));
+                if (mark.Down) list.Add((x, y, -1));
+            }
         return list;
-
-        void Add(int x, int y, Tile t)
-        {
-            if ((!t.Up && !t.Down) || !Charted(x, y, z)) return;
-            if (t.Up) list.Add((x, y, 1));
-            if (t.Down) list.Add((x, y, -1));
-        }
     }
     void OpenFloors()
     {
@@ -82,13 +78,16 @@ internal sealed partial class Adventure
             // Search the connected tunnel, including ladders beyond the chart.
             var queue = new Queue<(int X, int Y)>();
             var visited = new HashSet<(int, int)> { (P.X, P.Y) };
+            Dictionary<(int, int), Facility> signs = [];
+            var site = Local;
             queue.Enqueue((P.X, P.Y));
             while (queue.TryDequeue(out var tile))
             {
-                var step = g.At(tile.X, tile.Y, P.Z);
-                if (P.Z < 0 ? step.Up : step.Down) { GoToStair((tile.X, tile.Y, -Math.Sign(P.Z))); return; }
+                var step = TerrainAt(tile.X, tile.Y, P.Z, site, signs, out _);
+                if (P.Z < 0 ? step?.Up == true : step?.Down == true) { GoToStair((tile.X, tile.Y, -Math.Sign(P.Z))); return; }
                 for (int y = tile.Y - 1; y <= tile.Y + 1; y++) for (int x = tile.X - 1; x <= tile.X + 1; x++)
-                    if (visited.Add((x, y)) && SafeStep(g.At(x, y, P.Z)) && Charted(x, y, P.Z))
+                    if (visited.Add((x, y)) && TerrainAt(x, y, P.Z, site, signs, out _) is { } known &&
+                        OnChart(x, y, P.Z, known) && SafeStep(g.At(x, y, P.Z)))
                         queue.Enqueue((x, y));
             }
             g.Log(Loc.T("Log.Floors.TowardSurface.01")); return;
@@ -165,25 +164,24 @@ internal sealed partial class Adventure
                 continue;
             }
             c.Center(left + 1, 9, 38, main ? "[" + Game.LevelName(z) + "]" : Game.LevelName(z), main ? Aqua : Dim);
-            var signs = Local is { IsTown: true } town ? TownSigns(town, z) : [];
+            var site = Local;
+            var signs = z == P.Z && site is { IsTown: true } town ? TownSigns(town, z) : [];
             bool any = false;
             for (int dy = -5; dy <= 5; dy++) for (int dx = -6; dx <= 6; dx++)
             {
                 int x = b.X + dx, y = b.Y + dy;
-                if (!Charted(x, y, z)) continue;
+                if (TerrainAt(x, y, z, site, signs, out var current) is not { } mark || !OnChart(x, y, z, mark)) continue;
                 any = true;
-                Tile t = g.At(x, y, z);
-                var (glyph, fg) = MapTile(g, Local, t, x, y, z, 1);
-                if (Heritage.At(g, x, y, z) is { } decor) (glyph, fg) = (decor.Glyph, decor.Color);
-                if (t.Terrain != Terrain.Door && Construction.At(g, x, y, z) is { } work) (glyph, fg) = (work.Glyph, work.Color);
-                if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
-                if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
-                else if (signs.TryGetValue((x, y), out var sign)) (glyph, fg) = FacilityMark(sign);
-                if (t.Trap is { Found: true }) (glyph, fg) = ('^', Coral);
-                if (main && t.Rope == null && (t.Up || t.Down))
-                    fg = stair < steps.Count && steps[stair].X == x && steps[stair].Y == y ? Sun : Dim;
+                var (glyph, fg, bg) = (mark.Glyph, mark.Color, mark.Background);
+                if (current == null)
+                {
+                    fg = Mix(Ink.Void, fg, .35);
+                    bg = Mix(Ink.Void, bg, .35);
+                }
+                if (main && stair < steps.Count && steps[stair].X == x && steps[stair].Y == y && !mark.RopeUp && !mark.RopeDown)
+                    fg = Sun;
                 if (P.Distance(x, y, z) == 0) { glyph = '@'; fg = Aqua; }
-                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), t.Stall ? StallColor(t, main) : -1, span: 2);
+                c.Put(left + 19 + 2 * dx, 17 + dy, glyph, main ? fg : Mix(fg, Dim, .4), bg, span: 2);
             }
             if (!any) c.Center(left + 1, 16, 38, Loc.T("UI.Floors.DrawFloors.05"), Faint);
             if (z == P.Z) c.Center(left + 1, 24, 38, Loc.T("UI.Floors.DrawFloors.06"), Aqua);
@@ -202,10 +200,10 @@ internal sealed partial class Adventure
         for (int i = firstStep; i < Math.Min(firstStep + StairPage, steps.Count); i++)
         {
             var s = steps[i];
-            var t = g.At(s.X, s.Y, diagramZ);
-            bool usesRope = t.Rope?.Connects(diagramZ + s.Dz) == true;
+            if (g.Recalled(s.X, s.Y, diagramZ) is not { } t) continue;
+            bool usesRope = s.Dz > 0 ? t.RopeUp : t.RopeDown;
             string target = t.Lift && !usesRope ? Loc.T(s.Dz > 0 ? "Storeys.Ascend" : "Storeys.Descend")
-                : usesRope ? $"{StairGlyph(t)}  " + Loc.T(s.Dz > 0 ? "UI.Rope.Ascend" : "UI.Rope.Descend")
+                : usesRope ? $"{t.Glyph}  " + Loc.T(s.Dz > 0 ? "UI.Rope.Ascend" : "UI.Rope.Descend")
                 : Loc.T(s.Dz > 0 ? "UI.Floors.DrawFloors.09" : "UI.Floors.DrawFloors.10");
             string position = P.Distance(s.X, s.Y) > 0 ? Bearing(s.X, s.Y)
                 : diagramZ == P.Z ? Loc.T("UI.Floors.DrawFloors.11") : diagramZ > P.Z ? Loc.T("UI.Floors.DrawFloors.12") : Loc.T("UI.Floors.DrawFloors.13");

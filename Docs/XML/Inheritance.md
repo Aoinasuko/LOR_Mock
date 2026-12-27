@@ -4,38 +4,48 @@
 
 ## 共通項目を親に置く
 
-下は [片手武器](../../XML/WeaponDef/Weapons.xml) の抜粋。この例では剣と短剣が片手・刃物・材質候補を共有し、重さ、威力、値段、攻撃の組み合わせは別々に設定する。
+[剣と長剣](Equipment.md#武器)は抽象親 `swordBase` から武器技能と攻撃の系統を継承する。ダイス、命中、材質の候補、攻撃の組は原型ごとに指定する。
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <WeaponDef AbstractID="oneHandedBlade">
+  <WeaponDef AbstractID="swordBase">
+    <WeaponSkill>sword</WeaponSkill>
+    <Style>Blade</Style>
+  </WeaponDef>
+  <WeaponDef Parents="swordBase">
+    <ID>sword</ID>
+    <Label>剣</Label>
+    <Kana>ソード</Kana>
+    <DiceCount>1</DiceCount>
+    <DiceSides>10</DiceSides>
+    <DiceBonus>0</DiceBonus>
+    <Accuracy>20</Accuracy>
+    <Price>14</Price>
+    <Weight>1250</Weight>
+    <AttackSetID>sword</AttackSetID>
     <Materials>
       <li><Group>metal</Group></li>
       <li><Group>stone</Group></li>
       <li><Group>gem</Group></li>
       <li><MaterialID>dragonScale</MaterialID></li>
     </Materials>
-    <Hands>1</Hands>
-    <Style>Blade</Style>
   </WeaponDef>
-  <WeaponDef Parents="oneHandedBlade">
-    <ID>sword</ID>
-    <Label>剣</Label>
-    <Kana>ソード</Kana>
-    <Power>2</Power>
-    <Price>14</Price>
-    <Weight>1100</Weight>
-    <AttackSetID>sword</AttackSetID>
-  </WeaponDef>
-  <WeaponDef Parents="oneHandedBlade">
-    <ID>dagger</ID>
-    <Label>短剣</Label>
-    <Kana>ダガー</Kana>
-    <Power>1</Power>
-    <Price>12</Price>
-    <Weight>320</Weight>
-    <AttackSetID>dagger</AttackSetID>
+  <WeaponDef Parents="swordBase">
+    <ID>longsword</ID>
+    <Label>長剣</Label>
+    <Kana>ロングソード</Kana>
+    <DiceCount>1</DiceCount>
+    <DiceSides>12</DiceSides>
+    <DiceBonus>0</DiceBonus>
+    <Accuracy>20</Accuracy>
+    <Price>18</Price>
+    <Weight>1800</Weight>
+    <AttackSetID>longsword</AttackSetID>
+    <Materials>
+      <li><Group>metal</Group></li>
+      <li><MaterialID>dragonScale</MaterialID></li>
+    </Materials>
   </WeaponDef>
 </Defs>
 ```

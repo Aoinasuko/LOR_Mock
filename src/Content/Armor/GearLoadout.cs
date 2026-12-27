@@ -11,7 +11,7 @@ public static partial class Society
         int result = 0;
         foreach (var i in Equipped(a))
             if (i.Durability > 0)
-                foreach (var f in i.Affixes)
+                foreach (var f in i.GearEffects)
                     if (f.Kind == AffixKind.Bonus && f.Target == stat) result += f.Value;
         return result;
     }
@@ -24,14 +24,13 @@ public static partial class Society
     static bool CoversRegion(Actor a, Item item, int slot)
     {
         var worn = Gear.WornAt(a, item);
-        return worn is WearSlot actual && (PartRules.Covers(actual, slot) ||
-            actual == WearSlot.MainHand && slot == 2 && Gear.TwoHands(item));
+        return worn is WearSlot actual && PartRules.Covers(actual, slot);
     }
 
     static int ItemResistance(Item item, string element, bool local)
     {
         int result = 0;
-        foreach (var effect in item.Affixes)
+        foreach (var effect in item.GearEffects)
             if (effect.Kind == AffixKind.Resist && effect.Target == element && (local || effect.Whole))
                 result += effect.Value;
         return result;
@@ -58,7 +57,7 @@ public static partial class Society
         if (item.Durability <= 0) return Loc.T("Log.GearLoadout.Equip.02");
         WearSlot original = Gear.Slot(item);
         if (slot != original && !(original == WearSlot.Ring && slot == WearSlot.LeftRing) &&
-            !(original == WearSlot.MainHand && slot == WearSlot.OffHand && !Gear.TwoHands(item)))
+            !(original == WearSlot.MainHand && slot == WearSlot.OffHand))
             return Loc.T("Log.GearLoadout.Equip.03");
         if (slot == WearSlot.Pet)
         {
@@ -110,8 +109,22 @@ public static partial class Society
     public static int UsesPerLevel => SkillDefinitions.DefaultPoints;
     public static int WeaponLevel(Actor a, string baseId) =>
         SkillDefinitions.Weapon(baseId)?.Level(a) ?? 1;
-    public static int SkillDamage(int level) => (level + 2) / 4;
-    public static int SkillAccuracy(int level) => level / 2;
+    public static int SkillDamage(int level) => 5 * level;
+    public static int SkillAccuracy(int level) => level;
+    internal static int TrainedDamage(int damage, int level) => Math.Max(1, (damage * (100 + SkillDamage(level)) + 50) / 100);
+    internal static int Proficiency(Actor a, Item? weapon) => weapon == null ?
+        Talents.Level(a, Talent.Unarmed) : WeaponLevel(a, weapon.BaseId);
+    internal static Talent ArmorSkill(Item item) => ItemDefinitions.All.GetValueOrDefault(item.BaseId)?.Heavy == true ?
+        Talent.HeavyArmor : Talent.LightArmor;
+
+    internal static int DualPenalty(Actor a)
+    {
+        if (a.Weapon is not { Durability: > 0 } main ||
+            Gear.At(a, WearSlot.OffHand) is not { Durability: > 0 } off) return 0;
+        int Excess(Item i) => i.Weight - (1500 + (WeaponLevel(a, i.BaseId) - 1) * 10);
+        int first = Excess(main), second = Excess(off);
+        return first <= 0 || second <= 0 ? 0 : Math.Min(90, 10 + (first + second) / 50);
+    }
 
     internal static void Practice(Game g, Actor a, Item? weapon)
     {
@@ -119,34 +132,38 @@ public static partial class Society
         SkillDefinitions.Weapon(weapon.BaseId)?.Practice(g, a, 1 + Guilds.PracticeBonus(g, a, weapon.BaseId));
     }
 
-    internal static int WeaponPower(Actor a, Item? weapon) => weapon is { Durability: > 0 }
-        ? weapon.EffectivePower + SkillDamage(WeaponLevel(a, weapon.BaseId)) : 0;
-
-    public static int Attack(Actor a) => Stats.Attack(a) + Bonus(a, "Attack") +
-        (a.Weapon is not { Durability: > 0 } && Gear.At(a, WearSlot.OffHand) is not { Durability: > 0 }
-            ? SkillDamage(Talents.Level(a, Talent.Unarmed)) : 0) +
-        WeaponPower(a, a.Weapon) + WeaponPower(a, Gear.At(a, WearSlot.OffHand));
-
-    // Ordinary armor absorbs blows as a set. Rings and neckwear contribute their
-    // magical properties but don't behave like a second suit of plate.
-    // Apply the flat enhancement after slot scaling, so even a +1 ring grants one point.
-    static int Guard(Item item) => item.AdjustForCurse(item.Enhancement + (Gear.Slot(item) switch
+    internal static int WeaponPower(Actor a, Item? weapon)
     {
-        WearSlot.Pet or WearSlot.Body => item.Power,
-        WearSlot.Ring or WearSlot.Neck => item.Power / 4,
-        _ => (item.Power + 1) / 2
-    }));
-    internal static int EquipmentPower(Item item) => item.Kind == Kind.Armor ? Guard(item) : item.EffectivePower;
+        var profile = PhysicalAttack.For(a, weapon, weapon != null && Gear.Bow(weapon), a.Attack);
+        return profile.Damage(profile.Dice.Average);
+    }
+
+    public static int Attack(Actor a)
+    {
+        Item? main = a.Weapon is { Durability: > 0 } ? a.Weapon : null;
+        Item? off = Gear.At(a, WearSlot.OffHand) is { Durability: > 0 } left ? left : null;
+        return WeaponPower(a, main ?? off) + (main != null && off != null ? WeaponPower(a, off) : 0) - a.Attack;
+    }
+
+    internal static int EquipmentPower(Item item) => item.Kind == Kind.Armor
+        ? (item.EffectivePower * (MaterialDefinitions.Of(item)?.DefensePercent ?? 100) + 50) / 100
+        : item.EffectivePower;
+    internal static int ArmorEvasion(Item item) => item is { Kind: Kind.Armor, Durability: > 0 } &&
+        ItemDefinitions.All.TryGetValue(item.BaseId, out var def)
+        ? (def.Evasion * (MaterialDefinitions.Of(item)?.EvasionPercent ?? 100) + 50) / 100 : 0;
+    internal static int WeaponAim(Item? item) => item is { Durability: > 0 } &&
+        ItemDefinitions.All.TryGetValue(item.BaseId, out var def)
+        ? (def.Accuracy * (MaterialDefinitions.Of(item)?.AccuracyPercent ?? 100) + 50) / 100 : 12;
 
     public static int Defense(Actor a)
     {
-        int bonus = Stats.Defense(a) + Auras.Defense(a) + (Unarmed(a) ? 0 : Bonus(a, "Defense") +
-            Equipped(a).Where(i => i.Kind == Kind.Armor && i.Durability > 0).Sum(Guard));
+        int bonus = Stats.Defense(a) + Auras.Defense(a) + Bonus(a, "Defense");
+        if (Gear.At(a, WearSlot.Shield) is { Durability: > 0 } shield) bonus += EquipmentPower(shield);
         if (MartialArts.Guarding(a)) bonus += Math.Max(1, (Math.Max(0, a.Defense + bonus) * a.GuardPercent + 50) / 100);
         // Combat and character profiles add the innate value to this modifier.
         return a.DivineWrath <= 0 ? bonus : bonus - (Math.Max(0, a.Defense + bonus) + 1) / 2;
     }
 
     public static int SpellPower(Actor a) => a.SpellRanks.GetValueOrDefault("fireArrow") is > 0 and var power
-        ? Talents.Power(a, "fireArrow", power) : 0;
+        ? Talents.Power(a, power) : 0;
 }

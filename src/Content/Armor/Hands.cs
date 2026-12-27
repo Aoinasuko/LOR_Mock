@@ -9,16 +9,14 @@ internal static class Hands
 
     public static bool CanHold(Actor a, WearSlot slot, Item? item) => slot switch
     {
-        WearSlot.MainHand => Right(a) && (!Gear.TwoHands(item) || Left(a)),
-        WearSlot.OffHand or WearSlot.Shield => Left(a) && !Gear.TwoHands(item),
+        WearSlot.MainHand => Right(a),
+        WearSlot.OffHand or WearSlot.Shield => Left(a),
         _ => true
     };
 
     public static string? Restriction(Actor a, WearSlot slot, Item? item = null)
     {
         if (CanHold(a, slot, item)) return null;
-        if (Gear.TwoHands(item))
-            return Loc.T("Text.Hands.Restriction.01");
         string side = slot == WearSlot.MainHand ? Loc.T("Text.Hands.Restriction.02") : Loc.T("Text.Hands.Restriction.03");
         return Loc.T("Text.Hands.Restriction.04", side);
     }
@@ -30,10 +28,6 @@ internal static class Hands
         if (Restriction(a, slot, item) is { } reason) return reason;
         if (Gear.At(a, slot) is { Cursed: true } current && current != item)
             return EquipmentCurse.Blocked(current);
-        if (slot is WearSlot.Shield or WearSlot.OffHand && Gear.TwoHands(a.Weapon))
-            return Loc.T("Text.Hands.Conflict.01");
-        if (Gear.TwoHands(item) && (Gear.At(a, WearSlot.OffHand) != null || Gear.At(a, WearSlot.Shield) != null))
-            return Loc.T("Text.Hands.Conflict.02");
         if (slot == WearSlot.Shield && Gear.At(a, WearSlot.OffHand) != null ||
             slot == WearSlot.OffHand && Gear.At(a, WearSlot.Shield) != null)
             return Loc.T("Text.Hands.Conflict.03");

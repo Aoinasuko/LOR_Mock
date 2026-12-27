@@ -16,7 +16,6 @@
   <Text key="Text.Gear.Label.10">Left ring</Text>
   <Text key="Text.Gear.Label.11">Neck</Text>
   <Text key="Text.Gear.Label.12">Pet</Text>
-  <Text key="Text.Gear.SlotLabel.01">Two-handed</Text>
   <Text key="Text.Gear.Details.06">Either ring finger</Text>
   <Text key="Text.Gear.Details.09">Attack</Text>
   <Text key="Text.Gear.Details.10">Defence</Text>
@@ -56,7 +55,7 @@
   <Text key="Text.AnatomyRules.Detail.11">Reduced evasion.</Text>
   <Text key="Text.AnatomyRules.Detail.12">Much lower speed and evasion.</Text>
   <Text key="Text.AnatomyRules.Detail.13">Hunger builds faster.</Text>
-  <Text key="Text.AnatomyRules.Detail.14">Lower accuracy. Drops held equipment. Cannot use bows or two-handed weapons.</Text>
+  <Text key="Text.AnatomyRules.Detail.14">Lower accuracy. Drops the item held in that hand.</Text>
   <Text key="Text.AnatomyRules.Detail.15">Reduced accuracy.</Text>
   <Text key="Text.AnatomyRules.Detail.16">Reduced defense.</Text>
   <Text key="Text.AnatomyRules.Detail.17">Weaker special abilities.</Text>
@@ -95,7 +94,6 @@
   <Text key="Text.Family.SexName.01">Male</Text>
   <Text key="Text.Family.SexName.02">Female</Text>
   <Text key="Text.Family.SexName.03">Unknown</Text>
-  <Text key="Text.Hands.Restriction.01">You can't grip it with both hands.</Text>
   <Text key="Text.Hands.Restriction.02">right</Text>
   <Text key="Text.Hands.Restriction.03">left</Text>
   <Text key="Text.Hands.Restriction.04">You can't use your {0} hand.</Text>
@@ -111,7 +109,6 @@
   <Text key="Text.Bridges.Description.06">Shaft</Text>
   <Text key="Text.SocietyEquipment.Describe.01">Familiar item. Stats unknown. </Text>
   <Text key="Text.SocietyEquipment.Describe.02">Unidentified. </Text>
-  <Text key="Text.SocietyEquipment.Describe.03">Ask an informant ({0} G) or a merchant (8 G), or cast Identify.</Text>
   <Text key="Text.Storeys.Obstruction.03">Place a wall or pillar below, within {0} steps.</Text>
   <Text key="Text.Traps.Type.02">A dart can pierce you and cause bleeding.</Text>
   <Text key="Text.PlantEffects.Amount.03">Coma</Text>

@@ -21,7 +21,9 @@
   <Text key="Supply.Empty">No suitable items.</Text>
   <Text key="Plant.Mask">{0} {1}</Text>
   <Text key="Plant.Seed">{0} seed</Text>
-  <Text key="Magic.Fizzle">Pain broke the incantation.</Text>
+  <Text key="Magic.Fizzle">The spell fizzled.</Text>
+  <Text key="Magic.EffectJoin"> and </Text>
+  <Text key="Magic.EffectShape">{0} ({1})</Text>
   <Text key="Magic.Written">{1} of {0}</Text>
   <Text key="Wand.Appearance">{1} wand set with {0}</Text>
   <Text key="Runtime.SpellShapes.Title.01">Self</Text>
@@ -36,7 +38,6 @@
   <Text key="Text.Discipline.Describe.07"> after activation</Text>
   <Text key="Text.Discipline.Describe.08">&#10;Triggers after two consecutive turns in the area.</Text>
   <Text key="Text.Wands.Describe.01">Charges {0}/{1}    Power {2}&#10;Shaft    {3}    Catalyst    {4}&#10;</Text>
-  <Text key="Text.Wands.Describe.02">Recharge with a spell, scroll or mage.&#10;{0}&#10;</Text>
   <Text key="UI.Wands.WandActions.04">Recharge    {0}   {1}</Text>
   <Text key="UI.Wands.MageCharge.01">Ask to recharge a wand</Text>
   <Text key="UI.Wands.MageCharge.02">{0} G per charge    Held {1} G</Text>

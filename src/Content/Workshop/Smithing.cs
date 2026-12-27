@@ -154,9 +154,9 @@ internal static class Smithing
             i.Name = ItemNames.Named(g, i, def.FullName(mat, g.Roll(3)));
             i.Year = g.Year;
             i.Recipe = Loc.T("Items.Smith", p.Name, pattern.Year, pattern.Label, Loc.Label(mat.Name));
-            i.Rarity = Quality(level, g.Roll(1000));
+            i.Rarity = def.Quality(Quality(level, g.Roll(1000)));
             int quality = (int)i.Rarity * (def.Kind == Kind.Weapon ? 2 : 1) + g.Roll(2);
-            i.Power = Society.GearPower(def, mat, quality);
+            i.Power = Society.GearPower(def, quality);
             Gear.Enchant(g, i);
             ItemLevels.Apply(i, g.Roll(range.Min, range.Max + 1));
             i.Price += (int)i.Rarity * 6 + i.Level / 5;

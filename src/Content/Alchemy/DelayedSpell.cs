@@ -17,12 +17,12 @@ internal static partial class HitSpells
         var elements = SharedEffects.Of(effect).Elements;
         string element = elements[rng.Next(elements.Length)];
         string wound = effect == Essence.Damage ? WoundDefinitions.ForElement(element, seed) : "";
-        return new("self", effect, Math.Clamp(power, 1, 35), element, wound);
+        return new("self", effect, Math.Max(1, power), element, wound);
     }
 
     internal static void Schedule(Game g, Actor target, int power, int seed, HitSpell? assigned)
     {
-        var spell = Delay(power, seed, assigned) with { Power = Math.Clamp(power, 1, 35) };
+        var spell = Delay(power, seed, assigned) with { Power = Math.Max(1, power) };
         var clock = target.BodyClock ??= new();
         (clock.Delayed ??= []).Add(new(spell, seed, g.Roll(5, 11)));
     }

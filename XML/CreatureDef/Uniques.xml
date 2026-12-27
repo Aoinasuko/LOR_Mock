@@ -47,15 +47,16 @@
     </Attacks>
     <ElementDef>
       <fire>7</fire>
-      <holy>5</holy>
       <cold>13</cold>
     </ElementDef>
     <Species>deathlessDragon</Species>
     <Traits>
+      <li>IsUnique</li>
       <li>DeathDef</li>
       <li>SleepDef</li>
       <li>ParalysisDef</li>
       <li>StoneDef</li>
+      <li>WardHoly</li>
     </Traits>
   </CreatureDef>
   <CreatureDef AbstractID="fairyResident">
@@ -68,6 +69,10 @@
     <ID>fairy_nanasu</ID>
     <Label>小さな冒険家『ナナス』</Label>
     <IsUnique>true</IsUnique>
+    <Traits>
+      <li>IsUnique</li>
+      <li>SleepDef</li>
+    </Traits>
     <Color>C181FF</Color>
     <Age>42</Age>
     <BaseLevel>8</BaseLevel>
@@ -96,6 +101,11 @@
     <ID>fairy_raina</ID>
     <Label>雷の『ライナ』</Label>
     <IsUnique>true</IsUnique>
+    <Traits>
+      <li>IsUnique</li>
+      <li>WardLightning</li>
+      <li>SpellPower2</li>
+    </Traits>
     <Color>FFE250</Color>
     <Age>116</Age>
     <BaseLevel>19</BaseLevel>
@@ -124,6 +134,11 @@
     <ID>fairy_poina</ID>
     <Label>毒の『ポイナ』</Label>
     <IsUnique>true</IsUnique>
+    <Traits>
+      <li>IsUnique</li>
+      <li>PoisonDef</li>
+      <li>SureHit3</li>
+    </Traits>
     <Color>ACB3BB</Color>
     <Age>193</Age>
     <BaseLevel>24</BaseLevel>

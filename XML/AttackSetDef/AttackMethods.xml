@@ -9,20 +9,39 @@
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
-    <ID>dagger</ID>
+    <ID>longsword</ID>
     <Methods>
-      <li><MethodID>draw</MethodID><Weight>46</Weight></li>
-      <li><MethodID>thrust</MethodID><Weight>48</Weight></li>
-      <li><MethodID>pommel</MethodID><Weight>6</Weight></li>
+      <li><MethodID>slash</MethodID><Weight>84</Weight></li>
+      <li><MethodID>draw</MethodID><Weight>9</Weight></li>
+      <li><MethodID>pommel</MethodID><Weight>7</Weight></li>
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
     <ID>greatsword</ID>
     <Methods>
-      <li><MethodID>slash</MethodID><Weight>55</Weight></li>
-      <li><MethodID>cleave</MethodID><Weight>32</Weight></li>
-      <li><MethodID>pommel</MethodID><Weight>8</Weight></li>
-      <li><MethodID>thrust</MethodID><Weight>5</Weight></li>
+      <li><MethodID>slash</MethodID><Weight>62</Weight></li>
+      <li><MethodID>cleave</MethodID><Weight>38</Weight></li>
+    </Methods>
+  </AttackSetDef>
+  <AttackSetDef>
+    <ID>katana</ID>
+    <Methods>
+      <li><MethodID>slash</MethodID><Weight>57</Weight></li>
+      <li><MethodID>draw</MethodID><Weight>28</Weight></li>
+      <li><MethodID>thrust</MethodID><Weight>15</Weight></li>
+    </Methods>
+  </AttackSetDef>
+  <AttackSetDef>
+    <ID>dagger</ID>
+    <Methods>
+      <li><MethodID>draw</MethodID><Weight>50</Weight></li>
+      <li><MethodID>thrust</MethodID><Weight>50</Weight></li>
+    </Methods>
+  </AttackSetDef>
+  <AttackSetDef>
+    <ID>slash</ID>
+    <Methods>
+      <li><MethodID>slash</MethodID><Weight>100</Weight></li>
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
@@ -42,22 +61,6 @@
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
-    <ID>spear</ID>
-    <Methods>
-      <li><MethodID>thrust</MethodID><Weight>75</Weight></li>
-      <li><MethodID>shaft</MethodID><Weight>15</Weight></li>
-      <li><MethodID>butt</MethodID><Weight>10</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>axe</ID>
-    <Methods>
-      <li><MethodID>slash</MethodID><Weight>56</Weight></li>
-      <li><MethodID>cleave</MethodID><Weight>30</Weight></li>
-      <li><MethodID>shaft</MethodID><Weight>14</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
     <ID>hammer</ID>
     <Methods>
       <li><MethodID>bash</MethodID><Weight>49</Weight></li>
@@ -66,63 +69,23 @@
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
-    <ID>longsword</ID>
+    <ID>spear</ID>
     <Methods>
-      <li><MethodID>slash</MethodID><Weight>61</Weight></li>
-      <li><MethodID>thrust</MethodID><Weight>23</Weight></li>
-      <li><MethodID>draw</MethodID><Weight>9</Weight></li>
-      <li><MethodID>pommel</MethodID><Weight>7</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>rapier</ID>
-    <Methods>
-      <li><MethodID>thrust</MethodID><Weight>76</Weight></li>
-      <li><MethodID>draw</MethodID><Weight>18</Weight></li>
-      <li><MethodID>pommel</MethodID><Weight>6</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>greataxe</ID>
-    <Methods>
-      <li><MethodID>cleave</MethodID><Weight>47</Weight></li>
-      <li><MethodID>slash</MethodID><Weight>40</Weight></li>
-      <li><MethodID>shaft</MethodID><Weight>13</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>cleaver</ID>
-    <Methods>
-      <li><MethodID>slash</MethodID><Weight>44</Weight></li>
-      <li><MethodID>draw</MethodID><Weight>32</Weight></li>
-      <li><MethodID>cleave</MethodID><Weight>16</Weight></li>
-      <li><MethodID>pommel</MethodID><Weight>8</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>katana</ID>
-    <Methods>
-      <li><MethodID>slash</MethodID><Weight>57</Weight></li>
-      <li><MethodID>draw</MethodID><Weight>28</Weight></li>
-      <li><MethodID>thrust</MethodID><Weight>8</Weight></li>
-      <li><MethodID>flat</MethodID><Weight>7</Weight></li>
-    </Methods>
-  </AttackSetDef>
-  <AttackSetDef>
-    <ID>scythe</ID>
-    <Methods>
-      <li><MethodID>hook</MethodID><Weight>60</Weight></li>
-      <li><MethodID>draw</MethodID><Weight>22</Weight></li>
-      <li><MethodID>shaft</MethodID><Weight>18</Weight></li>
+      <li><MethodID>thrust</MethodID><Weight>100</Weight></li>
     </Methods>
   </AttackSetDef>
   <AttackSetDef>
     <ID>halberd</ID>
     <Methods>
-      <li><MethodID>thrust</MethodID><Weight>42</Weight></li>
+      <li><MethodID>thrust</MethodID><Weight>50</Weight></li>
       <li><MethodID>cleave</MethodID><Weight>30</Weight></li>
-      <li><MethodID>hook</MethodID><Weight>14</Weight></li>
-      <li><MethodID>butt</MethodID><Weight>14</Weight></li>
+      <li><MethodID>slash</MethodID><Weight>20</Weight></li>
+    </Methods>
+  </AttackSetDef>
+  <AttackSetDef>
+    <ID>bowBash</ID>
+    <Methods>
+      <li><MethodID>bash</MethodID><Weight>100</Weight></li>
     </Methods>
   </AttackSetDef>
   <AttackSetDef>

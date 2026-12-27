@@ -80,7 +80,7 @@ public static partial class Sim
     {
         if (!Discipline.ContactFire(f)) return;
         var doses = f.Effects.Where(d => d.When == Trigger.Contact)
-            .Select(d => d with { Power = Math.Clamp(d.Power + bonus, 1, 35) }).ToArray();
+            .Select(d => d with { Power = Math.Max(1, d.Power + bonus) }).ToArray();
         Ignite(g, x, y, z, source, doses, f.Spell);
     }
 

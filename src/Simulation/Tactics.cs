@@ -42,7 +42,6 @@ internal static class Tactics
     internal static bool Inverted(Actor a, Essence e, string element = "") =>
         e is Essence.Heal or Essence.AllHeal or Essence.InstantHeal or Essence.Spring &&
         a.HasTrait("IsUndead") && (element.Length > 0 ? element : SharedEffects.Of(e).Element) == "holy";
-    static bool Returned(Actor foe, Shape? shape = null) => Traits.Reflects(foe, shape) || foe.HasTrait("Manavore");
 
     static int Benefit(Game g, Actor a, Essence e, bool combat, string element = "") => e switch
     {
@@ -98,9 +97,10 @@ internal static class Tactics
     internal static int SharedScore(Game g, Actor a, Actor foe, string name, Essence effect)
     {
         if (!Discipline.Harmful(effect)) return Benefit(g, a, effect, true);
-        if (a.Wits == Intellect.High && (Returned(foe) || Traits.Blocks(foe, effect))) return 0;
+        if (a.Wits == Intellect.High && (Traits.Reflects(foe, EnemySkills.Form(EnemySkills.Get(name))) ||
+            Traits.Blocks(foe, effect))) return 0;
         var risk = new EffectRisk(g);
-        int power = Talents.Power(a, name, 8);
+        int power = Talents.Power(a, 8);
         risk.Shared(foe, effect, SpellAmplification.Apply(a, power), SharedEffects.Seed(g, name, a.Id));
         if (risk.Threatens(a, foe)) return 0;
         return Offense(a, foe, SharedEffects.Of(effect), 4);
@@ -120,6 +120,7 @@ internal static class Tactics
     }
 
     static int Offense(Actor a, Actor target, EffectDefinition effect, int power) =>
+        a.Wits == Intellect.High && Traits.Blocks(target, effect.Id) ||
         SharedEffects.Behavior(effect.Id) is Effect_Miasma && Effect_Miasma.Infected(target, effect.Element)
             ? 0 : Offense(a, target, effect.IgnoresResistance ? null : effect.Element, power);
 
@@ -133,9 +134,9 @@ internal static class Tactics
     {
         if (source?.Kind == Kind.Scroll)
         {
+            if (f.Form != Shape.Self) return 0;
             if (a.Wits == Intellect.Low) return 1;
             if (f.Offensive) return 0;
-            f = Scrolls.Bind(f);
         }
         if (a.Wits == Intellect.Low && potion) return 1;
         var victim = f.Offensive ? foe : a;
@@ -152,7 +153,7 @@ internal static class Tactics
                 d.OnHit is { } hit && (Discipline.Harmful(hit.Effect) || Inverted(a, hit.Effect, hit.Element)))) return 0;
             return f.Effects.Where(valid).Select(d => Benefit(g, a, d.Effect, foe != null, d.Element)).DefaultIfEmpty().Max();
         }
-        if (f.Spell && a.Wits == Intellect.High && Returned(victim, f.Form)) return 0;
+        if (f.Spell && a.Wits == Intellect.High && Traits.Reflects(victim, f.Form)) return 0;
         int bonus = EffectRisk.Bonus(a, f, source);
         f = SpellAmplification.ForCast(a, f, bonus, source);
         var risk = new EffectRisk(g);
@@ -259,7 +260,7 @@ internal static class Tactics
         }
         else
         {
-            int power = Talents.Power(a, item.Effect, item.EffectivePower);
+            int power = item.EffectivePower;
             switch (item.Effect)
             {
                 case "heal": Sim.Heal(g, a, 8 + power * 2); break;
@@ -268,7 +269,7 @@ internal static class Tactics
                 case "identify": a.Bag.First(i => !i.Identified && !Markets.Unpaid(i)).Identified = true; break;
                 default: return false;
             }
-            Talents.TrainSpell(g, a, item.Effect);
+            Talents.TrainSpell(g, a, item.Effect, fromItem: true);
         }
         return true;
     }
@@ -297,7 +298,8 @@ internal static class Tactics
             else if (name == "Tremor") score = 27;
             else if (ElementData.Attacks.TryGetValue(name == "fireArrow" ? "fire" : name, out var attack) &&
                 (!attack.Gaze || Sim.GazeHits(g, a, foe)) &&
-                (!(attack.Magic || name == "fireArrow") || !Returned(foe)) &&
+                (!(attack.Magic || name == "fireArrow") ||
+                    !Traits.Reflects(foe, name == "fireArrow" ? Shape.Projectile : EnemySkills.Form(rule))) &&
                 Safe(g, a, foe, Risk(attack.Name))) score = Offense(a, foe, attack.Element, a.SpellRanks.GetValueOrDefault(name));
             else continue;
             if (score > best) { best = score; result = name; }

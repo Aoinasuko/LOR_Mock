@@ -115,9 +115,11 @@ internal static partial class Discipline
     internal static int SpellEffectCount(int draw) =>
         draw < tripleSpell ? 3 : draw < tripleSpell + doubleSpell ? 2 : 1;
 
+    internal static int RollSpellPower(Random rng, bool ancient) => ancient ? rng.Next(25, 41) : rng.Next(5, 21);
+
     // Roll once per historical discovery. Books, scrolls and descendants
     // that refer to this school must not reroll its list of effects.
-    static Dose[] ResearchSpell(Random rng, Formula parent, bool offensive)
+    static Dose[] ResearchSpell(Random rng, Formula parent, bool offensive, bool ancient = false)
     {
         int count = SpellEffectCount(rng.Next(100));
         var related = parent.Effects.Where(d => Harmful(d.Effect) == offensive &&
@@ -130,9 +132,10 @@ internal static partial class Discipline
             if (candidates.Length == 0) break;
             related.Add(SharedEffects.Pick(rng, candidates, EffectSource.Spell));
         }
-        return related.Take(count).Select((op, index) => new Dose(op,
-            Math.Clamp((parent.Effects.FirstOrDefault(d => d.Effect == op)?.Power ?? rng.Next(3, 8)) + rng.Next(-1, 4), 2, 18),
-            index == 0 ? 100 : rng.Next(3, 10) * 10)).ToArray();
+        // One strength per discovery, before shape and caster modifiers.
+        int power = RollSpellPower(rng, ancient);
+        return related.Take(count).Select((op, index) =>
+            new Dose(op, power, index == 0 ? 100 : rng.Next(3, 10) * 10)).ToArray();
     }
 
     // Use a separate per-year stream. Existing cities, discoveries and the
@@ -181,14 +184,12 @@ internal static partial class Discipline
             discovery = Loc.T("Runtime.Alchemy.Year.02", herb.Name, liquid.Name, Pick(rng, Methods));
         }
         f = ShapeFormula(rng, f);
-        string effects = string.Join(Loc.Text("Runtime.Alchemy.Year.03"), f.Effects.Take(2).Select(d => Flora.Label(d.Effect)));
         var ruler = g.Nations.Find(n => n.Id == site.NationId)?.Sovereign;
         string titleWord = ruler != null && rng.Next(8) == 0 ? ruler.Name :
             ItemNames.Title(g, new Item { Id = y }, site.Id);
-        string fullName = Title(g, f.Spell ? SpellName(f, titleWord)
-            : Loc.T("Runtime.Alchemy.Year.04", titleWord, effects));
-        string text = Loc.T("Runtime.Alchemy.Year.07", discovery, fullName, (f.Spell ? Loc.Text("Runtime.Alchemy.Year.05") : Loc.Text("Runtime.Alchemy.Year.06")));
-        f = f with { Name = fullName };
+        f = f with { Name = Title(g, titleWord) };
+        string text = Loc.T("Runtime.Alchemy.Year.07", discovery, f.Spell ? f.Name : f.ItemName(Kind.Potion),
+            Loc.Text(f.Spell ? "Runtime.Alchemy.Year.05" : "Runtime.Alchemy.Year.06"));
         if (f.Effects.Any(d => d.Effect == Essence.RestoreParts))
             f = f with { Effects = f.Effects.Select(d => d.Effect == Essence.RestoreParts ? d with { When = Trigger.Contact, Chance = 100 } : d).ToArray() };
         f = f with { Effects = SharedEffects.Stamp(g, f.Id, f.Effects) };
@@ -218,7 +219,7 @@ internal static partial class Discipline
                 Trigger.Inhaled : Trigger.Contact }).ToArray();
         }
         if (targeted)
-            doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.Contact, Power = 1, Chance = 100 } : d).ToArray();
+            doses = doses.Select(d => d.Effect == Essence.Enhance ? d with { When = Trigger.Contact, Power = f.Spell ? d.Power : 1, Chance = 100 } : d).ToArray();
         bool field = form is Shape.Mist or Shape.Sigil or Shape.Trap or Shape.Pool || doses.Any(d => d.When == Trigger.Stay);
         return f with
         {

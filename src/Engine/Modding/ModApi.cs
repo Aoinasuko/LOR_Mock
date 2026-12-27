@@ -108,6 +108,7 @@ public static partial class ModApi
         // dispatch must finish iterating the original set without invalidation.
         if (owner.HasTrait(id)) return false;
         owner.Traits = new(owner.Traits) { id };
+        if (id is "Bloodless" or "IsUndead") Sim.StopBleeding(owner);
         if (definition.AffectsVitals) Stats.Refresh(owner);
         return true;
     }

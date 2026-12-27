@@ -77,13 +77,15 @@ internal sealed partial class Adventure
             yield return ("Equipped", Loc.T("Text.SocietyEquipment.DescribeGear.02"));
             yield break;
         }
-        foreach (var affix in item.Affixes.Where(a => a.Kind is AffixKind.Slayer or AffixKind.Burst))
+        foreach (var label in item.GearEffects.Where(EnchantDisplay.Flag).Select(Gear.EffectLabel).Distinct())
+            yield return ("Equipped", label);
+        foreach (var affix in item.GearEffects.Where(a => a.Kind is AffixKind.Slayer or AffixKind.Elemental or AffixKind.Burst))
         {
             string text = Gear.StrikeText(affix);
             if (affix.Kind == AffixKind.Burst) text += "\n" + OnStrike(affix.Target);
             yield return ("Strike", text);
         }
-        foreach (var sense in item.Affixes.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
+        foreach (var sense in item.GearEffects.Where(f => f.Kind == AffixKind.Sense).GroupBy(f => f.Target))
             yield return ("Equipped", Loc.T("Gear.Detection", Loc.T(sense.Key == "Infrared" ? "Gear.Infrared" : "Gear.Telepathy"),
                 Math.Min(20, sense.Sum(f => f.Value))));
         yield return ("Local", string.Join("\n", ResistanceLines(item, whole: false)));
@@ -95,7 +97,16 @@ internal sealed partial class Adventure
         {
             string hit = i.Kind == Kind.Arrow ? Loc.T("ItemPage.Shoot", attack)
                 : Loc.T("Battle.Base", attack) + "\n" + MethodDetails(AttackMethods.ForWeapon(i, Gear.Bow(i)));
-            if (Gear.Bow(i)) hit += "\n" + Loc.T("ItemPage.Range", Gear.Range(i));
+            if (i.Kind == Kind.Weapon)
+            {
+                var a = PreviewWeapon(i);
+                var profile = PhysicalAttack.For(a, i, Gear.Bow(i), a.Attack);
+                hit = Loc.T("Combat.Roll", profile.Dice, profile.Material, Society.SkillDamage(profile.Level), Sim.AimScore(a, i)) + "\n" + hit;
+                if (Gear.Bow(i))
+                    hit += "\n" + Loc.T("ItemPage.Range", Gear.Range(i)) + "\n" +
+                        Loc.T("Combat.Bash", PhysicalAttack.For(a, i, false, a.Attack).Dice) + "\n" +
+                        MethodDetails(AttackMethods.ForWeapon(i));
+            }
             if (i.Kind == Kind.Arrow && i.ArrowCount > 0)
                 hit += "\n" + Loc.T("Text.Arrows.Describe.01", i.ArrowCount, Inventory.Kg(i.Weight / i.ArrowCount));
             yield return ("Strike", hit);
@@ -138,7 +149,13 @@ internal sealed partial class Adventure
                     ? Wands.MountNotes(i, f).Trim() : i.Kind == Kind.Scroll && f.Effects.Any(d => d.Effect == Essence.Identify)
                         ? ArcText("IdentifyTarget") : Arcana.AimHint(f);
                 yield return ("Use", Loc.Label(f.Name) + "\n" + Discipline.DeliveryNotes(f, i.Kind is Kind.Scroll or Kind.Wand) + "\n" + hint);
-                yield return ("", FormulaEffects(f, EffectRisk.Bonus(P, f, i)));
+                if (i.Kind == Kind.Book)
+                {
+                    int bonus = Talents.SpellBonus(P);
+                    yield return ("", ArcText("CastRate", Talents.SpellChance(P, Talents.Difficulty(f))) + "\n" +
+                        FormulaEffects(SpellAmplification.ForCast(P, f, bonus, null), bonus));
+                }
+                else yield return ("", FormulaEffects(f, EffectRisk.Bonus(P, f, i)));
                 yield break;
             }
             if (i.Kind == Kind.Scroll)

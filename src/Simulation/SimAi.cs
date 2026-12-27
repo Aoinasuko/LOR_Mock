@@ -19,7 +19,7 @@ public static partial class Sim
     const int MemoryTurns = 32;
     static readonly (int X, int Y)[] Steps =
         [(0, 1), (1, 0), (0, -1), (-1, 0), (-1, -1), (1, -1), (1, 1), (-1, 1)];
-    static int Detection(Actor a) => Math.Max(Gear.Range(a.Weapon),
+    static int Detection(Actor a) => Math.Max(Gear.Range(Gear.Ranged(a)),
         a.Role switch { Role.Guard => 15, _ when a.Schools != null => 10, Role.Monster => 6, _ => 8 });
 
     // A witness must see both the actor and the object being handled.
@@ -379,7 +379,7 @@ public static partial class Sim
             if (target == p) a.Pursuit = new Sighting(p.Id, p.X, p.Y, p.Z, g.Turn);
             if (NpcActions.Act(g, a, target) || Tactics.Act(g, a, target) ||
                 MartialArts.TryNpcArt(g, a, target) || Skill(g, a, target)) return;
-            if (Gear.Range(a.Weapon) > 1 && Shoot(g, a, target)) return;
+            if (Gear.Range(Gear.Ranged(a)) > 1 && Shoot(g, a, target)) return;
             if (a.Distance(target) <= 1) Strike(g, a, target);
             else Approach(a, target.X, target.Y);
         }
@@ -394,7 +394,7 @@ public static partial class Sim
             if (!Family.Child(a) && (a.Distance(p) <= 4 || a.Z != p.Z))
             {
                 int reach = EnemySkills.Reach(a, 3);
-                var foe = Nearest(a, Math.Max(reach, Gear.Range(a.Weapon)), other => other.Hostile && !other.Companion);
+                var foe = Nearest(a, Math.Max(reach, Gear.Range(Gear.Ranged(a))), other => other.Hostile && !other.Companion);
                 if (foe != null) { Fight(a, foe); return; }
             }
             if (VisitStorage(a)) return;
@@ -562,7 +562,7 @@ public static partial class Sim
                 // A mindless creature responds to contact, but cannot track an unseen foe.
                 var neighbor = Nearest(a, 1, other => other.Companion);
                 if (neighbor != null) Fight(a, neighbor);
-                else if (d <= range && Gear.Range(a.Weapon) > 1 && Shoot(g, a, p)) return;
+                else if (d <= range && Gear.Range(Gear.Ranged(a)) > 1 && Shoot(g, a, p)) return;
                 else if (d <= range && a.Skills.Count > 0 && g.Roll(3) == 0) Skill(g, a, p);
                 else if (!SpeciesAction(a)) Wander(a, 5);
                 return;

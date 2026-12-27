@@ -56,6 +56,9 @@
     <ID>giantAshSpider</ID>
     <Label>巨大灰スパイダー</Label>
     <Lineage>spider</Lineage>
+    <Traits>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>9DA3BE</Color>
@@ -141,6 +144,9 @@
     <ID>giantRedAnt</ID>
     <Label>巨大赤アリ</Label>
     <Lineage>ant</Lineage>
+    <Traits>
+      <li>WardPhysical</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>DD6659</Color>
@@ -182,6 +188,9 @@
     <ID>giantFireAnt</ID>
     <Label>巨大ヒアリ</Label>
     <Lineage>ant</Lineage>
+    <Traits>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>FF5833</Color>
@@ -224,6 +233,9 @@
     <ID>killerBee</ID>
     <Label>キラービー</Label>
     <Lineage>bee</Lineage>
+    <Traits>
+      <li>SureHit1</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>EFA32E</Color>
@@ -266,6 +278,9 @@
     <ID>genoBee</ID>
     <Label>ジェノビー</Label>
     <Lineage>bee</Lineage>
+    <Traits>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>FF906B</Color>
@@ -308,6 +323,10 @@
     <ID>ragnaBee</ID>
     <Label>ラグナビー</Label>
     <Lineage>bee</Lineage>
+    <Traits>
+      <li>PoisonDef</li>
+      <li>SureHit2</li>
+    </Traits>
     <Glyph>a</Glyph>
     <BodyID>arthropod</BodyID>
     <Color>D368FA</Color>
@@ -436,6 +455,9 @@
     <ID>dragonBat</ID>
     <Label>ドラゴンバット</Label>
     <Lineage>bat</Lineage>
+    <Traits>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>b</Glyph>
     <BodyID>tiny</BodyID>
     <Color>D28F49</Color>
@@ -477,6 +499,9 @@
     <ID>vampireFamiliar</ID>
     <Label>バンパイアの眷属</Label>
     <Lineage>bat</Lineage>
+    <Traits>
+      <li>Regeneration</li>
+    </Traits>
     <Glyph>b</Glyph>
     <BodyID>tiny</BodyID>
     <Color>E27580</Color>
@@ -522,6 +547,9 @@
     <ID>pyrolisk</ID>
     <Label>ピロリスク</Label>
     <Lineage>cockatrice</Lineage>
+    <Traits>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>c</Glyph>
     <BodyID>winged</BodyID>
     <Color>F16F31</Color>
@@ -565,6 +593,9 @@
     <ID>basilisk</ID>
     <Label>バジリスク</Label>
     <Lineage>basilisk</Lineage>
+    <Traits>
+      <li>ParalysisDef</li>
+    </Traits>
     <Glyph>c</Glyph>
     <BodyID>winged</BodyID>
     <Color>9FB470</Color>
@@ -608,6 +639,9 @@
     <ID>cockatrice</ID>
     <Label>コカトリス</Label>
     <Lineage>cockatrice</Lineage>
+    <Traits>
+      <li>StoneDef</li>
+    </Traits>
     <Glyph>c</Glyph>
     <BodyID>winged</BodyID>
     <Color>D4D48D</Color>
@@ -693,6 +727,9 @@
     <ID>warg</ID>
     <Label>ワーグ</Label>
     <Lineage>wolf</Lineage>
+    <Traits>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>d</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>95827D</Color>
@@ -747,7 +784,7 @@
     <Tier>3</Tier>
     <Traits>
       <li>IsHuman</li>
-      <li>IsBeastman</li>
+      <li>Regeneration</li>
     </Traits>
     <BaseLevel>15</BaseLevel>
     <HP>24</HP>
@@ -939,6 +976,7 @@
     <Tier>3</Tier>
     <Traits>
       <li>SmallPack</li>
+      <li>PoisonDef</li>
     </Traits>
     <Abilities>
       <li><AbilityID>poisonBreath</AbilityID></li>
@@ -988,6 +1026,7 @@
     <Tier>4</Tier>
     <Traits>
       <li>SmallPack</li>
+      <li>HallucinationDef</li>
     </Traits>
     <Abilities>
       <li><AbilityID>mentalBreath</AbilityID></li>
@@ -1037,6 +1076,7 @@
     <Tier>4</Tier>
     <Traits>
       <li>SmallPack</li>
+      <li>CurseDef</li>
     </Traits>
     <Abilities>
       <li><AbilityID>chaosBreath</AbilityID></li>
@@ -1116,6 +1156,9 @@
     <ID>iceEye</ID>
     <Label>アイスアイ</Label>
     <Lineage>evilEye</Lineage>
+    <Traits>
+      <li>WardCold</li>
+    </Traits>
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>75CEEF</Color>
@@ -1157,6 +1200,9 @@
     <ID>chaosEye</ID>
     <Label>カオスアイ</Label>
     <Lineage>evilEye</Lineage>
+    <Traits>
+      <li>WardChaos</li>
+    </Traits>
     <Glyph>e</Glyph>
     <BodyID>eye</BodyID>
     <Color>E179C1</Color>
@@ -1209,6 +1255,7 @@
     <Tier>5</Tier>
     <Traits>
       <li>Reflect</li>
+      <li>CounterMagic</li>
     </Traits>
     <Abilities>
       <li><AbilityID>magicGaze</AbilityID></li>
@@ -1243,6 +1290,9 @@
     <ID>saberToothedTiger</ID>
     <Label>サーベルタイガー</Label>
     <Lineage>saberToothedTiger</Lineage>
+    <Traits>
+      <li>Critical3</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>E89F57</Color>
@@ -1322,6 +1372,9 @@
     <ID>goblinWarrior</ID>
     <Label>ゴブリンの戦士</Label>
     <Lineage>goblin</Lineage>
+    <Traits>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>67C93D</Color>
@@ -1362,6 +1415,9 @@
     <ID>goblinMage</ID>
     <Label>ゴブリンの魔法使い</Label>
     <Lineage>goblin</Lineage>
+    <Traits>
+      <li>SpellPower1</li>
+    </Traits>
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>ACCD9B</Color>
@@ -1390,7 +1446,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>5</Level></li>
       <li><SkillID>evasion</SkillID><Level>4</Level></li>
-      <li><SkillID>staff</SkillID><Level>7</Level></li>
+      <li><SkillID>mace</SkillID><Level>7</Level></li>
     </Proficiencies>
     <Speed>
       <Min>90</Min>
@@ -1406,6 +1462,9 @@
     <ID>goblinFencer</ID>
     <Label>フェンサーゴブリン</Label>
     <Lineage>goblin</Lineage>
+    <Traits>
+      <li>SureHit2</li>
+    </Traits>
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>82D995</Color>
@@ -1449,6 +1508,9 @@
     <Archer>true</Archer>
     <ArrowAttack>poison</ArrowAttack>
     <Lineage>goblin</Lineage>
+    <Traits>
+      <li>Toughness1</li>
+    </Traits>
     <Glyph>g</Glyph>
     <BodyID>biped</BodyID>
     <Color>AC8B55</Color>
@@ -1530,6 +1592,9 @@
     <ID>halflingWarrior</ID>
     <Label>ハーフリングの戦士</Label>
     <Lineage>halfling</Lineage>
+    <Traits>
+      <li>SureHit1</li>
+    </Traits>
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>C7A663</Color>
@@ -1572,6 +1637,9 @@
     <ID>halflingMage</ID>
     <Label>ハーフリングの魔法使い</Label>
     <Lineage>halfling</Lineage>
+    <Traits>
+      <li>SpellPower1</li>
+    </Traits>
     <Glyph>h</Glyph>
     <BodyID>biped</BodyID>
     <Color>D1A6CC</Color>
@@ -1600,7 +1668,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>6</Level></li>
       <li><SkillID>evasion</SkillID><Level>4</Level></li>
-      <li><SkillID>staff</SkillID><Level>8</Level></li>
+      <li><SkillID>mace</SkillID><Level>8</Level></li>
     </Proficiencies>
     <Speed>
       <Min>102</Min>
@@ -1624,7 +1692,7 @@
     <Tier>3</Tier>
     <Traits>
       <li>IsHuman</li>
-      <li>IsBeastman</li>
+      <li>WardPhysical</li>
     </Traits>
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
@@ -1660,6 +1728,10 @@
     <ID>mindFlayer</ID>
     <Label>マインドフレア</Label>
     <Lineage>mindFlayer</Lineage>
+    <Traits>
+      <li>ImmuneMental</li>
+      <li>CounterMental</li>
+    </Traits>
     <Glyph>h</Glyph>
     <BodyID>mindveil</BodyID>
     <Color>BD7BD0</Color>
@@ -1693,7 +1765,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>15</Level></li>
       <li><SkillID>evasion</SkillID><Level>10</Level></li>
-      <li><SkillID>staff</SkillID><Level>17</Level></li>
+      <li><SkillID>mace</SkillID><Level>17</Level></li>
     </Proficiencies>
     <Speed>
       <Min>99</Min>
@@ -1757,9 +1829,9 @@
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
-    <ElementDef>
-      <fire>5</fire>
-    </ElementDef>
+    <Traits>
+      <li>WardFire</li>
+    </Traits>
     <BaseLevel>6</BaseLevel>
     <HP>15</HP>
     <BaseAttack>5</BaseAttack>
@@ -1800,9 +1872,9 @@
     <Cycle>Tireless</Cycle>
     <ColdBlooded>true</ColdBlooded>
     <Tier>2</Tier>
-    <ElementDef>
-      <cold>5</cold>
-    </ElementDef>
+    <Traits>
+      <li>WardCold</li>
+    </Traits>
     <BaseLevel>7</BaseLevel>
     <HP>16</HP>
     <BaseAttack>5</BaseAttack>
@@ -1884,7 +1956,7 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>2</Tier>
     <Traits>
-      <li>TouchRef_Poison</li>
+      <li>CounterPoison</li>
     </Traits>
     <BaseLevel>8</BaseLevel>
     <HP>17</HP>
@@ -1975,9 +2047,9 @@
     <Abilities>
       <li><AbilityID>charm</AbilityID></li>
     </Abilities>
-    <ElementDef>
-      <cold>5</cold>
-    </ElementDef>
+    <Traits>
+      <li>WardCold</li>
+    </Traits>
     <BaseLevel>10</BaseLevel>
     <HP>19</HP>
     <BaseAttack>6</BaseAttack>
@@ -2010,6 +2082,10 @@
     <ID>waterNymph</ID>
     <Label>水のニンフ</Label>
     <Lineage>nymph</Lineage>
+    <Traits>
+      <li>SleepDef</li>
+      <li>WardCold</li>
+    </Traits>
     <Glyph>n</Glyph>
     <BodyID>nymph</BodyID>
     <Color>7BD5F7</Color>
@@ -2023,9 +2099,6 @@
     <Abilities>
       <li><AbilityID>charm</AbilityID></li>
     </Abilities>
-    <ElementDef>
-      <cold>5</cold>
-    </ElementDef>
     <BaseLevel>14</BaseLevel>
     <HP>23</HP>
     <BaseAttack>6</BaseAttack>
@@ -2057,6 +2130,10 @@
     <ID>windNymph</ID>
     <Label>風のニンフ</Label>
     <Lineage>nymph</Lineage>
+    <Traits>
+      <li>Floating</li>
+      <li>WardCold</li>
+    </Traits>
     <Glyph>n</Glyph>
     <BodyID>nymph</BodyID>
     <Color>D6FCFD</Color>
@@ -2071,9 +2148,6 @@
       <li><AbilityID>charm</AbilityID></li>
       <li><AbilityID>swarm</AbilityID></li>
     </Abilities>
-    <ElementDef>
-      <cold>5</cold>
-    </ElementDef>
     <BaseLevel>20</BaseLevel>
     <HP>29</HP>
     <BaseAttack>8</BaseAttack>
@@ -2145,6 +2219,9 @@
     <ID>orcWarrior</ID>
     <Label>オークの戦士</Label>
     <Lineage>orc</Lineage>
+    <Traits>
+      <li>Toughness1</li>
+    </Traits>
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>A6C368</Color>
@@ -2186,6 +2263,9 @@
     <ID>orcMage</ID>
     <Label>オークの魔法使い</Label>
     <Lineage>orc</Lineage>
+    <Traits>
+      <li>SpellPower1</li>
+    </Traits>
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>97C4A2</Color>
@@ -2214,7 +2294,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>9</Level></li>
       <li><SkillID>evasion</SkillID><Level>6</Level></li>
-      <li><SkillID>staff</SkillID><Level>11</Level></li>
+      <li><SkillID>mace</SkillID><Level>11</Level></li>
     </Proficiencies>
     <Speed>
       <Min>88</Min>
@@ -2230,6 +2310,10 @@
     <ID>orcBerserker</ID>
     <Label>オークの狂戦士</Label>
     <Lineage>orc</Lineage>
+    <Traits>
+      <li>Unyielding</li>
+      <li>Critical2</li>
+    </Traits>
     <Glyph>o</Glyph>
     <BodyID>biped</BodyID>
     <Color>D67362</Color>
@@ -2275,6 +2359,9 @@
     <ID>flareSnake</ID>
     <Label>フレアスネーク</Label>
     <Lineage>snake</Lineage>
+    <Traits>
+      <li>ImmuneFire</li>
+    </Traits>
     <Glyph>s</Glyph>
     <BodyID>serpent</BodyID>
     <Color>F37D39</Color>
@@ -2369,6 +2456,7 @@
     <Traits>
       <li>IsDevil</li>
       <li>PoisonDef</li>
+      <li>WardLightning</li>
     </Traits>
     <HistoryMagic>1</HistoryMagic>
     <BaseLevel>10</BaseLevel>
@@ -2411,6 +2499,7 @@
     <Tier>3</Tier>
     <Traits>
       <li>ParalysisDef</li>
+      <li>SureHit2</li>
     </Traits>
     <Abilities>
       <li><AbilityID>swarm</AbilityID></li>
@@ -2457,6 +2546,7 @@
       <li>IsDevil</li>
       <li>PoisonDef</li>
       <li>StoneDef</li>
+      <li>Toughness2</li>
     </Traits>
     <HistoryMagic>2</HistoryMagic>
     <BaseLevel>28</BaseLevel>
@@ -2490,6 +2580,9 @@
     <ID>vulture</ID>
     <Label>ハゲワシ</Label>
     <Lineage>vulture</Lineage>
+    <Traits>
+      <li>Scavenger</li>
+    </Traits>
     <Glyph>B</Glyph>
     <BodyID>winged</BodyID>
     <Color>9F8978</Color>
@@ -2529,6 +2622,10 @@
     <ID>redDragon</ID>
     <Label>レッドドラゴン</Label>
     <Lineage>dragon</Lineage>
+    <Traits>
+      <li>CounterFire</li>
+      <li>ImmuneFire</li>
+    </Traits>
     <Glyph>D</Glyph>
     <BodyID>dragon</BodyID>
     <Color>FF4936</Color>
@@ -2540,9 +2637,6 @@
     <Flies>true</Flies>
     <Tier>5</Tier>
     <Boss>true</Boss>
-    <ElementDef>
-      <fire>20</fire>
-    </ElementDef>
     <Abilities>
       <li><AbilityID>fireBreath</AbilityID></li>
     </Abilities>
@@ -2578,6 +2672,10 @@
     <ID>iceDragon</ID>
     <Label>アイスドラゴン</Label>
     <Lineage>dragon</Lineage>
+    <Traits>
+      <li>CounterCold</li>
+      <li>ImmuneCold</li>
+    </Traits>
     <Glyph>D</Glyph>
     <BodyID>dragon</BodyID>
     <Color>8FD8FA</Color>
@@ -2588,9 +2686,6 @@
     <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
-    <ElementDef>
-      <cold>20</cold>
-    </ElementDef>
     <Abilities>
       <li><AbilityID>coldBreath</AbilityID></li>
     </Abilities>
@@ -2626,6 +2721,10 @@
     <ID>lightningDragon</ID>
     <Label>ライトニングドラゴン</Label>
     <Lineage>dragon</Lineage>
+    <Traits>
+      <li>CounterLightning</li>
+      <li>ImmuneLightning</li>
+    </Traits>
     <Glyph>D</Glyph>
     <BodyID>dragon</BodyID>
     <Color>FFF768</Color>
@@ -2635,9 +2734,6 @@
     <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
-    <ElementDef>
-      <lightning>20</lightning>
-    </ElementDef>
     <Abilities>
       <li><AbilityID>lightningBreath</AbilityID></li>
     </Abilities>
@@ -2673,6 +2769,11 @@
     <ID>poisonDragon</ID>
     <Label>ポイズンドラゴン</Label>
     <Lineage>dragon</Lineage>
+    <Traits>
+      <li>CounterPoison</li>
+      <li>PoisonDef</li>
+      <li>ImmunePoison</li>
+    </Traits>
     <Glyph>D</Glyph>
     <BodyID>dragon</BodyID>
     <Color>8CE752</Color>
@@ -2682,9 +2783,6 @@
     <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
-    <ElementDef>
-      <poison>20</poison>
-    </ElementDef>
     <Abilities>
       <li><AbilityID>poisonBreath</AbilityID></li>
     </Abilities>
@@ -2720,6 +2818,11 @@
     <ID>chaosDragon</ID>
     <Label>カオスドラゴン</Label>
     <Lineage>dragon</Lineage>
+    <Traits>
+      <li>CounterChaos</li>
+      <li>CurseDef</li>
+      <li>ImmuneChaos</li>
+    </Traits>
     <Glyph>D</Glyph>
     <BodyID>dragon</BodyID>
     <Color>E44DCD</Color>
@@ -2727,9 +2830,6 @@
     <Wits>High</Wits>
     <Flies>true</Flies>
     <Tier>5</Tier>
-    <ElementDef>
-      <chaos>20</chaos>
-    </ElementDef>
     <Abilities>
       <li><AbilityID>chaosBreath</AbilityID></li>
     </Abilities>
@@ -2813,6 +2913,10 @@
     <ID>fireFairy</ID>
     <Label>火の妖精</Label>
     <Lineage>fairy</Lineage>
+    <Traits>
+      <li>WardFire</li>
+      <li>SpellPower1</li>
+    </Traits>
     <Glyph>F</Glyph>
     <BodyID>fairyGuard</BodyID>
     <Color>FF7A5F</Color>
@@ -2860,6 +2964,10 @@
     <ID>iceFairy</ID>
     <Label>氷の妖精</Label>
     <Lineage>fairy</Lineage>
+    <Traits>
+      <li>WardCold</li>
+      <li>SpellPower1</li>
+    </Traits>
     <Glyph>F</Glyph>
     <BodyID>fairyGuard</BodyID>
     <Color>87DEEB</Color>
@@ -2907,6 +3015,9 @@
     <ID>fairyWarrior</ID>
     <Label>妖精の戦士</Label>
     <Lineage>fairy</Lineage>
+    <Traits>
+      <li>SureHit2</li>
+    </Traits>
     <Glyph>F</Glyph>
     <BodyID>fairyGuard</BodyID>
     <Color>F2DD74</Color>
@@ -2942,7 +3053,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>11</Level></li>
       <li><SkillID>evasion</SkillID><Level>8</Level></li>
-      <li><SkillID>staff</SkillID><Level>13</Level></li>
+      <li><SkillID>mace</SkillID><Level>13</Level></li>
     </Proficiencies>
     <Speed>
       <Min>123</Min>
@@ -2961,9 +3072,6 @@
     <Wits>High</Wits>
     <Cycle>Tireless</Cycle>
     <Flies>true</Flies>
-    <Traits>
-      <li>IsDevil</li>
-    </Traits>
   </CreatureDef>
   <CreatureDef AbstractID="charmingDevil" Parents="devilBase">
     <Tier>3</Tier>
@@ -3000,12 +3108,18 @@
   </CreatureDef>
   <CreatureDef Parents="charmingDevil">
     <ID>succubus</ID>
+    <Traits>
+      <li>SleepDef</li>
+    </Traits>
     <Label>サキュバス</Label>
     <Sex>Female</Sex>
     <Color>F18ACD</Color>
   </CreatureDef>
   <CreatureDef Parents="charmingDevil">
     <ID>incubus</ID>
+    <Traits>
+      <li>WardMental</li>
+    </Traits>
     <Label>インキュバス</Label>
     <Sex>Male</Sex>
     <Color>AD90FF</Color>
@@ -3019,6 +3133,10 @@
   </CreatureDef>
   <CreatureDef Parents="volcanicDevil">
     <ID>lesserDemon</ID>
+    <Traits>
+      <li>WardFire</li>
+      <li>SpellPower1</li>
+    </Traits>
     <Label>レッサーデーモン</Label>
     <Color>FF9957</Color>
     <Tier>4</Tier>
@@ -3051,6 +3169,10 @@
   </CreatureDef>
   <CreatureDef Parents="volcanicDevil">
     <ID>greaterDemon</ID>
+    <Traits>
+      <li>ImmuneFire</li>
+      <li>SpellPower3</li>
+    </Traits>
     <Label>グレーターデーモン</Label>
     <Color>F64B58</Color>
     <Tier>5</Tier>
@@ -3193,6 +3315,7 @@
     <Tier>2</Tier>
     <Traits>
       <li>HeadOnly</li>
+      <li>Toughness1</li>
     </Traits>
     <HistorySkill>1</HistorySkill>
     <WeaponRate>100</WeaponRate>
@@ -3290,6 +3413,7 @@
     <Tier>2</Tier>
     <Traits>
       <li>HeadOnly</li>
+      <li>SureHit1</li>
     </Traits>
     <HistorySkill>1</HistorySkill>
     <WeaponRate>100</WeaponRate>
@@ -3373,6 +3497,9 @@
     <ID>stray</ID>
     <Label>ストレイ</Label>
     <Lineage>wraith</Lineage>
+    <Traits>
+      <li>WardMagic</li>
+    </Traits>
     <Glyph>Z</Glyph>
     <BodyID>spirit</BodyID>
     <Color>A1A3E3</Color>
@@ -3444,7 +3571,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>9</Level></li>
       <li><SkillID>evasion</SkillID><Level>7</Level></li>
-      <li><SkillID>kitchenKnife</SkillID><Level>10</Level></li>
+      <li><SkillID>dagger</SkillID><Level>10</Level></li>
     </Proficiencies>
     <Speed>
       <Min>110</Min>
@@ -3479,6 +3606,9 @@
     <Label>悪魔</Label>
     <Role>Demon</Role>
     <Lineage>demon</Lineage>
+    <Traits>
+      <li>RandomUnique</li>
+    </Traits>
     <Cycle>Tireless</Cycle>
     <Glyph>&amp;</Glyph>
     <Defense>3</Defense>
@@ -3496,7 +3626,7 @@
       <li><SkillID>unarmed</SkillID><Level>11</Level></li>
       <li><SkillID>evasion</SkillID><Level>8</Level></li>
       <li><SkillID>sword</SkillID><Level>9</Level></li>
-      <li><SkillID>staff</SkillID><Level>11</Level></li>
+      <li><SkillID>mace</SkillID><Level>11</Level></li>
       <li><SkillID>manaDrain</SkillID><Level>11</Level></li>
     </Proficiencies>
     <HistoryMagic>1</HistoryMagic>
@@ -3507,6 +3637,9 @@
     <Label>巨人</Label>
     <Role>Giant</Role>
     <Lineage>giant</Lineage>
+    <Traits>
+      <li>RandomUnique</li>
+    </Traits>
     <Glyph>H</Glyph>
     <Defense>3</Defense>
     <Color>F7AF75</Color>
@@ -3522,8 +3655,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>12</Level></li>
       <li><SkillID>evasion</SkillID><Level>4</Level></li>
-      <li><SkillID>hammer</SkillID><Level>12</Level></li>
-      <li><SkillID>axe</SkillID><Level>10</Level></li>
+      <li><SkillID>mace</SkillID><Level>12</Level></li>
     </Proficiencies>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>1</HistorySkill>

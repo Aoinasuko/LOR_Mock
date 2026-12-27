@@ -3,6 +3,9 @@
   <CreatureDef AbstractID="wildAnimal">
     <Role>Animal</Role>
     <IsUnique>false</IsUnique>
+    <Traits>
+      <li>IsWildlife</li>
+    </Traits>
     <Wits>None</Wits>
     <Sex>Random</Sex>
     <Cycle>Diurnal</Cycle>
@@ -235,6 +238,7 @@
       <li><RaceID>dog</RaceID><Chance>0.2</Chance></li>
     </SpawnHalf>
     <Traits>
+      <li>IsWildlife</li>
       <li>SmallPack</li>
     </Traits>
     <BaseLevel>4</BaseLevel>
@@ -280,7 +284,9 @@
     <Territorial>true</Territorial>
     <Boss>true</Boss>
     <Traits>
+      <li>IsWildlife</li>
       <li>SmallPack</li>
+      <li>WardCold</li>
     </Traits>
     <BaseLevel>9</BaseLevel>
     <HP>14</HP>
@@ -313,6 +319,11 @@
     <ID>shiva</ID>
     <Label>シヴァ</Label>
     <Lineage>wolf</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>WardCold</li>
+      <li>Critical2</li>
+    </Traits>
     <Glyph>d</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>9ED9DA</Color>
@@ -353,6 +364,10 @@
     <ID>cat</ID>
     <Label>猫</Label>
     <Lineage>cat</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Infrared</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>E0B688</Color>
@@ -437,6 +452,10 @@
     <ID>lynx</ID>
     <Label>ヤマネコ</Label>
     <Lineage>lynx</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Infrared</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>9F9678</Color>
@@ -479,6 +498,11 @@
     <ID>panther</ID>
     <Label>パンサー</Label>
     <Lineage>leopard</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Infrared</li>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>8F86A0</Color>
@@ -520,6 +544,11 @@
     <ID>jaguar</ID>
     <Label>ジャガー</Label>
     <Lineage>leopard</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Infrared</li>
+      <li>SureHit1</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>D3B15C</Color>
@@ -561,6 +590,10 @@
     <ID>lion</ID>
     <Label>ライオン</Label>
     <Lineage>lion</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>EAB353</Color>
@@ -600,6 +633,10 @@
     <ID>fireFox</ID>
     <Label>ファイアフォックス</Label>
     <Lineage>fox</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>f</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>FF7833</Color>
@@ -1181,6 +1218,7 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <Traits>
+      <li>IsWildlife</li>
       <li>PoisonDef</li>
     </Traits>
     <BaseLevel>4</BaseLevel>
@@ -1266,6 +1304,7 @@
     <Flies>true</Flies>
     <Diet>Carnivore</Diet>
     <Traits>
+      <li>IsWildlife</li>
       <li>Scavenger</li>
     </Traits>
     <BaseLevel>3</BaseLevel>
@@ -1299,6 +1338,10 @@
     <ID>hawk</ID>
     <Label>タカ</Label>
     <Lineage>hawk</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>SureHit1</li>
+    </Traits>
     <Glyph>B</Glyph>
     <BodyID>winged</BodyID>
     <Color>D2A25D</Color>
@@ -1417,6 +1460,10 @@
     <ID>camel</ID>
     <Label>ラクダ</Label>
     <Lineage>camel</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>WardFire</li>
+    </Traits>
     <Glyph>Q</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>D9AC69</Color>
@@ -1455,6 +1502,10 @@
     <ID>bear</ID>
     <Label>クマ</Label>
     <Lineage>bear</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>GrowthEndurance</li>
+    </Traits>
     <Glyph>Q</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>916C58</Color>
@@ -1498,6 +1549,11 @@
     <ID>redBear</ID>
     <Label>レッドベアー</Label>
     <Lineage>bear</Lineage>
+    <Traits>
+      <li>IsWildlife</li>
+      <li>Unyielding</li>
+      <li>Critical1</li>
+    </Traits>
     <Glyph>Q</Glyph>
     <BodyID>quadruped</BodyID>
     <Color>D46B4F</Color>

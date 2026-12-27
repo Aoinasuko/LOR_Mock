@@ -5,8 +5,9 @@
 | 攻撃元 | 使える技と無傷のときの選択率 |
 | --- | --- |
 | 剣 | 斬撃 76%、刺突 16%、柄打ち 8% |
-| 短剣 | 引き切り 46%、刺突 48%、柄打ち 6% |
-| 弓 | 射撃 88%、貫通射撃 12% |
+| 短剣、包丁 | 引き切り 50%、刺突 50% |
+| 弓系の射撃 | 射撃 88%、貫通射撃 12% |
+| 弓系の近接 | 打撃 100% |
 | 狼 | 噛みつき 54%、引っかき 28%、食いちぎり 18% |
 | レッドドラゴン | 噛みつき 38%、鉤爪 30%、尾払い 19%、翼打ち 13% |
 | [リザナギア](UniqueNPC.md#不老不死の竜リザナギア) | 角突き 30%、蹴り 30%、翼の斬撃 40% |
@@ -25,7 +26,7 @@
 
 ## 生物の生成
 
-固定種は [種別ごとの攻撃リスト](CreatureRoster.md) に必要な部位と基礎攻撃力を記す。例えば同じ四足の体型でも、狼は牙と爪、馬は蹄や体当たりを使う。コアデータの武器 17 種、通常の敵 79 種、野生動物 38 種、プレイヤー種族 6 種、リザナギアにはそれぞれ 2 種以上の技がある。
+固定種は [種別ごとの攻撃リスト](CreatureRoster.md) に必要な部位と基礎攻撃力を記す。例えば同じ四足の体型でも、狼は牙と爪、馬は蹄や体当たりを使う。[武器21種](XML/Equipment.md#武器21種)にはそれぞれ1つ以上の技がある。
 
 幻獣・巨人・悪魔は生成時に次の四つの特徴から技を決める。
 
@@ -107,7 +108,7 @@
 
 ### 割り当て
 
-- [WeaponDef](../XML/WeaponDef/Weapons.xml) の `AttackSetID` に武器用の組を指定する。省略時は `Blade` が `sword`、`Blunt` が `mace`、`Bow` が `arrows`。
+- [WeaponDef](../XML/WeaponDef/Weapons.xml) の `AttackSetID` に武器用の組を指定する。省略時は `Blade` が `sword`、`Blunt` が `mace`、`Bow` が `arrows`。弓系の近接攻撃には `bowBash` を使う。
 - [BodyDef](../XML/BodyDef/Bodies.xml) の `AttackSetID` が体型の標準。省略時は `unarmed`。[CreatureDef](../XML/CreatureDef) の `Attacks` に `li` を並べると、個体の技を体型の標準より優先する。
 - [BeastLimbDef](../XML/BeastLimbDef/Bodies.xml) の `Method` に生成個体の前肢・後肢が使う技の ID を記す。技の `Part` は前肢なら `Front`、翼なら `Wing`、後肢なら `Rear`。
 - [CreatureMutationDef](../XML/CreatureMutationDef/Mutations.xml) の `FormMethods` は `Forms` と同じ順で形態ごとに一つずつ技の ID を並べる。動作に必要な部位が体型にある技を選ぶ。

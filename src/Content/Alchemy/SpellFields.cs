@@ -104,7 +104,6 @@ internal static partial class Discipline
             foreach (var dose in field.Formula.Effects)
             {
                 if (!a.Alive) return;
-                if (dose.When == Trigger.Inhaled && a.HasTrait("Breathless")) continue;
                 if (Exposure.Apply(g, a, dose, Encounter.Drift, source: owner, magic: field.Formula.Spell,
                     hitSlot: dose.When == Trigger.Inhaled ? null : Sim.HitLocation(g, a), reflectable: false)
                     && owner == g.Player && a != owner && !a.Companion && !a.Hostile && Harmful(dose.Effect))

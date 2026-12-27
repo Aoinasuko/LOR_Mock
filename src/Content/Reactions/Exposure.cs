@@ -124,7 +124,7 @@ internal static class Exposure
     }
 
     public static string Description(Dose d, int bonus = 0) =>
-        DeliveryText(d, Flora.Amount(d.Effect, Math.Clamp(d.Power + bonus, 1, 35)));
+        DeliveryText(d, Flora.Amount(d.Effect, Math.Max(1, d.Power + bonus)));
 
     internal static string DeliveryText(Dose d, string effect)
     {
@@ -136,11 +136,15 @@ internal static class Exposure
     }
     public static string Describe(Plant plant) => string.Concat(plant.Reactions.Select(d => "\n" + Description(d)));
 
+    internal static bool CanInhale(Game g, Actor a) =>
+        a.Protection <= 0 && !a.Marine && !a.HasTrait("Breathless") &&
+        !(a.Z < 0 && g.At(a.X, a.Y, a.Z).Aquatic) && !Society.Immune(a, "Mist");
+
     internal static bool Enters(Game g, Actor a, Dose d, Encounter eventKind)
     {
-        bool inhaled = eventKind is Encounter.Drift or Encounter.Spell or Encounter.Stay && !a.HasTrait("Breathless") &&
-            (Air(d.Method) || d.Method == Delivery.Spray) && a.Protection <= 0 &&
-            !a.Marine && !(a.Z < 0 && g.At(a.X, a.Y, a.Z).Aquatic);
+        bool inhaled = d.When is Trigger.Inhaled or Trigger.Internal &&
+            eventKind is Encounter.Drift or Encounter.Spell or Encounter.Stay &&
+            (Air(d.Method) || d.Method == Delivery.Spray) && CanInhale(g, a);
         bool wound = a.Wounds.Count > 0 || a.Hp.Where((hp, slot) => hp < a.MaxHp[slot]).Any();
         return d.When switch
         {
@@ -167,7 +171,7 @@ internal static class Exposure
         if (d.Content is { } content) g.Payloads.TryAdd(Sim.PayloadKey(d.Effect, d.Seed), content);
         bool internalHit = encounter == Encounter.Swallow || d.When is Trigger.Internal or Trigger.Inhaled;
         int? contact = d.When == Trigger.Inhaled ? CommonEffects.InternalPart(g, target) : internalHit ? null : hitSlot;
-        bool landed = Flora.TryApply(g, target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), source, magic || encounter == Encounter.Spell,
+        bool landed = Flora.TryApply(g, target, d.Effect, Math.Max(1, d.Power + bonus), source, magic || encounter == Encounter.Spell,
             d.Seed, contactSlot: contact, element: d.Element, wound: d.Wound, internalHit: internalHit, reflectable: reflectable, appraisal: appraisal, followUp: d.OnHit);
         if (landed && d.Effect != Essence.Tick && d.OnHit != null && source != null)
             HitSpells.Fire(g, source, target, d.OnHit, d.Seed);

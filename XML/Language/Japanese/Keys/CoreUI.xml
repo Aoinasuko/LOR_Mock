@@ -714,29 +714,26 @@
   <Text key="UI.Crafting.Workbench.02">近くにない</Text>
   <Text key="UI.Crafting.Workbench.03">{0}    {1}
 借りられる店    {2}</Text>
-  <Text key="UI.Crafting.CraftMenu.01">
-
-棚から取り、店主に支払う。材料は容器から出す。</Text>
-  <Text key="UI.Crafting.CraftMenu.02">鍛冶屋から製法を学ぶ。必要な作業台は材質次第。</Text>
-  <Text key="UI.Crafting.CraftMenu.03">魔法店で写し方を学ぶか、術を習得する。写し方だけでは唱えられない。</Text>
+  <Text key="UI.Crafting.CraftMenu.02">必要な作業台は材質によって異なる。</Text>
+  <Text key="UI.Crafting.CraftMenu.03">製法か呪文の習得が必要。</Text>
   <Text key="UI.Crafting.CraftMenu.04">製作    /    </Text>
   <Text key="UI.Crafting.CraftMenu.05">付近に作業台なし</Text>
   <Text key="UI.Crafting.CraftMenu.06">・</Text>
   <Text key="UI.Crafting.CraftMenu.07">料理        {0}</Text>
-  <Text key="UI.Crafting.CraftMenu.08">焚火か旅鍋で焼く。調味料で試作するか、住民に料理を習う。解体・採集も可。</Text>
+  <Text key="UI.Crafting.CraftMenu.08">焚火か旅鍋で焼く。調味料で試作する。解体・採集も可。</Text>
   <Text key="UI.Crafting.CraftMenu.09">栽培・採取  {0}</Text>
-  <Text key="UI.Crafting.CraftMenu.10">草原や村で草木・キノコを採る。種は市場でも買える。
+  <Text key="UI.Crafting.CraftMenu.10">草原や村で草木・キノコを採る。
 適地にまき、水をやって収穫。</Text>
   <Text key="UI.Crafting.CraftMenu.11">液体の採取</Text>
-  <Text key="UI.Crafting.CraftMenu.12">水辺で水、木から樹液、朝の草地で露を採る。市場・魔法店でも購入可。</Text>
+  <Text key="UI.Crafting.CraftMenu.12">水辺で水、木から樹液、朝の草地で露を採る。</Text>
   <Text key="UI.Crafting.CraftMenu.13">植物図鑑</Text>
   <Text key="UI.Crafting.CraftMenu.14">植物・作物・キノコの自生地、毒性、薬と術への用途を調べる。</Text>
   <Text key="UI.Crafting.CraftMenu.15">武器鍛冶    {0}</Text>
   <Text key="UI.Crafting.CraftMenu.16">防具鍛冶    {0}</Text>
   <Text key="UI.Crafting.CraftMenu.17">製薬        {0}</Text>
-  <Text key="UI.Crafting.CraftMenu.18">調薬台が必要。製法は市場・魔法店か、対応する呪文から学ぶ。</Text>
+  <Text key="UI.Crafting.CraftMenu.18">調薬台が必要。</Text>
   <Text key="UI.Crafting.CraftMenu.19">道具製作    {0}</Text>
-  <Text key="UI.Crafting.CraftMenu.20">鞄・箱・松明・看板・檻を作る。店主に学ぶか、対応する術を覚える。</Text>
+  <Text key="UI.Crafting.CraftMenu.20">鞄・箱・松明・看板・檻を作る。</Text>
   <Text key="UI.Crafting.CraftMenu.21">製本        {0}    魔法書</Text>
   <Text key="UI.Crafting.CraftMenu.22">
 
@@ -763,7 +760,6 @@
 販売店    {0}
 
 </Text>
-  <Text key="UI.Crafting.StationMenu.06">設置・回収が可能。工法を覚えたら「家具を創作」でも作れる。</Text>
   <Text key="UI.Crafting.SmithingLesson.01">武器</Text>
   <Text key="UI.Crafting.SmithingLesson.02">防具</Text>
   <Text key="UI.Crafting.SmithingLesson.03">{0}の製法を教わる    {1} 種</Text>
@@ -785,7 +781,6 @@
 
 </Text>
   <Text key="UI.Crafting.PatternNotes.04">材質を選ぶ</Text>
-  <Text key="UI.Crafting.PatternNotes.05">鍛冶屋に教わる。</Text>
   <Text key="UI.Crafting.Patterns.01">武器鍛冶</Text>
   <Text key="UI.Crafting.Patterns.02">防具鍛冶</Text>
   <Text key="UI.Crafting.Patterns.03">    /    工房の製法</Text>
@@ -795,7 +790,7 @@
 {0}    {1} / {2} 個
 
 </Text>
-  <Text key="UI.Crafting.ForgeMenu.02">基礎 {0} {1}    材質補正 {2}
+  <Text key="UI.Crafting.ForgeMenu.02">基礎 {0} {1}    材質倍率 {2}%
 {3}
 
 </Text>
@@ -803,20 +798,13 @@
 伝承    {0}年「{1}」
 
 </Text>
-  <Text key="UI.Crafting.ForgeMenu.04">鍛冶屋から製法を習う。</Text>
-  <Text key="UI.Crafting.ForgeMenu.05">材料は鍛冶屋の棚か装備の解体で入手。</Text>
   <Text key="UI.Crafting.ForgeMenu.06">この材質で鍛える</Text>
-  <Text key="UI.Crafting.ForgeMenu.07">作業台の隣で鍛えられる。</Text>
   <Text key="UI.Crafting.ForgeMenu.08">{0} Lv {1}    /    {2}の材質    /    所持数・必要数</Text>
   <Text key="UI.Crafting.ForgeMenu.09">この材質で鍛える    /    </Text>
   <Text key="UI.Crafting.PlanNotes.01">収納 {0} 個</Text>
   <Text key="UI.Crafting.PlanNotes.02">    耐水</Text>
   <Text key="UI.Crafting.PlanNotes.03">教わった製法</Text>
-  <Text key="UI.Crafting.PlanNotes.04">{0}の店主に教わる。</Text>
   <Text key="UI.Crafting.PlanNotes.05">習得した呪文「{0}」を応用</Text>
-  <Text key="UI.Crafting.PlanNotes.06">この術を使える魔法店の店主</Text>
-  <Text key="UI.Crafting.PlanNotes.07">{0}に習うか、呪文「{1}」を覚える。
-不明な魔法は一度唱えてから使える。</Text>
   <Text key="UI.Crafting.PlanNotes.08">{0}年    {1}の研究
 </Text>
   <Text key="UI.Crafting.PlanNotes.09">{0}
@@ -963,7 +951,6 @@
   <Text key="UI.Equipment.Equipment.03">装備による耐性</Text>
   <Text key="UI.Equipment.SlotRow.01">獣  </Text>
   <Text key="UI.Equipment.SlotRow.02">{0}    欠損のため装備不可</Text>
-  <Text key="UI.Equipment.SlotRow.03">両手武器を使用中</Text>
   <Text key="UI.Equipment.SlotRow.04">左手に武器を使用中</Text>
   <Text key="UI.Equipment.SlotRow.05">盾を使用中</Text>
   <Text key="UI.Equipment.SlotRow.07">格闘 Lv {0}</Text>
@@ -976,7 +963,7 @@
   <Text key="UI.Equipment.Equipment.04">{0}
 {1}
 戦士ギルド</Text>
-  <Text key="UI.Equipment.Equipment.06">威力 +{0}    命中 +{1}%
+  <Text key="UI.Equipment.Equipment.06">威力 +{0}%    命中度 +{1}
 {2}</Text>
   <Text key="UI.Equipment.Equipment.10">全身    {0:+0;-0;±0} 段階
 
@@ -987,7 +974,7 @@
   <Text key="UI.Equipment.Equipment.13">[Tab] 装備 / 熟練度 / 耐性    [Enter] 変更</Text>
   <Text key="UI.Equipment.ShootBow.01">弓の標的    /    射程 {0} 歩    {1}</Text>
   <Text key="UI.Equipment.ShootBow.02">  ?%   {0}    {1}歩</Text>
-  <Text key="UI.Equipment.ShootBow.03">命中率 {0}%    命中 {1} 対 回避 {2}＋1～100</Text>
+  <Text key="UI.Equipment.ShootBow.03">命中率 {0}%    命中度 {1}　回避力 {2}</Text>
   <Text key="UI.Equipment.ShootBow.04">{0,3}%   {1}    {2}歩</Text>
   <Text key="UI.Errands.BoardGuide.01">毎節1日・16日に更新。</Text>
   <Text key="UI.Errands.BoardGuide.02">掲示板を読む</Text>
@@ -1215,7 +1202,7 @@ v 生育中  V 収穫期
   <Text key="UI.Farming.FarmingMenu.11">繁殖の記録</Text>
   <Text key="UI.Farming.FarmingMenu.12">旅先で植物が広がった経路を直近24件まで調べる。</Text>
   <Text key="UI.Farming.FarmingMenu.13">近くの水源を使う。無料。</Text>
-  <Text key="UI.Farming.FarmingMenu.14">蒸留水 ×1　市場・魔法店</Text>
+  <Text key="UI.Farming.FarmingMenu.14">蒸留水 ×1</Text>
   <Text key="UI.Farming.FarmingMenu.15">収穫間近。水やり不要。</Text>
   <Text key="UI.Farming.FarmingMenu.16">収穫予定
 水やり前    {0}
@@ -1269,7 +1256,6 @@ v 生育中  V 収穫期
 
 まく場所を選ぶ。</Text>
   <Text key="UI.Farming.SeedInventory.04">種や種菌を持っていない</Text>
-  <Text key="UI.Farming.SeedInventory.05">種は市場や地表での採取で入手。精算して容器から出す。</Text>
   <Text key="UI.Farming.SeedInventory.06">種まき    /    種と種菌</Text>
   <Text key="UI.Farming.PlantSeedMenu.01">収穫予定    </Text>
   <Text key="UI.Farming.PlantSeedMenu.02">
@@ -1461,8 +1447,6 @@ v 生育中  V 収穫期
 次の入荷分を予約できる。</Text>
   <Text key="UI.GuildMenu.SpellHall.13">予約料 {0} G　品代別</Text>
   <Text key="UI.GuildMenu.SpellHall.14">次の入荷まで予約は満杯だ。</Text>
-  <Text key="UI.GuildMenu.SpellHall.15">の魔法書</Text>
-  <Text key="UI.GuildMenu.SpellHall.16">の巻物</Text>
   <Text key="UI.GuildMenu.SpellHall.17">[Tab] 在庫 / 魔法書を注文 / 巻物を注文</Text>
   <Text key="UI.GuildMenu.ThievesHall.01">{0} G でギルドに売却する。
 
@@ -1648,7 +1632,7 @@ v 生育中  V 収穫期
 
 </Text>
   <Text key="UI.Mining.MiningMenu.04">足元か隣の金床を使う。</Text>
-  <Text key="UI.Mining.MiningMenu.05">金床が要る。鍛冶屋で借りられる。</Text>
+  <Text key="UI.Mining.MiningMenu.05">金床が必要。</Text>
   <Text key="UI.Mining.MiningMenu.06">精錬    {0}{1}    × {2}</Text>
   <Text key="UI.Mining.MiningMenu.07">なし</Text>
   <Text key="UI.Mining.MiningMenu.08">使用可</Text>
@@ -1753,21 +1737,17 @@ v 生育中  V 収穫期
   <Text key="UI.Pause.DrawShortcuts.10">使用中のキーは指定不可。</Text>
   <Text key="UI.Pause.DrawShortcuts.11">[Del] 解除   [Shift+R] 全て解除   [Home/End] 先頭/末尾</Text>
   <Text key="UI.Progression.AttributeRow.01">{0}   {1,3}   {2,4}      経験 {3,3} / {4}</Text>
-  <Text key="UI.Progression.AttributeRow.02">物理威力 {0}   近接命中 {1}
-拘束時の反乱度にも影響。</Text>
+  <Text key="UI.Progression.AttributeRow.02">近接のダイス面数 {0}　固定値 {1}</Text>
   <Text key="UI.Progression.AttributeRow.03">近接攻撃の命中、制圧、武器鍛冶</Text>
-  <Text key="UI.Progression.AttributeRow.04">胴の最大HP {0}   他の各部位 {1}
-防御 {2}   回避 {3}
-水中で息が続く時間にも影響。</Text>
+  <Text key="UI.Progression.AttributeRow.04">最大HP　胴 {0}　頭 {1}　その他 {2}
+全体防御力 {3}</Text>
   <Text key="UI.Progression.AttributeRow.05">物理攻撃を受ける、水泳、受け身</Text>
-  <Text key="UI.Progression.AttributeRow.06">物理命中・回避 {0}
-武器や矢に塗る薬の威力にも影響。</Text>
+  <Text key="UI.Progression.AttributeRow.06">命中度・回避力 {0}
+射撃のダイス面数 {0}　固定値 {1}</Text>
   <Text key="UI.Progression.AttributeRow.07">物理攻撃、回避成功、武器や矢への塗布、防具鍛冶、道具製作</Text>
-  <Text key="UI.Progression.AttributeRow.08">最大MP {0}   弓命中 {1}
-攻撃魔法の命中・鑑定の消費・採食量にも影響。</Text>
+  <Text key="UI.Progression.AttributeRow.08">最大MP {0}　詠唱判定 {1}</Text>
   <Text key="UI.Progression.AttributeRow.09">魔法書、詠唱、新しい証言、弓の命中、調合、採食、製薬</Text>
-  <Text key="UI.Progression.AttributeRow.10">最大MP {0}   術の強さ {1}
-魔法の威力と持続時間に影響。</Text>
+  <Text key="UI.Progression.AttributeRow.10">最大MP {0}　魔法威力 {1}</Text>
   <Text key="UI.Progression.AttributeRow.11">魔法、巻物、製本</Text>
   <Text key="UI.Progression.AttributeRow.12">値引き {0}%   調教 {1}
 好感度・取引・動物の懐きやすさに影響。</Text>
@@ -1789,7 +1769,7 @@ v 生育中  V 収穫期
 
 満腹に近いと吸収する栄養も減る。</Text>
   <Text key="UI.Progression.TalentRow.01">武器を持たずに攻撃する。</Text>
-  <Text key="UI.Progression.TalentRow.02">素手の威力 +{0}    命中 +{1}</Text>
+  <Text key="UI.Progression.TalentRow.02">素手の威力 +{0}%    命中度 +{1}</Text>
   <Text key="UI.Progression.TalentRow.03">行動可能な時に物理攻撃を受ける。</Text>
   <Text key="UI.Progression.TalentRow.04">技能による回避 +{0}    現在の回避 {1}</Text>
   <Text key="UI.Progression.TalentRow.05">会話、食べ物の贈り物、店や行商人との売買。</Text>
@@ -1869,10 +1849,7 @@ v 生育中  V 収穫期
 
 </Text>
   <Text key="UI.Progression.AptitudeRow.11">血統による初期Lvと経験倍率。訓練などの一時効果を除く。</Text>
-  <Text key="UI.Progression.SpellSummary.01">名前と効果は不明。一度唱えると判明。</Text>
   <Text key="UI.Progression.SpellSummary.02">命中率 {0}%
-</Text>
-  <Text key="UI.Progression.SpellSummary.03">巻物なら消費 MP は 0。
 </Text>
   <Text key="UI.Progression.SpellSummary.04">原典 {0}    技能・魔力・装備 {1}
 効能補正 +{2}    補正後の効果を表示
@@ -2224,11 +2201,10 @@ R 鉱石  ◆ 宝石  O 支柱
 [Tab] 熟練度・耐性
 [Shift+O] 矢を選ぶ   [f] 射撃
 
-片手武器は二刀流か盾を併用可。
-弓と両手武器には両腕と両手が必要。
+左手は武器か盾。重い武器の二刀流は命中率が下がる。
 欠損した手の装備は落ちる。義手で補える。
 
-使った武器の命中と威力が上がる。</Text>
+同じ系統の武器は熟練度を共有する。</Text>
   <Text key="UI.Records.Help.53">16   属性と変異</Text>
   <Text key="UI.Records.Help.54">[h] 耐性と変異
 
@@ -2420,10 +2396,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Research.GatherLiquids.04">この液体から生まれた薬    {0} 種
 
 </Text>
-  <Text key="UI.Research.GatherLiquids.05">蒸留水は市場・魔法店で買える。</Text>
-  <Text key="UI.Research.GatherLiquids.06">足元か隣の{0}で採取。市場・魔法店でも買える。
-
-同じ場所では採食と合わせて720ターンに1回。</Text>
   <Text key="UI.Research.GatherLiquids.07">
 
 ここで 1 本くむ  {0}</Text>
@@ -2457,8 +2429,6 @@ R 鉱石  ◆ 宝石  O 支柱
 {1}
 
 </Text>
-  <Text key="UI.Research.ResearchNotes.09">魔法書は魔法店・魔術師ギルドで探す。</Text>
-  <Text key="UI.Research.ResearchNotes.10">市場・魔法店で製法を学ぶ。飲用時は滞在効果なし。投げると味方も巻き込む。</Text>
   <Text key="UI.Research.ResearchRecord.01">術</Text>
   <Text key="UI.Research.ResearchRecord.02">薬</Text>
   <Text key="UI.Research.ResearchRecord.03">{0,4}年   {1}   {2}</Text>
@@ -2584,8 +2554,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.SpellStocks.StockLabel.01">残り {0} 回</Text>
   <Text key="UI.SpellStocks.StockLabel.02">無制限</Text>
   <Text key="UI.SpellStocks.StockNotes.01">ストック    {0}</Text>
-  <Text key="UI.SpellStocks.StockNotes.02">
-魔法書を読み直すと補充。</Text>
   <Text key="UI.SpellStocks.StockNotes.03">
 沈黙中。あと {0} ターンは唱えられない。</Text>
   <Text key="UI.SpellStocks.ReadingNotes.01">読書 Lv {0}</Text>
@@ -2601,9 +2569,7 @@ R 鉱石  ◆ 宝石  O 支柱
 </Text>
   <Text key="UI.Traps.SearchHint.01">1行動で見通せる周囲{0}マスと手持ちの容器を探す。探知・器用で罠や隠し扉の発見率が上がる。</Text>
   <Text key="UI.Traps.TrapInfo.01">【発見済み】{0}
-{1}
-
-[c] → 方角で外す。足元と手持ちは [5] か [.]。</Text>
+{1}</Text>
   <Text key="UI.Traps.DisarmMenu.01">扉と罠    /    探知 Lv {0}    窃盗 Lv {2}    器用 {1}</Text>
   <Text key="UI.Traps.DisarmMenu.02">手持ち</Text>
   <Text key="UI.Traps.DisarmMenu.03">足元</Text>

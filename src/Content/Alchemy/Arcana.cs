@@ -99,7 +99,8 @@ internal static class Arcana
         if (!g.Inside(x, y, z) || caster.Distance(x, y) > f.Range ||
             f.Form == Shape.Touch && caster.Distance(x, y) > 1)
             return aim.Fail(Loc.T("Log.Arcana.Trace.01"));
-        if (caster == g.Player ? !Sim.CanSee(g, x, y, z) : !Sim.Clear(g, caster.X, caster.Y, x, y, z))
+        if (caster == g.Player ? !Sim.CanSee(g, x, y, z) :
+            caster.Blind > 0 && (x != caster.X || y != caster.Y) || !Sim.Clear(g, caster.X, caster.Y, x, y, z))
             return aim.Fail(Loc.T("Log.Arcana.Trace.02"));
         var tile = g.At(x, y, z);
         if (tile.Opaque) return aim.Fail(Loc.T("Log.Arcana.Trace.03"));
@@ -185,10 +186,10 @@ internal static class Arcana
             if (!caster.Bag.Contains(source) || source.Kind is not (Kind.Scroll or Kind.Wand) ||
                 (!player && !source.Identified) || Markets.Unpaid(source) || source.Formula is not { Spell: true } bound ||
                 bound.Id != f.Id || source.Effect != bound.Name || bound.Year > g.Year) return false;
-            if (source.Kind == Kind.Wand && !Wands.CanBind(bound)) return false;
+            if (source.Kind == Kind.Scroll && bound.Form != Shape.Self || source.Kind == Kind.Wand && !Wands.CanBind(bound)) return false;
             if (source.Kind == Kind.Wand && source.Charges <= 0 && !Wonders.InfiniteWand(source))
                 return Fail(Loc.T("Log.Arcana.CastAt.03"));
-            f = source.Kind == Kind.Scroll ? Scrolls.Bind(bound) : bound;
+            f = bound;
         }
         var aim = source?.Kind == Kind.Scroll
             ? new Aim(caster.X, caster.Y) { Targets = [caster], Cells = [(caster.X, caster.Y)] }
@@ -212,11 +213,8 @@ internal static class Arcana
             if (chosen == null) return Fail(Loc.T("Infusion.Empty"));
         }
 
-        CombatVisuals.Cast(g, caster, f, aim);
         if (player && source != null) ItemKnowledge.Learn(g, source);
-        Study(caster, f);
-        int power = Talents.Power(caster, f.Name, source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(f.Name, 1));
-        f = SpellAmplification.ForCast(caster, f, power, source);
+        int power = EffectRisk.Bonus(caster, f, source);
         bool witnessed = Sim.Witnessed(g, caster, aim.Targets.FirstOrDefault() ?? caster);
         // A blast can kill the user and scatter the items. Charge the source
         // after validation, before rolling accuracy or applying any effect.
@@ -228,26 +226,29 @@ internal static class Arcana
             source.Charges--;
             if (witnessed) g.Log(Loc.T("Log.Arcana.CastAt.05", (player ? Loc.T("Log.Arcana.CastAt.04") : caster.DisplayName(g)), source.Label, source.Charges, source.MaxCharges));
         }
-        if (Aimed(f))
+        if (Aimed(f) && aim.Targets.FirstOrDefault() is { } first && first != caster)
         {
-            if (aim.Targets.FirstOrDefault() is { } first && first != caster)
+            if (player) Sim.Provoke(g, first);
+            else CreatureLore.Engage(g, caster, first);
+        }
+        Study(caster, f);
+        if (source != null)
+        {
+            int chance = source.Kind == Kind.Wand && Aimed(f) ? Wands.Accuracy(caster, f) : 100;
+            Talents.TrainSpell(g, caster, f.Name, fromItem: true);
+            if (chance < 100 && g.Roll(100) >= chance)
             {
-                if (player) Sim.Provoke(g, first);
-                else CreatureLore.Engage(g, caster, first);
+                if (witnessed) g.Log(Loc.T("Log.Talents.AimSpell.01", Loc.Label(f.Name)));
+                return true;
             }
-            if (!Talents.AimSpell(g, caster, f.Name, witnessed)) return Mana.Complete(g, loss);
         }
         else
         {
-            Talents.TrainSpell(g, caster, f.Name);
-            int accuracy = Sim.PainPercent(caster);
-            if (source == null && accuracy < 100 && g.Roll(100) >= accuracy)
-            {
-                if (witnessed) g.Log(Loc.T("Magic.Fizzle"));
+            if (!Talents.AimSpell(g, caster, f.Name, witnessed, Talents.Difficulty(f)))
                 return Mana.Complete(g, loss);
-            }
+            f = SpellAmplification.ForCast(caster, f, power, null);
         }
-
+        CombatVisuals.Cast(g, caster, f, aim);
         Resolve(g, caster, f, aim, power, witnessed, slot, chosen, appraisal);
         return Mana.Complete(g, loss);
     }

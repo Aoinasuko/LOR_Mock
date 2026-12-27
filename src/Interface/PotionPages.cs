@@ -14,7 +14,7 @@ internal sealed partial class Adventure
             Power = formula.Effects[0].Power, Identified = true
         };
         return string.Join('\f', ItemEffectPages(PotionEffects(sample, null))
-            .Prepend(string.Join('\n', PotionOverview(sample))));
+            .Prepend(ArcLines(Discipline.SummaryLine(formula), string.Join('\n', PotionOverview(sample)))));
     }
 
     static IEnumerable<string> PotionOverview(Item vial)

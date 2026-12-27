@@ -189,7 +189,7 @@ internal static partial class Flora
             Loc.T("Text.Flora.Describe.04", plant.Days, plant.Yield);
         string habit = reader == null || PlantKnowledge.KnowsEcology(reader, plant) ? Habit(plant) : Loc.T("Flora.UnknownHabit");
         if (!tasted && reader != null && !PlantKnowledge.KnowsEffect(reader, plant))
-            return text + habit + "\n" + Loc.T("Flora.UnknownEffect") + "\n" + Loc.T("Flora.Study");
+            return text + habit + "\n" + Loc.T("Flora.UnknownEffect");
         text += habit;
         string effect = Amount(plant.Effect, plant.Power);
         if (plant.OnUse) text += "\n" + Loc.T("Tend.Use") + effect;

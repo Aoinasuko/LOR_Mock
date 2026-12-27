@@ -25,17 +25,17 @@ internal static partial class Discipline
                 var related = writings[(f.PlantId, f.LiquidId)];
                 var learned = related.FirstOrDefault(s => g.Player.Skills.Contains(s.Name) && !SpellKnowledge.Unknown(g.Player, s.Name));
                 string spell = (learned ?? related.FirstOrDefault())?.Name ?? "";
-                yield return new(f.Id, f.Name, Talent.Alchemy, Workshop.Benches["lab"],
+                yield return new(f.Id, f.ItemName(Kind.Potion), Talent.Alchemy, Workshop.Benches["lab"],
                     [new(raw, 1), new(Reagent(Medium(g, f)), 1)], [Facility.Magic, Facility.Market],
                     spell, Kind.Potion, Research: f);
             }
         }
         foreach (var binding in Workshop.Plans.Values.Where(p => p.Binding && (filter == null || p.Kind == filter)).DistinctBy(p => p.Kind))
-            foreach (var f in Spells(g).Where(f => binding.Kind != Kind.Scroll || SharedEffects.Allows(f, EffectSource.Scroll)))
+            foreach (var f in Spells(g).Where(f => binding.Kind != Kind.Scroll || Scrolls.CanBind(f)))
                 yield return binding with
                 {
                     Id = binding.Kind + "-" + f.Name,
-                    Name = f.Name + (binding.Kind == Kind.Book ? Loc.Text("Runtime.Apothecary.Plans.01") : Loc.Text("Runtime.Apothecary.Plans.02")),
+                    Name = f.ItemName(binding.Kind),
                     Spell = f.Name,
                     Research = f
                 };
@@ -50,7 +50,8 @@ internal static partial class Discipline
         var def = ItemDefinitions.All.Values.First(d => d.Kind == Kind.Potion && d.Effect == "heal");
         var i = def.Create(id, def.Materials[0]);
         i.Formula = f;
-        i.Effect = i.Name = f.Name;
+        i.Effect = f.Name;
+        i.Name = f.ItemName(Kind.Potion);
         i.Appearance = Colours[f.Year % Colours.Length] + Loc.Text("Runtime.Apothecary.Potion.01");
         i.Year = year;
         i.Power = Math.Clamp(f.Effects[0].Power + bonus, 1, 35);
@@ -69,13 +70,13 @@ internal static partial class Discipline
             !g.Catalog.Any(i => i.BaseId == item.BaseId)) return;
         var source = item.Kind switch { Kind.Scroll => EffectSource.Scroll, Kind.Book => EffectSource.Spell, _ => EffectSource.Potion };
         var available = g.Formulas.Where(f => f.Year <= item.Year && f.Spell == (item.Kind != Kind.Potion) &&
-            SharedEffects.Allows(f, source));
+            (source == EffectSource.Scroll ? Scrolls.CanBind(f) : SharedEffects.Allows(f, source)));
         var formula = available.LastOrDefault(f => g.Site(f.SiteId)?.Name == school) ?? available.LastOrDefault();
         if (formula == null) return;
         if (item.Kind == Kind.Scroll) formula = Scrolls.Bind(Inscription(g, formula, source, item.Id));
         item.Formula = formula;
         item.Effect = formula.Name;
-        item.Name = ItemNames.Named(g, item, Loc.T("Items.Formula." + item.Kind));
+        item.Name = formula.ItemName(item.Kind);
         item.Recipe = Loc.T("Runtime.Apothecary.Imprint.01", formula.Year, g.Site(formula.SiteId)?.Name, Materials(g, formula));
         if (item.Kind == Kind.Potion)
             item.Power = formula.Effects[0].Power + (int)item.Rarity * 2;

@@ -92,6 +92,43 @@ internal sealed partial class Adventure
 
     const int MapHeight = 34;
 
+    internal static int TileHash(int x, int y) => (int)((uint)(x * 73856093 ^ y * 19349663) % 277);
+
+    // Only the visible branch may inspect live scenery. Actors, loose objects
+    // and transient effects are composited later and never enter the map.
+    TerrainMark? TerrainAt(int x, int y, int z, Site? site, Dictionary<(int, int), Facility> signs, out Tile? current)
+    {
+        current = null;
+        if (P.Blind > 0 && (P.X != x || P.Y != y || P.Z != z)) return null;
+        if (!Sim.WithinSight(g, x, y, z)) return g.Recalled(x, y, z);
+        if (!g.Inside(x, y, z))
+        {
+            g.ForgetMissing(x, y, z);
+            return null;
+        }
+
+        var t = current = g.At(x, y, z);
+        var (glyph, color) = MapTile(g, site, t, x, y, z, TileHash(x, y));
+        int bg = t.Stall ? StallColor(t) : Ink.Void;
+        if (t.FaithAltar != null) bg = 0x493111;
+        if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, z) is { } ore) (glyph, color) = (ore.Glyph, ore.Color);
+        if (Heritage.At(g, x, y, z) is { } decor) (glyph, color) = (decor.Glyph, decor.Color);
+        if (t.Terrain != Terrain.Door && Construction.At(g, x, y, z) is { } work) (glyph, color) = (work.Glyph, work.Color);
+        if (t.BandId != 0) (glyph, color) = ('F', Coral);
+        if (t.ShelfId != 0) (glyph, color) = ('=', Sun);
+        if (signs.TryGetValue((x, y), out var sign)) (glyph, color) = FacilityMark(sign);
+        if (Farming.At(g, x, y, z) is { } stand)
+        {
+            (glyph, color) = PlantGlyph(g, stand);
+            if (stand.Plot != null) bg = stand.Mature(g) ? 0x4b3620 : 0x15362c;
+        }
+        if (Errands.Board(g, t) != null) (glyph, color) = ('?', Gold);
+        if (t.Trap is { Found: true }) (glyph, color, bg) = ('^', Coral, 0x512327);
+        var mark = TerrainMark.Create(t, z, glyph, color, bg);
+        g.Remember(x, y, z, t, mark);
+        return mark;
+    }
+
     void Field(Grid c)
     {
         g.TrimTerrain();
@@ -117,40 +154,19 @@ internal sealed partial class Adventure
             for (int col = 0; col < 49; col++)
             {
                 int x = P.X + col - 24, y = topY + row;
-                if (!g.Inside(x, y, P.Z)) continue;
-                var t = g.At(x, y, P.Z); int d = P.Distance(x, y);
-                bool vis = Sim.CanSee(g, x, y);
-                bool plan = town && t.SiteId == Here.SiteId;
-                if (vis) g.Remember(x, y, P.Z, t);
-                // The daytime town plan includes nearby countryside, never unseen creatures.
-                bool outskirts = town && radius == 20 && t.SiteId == 0 && !t.Seen && !vis;
-                if (!vis && !t.Seen && !plan && !outskirts) continue;
-                int hash = (int)((uint)(x * 73856093 ^ y * 19349663) % 277);
-                var (glyph, fg) = MapTile(g, local, t, x, y, P.Z, hash);
-                if (t.Terrain == Terrain.Rock && Mining.Outcrop(g, x, y, P.Z) is { } ore) (glyph, fg) = (ore.Glyph, ore.Color);
-                var decor = Heritage.At(g, x, y, P.Z);
-                if (decor != null) (glyph, fg) = (decor.Glyph, decor.Color);
-                if (t.Terrain != Terrain.Door && Construction.At(g, x, y, P.Z) is { } furnishing) (glyph, fg) = (furnishing.Glyph, furnishing.Color);
-                if (t.BandId != 0) (glyph, fg) = ('F', Coral);
-                if (t.ShelfId != 0) (glyph, fg) = ('=', Sun);
-                if (t.Terrain != Terrain.Wall && signs.TryGetValue((x, y), out var stall)) (glyph, fg) = FacilityMark(stall);
-                // Terrain is conveyed by the glyph and its light level. Reserve
-                // inverse colours for actors, hazards and interactive cues.
-                int bg = t.Stall ? StallColor(t, vis) : Ink.Void;
-                if (!vis)
+                if (TerrainAt(x, y, P.Z, local, signs, out var current) is not { } mark) continue;
+                int d = P.Distance(x, y);
+                var (glyph, fg, bg) = (mark.Glyph, mark.Color, mark.Background);
+                if (current is not { } t)
                 {
-                    fg = Mix(Ink.Void, fg, t.Up || t.Down ? .91 : plan ? .78 : outskirts ? .36 : P.Z != 0 ? .55 : .29);
+                    fg = Mix(Ink.Void, fg, .35);
+                    bg = Mix(Ink.Void, bg, .35);
                 }
                 else
                 {
-                    if (t.FaithAltar != null) bg = 0x493111;
-                    if (Farming.At(g, x, y, P.Z) is { } stand)
-                    {
-                        (glyph, fg) = Illusion(stand) is { } mirage ? (mirage.Glyph, mirage.Color) : PlantGlyph(g, stand);
-                        if (stand.Plot != null) bg = stand.Mature(g) ? 0x4b3620 : 0x15362c;
-                    }
-                    if (Errands.Board(g, t) != null) { glyph = '?'; fg = Gold; }
-                    double shadow = Construction.Lit(g, x, y, P.Z) ? .06 : Math.Pow(d / (double)radius, 2) * .54 + (radius < 20 ? .19 : 0);
+                    if (P.Hallucination > 0 && Farming.At(g, x, y, P.Z) is { } stand && Illusion(stand) is { } mirage)
+                        (glyph, fg) = (mirage.Glyph, mirage.Color);
+                    double shadow = Construction.Lit(g, x, y, P.Z) ? .06 : Math.Pow(d / (double)Math.Max(1, radius), 2) * .54 + (radius < 20 ? .19 : 0);
                     fg = Mix(fg, Ink.Void, shadow); bg = Mix(bg, Ink.Void, shadow);
                     if (Sim.CloudAt(g, x, y, P.Z) != null && !t.Up && !t.Down) { glyph = '※'; fg = Lilac; bg = 0x372043; }
                     if (t.ShelfId == 0 && t.BandId == 0 && loot[(x, y)].FirstOrDefault() is { } i && !t.Up && !t.Down)
@@ -185,14 +201,8 @@ internal sealed partial class Adventure
                         if (a == selectedEnemy) { fg = 0x111825; bg = Aqua; }
                     }
                 }
-                if (t.Terrain == Terrain.Wall && signs.TryGetValue((x, y), out var sign))
-                {
-                    (glyph, fg) = FacilityMark(sign);
-                    if (radius < 20 && !vis) fg = Mix(Ink.Void, fg, .52);
-                    bg = Ink.Void;
-                }
                 if (d == 0) { glyph = '@'; fg = 0x161814; bg = Sun; }
-                if (page == Page.Aim && vis && trace.Cells.Contains((x, y)))
+                if (page == Page.Aim && current != null && trace.Cells.Contains((x, y)))
                 {
                     bg = (x, y) == (trace.X, trace.Y) ? 0x876423 : 0x175c67;
                     if (d == 0) fg = Sun;

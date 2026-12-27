@@ -9,7 +9,9 @@
 | `Monster`、`Animal` | 通常は自然に出現する。`IsUnique` を `true` にすると、[固定図面](FixSpawn.md)の `CreatureID` から一度だけ配置できる。 |
 | `Player`、`Demon`、`Giant`、`Beast` | 種族やランダム個体の生成に使うひな型。ここには `IsUnique=true` を指定できない。 |
 
-`IsUnique` の省略値は `false`。フィールド `Boss` は通常種から歴史上のボスを生む設定で、固有個体には併用できない。`Named` と `Juvenile` も固有個体と併用できない。`random` は一般住民用の予約語なので定義IDには使えない。
+`IsUnique` の省略値は `false`。通常の `Monster`・`Animal` は[フィート](Traits.md)の `IsUnique` でも固定できる。`RandomUnique` は通常種から生まれた名持ちや、ランダムな悪魔・巨人に付く。
+
+フィールド `Boss` は通常種から歴史上のボスを生む設定で、固有個体には併用できない。`Named` と `Juvenile` も固有個体と併用できない。`random` は一般住民用の予約語なので定義IDには使えない。
 
 ## 不老不死の竜リザナギア
 

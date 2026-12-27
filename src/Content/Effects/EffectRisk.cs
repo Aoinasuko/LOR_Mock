@@ -16,8 +16,7 @@ internal class EffectRisk(Game world)
     internal static int Bonus(Actor caster, Formula formula, Item? source)
     {
         if (!formula.Spell) return source?.Formula == null ? 0 : Discipline.Bonus(source);
-        int rank = source?.EffectivePower ?? caster.SpellRanks.GetValueOrDefault(formula.Name, 1);
-        return Math.Max(1, rank + Talents.SpellBonus(caster, Arcana.Skill(formula)));
+        return source?.EffectivePower ?? Talents.SpellBonus(caster);
     }
 
     public void Direct(Actor target) => exposed.Add(target);
@@ -109,7 +108,7 @@ internal class EffectRisk(Game world)
             if (d.Chance == 0) continue;
             if (via == Encounter.Swallow && !Exposure.Enters(game, target, d, via)) continue;
             if (via == Encounter.Arrow && d.When is Trigger.Stay or Trigger.Inhaled) continue;
-            Shared(target, d.Effect, Math.Clamp(d.Power + bonus, 1, 35), d.Seed);
+            Shared(target, d.Effect, Math.Max(1, d.Power + bonus), d.Seed);
             if (d.OnHit is not { } hit || HitSpells.Plan(game, d.Effect == Essence.Tick ? target : caster ?? game.Player, target, hit, d.Seed) is not { } plan) continue;
             foreach (var body in plan.Aim.Targets)
             {

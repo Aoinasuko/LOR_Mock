@@ -8,8 +8,6 @@
   <Text key="ItemPage.Defense">防御力 {0}</Text>
   <Text key="ItemPage.Hunger">空腹度回復 {0}</Text>
   <Text key="ItemPage.Type">それは{0}だ。</Text>
-  <Text key="ItemPage.OneHand">片手</Text>
-  <Text key="ItemPage.TwoHands">両手</Text>
   <Text key="ItemPage.Armor">それは{0}に装備する防具だ。</Text>
   <Text key="ItemPage.Coin">それは金貨だ。</Text>
   <Text key="ItemPage.Furniture">それは品物をしまえる家具だ。</Text>

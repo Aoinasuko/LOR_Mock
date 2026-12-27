@@ -29,7 +29,7 @@ internal static class Nutrition
 
     public static string Describe(Item food, bool includeDoses = true)
     {
-        if (PlantKnowledge.Hidden(food)) return Loc.T("Flora.UnknownEffect") + "\n" + Loc.T("Flora.StudyFood");
+        if (PlantKnowledge.Hidden(food)) return Loc.T("Flora.UnknownEffect");
         var nutrients = Of(food);
         string description = Loc.T("Text.Nutrition.Describe.01", Math.Min(100, food.Power));
         if (Cooking.Food(food) is { } f)

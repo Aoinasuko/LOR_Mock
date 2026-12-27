@@ -32,7 +32,7 @@ internal sealed partial class Adventure
         bool remove = old == item;
         var preview = GearComparison.Evaluate(g, wearer, item, slot, remove);
         string target = (wearer == P ? "" : wearer.Name + "  ") +
-            (Gear.TwoHands(item) ? Gear.SlotLabel(wearer, item) : Gear.Label(slot));
+            Gear.Label(slot);
         var lines = new List<CompareLine>();
         void Text(string text, int color = Paper)
         {

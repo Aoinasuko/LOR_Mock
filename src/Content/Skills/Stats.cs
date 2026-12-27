@@ -7,6 +7,7 @@ public partial class Actor
     // Values belong to this individual. An heir keeps their own training.
     public int[] Attributes = [10, 10, 10, 10, 10, 10];
     public int[] AttributeXp = new int[6];
+    public int[]? GrowthRemainder;
     public int[]? MutationBonus;
     public int[]? HpAdjustments;
     public int MpAdjustment;
@@ -37,7 +38,7 @@ internal static class Stats
         if (item.Durability <= 0) return 0;
         var bonus = ItemLevels.Attribute(item);
         int sum = stat == bonus.Stat ? bonus.Amount : 0;
-        foreach (var effect in item.Affixes)
+        foreach (var effect in item.GearEffects)
             if (effect.Kind == AffixKind.Stat && effect.Target == name) sum += effect.Value;
         return sum;
     }
@@ -54,8 +55,7 @@ internal static class Stats
         (a.Traits.Count == 0 ? 0 : Traits.Bonus(a, TraitKind.Stat, stat.ToString()));
     public static int Value(Actor a, Stat stat) => Math.Max(1, Raw(a, stat));
     public static int Delta(Actor a, Stat stat) => Value(a, stat) - 10;
-    static int CombatBonus(Stat stat, int raw) => (Math.Max(1, raw) - 10) / (stat == Stat.Strength ? 2 : 3);
-    public static int Attack(Actor a) => CombatBonus(Stat.Strength, Raw(a, Stat.Strength));
+    static int CombatBonus(Stat stat, int raw) => stat == Stat.Strength ? Math.Max(1, raw) / 6 : (Math.Max(1, raw) - 10) / 3;
     public static int Defense(Actor a) => CombatBonus(Stat.Endurance, Raw(a, Stat.Endurance));
 
     // Compare the same character with and without this item's attributes,
@@ -94,6 +94,15 @@ internal static class Stats
             if (xp <= 0) return;
         }
         int i = (int)stat;
+        int rate = Traits.Bonus(a, TraitKind.Growth, stat.ToString());
+        if (rate > 0)
+        {
+            // Keep fractional XP, so two single-point gains at 150% yield three.
+            var rest = a.GrowthRemainder ??= new int[All.Length];
+            long scaled = (long)xp * rate + rest[i];
+            xp = (int)(scaled / 100);
+            rest[i] = (int)(scaled % 100);
+        }
         int sum = a.AttributeXp[i] + xp;
         a.AttributeXp[i] = sum % Threshold;
         if (sum < Threshold) return;
@@ -117,30 +126,30 @@ internal static class Stats
     {
         int endurance = Delta(a, Stat.Endurance);
         int hpRate = Math.Max(1, a.HpRate + a.TraitHpRate);
-        if (endurance != 0 || a.EliteHealth || a.HpAdjustments != null || hpRate != 100)
+        var prior = a.HpAdjustments ??= new int[a.Hp.Length];
+        for (int i = 0; i < a.Hp.Length; i++)
         {
-            var prior = a.HpAdjustments ??= new int[a.Hp.Length];
-            for (int i = 0; i < a.Hp.Length; i++)
-            {
-                int anatomy = a.MaxHp[i] - prior[i];
-                int max = Math.Max(1, anatomy + endurance * (i == 1 ? 2 : 1));
-                max = Math.Max(1, (max * hpRate + 50) / 100);
-                if (a.EliteHealth) max = (3 * max + 1) / 2;
-                int missing = a.MaxHp[i] - a.Hp[i];
-                // Wounds can exceed the reduced maximum. Keep their full severity
-                // so swapping equipment at 1 HP cannot heal the wearer.
-                int injured = 0;
-                foreach (var wound in a.Wounds)
-                    if (wound.Slot == i) injured += wound.Loss;
-                int floor = a.Hp[i] > 0 ? 1 : 0;
-                a.Hp[i] = floor == 0 ? 0 : starting ? max : Math.Clamp(max - Math.Max(missing, injured), floor, max);
-                prior[i] = max - anatomy;
-                a.MaxHp[i] = max;
-            }
+            int anatomy = a.MaxHp[i] - prior[i];
+            // Vital zones gain more staying power than small extremities.
+            int health = i == 1 ? endurance * 2 : i == 0 ? endurance : endurance / 2;
+            int max = Math.Max(1, anatomy + health);
+            max = Math.Max(1, (max * hpRate + 50) / 100);
+            if (a.EliteHealth) max = (3 * max + 1) / 2;
+            int missing = a.MaxHp[i] - a.Hp[i];
+            // Wounds can exceed the reduced maximum. Keep their full severity
+            // so swapping equipment at 1 HP cannot heal the wearer.
+            int injured = 0;
+            foreach (var wound in a.Wounds)
+                if (wound.Slot == i) injured += wound.Loss;
+            int floor = a.Hp[i] > 0 ? 1 : 0;
+            a.Hp[i] = floor == 0 ? 0 : starting ? max : Math.Clamp(max - Math.Max(missing, injured), floor, max);
+            prior[i] = max - anatomy;
+            a.MaxHp[i] = max;
         }
         Sim.SyncVitality(a);
         int baseMana = a.MaxMp - a.MpAdjustment;
-        a.MaxMp = Math.Max(0, ((baseMana + 2 * Delta(a, Stat.Magic) + Delta(a, Stat.Intellect)) * a.MpRate + 50) / 100);
+        a.MaxMp = Math.Max(0, ((baseMana + 2 * Delta(a, Stat.Magic) + Delta(a, Stat.Intellect)) * a.MpRate + 50) / 100
+            + Society.Bonus(a, "Mana"));
         a.MpAdjustment = a.MaxMp - baseMana;
         a.Mp = starting ? a.MaxMp : Math.Min(a.MaxMp, a.Mp);
     }

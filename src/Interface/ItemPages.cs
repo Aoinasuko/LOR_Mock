@@ -14,21 +14,27 @@ internal sealed partial class Adventure
     {
         if (item.Kind == Kind.Arrow) return (item.Power, 0);
         if (item.Kind is not (Kind.Weapon or Kind.Armor) || item.Durability <= 0) return (0, 0);
-        int Bonus(string name) => item.Affixes.Where(a => a.Kind == AffixKind.Bonus && a.Target == name).Sum(a => a.Value);
+        int Bonus(string name) => item.GearEffects.Where(a => a.Kind == AffixKind.Bonus && a.Target == name).Sum(a => a.Value);
         int attack = Bonus("Attack") + Stats.CombatContribution(P, item, Stat.Strength);
         int defense = Bonus("Defense") + Stats.CombatContribution(P, item, Stat.Endurance);
-        if (item.Kind == Kind.Weapon) attack += Society.WeaponPower(P, item);
+        if (item.Kind == Kind.Weapon) attack = Society.WeaponPower(PreviewWeapon(item), item);
         else defense += Society.EquipmentPower(item);
         return (attack, defense);
     }
+
+    Actor PreviewWeapon(Item i) => Gear.Equipped(P).Contains(i) ? P : P.ProjectGear(Gear.PreferredSlot(P, i), i);
 
     static string ItemType(Item i)
     {
         if (i.Kind is Kind.Weapon or Kind.Armor)
         {
             string type = ItemDefinitions.All.GetValueOrDefault(i.BaseId)?.Label ?? ItemPrefixes.KindName(i.Kind);
-            string slot = i.Kind == Kind.Weapon ? Loc.T(Gear.TwoHands(i) ? "ItemPage.TwoHands" : "ItemPage.OneHand")
-                : Gear.Slot(i) switch
+            if (i.Kind == Kind.Weapon)
+            {
+                string skill = Loc.Label(SkillDefinitions.Weapon(i.BaseId)!.Name);
+                return type == skill ? Loc.T("ItemPage.Type", type) : Loc.T("Combat.WeaponType", type, skill);
+            }
+            string slot = Gear.Slot(i) switch
                 {
                     WearSlot.Ring => Loc.T("Text.Gear.Details.06"),
                     WearSlot.Shield => Loc.T("ItemPage.ShieldArm"),
@@ -55,12 +61,16 @@ internal sealed partial class Adventure
 
     static IEnumerable<string> ResistanceLines(Item item, bool whole)
     {
-        var effects = item.Affixes.Where(f => f.Kind == AffixKind.Resist && f.Whole == whole);
+        var effects = item.GearEffects.Where(f => f.Kind == AffixKind.Resist && f.Whole == whole);
         foreach (var group in effects.GroupBy(f => f.Target))
         {
             int total = group.Sum(f => f.Value);
-            if (total == 0) continue;
-            yield return $"{ResistanceLabel(group.Key)} {total:+0;-0}";
+            if (whole)
+            {
+                var line = EnchantDisplay.Total(item, AffixKind.Resist, group.Key, ResistanceLabel(group.Key), total);
+                if (line.Length > 0) yield return line;
+            }
+            else if (total != 0) yield return $"{ResistanceLabel(group.Key)} {total:+0;-0}";
         }
     }
 
@@ -70,16 +80,16 @@ internal sealed partial class Adventure
         foreach (var stat in Stats.All)
         {
             int amount = Stats.Contribution(item, stat, stat.ToString());
-            if (amount != 0) yield return $"{ItemAttribute(stat)} {amount:+0;-0}";
+            var line = EnchantDisplay.Total(item, AffixKind.Stat, stat.ToString(), ItemAttribute(stat), amount);
+            if (line.Length > 0) yield return line;
         }
         foreach (var kind in new[] { AffixKind.Bonus, AffixKind.Skill })
-            foreach (var group in item.Affixes.Where(f => f.Kind == kind).GroupBy(f => f.Target))
+            foreach (var group in item.GearEffects.Where(f => f.Kind == kind && !EnchantDisplay.Flag(f)).GroupBy(f => f.Target))
             {
                 int amount = group.Sum(f => f.Value);
-                if (amount == 0) continue;
                 string label = kind == AffixKind.Skill ? Gear.SkillLabel(group.Key) : Gear.BonusLabel(group.Key);
-                string unit = group.Key == SpellAmplification.Target ? "%" : "";
-                yield return $"{label} {amount:+0;-0}{unit}";
+                var line = EnchantDisplay.Total(item, kind, group.Key, label, amount);
+                if (line.Length > 0) yield return line;
             }
         foreach (string line in ResistanceLines(item, whole: true)) yield return line;
     }
@@ -94,9 +104,18 @@ internal sealed partial class Adventure
         if (i.Trap is { Found: true } trap) lines.Add(TrapInfo(trap));
         if (i.Identified)
         {
+            if (i.Kind is Kind.Book or Kind.Scroll or Kind.Wand or Kind.Potion &&
+                i.Effect is not ("Blank" or "venom" or "water") && Discipline.SummaryLine(i.Formula) is { Length: > 0 } summary)
+                lines.Add(summary);
             if (i.Durability < 100) lines.Add(Loc.T("ItemPage.Condition", i.Durability));
             if (attack != 0 || i.Kind is Kind.Weapon or Kind.Arrow) lines.Add(Loc.T("ItemPage.Attack", attack));
-            if (defense != 0 || i.Kind == Kind.Armor) lines.Add(Loc.T("ItemPage.Defense", defense));
+            if (i is { Kind: Kind.Armor, Durability: > 0 })
+            {
+                int local = Society.EquipmentPower(i);
+                lines.Add(Loc.T("Combat.Armor", Loc.Label(SkillDefinitions.Action(Society.ArmorSkill(i)).Name), local, Society.ArmorEvasion(i)));
+                if (Gear.Slot(i) != WearSlot.Shield) defense -= local;
+            }
+            if (defense != 0) lines.Add(Loc.T("Combat.Global", defense));
             if (i.Kind is Kind.Weapon or Kind.Armor && i.Durability > 0) lines.AddRange(EquipmentBonuses(i));
             if (i.Kind == Kind.Weapon && i.CoatHits > 0)
                 lines.Add(Loc.T("ItemPage.CoatHits", i.CoatHits));
@@ -137,11 +156,7 @@ internal sealed partial class Adventure
         }
         if (i.Identified && i.Kind == Kind.Potion && i.WonderId.Length == 0)
             lines.AddRange(PotionOverview(i));
-        if (!i.Identified || PlantKnowledge.Hidden(i))
-        {
-            lines.Add(Loc.T("ItemPage.Unknown"));
-            if (!i.Identified) lines.Add(Loc.T("Text.SocietyEquipment.Describe.03", SocialServices.Appraisal).Trim());
-        }
+        if (!i.Identified || PlantKnowledge.Hidden(i)) lines.Add(Loc.T("ItemPage.Unknown"));
         return string.Join("\n", lines);
     }
 

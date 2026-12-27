@@ -3,4 +3,24 @@
   <Text key="Gear.Weakness">弱点・{0}</Text>
   <Text key="Gear.Slayer">{0}狩り</Text>
   <Text key="Gear.Decrease">{0}低下</Text>
+  <Text key="Gear.OnHit">命中時　{0} {1:+0;-0;0}</Text>
+  <Text key="Gear.GlobalDefense">全体防御力</Text>
+  <Text key="Gear.Vitality">全体HP</Text>
+  <Text key="Gear.Mana">最大MP</Text>
+  <Text key="Gear.DiceSides">物理ダイス面数</Text>
+  <Text key="Gear.Reflection">反射</Text>
+  <Text key="Gear.Luck">幸運</Text>
+  <Text key="Gear.Levitation">浮遊</Text>
+  <Text key="Gear.Immunity.Poison">毒無効</Text>
+  <Text key="Gear.Immunity.Sleep">睡眠無効</Text>
+  <Text key="Gear.Immunity.Paralysis">麻痺無効</Text>
+  <Text key="Gear.Immunity.Petrification">石化無効</Text>
+  <Text key="Gear.Immunity.Hallucination">幻覚無効</Text>
+  <Text key="Gear.Immunity.Blind">盲目無効</Text>
+  <Text key="Gear.Immunity.Mist">吸入無効</Text>
+  <Text key="Gear.Elemental">{0}追撃</Text>
+  <Text key="Gear.Slayer.IsHuman">人間特攻</Text>
+  <Text key="Gear.Slayer.IsFairy">妖精特攻</Text>
+  <Text key="Gear.Slayer.IsUndead">不死特攻</Text>
+  <Text key="Gear.Slayer.IsDragon">竜特攻</Text>
 </Language>

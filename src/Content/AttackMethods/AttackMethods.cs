@@ -93,7 +93,7 @@ internal static class AttackMethods
         foreach (string id in new[] { "shieldBash", "thrust" })
             if (!methods.TryGetValue(id, out var method) || method.Part != Part.Weapon)
                 throw root.Error(Loc.T("Runtime.AttackMethods.Load.08", id));
-        foreach (string id in new[] { "unarmed", "sword", "mace", "arrows" })
+        foreach (string id in new[] { "unarmed", "sword", "mace", "arrows", "bowBash" })
             SetId(root, id, id != "unarmed");
         foreach (var e in XmlData.Root("Weapons.xml", "Weapons").Elements())
         {
@@ -193,7 +193,7 @@ internal static class AttackMethods
     }
 
     public static AttackMethod[] ForWeapon(Item weapon, bool ranged = false) =>
-        ranged && !Gear.Bow(weapon) ? sets["arrows"] :
+        Gear.Bow(weapon) && !ranged ? sets["bowBash"] : ranged && !Gear.Bow(weapon) ? sets["arrows"] :
             weapons.GetValueOrDefault(weapon.BaseId, sets["mace"]);
 
     public static AttackMethod[] ForActor(Actor actor)

@@ -11,6 +11,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>全体HPと一部位の傷を癒す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -32,6 +33,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>止血し、傷を浅くして治りを早める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -53,6 +55,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>全体HPと全身の傷を癒す</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -81,6 +84,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>的中した部位を傷つける</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -101,6 +105,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>体内に毒が蓄積する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -122,6 +127,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>眠らせる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -143,6 +149,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>動きを封じる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -163,6 +170,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>石化中は出血が止まり、受けるダメージが倍になる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -183,6 +191,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>毒を減らす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -204,6 +213,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>周囲を照らす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -225,6 +235,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>防御力を高める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -246,6 +257,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>防御力を下げる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -267,6 +279,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>全属性の耐性を高める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -288,6 +301,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>全属性の耐性を下げる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -309,6 +323,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>筋力と耐久を高める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -330,6 +345,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>筋力と耐久を下げる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>6</Min><Max>9</Max></li>
@@ -351,6 +367,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>知力と魔力を高める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -372,6 +389,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>知力と魔力を下げる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -393,6 +411,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>器用と感覚を高める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -414,6 +433,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>器用と感覚を下げる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -435,6 +455,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>動きが速くなる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -456,6 +477,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>動きが遅くなる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -477,6 +499,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>痛みを強める</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -498,6 +521,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>痛みを和らげる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -526,6 +550,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>周囲に感染し、体を蝕む</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -546,6 +571,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>10ターン後に命を奪う</Description>
     <Fatal>true</Fatal>
     <Prices>
@@ -567,6 +593,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>命を奪う</Description>
     <Fatal>true</Fatal>
     <Prices>
@@ -588,6 +615,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>肉体の呪いを防ぐ</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -609,6 +637,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>装備を呪い、攻防を半減させる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -629,6 +658,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>肉体の呪いを解く</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -649,6 +679,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>装備の呪いを解く</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -669,6 +700,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>アンデッドを成仏させる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>24</Min><Max>36</Max></li>
@@ -690,6 +722,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>MPを回復する</Description>
     <Sources>
       <li>Potion</li>
@@ -715,6 +748,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>MPを奪い、不足分だけ傷つける</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -735,6 +769,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>装備を傷め、弱いものは破壊する</Description>
     <Fatal>true</Fatal>
     <Prices>
@@ -756,6 +791,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>品物を引き寄せる</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -776,6 +812,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>防御力と全耐性を高め、ダメージを半減する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>24</Min><Max>36</Max></li>
@@ -796,6 +833,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>装備を強化する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -816,6 +854,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>装備を修理するか、魔法杖を充填する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -836,6 +875,7 @@
     </Elements>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>品物や生物の正体を明かす</Description>
     <Prices>
       <li><Source>Potion</Source><Min>12</Min><Max>18</Max></li>
@@ -863,6 +903,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>耐性を貫く斬撃と属性ダメージを与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>18</Min><Max>27</Max></li>
@@ -883,6 +924,7 @@
     </Elements>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>肉体の呪いの数だけ神聖な球を放つ</Description>
     <Prices>
       <li><Source>Potion</Source><Min>30</Min><Max>45</Max></li>
@@ -901,6 +943,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>行動するたびに周囲1マスの生物に魔法の打撃を与える</Description>
     <Prices>
       <li><Source>Potion</Source><Min>25</Min><Max>51</Max></li>
@@ -919,6 +962,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Description>5～10ターン後に対象が自分に術を発動する</Description>
     <Prices>
       <li><Source>Potion</Source><Min>17</Min><Max>35</Max></li>
@@ -937,6 +981,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>30</Pool>
     <Description>相手を手なずける。住民と固有の生物には効かない。自分にかかると勝手に行動する</Description>
     <Prices>
@@ -963,6 +1008,7 @@
     <Elements><li>magic</li><li>holy</li></Elements>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>30</Pool>
     <Description>失った部位をすべて再生する。強度が高いほど多くのHPで戻る</Description>
     <Prices>
@@ -981,6 +1027,7 @@
     <Elements><li>magic</li><li>mental</li></Elements>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>60</Pool>
     <Description>生物や植物が別の姿に見える。自分以外は足取りが乱れる。</Description>
     <Prices>
@@ -1005,6 +1052,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Description>同じ階の周囲の空きマスへ瞬間移動。強度が高いほど遠くまで届く</Description>
     <Prices>
       <li><Source>Spell</Source><Min>44</Min><Max>57</Max></li>

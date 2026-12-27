@@ -28,7 +28,6 @@ public sealed class EnemySkill_CatsEye : EnemySkill_Behavior
         foreach (var ally in game.Actors.Append(game.Player))
             if (ally != caster && ally.Alive && caster.Distance(ally) <= radius && EnemySkills.Friends(game, caster, ally) &&
                 Sim.Clear(game, caster.X, caster.Y, ally.X, ally.Y, caster.Z)) Bless(ally);
-        Talents.TrainSpell(game, caster, Id);
     }
 }
 
@@ -47,7 +46,6 @@ public sealed class EnemySkill_ShatterHex : EnemySkill_Behavior
         var victims = game.Actors.Append(game.Player).Where(a => a.Alive && target.Distance(a) <= 1 &&
             Enemy(a) && Visible(a.X, a.Y)).ToArray();
         CombatVisuals.Impact(game, target, Id, Visible);
-        Talents.TrainSpell(game, caster, Id);
         for (int i = 0; i < count && caster.Alive; i++)
             foreach (var enemy in victims)
                 if (enemy.Alive && caster.Alive)

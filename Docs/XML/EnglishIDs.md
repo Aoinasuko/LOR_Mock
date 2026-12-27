@@ -36,12 +36,12 @@ v0.11 では、定義の参照と判定には英語のIDを使う。日本語の
 | DecorKind | 飾り → `Ornament`、絨毯 → `Rug`、観葉植物 → `Houseplant`、食卓 → `Table`、腰掛け → `Seat`、衝立 → `Screen`、飾り棚 → `Cabinet`、寝台 → `Bed` |
 | 食材と植物 | パン → `Bread`、卵 → `Egg`、木の実 → `Nuts`、肉 → `Meat`、野菜 → `Vegetable`、魚 → `Fish`、調味料 → `Seasoning`、調理器具 → `Cookware`、キノコ → `Mushroom`、作物 → `Crop`、薬草 → `Herb`、料理 → `Dish` |
 | 液体の採取場所 | オアシス → `Oasis`、川 → `River`、店 → `Shop`、木 → `Tree`、海 → `Sea`、滝 → `Waterfall`、火山 → `Volcano`、草地 → `Grass` |
-| 装備の補正 | 攻撃 → `Attack`、防御 → `Defense`、命中 → `Accuracy`、回避 → `Evasion`、速度 → `Speed`、再生 → `Regeneration`、詠唱増幅 → `SpellAmplification`、赤外線 → `Infrared`、テレパシー → `Telepathy` |
+| [装備の補正](../Equipment.md) | 全体HP → `Vitality`、最大MP → `Mana`、物理ダイス面数 → `DiceSides`、魔法威力 → `Magic`、反射 → `Reflection`、幸運 → `Luck`、浮遊 → `Levitation`。素材からは[エンチャントID](ReferenceIDs.md#enchantmentdef)を指定する |
 | 白紙、攻撃、薬 | 白紙 → `Blank`、出血 → `Bleed`、震盪 → `Concussion`、治癒 → `heal`、魔力 → `mana`、解毒 → `antidote`、変異 → `mutation`、水 → `water`、毒液 → `venom`、火油 → `fireOil`、雷油 → `stormOil`、神経毒 → `nerveOil` |
 
 ## 確認範囲
 
-本体とサンプルMODのC#、定義XML、翻訳XMLのキーとIDを検査。生物名、説明、物語、会話、ランダム名の候補は表示用の日本語を維持する。保存形式は49。
+本体とサンプルMODのC#、定義XML、翻訳XMLのキーとIDを検査。生物名、説明、物語、会話、ランダム名の候補は表示用の日本語を維持する。v0.11公開版の保存形式は49。
 
 - [巻物](../Scrolls.md) ｜ [魔法書](../Reading.md) ｜ [ポーション](../Potions.md) ｜ [魔法杖](../Wands.md)
 - [未使用コードの調査と整理](../UnusedCode.md)

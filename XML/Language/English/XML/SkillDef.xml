@@ -3,6 +3,10 @@
   <Def id="fishing" name="Fishing" />
   <Def id="unarmed" name="Unarmed Combat" />
   <Def id="evasion" name="Dodge" />
+  <Def id="lightArmor" name="Light Armor" />
+  <Def id="heavyArmor" name="Heavy Armor" />
+  <Def id="casting" name="Casting" />
+  <Def id="mace" name="Blunt Weapons" />
   <Def id="negotiation" name="Negotiation" />
   <Def id="taming" name="Taming" />
   <Def id="foraging" name="Foraging" />

@@ -1,0 +1,5 @@
+<Language>
+  <Text key="Blind.Begin">目の前が真っ暗になった！</Text>
+  <Text key="Blind.End">視界が戻った。</Text>
+  <Text key="Blind.Status">盲目 {0}</Text>
+</Language>

@@ -15,12 +15,16 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
     public Nutrient[] Nutrients { get; init; } = [];
     public Item_Behavior? Behavior { get; init; }
 
-    public int Modifier(MaterialDef material) => Kind switch
-    {
-        Kind.Weapon => material.Attack,
-        Kind.Armor => material.Defense,
-        _ => 0
-    };
+    public int DiceCount { get; init; }
+    public int DiceSides { get; init; }
+    public int DiceBonus { get; init; }
+    public int Accuracy { get; init; }
+    public int Evasion { get; init; }
+    public bool Heavy { get; init; }
+    public bool Rare { get; init; }
+    public string WeaponSkill { get; init; } = "";
+
+    public Rarity Quality(Rarity rolled) => Rare && rolled < Rarity.Rare ? Rarity.Rare : rolled;
 
     public string FullName(MaterialDef material, int style)
     {
@@ -57,7 +61,7 @@ internal sealed record ItemDef(string Id, Kind Kind, string Name, string Kana, i
         Waterproof = Waterproof,
         Price = EffectPrices.Base(Kind, Effect, template, Power, Price),
         Power = Power,
-        MaterialBonus = Modifier(material),
+        Rarity = Quality(Rarity.Common),
         Effect = Effect,
         Formula = template,
         Appearance = Appearance,
@@ -106,8 +110,8 @@ internal static class ItemDefinitions
                 var magic = kind is Kind.Potion or Kind.Scroll or Kind.Book;
                 if (kind == Kind.Wand) e.Only("id", "name", "class", "power", "price", "materials", "weight", "effect");
                 else if (kind == Kind.Arrow) e.Only("id", "name", "class", "power", "price", "materials", "weight");
-                else if (kind == Kind.Weapon) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "hands", "style", "range", "attacks", "waterproof");
-                else if (kind == Kind.Armor) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "waterproof");
+                else if (kind == Kind.Weapon) e.Only("id", "name", "class", "kana", "price", "materials", "weight", "weaponSkill", "diceCount", "diceSides", "diceBonus", "accuracy", "style", "range", "attacks", "waterproof");
+                else if (kind == Kind.Armor) e.Only("id", "name", "class", "kana", "power", "price", "materials", "weight", "slot", "waterproof", "heavy", "evasion", "rare");
                 else if (magic) e.Only("id", "name", "class", "power", "price", "material", "effect", "weight", "waterproof");
                 else if (kind == Kind.Tool) e.Only("id", "name", "class", "power", "price", "material", "description", "weight", "appearance", "freshHours");
                 else if (kind == Kind.Container) e.Only("id", "name", "class", "power", "price", "material", "weight", "waterproof", "preserve");
@@ -125,10 +129,21 @@ internal static class ItemDefinitions
                     !FixedFormulas.Is(kind, effect) :
                     !Supported(kind).Contains(effect)))
                     throw e.Error(Loc.T("Runtime.ItemDefinitions.Load.03", effect, kind));
+                int count = kind == Kind.Weapon ? e.Number("diceCount", 1, 100) : 0;
+                int sides = kind == Kind.Weapon ? e.Number("diceSides", 1, 1000) : 0;
+                int bonus = e.IntOr("diceBonus", 0, 0, 999);
+                // Keep a single baseline for item pricing, quality and the combat roll.
+                int power = kind == Kind.Weapon ? new DamageDice(count, sides, bonus).Average : e.Number("power", 1, 9999);
                 var def = new ItemDef(id, kind, name, gear ? e.Required("kana") : "",
-                    e.Number("power", 1, 9999), e.Number("price", kind == Kind.Blood ? 0 : 1, 9999),
+                    power, e.Number("price", kind == Kind.Blood ? 0 : 1, 9999),
                     effect, (string?)e.Attribute("appearance") ?? name, Resolve(e, gear || kind is Kind.Arrow or Kind.Wand), e.Number("weight", 1, 1000000), e.Flag("waterproof"))
                 {
+                    WeaponSkill = kind == Kind.Weapon ? e.Required("weaponSkill") : "",
+                    DiceCount = count, DiceSides = sides, DiceBonus = bonus,
+                    Accuracy = kind == Kind.Weapon ? e.Number("accuracy", 0, 1000) : 0,
+                    Evasion = kind == Kind.Armor ? e.Number("evasion", 0, 1000) : 0,
+                    Heavy = e.Flag("heavy"),
+                    Rare = e.Flag("rare"),
                     Description = kind == Kind.Tool ? e.Required("description") : "",
                     FreshHours = e.Attribute("freshHours") != null ? e.Number("freshHours", 0, 8760) : null,
                     Preserve = e.Flag("preserve"),
@@ -148,6 +163,9 @@ internal static class ItemDefinitions
         Read(items, Kind.Potion, Kind.Book, Kind.Scroll, Kind.Food, Kind.Torch, Kind.Material, Kind.Blood, Kind.Container, Kind.Arrow, Kind.Sign, Kind.Cage, Kind.Tool, Kind.Wand, Kind.Gold, Kind.Journal, Kind.Manual);
         Read(XmlData.Root("Weapons.xml", "Weapons"), Kind.Weapon);
         Read(XmlData.Root("Armor.xml", "Armors"), Kind.Armor);
+        foreach (var weapon in defs.Values.Where(d => d.Kind == Kind.Weapon))
+            if (!defs.TryGetValue(weapon.WeaponSkill, out var family) || family.Kind != Kind.Weapon || family.WeaponSkill != family.Id)
+                throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.08", Kind.Weapon, weapon.WeaponSkill));
         foreach (string container in new[] { "bag", "box", "chest", "dryBag" })
             if (!defs.TryGetValue(container, out var c) || c.Kind != Kind.Container)
                 throw items.Error(Loc.T("Runtime.ItemDefinitions.Load.07", container));

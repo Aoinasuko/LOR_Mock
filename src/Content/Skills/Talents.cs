@@ -2,7 +2,7 @@ namespace Resanagia;
 
 // Spell names stay separate from action names and weapon base IDs. Reading a
 // higher-rank book replaces the formula, never the practice invested in it.
-internal enum Talent { Unarmed, Evasion, Negotiation, Taming, Foraging, Mixing, Subdue, Swimming, Breakfall, Cooking, WeaponSmith, ArmorSmith, Alchemy, Toolmaking, Binding, Farming, Felling, Mining, Detection, Reading, Theft }
+internal enum Talent { Unarmed, Evasion, Negotiation, Taming, Foraging, Mixing, Subdue, Swimming, Breakfall, Cooking, WeaponSmith, ArmorSmith, Alchemy, Toolmaking, Binding, Farming, Felling, Mining, Detection, Reading, Theft, LightArmor, HeavyArmor, Casting }
 
 public partial class Actor
 {
@@ -17,32 +17,50 @@ internal static class Talents
     public static int SpellLevel(Actor a, string name) => SkillDefinitions.Spell(a, name).Level(a);
     public static void Train(Game g, Actor a, Talent talent) => SkillDefinitions.Action(talent).Practice(g, a);
 
-    public static void TrainSpell(Game g, Actor a, string name)
+    internal static void TrainSpell(Game g, Actor a, string name, bool fromItem = false)
     {
-        SkillDefinitions.Spell(a, name).Practice(g, a);
+        if (!fromItem) Train(g, a, Talent.Casting);
+        if (SkillDefinitions.HasSpell(name) || a.Schools?.ContainsKey(name) == true)
+            SkillDefinitions.Spell(a, name).Practice(g, a);
         Stats.Gain(g, a, Stat.Intellect, name == "identify" ? 7 : 3);
         Stats.Gain(g, a, Stat.Magic, 5);
     }
 
-    public static int SpellBonus(Actor a, string name) => SpellBonus(a, SkillDefinitions.Spell(a, name));
-    public static int SpellBonus(Actor a, SkillDefinition skill) =>
-        (skill.Level(a) - 1) / 2 + Stats.Delta(a, Stat.Magic) / 2 + Society.Bonus(a, "Magic");
+    public static int SpellBonus(Actor a) =>
+        2 * Level(a, Talent.Casting) + Stats.Value(a, Stat.Magic) / 3 + Society.Bonus(a, "Magic");
 
-    public static int Power(Actor a, string name, int rank) => Math.Max(1, rank + SpellBonus(a, name));
+    public static int Power(Actor a, int basis) => Math.Max(1, basis + SpellBonus(a));
 
-    public static int SpellChance(Actor a, string spell) => SpellChance(a, SkillDefinitions.Spell(a, spell));
-    public static int SpellChance(Actor a, SkillDefinition skill) =>
-        Math.Clamp(88 + 2 * Stats.Delta(a, Stat.Intellect) + skill.Level(a) - 1 - (a.Confusion > 0 ? 25 : 0), 35, 100) * Sim.PainPercent(a) / 100;
+    // Use the hardest component of the original formula once for the whole cast.
+    // Neither bonus power nor shape attenuation can change this threshold.
+    internal static int Difficulty(Formula f) => f.Effects.Max(d => Difficulty(d.Power, d.Effect, d.OnHit));
 
-    // Validate the target and compute power before this point. A genuine attempt
-    // consumes its action and resource even when the attack misses.
-    public static bool AimSpell(Game g, Actor caster, string name, bool witnessed = true)
+    internal static int Difficulty(int power, Essence? effect, HitSpell? follow = null)
     {
-        int chance = SpellChance(caster, name);
-        bool hit = chance == 100 || g.Roll(100) < chance;
+        int value = power + (effect is { } id ? SharedEffects.Of(id).CastDifficulty : 0);
+        return follow == null ? value : Math.Max(value, follow.Power + SharedEffects.Of(follow.Effect).CastDifficulty);
+    }
+
+    public static int SpellChance(Actor a, string spell) =>
+        SpellChance(a, a.SpellRanks.GetValueOrDefault(spell, 1));
+
+    internal static int SpellChance(Actor a, int difficulty)
+    {
+        int deficit = difficulty - Level(a, Talent.Casting) - 2 * Stats.Value(a, Stat.Intellect);
+        int chance = deficit <= 0 ? 100 : deficit <= 30 ? 100 - (50 * deficit + 15) / 30 :
+            deficit < 60 ? 50 - (45 * (deficit - 30) + 15) / 30 : 5;
+        if (a.Confusion > 0) chance -= 25;
+        return Math.Max(5, chance * Sim.PainPercent(a) / 100);
+    }
+
+    // Validate the target and snapshot strength before rolling or gaining experience.
+    internal static bool AimSpell(Game g, Actor caster, string name, bool witnessed = true, int? difficulty = null)
+    {
+        int chance = difficulty is int value ? SpellChance(caster, value) : SpellChance(caster, name);
+        bool success = chance == 100 || g.Roll(100) < chance;
         TrainSpell(g, caster, name);
-        if (!hit && witnessed) g.Log(Loc.T("Log.Talents.AimSpell.01", Loc.Label(name)));
-        return hit;
+        if (!success && witnessed) g.Log(Loc.T("Magic.Fizzle"));
+        return success;
     }
 
     public static int Cost(Actor a, string name) => Faiths.Cost(a, name switch

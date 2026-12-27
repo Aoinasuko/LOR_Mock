@@ -34,7 +34,7 @@ internal sealed partial class Adventure
         }
         switch (Gear.Slot(item))
         {
-            case WearSlot.MainHand when !Gear.TwoHands(item):
+            case WearSlot.MainHand:
                 Option(Loc.T("UI.Equipment.AddEquipActions.02"), WearSlot.MainHand);
                 Option(Loc.T("UI.Equipment.AddEquipActions.03"), WearSlot.OffHand);
                 break;
@@ -67,7 +67,7 @@ internal sealed partial class Adventure
     IEnumerable<Actor> NearbyPets() => g.Actors.Where(a => a.Alive && a.Companion && a.Role == Role.Animal && a.Distance(P) <= 1 && !Perception.Hidden(g, a));
 
     static bool FitsSlot(Item item, WearSlot slot) => !Markets.Unpaid(item) && item.Kind is Kind.Armor or Kind.Weapon &&
-        (Gear.Slot(item) == slot || slot == WearSlot.OffHand && item.Kind == Kind.Weapon && !Gear.TwoHands(item) ||
+        (Gear.Slot(item) == slot || slot == WearSlot.OffHand && item.Kind == Kind.Weapon ||
             slot == WearSlot.LeftRing && Gear.Slot(item) == WearSlot.Ring);
 
     void ChangeGear(WearSlot slot, Actor wearer, int index)
@@ -105,7 +105,6 @@ internal sealed partial class Adventure
                 }
                 string empty = slot switch
                 {
-                    WearSlot.OffHand or WearSlot.Shield when Gear.TwoHands(P.Weapon) => Loc.T("UI.Equipment.SlotRow.03"),
                     WearSlot.Shield when Gear.At(P, WearSlot.OffHand) != null => Loc.T("UI.Equipment.SlotRow.04"),
                     WearSlot.OffHand when Gear.At(P, WearSlot.Shield) != null => Loc.T("UI.Equipment.SlotRow.05"),
                     _ => "─"
@@ -118,10 +117,12 @@ internal sealed partial class Adventure
                     if (item is { Durability: > 0 } || unarmed && (slot == WearSlot.MainHand || !Hands.Right(P)))
                     {
                         bool second = slot == WearSlot.OffHand && main;
-                        int aim = Sim.AimScore(P, unarmed ? null : item, second);
+                        int aim = Sim.AimScore(P, unarmed ? null : item);
                         string style = unarmed ? Loc.T("UI.Equipment.SlotRow.07", Talents.Level(P, Talent.Unarmed)) :
                             second ? Loc.T("UI.Equipment.SlotRow.08") : Gear.Range(item) > 1 ? Loc.T("UI.Equipment.SlotRow.09") : Loc.T("UI.Equipment.SlotRow.10");
                         details = OnOverview(details, Loc.T("UI.Equipment.SlotRow.11", style, aim, Sim.Evasion(P)));
+                        if (!unarmed && Society.DualPenalty(P) is > 0 and var penalty)
+                            details = OnOverview(details, Loc.T("Combat.WeightPenalty", penalty));
                         if (unarmed) details += "\n" + Loc.T("Battle.Natural") + "\n" + MethodDetails(AttackMethods.Available(P, null), P);
                     }
                 }
@@ -138,13 +139,13 @@ internal sealed partial class Adventure
         }
         else if (tab == 1)
         {
-            foreach (var def in ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Weapon))
+            foreach (var def in SkillDefinitions.WeaponGroups)
             {
                 var skill = SkillDefinitions.Weapon(def.Id)!;
                 int level = skill.Level(P);
                 int rate = Guilds.PracticeBonus(g, P, def.Id) + 1;
                 string progress = Loc.T("UI.Equipment.Equipment.04", skill.Progress(P), skill.Describe(P, rate));
-                bool equipped = Gear.Equipped(P).Any(i => i.BaseId == def.Id);
+                bool equipped = Gear.Equipped(P).Any(i => SkillDefinitions.WeaponKey(i.BaseId) == def.Id);
                 entries.Add(new($"{Column(Loc.Label(skill.Name), 12)}Lv {level,2}" + (rate > 1 ? $"    ×{rate}" : ""),
                     Loc.T("UI.Equipment.Equipment.06", Society.SkillDamage(level), Society.SkillAccuracy(level), progress),
                     null, equipped ? Gold : Paper, Marker: equipped ? "E" : "", Section: pages[tab]));
@@ -168,14 +169,13 @@ internal sealed partial class Adventure
 
     void ShootBow()
     {
-        if (!Hands.Right(P) || !Hands.Left(P)) { g.Log(Loc.T("Log.Equipment.ShootBow.01")); return; }
-        int range = Gear.Range(P.Weapon);
+        int range = Gear.Range(Gear.Ranged(P));
         if (range <= 1) { g.Log(Loc.T("Log.Equipment.ShootBow.02")); return; }
         if (Arrows.Ready(P) is not { } arrow) { Quiver(); return; }
         if (g.LockedTarget is { } chosen)
         {
             if (!Sim.ShotClear(g, chosen)) { g.Log(Loc.T("Target.BowBlocked")); return; }
-            CheckStrike(chosen, () => Act(() => Sim.Shoot(g, chosen)), CloseMenu);
+            CheckStrike(chosen, () => Act(() => Sim.Shoot(g, chosen)), CloseMenu, shooting: true);
             return;
         }
         var targets = Visible(range).Where(a => Sim.ShotClear(g, a)).ToArray();
@@ -183,7 +183,7 @@ internal sealed partial class Adventure
         void Select(Actor target)
         {
             void Fire() => Act(() => Sim.Shoot(g, target));
-            CheckStrike(target, Fire, ShootBow);
+            CheckStrike(target, Fire, ShootBow, shooting: true);
         }
         Open(Loc.T("UI.Equipment.ShootBow.01", range, arrow.Label), targets.Select(target =>
         {
@@ -191,7 +191,7 @@ internal sealed partial class Adventure
                 return new Row(Loc.T("UI.Equipment.ShootBow.02", image.Name, target.Distance(P)), image.Hint, () => Select(target), image.Color);
             if (!CreatureLore.Certain(g, target))
                 return new Row(Loc.T("UI.Equipment.ShootBow.02", target.DisplayName(g), target.Distance(P)), Profile(target), () => Select(target), target.Hostile ? Coral : Paper);
-            var contest = Sim.PhysicalContest(P, target, P.Weapon);
+            var contest = Sim.PhysicalContest(P, target, Gear.Ranged(P));
             string preview = Loc.T("UI.Equipment.ShootBow.03", contest.Chance, contest.Aim, contest.Dodge);
             return new Row(Loc.T("UI.Equipment.ShootBow.04", contest.Chance, target.DisplayName(g), target.Distance(P)),
                 preview + "\n\n" + Profile(target), () => Select(target), target.Hostile ? Coral : Paper);

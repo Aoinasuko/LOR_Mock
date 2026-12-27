@@ -82,7 +82,7 @@ internal sealed partial class Adventure
         string stations = string.Join(Loc.T("UI.Crafting.PatternNotes.01"), def.Materials.Select(m => Workshop.Benches[Workshop.Parts[m.Id].Bench].Name).Distinct());
         string details = Loc.T("UI.Crafting.PatternNotes.02", pattern.Year, pattern.Label, pattern.Recipe) +
             Loc.T("UI.Crafting.PatternNotes.03", Loc.Label(def.Effect), def.Power, Smithing.Units(def), stations);
-        return P.Blueprints.Contains(def.Id) ? details.TrimEnd() : details + Loc.T("UI.Crafting.PatternNotes.05");
+        return P.Blueprints.Contains(def.Id) ? details.TrimEnd() : details + Loc.T("UI.Crafting.Plans.06");
     }
 
     void Patterns(Kind kind)
@@ -111,10 +111,12 @@ internal sealed partial class Adventure
             bool enough = count >= need;
             bool ready = known && enough && Smithing.Available(g, bench);
             string info = Workbench(bench) + Loc.T("UI.Crafting.ForgeMenu.01", part.Name, count, need) +
-                Loc.T("UI.Crafting.ForgeMenu.02", def.Effect, def.Power, Signed(def.Modifier(mat)), mat.Properties) +
+                Loc.T("UI.Crafting.ForgeMenu.02", Loc.Text(def.Kind == Kind.Weapon ? "Data.Attack" : "Data.Defense"),
+                    def.Power, def.Kind == Kind.Weapon ? mat.AttackPercent : mat.DefensePercent, mat.Properties) +
+                (mat.Innate == null ? "" : "\n" + EnchantDisplay.Innate(mat.Innate) + "\n") +
                 ForgeEffect(level) + Loc.T("UI.Crafting.ForgeMenu.03", pattern.Year, pattern.Label).TrimEnd();
-            if (!ready) info += "\n" + Loc.T(!known ? "UI.Crafting.ForgeMenu.04" :
-                !enough ? "UI.Crafting.ForgeMenu.05" : "UI.Crafting.ForgeMenu.07");
+            if (!ready) info += "\n" + Loc.T(!known ? "UI.Crafting.Plans.06" :
+                !enough ? "UI.Crafting.Plans.08" : "UI.Crafting.Plans.07");
             return (Count: count, Ready: ready, Text: info, Mat: mat);
         }).OrderByDescending(e => e.Count).ThenByDescending(e => e.Ready);
         Open(Loc.T("UI.Crafting.ForgeMenu.08", skill, level, def.Name), entries.Select((e, n) =>
@@ -137,8 +139,8 @@ internal sealed partial class Adventure
         string effect = result.Kind == Kind.Container ? Loc.T("UI.Crafting.PlanNotes.01", result.Power) + (result.Waterproof ? Loc.T("UI.Crafting.PlanNotes.02") : "") :
             Society.Describe(result);
         string source = P.Blueprints.Contains(r.Lesson) ? Loc.T("UI.Crafting.PlanNotes.03") :
-            r.Spell.Length == 0 ? Loc.T("UI.Crafting.PlanNotes.04", Workshops(r.Teachers)) :
-            KnowsSpell(r.Spell) ? Loc.T("UI.Crafting.PlanNotes.05", Loc.Label(r.Spell)) : Loc.T("UI.Crafting.PlanNotes.07", (r.Binding ? Loc.T("UI.Crafting.PlanNotes.06") : Workshops(r.Teachers)), Loc.Label(r.Spell));
+            r.Spell.Length > 0 && KnowsSpell(r.Spell) ? Loc.T("UI.Crafting.PlanNotes.05", Loc.Label(r.Spell)) :
+            Loc.T("UI.Crafting.Plans.06");
         if (r.Research is { } f) source = Loc.T("UI.Crafting.PlanNotes.08", f.Year, g.Site(f.SiteId)?.Name) + source;
         return Loc.T("UI.Crafting.PlanNotes.09", source, Workbench(r.Bench), costs, result.Level, effect);
     }

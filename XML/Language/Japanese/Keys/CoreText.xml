@@ -49,7 +49,6 @@
   <Text key="Text.Gear.Label.10">左指</Text>
   <Text key="Text.Gear.Label.11">首</Text>
   <Text key="Text.Gear.Label.12">ペット</Text>
-  <Text key="Text.Gear.SlotLabel.01">両手</Text>
   <Text key="Text.Gear.Details.06">左右の指</Text>
   <Text key="Text.Gear.Details.09">攻撃</Text>
   <Text key="Text.Gear.Details.10">防御</Text>
@@ -123,7 +122,7 @@
   <Text key="Text.AnatomyRules.Detail.11">回避率低下</Text>
   <Text key="Text.AnatomyRules.Detail.12">移動速度と回避率が大きく低下</Text>
   <Text key="Text.AnatomyRules.Detail.13">空腹が早まる</Text>
-  <Text key="Text.AnatomyRules.Detail.14">命中低下・持ち手の装備を落とす。両手武器・弓は使用不可</Text>
+  <Text key="Text.AnatomyRules.Detail.14">命中低下・失った手の装備を落とす</Text>
   <Text key="Text.AnatomyRules.Detail.15">命中率低下</Text>
   <Text key="Text.AnatomyRules.Detail.16">防御力低下</Text>
   <Text key="Text.AnatomyRules.Detail.17">特技の威力低下</Text>
@@ -348,12 +347,9 @@
 妊娠{0}期    出産まで{1}日</Text>
   <Text key="Text.Family.Profile.12">
 速度 {0}    回避 {1}%</Text>
-  <Text key="Text.Hands.Restriction.01">両手で持てない。</Text>
   <Text key="Text.Hands.Restriction.02">右</Text>
   <Text key="Text.Hands.Restriction.03">左</Text>
   <Text key="Text.Hands.Restriction.04">{0}手を使えない。</Text>
-  <Text key="Text.Hands.Conflict.01">左手を使うなら先に両手武器や弓を外そう。</Text>
-  <Text key="Text.Hands.Conflict.02">両手が要る。左手の武器か盾を外す。</Text>
   <Text key="Text.Hands.Conflict.03">盾と武器は同じ手に持てない。</Text>
   <Text key="Text.Hands.Drop.01">あなた</Text>
   <Text key="Text.Hands.Drop.02">盾</Text>
@@ -403,15 +399,12 @@
   <Text key="Text.SocietyEquipment.DescribeGear.03">{0}製  {1}  耐久 {2}/100  {3}</Text>
   <Text key="Text.SocietyEquipment.Describe.01">見覚えはあるが、詳しい性能はわからない。</Text>
   <Text key="Text.SocietyEquipment.Describe.02">未鑑定。</Text>
-  <Text key="Text.SocietyEquipment.Describe.03">鑑定は情報屋（{0} G）、商人（8 G）、魔法で。</Text>
-  <Text key="Text.SocietyEquipment.Describe.04">
-飲用・投擲・武器や矢への塗布可。</Text>
   <Text key="Text.SocietyEquipment.Describe.05">
-「食材と料理」で足元か手持ちの死体を解体できる。</Text>
+解体できる。</Text>
   <Text key="Text.SocietyEquipment.Describe.06">焚火なしで料理ができる。</Text>
   <Text key="Text.SocietyEquipment.Describe.07">食材を2つ合わせて新しい料理を試せる。</Text>
   <Text key="Text.SocietyEquipment.Describe.08">空の看板。書き込める。</Text>
-  <Text key="Text.SocietyEquipment.Describe.09">1人用。地面に置き [Shift+P → 捕虜と待遇] で管理。</Text>
+  <Text key="Text.SocietyEquipment.Describe.09">1人用。</Text>
   <Text key="Text.SocietyEquipment.Describe.10">近接武器や矢に塗る薬液。 </Text>
   <Text key="Text.SocietyEquipment.Describe.11">白紙。魔力なし。</Text>
   <Text key="Text.SocietyEquipment.Describe.12">{0}ターン照らす。</Text>
@@ -474,8 +467,7 @@
   <Text key="Text.Spellcraft.Describe.20">MP 吸収 {0}</Text>
   <Text key="Text.Spellcraft.Describe.21">（威力 {0} 以上）</Text>
   <Text key="Text.Spellcraft.Describe.22">（耐性なし）</Text>
-  <Text key="Text.Spellcraft.Details.01">属性  {0}   射程8歩
-巻物は近くの敵、習得した術は指定した相手を狙う。</Text>
+  <Text key="Text.Spellcraft.Details.01">属性  {0}   射程8歩</Text>
   <Text key="Text.Spellcraft.Details.02">
 
 接触  </Text>
@@ -483,8 +475,6 @@
 発生  {0}   半径 {1} 歩</Text>
   <Text key="Text.Spellcraft.Details.04">
 吸入  </Text>
-  <Text key="Text.Spellcraft.Details.05">
-耐性による補正前の効能。</Text>
   <Text key="Text.Storeys.Clear.01">まだ掘っていない地層だ。</Text>
   <Text key="Text.Storeys.Clear.02">水中や溶岩には建てられない。水面には橋を架けよう。</Text>
   <Text key="Text.Storeys.Clear.03">根城には建てられない。</Text>
@@ -507,9 +497,6 @@
   <Text key="Text.Technology.Summary.03">{0}件   薬学 {1}  防具 {2}</Text>
   <Text key="Text.Wands.Describe.01">残り {0} / {1} 回    術の強さ {2}
 軸    {3}    触媒    {4}
-</Text>
-  <Text key="Text.Wands.Describe.02">充填の術・巻物か魔術師で補充。
-{0}
 </Text>
   <Text key="Text.Wonders.ConditionName.01">常に</Text>
   <Text key="Text.Wonders.ConditionName.02">昼間</Text>

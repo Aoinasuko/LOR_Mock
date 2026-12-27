@@ -7,6 +7,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>赤外線を捉えて透明な相手を看破する</Description>
     <Prices>
@@ -25,6 +26,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>思念を感じて透明な相手を看破する</Description>
     <Prices>
@@ -43,6 +45,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一時的に姿を消して正体を隠す</Description>
     <Prices>
@@ -61,6 +64,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>効能で得た赤外線とテレパシーを消し、残り時間に応じて目がくらむ</Description>
     <Prices>
@@ -79,6 +83,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>視界の外も含め、周囲の地形だけを記憶する</Description>
     <Prices>
@@ -97,6 +102,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>近くの川やオアシスまでの方角と距離を知る</Description>
     <Prices>
@@ -115,6 +121,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲の床にある最も高価な品の方角を知る</Description>
     <Prices>
@@ -133,6 +140,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>罠に触れず、最寄りの箱の中にある品数と総重量を知る</Description>
     <Prices>
@@ -151,6 +159,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>今いる場所に結び付いた過去の出来事を読み取る</Description>
     <Prices>
@@ -169,6 +178,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最寄りの未発見の集落への道を知る</Description>
     <Prices>
@@ -187,6 +197,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>数ターン後、同じ階の元の足場へ戻る</Description>
     <Prices>
@@ -205,6 +216,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン元の場所との距離に応じて脚を負傷する</Description>
     <Prices>
@@ -223,6 +235,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>同じ足場にとどまる間だけ、毎ターン身体が沈み動きが鈍る</Description>
     <Prices>
@@ -241,6 +254,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン満腹度を消費して一時的に腕力を高める</Description>
     <Prices>
@@ -259,6 +273,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>移動するまで命中が大幅に上がる</Description>
     <Prices>
@@ -277,6 +292,7 @@
     <Element>physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>移動を続ける間だけ回避が上がる</Description>
     <Prices>
@@ -295,6 +311,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン速度が交互に50上がったり30下がったりする</Description>
     <Prices>
@@ -313,6 +330,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>一定時間、魔力を使うと同量を追加で失う</Description>
     <Prices>
@@ -331,6 +349,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>食事をするまで一定時間、麻痺毒と遅効毒が蓄積しなくなる</Description>
     <Prices>
@@ -349,6 +368,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>眠りに落ちたときに一度だけ頭を傷めて目が覚める</Description>
     <Prices>
@@ -367,6 +387,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>死の宣告の期限を延ばし、代わりに声を失う</Description>
     <Prices>
@@ -385,6 +406,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>炎上中の痛みで気絶や麻痺から抜け出す</Description>
     <Prices>
@@ -403,6 +425,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>蓄積した毒を毒腺として取り出す</Description>
     <Prices>
@@ -421,6 +444,7 @@
     <Element>chaos</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>凍傷を自然治癒する傷に戻すが、身体が冷える</Description>
     <Prices>
@@ -439,6 +463,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>混乱が長く残っているほど身動きが取れなくなる</Description>
     <Prices>
@@ -457,6 +482,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>傷のある部位の数に応じて魔力を生む</Description>
     <Prices>
@@ -475,6 +501,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>失った手足の運動を一時的に補う。欠損は残る</Description>
     <Prices>
@@ -493,6 +520,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>毒がある時に出血する傷を悪化させる</Description>
     <Prices>
@@ -511,6 +539,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>震えで冷気耐性が下がる</Description>
     <Prices>
@@ -529,6 +558,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>守護の残り時間を半分譲って隣の味方を護る</Description>
     <Prices>
@@ -547,6 +577,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>胴が半分以下の相手だけを狙う一撃</Description>
     <Prices>
@@ -565,6 +596,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手足のうち最も健全な部位を最低1HPまで傷つける</Description>
     <Prices>
@@ -583,6 +615,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>荷物が重いほど強く身体を押し潰す</Description>
     <Prices>
@@ -601,6 +634,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>盾で受け止めると盾を削り、盾がないと腕を痛める</Description>
     <Prices>
@@ -619,6 +653,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>対象の金貨が弾けて破片が突き刺さる</Description>
     <Prices>
@@ -637,6 +672,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>眠っている相手の夢を奪い、発生者が満腹度を回復する</Description>
     <Prices>
@@ -655,6 +691,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>失われているMPが多いほど深く刺さる</Description>
     <Prices>
@@ -673,6 +710,7 @@
     <Element>mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲に同種の生き物がいないときだけ精神に衝撃を与える</Description>
     <Prices>
@@ -691,6 +729,7 @@
     <Element>physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>隣接する壁や岩の数だけ挟み込む力が増す</Description>
     <Prices>
@@ -709,6 +748,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>炎上中の部位を急冷し、残り火に応じて凍傷を負わせる</Description>
     <Prices>
@@ -727,6 +767,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>読みかけの魔法書1冊を紙1枚で1回分補修する</Description>
     <Prices>
@@ -745,6 +786,7 @@
     <Element>mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最多の術のストックを、別の使い切った術に移す</Description>
     <Prices>
@@ -763,6 +805,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>普通の巻物を白紙と魔法のインクに分解する</Description>
     <Prices>
@@ -781,6 +824,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手荷物にある鉱石一つをその場で地金にする</Description>
     <Prices>
@@ -799,6 +843,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も重い携帯道具を一度だけ半分の重さにする</Description>
     <Prices>
@@ -817,6 +862,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>魔法杖の最大使用回数を1回分損なう</Description>
     <Prices>
@@ -835,6 +881,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手元の金貨を捧げ、同じ額だけ毒を取り除く</Description>
     <Prices>
@@ -853,6 +900,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>生の食料を乾燥させ軽量化し、加熱解毒の性質を引き出す</Description>
     <Prices>
@@ -871,6 +919,7 @@
     <Element>chaos</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>手持ちの種を芽吹かせ、種としては使えない農作物にする</Description>
     <Prices>
@@ -889,6 +938,7 @@
     <Element>cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>水辺で蒸留水を作り、空気中の水分が足りなければ失敗する</Description>
     <Prices>
@@ -907,6 +957,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>原石を一つ砕き、価値に応じた金貨に変える</Description>
     <Prices>
@@ -925,6 +976,7 @@
     <Element>fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>最も早く消える焚火に燃料を与える</Description>
     <Prices>
@@ -943,6 +995,7 @@
     <Element>poison</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲の畑を一時的に他の植物の侵食から守る</Description>
     <Prices>
@@ -961,6 +1014,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>近くの未成熟な作物が実らせる収穫量を増やす</Description>
     <Prices>
@@ -979,6 +1033,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲の作物から水やりの効果を奪い、再び水を与えられるようにする</Description>
     <Prices>
@@ -997,6 +1052,7 @@
     <Element>holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>近くの採取済みの野生地で再び採取できるようにする</Description>
     <Prices>
@@ -1015,6 +1071,7 @@
     <Element>magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲にある有害な霧や薬液が消える時刻を遅らせる</Description>
     <Prices>
@@ -1033,6 +1090,7 @@
     <Element>chaos</Element>
     <Harmful>false</Harmful>
     <Risk>2</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>周囲の敵の仕掛けた攻撃呪文の罠を味方のものにする</Description>
     <Prices>
@@ -1051,6 +1109,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>発生待ちの余震や反響を一斉に発動直前へ進める</Description>
     <Prices>
@@ -1069,6 +1128,7 @@
     <Element>chaos</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>0</CastDifficulty>
     <Pool>0</Pool>
     <Description>発見した床の攻撃罠一つを威力1の小石の罠に変える</Description>
     <Prices>
@@ -1095,6 +1155,7 @@
     <Element>magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>装備・ポーション・魔法杖・道具のどれか一つを+1する（最大+10）</Description>
     <Prices>
@@ -1119,6 +1180,7 @@
     <Element>lightning</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン電撃ダメージを受け、周囲2マスの仲間にうつる。浄化で治る</Description>
     <Prices>
@@ -1142,6 +1204,7 @@
     <Element>poison</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン毒ダメージを受け、周囲2マスの仲間にうつる。浄化で治る</Description>
     <Prices>
@@ -1165,6 +1228,7 @@
     <Element>fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン火炎ダメージを受け、周囲2マスの仲間にうつる。浄化で治る</Description>
     <Prices>
@@ -1188,6 +1252,7 @@
     <Element>cold</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
+    <CastDifficulty>30</CastDifficulty>
     <Pool>0</Pool>
     <Description>毎ターン冷気ダメージを受け、周囲2マスの仲間にうつる。浄化で治る</Description>
     <Prices>

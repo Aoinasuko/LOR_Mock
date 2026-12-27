@@ -4,6 +4,20 @@ namespace Resanagia;
 // A stamped dose carries its original element and wound across all these paths.
 internal static class CommonEffects
 {
+    internal static (int Sides, int Bonus) DamageDice(int power) => (6 + power / 3, power / 6);
+
+    internal static string DamageText(int power)
+    {
+        var (sides, bonus) = DamageDice(power);
+        return $"1d{sides}" + (bonus == 0 ? "" : $"+{bonus}");
+    }
+
+    internal static int RollDamage(Game g, int power)
+    {
+        var (sides, bonus) = DamageDice(power);
+        return Sim.RollDice(g, 1, sides, bonus, effect: true);
+    }
+
     internal static bool Handles(Essence e) => e is >= Essence.Regen and <= Essence.Tick or
         Essence.Heal or Essence.Miasma or Essence.Identify or Essence.Reforge or Essence.Charge or
         Essence.Magnet or Essence.Sleep or Essence.Paralysis or Essence.Pain or Essence.Poison;
@@ -46,6 +60,9 @@ internal static class CommonEffects
             : Sim.HitLocation(g, target));
         if ((uint)slot >= target.Hp.Length) return false;
 
+        // A lingering flame rerolls its damage on contact, from the original power.
+        int contactPower = power;
+        if (effect == Essence.Damage) power = RollDamage(g, power);
         bool inversion = undead && effect is Essence.Heal or Essence.AllHeal && element == "holy";
         if (def.Harmful || inversion)
         {
@@ -92,7 +109,7 @@ internal static class CommonEffects
         }
         if (element == "fire" && effect is Essence.Damage or Essence.Sword)
             Sim.Ignite(g, target.X, target.Y, target.Z, source,
-                [new Dose(effect, power, 100) { Element = element, Wound = wound ?? "Burn", Seed = seed, OnHit = followUp }], magic);
+                [new Dose(effect, contactPower, 100) { Element = element, Wound = wound ?? "Burn", Seed = seed, OnHit = followUp }], magic);
         int before = target.Hp[slot];
         switch (effect)
         {
@@ -110,6 +127,8 @@ internal static class CommonEffects
                 Sim.Regenerate(target, slot, power);
                 break;
             case Essence.Damage:
+                if (element == "physical" && !magic && !internalHit && source != null && source != target)
+                    power = Protection.Absorb(g, target, slot, power);
                 Sim.WoundHit(g, source, target, slot, power, element,
                     string.IsNullOrEmpty(wound) ? WoundDefinitions.ForElement(element, seed) : wound, def.Name);
                 return target.Hp[slot] < before;

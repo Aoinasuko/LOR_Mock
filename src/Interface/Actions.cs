@@ -198,7 +198,7 @@ internal sealed partial class Adventure
                 Keys.U when g.MarkX < 0 && P.Z == 0 => Loc.T("UI.Actions.AllChoices.38"),
                 Keys.PageUp when !Here.Up && !(Here.Aquatic && P.Z < 0) => Loc.T("UI.Actions.AllChoices.39"),
                 Keys.PageDown when !Here.Down && !(Here.Aquatic && Here.Depth + P.Z > 0) => Loc.T("UI.Actions.AllChoices.40"),
-                Keys.F when Gear.Range(P.Weapon) <= 1 => Loc.T("UI.Actions.AllChoices.41"),
+                Keys.F when Gear.Range(Gear.Ranged(P)) <= 1 => Loc.T("UI.Actions.AllChoices.41"),
                 Keys.F or (Keys.Shift | Keys.O) when !Shafts().Any() => Loc.T("UI.Actions.AllChoices.42"),
                 _ => ""
             };

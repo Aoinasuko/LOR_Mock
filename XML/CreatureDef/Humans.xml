@@ -41,7 +41,7 @@
       <li><SkillID>unarmed</SkillID><Level>2</Level></li>
       <li><SkillID>evasion</SkillID><Level>2</Level></li>
       <li><SkillID>subdue</SkillID><Level>2</Level></li>
-      <li><SkillID>longsword</SkillID><Level>3</Level></li>
+      <li><SkillID>sword</SkillID><Level>3</Level></li>
     </Proficiencies>
     <Attacks>
       <li><MethodID>punch</MethodID><PartID>Front</PartID><Power>7</Power><Weight>64</Weight></li>
@@ -93,11 +93,11 @@
     <BaseAttack>9</BaseAttack>
     <Defense>3</Defense>
     <Weight>1</Weight>
-    <Gift>基礎攻撃 +2　防御 +1　胴の基礎HP +10</Gift>
+    <Gift>基礎攻撃 +2　防御 +1　胴の基礎HP +15</Gift>
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>3</Level></li>
       <li><SkillID>evasion</SkillID><Level>1</Level></li>
-      <li><SkillID>hammer</SkillID><Level>3</Level></li>
+      <li><SkillID>mace</SkillID><Level>3</Level></li>
       <li><SkillID>mining</SkillID><Level>4</Level></li>
     </Proficiencies>
     <Attacks>
@@ -182,7 +182,7 @@
     <Proficiencies>
       <li><SkillID>unarmed</SkillID><Level>1</Level></li>
       <li><SkillID>evasion</SkillID><Level>4</Level></li>
-      <li><SkillID>staff</SkillID><Level>3</Level></li>
+      <li><SkillID>mace</SkillID><Level>3</Level></li>
       <li><SkillID>heal</SkillID><Level>3</Level></li>
     </Proficiencies>
     <Attacks>

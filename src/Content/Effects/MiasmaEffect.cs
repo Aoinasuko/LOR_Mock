@@ -17,8 +17,8 @@ public sealed class Effect_Miasma : Effect_Behavior
 
     internal static void Seed(Game g, Actor target, Essence effect, string element, int power, Actor? source, bool magic)
     {
-        if (Infected(target, element) || target.HasTrait("IsUndead")) return;
-        power = Math.Clamp(power, 1, 35);
+        if (Infected(target, element) || Traits.Blocks(target, effect)) return;
+        power = Math.Max(1, power);
         Infect(g, target, new(effect, element, power, 3 + power / 3, -1, source?.Id, magic));
     }
 
@@ -36,7 +36,7 @@ public sealed class Effect_Miasma : Effect_Behavior
         foreach (var a in g.Actors.Append(g.Player))
         {
             if (!a.Alive || a == carrier || a.Distance(carrier) > 2 || a.Z != carrier.Z ||
-                Infected(a, element) || a.HasTrait("IsUndead") || Traits.Blocks(a, effect)) continue;
+                Infected(a, element) || Traits.Blocks(a, effect)) continue;
             if (Sim.Clear(g, carrier.X, carrier.Y, a.X, a.Y, carrier.Z)) yield return a;
         }
     }
@@ -75,7 +75,7 @@ public static partial class Sim
                 CreatureLore.Engage(g, source, recipient);
                 if (source == g.Player && recipient != source && !recipient.Hostile && !recipient.Companion)
                     Provoke(g, recipient);
-                Effect_Miasma.Infect(g, recipient, next with { Power = Math.Min(power, 35), SpreadAt = g.Turn });
+                Effect_Miasma.Infect(g, recipient, next with { Power = power, SpreadAt = g.Turn });
             }
         }
         if (clock.Empty && carrier.BodyClock == clock) carrier.BodyClock = null;

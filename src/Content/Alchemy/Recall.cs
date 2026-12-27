@@ -39,7 +39,15 @@ internal static class Recall
         int count = Party().Length;
         if (Landings(g, destination, count).Length < count) return Fail("Recall.Blocked");
         int loss = 0;
-        if (scroll == null) loss = Mana.Reserve(g, p, Spell, cost);
+        if (scroll == null)
+        {
+            loss = Mana.Reserve(g, p, Spell, cost);
+            if (!Talents.AimSpell(g, p, Spell))
+            {
+                Sim.Tick(g);
+                return Mana.Complete(g, loss);
+            }
+        }
         else
         {
             p.Bag.Remove(scroll);
@@ -68,7 +76,6 @@ internal static class Recall
         for (int i = 0; i < party.Length; ++i)
             (party[i].X, party[i].Y, party[i].Z) = (spots[i].X, spots[i].Y, 0);
         foreach (var actor in party) Sim.Arrive(g, actor);
-        if (scroll == null) Talents.TrainSpell(g, p, Spell);
         g.Log(Loc.T("Recall.Arrived", destination.Name));
         return Mana.Complete(g, loss);
     }

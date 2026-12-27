@@ -75,9 +75,9 @@ public static partial class Society
     }
 
     static readonly (string Base, string Material)[] HuntingWeapons =
-        [("axe", "flint"), ("axe", "basalt"), ("spear", "oak"), ("spear", "flint"), ("dagger", "obsidian")];
+        [("kukri", "flint"), ("hammer", "basalt"), ("spear", "oak"), ("spear", "flint"), ("dagger", "obsidian")];
     static readonly (string Base, string Material)[] HuntingArmor =
-        [("clothes", "leather"), ("tunic", "leather"), ("coat", "leather"), ("cuirass", "oak")];
+        [("clothes", "leather"), ("tunic", "leather"), ("cuirass", "leather"), ("cuirass", "oak")];
 
     internal static Item? HuntingGear(Game g, Site village, Actor owner, Kind kind, Rarity rarity)
     {

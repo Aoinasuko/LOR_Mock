@@ -18,8 +18,6 @@
   <Text key="Runtime.Alchemy.Start.01">の</Text>
   <Text key="Runtime.Alchemy.Year.01">「{0}」の研究から呪文</Text>
   <Text key="Runtime.Alchemy.Year.02">{0}と{1}の{2}で</Text>
-  <Text key="Runtime.Alchemy.Year.03">と</Text>
-  <Text key="Runtime.Alchemy.Year.04">{0}の{1}のポーション</Text>
   <Text key="Runtime.Alchemy.Year.05">編み出した</Text>
   <Text key="Runtime.Alchemy.Year.06">発見した</Text>
   <Text key="Runtime.Alchemy.Year.07">{0}「{1}」を{2}</Text>
@@ -39,8 +37,6 @@
   <Text key="Runtime.Apothecary.Bottle.01">調薬の原料。飲用時は{0}。
 採取場所    {1}</Text>
   <Text key="Runtime.Apothecary.Imprint.01">{0}年の{1}に伝わる{2}の研究</Text>
-  <Text key="Runtime.Apothecary.Plans.01">の魔法書</Text>
-  <Text key="Runtime.Apothecary.Plans.02">の巻物</Text>
   <Text key="Runtime.Apothecary.Potion.01">の小瓶</Text>
   <Text key="Runtime.Apothecary.Potion.02">第{0}年の処方「{1}」</Text>
   <Text key="Runtime.Apothecary.Stock.01">{0}年  {1}    {2}</Text>
@@ -288,7 +284,6 @@
   <Text key="Runtime.DefinitionJoins.Join.02">SupportRadius は Floor 専用です。</Text>
   <Text key="Runtime.DefinitionJoins.Join.03">SturdySpan は SturdyFloor 専用です。</Text>
   <Text key="Runtime.DefinitionJoins.Join.04">Enchantments が必要です。</Text>
-  <Text key="Runtime.DefinitionJoins.Join.05">Pool は Normal または Special です。</Text>
   <Text key="Runtime.DefinitionJoins.Join.06">ElementID が不明です。</Text>
   <Text key="Runtime.DefinitionJoins.Join.07">{0} が必要です。</Text>
   <Text key="Runtime.DefinitionJoins.Join.08">{0} は {1}Def に記入してください。</Text>
@@ -318,8 +313,6 @@
   <Text key="Runtime.Detention.Free.02">{0}が{1}に反旗を翻した。</Text>
   <Text key="Runtime.Difficulty.Load.01">難易度の名前か内容が不正です。</Text>
   <Text key="Runtime.Difficulty.Load.02">active に使用する Preset の id を指定してください。</Text>
-  <Text key="Runtime.Discipline.SpellName.01">と</Text>
-  <Text key="Runtime.Discipline.SpellName.02">{0}の{1}『{2}』</Text>
   <Text key="Runtime.DisplayRules.Load.01">表示設定の子要素が不正です。</Text>
   <Text key="Runtime.DisplayRules.Load.02">color に RGB を 6 桁で指定してください。</Text>
   <Text key="Runtime.DisplayRules.Load.03">Panel に class が必要です。</Text>
@@ -469,18 +462,18 @@
   <Text key="Runtime.FlowRules.Read.02">未知または重複した液体です。</Text>
   <Text key="Runtime.FlowRules.Read.03">接触・混合の効能と強度は対で指定してください。</Text>
   <Text key="Runtime.FlowRules.Read.04">Water と Lava が必要です。</Text>
-  <Text key="Runtime.Gear.Load.01">武器に slot は使えません。弓だけに range を指定し、両手持ちにしてください。</Text>
+  <Text key="Runtime.Gear.Load.01">武器に slot は使えません。弓だけに range を指定してください。</Text>
   <Text key="Runtime.Gear.Load.02">防具の slot が不正か、武器専用の属性が含まれています。</Text>
   <Text key="Runtime.Gear.Load.03">初期装備には WeaponDef に弓以外の武器、ArmorDef に胴防具が必要です。</Text>
   <Text key="Runtime.Gear.LoadEnchantments.01">希少度が重複しているか、通常品に専用効果が指定されています。</Text>
-  <Text key="Runtime.Gear.LoadEnchantments.02">Count、Normal、Special 以外の要素か、重複する設定です。</Text>
-  <Text key="Runtime.Gear.LoadEnchantments.03">全希少度の個数と通常・専用効果の候補が必要です。</Text>
+  <Text key="Runtime.Gear.LoadEnchantments.02">個数か候補の設定が不正です。</Text>
+  <Text key="Runtime.Gear.LoadEnchantments.03">全希少度の個数と付与効果の候補が必要です。</Text>
   <Text key="Runtime.Gear.ReadPool.01">未知の付与効果です。</Text>
   <Text key="Runtime.Gear.ReadPool.02">付与効果の ID「{0}」が重複しています。</Text>
-  <Text key="Runtime.Gear.ReadPool.03">値を正か負のどちらかに揃えてください。追加攻撃は正の値に限ります。</Text>
+  <Text key="Runtime.Gear.ReadPool.03">装備枠または減少率が不正です。</Text>
   <Text key="Runtime.Gear.ReadPool.04">Sense は赤外線かテレパシーを指定し、看破距離を 1～20 歩にしてください。</Text>
   <Text key="Runtime.Gear.ReadPool.05">未定義の対象「{0}」です。</Text>
-  <Text key="Runtime.Gear.ReadPool.06">whole は耐性のみ、chance は追加発動のみです。耐性は −20 ～ 20 です。</Text>
+  <Text key="Runtime.Gear.ReadPool.06">WholeChance は耐性のみ、Chance は追加発動のみです。耐性の強度は1～20です。</Text>
   <Text key="Runtime.Gear.ReadPool.07">正の付与効果が必要です。</Text>
   <Text key="Runtime.Genetics.BasisPoints.01">確率は 0～100 の百分率（小数第2位まで）で指定してください。</Text>
   <Text key="Runtime.Genetics.CheckHybrids.01">spawnHalf の種族「{0}」は自種族または未定義です。</Text>
@@ -974,7 +967,6 @@
   <Text key="Runtime.Traits.Load.01">Trait の指定を確認してください。</Text>
   <Text key="Runtime.Traits.Load.02">ID には空白を使えません。</Text>
   <Text key="Runtime.Traits.Load.03">class を使う能力は Special を指定してください。</Text>
-  <Text key="Runtime.Traits.Load.04">専用の能力 {0} と type が一致しません。</Text>
   <Text key="Runtime.Traits.Load.05">耐性に未知の属性があります。</Text>
   <Text key="Runtime.Traits.Load.06">未知の能力値 {0}</Text>
   <Text key="Runtime.Traits.Load.07">能力 {0} が重複しています。</Text>
@@ -1014,7 +1006,7 @@
   <Text key="Runtime.Wands.Read.01">触媒を Catalyst で指定してください。</Text>
   <Text key="Runtime.Wands.Read.02">不明または重複した触媒の材質「{0}」です。</Text>
   <Text key="Runtime.Wands.Read.03">触媒がありません。</Text>
-  <Text key="Runtime.Weapons.Blow.01">【{0}特効】</Text>
+  <Text key="Runtime.Weapons.Blow.01">【{0}】</Text>
   <Text key="Runtime.Weapons.Blow.02">火柱</Text>
   <Text key="Runtime.Weapons.Blow.03">の追撃</Text>
   <Text key="Runtime.WonderDefinitions.Load.01">不明な唯一品の系列です。</Text>

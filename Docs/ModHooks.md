@@ -41,7 +41,7 @@
 
 `OnCreated` は定義から品物を作って個体 ID を付けるときに 1 回呼ばれる。店で製本した魔法書や巻物、店で調合した薬、作業台で完成した品も対象となる。レシピのプレビュー、材料不足などによる製作失敗、セーブの読み込みでは呼ばれない。既存のひな型を複製する場合は、元の `ModData` を個体ごとに独立した辞書として引き継ぎ、新規 ID を付けた品には `OnCopied` を呼ぶ。
 
-`Class` ごとの挙動は XML の定義 1 件につき 1 インスタンス。読込時に `Id` が設定され、`Configure(XElement)` にパッチと継承の展開後の定義の複製が渡る。MOD API 2では `definition.Element("ID")` のように各子要素を読む。一覧は `definition.Element("Stock")?.Elements("li")` で列挙する。XML の検査は既存の表ごとに適用される。Core の松明、高速自然回復、魔力循環、欠損再生も[同じ仕組み](../src/Engine/Modding/CoreBehaviors.cs)を通る。効能 ID は ASCII 英字を含む空白なしの文字列。独自効能の内部番号は文字列から安定して決まり、衝突したら読み込みで拒否する。XML の `Effect` と生物の技能 `効能・SunCharm.Sunlight` では文字列 ID を使う。
+`Class` ごとの挙動は XML の定義 1 件につき 1 インスタンス。読込時に `Id` が設定され、`Configure(XElement)` にパッチと継承の展開後の定義の複製が渡る。MOD API 2では `definition.Element("ID")` のように各子要素を読む。一覧は `definition.Element("Stock")?.Elements("li")` で列挙する。XML の検査は既存の表ごとに適用される。Core の松明、妖精の装備制限、欠損再生も[同じ仕組み](../src/Engine/Modding/CoreBehaviors.cs)を通る。効能 ID は ASCII 英字を含む空白なしの文字列。独自効能の内部番号は文字列から安定して決まり、衝突したら読み込みで拒否する。XML の `Effect` と生物の技能 `効能・SunCharm.Sunlight` では文字列 ID を使う。
 
 ## 開発版 22 の追加処理
 

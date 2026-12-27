@@ -152,7 +152,7 @@ internal static class AnatomyRules
     {
         bool biological = !detached && !Prosthetic(a, i);
         a.Prostheses &= ~(1UL << i);
-        if (biological && a.HasVitality && !a.HasTrait("Bloodless") && !a.HasTrait("IsUndead") && AnatomyRules.Surface(a, i) == i)
+        if (biological && a.HasBlood && Surface(a, i) == i)
         {
             a.OpenStumps |= 1UL << i;
             a.StumpSource = cause?.Id;
@@ -210,6 +210,7 @@ internal static class AnatomyRules
 
     public static int Sight(Actor a)
     {
+        if (a.Blind > 0) return 0;
         if (a.Parts == null) return 20;
         int total = 0, lost = 0;
         for (int i = 6; i < a.Parts.Length; i++)

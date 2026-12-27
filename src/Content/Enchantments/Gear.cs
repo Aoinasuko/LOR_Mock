@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace Resanagia;
 
 public enum WearSlot { MainHand, OffHand, Shield, Head, Body, Arms, Legs, Feet, Ring, LeftRing, Neck, Pet }
-public enum AffixKind { Bonus, Resist, Slayer, Burst, Stat, Sense, Skill }
+public enum AffixKind { Bonus, Resist, Slayer, Burst, Stat, Sense, Skill, Immunity, Elemental }
 public sealed record GearEffect(AffixKind Kind, string Target, int Value, bool Special = false, bool Whole = false, int Chance = 0);
 
 public partial class Actor
@@ -22,14 +22,24 @@ internal enum WeaponStyle { Blade, Blunt, Bow }
 
 internal static class Gear
 {
-    sealed record Shape(WearSlot Slot, int Hands, WeaponStyle Style, int Range);
+    sealed record Shape(WearSlot Slot, WeaponStyle Style, int Range);
     sealed record Count(int Min, int Max, int SpecialMin, int SpecialMax);
-    sealed record Pattern(AffixKind Kind, string Target, int Min, int Max, int Weight, bool Whole, int Chance,
-        Essence? Shared, string? ItemName);
+    sealed record Pattern(string Id, AffixKind Kind, string Target, WearSlot? Slot, int Admission,
+        int Min, int Max, int UniqueMin, int UniqueMax, int NegativeChance, int WholeChance,
+        int Chance, Essence? Shared, string? ItemName)
+    {
+        internal bool Allows(int sign) => sign > 0 ? NegativeChance < 100 : NegativeChance > 0;
+        internal bool Admitted(Random rng) => (Admission == 100 || rng.Next(100) < Admission) &&
+            (Shared is not { } shared || SharedEffects.Admitted(shared, rng.Next(100)));
+    }
     static readonly Dictionary<string, Shape> shapes = [];
     static readonly Dictionary<Rarity, Count> counts = [];
-    static Pattern[] normal = [], special = [];
-    static readonly string[] bonuses = ["Attack", "Defense", "Accuracy", "Evasion", "Speed", "Regeneration", "Magic", SpellAmplification.Target];
+    static readonly Dictionary<string, Pattern> patterns = [];
+    static readonly Dictionary<WearSlot, Pattern[]> candidates = [];
+    static readonly string[] bonuses = ["Attack", "Defense", "Accuracy", "Evasion", "Speed", "Regeneration", "Magic",
+        SpellAmplification.Target, "Vitality", "Mana", "DiceSides", "Reflection", "Luck", "Levitation"];
+    static readonly string[] immunities = ["Poison", "Sleep", "Paralysis", "Petrification", "Hallucination", "Blind", "Mist"];
+    internal static bool SlayerFlag(string target) => target is "IsHuman" or "IsFairy" or "IsUndead" or "IsDragon";
 
     public static void Load()
     {
@@ -37,11 +47,10 @@ internal static class Gear
         foreach (var e in XmlData.Root("Weapons.xml", "Weapons").Elements())
         {
             var style = e.Choice<WeaponStyle>("style");
-            int hands = e.Number("hands", 1, 2);
-            if (e.Attribute("slot") != null || (style == WeaponStyle.Bow && hands != 2) ||
+            if (e.Attribute("slot") != null ||
                 (style != WeaponStyle.Bow && e.Attribute("range") != null))
                 throw e.Error(Loc.Text("Runtime.Gear.Load.01"));
-            shapes.Add(e.Required("id"), new(WearSlot.MainHand, hands, style,
+            shapes.Add(e.Required("id"), new(WearSlot.MainHand, style,
                 style == WeaponStyle.Bow ? e.Number("range", 2, 20) : 1));
         }
         foreach (var e in XmlData.Root("Armor.xml", "Armors").Elements())
@@ -50,7 +59,7 @@ internal static class Gear
             if (slot is WearSlot.MainHand or WearSlot.OffHand or WearSlot.LeftRing ||
                 e.Attribute("style") != null || e.Attribute("hands") != null || e.Attribute("range") != null)
                 throw e.Error(Loc.Text("Runtime.Gear.Load.02"));
-            shapes.Add(e.Required("id"), new(slot, 0, WeaponStyle.Blunt, 0));
+            shapes.Add(e.Required("id"), new(slot, WeaponStyle.Blunt, 0));
         }
         if (!shapes.Values.Any(s => s.Slot == WearSlot.MainHand && s.Style != WeaponStyle.Bow) ||
             !shapes.Values.Any(s => s.Slot == WearSlot.Body))
@@ -62,8 +71,8 @@ internal static class Gear
     {
         root.Only();
         counts.Clear();
-        normal = special = [];
-        HashSet<string> ids = [];
+        patterns.Clear();
+        candidates.Clear();
         foreach (var e in root.Elements())
         {
             if (e.Name == "Count" && !e.HasElements)
@@ -75,78 +84,80 @@ internal static class Gear
                 if ((rarity != Rarity.Unique && count.SpecialMax > 0) || !counts.TryAdd(rarity, count))
                     throw e.Error(Loc.Text("Runtime.Gear.LoadEnchantments.01"));
             }
-            else if (e.Name == "Normal" && normal.Length == 0) normal = ReadPool(e, ids);
-            else if (e.Name == "Special" && special.Length == 0) special = ReadPool(e, ids);
+            else if (e.Name == "Candidates" && patterns.Count == 0) ReadPool(e);
             else throw e.Error(Loc.Text("Runtime.Gear.LoadEnchantments.02"));
         }
-        if (counts.Count != Enum.GetValues<Rarity>().Length || normal.Length == 0 || special.Length == 0)
+        if (counts.Count != Enum.GetValues<Rarity>().Length || patterns.Count == 0)
             throw root.Error(Loc.Text("Runtime.Gear.LoadEnchantments.03"));
+        foreach (var slot in shapes.Values.Select(s => s.Slot).Distinct())
+        {
+            var options = patterns.Values.Where(p => p.Slot == null || p.Slot == slot).ToArray();
+            if (!options.Any(p => p.Allows(1))) throw root.Error(Loc.Text("Runtime.Gear.ReadPool.07"));
+            candidates.Add(slot, options);
+        }
     }
 
-    static Pattern[] ReadPool(XElement pool, HashSet<string> ids)
+    static void ReadPool(XElement pool)
     {
         pool.Only();
-        List<Pattern> result = [];
         foreach (var e in pool.Elements())
         {
             if (e.HasElements || !Enum.TryParse<AffixKind>(e.Name.ToString(), out var kind))
                 throw e.Error(Loc.Text("Runtime.Gear.ReadPool.01"));
-            e.Only("target", "min", "max", "weight", "chance", "whole", "id", "itemName");
-            string? itemName = e.IfPresent("itemName");
-            if (e.IfPresent("id") is { } key)
-            {
-                if (!ids.Add(key)) throw e.Error(Loc.T("Runtime.Gear.ReadPool.02", key), "id");
-                if (itemName != null) itemName = Loc.Xml("Enchantments", key, "itemName", itemName);
-            }
-            string target = e.Required("target");
-            Essence? shared = kind == AffixKind.Burst && SharedEffects.Skill(target, out var id) ? id : null;
-            int min = e.Number("min", -100, 100), max = e.Number("max", min, 100);
-            if ((min <= 0 && max >= 0) || (kind is AffixKind.Burst or AffixKind.Slayer && min < 1))
+            e.Only("id", "target", "slot", "admission", "min", "max", "uniqueMin", "uniqueMax",
+                "negativeChance", "wholeChance", "chance", "itemName");
+            string key = e.Required("id"), target = e.Required("target");
+            string? itemName = e.IfPresent("itemName") is { } label ? Loc.Xml("Enchantments", key, "itemName", label) : null;
+            WearSlot? slot = e.Attribute("slot") == null ? null : e.Choice<WearSlot>("slot");
+            int admission = e.IntOr("admission", 100, 1, 100);
+            int min = e.Number("min", 1, 100), max = e.Number("max", min, 100);
+            int uniqueMin = e.IntOr("uniqueMin", min, min, 100);
+            int uniqueMax = e.IntOr("uniqueMax", Math.Max(max, uniqueMin), Math.Max(max, uniqueMin), 100);
+            int negative = e.IntOr("negativeChance", 0, 0, 100);
+            int whole = e.IntOr("wholeChance", 0, 0, 100);
+            if (slot is WearSlot.OffHand or WearSlot.LeftRing ||
+                negative > 0 && kind is not (AffixKind.Bonus or AffixKind.Stat or AffixKind.Resist or AffixKind.Skill))
                 throw e.Error(Loc.Text("Runtime.Gear.ReadPool.03"));
-            if (kind == AffixKind.Sense && (target is not ("Infrared" or "Telepathy") || min < 1 || max > 20))
+            if (kind == AffixKind.Sense && (target is not ("Infrared" or "Telepathy") || uniqueMax > 20))
                 throw e.Error(Loc.Text("Runtime.Gear.ReadPool.04"));
+            Essence? shared = kind == AffixKind.Burst && SharedEffects.Skill(target, out var effect) ? effect : null;
             if (kind == AffixKind.Bonus && !bonuses.Contains(target) ||
                 kind == AffixKind.Stat && !Enum.IsDefined(typeof(Stat), target) ||
                 kind == AffixKind.Skill && !SkillDefinitions.Has(target) ||
-                kind is AffixKind.Resist or AffixKind.Burst && shared == null && !ElementData.Names.Contains(target) ||
-                kind == AffixKind.Slayer && !CreatureDefinitions.Enemies.Any(c => c.Name == target) &&
-                    !Family.HasRace(target) &&
-                    !CreatureDefinitions.Wildlife.SelectMany(row => row).Any(c => c.Name == target))
+                kind == AffixKind.Immunity && !immunities.Contains(target) ||
+                kind is AffixKind.Resist or AffixKind.Burst or AffixKind.Elemental && shared == null && !ElementData.Names.Contains(target) ||
+                kind == AffixKind.Slayer && !SlayerFlag(target) && !CreatureDefinitions.Enemies.Any(c => c.Name == target) &&
+                    !Family.HasRace(target) && !CreatureDefinitions.Wildlife.SelectMany(row => row).Any(c => c.Name == target))
                 throw e.Error(Loc.T("Runtime.Gear.ReadPool.05", target));
-            if ((kind != AffixKind.Resist && e.Attribute("whole") != null) ||
-                (kind != AffixKind.Burst && e.Attribute("chance") != null) ||
-                (kind == AffixKind.Resist && (min < -20 || max > 20)))
+            if (kind != AffixKind.Resist && e.Attribute("wholeChance") != null ||
+                kind != AffixKind.Burst && e.Attribute("chance") != null ||
+                kind == AffixKind.Resist && uniqueMax > 20)
                 throw e.Error(Loc.Text("Runtime.Gear.ReadPool.06"));
-            if (shared is { } effect && (SharedEffects.Of(effect).Pool == 0 || !SharedEffects.Allows(effect, EffectSource.Other))) continue;
-            result.Add(new(kind, target, min, max, e.Number("weight", 1, 1000), e.Flag("whole"),
-                kind == AffixKind.Burst ? e.Number("chance", 1, 100) : 0, shared, itemName));
+            if (shared is { } id && (SharedEffects.Of(id).Pool == 0 || !SharedEffects.Allows(id, EffectSource.Other))) continue;
+            var p = new Pattern(key, kind, target, slot, admission, min, max, uniqueMin, uniqueMax, negative, whole,
+                kind == AffixKind.Burst ? e.Number("chance", 1, 100) : 0, shared, itemName);
+            if (!patterns.TryAdd(key, p)) throw e.Error(Loc.T("Runtime.Gear.ReadPool.02", key), "id");
         }
-        if (!result.Any(p => p.Min > 0)) throw pool.Error(Loc.Text("Runtime.Gear.ReadPool.07"));
-        return result.ToArray();
     }
 
-    static string Prefix(GearEffect effect, int level)
+    internal static GearEffect MaterialEffect(string id, int value)
     {
-        // Stat rolls are scaled after generation. Match the XML range before the level bonus.
-        int roll = effect.Value - (effect.Kind == AffixKind.Stat && effect.Value > 0 ? level / 50 : 0);
-        Pattern? match = null;
-        foreach (var p in effect.Special ? special : normal)
-        {
-            if (p.Kind != effect.Kind || p.Target != effect.Target || p.Whole != effect.Whole ||
-                Math.Sign(p.Min) != Math.Sign(effect.Value)) continue;
-            match ??= p;
-            if (roll < p.Min || roll > p.Max || p.Chance != effect.Chance) continue;
-            match = p;
-            break;
-        }
-        if (match?.ItemName is { } name) return name;
+        if (!patterns.TryGetValue(id, out var p) || p.Slot != null || !p.Allows(1) || value <= 0 ||
+            p.Kind == AffixKind.Resist && value > 20)
+            throw new InvalidDataException(Loc.T("Runtime.Gear.ReadPool.05", id));
+        return new(p.Kind, p.Target, value, Whole: p.Kind == AffixKind.Resist, Chance: p.Chance);
+    }
+
+    static string Prefix(GearEffect effect, WearSlot slot)
+    {
+        if (candidates[slot].FirstOrDefault(p => p.Kind == effect.Kind && p.Target == effect.Target &&
+            p.Allows(effect.Value))?.ItemName is { } name) return name;
         if (effect.Kind == AffixKind.Burst && SharedEffects.Skill(effect.Target, out var id))
             return ItemPrefixes.Effect(id);
-        string target = effect.Kind == AffixKind.Skill ? SkillLabel(effect.Target) : Loc.Label(effect.Target);
+        string target = EffectLabel(effect);
         return effect.Kind switch
         {
             AffixKind.Resist => Loc.T(effect.Value > 0 ? "Gear.Resistance" : "Gear.Weakness", target),
-            AffixKind.Slayer => Loc.T("Gear.Slayer", target),
             _ => effect.Value < 0 ? Loc.T("Gear.Decrease", target) : target
         };
     }
@@ -159,8 +170,8 @@ internal static class Gear
             .Where(g => g.Total != 0)
             .OrderByDescending(g => g.Effects.Key.Kind switch
             {
-                AffixKind.Burst or AffixKind.Slayer => 3,
-                AffixKind.Sense => 2,
+                AffixKind.Burst or AffixKind.Slayer or AffixKind.Elemental => 3,
+                AffixKind.Sense or AffixKind.Immunity => 2,
                 AffixKind.Resist => 1,
                 _ => 0
             })
@@ -170,7 +181,7 @@ internal static class Gear
         {
             var dominant = effects.Where(f => Math.Sign(f.Value) == Math.Sign(total))
                 .MaxBy(f => (f.Special, f.Whole, Math.Abs(f.Value)))!;
-            yield return Prefix(dominant, item.Level);
+            yield return Prefix(dominant, Slot(item));
         }
     }
 
@@ -180,30 +191,44 @@ internal static class Gear
         if (item.Kind is not (Kind.Weapon or Kind.Armor)) return;
         var rng = new Random(unchecked(g.Seed * 397 ^ item.Id * 7919 ^ item.Year));
         var count = counts[item.Rarity];
-        List<GearEffect> affixes = [];
-        void Draw(Pattern[] pool, bool first, bool unique)
-        {
-            // Admission precedes weighted selection and never replaces the on-hit roll.
-            // A pool made entirely of gated effects may need another admission pass.
-            Pattern[] eligible;
-            do
-            {
-                eligible = pool.Where(p => (!first || p.Min > 0) &&
-                    !affixes.Any(f => p.Kind == f.Kind && p.Target == f.Target && Math.Sign(p.Min) != Math.Sign(f.Value)) &&
-                    (p.Shared is not { } id || SharedEffects.Admitted(id, rng.Next(100)))).ToArray();
-            } while (eligible.Length == 0);
-            int choice = rng.Next(eligible.Sum(p => p.Weight));
-            var rolled = eligible.First(p => (choice -= p.Weight) < 0);
-            affixes.Add(new(rolled.Kind, rolled.Target, rng.Next(rolled.Min, rolled.Max + 1), unique, rolled.Whole, rolled.Chance));
-        }
         int ordinary = rng.Next(count.Min, count.Max + 1);
         int exclusive = count.SpecialMax > 0 ? rng.Next(count.SpecialMin, count.SpecialMax + 1) : 0;
-        // Grant one benefit from each pool before allowing any penalties.
-        // Otherwise even a valid XML pool with one benefit could become ineligible.
+        var options = candidates[Slot(item)];
+        var admitted = new List<Pattern>(options.Length);
+        // Admission is rolled once per definition per item, not once per effect slot.
+        // Retry only when a mod with no guaranteed benefit admits no positive entry.
+        do
+        {
+            admitted.Clear();
+            foreach (var p in options)
+                if (p.Admitted(rng)) admitted.Add(p);
+        } while (!admitted.Any(p => p.Allows(1)));
+
+        var affixes = new List<GearEffect>(ordinary + exclusive);
+        void Draw(bool first, bool unique)
+        {
+            var p = admitted[rng.Next(admitted.Count)];
+            if (first && !p.Allows(1))
+            {
+                var benefits = admitted.Where(x => x.Allows(1)).ToArray();
+                p = benefits[rng.Next(benefits.Length)];
+            }
+            int value = unique ? rng.Next(p.UniqueMin, p.UniqueMax + 1) : rng.Next(p.Min, p.Max + 1);
+            var previous = affixes.Find(f => f.Kind == p.Kind && f.Target == p.Target);
+            bool negative = !first && (previous != null ? previous.Value < 0 : rng.Next(100) < p.NegativeChance);
+            bool whole = p.WholeChance > 0 && rng.Next(100) < p.WholeChance;
+            affixes.Add(new(p.Kind, p.Target, negative ? -value : value, unique, whole, p.Chance));
+            if (previous != null) return;
+            // Repeated bonuses can stack, but cannot change sign. Immunities do not stack.
+            if ((p.Kind == AffixKind.Immunity || p.Target == "Levitation") && admitted.Any(x => x != p && x.Allows(1)))
+                admitted.Remove(p);
+            else if (p.Kind == AffixKind.Bonus)
+                admitted.RemoveAll(x => x.Kind == p.Kind && x.Target == p.Target && !x.Allows(negative ? -1 : 1));
+        }
         for (int i = 0; i < Math.Max(ordinary, exclusive); i++)
         {
-            if (i < ordinary) Draw(normal, i == 0, false);
-            if (i < exclusive) Draw(special, i == 0, true);
+            if (i < ordinary) Draw(i == 0, false);
+            if (i < exclusive) Draw(i == 0, true);
         }
         item.Affixes = affixes.ToArray();
         ItemLevels.ScaleAffixes(item, 1);
@@ -215,13 +240,15 @@ internal static class Gear
     public static WearSlot Slot(Item item) => shapes.TryGetValue(item.BaseId, out var shape) ? shape.Slot :
         item.Kind == Kind.Weapon ? WearSlot.MainHand : WearSlot.Body;
     public static bool Bow(Item item) => shapes.TryGetValue(item.BaseId, out var s) && s.Style == WeaponStyle.Bow;
-    public static bool TwoHands(Item? item) => item != null && shapes.TryGetValue(item.BaseId, out var s) && s.Hands == 2;
+    internal static Item? Ranged(Actor a) =>
+        Range(a.Weapon) > 1 && Hands.Right(a) ? a.Weapon :
+        At(a, WearSlot.OffHand) is { } off && Range(off) > 1 && Hands.Left(a) ? off : null;
     public static int Range(Item? item) => item is { Durability: > 0 } && shapes.TryGetValue(item.BaseId, out var s) ? s.Range : 0;
     public static bool Cuts(Item? item) => item is { Durability: > 0 } && shapes.TryGetValue(item.BaseId, out var s) && s.Style != WeaponStyle.Blunt;
 
     public static WearSlot PreferredSlot(Actor a, Item item) => Slot(item) switch
     {
-        WearSlot.MainHand when !TwoHands(item) && !Hands.Right(a) && Hands.Left(a) => WearSlot.OffHand,
+        WearSlot.MainHand when !Hands.Right(a) && Hands.Left(a) => WearSlot.OffHand,
         WearSlot.Ring when At(a, WearSlot.Ring) != null && At(a, WearSlot.LeftRing) == null => WearSlot.LeftRing,
         var slot => slot
     };
@@ -266,7 +293,7 @@ internal static class Gear
         return Slot(item);
     }
 
-    public static string SlotLabel(Actor a, Item item) => TwoHands(item) ? Loc.T("Text.Gear.SlotLabel.01") : Label(WornAt(a, item));
+    public static string SlotLabel(Actor a, Item item) => Label(WornAt(a, item));
     public static IEnumerable<Item> Equipped(Actor a)
     {
         if (a.Weapon != null) yield return a.Weapon;
@@ -276,8 +303,8 @@ internal static class Gear
 
     internal static string StrikeText(GearEffect effect)
     {
-        if (effect.Kind == AffixKind.Slayer)
-            return Loc.T("ItemPage.Slayer", Loc.Label(effect.Target), effect.Value);
+        if (effect.Kind is AffixKind.Slayer or AffixKind.Elemental)
+            return Loc.T("Gear.OnHit", EffectLabel(effect), effect.Value);
         string name = effect.Target == "fire" ? Loc.T("ItemPage.Pillar") : SharedEffects.SkillName(effect.Target);
         return Loc.T("ItemPage.Burst", Loc.T("ItemPage.Power", effect.Value, Loc.Label(name)), effect.Chance);
     }
@@ -296,15 +323,29 @@ internal static class Gear
         int bonus = 0;
         foreach (var item in Equipped(actor))
             if (item.Durability > 0)
-                foreach (var effect in item.Affixes)
+                foreach (var effect in item.GearEffects)
                     if (effect.Kind == AffixKind.Skill && effect.Target == key) bonus += effect.Value;
         return bonus;
     }
 
+    internal static string EffectLabel(GearEffect effect) => effect.Kind switch
+    {
+        AffixKind.Bonus => BonusLabel(effect.Target),
+        AffixKind.Stat => Stats.Label(Enum.Parse<Stat>(effect.Target)),
+        AffixKind.Skill => SkillLabel(effect.Target),
+        AffixKind.Sense => Loc.T("Gear." + effect.Target),
+        AffixKind.Immunity => Loc.T("Gear.Immunity." + effect.Target),
+        AffixKind.Elemental => Loc.T("Gear.Elemental", Loc.Label(effect.Target)),
+        AffixKind.Slayer when SlayerFlag(effect.Target) => Loc.T("Gear.Slayer." + effect.Target),
+        AffixKind.Slayer => Loc.T("Gear.Slayer", Loc.Label(effect.Target)),
+        _ => Loc.Label(effect.Target)
+    };
+
     internal static string BonusLabel(string target) => target switch
     {
         "Attack" => Loc.T("Text.Gear.Details.09"),
-        "Defense" => Loc.T("Text.Gear.Details.10"),
+        "Defense" => Loc.T("Gear.GlobalDefense"),
+        "Vitality" or "Mana" or "DiceSides" or "Reflection" or "Luck" or "Levitation" => Loc.T("Gear." + target),
         "Accuracy" => Loc.T("Gear.Accuracy"),
         "Evasion" => Loc.T("Gear.Evasion"),
         "Speed" => Loc.T("UI.Sidebar.Speed"),

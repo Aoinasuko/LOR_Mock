@@ -68,13 +68,13 @@ internal static class PotionMixing
         // Keep a lingering reagent usable even when combined with a splash.
         if (first.Formula is { Duration: > 0 } timed && timed.Duration > (carrier?.Duration ?? 0))
             carrier = timed;
-        string name = Loc.T("Mix.Recipe", first.Label, second.Label);
+        string name = ItemNames.Title(g, new Item { Id = g.NextId });
         Formula mixture = new(key, name, g.Year, g.At(g.Player.X, g.Player.Y, g.Player.Z).SiteId,
             "", "", doses, "", false, doses.Any(d => Discipline.Harmful(d.Effect)), 0,
             carrier?.Range ?? 5, carrier?.Radius ?? 0, carrier?.Form ?? Shape.Splash, carrier?.Duration ?? 0)
             { Profile = carrier?.Profile ?? "splash" };
         var result = Discipline.Potion(mixture, g.Year, 0);
-        result.Recipe = name;
+        result.Recipe = Loc.T("Mix.Recipe", first.Label, second.Label);
         result.Identified = first.Identified && second.Identified;
         return result;
     }

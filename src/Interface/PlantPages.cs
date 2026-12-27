@@ -12,7 +12,7 @@ internal sealed partial class Adventure
             Loc.T("Text.Flora.Describe.04", plant.Days, plant.Yield),
             notes);
         if (!PlantKnowledge.KnowsEffect(P, plant))
-            return ArcLines(info, Loc.T("Flora.UnknownEffect"), Loc.T("Flora.UnknownHabit"), Loc.T("Flora.Study"));
+            return ArcLines(info, Loc.T("Flora.UnknownEffect"), Loc.T("Flora.UnknownHabit"));
 
         // Use a preview only: browsing a field guide must not allocate item IDs,
         // roll effects or teach the reader the plant's propagation strategy.

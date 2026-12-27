@@ -33,9 +33,9 @@
 
 ## 武器と防具
 
-[Weapons.xml](../XML/WeaponDef/Weapons.xml) の `sword` と `dagger` は、どちらも `Parents="oneHandedBlade"` で材質候補、必要な手の数、攻撃の系統を受け継ぐ。子で `AttackSetID` を指定し、[攻撃の組み合わせ](../XML/AttackSetDef) を選ぶ。別の武器を作るときは新しいIDと固有の数値を指定する。[Armor.xml](../XML/ArmorDef/Armor.xml) では [装備枠と部位](Equipment.md) も選ぶ。[抽象親と継承の例](XML/Inheritance.md) も参照。
+[武器](XML/Equipment.md#武器) は技能の系統と攻撃の組を指定する。剣と長剣は同じ技能を使い、ダイスと[攻撃手段](AttackMethods.md)が異なる。[抽象親と継承の例](XML/Inheritance.md)も参照。[防具](XML/Equipment.md#防具)は装備枠、軽・重の分類、防御、回避を指定する。
 
-工房の普及品ではコモンを0、レジェンダリーを4とする段階値を使う。装備の基礎性能は原型の `Power`、品質、材質補正の合計で最低1。現物には [アイテムレベル](ItemLevels.md) に応じた攻防と能力の補正が加わる。
+工房の普及品ではコモンを0、レジェンダリーを4とする段階値を使う。武器の基準はダイスの期待値を切り上げた値、防具は `Power`。品質を加えて最低1とし、[アイテムレベル](ItemLevels.md)による補正を加える。武器は基準からの増減がダイスの固定加算に入る。[材質の倍率](Materials.md)は[戦闘時の計算](NewSystems/BattleReport.md)で適用する。
 
 | 種類 | 品質または効能の上乗せ |
 | --- | --- |

@@ -86,8 +86,10 @@ internal sealed partial class Adventure
         int y = 2;
         foreach (var line in pages[index])
         {
-            int sign = line.LastIndexOf(' ') + 1;
-            bool signed = sign + 1 < line.Length && line[sign] is '+' or '-' && int.TryParse(line[(sign + 1)..], out _);
+            int note = line.IndexOfAny(['（', '(']);
+            var value = (note < 0 ? line.AsSpan() : line.AsSpan(0, note)).TrimEnd().TrimEnd('%');
+            int sign = value.LastIndexOf(' ') + 1;
+            bool signed = sign + 1 < value.Length && value[sign] is '+' or '-' && int.TryParse(value[(sign + 1)..], out _);
             c.Print(69, y++, line, Heading(line) ? Gold : signed ? line[sign] == '+' ? Moss : Coral : Paper);
         }
     }

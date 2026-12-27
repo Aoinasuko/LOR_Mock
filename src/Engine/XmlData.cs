@@ -26,12 +26,12 @@ internal static class XmlData
         FixBuild.Load();
         StructureCatalog.Load();
         PrimitiveVillage.Load();
+        ElementData.Index();
         MaterialDefinitions.Load();
         ItemDefinitions.Load();
         Wands.Load();
         ToolUses.Load();
         StockRules.Load();
-        ElementData.Index();
         SharedEffects.Load();
         SpellShapes.Load(XmlData.Root("SpellShapes.xml", "SpellShapes"));
         Traits.Load();
@@ -51,6 +51,7 @@ internal static class XmlData
         CreatureDefinitions.ResolveSkills();
         UniqueNPC.LoadResidents();
         Gear.Load();
+        MaterialDefinitions.BindEnchantments();
         MartialArts.Load();
         Faiths.Load();
         FaithOrigins.Load();

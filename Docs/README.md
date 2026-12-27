@@ -1,12 +1,14 @@
 # リザナギアの伝説　旅の手引き
 
+**v0.12**　｜　[戦闘と武具](NewSystems/BattleReport.md)　｜　[装備とエンチャント](Equipment.md)　｜　[素材](Materials.md)　｜　[フィート](Traits.md)　｜　[種族・生物別の割当](NewSystems/TraitAssignments.md)
+
 [魔法・戦闘・生物・植物の更新](NewSystems/Report.md)　｜　[固有技能](NewSystems/Abilities.md)　｜　[効能の抽選](NewSystems/Effects.md)
 
 **v0.10**　｜　[生物目録](Bestiary.md)　｜　[魔法・戦闘・植物の変更](NewSystems/Report.md)　｜　[フラシアと地殻変動](Flasias.md)　｜　[幻獣の四つの生態](BeastSpecies.md)　｜　[旅人の登録と世界設定](Registration.md)　｜　[一覧画面の統一仕様](UI/Unified.md)　｜　[UIの調査と画面一覧](UI/README.md)　｜　[信仰と祈り](Faiths.md)　｜　[祭壇](Altars.md)　｜　[鮮度と保冷](Inventory.md#食べ物の鮮度と保冷)　｜　[運送と調査の依頼](Errands.md)　｜　[帰還とテレポート](Recall.md)　｜　[窃盗](Skills.md#窃盗)　｜　[疲れと睡眠](Rest.md)　｜　[建造物の種類と生成数](StructureCounts.md)　｜　[群れの洞窟と廃墟](Strongholds.md)　｜　[修理と強化](Enhancement.md)　[はじめての方へ](../README.md)　｜　[更新履歴](../update.md)　｜　[ユニーク道具101種類](UniqueTools.md)　｜　[冒険の日用品](DailyTools.md)　｜　[金貨と宝箱](Gold.md)　｜　[旅の手帳・白紙の巻物](Journals.md)　｜　[家具を創作する](Creations.md)　｜　[作業台の習得と設置](Workshop.md#作業台と持ち物)
 
 [BGM と再生条件](Bgm.md)　｜　[MOD の導入と制作](Modding.md)　｜　[DLL の拡張例](ModHooks.md)　｜　[32 項目の XML・DLL 対応表](ModExpansion22.md)　｜　[基本の拡張手順](ModExtensions.md)　｜　[開発版 20 の調査](ModExpansionAudit.md)　｜　[表示言語・翻訳](Localization.md)　｜　[年代記の物語](HistoryStories.md)　｜　[品物の銘](ItemNames.md)
 
-[公開中の Windows 版（v0.10）](https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.10)　｜　[地形と歴史](World.md)　｜　[海と川](Water.md)　｜　[住民・交易・情報](Society.md)　｜　[生物・戦闘・時間](Simulation.md)　｜　[エンジンと検証](Engine.md)
+[公開中の Windows 版（v0.12）](https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.12)　｜　[地形と歴史](World.md)　｜　[海と川](Water.md)　｜　[住民・交易・情報](Society.md)　｜　[生物・戦闘・時間](Simulation.md)　｜　[エンジンと検証](Engine.md)
 
 [技能書と武技](MartialArts.md)　｜　[扉と罠](Traps.md)　｜　[店の営業時間](ShopDoors.md)　｜　[探索と暮らしのメッセージ](FieldMessages.md)
 
@@ -61,7 +63,7 @@
 
 同じ記号でも強さや特技が違う。たとえば **g** はゴブリン、**F** は妖精、**P** はキノコやカビ。**;** で調査し、交戦や情報屋を通して「確信的」まで知識を深めるとフィートも分かる。姿が見えず「何か」としか分からない場合は、[赤外線とテレパシー](Perception.md)を試そう。
 
-[固定生物と速度表](Bestiary.md)　｜　[生物と攻撃方法の設定](CreatureRoster.md)　｜　[致命的な効能](MonsterSafety.md)　｜　[フィート 238 種](Traits.md)　｜　[追加効能 60 種](ExtraEffects.md)　｜　[効能別の基礎価格と XML](EffectPrices.md)
+[固定生物と速度表](Bestiary.md)　｜　[生物と攻撃方法の設定](CreatureRoster.md)　｜　[致命的な効能](MonsterSafety.md)　｜　[フィート 87 種](Traits.md)　｜　[種族・生物ごとのフィート](NewSystems/TraitAssignments.md)　｜　[追加効能 60 種](ExtraEffects.md)　｜　[効能別の基礎価格と XML](EffectPrices.md)
 
 ## 操作早見表
 
@@ -144,9 +146,9 @@
 
 **I** の持ち物は 27 種類まで。**← →** で概要・効果・製法や来歴を切り替える。植物は食べると効能が分かり、鑑定で繁殖方法も判明する。鞄を選んで「開く」を押し、Tab で収納と取り出しを切り替える。装備中の物や容器の中身も含め 30 kg を超すと速度が落ちる。速度 100 なら 2 分間に 1 行動、50 なら同じ行動に 4 分かかる。[重量と所持枠](Inventory.md)
 
-**W** で防具や武器の空き枠が分かる。両手武器や弓を使いたいときは左手の武器と盾を外そう。武器は種類ごとに使うほど上達する。[装備の操作と効果](Equipment.md)
+**W** で装備を確認する。左右に武器を持つか、左手に盾を持てる。重い武器の二刀流では両方の命中率が下がる。[装備の操作と効果](Equipment.md)　｜　[戦闘と部位HP](NewSystems/BattleReport.md)
 
-腕や手を失うと、持っていた[武器や盾](Equipment.md)が足元に落ちる。拾った武器は、残った手で扱えるものなら使える。弓と両手武器は失った側を[義手](Restoration.md)か再生で補ってから装備しよう。
+腕や手を失うと、その手の装備が足元に落ちる。[義手](Restoration.md)や再生で失った側を補える。
 
 右欄には危険な負傷が 3 か所まで並ぶ。**h** で部位を選ぶと[外層と内層の関係](Anatomy.md)や損傷確率に加え、出血する切傷や自然に治らない凍傷を特定できる。**q** で[ポーション](Potions.md)を飲むと、残っている内臓の一つに効く。**t** なら部位を選べる。**Shift+F** で投げた瓶は割れ、直撃した部位に効く。特定の傷に集中するには **m → 治癒** を選ぶ。[傷の治療・9 属性と変異](Elements.md)
 
@@ -168,7 +170,7 @@
 
 **r** で魔法書を選んで読む。普通の本は 3～5 回、強力な本は 1～2 回で崩れる。成功すると 5～30 回分を覚え、**m** に[残り回数](SpellStocks.md)が表示される。灰色の術は本を読み足すとまた使える。読書に失敗すると混乱や暴走の危険がある。[成功率と読書技能](Reading.md)
 
-[共通の効能 48 種と抽選率](SharedEffects.md)　｜　[瘴気と感染](Miasma.md)　｜　[全効能の抽選先とXML設定](EffectFilters.md)　｜　[解呪と浄化](CursedGear.md)　｜　[溶岩と火炎耐性](Lava.md)　｜　[魅了](Charm.md)　｜　[幻覚](Hallucination.md)　｜　[死の宣告・装備破壊などの対処法](BodyEffects.md)
+[共通の効能 49 種と抽選率](SharedEffects.md)　｜　[瘴気と感染](Miasma.md)　｜　[全効能の抽選先とXML設定](EffectFilters.md)　｜　[解呪と浄化](CursedGear.md)　｜　[溶岩と火炎耐性](Lava.md)　｜　[魅了](Charm.md)　｜　[幻覚](Hallucination.md)　｜　[死の宣告・装備破壊などの対処法](BodyEffects.md)
 
 未鑑定の魔法書から初めて覚える術は、**m** に「不明な魔法」と番号が表示される。実際に唱えると正体が判明する。**MP が不足していても発動できる。** 不足が 2 MP なら全体HPを 10 失う。ログの確認を **n** で取り消すと時間も魔力も消費しない。[詠唱の代償と意識不明](Mana.md)
 
@@ -176,7 +178,7 @@
 
 ### 階段と吹き抜け
 
-**V** の階層図では **A～E** で階段を選ぶ。現在階ではその階段へ移動し、階段の上なら昇降する。別階を見ているときは選択だけ行う。
+**V** の階層図では **A～E** で発見済みの階段を選ぶ。現在階ではその階段へ移動し、階段の上なら昇降する。別階を見ているときは選択だけ行う。
 
 **自分で掘った穴は開いたままになる。** 隣に退避したら **B → 穴の方向**。床なら穴をふさぎ、階段なら下へ通じる。**B → 5 → 階段** を平地で使うと上階に踊り場ができる。**Page Up** で上がり、**B → 隣の方向 → 床** で広げよう。どちらも初めから使える。[階段の架け方と床の広げ方](Storeys.md)
 
@@ -239,7 +241,7 @@
 
 ### 街の読み方
 
-![街の広場と看板](Images/Field.png)
+![街道から視界の通る範囲だけが見える街の様子](Images/Field.png)
 
 [畑](Farming.md)を作るには、市場か鍛冶屋でくわを買う。**I → くわ → 使う** で足元を耕しておくと、他の植物が入り込まない。集落の作物を取ると盗品になる。同じ集落で一度見つかると警告され、二度目には住民が敵に回る。
 
@@ -286,7 +288,7 @@
 
 ## 記録と世代交代
 
-v0.11の保存先は `%LOCALAPPDATA%\LegendsOfResanagia\world-49.lor`。樹上都市と瘴気を含む世界を新たに作成する。v0.10の `world-48.lor`、旧開発版の `world-47.lor`、`world-46.lor`、`world-45.lor`、`world-44.lor`、`world-43.lor`、`world-42.lor` と v0.08・v0.09 公開版の `world-41.lor` はそのまま残す。再開時は [MOD一覧](Modding.md) で保存時と同じ構成にそろえる。
+v0.12の保存先は `%LOCALAPPDATA%\LegendsOfResanagia\world-54.lor`。旧開発版の `world-53.lor`、`world-52.lor`、`world-51.lor`、`world-50.lor`、v0.11の `world-49.lor`、v0.10の `world-48.lor`、旧開発版の `world-47.lor`、`world-46.lor`、`world-45.lor`、`world-44.lor`、`world-43.lor`、`world-42.lor` と v0.08・v0.09 公開版の `world-41.lor` はそのまま残す。再開時は [MOD一覧](Modding.md) で保存時と同じ構成にそろえる。
 
 冒険の保存枠は一つ。展示の記録は同じフォルダの `museum.json` に別途保存する。手動保存のほか、旅立ち、死亡、引退、＊勝利＊、次世代への引き継ぎ、タイトルに戻るとき、ウィンドウを閉じるときにも保存する。新しい世界に置き換える前に確認が出る。二つの世界を残す場合は、終了後にこのファイルを別の場所に保管しておく。
 

@@ -12,7 +12,7 @@ internal static class Spellcraft
         if (skill.Touch.Length > 0) text += Loc.T("Text.Spellcraft.Details.02") + string.Join("・", skill.Touch.Select(RuleDescription));
         if (skill.Cloud != "") text += Loc.T("Text.Spellcraft.Details.03", skill.Cloud, skill.Radius);
         if (skill.Inhale.Length > 0) text += Loc.T("Text.Spellcraft.Details.04") + string.Join("・", skill.Inhale.Select(RuleDescription));
-        return text + Loc.T("Text.Spellcraft.Details.05");
+        return text;
     }
 
     internal static string RuleDescription(EffectRule rule)
@@ -57,14 +57,11 @@ internal static class Spellcraft
     internal static Item Inscribe(string skill, Kind kind, int rank, int year, int id = 0, Formula? formula = null)
     {
         formula ??= FixedFormulas.Template(skill);
-        if (kind == Kind.Scroll && formula != null && !formula.Id.StartsWith("fixed-", StringComparison.Ordinal) &&
-            !SharedEffects.Allows(formula, EffectSource.Scroll))
-            throw new InvalidOperationException(Loc.T("Runtime.Spellcraft.Inscribe.01", skill));
         var defs = ItemDefinitions.All.Values.Where(d => d.Kind == kind).ToList();
         var def = defs.Find(d => d.Effect == skill);
         if (kind == Kind.Scroll)
         {
-            if (formula is { Spell: true }) formula = Scrolls.Bind(formula);
+            if (formula != null) formula = Scrolls.Bind(formula);
             else if (def == null) throw new InvalidOperationException(Loc.T("Runtime.Spellcraft.Inscribe.02", skill));
         }
         def ??= defs.First(d => d.Effect == (kind == Kind.Scroll ? "heal" : "fireArrow"));
@@ -75,8 +72,9 @@ internal static class Spellcraft
         i.Price = EffectPrices.Base(kind, skill, formula, rank, def.Price) + (rank - 1) * 3;
         i.Rarity = Discipline.ScriptRarity(kind, formula);
         i.Year = year;
-        string label = Loc.Label(skill);
-        i.Name = def.Effect == skill ? def.Name : Loc.T("Magic.Written", label, ItemPrefixes.KindName(kind));
+        string label = formula != null && !formula.Id.StartsWith("fixed-", StringComparison.Ordinal) ? formula.Name : Loc.Label(skill);
+        i.Name = def.Effect == skill ? def.Name :
+            formula?.ItemName(kind) ?? Loc.T("Magic.Written", label, ItemPrefixes.KindName(kind));
         i.Recipe = formula is not { Year: > 0 } ? Loc.T("Runtime.Spellcraft.Inscribe.03", label) : Loc.T("Runtime.Spellcraft.Inscribe.04", formula.Year, label);
         i.Appearance = Loc.Text("Runtime.Spellcraft.Inscribe.05");
         return i;
@@ -125,11 +123,13 @@ internal static class Spellcraft
         if (ElementData.Attacks[skill].Gaze && !Sim.GazeHits(g, p, target)) return Fail(Loc.T("Aim.NoEyes"));
         int power = p.SpellRanks.GetValueOrDefault(skill, 1);
         int loss = Mana.Reserve(g, p, skill, Talents.Cost(p, skill));
-        CombatVisuals.Spell(g, p, target, skill);
         Sim.Provoke(g, target);
-        int hit = SpellAmplification.Strength(p, skill, Talents.Power(p, skill, power), false);
+        int hit = SpellAmplification.Strength(p, skill, Talents.Power(p, power), false);
         if (Talents.AimSpell(g, p, skill))
+        {
+            CombatVisuals.Spell(g, p, target, skill);
             Sim.ElementHit(g, p, target, 1, Math.Max(1, hit), skill, skill, true);
+        }
         return Mana.Complete(g, loss);
     }
 }

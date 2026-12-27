@@ -2,6 +2,10 @@
 
 透明な相手を看破できない間、戦闘や接触のログでは相手を **「何か」** と呼ぶ。たとえば左隣から「何かの攻撃」と表示されたら、次の手番で赤外線を得るか、相手がいそうな方向へ踏み込んで近接攻撃を試せる。
 
+## 盲目
+
+[盲目](../XML/EffectDef/05_Blind.xml)になると、光源や看破能力にかかわらず自分のいるマスしか見えない。NPCも周囲の相手を見失う。強度×2ターンの経過か祈りで回復し、それまでに覚えた地形も再び表示される。
+
 ## 何が分かるか
 
 - 姿を捉えていない相手は、地図の記号、右欄の生物、会話・弓・直接指定の呪文の候補に出ない。**;** の調査では同じマスの地形や落ちている品をいつもどおり調べられる。
@@ -26,8 +30,8 @@
 
 ## XML での指定
 
-[TraitDef](../XML/TraitDef/Traits.xml) の `Invisible`、`Infrared`、`Telepathy` は先天能力の ID。[CreatureDef](../XML/CreatureDef) で `<Traits><li>Invisible</li><li>Telepathy</li></Traits>` のように並べる。冷血の生物には `<ColdBlooded>true</ColdBlooded>` を指定できる。生身の有無には[死体を残す種族の定義](../XML/FoodSourceDef/Cooking.xml)も使う。
+[TraitDef](../XML/TraitDef/Traits.xml) の `IsStealth`、`Infrared`、`Telepathy` は先天能力の ID。[CreatureDef](../XML/CreatureDef) で `<Traits><li>IsStealth</li><li>Telepathy</li></Traits>` のように並べる。冷血の生物には `<ColdBlooded>true</ColdBlooded>` を指定できる。生身の有無には[死体を残す種族の定義](../XML/FoodSourceDef/Cooking.xml)も使う。
 
-[通常の付与候補](../XML/EnchantmentDef/Normal.xml) では `normalSenseInfrared` が赤外線 4～9 歩、`normalSenseTelepathy` がテレパシー 3～7 歩に対応する。[ユニーク専用候補](../XML/EnchantmentDef/Special.xml) も同じ `EnchantmentDef` で、`Pool` に `Special` を指定する。`Kind` は `Sense`、`Target` は赤外線かテレパシー。`Min` と `Max` は 1〜20 歩、`Weight` は同じ表のほかの付与効果に対する重みを表す。
+[頭防具の付与候補](../XML/EnchantmentDef/Enchantments.xml) は赤外線 `senseInfrared`、テレパシー `senseTelepathy` ともに候補入り30％。有効距離は通常3～6歩、ユニークの高強度枠は7～12歩。`Kind` は `Sense`、`Target` は `Infrared` または `Telepathy`。
 
 [看破判定](../src/Content/Traits/Perception.cs)　｜　[追跡](../src/Simulation/SimAi.cs)　｜　[装備の定義](../src/Content/Enchantments/Gear.cs)　｜　[検証](../Test/PerceptionChecks.cs)

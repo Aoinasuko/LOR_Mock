@@ -17,11 +17,11 @@ internal sealed partial class Adventure
         string label = Loc.T("UI.Progression.AttributeRow.01", Stats.Label(stat), actual, Signed(actual - natural), xp, Stats.Threshold);
         var (effect, practice) = stat switch
         {
-            Stat.Strength => (Loc.T("UI.Progression.AttributeRow.02", Signed(Stats.Attack(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.03")),
-            Stat.Endurance => (Loc.T("UI.Progression.AttributeRow.04", Signed((actual - 10) * 2), Signed(actual - 10), Signed(Stats.Defense(P)), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.05")),
-            Stat.Dexterity => (Loc.T("UI.Progression.AttributeRow.06", Signed(2 * (actual - 10))), Loc.T("UI.Progression.AttributeRow.07")),
-            Stat.Intellect => (Loc.T("UI.Progression.AttributeRow.08", Signed(actual - 10), Signed(actual - 10)), Loc.T("UI.Progression.AttributeRow.09")),
-            Stat.Magic => (Loc.T("UI.Progression.AttributeRow.10", Signed(2 * (actual - 10)), Signed((actual - 10) / 2)), Loc.T("UI.Progression.AttributeRow.11")),
+            Stat.Strength => (Loc.T("UI.Progression.AttributeRow.02", Signed(actual / 3), Signed(actual / 6)), Loc.T("UI.Progression.AttributeRow.03")),
+            Stat.Endurance => (Loc.T("UI.Progression.AttributeRow.04", Signed((actual - 10) * 2), Signed(actual - 10), Signed((actual - 10) / 2), Signed(Stats.Defense(P))), Loc.T("UI.Progression.AttributeRow.05")),
+            Stat.Dexterity => (Loc.T("UI.Progression.AttributeRow.06", Signed(actual / 3), Signed(actual / 6)), Loc.T("UI.Progression.AttributeRow.07")),
+            Stat.Intellect => (Loc.T("UI.Progression.AttributeRow.08", Signed(actual - 10), Signed(actual * 2)), Loc.T("UI.Progression.AttributeRow.09")),
+            Stat.Magic => (Loc.T("UI.Progression.AttributeRow.10", Signed(2 * (actual - 10)), Signed(actual / 3)), Loc.T("UI.Progression.AttributeRow.11")),
             _ => (Loc.T("UI.Progression.AttributeRow.12", Talents.Discount(P), Signed(Talents.Taming(P))), Loc.T("UI.Progression.AttributeRow.13"))
         };
         var foods = ItemDefinitions.All.Values.Where(d => d.Kind == Kind.Food)
@@ -42,7 +42,10 @@ internal sealed partial class Adventure
         var (action, result) = talent switch
         {
             Talent.Unarmed => (Loc.T("UI.Progression.TalentRow.01"), Loc.T("UI.Progression.TalentRow.02", Society.SkillDamage(level), Society.SkillAccuracy(level))),
-            Talent.Evasion => (Loc.T("UI.Progression.TalentRow.03"), Loc.T("UI.Progression.TalentRow.04", (level - 1) / 3, Sim.Evasion(P))),
+            Talent.Evasion => (Loc.T("UI.Progression.TalentRow.03"), Loc.T("UI.Progression.TalentRow.04", 2 * level, Sim.Evasion(P))),
+            Talent.LightArmor or Talent.HeavyArmor => (Loc.T("Combat.ArmorUse", Loc.Label(skill.Name)),
+                Loc.T("Combat.ArmorTraining", Math.Min(5, level / 12), level / 3)),
+            Talent.Casting => (Loc.T("Combat.Casting"), Loc.T("Combat.CastTraining", level + 2 * Stats.Value(P, Stat.Intellect), Talents.SpellBonus(P))),
             Talent.Negotiation => (Loc.T("UI.Progression.TalentRow.05"), Loc.T("UI.Progression.TalentRow.06", 2 + Talents.Rapport(P), 12 + Talents.Rapport(P), Talents.Discount(P))),
             Talent.Taming => (Loc.T("UI.Progression.TalentRow.07"), Loc.T("UI.Progression.TalentRow.08", Signed(Talents.Taming(P)), 15 + Talents.Taming(P), 30 + Talents.Taming(P))),
             Talent.Foraging => (Loc.T("UI.Progression.TalentRow.09"), Loc.T("UI.Progression.TalentRow.10", Signed(Talents.Harvest(P)))),

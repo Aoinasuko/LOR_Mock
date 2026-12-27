@@ -309,7 +309,7 @@
     <Price>10</Price>
     <Material>iron</Material>
     <Weight>1200</Weight>
-    <Description>[D] 隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。</Description>
+    <Description>隣の木を切り倒し、木材を手に入れる。跡地は種をまける大地になる。</Description>
     <UseRule>
       <Uses>
         <li>Fell</li>
@@ -326,7 +326,7 @@
     <Price>18</Price>
     <Material>steel</Material>
     <Weight>350</Weight>
-    <Description>[A] で隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。</Description>
+    <Description>隣にいる意識不明の相手を解体する。人肉・獣肉・切り身のいずれか 1 点と残った内臓を得る。相手は死亡する。</Description>
   </ToolDef>
   <ToolDef>
     <ID>shovel</ID>
@@ -336,7 +336,7 @@
     <Price>8</Price>
     <Material>iron</Material>
     <Weight>1000</Weight>
-    <Description>[D] 足元に竪穴を掘る。降りるにはロープを使うか、階段を造る。</Description>
+    <Description>足元に竪穴を掘る。</Description>
     <UseRule>
       <Uses>
         <li>Dig</li>
@@ -364,7 +364,7 @@
     <Price>13</Price>
     <Material>steel</Material>
     <Weight>1550</Weight>
-    <Description>[D] 隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。鉱石は金床で地金にする。</Description>
+    <Description>隣の岩や鉱脈を削る。坑道ではさらに下の階まで掘れる。</Description>
     <UseRule>
       <Uses>
         <li>Mine</li>
@@ -381,7 +381,7 @@
     <Price>48</Price>
     <Material>oak</Material>
     <Weight>1200</Weight>
-    <Description>[I] または [A] から選び、失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
+    <Description>失った腕・手を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
   </ToolDef>
   <ToolDef>
     <ID>prosthetic-leg</ID>
@@ -391,7 +391,7 @@
     <Price>56</Price>
     <Material>oak</Material>
     <Weight>2100</Weight>
-    <Description>[I] または [A] から選び、失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
+    <Description>失った脚・足を補う。左右どちらにも装着できる。装着時に 1 本を使う。</Description>
   </ToolDef>
   <ToolDef>
     <ID>alchemyUrn</ID>

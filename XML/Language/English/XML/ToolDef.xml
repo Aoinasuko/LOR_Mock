@@ -24,7 +24,7 @@
   <Def id="baitNet" name="Bait net" appearance="Small net" description="Collect {power} pieces of bait at a fishing spot." />
   <Def id="loggingAxe" name="Wood Axe" />
   <Def id="butcherKnife" name="Butcher's Knife" />
-  <Def id="shovel" name="Shovel" description="[D] Dig a pit beneath your feet. Descend using a rope or build stairs." />
+  <Def id="shovel" name="Shovel" description="Digs a pit beneath your feet." />
   <Def id="hoe" name="Hoe" appearance="Long-handled farm tool" description="Till grass or soil underfoot. Wild plants cannot invade tilled ground." />
   <Def id="pickaxe" name="Pickaxe" />
   <Def id="prosthetic-arm" name="Prosthetic Arm" />

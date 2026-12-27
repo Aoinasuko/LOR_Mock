@@ -52,6 +52,7 @@ public static partial class Society
 
     static Item Design(Game g, ItemDef def, Rarity rarity, int year, MaterialDef? material = null, string? school = null)
     {
+        rarity = def.Quality(rarity);
         int rank = (int)rarity;
         string pigment = g.Pick(Pigments), ingredient = g.Pick(Materia);
         string motif = g.Pick(Motifs), accent = g.Pick(Motifs);
@@ -74,7 +75,7 @@ public static partial class Society
                 i.Appearance = Loc.T("Gen.Gear.Look", pigment, Loc.Label(def.Name));
                 i.Recipe = Loc.T("Gen.Gear.Recipe", ingredient, g.Pick(Craft), Loc.Label(material.Name));
                 int quality = unique ? g.Roll(-3, weapon ? 14 : 9) : rank * (weapon ? 2 : 1) + g.Roll(2);
-                i.Power = GearPower(def, material, quality);
+                i.Power = GearPower(def, quality);
                 Gear.Enchant(g, i);
                 break;
             case Kind.Potion:
@@ -96,8 +97,7 @@ public static partial class Society
         return i;
     }
 
-    internal static int GearPower(ItemDef def, MaterialDef material, int quality) =>
-        Math.Max(1, def.Power + quality + def.Modifier(material));
+    internal static int GearPower(ItemDef def, int quality) => Math.Max(1, def.Power + quality);
 
     // Catalog templates have their own IDs and never circulate as physical objects.
     // Eight workshops per century. Their recipes outlive the towns that devised them.
@@ -128,10 +128,13 @@ public static partial class Society
                 if (remaining.TryGetValue(type, out var cycle))
                 {
                     if (cycle.Count == 0) cycle.AddRange(patterns[type]);
-                    var candidates = cycle;
+                    // Reserve rare shapes for rare discoveries. If only these remain,
+                    // finish the cycle with their own minimum rarity.
+                    var candidates = rarity >= Rarity.Rare ? cycle : cycle.Where(d => !d.Rare).ToList();
+                    if (candidates.Count == 0) candidates = cycle;
                     if (period is 0 or 5)
                     {
-                        var starters = cycle.Where(d => Gear.Starter(d.Id)).ToList();
+                        var starters = candidates.Where(d => Gear.Starter(d.Id)).ToList();
                         if (starters.Count > 0) candidates = starters;
                     }
                     def = g.Pick(candidates);
@@ -161,7 +164,7 @@ public static partial class Society
     static Item Copy(Game g, Kind kind, int tier = 0, bool known = true, string? effect = null, bool basic = false)
     {
         var pool = g.Catalog.Where(i => i.Kind == kind && (effect == null || i.Effect == effect));
-        if (basic) pool = pool.Where(i => Gear.Starter(i.BaseId));
+        if (basic) pool = pool.Where(i => Gear.Starter(i.BaseId) && !ItemDefinitions.All[i.BaseId].Rare);
         var options = pool.Where(i => (int)i.Rarity == tier).ToArray();
         if (options.Length == 0) options = pool.OrderBy(i => Math.Abs((int)i.Rarity - tier)).Take(1).ToArray();
         var item = g.Pick(options).MakeCopy(g, known);

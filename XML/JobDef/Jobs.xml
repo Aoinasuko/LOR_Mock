@@ -109,7 +109,7 @@
       <li><SkillID>unarmed</SkillID><Level>3</Level></li>
       <li><SkillID>evasion</SkillID><Level>3</Level></li>
       <li><SkillID>sword</SkillID><Level>4</Level></li>
-      <li><SkillID>axe</SkillID><Level>4</Level></li>
+      <li><SkillID>mace</SkillID><Level>4</Level></li>
       <li><SkillID>bow</SkillID><Level>3</Level></li>
     </Proficiencies>
     <HistoryMagic>0</HistoryMagic>

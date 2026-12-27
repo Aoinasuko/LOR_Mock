@@ -6,6 +6,6 @@
   <Text key="Bestiary.EquipRate">それは防具を装備していることがある({0}%)。</Text>
   <Text key="Bestiary.Resistant">{0}耐性</Text>
   <Text key="Bestiary.Wound">それは{0}に耐性を持つ。</Text>
-  <Text key="Bestiary.WoundInfo">被害半減、自然治癒が速い</Text>
+  <Text key="Bestiary.WoundInfo">部位ダメージが半減し、治りが早い。</Text>
   <Text key="Bestiary.Sister">妹の{0}</Text>
 </Language>

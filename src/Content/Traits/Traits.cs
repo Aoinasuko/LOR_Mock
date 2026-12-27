@@ -15,16 +15,19 @@ public partial class Actor
             return total;
         }
     }
-    public bool HeartSpent, WindSpent;
 }
 
-public enum TraitKind { Special, Block, Ward, Stat, Combat, Hit, Retaliate, Kill, Death, Crisis, Pulse }
+public enum TraitKind
+{
+    Special, Block, Ward, Stat, Toughness, Critical, Growth, SureHit, SpellPower, Counter,
+    Hit, Retaliate, Kill, Death, Crisis, Pulse
+}
 
 internal sealed record Trait(string Id, string Name, TraitKind Kind, bool Random, int Chance, int Proc,
     string Target, int Amount, int Interval, Essence? Effect, string Desc, string EffectDesc, TraitBase? Behavior,
     Dictionary<string, int>? Stats, Dictionary<string, int>? Wards, int HpRate, int StartGold)
 {
-    public bool AffectsVitals => Kind == TraitKind.Stat || Stats != null || HpRate != 0;
+    public bool AffectsVitals => Id == "Unyielding" || Kind == TraitKind.Stat || Stats != null || HpRate != 0;
 }
 
 internal static partial class Traits
@@ -34,7 +37,10 @@ internal static partial class Traits
     static int maxRandom;
     public static IEnumerable<Trait> All => catalog.Values;
     public static Trait Of(string id) => catalog[id];
-    static readonly HashSet<string> combat = ["Rage", "Finisher", "Hunter", "NightFang", "Dayblade", "Ambusher", "Sniper", "Brawler", "Duellist", "Pack", "GiantSlayer", "Skyhunter", "Witchbane", "ToxicFang", "BloodScent", "ArmorPierce", "ShieldBreak", "Cleave", "Maul", "FirstStrike", "CrownGuard", "HeartGuard", "Brace", "Greaves", "ArrowGuard", "DuelGuard", "IronHide", "Elastic", "Aegis", "DeepGuard"];
+    static bool Payload(TraitKind kind) => kind is TraitKind.Hit or TraitKind.Retaliate or TraitKind.Kill
+        or TraitKind.Death or TraitKind.Crisis or TraitKind.Pulse;
+    static bool Ranked(TraitKind kind) => kind is TraitKind.Toughness or TraitKind.Critical
+        or TraitKind.Growth or TraitKind.SureHit or TraitKind.SpellPower;
 
     public static void Load() => Load(XmlData.Root("Traits.xml", "Traits"));
     internal static void Load(XElement root)
@@ -55,15 +61,22 @@ internal static partial class Traits
             var behavior = ModHooks.Bind<TraitBase>(e);
             if (behavior != null && kind != TraitKind.Special)
                 throw e.Error(Loc.Text("Runtime.Traits.Load.03"));
-            if (combat.Contains(id) != (kind == TraitKind.Combat))
-                throw e.Error(Loc.T("Runtime.Traits.Load.04", id));
-            string target = kind is TraitKind.Special or TraitKind.Combat ? "" : e.Required("target");
-            int amount = kind is TraitKind.Special or TraitKind.Combat or TraitKind.Block ? 0 : e.Number("amount", 1, kind == TraitKind.Ward ? 20 : 35);
+            bool payload = Payload(kind);
+            bool hasTarget = payload || kind is TraitKind.Block or TraitKind.Stat or TraitKind.Growth or TraitKind.Ward or TraitKind.Counter;
+            string target = hasTarget ? e.Required("target") : "";
+            int max = kind switch
+            {
+                TraitKind.Growth => 1000,
+                TraitKind.Critical or TraitKind.Toughness or TraitKind.SureHit or TraitKind.SpellPower => 100,
+                _ => 35
+            };
+            int amount = kind is TraitKind.Special or TraitKind.Block ? 0 : e.Number("amount", 1, max);
             int interval = kind == TraitKind.Pulse ? e.Number("interval", 1, 2880) : 0;
-            int proc = kind >= TraitKind.Hit ? e.Number("proc", 1, 100) : 100;
-            if (kind == TraitKind.Ward && !ElementData.Names.Contains(target)) throw e.Error(Loc.Text("Runtime.Traits.Load.05"));
-            if (kind == TraitKind.Stat) _ = e.Choice<Stat>("target");
-            Essence? effect = kind is TraitKind.Block or >= TraitKind.Hit ? e.Choice<Essence>("target") : null;
+            int proc = payload ? e.Number("proc", 1, 100) : 100;
+            if (kind is TraitKind.Ward or TraitKind.Counter && !ElementData.Names.Contains(target))
+                throw e.Error(Loc.Text("Runtime.Traits.Load.05"));
+            if (kind is TraitKind.Stat or TraitKind.Growth) _ = e.Choice<Stat>("target");
+            Essence? effect = kind == TraitKind.Block || payload ? e.Choice<Essence>("target") : null;
             Dictionary<string, int>? modifiers = null, wards = null;
             if (e.Element("StatusFix") is { } stats)
             {
@@ -123,8 +136,19 @@ internal static partial class Traits
         var selected = new Trait[limit];
         foreach (var p in randomPool)
         {
-            if (citizen && p.Kind is not (TraitKind.Stat or TraitKind.Combat or TraitKind.Ward or TraitKind.Block)) continue;
+            if (citizen && !Ranked(p.Kind) && p.Kind is not (TraitKind.Stat or TraitKind.Ward or TraitKind.Block)) continue;
             if (a.HasTrait(p.Id) || rng.Next(100) >= p.Chance) continue;
+            // A birth can grant only one tier of a given ability.
+            if (Ranked(p.Kind))
+            {
+                if (a.Traits.Any(id => Of(id).Kind == p.Kind && Of(id).Target == p.Target)) continue;
+                int index = Array.FindIndex(selected, t => t != null && t.Kind == p.Kind && t.Target == p.Target);
+                if (index >= 0)
+                {
+                    if (Better(p, selected[index].Amount)) selected[index] = p;
+                    continue;
+                }
+            }
             int put = count < limit ? count : rng.Next(count + 1);
             if (put < limit) selected[put] = p;
             count++;
@@ -166,18 +190,16 @@ internal static partial class Traits
             TraitKind.Pulse => Loc.T("Text.Traits.Text.08", p.Interval),
             _ => ""
         };
-        return p.Kind >= TraitKind.Hit ? $"{when}{label} {p.Amount}（{p.Proc}％）" : when;
+        return Payload(p.Kind) ? $"{when}{label} {p.Amount}（{p.Proc}％）" : when;
     }
 
     public static bool Blocks(Actor a, Essence effect)
     {
+        if (Society.Immune(a, effect)) return true;
         if (a.Traits.Count == 0) return false;
         if (a.HeadOnly && effect is Essence.InstantDeath or Essence.DeathClock or Essence.EraseSpecies or Essence.Death or Essence.DeathSentence) return true;
-        if (effect is Essence.InstantDeath or Essence.Death && a.HasTrait("Deathless")) return true;
-        if (effect is Essence.Death or Essence.InstantDeath && a.HasTrait("DeathDef") ||
-            effect is Essence.Stone or Essence.Petrify && a.HasTrait("StoneDef") ||
-            effect is Essence.Sleep or Essence.Drowsy && a.HasTrait("SleepDef")) return true;
-        if (a.HasTrait("IsUndead") && (effect == Essence.Sleep || Auras.Curse(effect))) return true;
+        if (effect is Essence.Death or Essence.InstantDeath or Essence.TurnUndead && a.HasTrait("DeathDef")) return true;
+        if (Auras.Curse(effect) && (a.HasTrait("CurseDef") || a.HasTrait("IsUndead"))) return true;
         if (a.HasTrait("Painless") && effect is Essence.Pain or Essence.Relief) return true;
         if (a.HasTrait("Breathless") && effect is Essence.Choke or Essence.FloodLungs) return true;
         var blocked = effect switch
@@ -192,13 +214,20 @@ internal static partial class Traits
         return false;
     }
 
+    static bool Better(Trait p, int current) => current == 0 ||
+        (p.Kind == TraitKind.Toughness ? p.Amount < current : p.Amount > current);
+
     public static int Bonus(Actor a, TraitKind kind, string target)
     {
         int bonus = 0;
         foreach (var id in a.Traits)
         {
             var p = Of(id);
-            if (p.Kind == kind && p.Target == target) bonus += p.Amount;
+            if (p.Kind == kind && p.Target == target)
+            {
+                if (!Ranked(kind)) bonus += p.Amount;
+                else if (Better(p, bonus)) bonus = p.Amount;
+            }
             if (kind == TraitKind.Stat && p.Stats != null) bonus += p.Stats.GetValueOrDefault(target);
             if (kind == TraitKind.Ward && p.Wards != null) bonus += p.Wards.GetValueOrDefault(target);
         }

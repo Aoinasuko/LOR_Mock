@@ -245,7 +245,7 @@ internal static partial class Family
             baby.MaxHp[i] = baby.Hp[i] = Blend(r =>
             {
                 int slot = Array.IndexOf(r.Body.Body.Slots, part);
-                return slot < 0 ? baby.MaxHp[i] : Math.Max(1, r.Body.Hp * r.Body.Body.Percent[slot] / 100);
+                return slot < 0 ? baby.MaxHp[i] : r.Body.Body.BaseHealth(r.Body.Hp, slot);
             });
         }
         baby.Mp = baby.MaxMp = Blend(r => r.Body.Mp);
