@@ -11,11 +11,11 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="Legends of Resanagia | リザナギアの伝説">
   <meta property="og:description" content="数百年の歴史がランダムに積み重なって生まれた世界を旅し、水色のDで示されるリザナギアを撃破するローグライク。魔物の能力から薬の効能まで、ほぼすべてがランダムに決まるため、理不尽な死に遭うこともあります。">
-  <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/townruins.png?v=0.08">
+  <meta property="og:image" content="https://aoinasuko.github.io/LegendsofResanagia/screens/wildfire.png?v=0.10">
   <meta property="og:url" content="https://aoinasuko.github.io/LegendsofResanagia/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.08">
-  <script src="page.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.10">
+  <script src="page.js?v=0.10" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,55 +43,55 @@
     </nav>
     <div class="aside-end">
       <a href="https://github.com/Aoinasuko/LegendsofResanagia" class="repo"><span aria-hidden="true">&lt;/&gt;</span> GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
-      <small>Legends of Resanagia<br>v0.09</small>
+      <small>Legends of Resanagia<br>v0.10</small>
     </div>
   </aside>
   <main id="main">
     <div id="terrain" aria-hidden="true"></div>
     <section id="about" aria-labelledby="name">
       <header class="hero">
-        <pre class="dragon" aria-hidden="true">                                                                 __..--^^
-                                                            _.-^'   .-'
-                                            ,            .-' . . .-'      _,.-
-                                           /|         .-' . : : /   _,.-^' .'
-                         _,/             .'/       .-' . : : :/_.--' . . .'
-                      .-' /       /    .' /      .'/ . : : .-' . : : : ./
-            /\    _.-'  ./    _.-/   .'/ /     .' / . : .-' . : : : : :/
-           / /..-' ..-^'__.-^'  /  .' / /    .'  / . .-' . : : : : : :/
-          /.'-==+*#**=-.  _..-'  .' ./ /   .' . /_.-' . : : : : : : :|
-       _.'##%#%%##+=+*#*=^'--.._'  / ./  .' . .-' . : : : : : : : : |
-      /#%DD##***#%##**=--...--^'../ ./ .' . .-' . : : : : : : : :  /
-   _.=#*#*o***+D%##***+-. . _.-'  .:/.'_..-' . : : : : : : : : : ./
- .-+###**==++*#%#*+=+*##*=:' . _.-'...-^ . : : : : : : : :__..--'__
-/=.%D#*-^^\.-+*#*-. :=+*#%*:-.'  .-' . : : : : : __..--^' . .     '--.._
-'--^\/      \#*+-  '  :=+#%%=:-^' . : : : : _.--^' . . . . . . . . . . '.
-     /    _-'++:       -+#%D#= . : : : :.-' . . . . .: : : : : : : : :  \
-    /_-^^\/--'          :=#%%#+_: : .-' . . . .: : : : : : : : : : : :  \
-     '--'               .:+#%#*=-. ' _..--^^^---..._: : : : : : : : : : :\
-                         :=#%#*+=-' '                \: : : : : : : : : : \
-                       .-=#%%#*+= : .                 \: : : : : : : _..--^
-                      .-+#%%#***+=.:.                 |: : : .--^^^'
-                     .-=#%D#*++***+=-._          _     : :.-'            /|
-                    .-+#%D#*+==+***###*=-..___..' /      \'             / |
-                   .-+#%D#*+==+**++**#%%%#*++=--.'__                 .'/ /
-                   :=#%%##+==-=+#**+**##%%##*+=--..-^              .' /./
-                   -+*#%#*+=--=*%%#*+*###%%%##**+=-._             /_.-:|
-                   -+*##**+=-.::+*#%*+=++***#%%%%+-. '._             :*|
-               __..-=+**#***+=-.:=*%%#+=-:=++*##%#*=:..-'           .=#|
-           .-+*****--+*#***+++==:-+#D%#*=:::-=*#%%#*+=-._          .-+#|
-          /#=:/\/  .:--=+*##*+===*%#*+=+*#+-:-+##%##*+-. '         -=##/
-         /.-'      |:/   :-=+**#%*=-...:=#%#*=-:=+***##*=._     .-+*#/
-                   '    .-+#%#**+:    .-+#%##*+=---=+**##*+====++##*'
-                  ___.-+##*=--'    .-+***+-:::-==+*+===+*#######*+'
-                .-+*###*+-'      .-+**=-'          '---..______.-'
-               /:/\/\.-'        .-+*+:.\
-               '      \        /.-'/.-\|
-                                '  '</pre>
+        <pre class="dragon" role="img" aria-label="白い角を額に戴き、刃のついた銀灰の翼を広げるリザナギア">                         |\                         /|
+                         |#\_                     _/#|
+                         \%#*\_                 _/*#%/
+                          \*:#%*-._         _.-*%#:*/
+                           \##:+*#*-.     .-*#*+:##/
+                            \##%.*#%%-. .-%%#*.%##/
+                              \#%##*#.(v).#*##%#/
+   ___..---..__               _.&gt;####*\Y/*####&lt;._               __..---..___
+&lt;-'  .---.    `-._             \*#%#*/|!|\*#%#*/             _.-`    .---.  '-&gt;
+ \.   _   `-.  .   `-.         \*%%*##|!|##*%%*/         .-`   .  .-`   _   ./
+   &gt;'-._  .  \  .-.   `-.     _&lt;#*#*+#|!|#+*#*#&gt;_     .-`   .-.  /  .  _.-'&lt;
+  / .   `-\   \/   `.  . `-.  _&gt;##*+*+\!/+*+*##&lt;_  .-` .  .`   \/   /-`   . \
+  | .-.  . `.      . \  \   `-. \#*=+*#V#*+=*#/ .-`   /  / .      .` .  .-. |
+  |(O)~.   (O)~.  /\  \_ \     `.\#@\++*++/@#/.`     / _/  /\  .~(O)   .~(O)|
+  | /|  \ / |   \/ `-.  \ `-.   \|#@@\+++/@@#|/   .-` /  .-` \/   | \ /  |\ |
+  |/ | / |  | .  .-.  \  \ /\`-. \\*%%%*%%%*// .-`/\ /  /  .-.  . |  | \ | \|
+  /  |/  |  |/ \/   `-.\  V  V  &gt; |\^v^v^v^/| &lt;  V  V  /.-`   \/ \|  |  \|  \
+ /  / . /|  \.. V . /\. \  _/ . .:  \##%##/  :. . \_  / ./\ . V ../  |\ . \  \
+ / / | /./\  \ :  ./ .`-.V ./: \ .V /#*+*#\ V. / :\. V.-`. \.  : /  /\.\ | \ \
+|  | | V . \  \ \/  .  `-/. /\  .  /#*+*+*#\  .  /\ .\-`  .  \/ /  / . V | |  |
+|  | |/| :  \  \: /|  : V. / .\:  /#*v*+*v*#\  :/. \ .V :  |\ :/  /  : |\| |  |
+|  | | V\ .: \  \ / | ;. : / :. V |#%*+v+*%#| V .: \ : .; | \ /  / :. /V | |  |
+|  | |/ |\   |  |/: | / \ : / |/ /#*v+*+*+v*#\ \| \ : / \ | :\|  |   /| \| |  |
+|  /    |/| /|  | . |/  : V/| / /#%*+*v*v*+*%#\ \ |\V :  \| . |  |\ |\|    \  |
+| /       |/ |  |./\ :|\ /\ |/_/#*v++*+++*++v*#\_\| /\ /|: /\.|  | \|       \ |
+|/         V |  |/  \ | V  \V/#%*++v+++v+++v++*%#\V/  V | /  \|  | V         \|
+/            |  |    V      /#%*v++*+*+++*+*++v*%#\      V    |  |            \
+             |  /          /#*%*++v++++*++++v++*%*#\          \  |
+             | /           |#*v+*++*+v+++v+*++*+v*#|           \ |
+             |/            |#*/\*++/\*+^+*/\++*/\*#|            \|
+                            \/#%#\/.#%\#/%#.\/#%#\/
+                            |#%*%##*%%#%#%%*##%*%#|
+                            |%##*#:%###*###%:#*##%|
+                            \#o#o##o%##%##%o##o#o#/
+                             \%#%##%_______%##%#%/
+                              \###/         \###/
+                               '--'         '--'</pre>
         <div class="mast">
           <h1 id="name" lang="en"><span>Legends <i>of</i></span> Resanagia</h1>
           <div class="subtitle"><span>リザナギアの伝説</span></div>
-          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.09/LegendsOfResanagia-v0.09-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
-          <div class="version">Windows 64bit <b>◆</b> v0.09 <b>◆</b> ZIP 45.3 MiB</div>
+          <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.10/LegendsOfResanagia-v0.10-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg>ダウンロード</a>
+          <div class="version">Windows 64bit <b>◆</b> v0.10 <b>◆</b> ZIP 45.6 MiB</div>
         </div>
       </header>
       <div class="wrap intro">
@@ -105,11 +105,11 @@
             <p>あなたが死んでも世界の歴史は続きます。2年後、自分の子に旅を継がせたり、新たな旅人として同じ世界を歩いたりできます。</p>
           </div>
           <figure>
-            <a class="frame feature" href="screens/townruins.png?v=0.08" data-shot="5" aria-label="廃墟に潜むゴブリンの一団を拡大">
-              <img src="screens/townruins.png?v=0.08" width="1360" height="880" alt="エルノロア市の跡を探索する旅人。南西にはゴブリンの一団がいる。">
+            <a class="frame feature" href="screens/wildfire.png?v=0.10" data-shot="3" aria-label="火炎の矢で燃え広がる森を拡大">
+              <img src="screens/wildfire.png?v=0.10" width="1360" height="880" alt="火柱を示すオレンジ色の星印が森に広がる。中心の灰色の点を調べると「燃えた植物」とわかる。">
               <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
             </a>
-            <figcaption>滅びたエルノロア市を探索する <a href="#gallery">画像をもっと見る <svg aria-hidden="true" class="icon"><use href="#next"/></svg></a></figcaption>
+            <figcaption>火炎の矢で燃え広がる森 <a href="#gallery">画像をもっと見る <svg aria-hidden="true" class="icon"><use href="#next"/></svg></a></figcaption>
           </figure>
         </div>
         <p class="credit">ChatGPTを用いて制作した、色付きの文字で遊ぶターン制ローグライクです。</p>
@@ -118,10 +118,10 @@
           <ol>
             <li>ZIPをすべて展開し、<code>LegendsOfResanagia.exe</code> を起動します。<code>CoreData</code> と <code>Mods</code> は実行ファイルと同じ場所に置いてください。</li>
             <li><kbd>B</kbd> で新しい世界を選び、名前や種族を決めます。<kbd>E</kbd> で信仰する神を、<kbd>J</kbd> で世界の歴史の長さを選び、<kbd>Shift</kbd> + <kbd>Enter</kbd> で出発します。</li>
-            <li>矢印キーかテンキーで移動します。<kbd>Shift</kbd> + <kbd>I</kbd> を押して隣の住民のいる方向を選び、竜の噂を聞いてみましょう。</li>
+            <li>矢印キーかテンキーで移動します。<kbd>;</kbd> で周囲を調べられます。<kbd>Shift</kbd> + <kbd>I</kbd> を押して隣の住民のいる方向を選び、竜の噂を聞いてみましょう。</li>
             <li><kbd>Enter</kbd> で行動一覧、<kbd>F1</kbd> で手引きを開けます。魔法・技能は <kbd>m</kbd>、世界地図は <kbd>Shift</kbd> + <kbd>M</kbd>。依頼掲示板は広場の <code>?</code> のそばで <kbd>Shift</kbd> + <kbd>J</kbd> です。</li>
           </ol>
-          <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.09/Docs/README.md">旅の手引きを読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/README.md">旅の手引きを読む <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </details>
       </div>
     </section>
@@ -130,15 +130,29 @@
       <div class="install">
         <div>
           <h3>Windows 64ビット版</h3>
-          <p>v0.09　/　ZIP 45.3 MiB　/　.NET 同梱</p>
-          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.09">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <p>v0.10　/　ZIP 45.6 MiB　/　.NET 同梱</p>
+          <a class="release" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.10">GitHub Releases で開く <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
-        <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.09/LegendsOfResanagia-v0.09-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
+        <a class="get" href="https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.10/LegendsOfResanagia-v0.10-win-x64.zip"><svg aria-hidden="true" class="icon"><use href="#windows"/></svg>Windows版を入手</a>
       </div>
     </section>
     <section class="wrap" id="updates" aria-labelledby="updates-title">
       <h2 id="updates-title"><svg aria-hidden="true" class="icon"><use href="#history"/></svg>アップデート履歴</h2>
       <details open>
+        <summary><span>v0.10</span>妖精の街スペクウィングと森の延焼</summary>
+        <p>v0.10 は新しい世界から始めてください。以前のセーブは残るので、<a href="https://github.com/Aoinasuko/LegendsofResanagia/releases/tag/v0.09">v0.09</a> で旅を続けられます。</p>
+        <ul>
+          <li>世界に一本だけ、妖精の街<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/TreeCity.md">スペクウィング</a>を抱く巨樹が森に現れます。木道を登るか、昇降機 <code>L</code> に乗って、9階の露店街を訪ねましょう。</li>
+          <li>露店でも、商品を取ったら売り場の中で店主に話しかけて支払います。<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Guilds.md">魔術師ギルド</a>では、支部ごとに異なる10の呪文から3種類まで予約できます。</li>
+          <li><a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Bestiary.md">生き物と種族</a>を一新しました。通常の魔物は悪魔 <code>U</code> 4種を含む79種、野生動物は38種。幻獣・悪魔・巨人には、世界ごとに姿や技の異なる個体も現れます。</li>
+          <li>サキュバスとインキュバスは魅了を使い、レッサーデーモンとグレーターデーモンは火山・溶岩地帯に現れます。小型悪魔のインプ・グレムリン・ガーゴイルにも悪魔フィートを付けました。</li>
+          <li>目が合うと届く「視線」や、命中すると別の呪文が発動する魔法が加わりました。森で火炎の矢を放つと、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Elements.md#延焼">火柱が周囲の草木に燃え移ります</a>。焼け跡には隣の草地から少しずつ草が戻ります。</li>
+          <li><kbd>h</kbd> で傷や痛み、出血を確認し、<kbd>t</kbd> で部位を選んで手当てできます。濡れている間は火炎に強く、電撃に弱くなります。気温による体調の変化はなくなりました。</li>
+          <li>武具や道具に使う<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/Materials.md">素材50種</a>と産地を見直しました。<kbd>Shift</kbd> + <kbd>C</kbd> で製作、<kbd>Shift</kbd> + <kbd>F</kbd> で投げます。<kbd>g</kbd> で拾うときと <kbd>d</kbd> で置くときは個数を指定できます。</li>
+          <li>MOD用の<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/XML/README.md">XML定義</a>を種類ごとに整理しました。共通設定を継承したり、<a href="https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.10/Docs/FixBuild.md">図面</a>に階ごとの施設や住民の配置を指定したりできます。</li>
+        </ul>
+      </details>
+      <details>
         <summary><span>v0.09</span>早歩きと道具の操作、治癒、効能に応じた価格</summary>
         <ul>
           <li>方向キーやテンキーを押し続けると、一歩ごとに画面を更新しながら速く歩きます。キーを放すと止まり、敵や危険な地形に気づいたときも立ち止まります。</li>
@@ -241,81 +255,81 @@
     </section>
     <section class="wrap" id="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title"><svg aria-hidden="true" class="icon"><use href="#photo"/></svg>プレビュー画像</h2>
-      <p class="guide">プレイ画面は全10枚。画像を選ぶと拡大できます。</p>
+      <p class="guide">v0.10 のプレイ画面は全10枚。画像を選ぶと拡大できます。</p>
       <div class="gallery">
         <figure>
-          <a href="screens/hatchling.png?v=0.08" class="frame" data-shot="0" aria-label="真夜中に孵ったドラゴンを拡大">
-            <img src="screens/hatchling.png?v=0.08" width="1360" height="880" loading="lazy" alt="ヘメノア市で日付が変わり、持ち歩いていた卵からファイアドラゴンが孵った。旅人のすぐ北に赤い D が見える。">
+          <a href="screens/specwing.png?v=0.10" class="frame" data-shot="0" aria-label="スペクウィングの露店街を拡大">
+            <img src="screens/specwing.png?v=0.10" width="1360" height="880" loading="lazy" alt="昇降機で巨樹の9階へ。色の違う三つの売り場の近くに、妖精たちの F が見える。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>01</span>真夜中に孵ったドラゴン</figcaption>
+          <figcaption><span>01</span>スペクウィングの露店街</figcaption>
         </figure>
         <figure>
-          <a href="screens/inventory.png?v=0.08" class="frame" data-shot="1" aria-label="剣を外したときの装備比較を拡大">
-            <img src="screens/inventory.png?v=0.08" width="1360" height="880" loading="lazy" alt="右手のレイピアを外すと、攻撃力が3、毒耐性が1下がる一方で、回避は4上がる。">
+          <a href="screens/inventory.png?v=0.10" class="frame" data-shot="1" aria-label="コバルトの大斧を外すと？を拡大">
+            <img src="screens/inventory.png?v=0.10" width="1360" height="880" loading="lazy" alt="装備中の両手斧を選択。右下に、外すと攻撃力が5、術威力が3、速度が1下がると表示される。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>02</span>剣を外すとどうなる？</figcaption>
+          <figcaption><span>02</span>コバルトの大斧を外すと？</figcaption>
         </figure>
         <figure>
-          <a href="screens/ray.png?v=0.08" class="frame" data-shot="2" aria-label="街道を走る雷光を拡大">
-            <img src="screens/ray.png?v=0.08" width="1360" height="880" loading="lazy" alt="ヘメノア市の街道でオークに照準を合わせた旅人。金色の @ から北東へ光線が伸びる。">
+          <a href="screens/ray.png?v=0.10" class="frame" data-shot="2" aria-label="街道を走る光線を拡大">
+            <img src="screens/ray.png?v=0.10" width="1360" height="880" loading="lazy" alt="ヘメノア市でオークに照準を合わせた旅人。金色の @ から北東に光線が伸びている。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>03</span>街道を走る雷光</figcaption>
+          <figcaption><span>03</span>街道を走る光線</figcaption>
         </figure>
         <figure>
-          <a href="screens/martial.png?v=0.08" class="frame" data-shot="3" aria-label="剣技「白鷺の逆落とし」を拡大">
-            <img src="screens/martial.png?v=0.08" width="1360" height="880" loading="lazy" alt="御前試合で旅人が披露した剣技。命中すると追加で火炎を与え、5ターン後に再び使える。">
+          <a href="screens/wildfire.png?v=0.10" class="frame" data-shot="3" aria-label="火炎の矢で燃え広がる森を拡大">
+            <img src="screens/wildfire.png?v=0.10" width="1360" height="880" loading="lazy" alt="火柱を示すオレンジ色の星印が森に広がる。中心の灰色の点を調べると「燃えた植物」とわかる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>04</span>剣技「白鷺の逆落とし」</figcaption>
+          <figcaption><span>04</span>火炎の矢で燃え広がる森</figcaption>
         </figure>
         <figure>
-          <a href="screens/river.png?v=0.08" class="frame" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
-            <img src="screens/river.png?v=0.08" width="1360" height="880" loading="lazy" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
+          <a href="screens/river.png?v=0.10" class="frame" data-shot="4" aria-label="草原の大橋と水深5層の川を拡大">
+            <img src="screens/river.png?v=0.10" width="1360" height="880" loading="lazy" alt="川に潜ると治癒のポーションが水に変わり、鑑定の魔法書も白紙に。水面に戻って筏に乗った。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>05</span>草原の大橋と水深5層の川</figcaption>
         </figure>
         <figure>
-          <a href="screens/townruins.png?v=0.08" class="frame" data-shot="5" aria-label="廃墟に潜むゴブリンの一団を拡大">
-            <img src="screens/townruins.png?v=0.08" width="1360" height="880" loading="lazy" alt="エルノロア市の跡で未鑑定の品を見つけた。南西にはゴブリンの斥候、衛兵、盗賊、弓兵が集まっている。">
+          <a href="screens/townruins.png?v=0.10" class="frame" data-shot="5" aria-label="廃墟に潜むゴブリンの一団を拡大">
+            <img src="screens/townruins.png?v=0.10" width="1360" height="880" loading="lazy" alt="エルノロア市の跡で未鑑定の兜とポーションを拾った。旅人の北西には、魔法使いを含むゴブリンが3体いる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>06</span>廃墟に潜むゴブリンの一団</figcaption>
         </figure>
         <figure>
-          <a href="screens/herdbeast.png?v=0.08" class="frame" data-shot="6" aria-label="群れで旅する幻獣『エキアム』を拡大">
-            <img src="screens/herdbeast.png?v=0.08" width="1360" height="880" loading="lazy" alt="生物の情報に幻獣の生態と四つの攻撃方法が並ぶ。鎌で斬るときは電撃、双顎でかみつくときは出血を伴う。">
+          <a href="screens/anatomy.png?v=0.10" class="frame" data-shot="6" aria-label="左腕から出血、心臓を欠損を拡大">
+            <img src="screens/anatomy.png?v=0.10" width="1360" height="880" loading="lazy" alt="体調と負傷の一覧。心臓を失い、臓器不全で毎ターン全体HPが減っていく。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>07</span>群れで旅する幻獣『エキアム』</figcaption>
+          <figcaption><span>07</span>左腕から出血、心臓を欠損</figcaption>
         </figure>
         <figure>
-          <a href="screens/traps.png?v=0.08" class="frame" data-shot="7" aria-label="隠し扉の前で見つけた罠を拡大">
-            <img src="screens/traps.png?v=0.08" width="1360" height="880" loading="lazy" alt="地下1階を調べると、東の床に仕掛け矢、西の宝箱に腐食薬の罠、北の壁に隠し扉が見つかった。">
+          <a href="screens/traps.png?v=0.10" class="frame" data-shot="7" aria-label="隠し扉の前で見つけた罠を拡大">
+            <img src="screens/traps.png?v=0.10" width="1360" height="880" loading="lazy" alt="地下1階で、東の床に仕掛け矢、西の宝箱に腐食薬の罠、北の壁に隠し扉を見つけた。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>08</span>隠し扉の前で見つけた罠</figcaption>
         </figure>
         <figure>
-          <a href="screens/flasia.png?v=0.08" class="frame" data-shot="8" aria-label="地殻変動で崩れた螺旋の塔を拡大">
-            <img src="screens/flasia.png?v=0.08" width="1360" height="880" loading="lazy" alt="春節16日、フラシアの崩落に巻き込まれた旅人。草原に % で表された瓦礫が残っている。">
+          <a href="screens/guildstock.png?v=0.10" class="frame" data-shot="8" aria-label="魔術師ギルドで呪文を探すを拡大">
+            <img src="screens/guildstock.png?v=0.10" width="1360" height="880" loading="lazy" alt="支部に並ぶ魔法書と巻物を見比べる。選んだ守護の光線は未習得で、次の入荷は7日後。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
-          <figcaption><span>09</span>地殻変動で崩れた螺旋の塔</figcaption>
+          <figcaption><span>09</span>魔術師ギルドで呪文を探す</figcaption>
         </figure>
         <figure>
-          <a href="screens/dragon.png?v=0.08" class="frame" data-shot="9" aria-label="不老不死の竜の住処を拡大">
-            <img src="screens/dragon.png?v=0.08" width="1360" height="880" loading="lazy" alt="地下4階で水色の D に挑む。リザナギアが「生滅のブレス」を吐き、旅人を突いた。">
+          <a href="screens/dragon.png?v=0.10" class="frame" data-shot="9" aria-label="不老不死の竜の住処を拡大">
+            <img src="screens/dragon.png?v=0.10" width="1360" height="880" loading="lazy" alt="地下4階の暗い部屋。階段を下りてきた旅人の左下に、水色の D で示される復征竜『リザナギア』がいる。">
             <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg>
           </a>
           <figcaption><span>10</span>不老不死の竜の住処</figcaption>
         </figure>
       </div>
     </section>
-    <footer><span>Legends of Resanagia　v0.09</span><a href="https://github.com/Aoinasuko/LegendsofResanagia">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a href="#about">ページの先頭へ ↑</a></footer>
+    <footer><span>Legends of Resanagia　v0.10</span><a href="https://github.com/Aoinasuko/LegendsofResanagia">GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a><a href="#about">ページの先頭へ ↑</a></footer>
   </main>
   <dialog aria-labelledby="slide-title" aria-describedby="caption">
     <div class="viewer">

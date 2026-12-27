@@ -24,11 +24,14 @@ function paintText(target, text, color) {
 
 const dragon = document.querySelector('.dragon');
 paintText(dragon, dragon.textContent, ch => {
-  if (ch === 'o') return 'eye';
-  if ('D%'.includes(ch)) return 'ice';
-  if ('#*+/\\^|'.includes(ch)) return 'aqua';
-  if ('.:'.includes(ch)) return 'shade';
-  return 'scale';
+  if (ch === '@') return 'eye';
+  if (ch === 'o') return 'claw';
+  if ('!Y|'.includes(ch)) return 'ice';
+  if ('+='.includes(ch)) return 'aqua';
+  if ('#v'.includes(ch)) return 'scale';
+  if ('%*'.includes(ch)) return 'blue';
+  if ('.:,;OV'.includes(ch)) return 'shade';
+  return 'wing';
 });
 
 const main = document.querySelector('main');

@@ -56,12 +56,14 @@ main { position: relative; margin-left: var(--bar); isolation: isolate; containe
 .field .creature { color: #958fc3; }
 .hero { min-height: max(444px,44cqw); max-width: 1610px; margin: auto; position: relative; display: flex; align-items: center; padding: 4cqw 0 4.5cqw; }
 .hero::before { content:""; position:absolute; z-index:-1; inset: 0; background: radial-gradient(ellipse 33% 58% at 73% 49%,#08212ff2,#061523cf 65%,transparent), radial-gradient(ellipse 36% 50% at 25% 48%,#050c17fc,#050c17bb 59%,transparent); }
-.dragon { position: absolute; user-select: none; color: #5bc7c1; font: 700 min(1.025cqw,16.5px)/1.045 "Courier New",monospace; text-shadow: 0 0 9px #15c9d654; right: 3.7%; top: 50%; transform: translateY(-50%); }
-.dragon .ice { color: #adfff4; text-shadow: 0 0 8px #27efe48f; }
-.dragon .aqua { color: #5edcd4; }
-.dragon .scale { color: #4fbcca; }
-.dragon .shade { color: #328ca5; }
-.dragon .eye { color: #ffdf7d; text-shadow:0 0 3px #ffc342,0 0 7px #ff872f,0 0 13px #ff4d00; }
+.dragon { position: absolute; user-select: none; color: #afbfda; font: 700 min(1.025cqw,16.5px)/1.045 "Courier New",monospace; text-shadow: 0 0 9px #4c8abb50; right: 3.7%; top: 50%; transform: translateY(-50%); }
+.dragon .ice { color:#f2f4f0; text-shadow:0 0 7px #ccd6ff70; }
+.dragon .shade { color:#697e9c; }
+.dragon .scale { color:#4279c3; }
+.dragon .blue { color:#54a4db; }
+.dragon .aqua { color:#83dafa; text-shadow:0 0 7px #31bcf37a; }
+.dragon .eye { color:#fff; text-shadow:0 0 4px #fff,0 0 9px #8cf6ff,0 0 18px #39b1ff; }
+.dragon .claw { color:#ffe28e; text-shadow:0 0 6px #ffd97094; }
 .mast { position: relative; text-align: center; width: 48%; padding-left: 3%; }
 h1 { font: 500 min(7.4cqw,119px)/.99 Georgia,"Times New Roman",serif; font-variant: small-caps; letter-spacing: .005em; color: #ffdd94; background: linear-gradient(#f8cc7d 0%,#fff5d7 34%,#f9d38e 80%,#dda356); background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 1px #06080f) drop-shadow(0 0 16px #ffbe421c); }
 h1 span { display: block; font-size: .79em; line-height: 1.03; }
