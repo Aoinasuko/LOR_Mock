@@ -35,7 +35,7 @@
 - 命中力を `AccuracyValue` に統合し、武器と防具の補正に `SkillDef` と同じ項目名を使うようにしました。
 - 毒、麻痺、睡眠、石化、幻覚を `StatusDef` で定義できるようにしました。
 - ゲームの機能、コンポーネント、共通処理を分け、XMLの材料指定や継承、ID参照の処理を整理しました。
-- [MOD製作資料](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.14/Docs_Public/README.md)と[サンプルMOD](https://github.com/Aoinasuko/LegendsofResanagia/tree/v0.14/SampleMods)を更新しました。旧版のMODは[移行表](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.14/Docs_Public/XML/Migration.md)をご覧ください。
+- [MOD製作資料](https://github.com/Aoinasuko/LOR_Mock/blob/v0.14/Docs_Public/README.md)と[サンプルMOD](https://github.com/Aoinasuko/LOR_Mock/tree/v0.14/SampleMods)を更新しました。旧版のMODは[移行表](https://github.com/Aoinasuko/LOR_Mock/blob/v0.14/Docs_Public/XML/Migration.md)をご覧ください。
 
 ## v0.13
 
@@ -53,7 +53,7 @@
 
 - 本体のXMLを46種類のDefに整理しました。継承や差分指定で複数の機能を組み合わせ、DLLで発動時の処理を追加できます。
 - NPCの仕事と行動順、継続状態、地形と液体、部位HPの倍率、戦利品のカテゴリ、既定キーをXMLで設定できます。
-- [MOD製作資料](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/Docs_Public/README.md)と[サンプルMOD](https://github.com/Aoinasuko/LegendsofResanagia/tree/v0.13/SampleMods)を更新しました。旧版のMODを使う場合は[移行表](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/Docs_Public/XML/Migration.md)をご覧ください。
+- [MOD製作資料](https://github.com/Aoinasuko/LOR_Mock/blob/v0.13/Docs_Public/README.md)と[サンプルMOD](https://github.com/Aoinasuko/LOR_Mock/tree/v0.13/SampleMods)を更新しました。旧版のMODを使う場合は[移行表](https://github.com/Aoinasuko/LOR_Mock/blob/v0.13/Docs_Public/XML/Migration.md)をご覧ください。
 
 ## v0.12
 
