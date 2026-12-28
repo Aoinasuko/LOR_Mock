@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SkillDef AbstractID="Status">
+    <Kind>Status</Kind>
+    <IsStatus>true</IsStatus>
+  </SkillDef>
+  <SkillDef AbstractID="FixedStatus" Parents="Status">
+    <NoGrouth>true</NoGrouth>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Strength</ID>
+    <Label>筋力</Label>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Endurance</ID>
+    <Label>耐久</Label>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Dexterity</ID>
+    <Label>器用</Label>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Intelligence</ID>
+    <Label>知力</Label>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Magical</ID>
+    <Label>魔力</Label>
+  </SkillDef>
+  <SkillDef Parents="Status">
+    <ID>Charisma</ID>
+    <Label>魅力</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>PartsDefenceValue</ID>
+    <Label>部位防御力</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>DefenceValue</ID>
+    <Label>全体防御力</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>DodgeValue</ID>
+    <Label>回避力</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>AccuracyValue</ID>
+    <Label>命中力</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>AttackDiceBonus</ID>
+    <Label>攻撃ダイス数ボーナス</Label>
+  </SkillDef>
+  <SkillDef Parents="FixedStatus">
+    <ID>AttackDamageBonus</ID>
+    <Label>攻撃ダイス補正ボーナス</Label>
+  </SkillDef>
+</Defs>

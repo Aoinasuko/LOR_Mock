@@ -2,7 +2,7 @@
   <Text key="Talk.Stage.1">Vague</Text>
   <Text key="Talk.Stage.2">Clear</Text>
   <Text key="Talk.Stage.3">Certain</Text>
-  <Text key="Talk.New">Ask for news. Each speaker has fresh gossip every two days.</Text>
+  <Text key="Talk.New">Ask for rumors.</Text>
   <Text key="Talk.Dragon">Ask about the dragon.</Text>
   <Text key="Talk.Thanks">“You've done a lot for us here in {0}. Let me tell you where the dragon lives.”</Text>
   <Text key="Talk.Repeat">Same story. Fresh gossip in {0}h {1}m.</Text>

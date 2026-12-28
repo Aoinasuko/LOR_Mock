@@ -5,9 +5,7 @@
     <Kind>Action</Kind>
     <Label>潮読み</Label>
     <Points>2</Points>
-    <Step>1</Step>
-    <Stat>Dexterity</Stat>
-    <Reward>2</Reward>
+    <ParentsSkill>Dexterity</ParentsSkill>
     <Class>Tidewatch.TideSkill</Class>
   </SkillDef>
 </Defs>

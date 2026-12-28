@@ -4,7 +4,7 @@ namespace Resanagia;
 
 public enum Biome { Grass, Forest, Jungle, Mountain, Snow, Alpine, Desert, Lava, Volcano, Ocean }
 public enum Terrain { Ground, Grass, Tree, Berry, Rock, Water, Fall, Oasis, Lava, Road, Wall, Floor, Door, Bridge, Stairs, Chasm, Cliff, Sea, BurntPlant, BurntGround }
-public enum Facility { None, Home, Tavern, Smith, Magic, Market, Inn, Hall, Barracks, Temple, Church }
+public enum Facility { None, Home, Tavern, Smith, Magic, Market, Inn, Hall, Barracks, Temple, Church, Guild }
 public enum SiteKind { Town, Village, Slum, Tribe, Ruin, Dungeon, Tower, Fort, Lair }
 public enum Role { Player, Resident, Guard, Merchant, Recruit, Captive, Animal, Monster, Beast, Demon, Giant, Boss }
 public enum Diet { None, Herbivore, Carnivore, Omnivore }
@@ -56,8 +56,9 @@ public partial class Actor
     public Diet Diet;
     public List<string> Skills = [];
     public int[] Hp = [25, 40, 20, 20, 25, 25], MaxHp = [25, 40, 20, 20, 25, 25];
-    public int Mp = 20, MaxMp = 20, Hunger = 100, Attack = 7, Defense = 2;
-    public int Affinity, Sleep, Torch, Knowledge;
+    public int Mp = 20, MaxMp = 20, Hunger = 100;
+    public int PartsDefenceValue, DefenceValue = 2, DodgeValue, AccuracyValue, AttackDiceBonus, AttackDamageBonus;
+    public int Affinity, Torch, Knowledge;
     public bool Hostile, Companion, NightShift, Dead;
     internal bool CanBePet => Role is Role.Animal or Role.Monster or Role.Beast or Role.Demon or Role.Giant;
     public Item? Weapon, Armor;
@@ -65,7 +66,7 @@ public partial class Actor
     public bool Alive => !Dead && Hp[0] > 0 &&
         (Hp[1] > 0 && (BrainSlot < 0 || Hp[BrainSlot] > 0) && (NeckSlot < 0 || Hp[NeckSlot] > 0) &&
             PartRules.Survives(this) || HeadOnly);
-    public int Distance(int x, int y) => Math.Max(Math.Abs(X - x), Math.Abs(Y - y));
+    public int Distance(int x, int y) => Util_Grid.Chebyshev(X, Y, x, y);
     public int Distance(int x, int y, int z) => z == Z ? Distance(x, y) : int.MaxValue;
     public int Distance(Actor other) => Distance(other.X, other.Y, other.Z);
 }
@@ -86,15 +87,15 @@ public partial class Rumor
     public bool Obsolete;
     public List<int> Sources = [];
 }
-public enum LogTone : byte { Normal, Danger, Notice, Recovery }
+public enum LogTone : byte { Normal, Danger, Notice, Recovery, Saved }
 
 public partial class Game
 {
     public string[] ContentOrder = [];
     public const int W = 100_000, H = 100_000, MinZ = -100, MaxZ = 100;
     public const int MinutesPerTurn = 2;
-    public const int TurnsPerHour = 60 / MinutesPerTurn;
-    public const int TurnsPerDay = 24 * TurnsPerHour;
+    public const int TurnsPerHour = Util_GameTime.MinutesPerHour / MinutesPerTurn;
+    public const int TurnsPerDay = Util_GameTime.HoursPerDay * TurnsPerHour;
     public const int TurnsPerYear = 120 * TurnsPerDay;
     public int Seed, Year = 1, Day = 0, Minute = 480, Generation = 1; // Day 0..119, minute of day
     public long Turn;

@@ -12,7 +12,8 @@
 | マップ、植物、液体を変える | [地形の層と世界生成](Terrain.md) ・ [液体](Liquid.md) ・ [固定図面](../FixBuild.md) |
 | 生物の能力と行動を変える | [NPCDef](Fields.md#npcdef) ・ [仕事と行動ツリー](NPCAI.md) ・ [フィート](../../XML/TraitDef) |
 | 魔法書とNPCの術を共有する | [ActionDef、継続状態、戦利品](StatusesAndActions.md) |
-| 店、武器・防具を変える | [入荷と営業時間](ShopDesign.md) ・ [装備](Equipment.md) |
+| ステータスや技能を調整する | [成長・訓練・食事](Skills.md) |
+| 店、武器・防具・光源を変える | [入荷と営業時間](ShopDesign.md) ・ [装備](Equipment.md) ・ [光源](Equipment.md#光源) |
 | 操作の初期値を変える | [CommandDef](../../XML/CommandDef/Bindings.xml) |
 | MODを作る | [読み込みと差分](Loader.md) ・ [サンプル](Mods.md) ・ [外部DLL](../ModHooks.md) |
 | 表示を翻訳する | [言語データ](Language.md) ・ [翻訳手順](../Localization.md) |

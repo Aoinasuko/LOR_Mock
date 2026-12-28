@@ -1,6 +1,6 @@
 # MOD の導入・前提・競合
 
-v0.13 は46種類の定義と、組み合わせて使えるコンポーネントを読み込む。MOD API は 2 を使う。
+v0.14 は46種類の定義と、組み合わせて使えるコンポーネントを読み込む。MOD API は 2 を使う。
 
 [最初の MOD](GettingStarted.md)　｜　[定義一覧](XML/README.md)　｜　[読込順とパッチ](XML/Loader.md)　｜　[継承](XML/Inheritance.md)　｜　[コンポーネント](XML/Components.md)　｜　[サンプル7種](XML/Mods.md)　｜　[翻訳](Localization.md)
 

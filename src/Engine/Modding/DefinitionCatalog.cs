@@ -59,8 +59,14 @@ internal static class DefinitionCatalog
     internal static readonly List<XElement> Configuration = [];
 
     // Lists of records have a local identity. Plain lists replace the inherited value.
-    static bool Keyed(XElement field) => field.Name == "Components" ||
-        field.Element("li") != null && field.Elements("li").All(x => x.Element("ID") != null);
+    static string KeyName(XElement list, XElement entry) =>
+        list.Name == "SkillOffsets" || list.Name == "Skills" && entry.Element("SkillID") != null
+            ? "SkillID" : "ID";
+
+    static string EntryKey(XElement list, XElement entry) => Value(entry, KeyName(list, entry));
+
+    static bool Keyed(XElement field) => field.Name == "Components" || field.Name == "SkillOffsets" ||
+        field.Element("li") != null && field.Elements("li").All(x => x.Element(KeyName(field, x)) != null);
 
     // Nested objects inherit individual properties. The caller owns 'result'.
     internal static void Overlay(XElement result, XElement changes, bool patch = false)
@@ -82,9 +88,9 @@ internal static class DefinitionCatalog
                 foreach (var entry in DefinitionLists.Entries(field))
                 {
                     UniqueFields(entry);
-                    string id = Value(entry, "ID");
+                    string id = EntryKey(field, entry);
                     if (!ids.Add(id)) throw entry.Error($"Duplicate {field.Name} / {id}");
-                    var target = previous.Elements("li").SingleOrDefault(e=>Value(e, "ID")==id);
+                    var target = previous.Elements("li").SingleOrDefault(e => EntryKey(previous, e) == id);
                     if (entry.Element("Remove") is { } remove)
                     {
                         if (entry.Elements().Count() != 2 || !remove.IsEmpty)
@@ -147,7 +153,7 @@ internal static class DefinitionCatalog
                 HashSet<string> ids = [];
                 foreach(var entry in DefinitionLists.Entries(list))
                 {
-                    string key = Value(entry, "ID");
+                    string key = EntryKey(list, entry);
                     if (!ids.Add(key)) throw entry.Error($"Duplicate {list.Name} / {key}");
                     if (list.Name == "Components" && row.Attribute("AbstractID") == null) Value(entry, "Class");
                 }

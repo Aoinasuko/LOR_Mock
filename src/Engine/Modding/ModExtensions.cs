@@ -78,7 +78,7 @@ public static partial class ModApi
     public static Random RandomFor(Game game, string key, int subjectId, long occurrence)
     {
         uint hash = 2166136261;
-        void Add(uint n) => hash = unchecked((hash ^ n) * 16777619);
+        void Add(uint n) => hash = Util_Seed.Mix(hash, n);
         Add((uint)game.Seed);
         foreach (char c in key) Add(c);
         Add((uint)subjectId);

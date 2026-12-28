@@ -3,7 +3,7 @@
   <Text key="Justice.RefuseImport">禁制品の買い取りを断られた。</Text>
   <Text key="Services.Empty">今は利用できない。</Text>
   <Text key="Services.Hall">{0}の支部で用件を選ぼう。</Text>
-  <Text key="Services.Lore">料金は対象のLv × {1} G。上限は情報屋のLv +{2}（Lv {0}まで）。</Text>
+  <Text key="Services.Lore">対象 Lv {0}まで　1 Lv あたり{1} G</Text>
   <Text key="Services.Appraise">情報屋に鑑定を依頼    {0} G</Text>
   <Text key="Services.Appraisal">情報屋の鑑定    /    1 点 {0} G</Text>
   <Text key="Requests.Goal">条件を満たして依頼人に報告する。</Text>

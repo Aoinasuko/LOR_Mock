@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Equipment" name="Equipment"/>
+  <Def id="Furniture" name="Furniture"/>
+  <Def id="Bed" name="Bedding"/>
+  <Def id="Ornament" name="Ornament"/>
+  <Def id="Rack" name="Armor stand"/>
+  <Def id="WeaponBow" name="Bow"/>
+  <Def id="WeaponDagger" name="Dagger"/>
+  <Def id="WeaponMace" name="Blunt weapon"/>
+  <Def id="WeaponSword" name="Sword"/>
+  <Def id="WeaponSpear" name="Spear"/>
+  <Def id="ArmorShield" name="Shield"/>
+  <Def id="ArmorRing" name="Ring"/>
+  <Def id="ArmorNeck" name="Neckwear"/>
+  <Def id="ArmorPet" name="Pet armor"/>
+  <Def id="Cookware" name="Cookware"/>
+  <Def id="Gold" name="Currency"/>
+  <Def id="Tool" name="Tool"/>
+  <Def id="Weapon" name="Weapon"/>
+  <Def id="Armor" name="Armor"/>
+  <Def id="Ingredient" name="Ingredient"/>
+  <Def id="LightSource" name="Light source"/>
+  <Def id="CraftStation" name="Crafting station"/>
+  <Def id="Material" name="Material"/>
+</Language>

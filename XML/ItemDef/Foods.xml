@@ -15,11 +15,11 @@
         <Material>Grain</Material>
         <Nutrients>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>14</Value>
           </li>
           <li>
-            <Stat>Dexterity</Stat>
+            <SkillID>Dexterity</SkillID>
             <Value>10</Value>
           </li>
         </Nutrients>
@@ -41,11 +41,11 @@
         <Material>Grain</Material>
         <Nutrients>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>12</Value>
           </li>
           <li>
-            <Stat>Strength</Stat>
+            <SkillID>Strength</SkillID>
             <Value>8</Value>
           </li>
         </Nutrients>
@@ -71,11 +71,11 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Charisma</Stat>
+            <SkillID>Charisma</SkillID>
             <Value>10</Value>
           </li>
           <li>
-            <Stat>Magic</Stat>
+            <SkillID>Magical</SkillID>
             <Value>6</Value>
           </li>
         </Nutrients>
@@ -100,11 +100,11 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Intellect</Stat>
+            <SkillID>Intelligence</SkillID>
             <Value>16</Value>
           </li>
           <li>
-            <Stat>Dexterity</Stat>
+            <SkillID>Dexterity</SkillID>
             <Value>12</Value>
           </li>
         </Nutrients>
@@ -126,15 +126,15 @@
         <Material>Grain</Material>
         <Nutrients>
           <li>
-            <Stat>Magic</Stat>
+            <SkillID>Magical</SkillID>
             <Value>20</Value>
           </li>
           <li>
-            <Stat>Intellect</Stat>
+            <SkillID>Intelligence</SkillID>
             <Value>10</Value>
           </li>
           <li>
-            <Stat>Charisma</Stat>
+            <SkillID>Charisma</SkillID>
             <Value>8</Value>
           </li>
         </Nutrients>
@@ -156,15 +156,15 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Strength</Stat>
+            <SkillID>Strength</SkillID>
             <Value>20</Value>
           </li>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>14</Value>
           </li>
           <li>
-            <Stat>Charisma</Stat>
+            <SkillID>Charisma</SkillID>
             <Value>10</Value>
           </li>
         </Nutrients>
@@ -186,11 +186,11 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Strength</Stat>
+            <SkillID>Strength</SkillID>
             <Value>14</Value>
           </li>
           <li>
-            <Stat>Dexterity</Stat>
+            <SkillID>Dexterity</SkillID>
             <Value>6</Value>
           </li>
         </Nutrients>
@@ -217,11 +217,11 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>9</Value>
           </li>
           <li>
-            <Stat>Dexterity</Stat>
+            <SkillID>Dexterity</SkillID>
             <Value>4</Value>
           </li>
         </Nutrients>
@@ -248,15 +248,15 @@
         <Material>Raw</Material>
         <Nutrients>
           <li>
-            <Stat>Strength</Stat>
+            <SkillID>Strength</SkillID>
             <Value>20</Value>
           </li>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>25</Value>
           </li>
           <li>
-            <Stat>Magic</Stat>
+            <SkillID>Magical</SkillID>
             <Value>30</Value>
           </li>
         </Nutrients>

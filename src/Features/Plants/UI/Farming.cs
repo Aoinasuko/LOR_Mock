@@ -1,0 +1,228 @@
+using static Resanagia.Ink;
+
+namespace Resanagia;
+
+internal sealed partial class Adventure
+{
+    string FarmDate(long when)
+    {
+        if (when <= g.Turn) return Loc.T("UI.Farming.FarmDate.01");
+        long future = Util_GameTime.TotalMinutes(g.Day, g.Minute) + Game.MinutesPerTurn * (when - g.Turn);
+        long day = future / Util_GameTime.MinutesPerDay;
+        return Loc.T("UI.Farming.FarmDate.02", g.Year + day / 120, SeasonName((int)(day % 120)), day % 30 + 1, Util_GameTime.Hour(future), Util_GameTime.Minute(future));
+    }
+
+    string PlantSummary(int x, int y)
+    {
+        if (Farming.At(g, x, y, P.Z) is not { } s) return "";
+        if (Illusion(s) is { } image) return image.Hint + "\n";
+        string name = (s.Plot == null ? Loc.T("UI.Farming.PlantSummary.01") : Loc.T("UI.Farming.PlantSummary.02")) + s.Species.Display(P);
+        string risk = !s.Mature(g) ? FarmDate(s.Ready) + "\n" :
+            !PlantKnowledge.KnowsEffect(P, s.Species) ? Loc.T("Flora.UnknownEffect") + "\n" :
+            s.Dangerous ? (s.Species.Touch > 0 ? Loc.T("UI.Farming.PlantSummary.03") : "") + (s.Species.Airborne ? Loc.T("UI.Farming.PlantSummary.04") : "") + "\n" : "";
+        if (Farming.HarvestOwner(g, s) is { } owner) name += "  " + Loc.T("Fields.Owned", owner.Name);
+        return name + "\n" + risk;
+    }
+
+    string FarmDescription(Farming.Stand stand)
+    {
+        var plant = stand.Species;
+        var plot = stand.Plot;
+        string location = $"{Biomes[(int)g.At(stand.X, stand.Y).Biome]}  {Bearing(stand.X, stand.Y)}";
+        string state = plot == null ? Loc.T("UI.Farming.FarmDescription.01") :
+            Loc.T("UI.Farming.FarmDescription.04", plot.Amount + Faiths.Gift(P).ExtraCrops, (plot.Watered ? Loc.T("UI.Farming.FarmDescription.02") : Loc.T("UI.Farming.FarmDescription.03"))) +
+            (stand.Mature(g) ? Loc.T("UI.Farming.FarmDescription.05") : Loc.T("UI.Farming.FarmDescription.06") + FarmDate(plot.Ready));
+        if (stand.Patch is { } patch)
+            state = (PlantKnowledge.KnowsEcology(P, plant) ? Loc.T("UI.Farming.FarmDescription.07", Game.BearingFrom(stand.X, stand.Y, patch.FromX, patch.FromY)) : "") +
+                (stand.Mature(g) ? state : Loc.T("UI.Farming.FarmDescription.08") + FarmDate(patch.Ready));
+        if (plot == null) state += "\n" + Loc.T("Faith.Chance", Faiths.GatheringChance(P));
+        if (Farming.HarvestOwner(g, stand) is { } owner)
+            state += "\n" + Loc.T("Fields.Owned", owner.Name) + "  " + Loc.T("Fields.Theft");
+        if (plot != null && g.At(stand.X, stand.Y).Tilled)
+            state += "\n" + Loc.T("Fields.Protected");
+        else if (plot != null && plot.ProtectedUntil > g.Turn)
+            state += Loc.T("UI.Farming.FarmDescription.09", (plot.ProtectedUntil - g.Turn + Game.TurnsPerHour - 1) / Game.TurnsPerHour);
+        bool known = PlantKnowledge.KnowsEffect(P, plant);
+        string warning = known && plant.Touch > 0 ? Loc.T("UI.Farming.FarmDescription.11") : "";
+        if (known && plant.Airborne) warning += Loc.T("UI.Farming.FarmDescription.12");
+        return ArcLines(location, state, warning, PlantPages(plant));
+    }
+
+    Row PlantRow(Farming.Stand stand, Action cancel)
+    {
+        var plant = stand.Species;
+        string title = !stand.Mature(g) ? (stand.Plot != null ? Loc.T("UI.Farming.PlantRow.01") : Loc.T("UI.Farming.PlantRow.02")) : stand.Plot == null ? Loc.T("UI.Farming.PlantRow.03") : Loc.T("UI.Farming.PlantRow.04");
+        var image = Illusion(stand);
+        string note = image?.Hint ?? FarmDescription(stand);
+        if (stand.Mature(g) && Farming.HarvestOwner(g, stand) != null) title = Loc.T("Fields.Steal");
+        bool canAct = stand.Mature(g) && Society.CanReachGround(g, stand.X, stand.Y, 0);
+        if (!canAct && stand.Mature(g)) note = ArcLines(Loc.T("UI.Farming.PlantRow.05"), note);
+        void Take()
+        {
+            void Harvest() => Act(() => Farming.Reap(g, stand));
+            if (plant.Touch > 0 && PlantKnowledge.KnowsEffect(P, plant))
+                Confirm(Loc.T("UI.Farming.Take.01"), Loc.T("UI.Farming.Take.02") + note, Harvest, cancel);
+            else if (Farming.HarvestOwner(g, stand) != null)
+                Confirm(Loc.T("Fields.Steal"), Loc.T("Fields.Theft"), Harvest, cancel);
+            else Harvest();
+        }
+        var style = PlantSymbols.PlantGlyph(g, stand);
+        return new Row($"{title}  {image?.Glyph ?? style.Glyph} {Column(image?.Name ?? plant.Display(P), 20)}{Bearing(stand.X, stand.Y)}", note, canAct ? Take : null, image?.Color ?? style.Tint, PageNames: image == null ? PlantPageNames() : null);
+    }
+
+    void FarmingMenu()
+    {
+        int level = Talents.Level(P, Talent.Farming);
+        int seeds = P.Bag.Count(i => i.Kind == Kind.Seed && !Markets.Unpaid(i));
+        List<Row> entries =
+        [
+            new(Loc.T("UI.Farming.FarmingMenu.01", seeds),
+                Loc.T("UI.Farming.FarmingMenu.03") + Loc.T("Fields.Help") + "\n" +
+                Loc.T("UI.Farming.FarmingMenu.04", level, (level - 1) / 2, (level - 1) / 25),
+                SeedInventory, Moss),
+            new(Loc.T("Ground.Farm"), Loc.T("Ground.FarmHint"),
+                () => ChooseSquare(Loc.T("Ground.Farm"), FarmAt, FarmingMenu), Sky),
+            new(Loc.T("UI.Farming.FarmingMenu.05", g.Plots.Count),
+                Loc.T("UI.Farming.FarmingMenu.06"), Gardens, Gold),
+            new(Loc.T("UI.Farming.FarmingMenu.07"), PlantSymbols.PlantLegend("UI.Farming.FarmingMenu.08"), WildPlants, Aqua),
+            new(Loc.T("UI.Farming.FarmingMenu.09"), Loc.T("UI.Farming.FarmingMenu.10"), WeedMenu, Moss),
+            new(Loc.T("UI.Farming.FarmingMenu.11"), Loc.T("UI.Farming.FarmingMenu.12"), SpreadHistory, Dim)
+        ];
+        Open(Loc.T("UI.Farming.FarmingMenu.22", level, Location), entries, CraftMenu);
+    }
+
+    void FarmAt(int x, int y)
+    {
+        if (!Society.CanReachGround(g, x, y, P.Z) || Farming.At(g, x, y, P.Z) is not { } stand)
+        {
+            g.Log(Loc.T("Local.None"));
+            return;
+        }
+        if (stand.Mature(g))
+        {
+            ResolveSquare(Loc.T("Ground.Farm"), [PlantRow(stand, FarmingMenu)], FarmingMenu);
+            return;
+        }
+        if (stand.Plot == null || stand.Plot.Watered)
+        {
+            g.Log(Loc.T("UI.Farming.FarmDescription.06") + FarmDate(stand.Ready));
+            return;
+        }
+        void Irrigate() => Act(() => Farming.Water(g, stand));
+        if (Farming.LocalWater(g) || Farming.Flask(g) == null) Irrigate();
+        else Confirm(Loc.T("UI.Farming.FarmingMenu.19"), Loc.T("UI.Farming.FarmingMenu.14") + "\n" +
+            FarmDescription(stand), Irrigate, FarmingMenu);
+    }
+
+    void WeedMenu()
+    {
+        void Remove(int x, int y)
+        {
+            if (!Society.CanReachGround(g, x, y, P.Z) || Farming.At(g, x, y, P.Z) is not { Plot: null } stand)
+            {
+                g.Log(Loc.T("Local.None"));
+                return;
+            }
+            string text = Loc.T("UI.Farming.WeedMenu.03") + FarmDescription(stand);
+            Confirm(Loc.T("UI.Farming.WeedMenu.05"), text, () => Act(() => Farming.Weed(g, stand)), WeedMenu);
+        }
+        Open(Loc.T("UI.Farming.WeedMenu.06"),
+        [
+            new(Loc.T("UI.Farming.WeedMenu.01"), Loc.T("UI.Farming.WeedMenu.02"), () => Act(() => Farming.Tend(g)), Moss),
+            new(Loc.T("Ground.Weed"), Loc.T("Ground.WeedHint"),
+                () => ChooseSquare(Loc.T("Ground.Weed"), Remove, WeedMenu), Moss)
+        ], FarmingMenu);
+    }
+
+    void SpreadHistory()
+    {
+        var entries = g.PlantChanges.AsEnumerable().Reverse().Select(c =>
+        {
+            var plant = g.Plants.First(p => p.Id == c.PlantId);
+            string habit = PlantKnowledge.KnowsEcology(P, plant)
+                ? Loc.T("Flora.Parent", Game.BearingFrom(c.FromX, c.FromY, c.X, c.Y)) + "\n" + Flora.Habit(plant)
+                : Loc.T("Flora.UnknownHabit");
+            return new Row(Column(plant.Display(P), 23) + Bearing(c.X, c.Y), RecordText(c.Text) + "\n" + habit,
+                () => Mark(c.X, c.Y, plant.Display(P) + Loc.T("UI.Farming.SpreadHistory.02")), c.Text.Contains(Loc.Text("Runtime.Farming.SpreadHistory.01")) ? Coral : Moss);
+        }).ToList();
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Farming.SpreadHistory.03"), Loc.T("UI.Farming.SpreadHistory.04"), FarmingMenu, Dim));
+        Open(Loc.T("UI.Farming.SpreadHistory.05"), entries, FarmingMenu);
+    }
+
+    void WildPlants()
+    {
+        var list = new List<Farming.Stand>();
+        int radius = Sim.Radius(g);
+        if (P.Z == 0)
+            for (int y = P.Y - radius; y <= P.Y + radius; ++y)
+                for (int x = P.X - radius; x <= P.X + radius; ++x)
+                    if (Farming.At(g, x, y, 0) is { Plot: null } stand && Sim.CanSee(g, x, y)) list.Add(stand);
+        var entries = list.OrderBy(s => P.Distance(s.X, s.Y)).Select(s =>
+        {
+            var style = PlantSymbols.PlantGlyph(g, s);
+            var image = Illusion(s);
+            var name = image?.Name ?? s.Species.Display(P);
+            return new Row($"{image?.Glyph ?? style.Glyph} {Column(name, 21)}{Bearing(s.X, s.Y)}", image?.Hint ?? FarmDescription(s),
+                () => Mark(s.X, s.Y, name + Loc.T("UI.Farming.WildPlants.02")), image?.Color ?? style.Tint, PageNames: image == null ? PlantPageNames() : null);
+        }).ToList();
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Farming.WildPlants.03"), Loc.T("UI.Farming.WildPlants.04"), FarmingMenu, Dim));
+        Open(Loc.T("UI.Farming.WildPlants.05"), entries, FarmingMenu);
+    }
+
+    void Gardens()
+    {
+        var entries = g.Plots.Values.OrderBy(p => p.Ready).Select(plot =>
+        {
+            var plant = g.Plants.First(p => p.Id == plot.PlantId);
+            var stand = new Farming.Stand(plot.X, plot.Y, plant, plot);
+            var style = PlantSymbols.PlantGlyph(g, stand);
+            string title = $"{style.Glyph} {Column(plant.Display(P), 19)}" + (stand.Mature(g) ? Loc.T("UI.Farming.Gardens.01") : FarmDate(plot.Ready));
+            return new Row(title, FarmDescription(stand),
+                () => Mark(plot.X, plot.Y, plant.Display(P) + Loc.T("UI.Farming.Gardens.03")), style.Tint, PageNames: PlantPageNames());
+        }).ToList();
+        if (entries.Count == 0) entries.Add(new(Loc.T("UI.Farming.Gardens.04"), Loc.T("UI.Farming.Gardens.05"), FarmingMenu, Dim));
+        Open(Loc.T("UI.Farming.Gardens.06"), entries, FarmingMenu);
+    }
+
+    void SeedInventory()
+    {
+        string title = Loc.T("UI.Farming.SeedInventory.06");
+        if (!P.Bag.Any(i => Farming.FromSeed(g, i) != null))
+        {
+            g.Log(Loc.T("UI.Farming.SeedInventory.04"));
+            return;
+        }
+        ChooseSquare(title, (x, y) =>
+        {
+            if (!Farming.Clear(g, x, y)) { g.Log(Loc.T("Log.Farming.Sow.02")); return; }
+            var seeds = Inventory.Stacks(P.Bag.Where(i => Farming.FromSeed(g, i) != null));
+            ResolveSquare(title, seeds.Select(s => SeedRow(s.Item, s.Count, x, y, FarmingMenu)), FarmingMenu);
+        }, FarmingMenu);
+    }
+
+    Row SeedRow(Item seed, int count, int x, int y, Action cancel)
+    {
+        var plant = Farming.FromSeed(g, seed)!;
+        bool fits = Farming.CanGrow(g, plant, x, y);
+        int level = Talents.Level(P, Talent.Farming);
+        string forecast = fits ? Loc.T("UI.Farming.PlantSeedMenu.01") + FarmDate(Farming.Forecast(g, plant, x, y, g.Turn, Farming.GrowthHours(plant, level), false)) +
+            Loc.T("UI.Farming.PlantSeedMenu.02", Farming.Yield(plant, level)) : Loc.T("UI.Farming.PlantSeedMenu.03");
+        string text = ArcLines(Bearing(x, y), forecast, PlantPages(plant));
+        void Sow() => Act(() => Farming.Sow(g, seed, x, y));
+        bool dangerous = (plant.Touch > 0 || plant.Airborne) && PlantKnowledge.KnowsEffect(P, plant);
+        return new Row(Column(seed.Label, 28) + $"× {count}", text,
+            fits && dangerous ? () => Confirm(Loc.T("UI.Farming.PlantSeedMenu.04"), text, Sow, cancel) : Sow,
+            fits ? Moss : Dim, PageNames: PlantPageNames(), SortItem: seed, SortCount: count);
+    }
+
+    void PlantSeedMenu(Item seed)
+    {
+        if (Farming.FromSeed(g, seed) == null) return;
+        var cancel = ResumeItemMenu();
+        ChooseSquare(seed.Label + Loc.T("UI.Farming.PlantSeedMenu.07"), (x, y) =>
+        {
+            if (!Farming.Clear(g, x, y)) { g.Log(Loc.T("Log.Farming.Sow.02")); return; }
+            ResolveSquare(seed.Label, [SeedRow(seed, 1, x, y, cancel)], cancel);
+        }, cancel);
+    }
+}

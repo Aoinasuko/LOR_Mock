@@ -49,7 +49,7 @@ Mods/
         <Power>18</Power>
         <Weight>120</Weight>
         <Nutrients>
-          <li><Stat>Endurance</Stat><Value>2</Value></li>
+          <li><SkillID>Endurance</SkillID><Value>2</Value></li>
         </Nutrients>
       </li>
     </Components>

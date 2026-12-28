@@ -35,6 +35,7 @@
 | [FaithDef.xml](../../XML/Language/English/XML/FaithDef.xml) | 4 | Names、description、name |
 | [Guilds.xml](../../XML/Language/English/XML/Guilds.xml) | 28 | name |
 | [HistoryEventDef.xml](../../XML/Language/English/XML/HistoryEventDef.xml) | 630 | origin |
+| [ItemCategoryDef.xml](../../XML/Language/English/XML/ItemCategoryDef.xml) | 23 | name |
 | [ItemDef.xml](../../XML/Language/English/XML/ItemDef.xml) | 366 | ancientOrigin、appearance、description、fallOrigin、name、siteOrigin |
 | [ItemGenDef.xml](../../XML/Language/English/XML/ItemGenDef.xml) | 37 | origin |
 | [MartialArts.xml](../../XML/Language/English/XML/MartialArts.xml) | 9 | Endings、Prefixes |
@@ -56,14 +57,14 @@
 
 ## UIとログの翻訳キー
 
-日本語 5,381件、英語 2,504件。英語にないキーは日本語の値を用いる。言語ごとの件数はキーで集計し、他言語で別のファイルにあるキーも翻訳済みとして数える。
+日本語 5,279件、英語 2,637件。英語にないキーは日本語の値を用いる。言語ごとの件数はキーで集計し、他言語で別のファイルにあるキーも翻訳済みとして数える。
 
 | Keysのファイル | 日本語 | 英語 | 日本語だけ | 英語だけ |
 | --- | ---: | ---: | ---: | ---: |
 | Altars.xml | [3件](../../XML/Language/Japanese/Keys/Altars.xml) | [3件](../../XML/Language/English/Keys/Altars.xml) | 0 | 0 |
 | ArcPage.xml | [86件](../../XML/Language/Japanese/Keys/ArcPage.xml) | [86件](../../XML/Language/English/Keys/ArcPage.xml) | 0 | 0 |
 | Artifacts.xml | [13件](../../XML/Language/Japanese/Keys/Artifacts.xml) | [13件](../../XML/Language/English/Keys/Artifacts.xml) | 0 | 0 |
-| BattleLog.xml | [64件](../../XML/Language/Japanese/Keys/BattleLog.xml) | [64件](../../XML/Language/English/Keys/BattleLog.xml) | 0 | 0 |
+| BattleLog.xml | [63件](../../XML/Language/Japanese/Keys/BattleLog.xml) | [63件](../../XML/Language/English/Keys/BattleLog.xml) | 0 | 0 |
 | BeastSpecies.xml | [13件](../../XML/Language/Japanese/Keys/BeastSpecies.xml) | [13件](../../XML/Language/English/Keys/BeastSpecies.xml) | 0 | 0 |
 | Beds.xml | [3件](../../XML/Language/Japanese/Keys/Beds.xml) | [3件](../../XML/Language/English/Keys/Beds.xml) | 0 | 0 |
 | Bestiary.xml | [8件](../../XML/Language/Japanese/Keys/Bestiary.xml) | [8件](../../XML/Language/English/Keys/Bestiary.xml) | 0 | 0 |
@@ -74,24 +75,24 @@
 | Caravan.xml | [1件](../../XML/Language/Japanese/Keys/Caravan.xml) | [1件](../../XML/Language/English/Keys/Caravan.xml) | 0 | 0 |
 | Charm.xml | [6件](../../XML/Language/Japanese/Keys/Charm.xml) | [6件](../../XML/Language/English/Keys/Charm.xml) | 0 | 0 |
 | CombatExtensions.xml | [6件](../../XML/Language/Japanese/Keys/CombatExtensions.xml) | [6件](../../XML/Language/English/Keys/CombatExtensions.xml) | 0 | 0 |
-| CombatRatings.xml | [12件](../../XML/Language/Japanese/Keys/CombatRatings.xml) | [12件](../../XML/Language/English/Keys/CombatRatings.xml) | 0 | 0 |
+| CombatRatings.xml | [11件](../../XML/Language/Japanese/Keys/CombatRatings.xml) | [11件](../../XML/Language/English/Keys/CombatRatings.xml) | 0 | 0 |
 | CompareList.xml | [41件](../../XML/Language/Japanese/Keys/CompareList.xml) | [41件](../../XML/Language/English/Keys/CompareList.xml) | 0 | 0 |
-| Content.xml | [33件](../../XML/Language/Japanese/Keys/Content.xml) | [33件](../../XML/Language/English/Keys/Content.xml) | 0 | 0 |
-| CoreLog.xml | [470件](../../XML/Language/Japanese/Keys/CoreLog.xml) | [74件](../../XML/Language/English/Keys/CoreLog.xml) | 376 | 0 |
-| CoreText.xml | [492件](../../XML/Language/Japanese/Keys/CoreText.xml) | [112件](../../XML/Language/English/Keys/CoreText.xml) | 353 | 0 |
-| CoreUI.xml | [1896件](../../XML/Language/Japanese/Keys/CoreUI.xml) | [779件](../../XML/Language/English/Keys/CoreUI.xml) | 1044 | 1 |
+| Content.xml | [34件](../../XML/Language/Japanese/Keys/Content.xml) | [34件](../../XML/Language/English/Keys/Content.xml) | 0 | 0 |
+| CoreLog.xml | [461件](../../XML/Language/Japanese/Keys/CoreLog.xml) | [100件](../../XML/Language/English/Keys/CoreLog.xml) | 341 | 0 |
+| CoreText.xml | [476件](../../XML/Language/Japanese/Keys/CoreText.xml) | [116件](../../XML/Language/English/Keys/CoreText.xml) | 333 | 0 |
+| CoreUI.xml | [1831件](../../XML/Language/Japanese/Keys/CoreUI.xml) | [859件](../../XML/Language/English/Keys/CoreUI.xml) | 881 | 1 |
 | Corpses.xml | [3件](../../XML/Language/Japanese/Keys/Corpses.xml) | [3件](../../XML/Language/English/Keys/Corpses.xml) | 0 | 0 |
 | Creations.xml | [16件](../../XML/Language/Japanese/Keys/Creations.xml) | [16件](../../XML/Language/English/Keys/Creations.xml) | 0 | 0 |
 | CreatureNames.xml | [2件](../../XML/Language/Japanese/Keys/CreatureNames.xml) | [22件](../../XML/Language/English/Keys/CreatureNames.xml) | 0 | 0 |
 | CursedGear.xml | [7件](../../XML/Language/Japanese/Keys/CursedGear.xml) | [7件](../../XML/Language/English/Keys/CursedGear.xml) | 0 | 0 |
-| DailyTools.xml | [43件](../../XML/Language/Japanese/Keys/DailyTools.xml) | [43件](../../XML/Language/English/Keys/DailyTools.xml) | 0 | 0 |
-| DataTerms.xml | [119件](../../XML/Language/Japanese/Keys/DataTerms.xml) | [119件](../../XML/Language/English/Keys/DataTerms.xml) | 0 | 0 |
+| DailyTools.xml | [42件](../../XML/Language/Japanese/Keys/DailyTools.xml) | [42件](../../XML/Language/English/Keys/DailyTools.xml) | 0 | 0 |
+| DataTerms.xml | [122件](../../XML/Language/Japanese/Keys/DataTerms.xml) | [122件](../../XML/Language/English/Keys/DataTerms.xml) | 0 | 0 |
 | Dip.xml | [17件](../../XML/Language/Japanese/Keys/Dip.xml) | [20件](../../XML/Language/English/Keys/Dip.xml) | 0 | 0 |
 | DoorState.xml | [12件](../../XML/Language/Japanese/Keys/DoorState.xml) | [12件](../../XML/Language/English/Keys/DoorState.xml) | 0 | 0 |
 | Ecology.xml | [8件](../../XML/Language/Japanese/Keys/Ecology.xml) | [8件](../../XML/Language/English/Keys/Ecology.xml) | 0 | 0 |
 | Eggs.xml | [4件](../../XML/Language/Japanese/Keys/Eggs.xml) | [4件](../../XML/Language/English/Keys/Eggs.xml) | 0 | 0 |
 | ErrandRecord.xml | [4件](../../XML/Language/Japanese/Keys/ErrandRecord.xml) | [4件](../../XML/Language/English/Keys/ErrandRecord.xml) | 0 | 0 |
-| EternalTools.xml | [12件](../../XML/Language/Japanese/Keys/EternalTools.xml) | [12件](../../XML/Language/English/Keys/EternalTools.xml) | 0 | 0 |
+| EternalTools.xml | [6件](../../XML/Language/Japanese/Keys/EternalTools.xml) | [6件](../../XML/Language/English/Keys/EternalTools.xml) | 0 | 0 |
 | Extensions.xml | [6件](../../XML/Language/Japanese/Keys/Extensions.xml) | [6件](../../XML/Language/English/Keys/Extensions.xml) | 0 | 0 |
 | Faiths.xml | [35件](../../XML/Language/Japanese/Keys/Faiths.xml) | [35件](../../XML/Language/English/Keys/Faiths.xml) | 0 | 0 |
 | Fatigue.xml | [5件](../../XML/Language/Japanese/Keys/Fatigue.xml) | [7件](../../XML/Language/English/Keys/Fatigue.xml) | 0 | 0 |
@@ -104,23 +105,25 @@
 | FormulaSummary.xml | [1件](../../XML/Language/Japanese/Keys/FormulaSummary.xml) | [1件](../../XML/Language/English/Keys/FormulaSummary.xml) | 0 | 0 |
 | Freshness.xml | [8件](../../XML/Language/Japanese/Keys/Freshness.xml) | [8件](../../XML/Language/English/Keys/Freshness.xml) | 0 | 0 |
 | GearComparison.xml | [6件](../../XML/Language/Japanese/Keys/GearComparison.xml) | [6件](../../XML/Language/English/Keys/GearComparison.xml) | 0 | 0 |
-| GearPrefixes.xml | [24件](../../XML/Language/Japanese/Keys/GearPrefixes.xml) | [24件](../../XML/Language/English/Keys/GearPrefixes.xml) | 0 | 0 |
+| GearPrefixes.xml | [22件](../../XML/Language/Japanese/Keys/GearPrefixes.xml) | [22件](../../XML/Language/English/Keys/GearPrefixes.xml) | 0 | 0 |
 | Generation.xml | [21件](../../XML/Language/Japanese/Keys/Generation.xml) | [21件](../../XML/Language/English/Keys/Generation.xml) | 0 | 0 |
 | Gold.xml | [9件](../../XML/Language/Japanese/Keys/Gold.xml) | [9件](../../XML/Language/English/Keys/Gold.xml) | 0 | 0 |
 | GossipKnowledge.xml | [8件](../../XML/Language/Japanese/Keys/GossipKnowledge.xml) | [8件](../../XML/Language/English/Keys/GossipKnowledge.xml) | 0 | 0 |
 | Ground.xml | [13件](../../XML/Language/Japanese/Keys/Ground.xml) | [13件](../../XML/Language/English/Keys/Ground.xml) | 0 | 0 |
-| Hallucination.xml | [5件](../../XML/Language/Japanese/Keys/Hallucination.xml) | [5件](../../XML/Language/English/Keys/Hallucination.xml) | 0 | 0 |
+| Growth.xml | [6件](../../XML/Language/Japanese/Keys/Growth.xml) | [30件](../../XML/Language/English/Keys/Growth.xml) | 0 | 0 |
+| Hallucination.xml | [4件](../../XML/Language/Japanese/Keys/Hallucination.xml) | [4件](../../XML/Language/English/Keys/Hallucination.xml) | 0 | 0 |
 | Harvest.xml | [2件](../../XML/Language/Japanese/Keys/Harvest.xml) | [2件](../../XML/Language/English/Keys/Harvest.xml) | 0 | 0 |
 | HitSpells.xml | [4件](../../XML/Language/Japanese/Keys/HitSpells.xml) | [4件](../../XML/Language/English/Keys/HitSpells.xml) | 0 | 0 |
 | Infusion.xml | [8件](../../XML/Language/Japanese/Keys/Infusion.xml) | [8件](../../XML/Language/English/Keys/Infusion.xml) | 0 | 0 |
 | Interaction.xml | [7件](../../XML/Language/Japanese/Keys/Interaction.xml) | [22件](../../XML/Language/English/Keys/Interaction.xml) | 0 | 0 |
 | ItemGuard.xml | [1件](../../XML/Language/Japanese/Keys/ItemGuard.xml) | [1件](../../XML/Language/English/Keys/ItemGuard.xml) | 0 | 0 |
-| ItemNames.xml | [26件](../../XML/Language/Japanese/Keys/ItemNames.xml) | [26件](../../XML/Language/English/Keys/ItemNames.xml) | 0 | 0 |
+| ItemNames.xml | [27件](../../XML/Language/Japanese/Keys/ItemNames.xml) | [27件](../../XML/Language/English/Keys/ItemNames.xml) | 0 | 0 |
 | ItemNavigation.xml | [2件](../../XML/Language/Japanese/Keys/ItemNavigation.xml) | [2件](../../XML/Language/English/Keys/ItemNavigation.xml) | 0 | 0 |
-| ItemPages.xml | [76件](../../XML/Language/Japanese/Keys/ItemPages.xml) | [101件](../../XML/Language/English/Keys/ItemPages.xml) | 0 | 0 |
+| ItemPages.xml | [67件](../../XML/Language/Japanese/Keys/ItemPages.xml) | [92件](../../XML/Language/English/Keys/ItemPages.xml) | 0 | 0 |
 | Journals.xml | [33件](../../XML/Language/Japanese/Keys/Journals.xml) | [33件](../../XML/Language/English/Keys/Journals.xml) | 0 | 0 |
 | Journey.xml | [9件](../../XML/Language/Japanese/Keys/Journey.xml) | [9件](../../XML/Language/English/Keys/Journey.xml) | 0 | 0 |
 | Lava.xml | [2件](../../XML/Language/Japanese/Keys/Lava.xml) | [2件](../../XML/Language/English/Keys/Lava.xml) | 0 | 0 |
+| Lighting.xml | [5件](../../XML/Language/Japanese/Keys/Lighting.xml) | [5件](../../XML/Language/English/Keys/Lighting.xml) | 0 | 0 |
 | ListLayout.xml | [45件](../../XML/Language/Japanese/Keys/ListLayout.xml) | [45件](../../XML/Language/English/Keys/ListLayout.xml) | 0 | 0 |
 | LocationRumors.xml | [8件](../../XML/Language/Japanese/Keys/LocationRumors.xml) | [12件](../../XML/Language/English/Keys/LocationRumors.xml) | 0 | 0 |
 | MartialCombat.xml | [36件](../../XML/Language/Japanese/Keys/MartialCombat.xml) | [36件](../../XML/Language/English/Keys/MartialCombat.xml) | 0 | 0 |
@@ -128,7 +131,7 @@
 | MartialManuals.xml | [7件](../../XML/Language/Japanese/Keys/MartialManuals.xml) | [7件](../../XML/Language/English/Keys/MartialManuals.xml) | 0 | 0 |
 | Menus.xml | [13件](../../XML/Language/Japanese/Keys/Menus.xml) | [13件](../../XML/Language/English/Keys/Menus.xml) | 0 | 0 |
 | Miasma.xml | [2件](../../XML/Language/Japanese/Keys/Miasma.xml) | [2件](../../XML/Language/English/Keys/Miasma.xml) | 0 | 0 |
-| ModRuntime.xml | [4件](../../XML/Language/Japanese/Keys/ModRuntime.xml) | [4件](../../XML/Language/English/Keys/ModRuntime.xml) | 0 | 0 |
+| ModRuntime.xml | [3件](../../XML/Language/Japanese/Keys/ModRuntime.xml) | [3件](../../XML/Language/English/Keys/ModRuntime.xml) | 0 | 0 |
 | Mods.xml | [38件](../../XML/Language/Japanese/Keys/Mods.xml) | [38件](../../XML/Language/English/Keys/Mods.xml) | 0 | 0 |
 | MountainDens.xml | [4件](../../XML/Language/Japanese/Keys/MountainDens.xml) | [4件](../../XML/Language/English/Keys/MountainDens.xml) | 0 | 0 |
 | NewSystems.xml | [41件](../../XML/Language/Japanese/Keys/NewSystems.xml) | [83件](../../XML/Language/English/Keys/NewSystems.xml) | 0 | 0 |
@@ -136,11 +139,11 @@
 | PlantKnowledge.xml | [8件](../../XML/Language/Japanese/Keys/PlantKnowledge.xml) | [8件](../../XML/Language/English/Keys/PlantKnowledge.xml) | 0 | 0 |
 | PotionMixing.xml | [5件](../../XML/Language/Japanese/Keys/PotionMixing.xml) | [5件](../../XML/Language/English/Keys/PotionMixing.xml) | 0 | 0 |
 | PrimitiveResidents.xml | [8件](../../XML/Language/Japanese/Keys/PrimitiveResidents.xml) | [8件](../../XML/Language/English/Keys/PrimitiveResidents.xml) | 0 | 0 |
-| Prompts.xml | [11件](../../XML/Language/Japanese/Keys/Prompts.xml) | [11件](../../XML/Language/English/Keys/Prompts.xml) | 0 | 0 |
+| Prompts.xml | [19件](../../XML/Language/Japanese/Keys/Prompts.xml) | [19件](../../XML/Language/English/Keys/Prompts.xml) | 0 | 0 |
 | Recall.xml | [13件](../../XML/Language/Japanese/Keys/Recall.xml) | [13件](../../XML/Language/English/Keys/Recall.xml) | 0 | 0 |
 | Rest.xml | [8件](../../XML/Language/Japanese/Keys/Rest.xml) | [14件](../../XML/Language/English/Keys/Rest.xml) | 0 | 0 |
 | RetireSuccession.xml | [4件](../../XML/Language/Japanese/Keys/RetireSuccession.xml) | [4件](../../XML/Language/English/Keys/RetireSuccession.xml) | 0 | 0 |
-| RuntimeText.xml | [1108件](../../XML/Language/Japanese/Keys/RuntimeText.xml) | — | 1105 | 0 |
+| RuntimeText.xml | [1097件](../../XML/Language/Japanese/Keys/RuntimeText.xml) | — | 1088 | 0 |
 | Services.xml | [11件](../../XML/Language/Japanese/Keys/Services.xml) | [11件](../../XML/Language/English/Keys/Services.xml) | 0 | 0 |
 | ShopHours.xml | [2件](../../XML/Language/Japanese/Keys/ShopHours.xml) | [2件](../../XML/Language/English/Keys/ShopHours.xml) | 0 | 0 |
 | ShopProfiles.xml | [1件](../../XML/Language/Japanese/Keys/ShopProfiles.xml) | [1件](../../XML/Language/English/Keys/ShopProfiles.xml) | 0 | 0 |
@@ -153,16 +156,16 @@
 | Survey.xml | [14件](../../XML/Language/Japanese/Keys/Survey.xml) | [14件](../../XML/Language/English/Keys/Survey.xml) | 0 | 0 |
 | Targeting.xml | [11件](../../XML/Language/Japanese/Keys/Targeting.xml) | [11件](../../XML/Language/English/Keys/Targeting.xml) | 0 | 0 |
 | Tempering.xml | [1件](../../XML/Language/Japanese/Keys/Tempering.xml) | [1件](../../XML/Language/English/Keys/Tempering.xml) | 0 | 0 |
-| Theft.xml | [20件](../../XML/Language/Japanese/Keys/Theft.xml) | [20件](../../XML/Language/English/Keys/Theft.xml) | 0 | 0 |
+| Theft.xml | [19件](../../XML/Language/Japanese/Keys/Theft.xml) | [19件](../../XML/Language/English/Keys/Theft.xml) | 0 | 0 |
 | TownTalk.xml | [9件](../../XML/Language/Japanese/Keys/TownTalk.xml) | [10件](../../XML/Language/English/Keys/TownTalk.xml) | 0 | 0 |
 | TrapMechanisms.xml | [11件](../../XML/Language/Japanese/Keys/TrapMechanisms.xml) | [11件](../../XML/Language/English/Keys/TrapMechanisms.xml) | 0 | 0 |
 | TravelRequests.xml | [16件](../../XML/Language/Japanese/Keys/TravelRequests.xml) | [16件](../../XML/Language/English/Keys/TravelRequests.xml) | 0 | 0 |
 | TreeCity.xml | [2件](../../XML/Language/Japanese/Keys/TreeCity.xml) | [2件](../../XML/Language/English/Keys/TreeCity.xml) | 0 | 0 |
-| TreeFurniture.xml | [31件](../../XML/Language/Japanese/Keys/TreeFurniture.xml) | [31件](../../XML/Language/English/Keys/TreeFurniture.xml) | 0 | 0 |
+| TreeFurniture.xml | [30件](../../XML/Language/Japanese/Keys/TreeFurniture.xml) | [30件](../../XML/Language/English/Keys/TreeFurniture.xml) | 0 | 0 |
 | WaterExposure.xml | [4件](../../XML/Language/Japanese/Keys/WaterExposure.xml) | [4件](../../XML/Language/English/Keys/WaterExposure.xml) | 0 | 0 |
 | WeaponCoating.xml | [12件](../../XML/Language/Japanese/Keys/WeaponCoating.xml) | [13件](../../XML/Language/English/Keys/WeaponCoating.xml) | 0 | 0 |
 | Wildfire.xml | [6件](../../XML/Language/Japanese/Keys/Wildfire.xml) | [6件](../../XML/Language/English/Keys/Wildfire.xml) | 0 | 0 |
 | Workstations.xml | [8件](../../XML/Language/Japanese/Keys/Workstations.xml) | [8件](../../XML/Language/English/Keys/Workstations.xml) | 0 | 0 |
 | WorldExtensions.xml | [4件](../../XML/Language/Japanese/Keys/WorldExtensions.xml) | [4件](../../XML/Language/English/Keys/WorldExtensions.xml) | 0 | 0 |
-| WorldSecrets.xml | [6件](../../XML/Language/Japanese/Keys/WorldSecrets.xml) | [10件](../../XML/Language/English/Keys/WorldSecrets.xml) | 0 | 0 |
+| WorldSecrets.xml | [5件](../../XML/Language/Japanese/Keys/WorldSecrets.xml) | [9件](../../XML/Language/English/Keys/WorldSecrets.xml) | 0 | 0 |
 | Wounds.xml | [6件](../../XML/Language/Japanese/Keys/Wounds.xml) | [6件](../../XML/Language/English/Keys/Wounds.xml) | 0 | 0 |

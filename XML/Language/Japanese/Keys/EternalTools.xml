@@ -1,10 +1,4 @@
 <Language>
-  <Text key="Eternal.LightAction">灯す</Text>
-  <Text key="Eternal.DouseAction">消す</Text>
-  <Text key="Eternal.Off">{0}の灯を消した。</Text>
-  <Text key="Eternal.On">{0}を灯した。</Text>
-  <Text key="Eternal.Lit">点灯中</Text>
-  <Text key="Eternal.Unlit">消灯中</Text>
   <Text key="Eternal.Sun">燃え尽きず、周囲 {0} マスを照らす。</Text>
   <Text key="Eternal.Moon">燃料不要。周囲 {0} マスを照らす。</Text>
   <Text key="Eternal.Glow">常夜灯</Text>

@@ -1,6 +1,6 @@
 # Legends of Resanagia（リザナギアの伝説）
 
-[Windows 版をダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.13/LegendsOfResanagia-v0.13-win-x64.zip)　｜　[紹介ページ](https://aoinasuko.github.io/LegendsofResanagia/)　｜　[更新履歴](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/update.md)　｜　[MOD製作資料](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.13/Docs_Public/README.md)
+[Windows 版をダウンロード](https://github.com/Aoinasuko/LegendsofResanagia/releases/download/v0.14/LegendsOfResanagia-v0.14-win-x64.zip)　｜　[紹介ページ](https://aoinasuko.github.io/LegendsofResanagia/)　｜　[更新履歴](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.14/update.md)　｜　[MOD製作資料](https://github.com/Aoinasuko/LegendsofResanagia/blob/v0.14/Docs_Public/README.md)
 
 ChatGPT を使って制作した、色付きの文字で遊ぶターン制ローグライクです。
 
@@ -14,6 +14,7 @@ ChatGPT を使って制作した、色付きの文字で遊ぶターン制ロー
 
 - `@` があなたです。矢印キーかテンキーで移動します。
 - **Enter** で行動を選び、**Esc** で戻ります。
+- **g** または `,` で足元の品を拾い、植物を採取します。複数の品は `*` で印を付け、**Enter** で順に拾えます。
 - 気になるものは **;** を押して矢印キーでカーソルを合わせ、**Enter** で調べます。もう一度 **;** で戻ります。
 - 操作に迷ったら **F1** でヘルプを開けます。
 - 中断するときは **Esc** で「保存してタイトルへ」を選びます。

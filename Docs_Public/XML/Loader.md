@@ -42,7 +42,8 @@
 DLL API 2 では `ModRegistry.Table("ExampleDef", read)` で型を登録できる。ファイルは `XML/ExampleDef/` に置く。`ModApi.ReadDefinitions("NPCDef")` などで既存の定義を参照する。値は `row.Element("ID")` のように子要素から取得する。
 
 - [DefinitionCatalog.cs](../../src/Engine/Modding/DefinitionCatalog.cs) が読み込み、出典の追跡、パッチ、継承を担当する。[DefinitionFields.cs](../../src/Engine/Modding/DefinitionFields.cs) は一覧と個別項目を区別する。[DefinitionLists.cs](../../src/Engine/Modding/DefinitionLists.cs) と [DefinitionReferences.cs](../../src/Engine/Modding/DefinitionReferences.cs) は `li` ごとの値と、指定された型のIDを解決する。
-- [DomainRows.cs](../../src/Engine/Modding/DomainRows.cs) は46型を登録し、各定義から分野別の値を取り出す。[ComponentSystem.cs](../../src/Engine/Modding/ComponentSystem.cs) は[部品の登録と実行](Components.md)を担当する。
+- [ComponentSchemas.cs](../../src/Components/Data/ComponentSchemas.cs) と[分野別の登録表](../../src/Components/Data)が46型と組み込み部品の対応を定める。[DomainRows.cs](../../src/Engine/Modding/DomainRows.cs) が各定義を分野別の行に展開し、全行が揃ってから参照先を解決する。
+- [CoreComponents.cs](../../src/Components/CoreComponents.cs) は本体の処理クラスを登録し、[ComponentSystem.cs](../../src/Components/Events/ComponentSystem.cs) が[イベントを配信](Components.md)する。
 - [DefinitionTables.cs](../../src/Engine/Modding/DefinitionTables.cs)、[DefinitionJoins.cs](../../src/Engine/Modding/DefinitionJoins.cs)、[CreatureTables.cs](../../src/Engine/Modding/CreatureTables.cs) はゲーム内部の各処理が使う表に値を渡す。コードにある内部の表名からXMLファイルを探す必要はない。
 - [ModExtensions.cs](../../src/Engine/Modding/ModExtensions.cs) がDLLの登録と読み出しを扱う。
 

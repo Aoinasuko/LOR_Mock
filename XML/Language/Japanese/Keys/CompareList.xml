@@ -23,7 +23,7 @@
   <Text key="ListUI.None">なし</Text>
   <Text key="ListUI.Unchanged">変化なし</Text>
   <Text key="ListUI.SameResist">耐性に変化なし</Text>
-  <Text key="ListUI.Power">攻撃力</Text>
+  <Text key="ListUI.Roll">ダメージロール</Text>
   <Text key="ListUI.Guard">防御力</Text>
   <Text key="ListUI.Combat">戦闘力</Text>
   <Text key="ListUI.Stats">能力・技能</Text>

@@ -11,11 +11,11 @@ internal static class DefinitionFields
         ["Prices"]="Price", ["Tracks"]="Track", ["Parts"]="Part", ["Floors"]="Floor",
         ["Houses"]="House", ["Stalls"]="Stall", ["Fields"]="Field", ["Spawns"]="Spawn",
         ["Stairs"]="Stair", ["Lifts"]="Lift", ["Fixtures"]="Fixture", ["Decorations"]="Decor",
-        ["EquipmentItems"]="Equip", ["Supplies"]="Supply", ["Skills"]="Skill", ["Stats"]="Stat",
+        ["EquipmentItems"]="Equip", ["Supplies"]="Supply", ["SkillOffsets"]="SkillOffset", ["Skills"]="Skill",
         ["Doses"]="Dose", ["FishEntries"]="Fish", ["Relics"]="Relic",
         ["Origins"]="Origin", ["Aptitudes"]="Aptitude", ["Touches"]="Touch", ["Inhales"]="Inhale",
         ["Shafts"]="Shaft", ["Strikes"]="Strike", ["Products"]="Product", ["Conditions"]="When",
-        ["Boons"]="Boon", ["CargoItems"]="Cargo", ["Attacks"]="Attack", ["Abilities"]="AbilityID",
+        ["Boons"]="Boon", ["CargoItems"]="Cargo", ["Methods"]="Attack", ["Abilities"]="AbilityID",
         ["StockEntries"]="Entry", ["Extras"]="Entry",
         ["KeepKinds"]="Kind", ["Generators"]="Generator", ["WorkshopEntries"]="Entry", ["Rotations"]="Entry"
     };
@@ -29,7 +29,7 @@ internal static class DefinitionFields
         "BreathEffects" => "breath", "UseEffects" => "use", "HitEffects" => "hit",
         "ID" => "id", "Label" or "FishID" => "name", "HP" => "hp", "MP" => "mp", "HPRateFix" => "hpRateFix",
         "HPRate" => "hpRate", "MPRate" => "mpRate",
-        "MaxHP" => "maxHp", "MaxMP" => "maxMp", "BaseAttack" => "attack",
+        "MaxHP" => "maxHp", "MaxMP" => "maxMp",
         "AttackSetID" => "attacks", "MethodID" => "method", "PartID" => "part", "BodyID" => "body",
         "ItemID" => "item", "GeneratorID" => "generator", "DepthBandID" => "depth",
         "CreatureID" => "creature", "ResidentID" => "resident", "FixBuildID" => "fixBuild",
@@ -59,6 +59,12 @@ internal static class DefinitionFields
                 if (field.HasElements) throw field.Error(Loc.Text("Runtime.DefinitionFields.Row.01"));
                 row.Add(new XText(field.Value));
             }
+            else if (def.Name == "Item" && DefinitionReferences.IsItemReference(name))
+            {
+                if (row.Attribute("effect") != null)
+                    throw field.Error(Loc.T("Runtime.DefinitionFields.Set.01", name));
+                Set(row, "effect", DefinitionReferences.ItemEffect(def, field), field);
+            }
             else if (def.Name == "Trait" && name is "StatusFix" or "ElementDefFix")
             {
                 DefinitionCatalog.UniqueFields(field);
@@ -78,6 +84,12 @@ internal static class DefinitionFields
             else if (name == "ModSettings")
             {
                 row.Add(Row(field, name));
+            }
+            else if ((def.Name.LocalName, name) is ("Recipe" or "BuildingPlan", "Parts" or "Teachers") or
+                ("Workbench", "Parts" or "Shops"))
+            {
+                // Keep choices, counts and line information until all materials are loaded.
+                row.Add(DefinitionCatalog.Clone(field));
             }
             else if (DefinitionLists.Encode(def, field) is { } encoded)
             {

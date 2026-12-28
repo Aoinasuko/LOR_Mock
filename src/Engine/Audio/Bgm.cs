@@ -10,13 +10,6 @@ public readonly record struct BgmContext(BgmScene Scene, Game? World, bool InCom
     public int Z => World?.Player.Z ?? 0;
 }
 
-// As with item and combat behaviors, one DLL instance belongs to each XML row.
-// Called on the UI thread. A condition should only observe the world.
-public abstract class Bgm_Behavior : DefinitionBehavior
-{
-    public abstract bool CanPlay(BgmContext context);
-}
-
 internal static class Bgm
 {
     internal sealed record Playlist(string Id, BgmScene[] Scenes, int From, int To, bool? Combat,
@@ -110,4 +103,3 @@ internal static class Bgm
         return result.ToArray();
     }
 }
-

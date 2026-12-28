@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Text key="Skill.Progress">{0}%  Growth {1}%</Text>
+  <Text key="Skill.Initial">Base {0}</Text>
+  <Text key="Skill.Training">Training +{0}%</Text>
+  <Text key="Skill.Parent">Parent {0}</Text>
+  <Text key="Skill.Lesson">Fee {0} G
+Growth {1}% → {2}%</Text>
+  <Text key="Skill.Endurance">Max HP {0}  Global defense {1}</Text>
+  <Text key="UI.Progression.Abilities.01">Attributes</Text>
+  <Text key="UI.Progression.Abilities.02">Action skills</Text>
+  <Text key="UI.Progression.Abilities.03">Known spells</Text>
+  <Text key="UI.Progression.Abilities.04">Aptitudes</Text>
+  <Text key="UI.Progression.Abilities.05">    Scroll only</Text>
+  <Text key="UI.Progression.Abilities.06">Progress    /    {0}    /    {1}</Text>
+  <Text key="UI.Progression.Abilities.07">[Tab] {0}    [Esc] Back</Text>
+  <Text key="UI.Progression.AptitudeRow.02">Weapon</Text>
+  <Text key="UI.Progression.AptitudeRow.07">
+Ancestry
+</Text>
+  <Text key="UI.Progression.AptitudeRow.08">{0} {1:P0}   Base Lv {2}   {3}%</Text>
+  <Text key="UI.Progression.AptitudeRow.09">{0}  {1}Base Lv {2,2}   {3,3}%</Text>
+  <Text key="UI.Progression.AttributeRow.02">Melee die sides {0}    Flat damage {1}</Text>
+  <Text key="UI.Progression.AttributeRow.06">Accuracy and dodge {0}
+Ranged die sides {0}    Flat damage {1}</Text>
+  <Text key="UI.Progression.AttributeRow.08">Max MP {0}    Casting {1}</Text>
+  <Text key="UI.Progression.AttributeRow.10">Max MP {0}    Spell power {1}</Text>
+  <Text key="UI.Progression.AttributeRow.12">Discount {0}%    Taming {1}</Text>
+  <Text key="UI.Progression.AttributeRow.14">Base {0}    Gear {1}    Mutations {2}
+</Text>
+  <Text key="UI.Progression.AttributeRow.16">Effects
+{0}
+
+Training
+{1}
+
+Food  /  Per serving
+</Text>
+  <Text key="UI.Family.Inheritance.01">
+Weapon skills
+</Text>
+  <Text key="UI.Family.Inheritance.02">All at Lv 1</Text>
+  <Text key="UI.Family.Inheritance.03">
+
+Action skills
+</Text>
+  <Text key="Runtime.ItemDefinitions.ReadNutrients.01">Check SkillID and Value (1–100) for {0}. Use each ID once.</Text>
+  <Text key="Runtime.SkillDefinitions.Load.05">Unknown action {0}. Specify a Label and an ID starting with a letter.</Text>
+  <Text key="Runtime.SkillDefinitions.Load.10">Specify SkillBaseValues or a Rate in Aptitudes.</Text>
+</Language>

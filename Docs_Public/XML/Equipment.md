@@ -1,4 +1,4 @@
-# 武器・防具の原型
+# 武器・防具・光源の原型
 
 [定義一覧](Catalog.md) ・ [攻撃手段](../../XML/AttackMethodDef) ・ [材質](../../XML/MaterialDef) ・ [付与効果](../../XML/EnchantmentDef)
 
@@ -10,12 +10,27 @@
 |---|---|
 | `WeaponSkill` | [SkillDef](../../XML/SkillDef/Skills.xml) で `Kind` が `Weapon` の技能を指定する。標準は剣 `Sword`、短剣 `Dagger`、鈍器 `Mace`、槍 `Spear`、弓 `Bow` |
 | `DiceCount` / `DiceSides` / `DiceBonus` | 個数（1～100）、面数（1～1000）、固定加算（0～999、省略時0）。例として 1、15、3 で 1d15+3 |
-| `Accuracy` | 基礎命中。0～1000。標準では低め5、普通12、高め20 |
+| `AccuracyValue` | 基礎命中力。0～1000。標準では低め5、普通12、高め20 |
 | `Style` | `Blade`、`Blunt`、`Bow`。個々の技の斬撃・刺突・打撃は [AttackMethodDef](../../XML/AttackMethodDef/AttackMethods.xml) で指定する |
 | `AttackSetID` | [AttackSetDef](../../XML/AttackSetDef/AttackMethods.xml) のID。弓では射撃時の技を指定し、近接時は共通の `BowBash` を使う |
 | `Range` | `Bow` のみ必須。射程2～20歩 |
 
 `ID` と `Label` は `ItemDef` 直下に置く。`Kana`、`Price`、`Weight`、`Materials` は `Weapon` または `Armor` コンポーネント内に置く。装備名、カタカナ読み、価格、重量は原型ごとに指定する。`Materials/li` は系統を指定する `Group` か、個別の `MaterialID` を持つ。[継承例](Inheritance.md)も参照。
+
+### ダメージロール
+
+攻撃式 `XdY+Z` の X は個数、Y は面数、Z は固定値。近接では筋力、射撃では器用の3分の1を Y、6分の1を Z に足す。装備レベルと強化は Z に加算する。矢の加算、技能や攻撃手段の倍率、相手の防御は別に計算する。
+
+| [SkillDef](../../XML/SkillDef/Statuses.xml) のID | 戦闘中の補正 |
+|---|---|
+| `AttackDiceBonus` | Y に加算する。自然攻撃では[攻撃の組](Lists.md#1件が複数の値を持つ場合)の `Methods/li/AttackDiceBonus` も加え、最後に最低1とする |
+| `AttackDamageBonus` | Z に加算する |
+| `PartsDefenceValue` | 部位防御力（PPV）。防具の付与効果はその防具で覆う部位に有効 |
+| `DefenceValue` | 全体防御力（PV） |
+| `DodgeValue` | 回避力（DV）。回避技能 `Evasion` とは別に加算する |
+| `AccuracyValue` | 命中力。武器の基礎命中力に、器用÷3、武器技能のレベル、種族・個体・装備などの補正を加える |
+
+`NPCDef/SkillOffsets` では `SkillID` と `Level` の組で指定する。装備では [EnchantmentDef](../../XML/EnchantmentDef/Enchantments.xml) の `Kind` に `Skill`、`TargetID` に上表のIDを指定する。例えば `1d12+3` に `AttackDiceBonus` +2、`AttackDamageBonus` +1、材質倍率120％を適用すると `(1d14+4)×120%` になる。
 
 ### 剣と帽子を追加する例
 
@@ -32,7 +47,7 @@ MOD の `XML/ItemDef/TrailGear.xml` に置く。`SwordBase` から武器種・�
         <Kana>トレイルソード</Kana>
         <DiceCount>1</DiceCount>
         <DiceSides>8</DiceSides>
-        <Accuracy>15</Accuracy>
+        <AccuracyValue>15</AccuracyValue>
         <Price>13</Price>
         <Weight>980</Weight>
         <AttackSetID>Sword</AttackSetID>
@@ -49,8 +64,8 @@ MOD の `XML/ItemDef/TrailGear.xml` に置く。`SwordBase` から武器種・�
       <li>
         <ID>Armor</ID>
         <Kana>トレイルハット</Kana>
-        <Power>1</Power>
-        <Evasion>3</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Price>7</Price>
         <Weight>120</Weight>
         <Materials>
@@ -66,7 +81,7 @@ MOD の `XML/ItemDef/TrailGear.xml` に置く。`SwordBase` から武器種・�
 
 重量は材質を適用する前のグラム数。射撃のダイスは矢の加算前で、弓で殴るときは一律1d2。
 
-| 名称 | ID | 技能 | ダイス | 命中 | 重量 | 射程 | 攻撃の組 |
+| 名称 | ID | 技能 | ダイス | 命中力 | 重量 | 射程 | 攻撃の組 |
 |---|---|---|---|---:|---:|---:|---|
 | 剣 | `Sword` | `Sword` | 1d10 | 20 | 1250 | 1 | `Sword` |
 | 長剣 | `Longsword` | `Sword` | 1d12 | 20 | 1800 | 1 | `Longsword` |
@@ -92,7 +107,7 @@ MOD の `XML/ItemDef/TrailGear.xml` に置く。`SwordBase` から武器種・�
 
 ## 防具
 
-[ItemDef](../../XML/ItemDef/Armor.xml) の `Armor` コンポーネントの `Slot` は装備枠、`Power` は基礎防御、`Evasion` は基礎回避。`Heavy` が `true` なら重防具、`false` または省略時は軽防具になる。
+[ItemDef](../../XML/ItemDef/Armor.xml) の `Armor` コンポーネントの `Slot` は装備枠、`DodgeValue` は基礎回避力（0～1000）。防御力（1～9999）は通常の防具で `PartsDefenceValue`、盾（`Slot` が `Shield`）で `DefenceValue` を指定する。`Heavy` が `true` なら重防具、`false` または省略時は軽防具になる。
 
 `Rare` が `true` の原型はレア以上の品質で生成する。工房ではレア以上の抽選時か、その原型しか候補に残っていないときに選ばれる。初期装備からは除く。鍛冶で作る場合も最低品質はレア。
 
@@ -137,3 +152,17 @@ MOD の `XML/ItemDef/TrailGear.xml` に置く。`SwordBase` から武器種・�
 | アミュレット | `Amulet` | `Neck` | 軽 | 2 | 1 | 160 | コモン |
 | 獣鎧 | `Barding` | `Pet` | 重 | 8 | 0 | 3000 | コモン |
 | 獣衣 | `PetVest` | `Pet` | 軽 | 3 | 3 | 650 | コモン |
+
+## 光源
+
+光源専用の装備枠は `WearSlot.LightSource`。装備中だけ発光し、世界の1ターンにつき燃料を1消費する。外すと消費が止まる。燃料の消費量は個々の品の `Item.FuelSpent` に保存され、耐久力とは別に扱う。
+
+| 原型 | [ItemDef](../../XML/ItemDef) の設定 | 燃料 |
+| --- | --- | --- |
+| [松明](../../XML/ItemDef/Items.xml) | 直下の `Kind` は `Torch`、`Class` は `Resanagia.Item_Torch` | `Power` が燃焼ターン数。本体は1,000。燃え尽きると取り外されて消滅する |
+| [ランタン](../../XML/ItemDef/Tools.xml) | `Tool` 部品の `Handler` は `Resanagia.Item_Expedition`、`ModSettings/Use` は `Lantern` | `Power` が灯油瓶1本分。本体は2,000ターンで最大5本分。空になっても光源枠に残る |
+| [灯油瓶](../../XML/ItemDef/Tools.xml) | 同じ `Handler` で `ModSettings/Use` に `LampOil` を指定 | 給油量はランタン側の `Power` で決まる。装備中のランタンを優先し、次に手持ちで消費量が最も多いものを選ぶ |
+
+[古代の道具](../../XML/ItemDef/UniqueTools.xml)の `UniqueTool` 部品では `Base` に `Torch`、`PowerSources/li` に `EternalTorch` を指定すると消えない松明になる。消えないランタンは `Lantern` と `EternalLantern` の組み合わせ。どちらも装備中だけ光り、燃料を消費しない。
+
+DLLの [Item_Behavior](../../src/Components/Items/Item_Behavior.cs) では `OnEquipped` と `OnUnequipped` の `slot` が `WearSlot.LightSource` かどうかで判定できる。松明の燃え尽きは取り外しを通知する。ランタンの燃料切れでは装備枠が変わらない。[発光と燃料消費の処理](../../src/Features/Lighting/LightSources.cs)

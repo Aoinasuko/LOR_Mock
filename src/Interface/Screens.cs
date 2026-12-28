@@ -106,7 +106,7 @@ internal sealed partial class Adventure
 
     sealed record Row(string Name, string Text, Action? Choose = null, int Color = Paper,
         bool ItemOnly = false, string Section = "", string? Marker = null, string[]? PageNames = null, string? DetailName = null, bool Placeholder = false,
-        Item? SortItem = null, int SortCount = 1, int? SortPrice = null, bool CompareGear = false, GearOption? Option = null);
+        Item? SortItem = null, int SortCount = 1, int? SortPrice = null, bool CompareGear = false, GearOption? Option = null, bool IsPickup = false);
     List<Row> rows = [];
     List<ListSlice> slices = [];
     string title = "", returnLabel = "";
@@ -116,10 +116,11 @@ internal sealed partial class Adventure
     bool emptyList => rows[cursor].Placeholder;
     Dictionary<(string, int), int> listVisits = [];
     int SliceIndex => slices.FindIndex(s => cursor >= s.First && cursor < s.First + s.Count);
-    void CloseMenu() { recallRequest = null; inspectingDetails = false; page = Page.Play; }
+    void CloseMenu() { markedPickups = null; recallRequest = null; inspectingDetails = false; page = Page.Play; }
 
-    void Open(string name, IEnumerable<Row> items, Action? cancel = null, int selected = 0, string footer = "", Action? tab = null)
+    void Open(string name, IEnumerable<Row> items, Action? cancel = null, int selected = 0, string footer = "", Action? tab = null, List<Item>? pickups = null)
     {
+        markedPickups = pickups;
         var entries = items.ToList();
         if (entries.Count == 0) entries.Add(new(Loc.T("UI.Screens.Open.01"), "", null, Dim, Placeholder: true));
         originalRows = entries;
@@ -273,7 +274,9 @@ internal sealed partial class Adventure
         {
             int i = slice.First + j;
             var row = rows[i];
-            ListLine(c, j, row.Name, i == cursor, row.Color, listReserved, row.Marker);
+            string? marker = row.IsPickup && markedPickups != null && row.SortItem is { } item
+                ? markedPickups.Contains(item) ? "*" : " " : row.Marker;
+            ListLine(c, j, row.Name, i == cursor, row.Color, listReserved, marker);
         }
         if (emptyList) c.Print(2, 2, current.Name, Dim);
         if (sorting) { DrawSort(c); return; }
@@ -293,8 +296,9 @@ internal sealed partial class Adventure
         bool groups = toggle != null || slice.GroupSize != rows.Count;
         string extra = comparison == null ? "" : Ui(expanded ? "Collapse" : "Compare");
         if (canSort) extra = (extra + "  " + Ui("Sort")).Trim();
+        if (markedPickups != null) extra = (Loc.T("Ground.Mark", markedPickups.Count) + "  " + extra).Trim();
         Guide(c, count, (expanded ? comparison!.Pages.Length : pages.Length) > 1,
-            slices.Count > 1 || groups, current.Choose != null, listReserved, extra,
+            slices.Count > 1 || groups, current.Choose != null || markedPickups?.Count > 0, listReserved, extra,
             groups: groups, backLabel: expanded ? Ui("Fold") : returnLabel);
     }
 }

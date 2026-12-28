@@ -3,7 +3,6 @@
   <EffectDef>
     <ID>ShatterGear</ID>
     <Label>装備破壊</Label>
-    <ItemName>装備破壊</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -90,7 +89,6 @@
     <ID>InstantDeath</ID>
     <Fatal>true</Fatal>
     <Label>即死</Label>
-    <ItemName>即死</ItemName>
     <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
@@ -221,7 +219,6 @@
   <EffectDef>
     <ID>BreakCurse</ID>
     <Label>解呪</Label>
-    <ItemName>解呪</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -254,7 +251,6 @@
   <EffectDef>
     <ID>Purify</ID>
     <Label>浄化</Label>
-    <ItemName>浄化</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -340,7 +336,6 @@
   <EffectDef>
     <ID>PurgeStone</ID>
     <Label>石解き</Label>
-    <ItemName>石解き</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -469,7 +464,6 @@
   <EffectDef>
     <ID>ShareWounds</ID>
     <Label>痛み分け</Label>
-    <ItemName>痛み分け</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -512,7 +506,6 @@
   <EffectDef>
     <ID>VitalSurge</ID>
     <Label>蘇気</Label>
-    <ItemName>蘇気</ItemName>
     <Element>Lightning</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -555,7 +548,6 @@
   <EffectDef>
     <ID>LastBreath</ID>
     <Label>命綱</Label>
-    <ItemName>命綱</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -598,7 +590,6 @@
   <EffectDef>
     <ID>ManaBurn</ID>
     <Label>魔力暴発</Label>
-    <ItemName>魔力暴発</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -641,7 +632,6 @@
   <EffectDef>
     <ID>ManaSiphon</ID>
     <Label>魔力漏出</Label>
-    <ItemName>魔力漏出</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -727,7 +717,6 @@
   <EffectDef>
     <ID>Dispel</ID>
     <Label>魔法解除</Label>
-    <ItemName>魔法解除</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -813,7 +802,6 @@
   <EffectDef>
     <ID>Petrify</ID>
     <Label>石化</Label>
-    <ItemName>石化</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -856,7 +844,6 @@
   <EffectDef>
     <ID>Vertigo</ID>
     <Label>墜翼</Label>
-    <ItemName>墜翼</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -899,7 +886,6 @@
   <EffectDef>
     <ID>Lacerate</ID>
     <Label>古傷裂き</Label>
-    <ItemName>古傷裂き</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -942,7 +928,6 @@
   <EffectDef>
     <ID>Knockout</ID>
     <Label>脳震盪</Label>
-    <ItemName>脳震盪</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -985,7 +970,6 @@
   <EffectDef>
     <ID>SnuffLight</ID>
     <Label>灯火吸収</Label>
-    <ItemName>灯火吸収</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1114,7 +1098,6 @@
   <EffectDef>
     <ID>InvertAffix</ID>
     <Label>呪印反転</Label>
-    <ItemName>呪印反転</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1157,7 +1140,6 @@
   <EffectDef>
     <ID>StripRune</ID>
     <Label>紋章剝離</Label>
-    <ItemName>紋章剝離</ItemName>
     <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -1243,7 +1225,6 @@
   <EffectDef>
     <ID>BlankPage</ID>
     <Label>墨喰い</Label>
-    <ItemName>墨喰い</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1372,7 +1353,6 @@
   <EffectDef>
     <ID>ScatterPack</ID>
     <Label>荷こぼれ</Label>
-    <ItemName>荷こぼれ</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1544,7 +1524,6 @@
   <EffectDef>
     <ID>SpoilFood</ID>
     <Label>腐敗</Label>
-    <ItemName>腐敗</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1716,7 +1695,6 @@
   <EffectDef>
     <ID>NullPoison</ID>
     <Label>毒喰い</Label>
-    <ItemName>毒喰い</ItemName>
     <Element>Poison</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1802,7 +1780,6 @@
   <EffectDef>
     <ID>Wither</ID>
     <Label>筋萎縮</Label>
-    <ItemName>筋萎縮</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1845,7 +1822,6 @@
   <EffectDef>
     <ID>Fever</ID>
     <Label>熱病</Label>
-    <ItemName>熱病</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1888,7 +1864,6 @@
   <EffectDef>
     <ID>StillBlood</ID>
     <Label>再生封じ</Label>
-    <ItemName>再生封じ</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1974,7 +1949,6 @@
   <EffectDef>
     <ID>Amnesia</ID>
     <Label>健忘</Label>
-    <ItemName>健忘</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -2060,7 +2034,6 @@
   <EffectDef>
     <ID>ManaShield</ID>
     <Label>魔力障壁</Label>
-    <ItemName>魔力障壁</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>

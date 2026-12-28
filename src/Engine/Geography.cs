@@ -10,7 +10,7 @@ public partial class Game
         int dx = goalX - x, dy = goalY - y;
         if (dx == 0 && dy == 0) return Loc.T("Text.Geography.BearingFrom.01");
         string direction = (dy > 0 ? Loc.T("Text.Geography.BearingFrom.02") : dy < 0 ? Loc.T("Text.Geography.BearingFrom.03") : "") + (dx > 0 ? Loc.T("Text.Geography.BearingFrom.04") : dx < 0 ? Loc.T("Text.Geography.BearingFrom.05") : "");
-        return Loc.T("Text.Geography.BearingFrom.06", direction, Math.Max(Math.Abs(dx), Math.Abs(dy)));
+        return Loc.T("Text.Geography.BearingFrom.06", direction, Util_Grid.Chebyshev(dx, dy));
     }
 
     public static string Stratum(int z) => z switch

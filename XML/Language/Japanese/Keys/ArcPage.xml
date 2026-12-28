@@ -83,6 +83,9 @@
   <Text key="ArcPage.Origin">【開発】</Text>
   <Text key="ArcPage.Parent">【先行研究】&#10;{0}年  研究のもと  {1}</Text>
   <Text key="ArcPage.SkillConditions">【実行条件】</Text>
-  <Text key="ArcPage.TheftOutcome">【成功時】&#10;盗品として持ち物に加わる。&#10;【発覚時】&#10;持ち主の好感度 -30、目撃者の好感度 -15。&#10;街や村の衛兵に追われる。</Text>
+  <Text key="ArcPage.TheftOutcome">【成功時】
+盗品として入手。
+【発覚時】
+持ち主や目撃者の好感度が下がる。衛兵に追われる。</Text>
   <Text key="ArcPage.ScrollHeal">全体HPを{0}回復し、各部位の傷を{1}ずつ癒す。</Text>
 </Language>

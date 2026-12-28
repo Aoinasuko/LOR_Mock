@@ -50,13 +50,13 @@
   <Text key="UI.Wands.ChargeMenu.03">Spell</Text>
   <Text key="UI.Wands.ChargeMenu.04">No wand needs charging.</Text>
   <Text key="UI.Wands.ChargeMenu.06">Recharge    /    {0}    /    Choose a wand</Text>
-  <Text key="Log.Wands.Recharge.01">Choose an identified wand missing charges.</Text>
+  <Text key="Log.Wands.Recharge.01">This wand cannot be recharged.</Text>
   <Text key="Log.Wands.Recharge.02">Stand beside the mage during opening hours.</Text>
   <Text key="Log.Wands.Recharge.03">Recharging costs {0} G.</Text>
   <Text key="Log.Wands.Recharge.04">You pay {0} {1} G.</Text>
   <Text key="Log.Wands.Recharge.05">You have not learned Recharge.</Text>
   <Text key="Log.Wands.Recharge.06">Recharge requires {0} MP.</Text>
-  <Text key="Log.Wands.Recharge.08">{0} restored {2} charges to {1}. Charges {3}/{4}.</Text>
+  <Text key="Log.Wands.Recharge.08">{0} recharged {1}.</Text>
   <Text key="Wand.FixedRecipe">Set {1} into a {0} shaft and engrave {2}.</Text>
   <Text key="Wand.Recipe">Set {1} into a {0} shaft and engrave a spell from year {2}.</Text>
   <Text key="Throw.Shatter">The {0} shatters on impact.</Text>

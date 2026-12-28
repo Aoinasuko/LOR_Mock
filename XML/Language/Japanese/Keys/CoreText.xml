@@ -3,10 +3,8 @@
   <Text key="Text.ElementData.Effect.01">全部位</Text>
   <Text key="Text.ElementData.Effect.02">の最大HP</Text>
   <Text key="Text.ElementData.Effect.03">最大MP</Text>
-  <Text key="Text.ElementData.Effect.04">攻撃</Text>
   <Text key="Text.ElementData.Effect.05">防御</Text>
   <Text key="Text.ElementData.Effect.06">速度</Text>
-  <Text key="Text.ElementData.Effect.07">命中</Text>
   <Text key="Text.ElementData.Effect.08">回避</Text>
   <Text key="Text.ElementData.Effect.09">自然治癒力</Text>
   <Text key="Text.ElementData.Effect.12">耐性</Text>
@@ -50,9 +48,7 @@
   <Text key="Text.Gear.Label.11">首</Text>
   <Text key="Text.Gear.Label.12">ペット</Text>
   <Text key="Text.Gear.Details.06">左右の指</Text>
-  <Text key="Text.Gear.Details.09">攻撃</Text>
   <Text key="Text.Gear.Details.10">防御</Text>
-  <Text key="Gear.Accuracy">命中</Text>
   <Text key="Gear.Evasion">回避</Text>
   <Text key="Gear.Regen">再生</Text>
   <Text key="Gear.SpellPower">術威力</Text>
@@ -89,15 +85,6 @@
   <Text key="Text.Traits.Text.08">{0}ターンごとに自分へ</Text>
   <Text key="Text.Preferences.Load.01">無効な追加キーがあります。キーコンフィグを確認してください。</Text>
   <Text key="Text.Preferences.Load.02">設定を読めなかったので、初期設定で起動しました。</Text>
-  <Text key="Text.SkillDefinitions.Progress.01">最高レベル</Text>
-  <Text key="Text.SkillDefinitions.Progress.02">次のレベルまで {0:0.##} 点</Text>
-  <Text key="Text.SkillDefinitions.Describe.01">得意</Text>
-  <Text key="Text.SkillDefinitions.Describe.02">不得意</Text>
-  <Text key="Text.SkillDefinitions.Describe.03">標準</Text>
-  <Text key="Text.SkillDefinitions.Describe.04"> × 指導 {0} 倍</Text>
-  <Text key="Text.SkillDefinitions.Describe.05">初期 Lv {0}   {1} {2}%{3}
-</Text>
-  <Text key="Text.SkillDefinitions.Describe.06">1回 {0:0.##}点  {1}点でLv +1  上限99</Text>
   <Text key="Text.WonderDefinitions.Text.01">傷を {0} 回復</Text>
   <Text key="Text.WonderDefinitions.Text.02">MP を {0} 回復</Text>
   <Text key="Text.WonderDefinitions.Text.03">毒を {0} 減らす</Text>
@@ -140,7 +127,6 @@
   <Text key="Text.Perception.DisplayName.01">何か</Text>
   <Text key="Text.PlantEffects.Amount.01">灯明 {0} ターン</Text>
   <Text key="Text.PlantEffects.Amount.02">守護 {0} ターン</Text>
-  <Text key="Text.PlantEffects.Amount.03">昏睡</Text>
   <Text key="Text.PlantEffects.Amount.04">{0} {1} ターン</Text>
   <Text key="Text.PlantEffects.Amount.05">眠気 {0} ターン（速度 −20）</Text>
   <Text key="Text.PlantEffects.Amount.06">炎上 {0} ターン</Text>
@@ -169,10 +155,8 @@
   <Text key="Text.SimHealth.Statuses.08">めまい</Text>
   <Text key="Text.SimHealth.Statuses.09">混乱</Text>
   <Text key="Text.SimHealth.Statuses.10">眠気</Text>
-  <Text key="Text.SimHealth.Statuses.11">感電</Text>
   <Text key="Text.SimHealth.Statuses.12">麻痺</Text>
   <Text key="Text.SimHealth.Statuses.13">意識不明</Text>
-  <Text key="Text.SimHealth.Statuses.14">石化</Text>
   <Text key="Text.SimHealth.Statuses.15">守護</Text>
   <Text key="Text.SimHealth.HealthSummary.01">全身耐性  </Text>
   <Text key="Text.SimHealth.HealthSummary.02">なし</Text>
@@ -266,7 +250,7 @@
   <Text key="Text.Construction.Description.09">盾と全身の防具を一度に着替える。1点ずつでも出し入れできる。</Text>
   <Text key="Text.Construction.Description.10">{0}。{1}ターン後にまた使える。</Text>
   <Text key="Text.Construction.Name.01">の</Text>
-  <Text key="Text.Construction.Obstruction.01">足元か隣を選ぼう。</Text>
+  <Text key="Text.Construction.Obstruction.01">遠すぎる。</Text>
   <Text key="Text.Construction.Obstruction.02">先に床を張ろう。</Text>
   <Text key="Text.Construction.Obstruction.03">先に岩を掘ろう。</Text>
   <Text key="Text.Construction.Obstruction.04">水や溶岩が流れ込んでいる。</Text>
@@ -276,11 +260,11 @@
   <Text key="Text.Construction.Obstruction.08">{0}が置かれている。</Text>
   <Text key="Text.Construction.Obstruction.09">壁やドアは隣にしか建てられない。</Text>
   <Text key="Text.Construction.Obstruction.10">すでに橋がある。</Text>
-  <Text key="Text.Construction.Obstruction.11">橋を架けるなら水面か吹き抜け、崖を選ぼう。</Text>
-  <Text key="Text.Construction.Obstruction.12">岸か橋から隣に架けよう。</Text>
+  <Text key="Text.Construction.Obstruction.11">ここには橋を架けられない。</Text>
+  <Text key="Text.Construction.Obstruction.12">岸や橋から離れすぎている。</Text>
   <Text key="Text.Construction.Obstruction.13">建てられるのは野外、自分の村の空き地、坑道、橋の上だ。</Text>
-  <Text key="Text.Construction.Obstruction.14">平らな空き地か橋の上を選ぼう。</Text>
-  <Text key="Text.Construction.Obstruction.15">道や施設、階段を避けて平地に建てよう。</Text>
+  <Text key="Text.Construction.Obstruction.14">空き地か橋が必要だ。</Text>
+  <Text key="Text.Construction.Obstruction.15">ここには建てられない。</Text>
   <Text key="Text.Construction.Obstruction.16">根城には建てられない。</Text>
   <Text key="Text.Construction.Obstruction.17">そこは塞がっている。</Text>
   <Text key="Text.Construction.Obstruction.18">植物が生えている。</Text>
@@ -382,7 +366,7 @@
   <Text key="Text.Mining.Access.16">真下は溶岩だ。</Text>
   <Text key="Text.Mining.Access.17">これ以上掘れない。</Text>
   <Text key="Text.Mining.Access.18">真下は溶岩だ。横穴から掘ろう。</Text>
-  <Text key="Text.Mining.Inspect.01">使える{0}がない。代金と鑑定を済ませた道具が要る。</Text>
+  <Text key="Text.Mining.Inspect.01">使える{0}がない。</Text>
   <Text key="Text.Mining.Inspect.02">隣に足場がなく、退避できない。</Text>
   <Text key="Text.Nutrition.Describe.01">満腹度 +{0}。贈り物や餌にもなる。</Text>
   <Text key="Text.Nutrition.Describe.02">
@@ -407,7 +391,6 @@
   <Text key="Text.SocietyEquipment.Describe.09">1人用。</Text>
   <Text key="Text.SocietyEquipment.Describe.10">近接武器や矢に塗る薬液。 </Text>
   <Text key="Text.SocietyEquipment.Describe.11">白紙。魔力なし。</Text>
-  <Text key="Text.SocietyEquipment.Describe.12">{0}ターン照らす。</Text>
   <Text key="Text.SocietyEquipment.Describe.13">MPを {0} 回復。</Text>
   <Text key="Text.SocietyEquipment.Describe.14">毒を{0}減らし、傷を{1}回復。</Text>
   <Text key="Text.SocietyEquipment.Describe.15">何かの突然変異を起こす。</Text>
@@ -476,17 +459,17 @@
   <Text key="Text.Spellcraft.Details.04">
 吸入  </Text>
   <Text key="Text.Storeys.Clear.01">まだ掘っていない地層だ。</Text>
-  <Text key="Text.Storeys.Clear.02">水中や溶岩には建てられない。水面には橋を架けよう。</Text>
+  <Text key="Text.Storeys.Clear.02">水中や溶岩には建てられない。</Text>
   <Text key="Text.Storeys.Clear.03">根城には建てられない。</Text>
   <Text key="Text.Storeys.Clear.04">柱・建物・家具が邪魔だ。</Text>
   <Text key="Text.Storeys.Clear.05">施設や建物の中には建てられない。</Text>
   <Text key="Text.Storeys.Clear.06">そこは塞がっている。</Text>
   <Text key="Text.Storeys.Clear.07">植物が生えている。</Text>
   <Text key="Text.Storeys.Clear.08">今ある階段は壊せない。</Text>
-  <Text key="Text.Storeys.Clear.09">平地か床を選ぼう。</Text>
+  <Text key="Text.Storeys.Clear.09">平地か床が必要だ。</Text>
   <Text key="Text.Storeys.Obstruction.01">床か階段がすでにある。</Text>
-  <Text key="Text.Storeys.Obstruction.02">先に下の階をここまで広げよう。</Text>
-  <Text key="Text.Storeys.Obstruction.03">支えがない。下の階の{0}歩以内に柱か壁を建てよう。</Text>
+  <Text key="Text.Storeys.Obstruction.02">下の階が届いていない。</Text>
+  <Text key="Text.Storeys.Obstruction.03">下の階に支えがない。</Text>
   <Text key="Text.Storeys.Obstruction.04">隣に床を張ろう。</Text>
   <Text key="Text.Storeys.Obstruction.05">これ以上高くは建てられない。</Text>
   <Text key="Text.Storeys.Obstruction.06">下に足場がない。ひとつ下の階に床を張ろう。</Text>

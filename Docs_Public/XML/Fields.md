@@ -196,60 +196,60 @@
 
 支部の提供サービスと料金。[Guilds.xml](../../XML/GuildDef/Guilds.xml)
 
-- 直下　`Chance`、`Fee`、`ID`、`Label`、`ReservationLimit`、`Service`、`Stock`、`Turns`
+- 直下　`Chance`、`Fee`、`ID`、`Label`、`ReservationLimit`、`Service`、`Stock`
 
 ## QuestDef
 
 依頼内容、目的地条件、報酬、達成・失効条件。[Fishing.xml](../../XML/QuestDef/Fishing.xml)、[Requests.xml](../../XML/QuestDef/Requests.xml)
 
-- 直下　`BonusOneIn`、`Brief`、`BuiltIn`、`Chance`、`Class`、`FishingDelivery`、`Goal`、`Gold`、`GoldPerFish`、`Goodwill`、`ID`、`MaxCount`、`MaxGold`、`MinCount`、`MinGold`、`ModSettings`
+- 直下　`Brief`、`BuiltIn`、`Chance`、`Class`、`FishingDelivery`、`Goal`、`Gold`、`GoldPerFish`、`Goodwill`、`ID`、`MaxCount`、`MaxGold`、`MinCount`、`MinGold`、`ModSettings`
 - 直下/ModSettings　`Items`、`Kind`
 - 直下/ModSettings/Items　`li`
-- 部品 RequestBoard　`Class`、`Distances`、`ID`、`Period`、`Slots`、`Step`
+- 部品 RequestBoard　`BountyBaseGold`、`BountyGoldPerLevel`、`BountySlots`、`Class`、`Distances`、`ID`、`Period`、`Slots`、`Step`
 - 部品 RequestBoard/Distances　`li`
+
+`Default` の `RequestBoard` で兵舎の賞金首も設定する。`BountySlots` は1～5体、`BountyBaseGold` は0～100,000 G、`BountyGoldPerLevel` は1～100,000 G。賞金は基礎額＋掲載時のレベル×加算額。掲示板と同じ `Period` で更新し、住民依頼の `Slots` は使わない。`Distances` の最大値が最初の探索範囲で、対象がいなければ `Step` 刻みで最寄りの距離帯を探す。
+
+住民依頼では掲示時にポーション・魔法杖・巻物・装備から合計1～3個を抽選する。追加依頼の `Reward` に品物のIDを指定すると、その品1個に固定できる。[RiverFairの例](../../SampleMods/RiverFair/XML/QuestDef/Request.xml)では `Rations` を渡す。DLLからは `Posted` 以降に `Errand.Rewards` で各報酬の `BaseId`、`CatalogId`、`Seed` を参照できる。
 
 ## FaithDef
 
 神名、好物、恩恵、祈りと改宗。[Faiths.xml](../../XML/FaithDef/Faiths.xml)
 
-- 直下　`Class`、`Description`、`ID`、`Label`、`Likes`、`Names`、`Skills`、`Stats`
+- 直下　`Class`、`Description`、`ID`、`Label`、`Likes`、`Names`、`Skills`
 - 直下/Likes　`li`
 - 直下/Names　`li`
 - 直下/Skills　`li`
-- 直下/Skills/li　`Every`、`ID`
-- 直下/Stats　`li`
-- 直下/Stats/li　`Every`、`ID`
+- 直下/Skills/li　`Every`、`SkillID`
 
 ## RaceDef
 
 種族の成長、寿命、遺伝、基礎値、適性、フィート。[Races.xml](../../XML/RaceDef/Races.xml)
 
-- 直下　`AdultAge`、`AdultDays`、`Aptitudes`、`Charisma`、`Dexterity`、`Dominance`、`Ecology`、`Endurance`、`HPRate`、`HalfChance`、`Heritage`、`ID`、`Intelligence`、`Label`、`Life`、`MPRate`、`Magic`、`MaxAge`、`MinAge`、`Playable`、`Spread`、`Strength`、`Traits`
+- 直下　`AdultAge`、`AdultDays`、`Aptitudes`、`Dominance`、`Ecology`、`HPRate`、`HalfChance`、`Heritage`、`ID`、`Label`、`Life`、`MPRate`、`MaxAge`、`MinAge`、`Playable`、`SkillBaseValues`、`Spread`、`Traits`
 - 直下/Aptitudes　`li`
-- 直下/Aptitudes/li　`Rate`、`Skill`、`Start`
+- 直下/Aptitudes/li　`Rate`、`Skill`
+- 直下/SkillBaseValues　`Charisma`、`Dexterity`、`DodgeValue`、`Endurance`、`Intelligence`、`Magical`、`Strength`
 - 直下/Traits　`li`
 - 部品 FamilyRule　`Class`、`Gestation`、`ID`、`Infancy`、`Marriage`、`Youth`
 
 ## NPCDef
 
-具体的な生物や原型。[Animals.xml](../../XML/NPCDef/Animals.xml)、[Creatures.xml](../../XML/NPCDef/Creatures.xml)、[Humans.xml](../../XML/NPCDef/Humans.xml)、[Roles.xml](../../XML/NPCDef/Roles.xml)、[Uniques.xml](../../XML/NPCDef/Uniques.xml)
+生物・固有住民、初期技能と能力補正、攻撃セット。[Animals.xml](../../XML/NPCDef/Animals.xml)、[Creatures.xml](../../XML/NPCDef/Creatures.xml)、[Humans.xml](../../XML/NPCDef/Humans.xml)、[Roles.xml](../../XML/NPCDef/Roles.xml)、[Uniques.xml](../../XML/NPCDef/Uniques.xml)
 
-- 直下　`AITreeID`、`Abilities`、`Age`、`Archer`、`ArrowAttack`、`Attacks`、`Background`、`Bandit`、`BaseAttack`、`BaseLevel`、`Biomes`、`BodyID`、`Boss`、`ColdBlooded`、`Color`、`CreatureID`、`Cycle`、`Defense`、`Description`、`Diet`、`ElementDef`、`EquipRate`、`FlasiaOnly`、`Flies`、`Gift`、`Glyph`、`Greeting`、`HP`、`HistoryMagic`、`HistorySkill`、`ID`、`IsRandomNPC`、`IsUnique`、`Label`、`Lineage`、`LongEars`、`MP`、`MaxAttack`、`MaxHP`、`MixedRaces`、`Named`、`PersonalityValues`、`Proficiencies`、`PureOnly`、`Role`、`Sex`、`Skill`、`Species`、`Speed`、`StatOffsets`、`Territorial`、`Tier`、`Traits`、`Vitality`、`WeaponID`、`WeaponRate`、`Weight`、`Wits`
+- 直下　`AITreeID`、`Abilities`、`Age`、`Archer`、`ArrowAttack`、`AttackSetID`、`Background`、`Bandit`、`BaseLevel`、`Biomes`、`BodyID`、`Boss`、`ColdBlooded`、`Color`、`CreatureID`、`Cycle`、`Description`、`Diet`、`ElementDef`、`EquipRate`、`FlasiaOnly`、`Flies`、`Gift`、`Glyph`、`Greeting`、`HistoryMagic`、`HistorySkill`、`ID`、`IsRandomNPC`、`IsUnique`、`Label`、`Lineage`、`LongEars`、`MixedRaces`、`Named`、`PersonalityValues`、`PureOnly`、`Role`、`Sex`、`Skill`、`SkillOffsets`、`Species`、`Speed`、`Territorial`、`Tier`、`Traits`、`Vitality`、`WeaponID`、`WeaponRate`、`Weight`、`Wits`
 - 直下/Abilities　`li`
 - 直下/Abilities/li　`ActionID`
-- 直下/Attacks　`li`
-- 直下/Attacks/li　`MethodID`、`PartID`、`Power`、`Weight`
 - 直下/Biomes　`li`
 - 直下/ElementDef　`Chaos`、`Cold`、`Fire`、`Holy`、`Lightning`、`Mental`、`Poison`
 - 直下/MixedRaces　`li`
 - 直下/MixedRaces/li　`Chance`、`RaceID`
 - 直下/PersonalityValues　`li`
 - 直下/PersonalityValues/li　`AxisID`、`Value`
-- 直下/Proficiencies　`li`
-- 直下/Proficiencies/li　`ActionID`、`Level`、`SkillID`
 - 直下/Skill　`ActionID`
+- 直下/SkillOffsets　`li`
+- 直下/SkillOffsets/li　`Level`、`MaxLevel`、`SkillID`
 - 直下/Speed　`Max`、`Min`
-- 直下/StatOffsets　`li`
 - 直下/Traits　`li`
 - 部品 RoleSpeed　`Class`、`ID`、`Max`、`Min`
 
@@ -259,7 +259,7 @@
 
 - 直下　`ID`、`Label`
 - 部品 BeastGeneration　`Class`、`FlasiaBeastChance`、`HerdMax`、`HerdMin`、`HerdWeight`、`ID`、`NestWeight`、`NomadWeight`、`RaiderWeight`
-- 部品 BeastLimb　`Attack`、`Class`、`Defense`、`ID`、`Method`、`Side`、`Wings`
+- 部品 BeastLimb　`AttackDiceBonus`、`Class`、`Defense`、`ID`、`Method`、`Side`、`Wings`
 - 部品 Caravan　`Caravans`、`Class`、`DiscoveryBonus`、`ID`、`MinCaravans`、`PerShop`、`Purchases`、`Sales`
 - 部品 Clan　`Class`、`Glyph`、`ID`
 - 部品 CreatureMutation　`Class`、`FormMethods`、`Forms`、`Hides`、`ID`、`MaxPercent`、`MaxSkills`、`MinPercent`、`MinSkills`、`NoVitalityChance`、`NoVitalityFormChance`、`Skills`、`Wards`
@@ -282,12 +282,11 @@
 
 衛兵・住民などの職業、初期能力・技能と装備。[Jobs.xml](../../XML/ProfessionDef/Jobs.xml)
 
-- 直下　`AITreeID`、`BaseAttack`、`BaseLevel`、`Colors`、`Defense`、`HistoryMagic`、`HistorySkill`、`ID`、`MaxAttack`、`Proficiencies`、`Races`、`Stats`
+- 直下　`AITreeID`、`BaseLevel`、`Colors`、`HistoryMagic`、`HistorySkill`、`ID`、`Races`、`SkillOffsets`
 - 直下/Colors　`li`
-- 直下/Proficiencies　`li`
-- 直下/Proficiencies/li　`Level`、`SkillID`
 - 直下/Races　`li`
-- 直下/Stats　`li`
+- 直下/SkillOffsets　`li`
+- 直下/SkillOffsets/li　`Level`、`MaxLevel`、`SkillID`
 
 ## PersonalityAxisDef
 
@@ -303,6 +302,8 @@
 - 直下/Nodes　`li`
 - 直下/Nodes/li　`Condition`、`ID`、`JobID`、`Role`、`TreeID`
 
+`Occupation` では `Intercept`、`VisitStorage`、`Serve`、`Patrol` の順に衛兵の行動を判定する。兵舎に旅人がいる間、勤務中の1人が `Serve` で窓口に戻る。`Patrol` を先に実行すると、衛兵が巡回を優先して窓口に戻れなくなる。
+
 ## NPCAIJobDef
 
 接客、巡回、採餌、行動判断と割り込み。[Jobs.xml](../../XML/NPCAIJobDef/Jobs.xml)
@@ -311,9 +312,9 @@
 
 ## BodyDef
 
-部位構成、全体HPの基準と部位倍率、被弾分布・防具の範囲。[Anatomy.xml](../../XML/BodyDef/Anatomy.xml)、[Bodies.xml](../../XML/BodyDef/Bodies.xml)
+部位構成、部位倍率、被弾分布・防具の範囲。[Anatomy.xml](../../XML/BodyDef/Anatomy.xml)、[Bodies.xml](../../XML/BodyDef/Bodies.xml)
 
-- 直下　`Armed`、`AttackSetID`、`ID`、`OptionalWings`、`Parts`、`VitalRate`
+- 直下　`Armed`、`AttackSetID`、`ID`、`OptionalWings`、`Parts`
 - 直下/Parts　`li`
 - 直下/Parts/li　`Chance`、`HPRate`、`Inside`、`Label`、`Slot`
 - 部品 ArmorCoverage　`Class`、`ID`、`Regions`
@@ -343,9 +344,11 @@
 
 ## SkillDef
 
-熟練度、成長曲線と訓練条件。[Skills.xml](../../XML/SkillDef/Skills.xml)
+[行動技能の指定](Skills.md#行動技能を指定する)で、IDが本体の技能名と一致する場合は `Talent` を省略できる。
 
-- 直下　`AttackID`、`ID`、`Kind`、`Label`、`Points`、`Reward`、`Source`、`Start`、`Stat`、`Talent`
+能力と技能、経験値の配分、成長と訓練。[Skills.xml](../../XML/SkillDef/Skills.xml)、[Statuses.xml](../../XML/SkillDef/Statuses.xml)
+
+- 直下　`ID`、`IsStatus`、`Kind`、`Label`、`NoGrouth`、`ParentsSkill`、`Points`、`Start`
 - 部品 SkillGrowth　`Class`、`ID`、`Points`
 
 ## MutationDef
@@ -363,24 +366,26 @@
 
 ## AttackSetDef
 
-手段を重み付きで束ね、武器・身体から参照。[AttackMethods.xml](../../XML/AttackSetDef/AttackMethods.xml)
+手段を重み付きで束ね、武器・身体から参照。[AttackMethods.xml](../../XML/AttackSetDef/AttackMethods.xml)、[AttackMethods_NPC.xml](../../XML/AttackSetDef/AttackMethods_NPC.xml)
 
 - 直下　`ID`、`Methods`
 - 直下/Methods　`li`
-- 直下/Methods/li　`MethodID`、`Weight`
+- 直下/Methods/li　`AttackDiceBonus`、`MethodID`、`PartID`、`Weight`
 
 ## ElementDef
 
 属性、耐性、標準の傷。[Elements.xml](../../XML/ElementDef/Elements.xml)
 
 - 直下　`ID`、`Label`、`Wound`
-- 部品 ElementAttack　`Class`、`Cloud`、`ElementID`、`Gaze`、`ID`、`Inhales`、`Label`、`Magic`、`Radius`、`Touches`、`Turns`
+- 部品 ElementAttack　`Class`、`Cloud`、`ElementID`、`Gaze`、`ID`、`Inhales`、`Label`、`Magic`、`Radius`、`Touches`、`TraditionalSpell`、`Turns`
 - 部品 ElementAttack/Inhales　`li`
 - 部品 ElementAttack/Inhales/li　`Amount`、`Chance`、`Effect`、`Op`
 - 部品 ElementAttack/Touches　`li`
 - 部品 ElementAttack/Touches/li　`Amount`、`Chance`、`Effect`、`Op`、`Threshold`、`Unguarded`
 
 ## EffectDef
+
+`ItemName` は品名に付ける効能の短縮名。省略時は `Label` を使う。英訳では `itemName` を個別に指定できる。
 
 単一の効能、強度、判定、対象媒体、価格、致命性。[00_Common.xml](../../XML/EffectDef/00_Common.xml)、[01_Effects.xml](../../XML/EffectDef/01_Effects.xml)、[02_BodyEffects.xml](../../XML/EffectDef/02_BodyEffects.xml)、[03_ExtraEffects.xml](../../XML/EffectDef/03_ExtraEffects.xml)、[05_Blind.xml](../../XML/EffectDef/05_Blind.xml)、[Reactions.xml](../../XML/EffectDef/Reactions.xml)
 
@@ -395,22 +400,23 @@
 
 継続中の状態、重ね掛け、経過と終了の処理。[Conditions.xml](../../XML/StatusDef/Conditions.xml)
 
-- 直下　`BaseTurns`、`ID`、`Label`、`MaxTurns`、`PowerDivisor`、`PowerRate`、`Stacking`
+- 直下　`BaseTurns`、`BlocksActions`、`Clock`、`ID`、`ImmunityEffect`、`Label`、`MaxTurns`、`OnsetTurns`、`PowerDivisor`、`PowerRate`、`Stacking`
 - 部品 ElementScale　`Class`、`ElementID`、`ID`、`Percent`
 - 部品 Messages　`BeginKey`、`Class`、`EndKey`、`ID`
 - 部品 MiasmaDamage　`Class`、`ID`、`PowerDivisor`、`Priority`
 - 部品 MiasmaSpread　`Class`、`ID`、`PowerDivisor`、`Priority`、`Radius`
+- 部品 PoisonDamage　`Class`、`ID`、`PowerDivisor`
 
 ## ActionDef
 
 NPC・魔法書が共有する術、固有技能、薬の効果列と演出。[CombatVisuals.xml](../../XML/ActionDef/CombatVisuals.xml)、[EnemySkills.xml](../../XML/ActionDef/EnemySkills.xml)、[FixedFormulas.xml](../../XML/ActionDef/FixedFormulas.xml)、[InnateArts.xml](../../XML/ActionDef/InnateArts.xml)
 
-- 直下　`Cost`、`Doses`、`ID`、`Label`、`Shape`、`SkillID`、`Spell`、`Workshop`
+- 直下　`Cost`、`Doses`、`ID`、`Label`、`Shape`、`Spell`、`Workshop`
 - 直下/Doses　`li`
 - 直下/Doses/li　`Effect`、`Element`、`Power`、`Wound`
 - 部品 Ability　`Attack`、`Breath`、`Class`、`CooldownMax`、`CooldownMin`、`Cost`、`Effect`、`EffectPower`、`Element`、`Handler`、`ID`、`Magic`、`ManualEquipment`、`OnHitEffect`、`OnHitElement`、`OnHitPower`、`OnHitShape`、`Power`、`PowerMax`、`Radius`、`Range`、`Score`、`Self`、`Shape`、`WeaponHits`、`Wound`
 - 部品 AbilityRule　`Class`、`CooldownMax`、`CooldownMin`、`Cost`、`ID`、`Range`、`SkipChanceDenominator`
-- 部品 CombatStyle　`ActionID`、`AttackID`、`Builtin`、`Class`、`Color`、`ID`、`Mode`、`SkillID`
+- 部品 CombatStyle　`ActionID`、`AttackID`、`Builtin`、`Class`、`Color`、`ID`、`Mode`
 
 ## ActionShapeDef
 
@@ -446,16 +452,18 @@ NPC・魔法書が共有する術、固有技能、薬の効果列と演出。[C
 
 品種の親子関係と共通記号。[Categories.xml](../../XML/ItemCategoryDef/Categories.xml)、[Display.xml](../../XML/ItemCategoryDef/Display.xml)
 
-- 直下　`Glyph`、`ID`、`ParentCategoryID`
+- 直下　`Glyph`、`ID`、`Label`、`ParentCategoryID`
 
 ## ItemDef
 
+[光源の設定](Equipment.md#光源)　｜　[アイテムの効能参照](Lists.md#アイテムの効能)
+
 所持・使用・設置する品物。[Armor.xml](../../XML/ItemDef/Armor.xml)、[Arrows.xml](../../XML/ItemDef/Arrows.xml)、[Containers.xml](../../XML/ItemDef/Containers.xml)、[Cooking.xml](../../XML/ItemDef/Cooking.xml)、[Foods.xml](../../XML/ItemDef/Foods.xml)、[Furniture.xml](../../XML/ItemDef/Furniture.xml)、[Items.xml](../../XML/ItemDef/Items.xml)、[Spellbooks.xml](../../XML/ItemDef/Spellbooks.xml)、[Tools.xml](../../XML/ItemDef/Tools.xml)、[UniqueTools.xml](../../XML/ItemDef/UniqueTools.xml)、[Wands.xml](../../XML/ItemDef/Wands.xml)、[Weapons.xml](../../XML/ItemDef/Weapons.xml)、[Wonders.xml](../../XML/ItemDef/Wonders.xml)、[Workshop.xml](../../XML/ItemDef/Workshop.xml)
 
-- 直下　`ActionID`、`Appearance`、`CategoryID`、`Class`、`Effect`、`EffectID`、`ID`、`IsBase`、`Kind`、`Label`、`Material`、`Materials`、`MixtureID`、`Power`、`Price`、`SkillID`、`Weight`
+- 直下　`ActionID`、`Appearance`、`Builtin`、`CategoryID`、`Class`、`Effect`、`EffectID`、`ID`、`IsBase`、`Kind`、`Label`、`Material`、`Materials`、`MixtureID`、`Power`、`Price`、`Weight`
 - 直下/Materials　`li`
 - 直下/Materials/li　`Group`、`MaterialID`
-- 部品 Armor　`Class`、`Evasion`、`Heavy`、`ID`、`Kana`、`Materials`、`Power`、`Price`、`Rare`、`Slot`、`Weight`
+- 部品 Armor　`Class`、`DefenceValue`、`DodgeValue`、`Heavy`、`ID`、`Kana`、`Materials`、`PartsDefenceValue`、`Price`、`Rare`、`Slot`、`Weight`
 - 部品 Armor/Materials　`li`
 - 部品 Armor/Materials/li　`Group`、`MaterialID`
 - 部品 BuildingPlan　`Class`、`Color`、`DungeonChance`、`Glyph`、`Groups`、`ID`、`Interval`、`Kind`、`NaturalMaterial`、`Parts`、`Power`、`RuinChance`、`SturdySpan`、`SupportRadius`、`Teachers`、`Units`
@@ -471,11 +479,11 @@ NPC・魔法書が共有する術、固有技能、薬の効果列と演出。[C
 - 部品 Food　`Class`、`Cooking`、`FreshHours`、`ID`、`Material`、`Nutrients`、`Power`、`Price`、`Weight`、`WildOnly`
 - 部品 Food/Cooking　`Raw`、`Type`
 - 部品 Food/Nutrients　`li`
-- 部品 Food/Nutrients/li　`Stat`、`Value`
+- 部品 Food/Nutrients/li　`SkillID`、`Value`
 - 部品 FurnitureDesign　`Class`、`Color`、`Glyph`、`ID`、`Kind`、`Light`
 - 部品 Ingredient　`Class`、`ID`、`Material`、`Nutrients`、`Power`、`Price`、`Raw`、`Type`、`Weight`
 - 部品 Ingredient/Nutrients　`li`
-- 部品 Ingredient/Nutrients/li　`Stat`、`Value`
+- 部品 Ingredient/Nutrients/li　`SkillID`、`Value`
 - 部品 KeepFresh　`Class`、`ID`
 - 部品 StockMaterial　`Bench`、`Class`、`Group`、`ID`、`Price`、`Weight`
 - 部品 Tool　`Appearance`、`Class`、`Description`、`FreshHours`、`Handler`、`ID`、`Material`、`ModSettings`、`Power`、`Price`、`UseRule`、`Weight`
@@ -485,7 +493,7 @@ NPC・魔法書が共有する術、固有技能、薬の効果列と演出。[C
 - 部品 UniqueTool　`AncientOnly`、`AncientOrigin`、`Base`、`Class`、`FallOrigin`、`ID`、`Interval`、`Power`、`PowerSources`、`SiteOrigin`
 - 部品 UniqueTool/PowerSources　`li`
 - 部品 UniqueTool/PowerSources/li　`Boon`、`Condition`、`ElementID`、`ItemID`、`Kind`、`Mode`、`WonderID`
-- 部品 Weapon　`Accuracy`、`AttackSetID`、`Class`、`DiceBonus`、`DiceCount`、`DiceSides`、`ID`、`Kana`、`Materials`、`Price`、`Range`、`Style`、`WeaponSkill`、`Weight`
+- 部品 Weapon　`AccuracyValue`、`AttackSetID`、`Class`、`DiceBonus`、`DiceCount`、`DiceSides`、`ID`、`Kana`、`Materials`、`Price`、`Range`、`Style`、`WeaponSkill`、`Weight`
 - 部品 Weapon/Materials　`li`
 - 部品 Weapon/Materials/li　`Group`、`MaterialID`
 - 部品 Wonder　`Base`、`Boons`、`Capacity`、`CargoItems`、`Class`、`Conditions`、`FavoredPercent`、`ID`、`Interval`、`NormalPercent`、`Power`、`Products`、`Range`、`Stock`、`Strikes`

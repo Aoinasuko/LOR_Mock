@@ -13,9 +13,6 @@
     <Cycle>Tireless</Cycle>
     <Glyph>D</Glyph>
     <BodyID>Winged</BodyID>
-    <HP>68</HP>
-    <BaseAttack>10</BaseAttack>
-    <Defense>5</Defense>
     <Color>75E5FF</Color>
     <Skill>
       <ActionID>SoulBurnBreath</ActionID>
@@ -24,15 +21,15 @@
     <Description>深い藍の鱗が胸元で水色に淡く光る。白く光る双眼の間に、額から象牙色の角が伸びている。銀灰の翼には、鎌のように反った刃が二本ずつ覗く。太い脚の爪は金色だ。</Description>
     <Background>かつて人の実験に使われたリザレビューイだったという。人への憎しみから生まれた願いが、彼女を不死の竜に変えた。一軍をも退け、傷はたちどころに塞がり、命を落としても蘇る。幾度も封印をくぐり抜け、数多の世界を旅するうちに、この地へ辿り着いた。</Background>
     <BaseLevel>50</BaseLevel>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>24</Level>
@@ -45,33 +42,10 @@
         <SkillID>Detection</SkillID>
         <Level>18</Level>
       </li>
-      <li>
-        <ActionID>SoulBurnBreath</ActionID>
-        <Level>24</Level>
-      </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
-    <Attacks>
-      <li>
-        <MethodID>Gore</MethodID>
-        <PartID>Head</PartID>
-        <Power>11</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>10</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>WingSlash</MethodID>
-        <PartID>Wing</PartID>
-        <Power>9</Power>
-        <Weight>40</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcResanagia</AttackSetID>
     <ElementDef>
       <Fire>7</Fire>
       <Cold>13</Cold>

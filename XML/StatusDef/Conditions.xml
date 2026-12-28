@@ -32,4 +32,45 @@
       <li><ID>Spread</ID><Class>MiasmaSpread</Class><Priority>10</Priority><Radius>2</Radius><PowerDivisor>2</PowerDivisor></li>
     </Components>
   </StatusDef>
+  <StatusDef>
+    <ID>Poison</ID>
+    <Label>毒</Label>
+    <Stacking>Extend</Stacking>
+    <ImmunityEffect>Poison</ImmunityEffect>
+    <Clock>Action</Clock>
+    <OnsetTurns>6</OnsetTurns>
+    <Components>
+      <li><ID>Venom</ID><Class>PoisonDamage</Class><PowerDivisor>4</PowerDivisor></li>
+    </Components>
+  </StatusDef>
+  <StatusDef>
+    <ID>Paralysis</ID>
+    <Label>麻痺</Label>
+    <Stacking>Longest</Stacking>
+    <ImmunityEffect>Paralysis</ImmunityEffect>
+    <BlocksActions>true</BlocksActions>
+  </StatusDef>
+  <StatusDef>
+    <ID>Sleep</ID>
+    <Label>睡眠</Label>
+    <Stacking>Longest</Stacking>
+    <ImmunityEffect>Sleep</ImmunityEffect>
+  </StatusDef>
+  <StatusDef>
+    <ID>Petrification</ID>
+    <Label>石化</Label>
+    <Stacking>Longest</Stacking>
+    <ImmunityEffect>Stone</ImmunityEffect>
+    <BlocksActions>true</BlocksActions>
+  </StatusDef>
+  <StatusDef>
+    <ID>Hallucination</ID>
+    <Label>幻覚</Label>
+    <Stacking>Longest</Stacking>
+    <ImmunityEffect>Hallucination</ImmunityEffect>
+    <PowerRate>2</PowerRate>
+    <Components>
+      <li><ID>Illusions</ID><Class>Messages</Class><BeginKey>Hallucination.Begin</BeginKey><EndKey>Hallucination.End</EndKey></li>
+    </Components>
+  </StatusDef>
 </Defs>

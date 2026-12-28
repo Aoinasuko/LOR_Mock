@@ -18,6 +18,7 @@ internal sealed record Preferences
     public HashSet<string> Favorites { get; init; } = [];
     public bool HighContrast { get; init; }
     public bool ShowTraitDetails { get; init; } = true;
+    public bool ShowCreatureBackgrounds { get; init; } = true;
     public Dictionary<Keys, Keys> Bindings { get; init; } = [];
 
     // Resolve the language before shortcut validation initializes translated action names.

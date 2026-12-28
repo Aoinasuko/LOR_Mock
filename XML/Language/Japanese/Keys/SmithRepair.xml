@@ -1,8 +1,6 @@
 <Language>
   <Text key="Repair.Action">装備を修理</Text>
-  <Text key="Repair.Description">装備中か手持ちの武具を1点、耐久100まで直す。耐久0でも修理可。未払い品は対象外。
-
-料金はレアリティ、品物Lv、損耗に応じて上がる。強化値は戻らない。</Text>
+  <Text key="Repair.Description">武具1点の耐久を100に戻す。未払い品は不可。強化値は戻らない。</Text>
   <Text key="Repair.Title">{0}　/　装備を修理　所持金 {1} G</Text>
   <Text key="Repair.Carried">手持ち</Text>
   <Text key="Repair.Empty">修理できる装備がない。</Text>
@@ -14,5 +12,5 @@
   <Text key="Repair.Balance">支払い後　{0} G</Text>
   <Text key="Repair.Confirm">金貨を払って修理する？</Text>
   <Text key="Repair.Unavailable">今は修理を頼めない。</Text>
-  <Text key="Repair.Done">{0} を修理した。耐久100。{1} G 支払った。</Text>
+  <Text key="Repair.Done">{0}を修理した。{1} G支払った。</Text>
 </Language>

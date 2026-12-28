@@ -17,48 +17,42 @@
       <li>Arrow</li>
     </Likes>
     <Description>近接・射撃が命中すると5％で会心。物理ダメージが2倍になる。</Description>
-    <Stats>
+    <Skills>
       <li>
-        <ID>Strength</ID>
+        <SkillID>Strength</SkillID>
         <Every>15</Every>
       </li>
       <li>
-        <ID>Endurance</ID>
+        <SkillID>Endurance</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Dexterity</ID>
+        <SkillID>Dexterity</SkillID>
         <Every>35</Every>
       </li>
       <li>
-        <ID>Charisma</ID>
+        <SkillID>Charisma</SkillID>
         <Every>45</Every>
       </li>
       <li>
-        <ID>Intellect</ID>
+        <SkillID>Intelligence</SkillID>
         <Every>60</Every>
       </li>
-    </Stats>
-    <Skills>
       <li>
-        <ID>Unarmed</ID>
+        <SkillID>Unarmed</SkillID>
         <Every>10</Every>
       </li>
       <li>
-        <ID>Evasion</ID>
+        <SkillID>Evasion</SkillID>
         <Every>12</Every>
       </li>
       <li>
-        <ID>Sword</ID>
+        <SkillID>Sword</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Bow</ID>
+        <SkillID>Bow</SkillID>
         <Every>25</Every>
-      </li>
-      <li>
-        <ID>Breakfall</ID>
-        <Every>30</Every>
       </li>
     </Skills>
   </FaithDef>
@@ -79,48 +73,38 @@
       <li>Wand</li>
     </Likes>
     <Description>自分で唱える魔法の消費MPを半減する。端数切り上げ。</Description>
-    <Stats>
+    <Skills>
       <li>
-        <ID>Magic</ID>
+        <SkillID>Magical</SkillID>
         <Every>15</Every>
       </li>
       <li>
-        <ID>Intellect</ID>
+        <SkillID>Intelligence</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Dexterity</ID>
+        <SkillID>Dexterity</SkillID>
         <Every>35</Every>
       </li>
       <li>
-        <ID>Endurance</ID>
+        <SkillID>Endurance</SkillID>
         <Every>45</Every>
       </li>
       <li>
-        <ID>Charisma</ID>
+        <SkillID>Charisma</SkillID>
         <Every>60</Every>
       </li>
-    </Stats>
-    <Skills>
       <li>
-        <ID>Reading</ID>
+        <SkillID>Reading</SkillID>
         <Every>10</Every>
       </li>
       <li>
-        <ID>Binding</ID>
+        <SkillID>Binding</SkillID>
         <Every>12</Every>
       </li>
       <li>
-        <ID>FireArrow</ID>
+        <SkillID>Casting</SkillID>
         <Every>20</Every>
-      </li>
-      <li>
-        <ID>Heal</ID>
-        <Every>25</Every>
-      </li>
-      <li>
-        <ID>Identify</ID>
-        <Every>30</Every>
       </li>
     </Skills>
   </FaithDef>
@@ -141,47 +125,45 @@
       <li>Resource</li>
     </Likes>
     <Description>商店や行商人との取引で、時折さらに2割引きになる。</Description>
-    <Stats>
+    <Skills>
       <li>
-        <ID>Dexterity</ID>
+        <SkillID>Dexterity</SkillID>
         <Every>15</Every>
       </li>
       <li>
-        <ID>Charisma</ID>
+        <SkillID>Charisma</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Intellect</ID>
+        <SkillID>Intelligence</SkillID>
         <Every>35</Every>
       </li>
       <li>
-        <ID>Strength</ID>
+        <SkillID>Strength</SkillID>
         <Every>45</Every>
       </li>
       <li>
-        <ID>Endurance</ID>
+        <SkillID>Endurance</SkillID>
         <Every>60</Every>
       </li>
-    </Stats>
-    <Skills>
       <li>
-        <ID>Detection</ID>
+        <SkillID>Detection</SkillID>
         <Every>10</Every>
       </li>
       <li>
-        <ID>Negotiation</ID>
+        <SkillID>Negotiation</SkillID>
         <Every>12</Every>
       </li>
       <li>
-        <ID>Theft</ID>
+        <SkillID>Theft</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Toolmaking</ID>
+        <SkillID>Toolmaking</SkillID>
         <Every>25</Every>
       </li>
       <li>
-        <ID>Mixing</ID>
+        <SkillID>Mixing</SkillID>
         <Every>30</Every>
       </li>
     </Skills>
@@ -203,47 +185,45 @@
       <li>Ingredient</li>
     </Likes>
     <Description>釣りと野外採取が成功しやすくなり、畑の収穫が1個増える。</Description>
-    <Stats>
+    <Skills>
       <li>
-        <ID>Endurance</ID>
+        <SkillID>Endurance</SkillID>
         <Every>15</Every>
       </li>
       <li>
-        <ID>Dexterity</ID>
+        <SkillID>Dexterity</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Intellect</ID>
+        <SkillID>Intelligence</SkillID>
         <Every>35</Every>
       </li>
       <li>
-        <ID>Strength</ID>
+        <SkillID>Strength</SkillID>
         <Every>45</Every>
       </li>
       <li>
-        <ID>Charisma</ID>
+        <SkillID>Charisma</SkillID>
         <Every>60</Every>
       </li>
-    </Stats>
-    <Skills>
       <li>
-        <ID>Farming</ID>
+        <SkillID>Farming</SkillID>
         <Every>10</Every>
       </li>
       <li>
-        <ID>Fishing</ID>
+        <SkillID>Fishing</SkillID>
         <Every>12</Every>
       </li>
       <li>
-        <ID>Foraging</ID>
+        <SkillID>Foraging</SkillID>
         <Every>20</Every>
       </li>
       <li>
-        <ID>Cooking</ID>
+        <SkillID>Cooking</SkillID>
         <Every>25</Every>
       </li>
       <li>
-        <ID>Alchemy</ID>
+        <SkillID>Alchemy</SkillID>
         <Every>30</Every>
       </li>
     </Skills>

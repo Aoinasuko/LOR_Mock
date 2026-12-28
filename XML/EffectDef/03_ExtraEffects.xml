@@ -3,7 +3,6 @@
   <EffectDef>
     <ID>Infrared</ID>
     <Label>赤外線</Label>
-    <ItemName>赤外線</ItemName>
     <Element>Fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -89,7 +88,6 @@
   <EffectDef>
     <ID>Invisibility</ID>
     <Label>透明</Label>
-    <ItemName>透明</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -132,7 +130,6 @@
   <EffectDef>
     <ID>SensoryShock</ID>
     <Label>感覚遮断</Label>
-    <ItemName>感覚遮断</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -218,7 +215,6 @@
   <EffectDef>
     <ID>Dowsing</ID>
     <Label>水脈探し</Label>
-    <ItemName>水脈探し</ItemName>
     <Element>Cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -261,7 +257,6 @@
   <EffectDef>
     <ID>TreasureHunt</ID>
     <Label>宝探し</Label>
-    <ItemName>宝探し</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -347,7 +342,6 @@
   <EffectDef>
     <ID>Heritage</ID>
     <Label>残留思念</Label>
-    <ItemName>残留思念</ItemName>
     <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -476,7 +470,6 @@
   <EffectDef>
     <ID>Tripwire</ID>
     <Label>影縫い</Label>
-    <ItemName>影縫い</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -519,7 +512,6 @@
   <EffectDef>
     <ID>Snare</ID>
     <Label>流砂</Label>
-    <ItemName>流砂</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -648,7 +640,6 @@
   <EffectDef>
     <ID>EvasionDance</ID>
     <Label>剣舞</Label>
-    <ItemName>剣舞</ItemName>
     <Element>Physical</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -820,7 +811,6 @@
   <EffectDef>
     <ID>Nightmare</ID>
     <Label>悪夢</Label>
-    <ItemName>悪夢</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -863,7 +853,6 @@
   <EffectDef>
     <ID>Reprieve</ID>
     <Label>猶予</Label>
-    <ItemName>猶予</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -992,7 +981,6 @@
   <EffectDef>
     <ID>Molt</ID>
     <Label>脱皮</Label>
-    <ItemName>脱皮</ItemName>
     <Element>Chaos</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1035,7 +1023,6 @@
   <EffectDef>
     <ID>Panic</ID>
     <Label>狼狽</Label>
-    <ItemName>狼狽</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1207,7 +1194,6 @@
   <EffectDef>
     <ID>Shiver</ID>
     <Label>悪寒</Label>
-    <ItemName>悪寒</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1422,7 +1408,6 @@
   <EffectDef>
     <ID>MirrorStrike</ID>
     <Label>盾割り</Label>
-    <ItemName>盾割り</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1465,7 +1450,6 @@
   <EffectDef>
     <ID>CoinShot</ID>
     <Label>金貨弾</Label>
-    <ItemName>金貨弾</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1508,7 +1492,6 @@
   <EffectDef>
     <ID>DreamFeast</ID>
     <Label>夢喰い</Label>
-    <ItemName>夢喰い</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1637,7 +1620,6 @@
   <EffectDef>
     <ID>WallPin</ID>
     <Label>壁挟み</Label>
-    <ItemName>壁挟み</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1981,7 +1963,6 @@
   <EffectDef>
     <ID>CollectTithe</ID>
     <Label>献金</Label>
-    <ItemName>献金</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -2067,7 +2048,6 @@
   <EffectDef>
     <ID>Germinate</ID>
     <Label>発芽</Label>
-    <ItemName>発芽</ItemName>
     <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2282,7 +2262,6 @@
   <EffectDef>
     <ID>Pollinate</ID>
     <Label>受粉</Label>
-    <ItemName>受粉</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -2411,7 +2390,6 @@
   <EffectDef>
     <ID>Prolong</ID>
     <Label>滞留</Label>
-    <ItemName>滞留</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2591,7 +2569,6 @@
     </Sources>
     <Class>Resanagia.Effect_Enhance</Class>
     <Label>強化</Label>
-    <ItemName>強化</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -2636,7 +2613,6 @@
       <li>Skill</li>
     </Sources>
     <Label>雷の瘴気</Label>
-    <ItemName>雷の瘴気</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -2676,7 +2652,6 @@
       <li>Skill</li>
     </Sources>
     <Label>毒の瘴気</Label>
-    <ItemName>毒の瘴気</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -2716,7 +2691,6 @@
       <li>Skill</li>
     </Sources>
     <Label>炎の瘴気</Label>
-    <ItemName>炎の瘴気</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -2756,7 +2730,6 @@
       <li>Skill</li>
     </Sources>
     <Label>氷の瘴気</Label>
-    <ItemName>氷の瘴気</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>

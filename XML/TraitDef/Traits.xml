@@ -162,25 +162,25 @@
     <Amount>150</Amount>
   </TraitDef>
   <TraitDef>
-    <ID>GrowthIntellect</ID>
+    <ID>GrowthIntelligence</ID>
     <Label>学習成長</Label>
     <Desc>それは学習の成長が早い。</Desc>
     <EffectDesc>学習の成長速度 ×150%</EffectDesc>
     <Type>Growth</Type>
     <RandomApply>true</RandomApply>
     <Chance>4</Chance>
-    <Target>Intellect</Target>
+    <Target>Intelligence</Target>
     <Amount>150</Amount>
   </TraitDef>
   <TraitDef>
-    <ID>GrowthMagic</ID>
+    <ID>GrowthMagical</ID>
     <Label>魔力成長</Label>
     <Desc>それは魔力の成長が早い。</Desc>
     <EffectDesc>魔力の成長速度 ×150%</EffectDesc>
     <Type>Growth</Type>
     <RandomApply>true</RandomApply>
     <Chance>4</Chance>
-    <Target>Magic</Target>
+    <Target>Magical</Target>
     <Amount>150</Amount>
   </TraitDef>
   <TraitDef>

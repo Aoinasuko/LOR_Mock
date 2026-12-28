@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Light.Slot">光源</Text>
+  <Text key="Light.Duration">残り {0}/{1} ターン</Text>
+  <Text key="Light.Empty">燃料切れ</Text>
+  <Text key="Light.OutOfOil">{0}の油が切れた。</Text>
+  <Text key="Light.BurnedOut">{0}は燃え尽きた。</Text>
+</Language>

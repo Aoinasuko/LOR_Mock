@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <EnchantmentDef AbstractID="Stat">
-    <Kind>Stat</Kind>
+    <Kind>Skill</Kind>
     <Admission>100</Admission>
     <Min>1</Min>
     <Max>2</Max>
@@ -11,32 +11,32 @@
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatStrength</ID>
-    <Target>Strength</Target>
+    <TargetID>Strength</TargetID>
     <ItemName>筋力</ItemName>
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatEndurance</ID>
-    <Target>Endurance</Target>
+    <TargetID>Endurance</TargetID>
     <ItemName>耐久</ItemName>
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatDexterity</ID>
-    <Target>Dexterity</Target>
+    <TargetID>Dexterity</TargetID>
     <ItemName>器用</ItemName>
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatIntellect</ID>
-    <Target>Intellect</Target>
+    <TargetID>Intelligence</TargetID>
     <ItemName>知力</ItemName>
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatMagic</ID>
-    <Target>Magic</Target>
+    <TargetID>Magical</TargetID>
     <ItemName>魔力</ItemName>
   </EnchantmentDef>
   <EnchantmentDef Parents="Stat">
     <ID>StatCharisma</ID>
-    <Target>Charisma</Target>
+    <TargetID>Charisma</TargetID>
     <ItemName>魅力</ItemName>
   </EnchantmentDef>
   <EnchantmentDef AbstractID="Resource">
@@ -126,16 +126,35 @@
     <UniqueMin>4</UniqueMin>
     <UniqueMax>7</UniqueMax>
   </EnchantmentDef>
-  <EnchantmentDef Parents="Bonus">
+  <EnchantmentDef AbstractID="CombatStatus" Parents="Bonus">
+    <Kind>Skill</Kind>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="CombatStatus">
     <ID>BonusDefense</ID>
-    <Target>Defense</Target>
+    <TargetID>DefenceValue</TargetID>
     <ItemName>加護</ItemName>
   </EnchantmentDef>
-  <EnchantmentDef Parents="Bonus">
+  <EnchantmentDef Parents="CombatStatus">
     <ID>BonusDefenseDown</ID>
-    <Target>Defense</Target>
+    <TargetID>DefenceValue</TargetID>
     <ItemName>不運</ItemName>
     <NegativeChance>100</NegativeChance>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="CombatStatus">
+    <ID>BonusPartsDefence</ID>
+    <TargetID>PartsDefenceValue</TargetID>
+    <Slot>Body</Slot>
+    <ItemName>堅牢</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="CombatStatus">
+    <ID>BonusDodge</ID>
+    <TargetID>DodgeValue</TargetID>
+    <ItemName>身軽</ItemName>
+  </EnchantmentDef>
+  <EnchantmentDef Parents="CombatStatus">
+    <ID>BonusAttackDamage</ID>
+    <TargetID>AttackDamageBonus</TargetID>
+    <ItemName>剛力</ItemName>
   </EnchantmentDef>
   <EnchantmentDef AbstractID="CombatSkill">
     <Kind>Skill</Kind>
@@ -198,10 +217,6 @@
   <EnchantmentDef Parents="LifeSkill">
     <ID>SkillSwimming</ID>
     <TargetID>Swimming</TargetID>
-  </EnchantmentDef>
-  <EnchantmentDef Parents="LifeSkill">
-    <ID>SkillBreakfall</ID>
-    <TargetID>Breakfall</TargetID>
   </EnchantmentDef>
   <EnchantmentDef Parents="LifeSkill">
     <ID>SkillCooking</ID>
@@ -275,13 +290,9 @@
     <ID>SkillBow</ID>
     <TargetID>Bow</TargetID>
   </EnchantmentDef>
-  <EnchantmentDef Parents="LifeSkill">
-    <ID>SkillCalligraphy</ID>
-    <TargetID>Calligraphy</TargetID>
-  </EnchantmentDef>
-  <EnchantmentDef Parents="Bonus">
+  <EnchantmentDef Parents="CombatStatus">
     <ID>BonusDiceSides</ID>
-    <Target>DiceSides</Target>
+    <TargetID>AttackDiceBonus</TargetID>
     <ItemName>物激</ItemName>
     <Max>2</Max>
     <UniqueMin>3</UniqueMin>

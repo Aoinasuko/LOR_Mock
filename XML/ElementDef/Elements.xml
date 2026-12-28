@@ -48,6 +48,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Cold</ElementID>
         <Label>冷気</Label>
         <Cloud>白い水蒸気</Cloud>
@@ -82,6 +83,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Lightning</ElementID>
         <Label>電撃</Label>
         <Touches>
@@ -110,6 +112,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Poison</ElementID>
         <Label>毒</Label>
         <Touches>
@@ -150,6 +153,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Holy</ElementID>
         <Label>神聖</Label>
         <Touches>
@@ -215,6 +219,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Fire</ElementID>
         <Label>灼熱の息</Label>
         <Cloud>煤煙</Cloud>
@@ -252,6 +257,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Fire</ElementID>
         <Label>腐炎</Label>
         <Magic>true</Magic>
@@ -290,6 +296,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Cold</ElementID>
         <Label>凍傷の息</Label>
         <Cloud>氷霧</Cloud>
@@ -322,6 +329,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Cold</ElementID>
         <Label>毒氷の槍</Label>
         <Magic>true</Magic>
@@ -355,6 +363,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Lightning</ElementID>
         <Label>雷光</Label>
         <Magic>true</Magic>
@@ -382,6 +391,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Poison</ElementID>
         <Label>革を蝕む霧</Label>
         <Cloud>酸霧</Cloud>
@@ -409,6 +419,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Poison</ElementID>
         <Label>致死毒の呪い</Label>
         <Magic>true</Magic>
@@ -444,6 +455,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Poison</ElementID>
         <Label>神経毒の霧</Label>
         <Cloud>甘い霧</Cloud>
@@ -477,6 +489,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Poison</ElementID>
         <Label>眠れる毒煙</Label>
         <Cloud>薄紫の煙</Cloud>
@@ -505,6 +518,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Mental</ElementID>
         <Label>目眩の呪文</Label>
         <Magic>true</Magic>
@@ -523,6 +537,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Mental</ElementID>
         <Label>石化の視線</Label>
         <Gaze>true</Gaze>
@@ -542,6 +557,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Holy</ElementID>
         <Label>浄化の光</Label>
         <Magic>true</Magic>
@@ -566,6 +582,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Chaos</ElementID>
         <Label>歪みの呪い</Label>
         <Magic>true</Magic>
@@ -595,6 +612,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Physical</ElementID>
         <Label>風切りの息</Label>
         <Touches>
@@ -611,6 +629,7 @@
       <li>
         <ID>ElementAttack</ID>
         <Class>ElementAttack</Class>
+        <TraditionalSpell>true</TraditionalSpell>
         <ElementID>Magic</ElementID>
         <Label>魔力吸収</Label>
         <Magic>true</Magic>

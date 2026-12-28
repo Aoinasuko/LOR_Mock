@@ -22,7 +22,7 @@ public sealed class Trial : Scenario_Behavior
 public sealed class TideSkill : Skill_Behavior
 {
     public override bool CanLearn(Game game, Actor actor) => game.ScenarioId == "tidewatch";
-    public override int Training(Game game, Actor actor, int hundredths) => hundredths + 100;
+    public override int Training(Game game, Actor actor, int thousandths) => thousandths + 500;
 }
 
 public sealed class Observe : Action_Behavior

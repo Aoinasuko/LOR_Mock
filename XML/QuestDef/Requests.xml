@@ -6,7 +6,6 @@
     <MinGold>16</MinGold>
     <MaxGold>25</MaxGold>
     <Goodwill>8</Goodwill>
-    <BonusOneIn>1</BonusOneIn>
   </QuestDef>
   <QuestDef>
     <ID>Bounty</ID>
@@ -14,7 +13,6 @@
     <MinGold>55</MinGold>
     <MaxGold>85</MaxGold>
     <Goodwill>18</Goodwill>
-    <BonusOneIn>1</BonusOneIn>
   </QuestDef>
   <QuestDef>
     <ID>BossHunt</ID>
@@ -22,7 +20,6 @@
     <MinGold>180</MinGold>
     <MaxGold>300</MaxGold>
     <Goodwill>25</Goodwill>
-    <BonusOneIn>1</BonusOneIn>
   </QuestDef>
   <QuestDef>
     <ID>Meat</ID>
@@ -30,7 +27,6 @@
     <MinGold>26</MinGold>
     <MaxGold>40</MaxGold>
     <Goodwill>12</Goodwill>
-    <BonusOneIn>3</BonusOneIn>
   </QuestDef>
   <QuestDef>
     <ID>Supply</ID>
@@ -38,7 +34,6 @@
     <MinGold>9</MinGold>
     <MaxGold>15</MaxGold>
     <Goodwill>8</Goodwill>
-    <BonusOneIn>3</BonusOneIn>
   </QuestDef>
   <QuestDef>
     <ID>Courier</ID>
@@ -83,6 +78,9 @@
         <Class>RequestBoard</Class>
         <Period>15</Period>
         <Slots>7</Slots>
+        <BountySlots>5</BountySlots>
+        <BountyBaseGold>100</BountyBaseGold>
+        <BountyGoldPerLevel>20</BountyGoldPerLevel>
         <Distances>
           <li>500</li>
           <li>1000</li>

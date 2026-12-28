@@ -219,49 +219,49 @@
   <MutationDef>
     <ID>Mutation033</ID>
     <Label>腱が強くしなる</Label>
-    <Stat>Attack</Stat>
+    <Stat>AttackDamageBonus</Stat>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation034</ID>
     <Label>鬼のような筋力を持つ</Label>
-    <Stat>Attack</Stat>
+    <Stat>AttackDamageBonus</Stat>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation035</ID>
     <Label>筋に力が入りにくい</Label>
-    <Stat>Attack</Stat>
+    <Stat>AttackDamageBonus</Stat>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation036</ID>
     <Label>小枝のようにか細い</Label>
-    <Stat>Attack</Stat>
+    <Stat>AttackDamageBonus</Stat>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation037</ID>
     <Label>弾力のある皮膚を持つ</Label>
-    <Stat>Defense</Stat>
+    <Stat>DefenceValue</Stat>
     <Amount>1</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation038</ID>
     <Label>骨板に覆われた</Label>
-    <Stat>Defense</Stat>
+    <Stat>DefenceValue</Stat>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation039</ID>
     <Label>痣ができやすい</Label>
-    <Stat>Defense</Stat>
+    <Stat>DefenceValue</Stat>
     <Amount>-1</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation040</ID>
     <Label>毛細血管が傷つきやすい</Label>
-    <Stat>Defense</Stat>
+    <Stat>DefenceValue</Stat>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
@@ -291,49 +291,49 @@
   <MutationDef>
     <ID>Mutation045</ID>
     <Label>遠くの輪郭まで見分ける</Label>
-    <Stat>Accuracy</Stat>
+    <Stat>AccuracyValue</Stat>
     <Amount>4</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation046</ID>
     <Label>額に第三の眼を持つ</Label>
-    <Stat>Accuracy</Stat>
+    <Stat>AccuracyValue</Stat>
     <Amount>8</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation047</ID>
     <Label>物が二重に映る</Label>
-    <Stat>Accuracy</Stat>
+    <Stat>AccuracyValue</Stat>
     <Amount>-4</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation048</ID>
     <Label>指先が常に震える</Label>
-    <Stat>Accuracy</Stat>
+    <Stat>AccuracyValue</Stat>
     <Amount>-8</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation049</ID>
     <Label>猫のようにしなやかだ</Label>
-    <Stat>Evasion</Stat>
+    <Stat>DodgeValue</Stat>
     <Amount>3</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation050</ID>
     <Label>危険を察知するひげを持つ</Label>
-    <Stat>Evasion</Stat>
+    <Stat>DodgeValue</Stat>
     <Amount>6</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation051</ID>
     <Label>重心が偏っている</Label>
-    <Stat>Evasion</Stat>
+    <Stat>DodgeValue</Stat>
     <Amount>-3</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation052</ID>
     <Label>関節が硬直気味だ</Label>
-    <Stat>Evasion</Stat>
+    <Stat>DodgeValue</Stat>
     <Amount>-6</Amount>
   </MutationDef>
   <MutationDef>
@@ -714,28 +714,28 @@
     <ID>Mutation107</ID>
     <Label>記憶を蓄える第二の脳を持つ</Label>
     <Stat>Ability</Stat>
-    <Target>Intellect</Target>
+    <Target>Intelligence</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation108</ID>
     <Label>思考に霧がかかりやすい</Label>
     <Stat>Ability</Stat>
-    <Target>Intellect</Target>
+    <Target>Intelligence</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation109</ID>
     <Label>魔力を蓄える結晶を宿している</Label>
     <Stat>Ability</Stat>
-    <Target>Magic</Target>
+    <Target>Magical</Target>
     <Amount>2</Amount>
   </MutationDef>
   <MutationDef>
     <ID>Mutation110</ID>
     <Label>指先から魔力が漏れている</Label>
     <Stat>Ability</Stat>
-    <Target>Magic</Target>
+    <Target>Magical</Target>
     <Amount>-2</Amount>
   </MutationDef>
   <MutationDef>

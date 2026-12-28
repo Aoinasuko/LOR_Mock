@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Def id="Human" name="Human" gift="Well balanced. Start with 25 extra G."/>
-  <Def id="Elf" name="Elf" gift="+12 base MP. Resists cold."/>
-  <Def id="Dwarf" name="Dwarf" gift="+2 base attack, +1 defense and +10 base torso HP."/>
-  <Def id="Gnome" name="Gnome" gift="+8 base MP and +1 defense."/>
-  <Def id="Hobbit" name="Hobbit" gift="Light on your feet. +10 base HP per leg and +1 defense."/>
-  <Def id="Fairy" name="Fairy" gift="Magic +3. Cannot equip weapons or armor weighing 1 kg or more."/>
+  <Def id="Human" name="Human" gift="Human. Well balanced."/>
+  <Def id="Elf" name="Elf" gift="Spell Power 1. Spell power +25%."/>
+  <Def id="Dwarf" name="Dwarf" gift="Critical 1. Occasional critical hits."/>
+  <Def id="Gnome" name="Gnome" gift="Poison immunity"/>
+  <Def id="Hobbit" name="Hobbit" gift="Sleep immunity"/>
+  <Def id="Fairy" name="Fairy" gift="Fairy. Evasion +30. Cannot equip weapons or armor weighing 1 kg or more."/>
   <Def id="MythicalBeast" name="Mythical Beast"/>
   <Def id="Giant" name="Giant"/>
   <Def id="Demon" name="Demon"/>

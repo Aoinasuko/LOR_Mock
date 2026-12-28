@@ -103,12 +103,11 @@
   <Text key="UI.Actions.NearbyChoices.18">See requests from this settlement.</Text>
   <Text key="UI.Actions.NearbyChoices.19"> banner</Text>
   <Text key="UI.Actions.NearbyChoices.20"> services</Text>
-  <Text key="UI.Actions.NearbyChoices.21">Visit a guild branch or use the services here.</Text>
   <Text key="UI.Actions.NearbyChoices.22">Read a sign</Text>
   <Text key="UI.Actions.NearbyChoices.23">Eat grass or berries</Text>
   <Text key="UI.Actions.NearbyChoices.24">Eat what is underfoot. Beware of poison.</Text>
   <Text key="UI.Actions.NearbyChoices.25">Doors, locks and traps</Text>
-  <Text key="UI.Actions.NearbyChoices.26">Choose a direction to operate a door or disarm a trap. Use [5] or [.] for your square and carried items.</Text>
+  <Text key="UI.Actions.NearbyChoices.26">Open or close a door or disarm a trap.</Text>
   <Text key="UI.Actions.NearbyChoices.27">Search for traps and doors</Text>
   <Text key="UI.Actions.NearbyChoices.28">Inspect surroundings</Text>
   <Text key="UI.Actions.NearbyChoices.29">Move with the arrow keys and select a target with Enter.</Text>
@@ -127,9 +126,9 @@
   <Text key="UI.Actions.Hunger">Fullness {0}/100</Text>
   <Text key="UI.Actions.AllChoices.09">1 action (depends on speed)</Text>
   <Text key="UI.Actions.AllChoices.10">Lockpicking uses theft and dexterity.&#10;A failed disarm attempt sets off the trap.</Text>
-  <Text key="UI.Actions.AllChoices.11">Use, identify, equip, store, share, drop or return an item, or keep a museum record.</Text>
+  <Text key="UI.Actions.AllChoices.11">Manage your inventory.</Text>
   <Text key="UI.Actions.AllChoices.12">Use tools. Write a sign, drink or throw potions, or sow seeds.</Text>
-  <Text key="UI.Actions.AllChoices.13">Choose a direction or [5] / [.] for your feet. A single item is picked up immediately. Use [a] for containers or signs.</Text>
+  <Text key="UI.Actions.AllChoices.13">Pick up items at your feet.</Text>
   <Text key="UI.Actions.AllChoices.14">Equip weapons, armor, accessories or pet gear. Check proficiency and resistances.</Text>
   <Text key="UI.Actions.AllChoices.15">Check your HP, body parts, wounds, lost limbs, resistances and mutations.</Text>
   <Text key="UI.Actions.AllChoices.16">Review attributes, skills, spell mastery and racial aptitudes.</Text>
@@ -145,7 +144,7 @@
   <Text key="UI.Actions.AllChoices.24">Find inns, temples, church restoration, town halls and guilds. Settle a companion or destroy a bandit hideout.</Text>
   <Text key="UI.Actions.AllChoices.25">See local jobs near a board or review accepted requests elsewhere.</Text>
   <Text key="UI.Actions.AllChoices.26">Choose a direction to chop trees, dig, mine, remove pillars or break walls.</Text>
-  <Text key="UI.Actions.AllChoices.27">Choose a direction to build, use, share or dismantle structures and furniture.</Text>
+  <Text key="UI.Actions.AllChoices.27">Build, dismantle or manage furniture.</Text>
   <Text key="UI.Actions.AllChoices.28">Browse ores, gems and geology. Refine materials near an anvil.</Text>
   <Text key="UI.Actions.AllChoices.30">Cook, farm, gather, forge, brew, craft tools or bind books.</Text>
   <Text key="UI.Actions.AllChoices.31">See rumors, archived clues, practical knowledge and creature records.</Text>
@@ -168,15 +167,10 @@
   <Text key="UI.Actions.AllChoices.47">Run</Text>
   <Text key="UI.Actions.AllChoices.48">Shift+dir</Text>
   <Text key="UI.Actions.AllChoices.49">Up to 20 steps. Stops near enemies, forks and hazards.</Text>
-  <Text key="UI.Actions.AllChoices.50">Guilds</Text>
-  <Text key="UI.Actions.AllChoices.51">Train with fighters, order magic books or trade with thieves.</Text>
-  <Text key="UI.Actions.AllChoices.52">No guild branch nearby.</Text>
-  <Text key="UI.Actions.AllChoices.53">You are wanted here.</Text>
-  <Text key="UI.Actions.AllChoices.54">There is no branch here.</Text>
   <Text key="UI.Actions.AllChoices.55">Captives</Text>
   <Text key="UI.Actions.AllChoices.56">Restrain, house, visit or release captives.</Text>
   <Text key="UI.Actions.AllChoices.57">Cooking</Text>
-  <Text key="UI.Actions.AllChoices.58">Cook at a fire or use a travel pot. Gather food and butcher corpses.</Text>
+  <Text key="UI.Actions.AllChoices.58">Cook, gather or butcher.</Text>
   <Text key="UI.Actions.AllChoices.59">Farming</Text>
   <Text key="UI.Actions.AllChoices.60">Sow, water and harvest crops.</Text>
   <Text key="UI.Actions.AllChoices.61">Collect liquids</Text>
@@ -203,10 +197,10 @@
   <Text key="UI.Actions.AllChoices.82">Adjust sound, graphics and keys, or save and return to the title.</Text>
   <Text key="UI.Actions.AllChoices.83">Help</Text>
   <Text key="UI.Actions.AllChoices.84">Quick controls and travel guide.</Text>
-  <Text key="UI.Adventure.Key.01">Stopped by keypress.</Text>
+  <Text key="UI.Adventure.Key.01">You stop walking.</Text>
   <Text key="UI.Adventure.Key.02">No saved journey.</Text>
   <Text key="UI.Adventure.Key.03">Load failed  </Text>
-  <Text key="UI.Adventure.SaveAtExit.01">Journey saved.</Text>
+  <Text key="UI.Adventure.SaveAtExit.01">*Saved*</Text>
   <Text key="UI.Adventure.SaveAtExit.02">Save failed  </Text>
   <Text key="Setup.Character">= Character =</Text>
   <Text key="Setup.World">= World =</Text>
@@ -368,6 +362,15 @@ Sold at {0}
   <Text key="UI.Equipment.SlotRow.09">Shoot</Text>
   <Text key="UI.Errands.ErrandText.03">Unknown</Text>
   <Text key="UI.Errands.ErrandText.05">Due in year {0}, {1} {2}</Text>
+  <Text key="UI.Errands.ErrandText.13">{0}
+
+Client    {1}
+Location  {2}
+Deadline  {3}
+Reward    {4} G    Affinity +{5}
+{6}
+
+</Text>
   <Text key="UI.Family.Relative.01">Something</Text>
   <Text key="UI.Family.Relations.07">Resident</Text>
   <Text key="UI.Family.Inheritance.05">None</Text>
@@ -409,6 +412,7 @@ Sold at {0}
   <Text key="UI.Field.Facilities.Barracks">Barracks</Text>
   <Text key="UI.Field.Facilities.Temple">Temple</Text>
   <Text key="UI.Field.Facilities.Church">Church</Text>
+  <Text key="UI.Field.Facilities.Guild">Guild branch</Text>
   <Text key="UI.Field.Places.Town">Town</Text>
   <Text key="UI.Field.Places.Village">Village</Text>
   <Text key="UI.Field.Places.Slum">Slum</Text>
@@ -484,7 +488,7 @@ Internal parts
 </Text>
   <Text key="UI.Healing.One.02">Selected wound ×3</Text>
   <Text key="UI.Healing.HealthRows.01">Health and wounds</Text>
-  <Text key="UI.Healing.HealthRows.02">Poison {0}   {1}
+  <Text key="UI.Healing.HealthRows.02">{0}
 
 </Text>
   <Text key="UI.Healing.HealthRows.03">
@@ -608,7 +612,7 @@ Your world map records each region you visit and all eight neighbors. Future tra
 [Enter] Nearby   [Tab] All actions
 [/] Search   [F] Favorite
 [Esc] Clear search or go back.
-[d] Drop   [Shift+B] Mix or coat   [@] Services or settle
+[d] Drop   [Shift+B] Mix or coat   [@] Town guide or settle
 [e] Eat   [q] Drink a potion or water.
 
 For prompts in the log, press [y] to proceed or [n] to cancel.
@@ -636,7 +640,7 @@ Choose a confirmed clue in [J] to see its location on the map.</Text>
 
 [.] Wait one turn. [Space] Wait one action.
 [;] or [X] Inspect. Move the cursor, press Enter to select and [;] to leave.
-[g] Pick up or gather in a direction. [5] or [.] selects your feet.
+[g] Gather at your feet. [*] Mark items. [Enter] Pick up in order.
 Eating plants reveals their effects. Appraisal also reveals how they spread.
 [e] Eat food from your pack.   [q] Drink a potion or water.
 [f] Fire your bow.
@@ -647,9 +651,20 @@ Eating plants reveals their effects. Appraisal also reveals how they spread.
 [Shift+I] Talk to a neighbor. Trade with merchants, have items appraised, rescue captives or feed animals.
 [Shift+I] Choose a direction to interact with a neighbor, name a pet or attack.
 [V] Check a town's facilities. Every layout is different.
-[@] Use services inside an inn, temple, church or town hall, or at its entrance. Churches [R] can restore lost limbs.
+[@] Town guide. Use [Shift+I] to speak to staff inside a building.
 [@] In the wild, settle your companions and found a village.
 [Shift+P] View party members and give them food.</Text>
+  <Text key="UI.Records.Guide.04">View the history of local furniture.
+
+*  Ornament    _  Rug    {0}  Houseplant
+o  Table       h  Chair
+|  Screen      ]  Cabinet</Text>
+  <Text key="UI.Containers.GroundActions.08">The shopkeeper is missing.</Text>
+  <Text key="UI.Records.Help.29">{0} Crop  {1} Herb  {2} Fungus  {3} Sprout  {4} Ripe
+
+</Text>
+  <Text key="UI.Records.Help.31">Indoors   o Table  h Chair  _ Rug  {0} Houseplant
+</Text>
   <Text key="UI.Records.Help.20">05   Gear, magic and clues</Text>
   <Text key="UI.Records.Help.21">[I] Inventory. Use left and right for details and Tab to turn list pages.
 [X] Compare equipment. Green/red for global changes, yellow for local.
@@ -662,7 +677,8 @@ Common through Epic items list up to two effects in the name.
 [W] Equip gear. [m] Spells and skills. Press Tab to switch. Theft targets nearby items, gear and belongings. Getting caught costs goodwill and alerts town guards. Cast an unknown spell once to learn its name.
 [J] Compare clues. [Shift+H] History. [Tab] Change tabs.</Text>
   <Text key="UI.Records.Help.22">06   Rest and danger</Text>
-  <Text key="UI.Records.Help.23">[Shift+R] Rest. Carry a torch at night and sleep at an inn for safety. You die instantly if your head, neck, torso or brain reaches zero HP. Arm wounds lower accuracy. Leg wounds hinder dodging. Beware of cliffs, poison and extreme temperatures.
+  <Text key="UI.Records.Help.23">[Shift+R] Rest. Sleep at an inn for safety.
+[w] Equip a torch or lantern in the light slot. Refuel with lamp oil. You die instantly if your head, neck, torso or brain reaches zero HP. Arm wounds lower accuracy. Leg wounds hinder dodging. Beware of cliffs, poison and extreme temperatures.
 
 After death, two years pass. Continue in the same world as a surviving child or a new traveler.</Text>
   <Text key="UI.Records.Help.24">07   Reading symbols</Text>
@@ -710,7 +726,7 @@ After death, press [Enter] to see the tombstone. Press [A] to advance two years.
 [Shift+Q] → [y] → [@] Retire.
 Press [Enter] to continue after retiring.</Text>
   <Text key="UI.Records.Help.65">22   Guilds</Text>
-  <Text key="UI.Records.Help.66">In town, press [@] and choose Guilds.
+  <Text key="UI.Records.Help.66">Speak to staff inside a guild branch with [Shift+I].
 
 Fighters offer weapon training. Lessons stack.
 Mages sell spellbooks and scrolls. Order one for the next delivery.
@@ -855,14 +871,13 @@ Research based on this species</Text>
   <Text key="UI.Sidebar.DrawConditions.02">Core HP</Text>
   <Text key="UI.Sidebar.DrawConditions.03">Failing organs  {0}−{1}/turn</Text>
   <Text key="UI.Sidebar.DrawConditions.04">Unconscious until {0} HP</Text>
-  <Text key="UI.Sidebar.DrawConditions.05">Poison {0}</Text>
   <Text key="UI.Sidebar.DrawConditions.06">Hunger</Text>
   <Text key="UI.Sidebar.DrawConditions.10">Afloat</Text>
   <Text key="UI.Sidebar.DrawConditions.11">Raft</Text>
   <Text key="UI.Sidebar.DrawConditions.12">Lit {0}</Text>
   <Text key="UI.Sidebar.DrawNearbyHp.01">Nearby creatures</Text>
   <Text key="UI.Sidebar.DrawNearbyHp.02">None in sight</Text>
-  <Text key="UI.Traps.SearchHint.01">Search visible tiles within {0} steps and containers in your pack. Detection and dexterity improve your chances.</Text>
+  <Text key="UI.Traps.SearchHint.01">Search visible tiles within {0} steps and carried containers.</Text>
   <Text key="UI.Traps.TrapInfo.01">[Found] {0}
 {1}</Text>
   <Text key="UI.Traps.DisarmMenu.01">Doors and traps    /    Detection Lv {0}    Theft Lv {2}    Dexterity {1}</Text>
@@ -881,17 +896,15 @@ Failure triggers the trap.</Text>
   <Text key="UI.Doors.Pick">Pick lock</Text>
   <Text key="UI.Doors.Shop">Check shop door</Text>
   <Text key="UI.Doors.Open.Info">Open the door to see beyond it.</Text>
-  <Text key="UI.Doors.Close.Info">A closed door blocks sight. The doorway must be clear.</Text>
-  <Text key="UI.Doors.Pick.Info">Locked. You can try picking it.
-Chance {0}%. Theft and dexterity help.</Text>
+  <Text key="UI.Doors.Close.Info">Blocks sight.</Text>
+  <Text key="UI.Doors.Pick.Info">Unlock chance {0}%</Text>
   <Text key="UI.Doors.Shop.Info">The shop is locked. You cannot pick this lock.</Text>
   <Text key="UI.Travel.InspectText.04">[PgUp] Up</Text>
   <Text key="UI.Travel.InspectText.05">[PgDn] Down</Text>
   <Text key="UI.Travel.InspectText.06">Surface</Text>
   <Text key="UI.Travel.InspectText.16">  [B] + direction to use or dismantle&#10;</Text>
   <Text key="UI.Travel.LookKey.03"> banner</Text>
-  <Text key="UI.Travel.LookKey.04">&#10;&#10;Defeat the bandits, then press [@] beside the banner to destroy the hideout.</Text>
-  <Text key="Bandit.Warning">The hideout of {0} lies {1} from here.&#10;Press [@] by the banner to destroy it.</Text>
+  <Text key="Bandit.Warning">{0}’s hideout is {1} from here.</Text>
   <Text key="UI.UseItems.UseVerb.01">Read</Text>
   <Text key="UI.Floors.LevelSite.01">Your building</Text>
   <Text key="UI.Floors.LevelSite.02">Mine</Text>
@@ -938,7 +951,7 @@ Chance {0}%. Theft and dexterity help.</Text>
 Expired jobs disappear, even if accepted.</Text>
   <Text key="UI.Errands.ErrandList.17">    /    Every {0} days</Text>
   <Text key="UI.Family.RestOptions.01">
-5 G, meal included.</Text>
+{0} G, meal included.</Text>
   <Text key="UI.Family.RestOptions.02">
 Watch for enemies outdoors.</Text>
   <Text key="UI.Family.RestOptions.03">Rest at the inn</Text>
@@ -950,7 +963,7 @@ Watch for enemies outdoors.</Text>
 
 </Text>
   <Text key="UI.Family.RestOptions.09">{0} will conceive and give birth in {1} days.</Text>
-  <Text key="UI.Records.Service.07">Cure poison and wounds (12 G).</Text>
+  <Text key="UI.Records.Service.07">Cure poison and wounds ({0} G).</Text>
   <Text key="UI.Records.Help.96">At 20% vitality you pass out. At 30% you wake. Below zero you die.
 Losing your head, neck, torso or brain is fatal.
 
@@ -958,4 +971,132 @@ Pain weakens attacks and spellcasting. Staunch bleeding wounds.
 Being wet reduces fire damage and increases shock damage.
 
 [h] Health  [t] Tend</Text>
+  <Text key="UI.CreatureProfiles.CombatStats.01">Damage roll {0}
+Defense {1}   Speed {2}
+</Text>
+  <Text key="UI.GuildMenu.ThievesHall.06">Damage roll {0}
+Defense {1}   Speed {2}
+Total maximum HP {3}
+
+</Text>
+  <Text key="UI.Walking.ReportArrival.01">You stop next to your destination.</Text>
+  <Text key="UI.Walking.ReportArrival.03">You reach your destination.</Text>
+  <Text key="UI.Travel.PlanWalk.01">No safe path.</Text>
+  <Text key="UI.Travel.Travel.01">You are underwater.</Text>
+  <Text key="UI.Walking.WalkInterruption.06">You are underwater.</Text>
+  <Text key="UI.Walking.UnpaidWarning.01">You have unpaid goods.</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.01">Reading Lv {0}</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.02">    Success {0}%
+</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.03">Unlimited casts.</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.04">Charges on success    +{0}</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.05">    Current {0}</Text>
+  <Text key="UI.SpellStocks.ReadingNotes.06">    Success unknown</Text>
+  <Text key="Runtime.Informants.TeachTip.02">Year {0}    Cuisine of {1}
+{2}</Text>
+  <Text key="Runtime.Workshop.Create.01">Crafting material.</Text>
+  <Text key="UI.Informants.CreatureOffers.07">Research a creature you have seen.</Text>
+  <Text key="UI.Informants.CreatureBook.03">Creatures you have seen.</Text>
+  <Text key="UI.Records.Journal.13">No rumors yet.</Text>
+  <Text key="UI.Errands.ErrandOptions.05">
+
+Mark the requester.</Text>
+  <Text key="UI.Errands.ErrandOptions.09">
+
+Last seen when the request was posted.</Text>
+  <Text key="UI.CreatureProfiles.CreatureWards.01">Resistances and weaknesses
+</Text>
+  <Text key="UI.Progression.ForgeEffect.01">Finished items Lv {0}–{1}</Text>
+  <Text key="UI.Progression.TalentRow.38">Read spellbooks.</Text>
+  <Text key="UI.Progression.TalentRow.39">Intellect {0}   Magic {1}</Text>
+  <Text key="UI.Progression.SpellSummary.04">Base {0}    Skill, magic and gear {1}
+Effect bonus +{2}
+
+</Text>
+  <Text key="UI.Captives.CaptiveMenu.07">
+No visits until recovery.</Text>
+  <Text key="UI.Captives.CaptiveMenu.15">
+
+Improved care    {0} min left</Text>
+  <Text key="UI.GuildMenu.ThievesHall.08">Poor treatment can spark rebellion.
+
+</Text>
+  <Text key="UI.Markets.ReturnMerchandise.04">Return goods to their shelf.
+
+</Text>
+  <Text key="UI.Containers.Show.04">Shop shelf    /    {0} G</Text>
+  <Text key="UI.Mining.MiningMenu.09">Tools</Text>
+  <Text key="UI.Crafting.CraftMenu.22">
+
+Uses paper, ink and cloth.</Text>
+  <Text key="UI.Crafting.CraftMenu.24">
+
+Uses paper and ink.</Text>
+  <Text key="UI.Crafting.SmithingLesson.06">Learn to copy spellbooks and scrolls.</Text>
+  <Text key="UI.Crafting.SmithingLesson.07">Learn a recipe.</Text>
+  <Text key="UI.Construction.ConstructionActions.02">Learn one building method for free.
+
+</Text>
+  <Text key="UI.Cooking.DishInfo.02">Nutrition +{0}%
+</Text>
+  <Text key="UI.Cooking.DishInfo.03">Fullness    Ingredients +12
+
+Created in {1}, year {0}. {2}</Text>
+  <Text key="UI.Cooking.CookingLesson.02">Learn a local recipe.</Text>
+  <Text key="UI.Cooking.CookingMenu.03">
+
+Cooking may not remove all toxins or risk of food poisoning.</Text>
+  <Text key="UI.Cooking.CookingMenu.05">Nutrition +{0}%    Fullness +6</Text>
+  <Text key="UI.Cooking.CookingMenu.09">Burns on dry ground for {0} turns.</Text>
+  <Text key="UI.Cooking.CookingMenu.11">Cut meat or fillets from a corpse.</Text>
+  <Text key="UI.Cooking.CookingMenu.13">Gather from nearby grass or trees.</Text>
+  <Text key="UI.Cooking.CookingMenu.16">No local recipes known.</Text>
+  <Text key="UI.Cooking.GatherMenu.07">Gather ingredients.</Text>
+  <Text key="UI.Farming.FarmingMenu.04">Farming Lv {0}   Growth time −{1}%   Yield +{2}</Text>
+  <Text key="UI.Farming.FarmingMenu.08">Mark visible wild plants and fungi.
+
+{0} Crop    {1} Herb    {2} Fungus
+{3} Growing  {4} Ripe</Text>
+  <Text key="UI.Farming.FarmingMenu.12">Review plant spread.</Text>
+  <Text key="UI.Farming.FarmingMenu.17">
+
+Each plant can be watered once.</Text>
+  <Text key="UI.Farming.WeedMenu.02">Protect nearby plots from encroachment for 3 days.</Text>
+  <Text key="UI.Farming.WeedMenu.03">Uproot the plant without harvesting.
+
+</Text>
+  <Text key="UI.Walking.StopWalking.01">You stop.</Text>
+  <Text key="UI.Walking.WalkInterruption.01">You change levels.</Text>
+  <Text key="UI.Walking.WalkInterruption.02">You are too confused to follow the path.</Text>
+  <Text key="UI.Walking.WalkInterruption.03">You are hurt.</Text>
+  <Text key="UI.Walking.WalkInterruption.04">You cannot move.</Text>
+  <Text key="UI.Walking.WalkInterruption.05">You are too hungry to walk.</Text>
+  <Text key="UI.Walking.WalkInterruption.07">An enemy is {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.01">You stray from the route.</Text>
+  <Text key="UI.Walking.BlockedStep.02">There is no footing ahead.</Text>
+  <Text key="UI.Walking.BlockedStep.03">{0} was out of sight at departure.</Text>
+  <Text key="UI.Walking.BlockedStep.04">A creature blocks the way {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.05">You might fall {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.06">{0} is blocked.</Text>
+  <Text key="UI.Walking.BlockedStep.07">There is lava {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.08">{0} is flooded.</Text>
+  <Text key="UI.Walking.BlockedStep.09">You might sink {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.10">The drop is too steep {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.11">{1} lies {0}.</Text>
+  <Text key="UI.Walking.BlockedStep.12">The path forks {0}.</Text>
+  <Text key="UI.Walking.StepRoute.01">You stray from the route.</Text>
+  <Text key="Runtime.Storeys.Description.05">Removing the floor restores the original terrain.</Text>
+  <Text key="UI.Family.FamilyActions.04">You are not close enough yet.</Text>
+  <Text key="UI.Farming.FarmDescription.10">
+Risk of encroachment.</Text>
+  <Text key="UI.Progression.TalentRow.26">Dexterity {0}</Text>
+  <Text key="UI.Travel.LookKey.13">
+Stay effect resolved.</Text>
+  <Text key="UI.Travel.LookKey.14">
+Stay effect in {0} turns.</Text>
+  <Text key="UI.Informants.InformantActions.09">Gain full knowledge of a creature you have seen.
+</Text>
+  <Text key="UI.SpellStocks.StockLabel.01">{0} casts left</Text>
+  <Text key="UI.SpellStocks.StockLabel.02">Unlimited</Text>
+  <Text key="UI.Records.Service.Guild">A guild branch with an attendant.</Text>
 </Language>

@@ -4,7 +4,6 @@
     <ID>Blind</ID>
     <Class>Resanagia.Effect_Blind</Class>
     <Label>盲目</Label>
-    <ItemName>盲目</ItemName>
     <Elements>
       <li>Magic</li>
       <li>Mental</li>

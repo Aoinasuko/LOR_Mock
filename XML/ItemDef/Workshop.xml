@@ -93,7 +93,7 @@
   <ItemDef>
     <ID>Anvil</ID>
     <Label>金床</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <Components>
       <li>
         <ID>Workbench</ID>
@@ -113,7 +113,7 @@
   <ItemDef>
     <ID>Lathe</ID>
     <Label>木工台</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <Components>
       <li>
         <ID>Workbench</ID>
@@ -140,7 +140,7 @@
   <ItemDef>
     <ID>Sewing</ID>
     <Label>裁縫台</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <Components>
       <li>
         <ID>Workbench</ID>
@@ -167,7 +167,7 @@
   <ItemDef>
     <ID>Lab</ID>
     <Label>調薬台</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <Components>
       <li>
         <ID>Workbench</ID>
@@ -194,7 +194,7 @@
   <ItemDef>
     <ID>Desk</ID>
     <Label>写本机</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <Components>
       <li>
         <ID>Workbench</ID>

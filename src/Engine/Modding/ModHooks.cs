@@ -43,30 +43,7 @@ internal static partial class ModHooks
         disabled.Clear();
         foreach (var old in contexts) old.Unload();
         contexts.Clear();
-        Register(typeof(KeepFresh));
-        Register(typeof(Item_Torch));
-        Register(typeof(Item_Hoe));
-        Register(typeof(Structure_Mountain));
-        Register(typeof(Faith_Strife));
-        Register(typeof(Faith_Magic));
-        Register(typeof(Faith_Skill));
-        Register(typeof(Faith_Harvest));
-        Register(typeof(Request_Courier));
-        Register(typeof(Request_Expedition));
-        Register(typeof(Request_Flasia));
-        Register(typeof(Item_Expedition));
-        Register(typeof(Item_TreeFurniture));
-        Register(typeof(Item_TreeCoal));
-        Register(typeof(Effect_RestoreParts));
-        Register(typeof(Effect_Enhance));
-        Register(typeof(Effect_Charm));
-        Register(typeof(Effect_Hallucination));
-        Register(typeof(Effect_Blind));
-        Register(typeof(Effect_Miasma));
-        Register(typeof(EnemySkill_CatsEye));
-        Register(typeof(EnemySkill_ShatterHex));
-        Register(typeof(EnemySkill_StealGold));
-        Register(typeof(Trait_IsFairy));
+        foreach (var type in CoreComponents.Registered) Register(type);
         foreach (var pack in ContentPacks.Ordered)
         {
             if (pack.IsCore || !pack.AllowCode) continue;

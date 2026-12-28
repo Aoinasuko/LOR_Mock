@@ -40,18 +40,18 @@
   <ItemDef>
     <ID>Lantern</ID>
     <Label>ランタン</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>LightSource</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
         <ID>Tool</ID>
         <Class>Tool</Class>
         <Appearance>銅の灯具</Appearance>
-        <Power>180</Power>
+        <Power>2000</Power>
         <Price>24</Price>
         <Material>Copper</Material>
         <Weight>650</Weight>
-        <Description>銅のランタンを灯す。耐久25で{power}ターン。灯油瓶で補充。</Description>
+        <Description>灯油瓶1本で{power}ターン。最大5本分。</Description>
         <Handler>Resanagia.Item_Expedition</Handler>
         <ModSettings>
           <Use>Lantern</Use>
@@ -359,7 +359,7 @@
         <Price>8</Price>
         <Material>Wax</Material>
         <Weight>220</Weight>
-        <Description>ランタンに給油する。鞄や装備に塗ると水と冷気から守る。使い切り。</Description>
+        <Description>ランタンに給油する。鞄や装備に塗ると水と冷気から守る。</Description>
         <Handler>Resanagia.Item_Expedition</Handler>
         <ModSettings>
           <Use>LampOil</Use>
@@ -1087,7 +1087,7 @@
   <ItemDef>
     <ID>CrownSeat</ID>
     <Label>虹傘茸の腰掛け</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1112,7 +1112,7 @@
   <ItemDef>
     <ID>CrownHerb</ID>
     <Label>露摘みの吊り鉢</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1126,7 +1126,7 @@
         <Price>40</Price>
         <ModSettings>
           <Use>Herb</Use>
-          <Glyph>v</Glyph>
+          <Glyph>}</Glyph>
           <Color>A4E6AE</Color>
           <Turns>90</Turns>
           <Light>0</Light>
@@ -1137,7 +1137,7 @@
   <ItemDef>
     <ID>CrownBed</ID>
     <Label>花織りの吊り寝台</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1162,7 +1162,7 @@
   <ItemDef>
     <ID>CrownLamp</ID>
     <Label>宙を漂う蛍灯</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>LightSource</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1187,7 +1187,7 @@
   <ItemDef>
     <ID>CrownScope</ID>
     <Label>星見の筒</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1212,7 +1212,7 @@
   <ItemDef>
     <ID>CrownNectar</ID>
     <Label>花蜜の醸造樽</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1237,13 +1237,13 @@
   <ItemDef>
     <ID>CrownDummy</ID>
     <Label>枝組みの稽古人形</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
         <ID>Tool</ID>
         <Class>Tool</Class>
-        <Description>手にした武器か、素手の扱いを鍛える。</Description>
+        <Description>何度打っても壊れない。</Description>
         <Handler>Resanagia.Item_TreeFurniture</Handler>
         <Material>Oak</Material>
         <Power>1</Power>
@@ -1253,7 +1253,6 @@
           <Use>Dummy</Use>
           <Glyph>Y</Glyph>
           <Color>D9BC78</Color>
-          <Turns>10</Turns>
           <Light>0</Light>
         </ModSettings>
       </li>
@@ -1262,7 +1261,7 @@
   <ItemDef>
     <ID>CrownChime</ID>
     <Label>鈴蘭の風鈴</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1287,7 +1286,7 @@
   <ItemDef>
     <ID>CrownAging</ID>
     <Label>風干しの熟成棚</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1312,7 +1311,7 @@
   <ItemDef>
     <ID>CrownHearth</ID>
     <Label>切り株の暖炉</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1337,7 +1336,7 @@
   <ItemDef>
     <ID>CrownGrill</ID>
     <Label>木の葉の焼き台</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1362,7 +1361,7 @@
   <ItemDef>
     <ID>CrownRation</ID>
     <Label>木の実の糧食機</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1387,7 +1386,7 @@
   <ItemDef>
     <ID>CrownWell</ID>
     <Label>樹上のつるべ井戸</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Furniture</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1412,7 +1411,7 @@
   <ItemDef>
     <ID>CrownKiln</ID>
     <Label>根土の炭焼き窯</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>CraftStation</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -1437,7 +1436,7 @@
   <ItemDef>
     <ID>CrownCoal</ID>
     <Label>窯焼きの木炭</Label>
-    <CategoryID>Tool</CategoryID>
+    <CategoryID>Material</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>

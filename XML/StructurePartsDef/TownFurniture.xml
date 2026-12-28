@@ -8,9 +8,7 @@
         <Class>FurniturePlacement</Class>
         <Service>Training</Service>
         <Rooms>
-          <li>Barracks</li>
-          <li>Hall</li>
-          <li>None</li>
+          <li>Guild</li>
         </Rooms>
         <Items>
           <li>CrownDummy</li>
@@ -26,8 +24,7 @@
         <Class>FurniturePlacement</Class>
         <Service>Magic</Service>
         <Rooms>
-          <li>Magic</li>
-          <li>Hall</li>
+          <li>Guild</li>
         </Rooms>
         <Items>
           <li>CrownScope</li>

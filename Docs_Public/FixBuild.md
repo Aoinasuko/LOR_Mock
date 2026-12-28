@@ -152,6 +152,24 @@ _________
 
 施設区画には外周込みで `Width`、`Height` ともに 6 マス以上の床が必要。外周 1 マスは壁か通路になる。扉や売り場の向き `Door` は `North`、`South`、`East`、`West`。品ぞろえを指定する店では `ShopID` に [ShopDef](XML/ShopDesign.md) の ID を入れる。施設種別は店から取得するため、`Kind` は省略する。
 
+ギルド支部は `Houses/li` で指定する。施設の種類を示す欄には `<GuildID>Fighters</GuildID>` のように [GuildDef](../XML/GuildDef/Guilds.xml) の ID だけを書く。`Kind`・`ShopID` との併記、同じ配置内での同一ギルドの重複、露店への指定はできない。開設には室内に担当者を配置できる空き床が必要。固定配置の集落では指定した建物にだけ支部ができる。
+
+```xml
+<Houses>
+  <li>
+    <ID>TrainingHall</ID>
+    <GuildID>Fighters</GuildID>
+    <Z>0</Z>
+    <X>-9</X>
+    <Y>2</Y>
+    <Width>7</Width>
+    <Height>7</Height>
+    <Door>East</Door>
+  </li>
+</Houses>
+```
+
+
 ## 既存の図面を変更する
 
 MOD の `XML/Patches/` に `DefPatch` を置く。次の例では星見やぐらの `Spawns` にタカをもう 1 体追加する。パッチを別の MOD に入れる場合は `StarLoft` を前提 MOD に指定する。

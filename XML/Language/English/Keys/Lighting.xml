@@ -1,0 +1,7 @@
+<Language>
+  <Text key="Light.Slot">Light source</Text>
+  <Text key="Light.Duration">{0}/{1} turns left</Text>
+  <Text key="Light.Empty">Out of fuel</Text>
+  <Text key="Light.OutOfOil">{0} runs out of oil.</Text>
+  <Text key="Light.BurnedOut">{0} burns out.</Text>
+</Language>

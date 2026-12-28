@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Language>
+  <Def id="Blind" name="Blind" />
+  <Def id="Wet" name="Wet" />
+  <Def id="Miasma" name="Miasma" />
+  <Def id="Poison" name="Poison" />
+  <Def id="Paralysis" name="Paralysis" />
+  <Def id="Sleep" name="Sleep" />
+  <Def id="Petrification" name="Petrification" />
+  <Def id="Hallucination" name="Hallucination" />
+</Language>

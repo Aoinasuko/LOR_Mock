@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
   <Def id="Human" name="Human" heritage="An adaptable mind"/>
-  <Def id="Elf" name="Elf" heritage="Long ears and cold-resistant skin"/>
+  <Def id="Elf" name="Elf" heritage="Long ears and a talent for magic"/>
   <Def id="Dwarf" name="Dwarf" heritage="A sturdy torso"/>
   <Def id="Gnome" name="Gnome" heritage="Deep reserves of mana"/>
   <Def id="Hobbit" name="Hobbit" heritage="Strong legs"/>
-  <Def id="Fairy" name="Fairy" heritage="Fine wings and heat-resistant skin"/>
+  <Def id="Fairy" name="Fairy" heritage="Fine translucent wings"/>
   <Def id="Goblin" name="Goblin" heritage="Large eyes adapted to darkness"/>
   <Def id="Orc" name="Orc" heritage="Protruding tusks and broad shoulders"/>
   <Def id="Nymph" name="Nymph" heritage="A clear singing voice"/>

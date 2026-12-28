@@ -62,6 +62,7 @@ internal sealed partial class Adventure
     internal bool BlockRepeat(Keys key, bool shift)
     {
         if (PendingInput) return true;
+        if (page == Page.List && markedPickups != null && (key == Keys.Enter || IsPickupMark(key, shift))) return true;
         // A held menu key must not also activate a row on the next screen.
         if (key is >= Keys.A and <= Keys.Z &&
             page is Page.Title or Page.Create or Page.Pause or Page.Options or Page.List or Page.Actions
@@ -92,7 +93,8 @@ internal sealed partial class Adventure
         (Loc.T("UI.Pause.Toggles.11"), Settings.HighContrast ? Loc.T("UI.Pause.Toggles.12") : Loc.T("UI.Pause.Toggles.13"),
             Loc.T("UI.Pause.Toggles.14")),
         (Loc.T("Settings.Language"), Loc.DisplayName(Settings.Language), Loc.T("Settings.Restart")),
-        (Loc.T("Settings.TraitDetails"), Loc.T(Settings.ShowTraitDetails ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), "")
+        (Loc.T("Settings.TraitDetails"), Loc.T(Settings.ShowTraitDetails ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), ""),
+        (Loc.T("Settings.CreatureBackgrounds"), Loc.T(Settings.ShowCreatureBackgrounds ? "UI.Pause.Toggles.02" : "UI.Pause.Toggles.03"), "")
     ];
 
     bool Apply(Preferences next)
@@ -227,6 +229,7 @@ internal sealed partial class Adventure
 
             (SettingTab.Graphics, 1) => Settings with { HighContrast = !Settings.HighContrast },
             (SettingTab.Graphics, 3) => Settings with { ShowTraitDetails = !Settings.ShowTraitDetails },
+            (SettingTab.Graphics, 4) => Settings with { ShowCreatureBackgrounds = !Settings.ShowCreatureBackgrounds },
             _ => Settings
         };
         if (Apply(changed)) MenuSignal();

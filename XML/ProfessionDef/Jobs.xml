@@ -2,9 +2,6 @@
 <Defs>
   <ProfessionDef>
     <ID>Resident</ID>
-    <BaseAttack>4</BaseAttack>
-    <MaxAttack>7</MaxAttack>
-    <Defense>2</Defense>
     <Colors>
       <li>CFB89F</li>
       <li>CDD8ED</li>
@@ -12,15 +9,12 @@
       <li>A5CDCD</li>
     </Colors>
     <BaseLevel>1</BaseLevel>
-    <Stats>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-    </Stats>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+        <MaxLevel>0</MaxLevel>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -37,7 +31,7 @@
         <SkillID>Cooking</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <AITreeID>Professional</AITreeID>
@@ -49,22 +43,35 @@
       <li>Elf</li>
       <li>Dwarf</li>
     </Races>
-    <BaseAttack>11</BaseAttack>
-    <MaxAttack>11</MaxAttack>
-    <Defense>5</Defense>
     <Colors>
       <li>8ABFFF</li>
     </Colors>
     <BaseLevel>5</BaseLevel>
-    <Stats>
-      <li>12</li>
-      <li>12</li>
-      <li>11</li>
-      <li>10</li>
-      <li>9</li>
-      <li>10</li>
-    </Stats>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -89,29 +96,39 @@
         <SkillID>Bow</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <AITreeID>Professional</AITreeID>
   </ProfessionDef>
   <ProfessionDef>
     <ID>Merchant</ID>
-    <BaseAttack>4</BaseAttack>
-    <MaxAttack>7</MaxAttack>
-    <Defense>2</Defense>
     <Colors>
       <li>FFCA65</li>
     </Colors>
     <BaseLevel>2</BaseLevel>
-    <Stats>
-      <li>9</li>
-      <li>10</li>
-      <li>11</li>
-      <li>12</li>
-      <li>10</li>
-      <li>12</li>
-    </Stats>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+        <MaxLevel>0</MaxLevel>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -128,29 +145,34 @@
         <SkillID>Detection</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <AITreeID>Professional</AITreeID>
   </ProfessionDef>
   <ProfessionDef>
     <ID>Recruit</ID>
-    <BaseAttack>8</BaseAttack>
-    <MaxAttack>8</MaxAttack>
-    <Defense>2</Defense>
     <Colors>
       <li>B3E885</li>
     </Colors>
     <BaseLevel>3</BaseLevel>
-    <Stats>
-      <li>11</li>
-      <li>11</li>
-      <li>11</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-    </Stats>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -171,29 +193,23 @@
         <SkillID>Bow</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <AITreeID>Professional</AITreeID>
   </ProfessionDef>
   <ProfessionDef>
     <ID>Captive</ID>
-    <BaseAttack>4</BaseAttack>
-    <MaxAttack>7</MaxAttack>
-    <Defense>2</Defense>
     <Colors>
       <li>FFADCE</li>
     </Colors>
     <BaseLevel>1</BaseLevel>
-    <Stats>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-      <li>10</li>
-    </Stats>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+        <MaxLevel>0</MaxLevel>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -202,11 +218,7 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-      <li>
-        <SkillID>Breakfall</SkillID>
-        <Level>2</Level>
-      </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <AITreeID>Professional</AITreeID>

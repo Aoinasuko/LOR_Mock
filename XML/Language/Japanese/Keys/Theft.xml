@@ -3,7 +3,6 @@
   <Text key="Skills.Magic">= 魔法 =</Text>
   <Text key="Skills.Actions">= 技能 =</Text>
   <Text key="Skills.NoSpell">未習得</Text>
-  <Text key="Skills.Hint">[Tab] 魔法・技能の切替    フィールドの [N] で全技能の熟練度を確認</Text>
   <Text key="Theft.Name">窃盗</Text>
   <Text key="Theft.Title">窃盗 Lv {0}</Text>
   <Text key="Theft.Items">窃盗    /    {0}</Text>

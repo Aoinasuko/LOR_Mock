@@ -170,7 +170,7 @@
   <Def id="Immortal" name="Blood of Immortality"/>
   <Def id="FishingRod" name="Fishing Rod" appearance="Slender rod" description="Use with bait from the shore of a sea, river or pond."/>
   <Def id="FishingBait" name="Fishing Bait" appearance="Packet of bait" description="Use with a fishing rod. Each cast consumes one bait, even on a miss."/>
-  <Def id="Lantern" name="Lantern" appearance="Copper lamp" description="Burns for {power} turns per 25 durability. Refill with lamp oil."/>
+  <Def id="Lantern" name="Lantern" appearance="Copper lamp" description="{power} turns per flask. Holds five flasks."/>
   <Def id="Rope" name="Hemp rope" appearance="Coiled rope" description="Descend a nearby shaft or cliff up to {power} floors. The rope stays for return trips. If it burns, climbers fall."/>
   <Def id="Tinderbox" name="Tinderbox" appearance="Scorched box" description="Light a cooking fire for {power} turns without a torch."/>
   <Def id="Compass" name="Compass" appearance="Dial with a needle" description="On the surface, find the bearing and distance to the nearest other known settlement."/>
@@ -230,7 +230,7 @@
   <Def id="CrownLamp" name="Floating firefly lamp" description="Lights up the surroundings."/>
   <Def id="CrownScope" name="Skywatch telescope" description="Chart distant lands. Higher floors offer a wider view."/>
   <Def id="CrownNectar" name="Nectar cask" description="Ferment nuts or vegetables into a mana-restoring drink."/>
-  <Def id="CrownDummy" name="Bough dummy" description="Practice with a weapon or bare hands."/>
+  <Def id="CrownDummy" name="Bough dummy" description="It withstands every blow."/>
   <Def id="CrownChime" name="Lily bell" description="Its clear tone grants a protective ward."/>
   <Def id="CrownAging" name="Wind-curing rack" description="Hang meat or fish to cure it."/>
   <Def id="CrownHearth" name="Stump hearth" description="Warms nearby creatures and provides a cooking fire."/>

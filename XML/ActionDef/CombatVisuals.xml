@@ -87,7 +87,7 @@
       <li>
         <ID>CombatStyle</ID>
         <Class>CombatStyle</Class>
-        <SkillID>FireArrow</SkillID>
+        <Builtin>FireArrow</Builtin>
         <Mode>Bolt</Mode>
         <Color>FF8746</Color>
       </li>
@@ -219,7 +219,7 @@
       <li>
         <ID>CombatStyle</ID>
         <Class>CombatStyle</Class>
-        <SkillID>Heal</SkillID>
+        <Builtin>Heal</Builtin>
         <Mode>Burst</Mode>
         <Color>9DF796</Color>
       </li>
@@ -231,7 +231,7 @@
       <li>
         <ID>CombatStyle</ID>
         <Class>CombatStyle</Class>
-        <SkillID>Ward</SkillID>
+        <Builtin>Ward</Builtin>
         <Mode>Burst</Mode>
         <Color>A9CBFF</Color>
       </li>
@@ -243,7 +243,7 @@
       <li>
         <ID>CombatStyle</ID>
         <Class>CombatStyle</Class>
-        <SkillID>Light</SkillID>
+        <Builtin>Light</Builtin>
         <Mode>Burst</Mode>
         <Color>FFEBA5</Color>
       </li>

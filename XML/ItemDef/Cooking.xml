@@ -42,11 +42,11 @@
         <Power>24</Power>
         <Nutrients>
           <li>
-            <Stat>Intellect</Stat>
+            <SkillID>Intelligence</SkillID>
             <Value>14</Value>
           </li>
           <li>
-            <Stat>Dexterity</Stat>
+            <SkillID>Dexterity</SkillID>
             <Value>10</Value>
           </li>
         </Nutrients>
@@ -70,11 +70,11 @@
         <Power>18</Power>
         <Nutrients>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>10</Value>
           </li>
           <li>
-            <Stat>Magic</Stat>
+            <SkillID>Magical</SkillID>
             <Value>4</Value>
           </li>
         </Nutrients>
@@ -98,11 +98,11 @@
         <Power>16</Power>
         <Nutrients>
           <li>
-            <Stat>Endurance</Stat>
+            <SkillID>Endurance</SkillID>
             <Value>8</Value>
           </li>
           <li>
-            <Stat>Charisma</Stat>
+            <SkillID>Charisma</SkillID>
             <Value>6</Value>
           </li>
         </Nutrients>
@@ -126,11 +126,11 @@
         <Power>14</Power>
         <Nutrients>
           <li>
-            <Stat>Magic</Stat>
+            <SkillID>Magical</SkillID>
             <Value>10</Value>
           </li>
           <li>
-            <Stat>Intellect</Stat>
+            <SkillID>Intelligence</SkillID>
             <Value>4</Value>
           </li>
         </Nutrients>
@@ -173,7 +173,7 @@
   <ItemDef>
     <ID>Pot</ID>
     <Label>火皿付きの旅鍋</Label>
-    <CategoryID>Ingredient</CategoryID>
+    <CategoryID>Cookware</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>

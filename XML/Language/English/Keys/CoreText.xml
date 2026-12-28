@@ -17,9 +17,7 @@
   <Text key="Text.Gear.Label.11">Neck</Text>
   <Text key="Text.Gear.Label.12">Pet</Text>
   <Text key="Text.Gear.Details.06">Either ring finger</Text>
-  <Text key="Text.Gear.Details.09">Attack</Text>
   <Text key="Text.Gear.Details.10">Defence</Text>
-  <Text key="Gear.Accuracy">Accuracy</Text>
   <Text key="Gear.Evasion">Evasion</Text>
   <Text key="Gear.Regen">Regeneration</Text>
   <Text key="Gear.SpellPower">Spell power</Text>
@@ -41,7 +39,6 @@
   <Text key="Text.Model.LevelName.01">Surface</Text>
   <Text key="Text.Model.LevelName.02">B{0}</Text>
   <Text key="Text.Model.LevelName.03">F{0}</Text>
-  <Text key="Text.SkillDefinitions.Describe.03">Normal</Text>
   <Text key="Text.AnatomyRules.Detail.01">Undying. Only destruction of the head is fatal.</Text>
   <Text key="Text.AnatomyRules.Detail.02">Loss is instantly fatal.</Text>
   <Text key="Text.AnatomyRules.Detail.03">Reduced sight. Loss of all eyes limits vision to adjacent tiles.</Text>
@@ -79,10 +76,8 @@
   <Text key="Text.SimHealth.Statuses.08">Dizzy</Text>
   <Text key="Text.SimHealth.Statuses.09">Confused</Text>
   <Text key="Text.SimHealth.Statuses.10">Drowsy</Text>
-  <Text key="Text.SimHealth.Statuses.11">Shocked</Text>
   <Text key="Text.SimHealth.Statuses.12">Paralyzed</Text>
   <Text key="Text.SimHealth.Statuses.13">Unconscious</Text>
-  <Text key="Text.SimHealth.Statuses.14">Petrified</Text>
   <Text key="Text.SimHealth.Statuses.15">Ward</Text>
   <Text key="Text.SimHealth.HealthSummary.02">None</Text>
   <Text key="Text.Traps.Where.01">Here</Text>
@@ -109,7 +104,16 @@
   <Text key="Text.Bridges.Description.06">Shaft</Text>
   <Text key="Text.SocietyEquipment.Describe.01">Familiar item. Stats unknown. </Text>
   <Text key="Text.SocietyEquipment.Describe.02">Unidentified. </Text>
-  <Text key="Text.Storeys.Obstruction.03">Place a wall or pillar below, within {0} steps.</Text>
+  <Text key="Text.Storeys.Obstruction.03">No support below.</Text>
   <Text key="Text.Traps.Type.02">A dart can pierce you and cause bleeding.</Text>
-  <Text key="Text.PlantEffects.Amount.03">Coma</Text>
+  <Text key="Text.PlantEffects.Amount.04">{0} {1} turns</Text>
+  <Text key="Text.Mining.Inspect.01">No usable {0}.</Text>
+  <Text key="Text.Construction.Obstruction.01">Too far away.</Text>
+  <Text key="Text.Construction.Obstruction.11">A bridge cannot span this spot.</Text>
+  <Text key="Text.Construction.Obstruction.12">Too far from the bank or bridge.</Text>
+  <Text key="Text.Construction.Obstruction.14">You need open ground or a bridge.</Text>
+  <Text key="Text.Construction.Obstruction.15">You cannot build here.</Text>
+  <Text key="Text.Storeys.Clear.02">You cannot build in water or lava.</Text>
+  <Text key="Text.Storeys.Clear.09">You need level ground or flooring.</Text>
+  <Text key="Text.Storeys.Obstruction.02">The level below does not extend this far.</Text>
 </Language>

@@ -8,6 +8,7 @@
   <Text key="Items.FireOil">Fire Oil</Text>
   <Text key="Items.StormOil">Storm Oil</Text>
   <Text key="Items.Learned">You learned how to use this {0}.</Text>
+  <Text key="Items.Kind.Gold">Gold</Text>
   <Text key="Items.Kind.Weapon">Weapon</Text>
   <Text key="Items.Kind.Armor">Armor</Text>
   <Text key="Items.Kind.Food">Food</Text>

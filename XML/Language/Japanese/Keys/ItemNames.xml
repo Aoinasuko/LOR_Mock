@@ -8,6 +8,7 @@
   <Text key="Items.FireOil">火油</Text>
   <Text key="Items.StormOil">雷油</Text>
   <Text key="Items.Learned">【品物の知識】{0}の使い方を覚えた。</Text>
+  <Text key="Items.Kind.Gold">金貨</Text>
   <Text key="Items.Kind.Weapon">武器</Text>
   <Text key="Items.Kind.Armor">防具</Text>
   <Text key="Items.Kind.Food">食料</Text>

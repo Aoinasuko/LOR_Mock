@@ -8,7 +8,7 @@
   <Text key="Battle.Evade">{0}の攻撃をかわした。</Text>
   <Text key="Battle.Dodged">{0}にかわされた。</Text>
   <Text key="Battle.Evaded">{1}が{0}の攻撃をかわした。</Text>
-  <Text key="Battle.Repeat">{0} ×{1}</Text>
+  <Text key="Battle.Repeat">{0}(x{1})</Text>
   <Text key="Battle.Dizzy">{0}はよろめいた。</Text>
   <Text key="Battle.Follow">{0}が襲いかかった！</Text>
   <Text key="Battle.FireArrow">{0}に火矢を放った。</Text>
@@ -31,9 +31,8 @@
   <Text key="Battle.Mist">{0}の「{1}」が霧となって広がった。</Text>
   <Text key="Battle.Ate">{0}を食べた。</Text>
   <Text key="Battle.Exposed">{0}の{1}を浴びた。</Text>
-  <Text key="Battle.Base">基本強度 {0}</Text>
   <Text key="Battle.Form">（{0}）</Text>
-  <Text key="Battle.NaturalPower">{0}  {1}  基礎{2}×{3}%  頻度{4}%</Text>
+  <Text key="Battle.NaturalRoll">{0}  {1}  ({2})×{3}%  頻度{4}%</Text>
   <Text key="Battle.Part.Core">胴</Text>
   <Text key="Battle.Part.Head">頭</Text>
   <Text key="Battle.Part.Eyes">目</Text>

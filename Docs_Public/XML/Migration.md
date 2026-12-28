@@ -1,6 +1,47 @@
-# v0.12 の XML から移行する
+# 旧版の XML から移行する
 
 [読み込み](Loader.md)　｜　[現行の一覧](Catalog.md)　｜　[組み合わせ例](Components.md)
+
+## Core 60
+
+- [依頼の定義](Fields.md#questdef)から `BonusOneIn` を削除する。`Reward` を指定した追加依頼ではその品1個、省略した依頼では掲示時に抽選した1～3個を渡す。
+- `RequestBoard` を置き換える場合は `BountySlots`、`BountyBaseGold`、`BountyGoldPerLevel` を追加する。[本体の例](../../XML/QuestDef/Requests.xml)では順に5、100、20。
+- `Errand.Rewards` を使うDLLは `Mod.xml` の `Requires` に `<li id="Core" minVersion="60"/>` を指定する。
+- 兵舎で衛兵が応対できるよう、[行動ツリー](Fields.md#npcaitreedef)の `Occupation` では `Serve` を `Patrol` より前に置く。
+
+## Core 59
+
+- [松明とランタン](Equipment.md#光源)は光源枠に装備する。松明の `Power` を燃焼ターン数、ランタンの `Power` を灯油瓶1本分のターン数にする。`WearSlot.LightSource` を使うDLLでは `Mod.xml` の `Requires` に `<li id="Core" minVersion="59"/>` を指定する。
+- [製法の材料](Lists.md#材料と指導者)は用途に合う公開IDを使う。材料候補と主材の重複や、[アイテムの効能](Lists.md#アイテムの効能)の同時指定は読み込み時に検査する。
+- [来歴・種族・能力](Inheritance.md#本体の親を使う)は親から値を受け継げる。効果の `ItemName` は `Label` と同じとき、内蔵の行動技能の `Talent` は技能IDと同じときに省略できる。既存の明示指定も使える。
+- DLLの公開型は `Resanagia` 名前空間にある。[実装の参照先](Components.md#部品の選び方)を種別ごとに探せる。
+
+## 能力・技能と通常攻撃を Core 58 に移す
+
+1. [種族](Races.md) の初期能力を `SkillBaseValues` に書く。知力は `Intelligence`、魔力は `Magical`、魅力は `Charisma`。適性には [SkillDef](Skills.md) のIDを使う。
+2. `NPCDef` と `ProfessionDef` の `StatOffsets` と旧 `Proficiencies` を [SkillOffsets](Lists.md#1件が複数の値を持つ場合) にまとめる。能力補正と初期技能にそれぞれ `SkillID` と `Level` を書く。技や魔法の習得は `Abilities` などの `ActionID` で指定する。
+3. 食材の `Nutrients/li` と信仰の `Skills/li` も `SkillID` を使う。栄養は `Value`、信仰度の間隔は `Every` を併記する。
+4. 書道、受け身、個別呪文の技能参照を削除する。詠唱は `Casting` を参照する。製本や魔法商人の候補になる属性攻撃には `ElementAttack` 内で `TraditionalSpell` を true にする。
+5. DLLの `Skill_Behavior.Training` は1レベル分を1000とする。[訓練の例](Skills.md)に合わせて再ビルドする。
+
+6. 武器・防具の `ItemDef` には命中力を `AccuracyValue`、回避力を `DodgeValue` として書く。防具が守る部位の防御力は `PartsDefenceValue`、盾などによる全身の防御力は `DefenceValue` を使う。
+7. 毒・麻痺・睡眠・石化・幻覚の定義は [StatusDef](StatusesAndActions.md) の `Poison`、`Paralysis`、`Sleep`、`Petrification`、`Hallucination` を参照する。
+
+### HP・MP と物理補正
+
+`NPCDef` の `HP`・`MaxHP`・`MP` と `BodyDef` の `VitalRate` を削除する。全体HPとMPは共通式に種族の `HPRate`・`MPRate` と効果の補正を適用する。部位の `HPRate` は残す。
+
+| 旧項目 | Core 58 の指定先 |
+| --- | --- |
+| 生物と職業の `Defense`、`Evasion` | `DefenceValue`、`DodgeValue` |
+| 生物と職業の `DamageBonus`、`MaxDamageBonus` | `AttackDiceBonus` の `Level`、`MaxLevel` |
+| 技ごとの `DamageBonus` | `AttackSetDef/Methods/li/AttackDiceBonus` |
+| 物理ダメージの固定値補正 | `AttackDamageBonus` |
+| 装備の `Stat` | `Kind` を `Skill` にして `TargetID` に能力IDを指定 |
+
+v0.13 の `BaseAttack` と `MaxAttack` はそれぞれ7を引いて生物の共通補正にする。個々の攻撃は `Power` から旧 `BaseAttack` を引く。通常攻撃を [AttackSetDef](../../XML/AttackSetDef/AttackMethods_NPC.xml) にまとめて `NPCDef/AttackSetID` で参照する。戦闘中の `CombatStat.Damage` は防御適用前のダメージを指す。
+
+## v0.12 の XML から v0.13 に移す
 
 型・ID・参照先をまとめて変更する。たとえば `CreatureDef` を `NPCDef` に、`FormulaDef` と `AbilityDef` を `ActionDef` に移す。魔法書と NPC の両方で `ActionID` を使う。旧型をそのまま置くと起動時にエラーになる。
 

@@ -2,7 +2,7 @@ namespace Resanagia;
 
 internal delegate void GenerationTask(Action<GenerationProgress>? report);
 
-internal readonly record struct GenerationProgress(string Stage, int Completed, int Total)
+internal readonly partial record struct GenerationProgress
 {
     internal void Draw(Grid grid)
     {

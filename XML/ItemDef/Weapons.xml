@@ -71,7 +71,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>10</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>14</Price>
         <Weight>1250</Weight>
         <AttackSetID>Sword</AttackSetID>
@@ -103,7 +103,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>12</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>18</Price>
         <Weight>1800</Weight>
         <AttackSetID>Longsword</AttackSetID>
@@ -129,7 +129,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>15</DiceSides>
         <DiceBonus>3</DiceBonus>
-        <Accuracy>5</Accuracy>
+        <AccuracyValue>5</AccuracyValue>
         <Price>25</Price>
         <Weight>2600</Weight>
         <AttackSetID>Greatsword</AttackSetID>
@@ -158,7 +158,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>8</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>18</Price>
         <Weight>900</Weight>
         <AttackSetID>Katana</AttackSetID>
@@ -187,7 +187,7 @@
         <DiceCount>2</DiceCount>
         <DiceSides>3</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>12</Price>
         <Weight>320</Weight>
         <AttackSetID>Dagger</AttackSetID>
@@ -219,7 +219,7 @@
         <DiceCount>2</DiceCount>
         <DiceSides>4</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>15</Price>
         <Weight>1200</Weight>
         <AttackSetID>Slash</AttackSetID>
@@ -248,7 +248,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>10</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>12</Price>
         <Weight>750</Weight>
         <AttackSetID>Slash</AttackSetID>
@@ -277,7 +277,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>12</DiceSides>
         <DiceBonus>2</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>20</Price>
         <Weight>1900</Weight>
         <AttackSetID>Longsword</AttackSetID>
@@ -303,7 +303,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>10</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>13</Price>
         <Weight>390</Weight>
         <AttackSetID>Dagger</AttackSetID>
@@ -326,7 +326,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>4</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Price>10</Price>
         <Weight>600</Weight>
         <AttackSetID>Staff</AttackSetID>
@@ -355,7 +355,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>6</DiceSides>
         <DiceBonus>2</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>14</Price>
         <Weight>1500</Weight>
         <AttackSetID>Mace</AttackSetID>
@@ -387,7 +387,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>8</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>13</Price>
         <Weight>1400</Weight>
         <AttackSetID>Hammer</AttackSetID>
@@ -419,7 +419,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>15</DiceSides>
         <DiceBonus>2</DiceBonus>
-        <Accuracy>5</Accuracy>
+        <AccuracyValue>5</AccuracyValue>
         <Price>22</Price>
         <Weight>3200</Weight>
         <AttackSetID>Hammer</AttackSetID>
@@ -448,7 +448,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>8</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>13</Price>
         <Weight>1250</Weight>
         <AttackSetID>Spear</AttackSetID>
@@ -477,7 +477,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>10</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>17</Price>
         <Weight>2000</Weight>
         <AttackSetID>Halberd</AttackSetID>
@@ -503,7 +503,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>8</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>15</Price>
         <Weight>1450</Weight>
         <AttackSetID>Halberd</AttackSetID>
@@ -532,7 +532,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>12</DiceSides>
         <DiceBonus>2</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Price>21</Price>
         <Weight>2700</Weight>
         <AttackSetID>Spear</AttackSetID>
@@ -561,7 +561,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>10</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>12</Accuracy>
+        <AccuracyValue>12</AccuracyValue>
         <Range>10</Range>
         <Price>18</Price>
         <Weight>1200</Weight>
@@ -588,7 +588,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>6</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>20</Accuracy>
+        <AccuracyValue>20</AccuracyValue>
         <Range>8</Range>
         <Price>16</Price>
         <Weight>800</Weight>
@@ -615,7 +615,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>15</DiceSides>
         <DiceBonus>0</DiceBonus>
-        <Accuracy>5</Accuracy>
+        <AccuracyValue>5</AccuracyValue>
         <Range>14</Range>
         <Price>22</Price>
         <Weight>1800</Weight>
@@ -642,7 +642,7 @@
         <DiceCount>1</DiceCount>
         <DiceSides>12</DiceSides>
         <DiceBonus>2</DiceBonus>
-        <Accuracy>5</Accuracy>
+        <AccuracyValue>5</AccuracyValue>
         <Range>12</Range>
         <Price>25</Price>
         <Weight>2000</Weight>

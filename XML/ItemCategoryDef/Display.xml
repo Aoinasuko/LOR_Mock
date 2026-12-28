@@ -2,11 +2,13 @@
 <Defs>
   <ItemCategoryDef>
     <ID>Weapon</ID>
+    <Label>武器</Label>
     <Glyph>)</Glyph>
     <ParentCategoryID>Equipment</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Armor</ID>
+    <Label>防具</Label>
     <Glyph>]</Glyph>
     <ParentCategoryID>Equipment</ParentCategoryID>
   </ItemCategoryDef>
@@ -28,6 +30,7 @@
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Gold</ID>
+    <Label>通貨</Label>
     <Glyph>$</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
@@ -44,10 +47,12 @@
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Torch</ID>
+    <ParentCategoryID>LightSource</ParentCategoryID>
     <Glyph>i</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Material</ID>
+    <Label>素材</Label>
     <Glyph>*</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
@@ -72,10 +77,12 @@
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Ingredient</ID>
+    <Label>食材</Label>
     <Glyph>k</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Tool</ID>
+    <Label>ツール</Label>
     <Glyph>:</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
@@ -84,7 +91,7 @@
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Seed</ID>
-    <Glyph>s</Glyph>
+    <Glyph>(</Glyph>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Wand</ID>

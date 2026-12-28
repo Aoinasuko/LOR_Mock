@@ -27,19 +27,11 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>3</BaseLevel>
-    <HP>12</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -48,31 +40,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>107</Min>
       <Max>117</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Venom</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>48</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantSpider</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GiantAshSpider</ID>
@@ -97,19 +70,35 @@
       </li>
     </Abilities>
     <BaseLevel>9</BaseLevel>
-    <HP>18</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -118,31 +107,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>116</Min>
       <Max>126</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Venom</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>48</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantSpider</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GiantAnt</ID>
@@ -159,19 +129,15 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>2</BaseLevel>
-    <HP>11</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -180,31 +146,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>82</Min>
       <Max>92</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantAnt</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GiantRedAnt</ID>
@@ -224,19 +171,11 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>5</BaseLevel>
-    <HP>14</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -245,31 +184,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>101</Min>
       <Max>111</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantAnt</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GiantFireAnt</ID>
@@ -289,19 +209,27 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>2</Tier>
     <BaseLevel>7</BaseLevel>
-    <HP>16</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -310,37 +238,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>114</Min>
       <Max>124</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>AgonyBite</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>33</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>15</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>12</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantFireAnt</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>KillerBee</ID>
@@ -361,19 +264,15 @@
     <Flies>true</Flies>
     <Tier>1</Tier>
     <BaseLevel>5</BaseLevel>
-    <HP>14</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -382,31 +281,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>131</Min>
       <Max>141</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>ToxicSting</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>6</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcKillerBee</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GenoBee</ID>
@@ -427,19 +307,35 @@
     <Flies>true</Flies>
     <Tier>2</Tier>
     <BaseLevel>12</BaseLevel>
-    <HP>21</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -448,31 +344,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>144</Min>
       <Max>154</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>ToxicSting</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcKillerBee</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>RagnaBee</ID>
@@ -500,19 +377,35 @@
       </li>
     </Abilities>
     <BaseLevel>21</BaseLevel>
-    <HP>30</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>13</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>3</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>12</Level>
@@ -521,31 +414,12 @@
         <SkillID>Evasion</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>150</Min>
       <Max>160</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>ToxicSting</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>9</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcKillerBee</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Bat</ID>
@@ -562,19 +436,15 @@
     <Flies>true</Flies>
     <Tier>1</Tier>
     <BaseLevel>1</BaseLevel>
-    <HP>10</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -583,31 +453,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>118</Min>
       <Max>128</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>3</Power>
-        <Weight>33</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>12</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GiantBat</ID>
@@ -624,19 +475,15 @@
     <Flies>true</Flies>
     <Tier>1</Tier>
     <BaseLevel>4</BaseLevel>
-    <HP>13</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -645,31 +492,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>133</Min>
       <Max>143</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>BloodFangs</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>59</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>3</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>11</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantBat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>DragonBat</ID>
@@ -689,19 +517,35 @@
     <Flies>true</Flies>
     <Tier>2</Tier>
     <BaseLevel>13</BaseLevel>
-    <HP>22</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -710,31 +554,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>139</Min>
       <Max>149</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>BloodFangs</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>59</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>5</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>11</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantBat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>VampireFamiliar</ID>
@@ -760,19 +585,35 @@
       </li>
     </Abilities>
     <BaseLevel>26</BaseLevel>
-    <HP>35</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>2</Defense>
-    <MP>16</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>3</li>
-      <li>2</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -781,31 +622,12 @@
         <SkillID>Evasion</SkillID>
         <Level>12</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>148</Min>
       <Max>158</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>BloodFangs</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>59</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>8</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>10</Power>
-        <Weight>11</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantBat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Pyrolisk</ID>
@@ -829,19 +651,35 @@
       </li>
     </Abilities>
     <BaseLevel>12</BaseLevel>
-    <HP>21</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>-1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -850,31 +688,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>94</Min>
       <Max>104</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Basilisk</ID>
@@ -898,19 +717,27 @@
       </li>
     </Abilities>
     <BaseLevel>17</BaseLevel>
-    <HP>26</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>1</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -919,31 +746,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>104</Min>
       <Max>114</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>8</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Cockatrice</ID>
@@ -966,19 +774,31 @@
       </li>
     </Abilities>
     <BaseLevel>24</BaseLevel>
-    <HP>33</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>15</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>3</li>
-      <li>0</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>14</Level>
@@ -987,31 +807,12 @@
         <SkillID>Evasion</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>111</Min>
       <Max>121</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>9</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Jackal</ID>
@@ -1030,19 +831,11 @@
       <li>SmallPack</li>
     </Traits>
     <BaseLevel>2</BaseLevel>
-    <HP>11</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -1051,31 +844,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>109</Min>
       <Max>119</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Warg</ID>
@@ -1094,19 +868,35 @@
     <Cycle>Nocturnal</Cycle>
     <Tier>2</Tier>
     <BaseLevel>11</BaseLevel>
-    <HP>20</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>8</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -1115,31 +905,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>117</Min>
       <Max>127</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Werewolf</ID>
@@ -1162,19 +933,31 @@
       <li>Regeneration</li>
     </Traits>
     <BaseLevel>15</BaseLevel>
-    <HP>24</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>1</Defense>
-    <MP>10</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -1183,31 +966,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>119</Min>
       <Max>129</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>42</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcWerewolf</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>FireHound</ID>
@@ -1233,19 +997,31 @@
       <Fire>10</Fire>
     </ElementDef>
     <BaseLevel>13</BaseLevel>
-    <HP>22</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -1254,31 +1030,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>IceHound</ID>
@@ -1306,19 +1063,31 @@
       <Cold>10</Cold>
     </ElementDef>
     <BaseLevel>14</BaseLevel>
-    <HP>23</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>10</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -1327,31 +1096,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>109</Min>
       <Max>119</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>LightningHound</ID>
@@ -1379,19 +1129,31 @@
       <Lightning>10</Lightning>
     </ElementDef>
     <BaseLevel>16</BaseLevel>
-    <HP>25</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>1</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>2</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -1400,31 +1162,12 @@
         <SkillID>Evasion</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>135</Min>
       <Max>145</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>PoisonHound</ID>
@@ -1452,19 +1195,31 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>18</BaseLevel>
-    <HP>27</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>12</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -1473,31 +1228,12 @@
         <SkillID>Evasion</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>115</Min>
       <Max>125</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>MindHound</ID>
@@ -1525,19 +1261,31 @@
       <Mental>10</Mental>
     </ElementDef>
     <BaseLevel>22</BaseLevel>
-    <HP>31</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>14</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>0</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>13</Level>
@@ -1546,31 +1294,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>111</Min>
       <Max>121</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>ChaosHound</ID>
@@ -1598,19 +1327,35 @@
       <Chaos>10</Chaos>
     </ElementDef>
     <BaseLevel>27</BaseLevel>
-    <HP>36</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>16</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>3</li>
-      <li>1</li>
-      <li>3</li>
-      <li>3</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -1619,31 +1364,12 @@
         <SkillID>Evasion</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>118</Min>
       <Max>128</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>FloatingEye</ID>
@@ -1663,19 +1389,27 @@
       </li>
     </Abilities>
     <BaseLevel>3</BaseLevel>
-    <HP>12</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>19</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-3</li>
-      <li>2</li>
-      <li>4</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-3</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1684,25 +1418,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>56</Min>
       <Max>66</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>75</Weight>
-      </li>
-      <li>
-        <MethodID>Whip</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFloatingEye</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>IceEye</ID>
@@ -1725,19 +1446,39 @@
       </li>
     </Abilities>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>26</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-2</li>
-      <li>3</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -1746,25 +1487,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>68</Min>
       <Max>78</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>75</Weight>
-      </li>
-      <li>
-        <MethodID>Whip</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFloatingEye</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>ChaosEye</ID>
@@ -1787,19 +1515,39 @@
       </li>
     </Abilities>
     <BaseLevel>23</BaseLevel>
-    <HP>32</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>39</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>-1</li>
-      <li>5</li>
-      <li>6</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>12</Level>
@@ -1808,25 +1556,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>80</Min>
       <Max>90</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>75</Weight>
-      </li>
-      <li>
-        <MethodID>Whip</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFloatingEye</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>ReflectEye</ID>
@@ -1851,19 +1586,39 @@
       </li>
     </Abilities>
     <BaseLevel>28</BaseLevel>
-    <HP>37</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>44</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>4</li>
-      <li>-1</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -1872,25 +1627,12 @@
         <SkillID>Evasion</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>87</Min>
       <Max>97</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>9</Power>
-        <Weight>75</Weight>
-      </li>
-      <li>
-        <MethodID>Whip</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFloatingEye</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>SaberToothedTiger</ID>
@@ -1908,19 +1650,35 @@
     <Tier>4</Tier>
     <Boss>true</Boss>
     <BaseLevel>24</BaseLevel>
-    <HP>33</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>15</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>3</li>
-      <li>2</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>14</Level>
@@ -1929,31 +1687,12 @@
         <SkillID>Evasion</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>137</Min>
       <Max>147</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Goblin</ID>
@@ -1968,19 +1707,15 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>60</EquipRate>
     <BaseLevel>1</BaseLevel>
-    <HP>10</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1993,31 +1728,12 @@
         <SkillID>Sword</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>91</Min>
       <Max>101</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>3</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GoblinWarrior</ID>
@@ -2035,19 +1751,23 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>6</BaseLevel>
-    <HP>18</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -2060,31 +1780,12 @@
         <SkillID>Sword</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>95</Min>
       <Max>105</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GoblinMage</ID>
@@ -2108,19 +1809,39 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>9</BaseLevel>
-    <HP>18</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>25</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-1</li>
-      <li>3</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -2133,31 +1854,12 @@
         <SkillID>Mace</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>90</Min>
       <Max>100</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>4</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GoblinFencer</ID>
@@ -2176,19 +1878,31 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>13</BaseLevel>
-    <HP>22</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -2201,31 +1915,12 @@
         <SkillID>Sword</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Hobgoblin</ID>
@@ -2247,19 +1942,31 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>17</BaseLevel>
-    <HP>26</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>1</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>-1</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -2272,31 +1979,12 @@
         <SkillID>Sword</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>94</Min>
       <Max>104</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Halfling</ID>
@@ -2313,19 +2001,15 @@
       </li>
     </Abilities>
     <BaseLevel>3</BaseLevel>
-    <HP>12</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -2334,31 +2018,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>114</Min>
       <Max>124</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>3</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>HalflingWarrior</ID>
@@ -2380,19 +2045,27 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>40</EquipRate>
     <BaseLevel>8</BaseLevel>
-    <HP>21</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>3</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -2405,31 +2078,12 @@
         <SkillID>Sword</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>108</Min>
       <Max>118</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>HalflingMage</ID>
@@ -2455,19 +2109,35 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>40</EquipRate>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>26</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-      <li>3</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -2480,31 +2150,12 @@
         <SkillID>Mace</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>102</Min>
       <Max>112</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Lizardfolk</ID>
@@ -2523,19 +2174,31 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>16</BaseLevel>
-    <HP>33</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>4</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -2548,31 +2211,12 @@
         <SkillID>Sword</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>109</Min>
       <Max>119</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>MindFlayer</ID>
@@ -2602,19 +2246,35 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>29</BaseLevel>
-    <HP>38</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>45</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>4</li>
-      <li>0</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -2627,31 +2287,12 @@
         <SkillID>Mace</SkillID>
         <Level>17</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>99</Min>
       <Max>109</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>9</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Moss</ID>
@@ -2667,19 +2308,15 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>1</BaseLevel>
-    <HP>10</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -2688,25 +2325,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>59</Min>
       <Max>69</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Hypha</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>70</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>3</Power>
-        <Weight>30</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcMoss</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>RedMoss</ID>
@@ -2725,19 +2349,19 @@
       <li>WardFire</li>
     </Traits>
     <BaseLevel>6</BaseLevel>
-    <HP>15</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>0</li>
-      <li>-2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -2746,31 +2370,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>69</Min>
       <Max>79</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>FireBrawl</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Hypha</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>42</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedMoss</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>BlueMoss</ID>
@@ -2789,19 +2394,27 @@
       <li>WardCold</li>
     </Traits>
     <BaseLevel>7</BaseLevel>
-    <HP>16</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-2</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -2810,31 +2423,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>71</Min>
       <Max>81</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>ColdBrawl</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Hypha</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>42</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBlueMoss</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Slime</ID>
@@ -2850,19 +2444,15 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>1</Tier>
     <BaseLevel>1</BaseLevel>
-    <HP>10</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-3</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -2871,31 +2461,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>54</Min>
       <Max>64</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Blob</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>56</Weight>
-      </li>
-      <li>
-        <MethodID>Engulf</MethodID>
-        <PartID>Core</PartID>
-        <Power>3</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSlime</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>AcidSlime</ID>
@@ -2914,19 +2485,27 @@
       <li>CounterPoison</li>
     </Traits>
     <BaseLevel>8</BaseLevel>
-    <HP>17</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-2</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -2935,37 +2514,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>66</Min>
       <Max>76</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>PoisonBrawl</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Blob</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Engulf</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>18</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcAcidSlime</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>GelatinousCube</ID>
@@ -2984,19 +2538,35 @@
       <li>TouchRefParalysis</li>
     </Traits>
     <BaseLevel>16</BaseLevel>
-    <HP>33</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>4</li>
-      <li>-2</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -3005,37 +2575,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>63</Min>
       <Max>73</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>PoisonBrawl</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Blob</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Engulf</MethodID>
-        <PartID>Core</PartID>
-        <Power>9</Power>
-        <Weight>18</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcAcidSlime</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Nymph</ID>
@@ -3060,19 +2605,35 @@
       <li>WardCold</li>
     </Traits>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>26</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-      <li>3</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -3081,37 +2642,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>107</Min>
       <Max>117</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>SleepTouch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>39</Weight>
-      </li>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>39</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>17</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>5</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcNymph</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>WaterNymph</ID>
@@ -3137,19 +2673,35 @@
       </li>
     </Abilities>
     <BaseLevel>14</BaseLevel>
-    <HP>23</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>30</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>4</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -3158,31 +2710,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>102</Min>
       <Max>112</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>WindNymph</ID>
@@ -3211,19 +2744,39 @@
       </li>
     </Abilities>
     <BaseLevel>20</BaseLevel>
-    <HP>29</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>36</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>2</li>
-      <li>2</li>
-      <li>4</li>
-      <li>6</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -3232,31 +2785,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>131</Min>
       <Max>141</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Orc</ID>
@@ -3271,19 +2805,27 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>4</BaseLevel>
-    <HP>15</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>2</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -3296,31 +2838,12 @@
         <SkillID>Sword</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>80</Min>
       <Max>90</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>4</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>OrcWarrior</ID>
@@ -3339,19 +2862,31 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>12</BaseLevel>
-    <HP>27</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>-1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -3364,31 +2899,12 @@
         <SkillID>Sword</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>87</Min>
       <Max>97</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>OrcMage</ID>
@@ -3412,19 +2928,39 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>16</BaseLevel>
-    <HP>33</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>32</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>4</li>
-      <li>-1</li>
-      <li>4</li>
-      <li>5</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -3437,31 +2973,12 @@
         <SkillID>Mace</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>88</Min>
       <Max>98</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>OrcBerserker</ID>
@@ -3487,19 +3004,35 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>24</BaseLevel>
-    <HP>45</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>15</MP>
-    <StatOffsets>
-      <li>5</li>
-      <li>5</li>
-      <li>1</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>14</Level>
@@ -3512,31 +3045,12 @@
         <SkillID>Sword</SkillID>
         <Level>15</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>113</Min>
       <Max>123</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>9</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>FlareSnake</ID>
@@ -3556,19 +3070,27 @@
     <ColdBlooded>true</ColdBlooded>
     <Tier>3</Tier>
     <BaseLevel>19</BaseLevel>
-    <HP>28</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>12</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -3577,31 +3099,12 @@
         <SkillID>Evasion</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>FlareBite</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>53</Weight>
-      </li>
-      <li>
-        <MethodID>Coil</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>29</Weight>
-      </li>
-      <li>
-        <MethodID>TailTip</MethodID>
-        <PartID>TailTip</PartID>
-        <Power>8</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFlareSnake</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Imp</ID>
@@ -3620,19 +3123,11 @@
     </Traits>
     <HistoryMagic>1</HistoryMagic>
     <BaseLevel>4</BaseLevel>
-    <HP>13</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -3641,31 +3136,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>108</Min>
       <Max>118</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>4</Power>
-        <Weight>44</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>5</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcImp</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Gremlin</ID>
@@ -3685,19 +3161,35 @@
     </Traits>
     <HistoryMagic>1</HistoryMagic>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>8</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -3706,31 +3198,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>114</Min>
       <Max>124</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>44</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcImp</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Tengu</ID>
@@ -3753,19 +3226,31 @@
       </li>
     </Abilities>
     <BaseLevel>19</BaseLevel>
-    <HP>28</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>12</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -3774,31 +3259,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>125</Min>
       <Max>135</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>44</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>8</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcImp</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Gargoyle</ID>
@@ -3819,19 +3285,35 @@
     </Traits>
     <HistoryMagic>2</HistoryMagic>
     <BaseLevel>28</BaseLevel>
-    <HP>51</HP>
-    <BaseAttack>10</BaseAttack>
-    <Defense>4</Defense>
-    <MP>17</MP>
-    <StatOffsets>
-      <li>5</li>
-      <li>6</li>
-      <li>-1</li>
-      <li>4</li>
-      <li>3</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>16</Level>
@@ -3840,31 +3322,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>84</Min>
       <Max>94</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>10</Power>
-        <Weight>44</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>9</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>11</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcImp</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Vulture</ID>
@@ -3882,19 +3345,35 @@
     <Flies>true</Flies>
     <Tier>2</Tier>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>8</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -3903,31 +3382,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>123</Min>
       <Max>133</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>16</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcVulture</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>RedDragon</ID>
@@ -3954,19 +3414,35 @@
       </li>
     </Abilities>
     <BaseLevel>28</BaseLevel>
-    <HP>51</HP>
-    <BaseAttack>10</BaseAttack>
-    <Defense>4</Defense>
-    <MP>44</MP>
-    <StatOffsets>
-      <li>5</li>
-      <li>6</li>
-      <li>0</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -3975,37 +3451,12 @@
         <SkillID>Evasion</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>99</Min>
       <Max>109</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>9</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>11</Power>
-        <Weight>19</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>10</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedDragon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>IceDragon</ID>
@@ -4031,19 +3482,35 @@
       </li>
     </Abilities>
     <BaseLevel>29</BaseLevel>
-    <HP>52</HP>
-    <BaseAttack>10</BaseAttack>
-    <Defense>4</Defense>
-    <MP>45</MP>
-    <StatOffsets>
-      <li>5</li>
-      <li>6</li>
-      <li>0</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>15</Level>
@@ -4052,37 +3519,12 @@
         <SkillID>Evasion</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>98</Min>
       <Max>108</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>9</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>11</Power>
-        <Weight>19</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>10</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedDragon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>LightningDragon</ID>
@@ -4107,19 +3549,39 @@
       </li>
     </Abilities>
     <BaseLevel>33</BaseLevel>
-    <HP>58</HP>
-    <BaseAttack>11</BaseAttack>
-    <Defense>4</Defense>
-    <MP>49</MP>
-    <StatOffsets>
-      <li>6</li>
-      <li>6</li>
-      <li>1</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>17</Level>
@@ -4128,37 +3590,12 @@
         <SkillID>Evasion</SkillID>
         <Level>13</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>119</Min>
       <Max>129</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>11</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>10</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>12</Power>
-        <Weight>19</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>11</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedDragon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>PoisonDragon</ID>
@@ -4184,19 +3621,35 @@
       </li>
     </Abilities>
     <BaseLevel>31</BaseLevel>
-    <HP>55</HP>
-    <BaseAttack>11</BaseAttack>
-    <Defense>4</Defense>
-    <MP>47</MP>
-    <StatOffsets>
-      <li>6</li>
-      <li>6</li>
-      <li>0</li>
-      <li>6</li>
-      <li>7</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>16</Level>
@@ -4205,37 +3658,12 @@
         <SkillID>Evasion</SkillID>
         <Level>11</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>98</Min>
       <Max>108</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>11</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>10</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>12</Power>
-        <Weight>19</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>11</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedDragon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>ChaosDragon</ID>
@@ -4259,19 +3687,39 @@
       </li>
     </Abilities>
     <BaseLevel>41</BaseLevel>
-    <HP>70</HP>
-    <BaseAttack>13</BaseAttack>
-    <Defense>5</Defense>
-    <MP>57</MP>
-    <StatOffsets>
-      <li>7</li>
-      <li>7</li>
-      <li>1</li>
-      <li>7</li>
-      <li>8</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>8</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>6</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>21</Level>
@@ -4280,37 +3728,12 @@
         <SkillID>Evasion</SkillID>
         <Level>15</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>113</Min>
       <Max>123</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>13</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>12</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>14</Power>
-        <Weight>19</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>13</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRedDragon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Fae</ID>
@@ -4341,19 +3764,27 @@
     </Abilities>
     <HistoryMagic>2</HistoryMagic>
     <BaseLevel>4</BaseLevel>
-    <HP>13</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>20</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>2</li>
-      <li>4</li>
-      <li>2</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -4362,31 +3793,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>121</Min>
       <Max>131</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>3</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>5</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFae</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>FireFairy</ID>
@@ -4418,19 +3830,39 @@
     </Abilities>
     <HistoryMagic>2</HistoryMagic>
     <BaseLevel>12</BaseLevel>
-    <HP>21</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>28</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>3</li>
-      <li>5</li>
-      <li>2</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -4439,31 +3871,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>128</Min>
       <Max>138</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFae</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>IceFairy</ID>
@@ -4495,19 +3908,39 @@
     </Abilities>
     <HistoryMagic>2</HistoryMagic>
     <BaseLevel>13</BaseLevel>
-    <HP>22</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>29</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>3</li>
-      <li>5</li>
-      <li>2</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -4516,31 +3949,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>124</Min>
       <Max>134</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFae</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>FairyWarrior</ID>
@@ -4574,19 +3988,39 @@
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
     <BaseLevel>20</BaseLevel>
-    <HP>39</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>36</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>4</li>
-      <li>1</li>
-      <li>4</li>
-      <li>6</li>
-      <li>2</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -4599,31 +4033,12 @@
         <SkillID>Mace</SkillID>
         <Level>13</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>123</Min>
       <Max>133</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>9</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>10</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcFae</AttackSetID>
   </NPCDef>
   <NPCDef AbstractID="DevilBase" Parents="MonsterBase">
     <Lineage>Demon</Lineage>
@@ -4642,19 +4057,27 @@
       </li>
     </Abilities>
     <BaseLevel>16</BaseLevel>
-    <HP>29</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>32</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>2</li>
-      <li>3</li>
-      <li>4</li>
-      <li>8</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>8</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -4663,31 +4086,12 @@
         <SkillID>Evasion</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>45</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>7</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcCharmingDevil</AttackSetID>
   </NPCDef>
   <NPCDef Parents="CharmingDevil">
     <ID>Succubus</ID>
@@ -4724,19 +4128,31 @@
     <Color>FF9957</Color>
     <Tier>4</Tier>
     <BaseLevel>22</BaseLevel>
-    <HP>42</HP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
-    <MP>35</MP>
-    <StatOffsets>
-      <li>5</li>
-      <li>4</li>
-      <li>0</li>
-      <li>1</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>13</Level>
@@ -4745,31 +4161,12 @@
         <SkillID>Evasion</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>98</Min>
       <Max>108</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>9</Power>
-        <Weight>50</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcLesserDemon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="VolcanicDevil">
     <ID>GreaterDemon</ID>
@@ -4781,19 +4178,39 @@
     <Color>F64B58</Color>
     <Tier>5</Tier>
     <BaseLevel>34</BaseLevel>
-    <HP>65</HP>
-    <BaseAttack>13</BaseAttack>
-    <Defense>5</Defense>
-    <MP>48</MP>
-    <StatOffsets>
-      <li>9</li>
-      <li>8</li>
-      <li>1</li>
-      <li>5</li>
-      <li>6</li>
-      <li>2</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>9</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>8</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>6</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>20</Level>
@@ -4802,31 +4219,12 @@
         <SkillID>Evasion</SkillID>
         <Level>12</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>105</Min>
       <Max>115</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>14</Power>
-        <Weight>45</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>11</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>12</Power>
-        <Weight>30</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGreaterDemon</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>HumanZombie</ID>
@@ -4849,19 +4247,15 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>2</BaseLevel>
-    <HP>11</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -4870,31 +4264,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>59</Min>
       <Max>69</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>47</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcHumanZombie</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>ElfZombie</ID>
@@ -4919,19 +4294,27 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>8</BaseLevel>
-    <HP>17</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>0</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-1</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -4944,31 +4327,12 @@
         <SkillID>Sword</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>77</Min>
       <Max>87</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>47</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>6</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcHumanZombie</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>DwarfZombie</ID>
@@ -4994,19 +4358,35 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>10</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>8</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>-2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -5019,31 +4399,12 @@
         <SkillID>Sword</SkillID>
         <Level>8</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>62</Min>
       <Max>72</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>47</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcHumanZombie</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Skeleton</ID>
@@ -5066,19 +4427,15 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>4</BaseLevel>
-    <HP>13</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -5087,31 +4444,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>76</Min>
       <Max>86</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>3</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSkeleton</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>SkeletonWarrior</ID>
@@ -5137,19 +4475,31 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>13</BaseLevel>
-    <HP>28</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>-1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -5162,31 +4512,12 @@
         <SkillID>Sword</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>85</Min>
       <Max>95</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>13</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSkeleton</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Ghost</ID>
@@ -5206,19 +4537,31 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>14</BaseLevel>
-    <HP>23</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>1</Defense>
-    <MP>10</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -5227,31 +4570,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>105</Min>
       <Max>115</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Touch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>45</Weight>
-      </li>
-      <li>
-        <MethodID>Haunt</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>19</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGhost</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>Stray</ID>
@@ -5276,19 +4600,35 @@
       <Poison>10</Poison>
     </ElementDef>
     <BaseLevel>23</BaseLevel>
-    <HP>32</HP>
-    <BaseAttack>8</BaseAttack>
-    <Defense>2</Defense>
-    <MP>14</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>3</li>
-      <li>1</li>
-      <li>3</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>13</Level>
@@ -5297,31 +4637,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>119</Min>
       <Max>129</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Touch</MethodID>
-        <PartID>Front</PartID>
-        <Power>8</Power>
-        <Weight>45</Weight>
-      </li>
-      <li>
-        <MethodID>Haunt</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>9</Power>
-        <Weight>19</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGhost</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MonsterBase">
     <ID>LittleSister</ID>
@@ -5337,19 +4658,27 @@
     <EquipRate>100</EquipRate>
     <WeaponRate>100</WeaponRate>
     <BaseLevel>15</BaseLevel>
-    <HP>24</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>1</Defense>
-    <MP>10</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -5362,31 +4691,12 @@
         <SkillID>Dagger</SkillID>
         <Level>10</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>110</Min>
       <Max>120</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef AbstractID="MutableBeast">
     <IsUnique>false</IsUnique>
@@ -5394,42 +4704,14 @@
     <Sex>Random</Sex>
     <PureOnly>true</PureOnly>
     <BodyID>Mutable</BodyID>
-    <HP>23</HP>
-    <MaxHP>41</MaxHP>
-    <BaseAttack>6</BaseAttack>
-    <MaxAttack>11</MaxAttack>
-    <Attacks>
+    <SkillOffsets>
       <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>35</Weight>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+        <MaxLevel>4</MaxLevel>
       </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>20</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>10</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>5</Power>
-        <Weight>5</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcMutableBeast</AttackSetID>
   </NPCDef>
   <NPCDef Parents="MutableBeast">
     <ID>Demon</ID>
@@ -5441,18 +4723,33 @@
     </Traits>
     <Cycle>Tireless</Cycle>
     <Glyph>&amp;</Glyph>
-    <Defense>3</Defense>
     <Color>F5429C</Color>
     <BaseLevel>22</BaseLevel>
-    <StatOffsets>
-      <li>5</li>
-      <li>5</li>
-      <li>0</li>
-      <li>2</li>
-      <li>2</li>
-      <li>3</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>11</Level>
@@ -5469,11 +4766,7 @@
         <SkillID>Mace</SkillID>
         <Level>11</Level>
       </li>
-      <li>
-        <SkillID>ManaDrain</SkillID>
-        <Level>11</Level>
-      </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>1</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <IsRandomNPC>true</IsRandomNPC>
@@ -5488,18 +4781,37 @@
       <li>RandomUnique</li>
     </Traits>
     <Glyph>H</Glyph>
-    <Defense>3</Defense>
     <Color>F7AF75</Color>
     <BaseLevel>18</BaseLevel>
-    <StatOffsets>
-      <li>4</li>
-      <li>5</li>
-      <li>-2</li>
-      <li>1</li>
-      <li>-1</li>
-      <li>1</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Charisma</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>12</Level>
@@ -5512,7 +4824,7 @@
         <SkillID>Mace</SkillID>
         <Level>12</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>1</HistorySkill>
     <IsRandomNPC>true</IsRandomNPC>
@@ -5524,18 +4836,13 @@
     <Role>Beast</Role>
     <Lineage>MythicalBeast</Lineage>
     <Glyph>X</Glyph>
-    <Defense>3</Defense>
     <Color>F197FC</Color>
     <BaseLevel>12</BaseLevel>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -5548,7 +4855,7 @@
         <SkillID>Detection</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <IsRandomNPC>true</IsRandomNPC>

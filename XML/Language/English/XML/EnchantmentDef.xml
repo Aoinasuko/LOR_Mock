@@ -19,6 +19,9 @@
   <Def id="ResistPhysical" itemName="Physical"/>
   <Def id="BonusDefense" itemName="Protection"/>
   <Def id="BonusDefenseDown" itemName="Misfortune"/>
+  <Def id="BonusPartsDefence" itemName="Fortification"/>
+  <Def id="BonusDodge" itemName="Agility"/>
+  <Def id="BonusAttackDamage" itemName="Might"/>
   <Def id="SkillUnarmed" itemName="Expertise"/>
   <Def id="SkillEvasion" itemName="Expertise"/>
   <Def id="SkillLightArmor" itemName="Expertise"/>
@@ -30,7 +33,6 @@
   <Def id="SkillMixing" itemName="Craft"/>
   <Def id="SkillSubdue" itemName="Craft"/>
   <Def id="SkillSwimming" itemName="Craft"/>
-  <Def id="SkillBreakfall" itemName="Craft"/>
   <Def id="SkillCooking" itemName="Craft"/>
   <Def id="SkillWeaponSmith" itemName="Craft"/>
   <Def id="SkillArmorSmith" itemName="Craft"/>
@@ -49,7 +51,6 @@
   <Def id="SkillMace" itemName="Expertise"/>
   <Def id="SkillSpear" itemName="Expertise"/>
   <Def id="SkillBow" itemName="Expertise"/>
-  <Def id="SkillCalligraphy" itemName="Craft"/>
   <Def id="BonusDiceSides" itemName="Force"/>
   <Def id="BonusMagic" itemName="Sorcery"/>
   <Def id="ImmunityPoison" itemName="Poison Ward"/>

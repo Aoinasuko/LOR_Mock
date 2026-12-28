@@ -148,7 +148,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>火矢の魔法書</Label>
-    <SkillID>FireArrow</SkillID>
+    <Builtin>FireArrow</Builtin>
     <Power>1</Power>
     <Price>28</Price>
     <Material>Paper</Material>
@@ -160,7 +160,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>治癒の魔法書</Label>
-    <SkillID>Heal</SkillID>
+    <Builtin>Heal</Builtin>
     <Power>1</Power>
     <Price>28</Price>
     <Material>Paper</Material>
@@ -172,7 +172,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>灯明の魔法書</Label>
-    <SkillID>Light</SkillID>
+    <Builtin>Light</Builtin>
     <Power>1</Power>
     <Price>28</Price>
     <Material>Paper</Material>
@@ -196,7 +196,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>守護の魔法書</Label>
-    <SkillID>Ward</SkillID>
+    <Builtin>Ward</Builtin>
     <Power>1</Power>
     <Price>32</Price>
     <Material>Paper</Material>
@@ -208,7 +208,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>帰還の魔法書</Label>
-    <SkillID>Recall</SkillID>
+    <Builtin>Recall</Builtin>
     <Power>1</Power>
     <Price>42</Price>
     <Material>Paper</Material>
@@ -220,7 +220,7 @@
     <Kind>Book</Kind>
     <Weight>450</Weight>
     <Label>魔力充填の魔法書</Label>
-    <SkillID>Recharge</SkillID>
+    <Builtin>Recharge</Builtin>
     <Power>1</Power>
     <Price>26</Price>
     <Material>Paper</Material>
@@ -244,7 +244,7 @@
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>治癒の巻物</Label>
-    <SkillID>Heal</SkillID>
+    <Builtin>Heal</Builtin>
     <Power>1</Power>
     <Price>14</Price>
     <Material>Paper</Material>
@@ -256,7 +256,7 @@
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>灯明の巻物</Label>
-    <SkillID>Light</SkillID>
+    <Builtin>Light</Builtin>
     <Power>1</Power>
     <Price>14</Price>
     <Material>Paper</Material>
@@ -280,7 +280,7 @@
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>守護の巻物</Label>
-    <SkillID>Ward</SkillID>
+    <Builtin>Ward</Builtin>
     <Power>1</Power>
     <Price>16</Price>
     <Material>Paper</Material>
@@ -316,7 +316,7 @@
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>帰還の巻物</Label>
-    <SkillID>Recall</SkillID>
+    <Builtin>Recall</Builtin>
     <Power>1</Power>
     <Price>18</Price>
     <Material>Paper</Material>
@@ -328,7 +328,7 @@
     <Kind>Scroll</Kind>
     <Weight>80</Weight>
     <Label>魔力充填の巻物</Label>
-    <SkillID>Recharge</SkillID>
+    <Builtin>Recharge</Builtin>
     <Power>1</Power>
     <Price>11</Price>
     <Material>Paper</Material>
@@ -497,7 +497,7 @@
     <Class>Resanagia.Item_Torch</Class>
     <Weight>400</Weight>
     <Label>松明</Label>
-    <Power>120</Power>
+    <Power>1000</Power>
     <Price>6</Price>
     <Material>Wax</Material>
   </ItemDef>

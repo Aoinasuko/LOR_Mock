@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Barracks.Bounties">Bounties</Text>
+  <Text key="Barracks.Service">Bring in a wanted boss's body for the bounty.</Text>
+  <Text key="Barracks.Notice">Lv{0}  Bounty  {1} G
+Whereabouts  Unknown
+{2}</Text>
+  <Text key="Barracks.Missing">You don't have the body.</Text>
+  <Text key="Barracks.HandOver">Hand over the body</Text>
+  <Text key="Barracks.Empty">No outstanding bounties.</Text>
+  <Text key="Barracks.Unavailable">You can't claim this bounty.</Text>
+  <Text key="Barracks.Paid">You hand over the remains of {0} and collect {1} G.</Text>
+</Language>

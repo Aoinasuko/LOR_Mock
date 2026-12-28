@@ -145,4 +145,15 @@
       </li>
     </Components>
   </StructurePartsDef>
+  <StructurePartsDef>
+    <ID>Guild</ID>
+    <Components>
+      <li>
+        <ID>Facility</ID>
+        <Class>Facility</Class>
+        <Glyph>U</Glyph>
+        <Color>FFD384</Color>
+      </li>
+    </Components>
+  </StructurePartsDef>
 </Defs>

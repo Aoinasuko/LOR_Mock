@@ -40,6 +40,7 @@ internal sealed partial class Adventure
             int color = tone switch
             {
                 LogTone.Danger => Coral, LogTone.Notice => Gold, LogTone.Recovery => Moss,
+                LogTone.Saved => 0xffe45c,
                 _ when s.Contains(Loc.Text("Runtime.Log.LogLines.01")) || s.Contains(Loc.Text("Runtime.Log.LogLines.02")) => Gold,
                 _ when s.Contains(Loc.Text("Runtime.Log.LogLines.03")) => Moss,
                 _ => end == g.Messages.Count ? White : Paper

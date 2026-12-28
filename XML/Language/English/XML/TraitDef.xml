@@ -15,8 +15,8 @@
   <Def id="GrowthStrength" name="Strength growth" desc="Its strength improves rapidly." effectDesc="Strength experience +50%."/>
   <Def id="GrowthEndurance" name="Endurance growth" desc="Its endurance improves rapidly." effectDesc="Endurance experience +50%."/>
   <Def id="GrowthDexterity" name="Dexterity growth" desc="Its dexterity improves rapidly." effectDesc="Dexterity experience +50%."/>
-  <Def id="GrowthIntellect" name="Intellect growth" desc="Its intellect improves rapidly." effectDesc="Intellect experience +50%."/>
-  <Def id="GrowthMagic" name="Magic growth" desc="Its magic improves rapidly." effectDesc="Magic experience +50%."/>
+  <Def id="GrowthIntelligence" name="Intellect growth" desc="Its intellect improves rapidly." effectDesc="Intellect experience +50%."/>
+  <Def id="GrowthMagical" name="Magic growth" desc="Its magic improves rapidly." effectDesc="Magic experience +50%."/>
   <Def id="GrowthCharisma" name="Charisma growth" desc="Its charisma improves rapidly." effectDesc="Charisma experience +50%."/>
   <Def id="SureHit1" name="Sure strike 1" desc="It strikes accurately." effectDesc="Physical attacks have a 10% chance to hit regardless of accuracy."/>
   <Def id="SureHit2" name="Sure strike 2" desc="It strikes with great accuracy." effectDesc="Physical attacks have a 20% chance to hit regardless of accuracy."/>

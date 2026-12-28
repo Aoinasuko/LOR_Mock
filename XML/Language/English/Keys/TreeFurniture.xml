@@ -5,7 +5,8 @@
   <Text key="Crown.Take">You collect {0}.</Text>
   <Text key="Crown.Begin">You put {0} in the {1}.</Text>
   <Text key="Crown.Rest">You feel rested.</Text>
-  <Text key="Crown.Practice">You strike the dummy.</Text>
+  <Text key="Crown.Hit">Your attack hits the {0}.({1})</Text>
+  <Text key="Crown.ElementHit">{1} hits the {0}.({2})</Text>
   <Text key="Crown.Water">You splash yourself with cool water.</Text>
   <Text key="Crown.Drink">You drink cool well water.</Text>
   <Text key="Crown.Well">Drink from the well  {0}</Text>
@@ -15,14 +16,12 @@
   <Text key="Crown.Complete">{0} is ready.</Text>
   <Text key="Crown.Empty">No suitable ingredients.</Text>
   <Text key="Crown.Ready">Collect {0}</Text>
-  <Text key="Crown.Furniture">It is furniture.</Text>
   <Text key="Crown.Action.Seat">Sit</Text>
   <Text key="Crown.Action.Herb">Sip dew</Text>
   <Text key="Crown.Action.Bed">Sleep</Text>
   <Text key="Crown.Action.Lamp">Lit</Text>
   <Text key="Crown.Action.Scope">Look through</Text>
   <Text key="Crown.Action.Nectar">Ferment</Text>
-  <Text key="Crown.Action.Dummy">Practice</Text>
   <Text key="Crown.Action.Chime">Ring</Text>
   <Text key="Crown.Action.Aging">Cure</Text>
   <Text key="Crown.Action.Hearth">Cook</Text>

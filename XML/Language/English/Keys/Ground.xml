@@ -1,7 +1,7 @@
 <Language>
-  <Text key="Ground.Inside">Enter the shop before taking goods.</Text>
+  <Text key="Ground.Mark">[*]Mark {0}</Text>
   <Text key="Ground.Items">Items {0}</Text>
-  <Text key="Ground.Help">Choose a direction to pick up or gather. Press 5 or . for your tile. For a stack, enter a quantity or leave blank for all.</Text>
+  <Text key="Ground.Help">Pick up or gather at your feet. [*] Mark items. [Enter] Take in order. Leave quantity blank for all.</Text>
   <Text key="Ground.TakeAmount">{1}    Pick up 1–{0} (blank for all)</Text>
   <Text key="Ground.DropAmount">{1}    Drop 1–{0} (blank for all)</Text>
   <Text key="Ground.TakeBundles">{1}    Pick up 1–{0} bundles (blank for all)</Text>

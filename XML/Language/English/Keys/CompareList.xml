@@ -23,7 +23,7 @@
   <Text key="ListUI.None">None</Text>
   <Text key="ListUI.Unchanged">No change</Text>
   <Text key="ListUI.SameResist">No resistance changes</Text>
-  <Text key="ListUI.Power">Attack</Text>
+  <Text key="ListUI.Roll">Damage roll</Text>
   <Text key="ListUI.Guard">Defense</Text>
   <Text key="ListUI.Combat">Combat</Text>
   <Text key="ListUI.Stats">Stats / skills</Text>

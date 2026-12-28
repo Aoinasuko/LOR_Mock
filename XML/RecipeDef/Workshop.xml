@@ -27,7 +27,7 @@
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>ManaDrain</Spell>
+    <Spell>Magic2</Spell>
     <Parts>
       <li>
         <ID>Flower</ID>
@@ -47,7 +47,7 @@
       <li>Market</li>
       <li>Magic</li>
     </Teachers>
-    <Spell>CleansingLight</Spell>
+    <Spell>Holy2</Spell>
     <Parts>
       <li>
         <ID>MedicinalHerb</ID>
@@ -89,7 +89,7 @@
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>Distortion</Spell>
+    <Spell>Chaos2</Spell>
     <Parts>
       <li>
         <ID>Flower</ID>
@@ -135,7 +135,7 @@
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>Shock</Spell>
+    <Spell>Lightning</Spell>
     <Parts>
       <li>
         <ID>Quartz</ID>
@@ -158,7 +158,7 @@
     <Teachers>
       <li>Magic</li>
     </Teachers>
-    <Spell>NerveMist</Spell>
+    <Spell>Poison5</Spell>
     <Parts>
       <li>
         <ID>Venom</ID>
@@ -199,7 +199,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>Frost</Spell>
+    <Spell>Cold</Spell>
     <Parts>
       <li>
         <ID>Leather</ID>
@@ -219,7 +219,7 @@
       <li>Market</li>
       <li>Smith</li>
     </Teachers>
-    <Spell>PetrifyingGaze</Spell>
+    <Spell>Mental3</Spell>
     <Parts>
       <li>
         <ID>Hinoki</ID>
@@ -272,7 +272,7 @@
     <Teachers>
       <li>Market</li>
     </Teachers>
-    <Spell>RazorWind</Spell>
+    <Spell>Physical2</Spell>
     <Parts>
       <li>
         <ID>Hinoki</ID>
@@ -287,7 +287,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>Thunder</Spell>
+    <Spell>Lightning2</Spell>
     <Parts>
       <li>
         <ID>Iron</ID>
@@ -302,7 +302,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>RazorWind</Spell>
+    <Spell>Physical2</Spell>
     <Parts>
       <li>
         <ID>Iron</ID>
@@ -321,7 +321,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>Frost</Spell>
+    <Spell>Cold</Spell>
     <Parts>
       <li>
         <ID>Iron</ID>
@@ -340,7 +340,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>Frost</Spell>
+    <Spell>Cold</Spell>
     <Parts>
       <li>
         <ID>Iron</ID>
@@ -359,7 +359,7 @@
     <Teachers>
       <li>Smith</li>
     </Teachers>
-    <Spell>Thunder</Spell>
+    <Spell>Lightning2</Spell>
     <Parts>
       <li>
         <ID>Steel</ID>

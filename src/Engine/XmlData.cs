@@ -48,7 +48,6 @@ internal static class XmlData
         Speeds.Load();
         Society.LoadRelics();
         SkillDefinitions.Load();
-        CreatureDefinitions.ResolveSkills();
         UniqueNPC.LoadResidents();
         Gear.Load();
         MaterialDefinitions.BindEnchantments();

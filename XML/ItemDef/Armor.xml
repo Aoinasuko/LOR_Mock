@@ -56,7 +56,7 @@
     </Components>
   </ItemDef>
   <ItemDef AbstractID="ShieldBase">
-    <CategoryID>Armor</CategoryID>
+    <CategoryID>ArmorShield</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -67,7 +67,7 @@
     </Components>
   </ItemDef>
   <ItemDef AbstractID="RingBase">
-    <CategoryID>Armor</CategoryID>
+    <CategoryID>ArmorRing</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -78,7 +78,7 @@
     </Components>
   </ItemDef>
   <ItemDef AbstractID="NeckBase">
-    <CategoryID>Armor</CategoryID>
+    <CategoryID>ArmorNeck</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -89,7 +89,7 @@
     </Components>
   </ItemDef>
   <ItemDef AbstractID="PetBase">
-    <CategoryID>Armor</CategoryID>
+    <CategoryID>ArmorPet</CategoryID>
     <IsBase>true</IsBase>
     <Components>
       <li>
@@ -102,14 +102,13 @@
   <ItemDef Parents="HeadBase">
     <ID>Hat</ID>
     <Label>帽子</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ハット</Kana>
-        <Power>1</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Price>9</Price>
         <Weight>150</Weight>
@@ -127,14 +126,13 @@
   <ItemDef Parents="HeadBase">
     <ID>Helmet</ID>
     <Label>ヘルム</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ヘルム</Kana>
-        <Power>6</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>6</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>18</Price>
         <Weight>1400</Weight>
@@ -155,14 +153,13 @@
   <ItemDef Parents="HeadBase">
     <ID>FairyHat</ID>
     <Label>フェアリーハット</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>フェアリーハット</Kana>
-        <Power>2</Power>
-        <Evasion>3</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Heavy>false</Heavy>
         <Price>19</Price>
         <Weight>220</Weight>
@@ -180,14 +177,13 @@
   <ItemDef Parents="HeadBase">
     <ID>BunnyEars</ID>
     <Label>バニーガールの耳</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>バニーイヤー</Kana>
-        <Power>2</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Rare>true</Rare>
         <Price>30</Price>
@@ -206,14 +202,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Tunic</ID>
     <Label>シャツ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>シャツ</Kana>
-        <Power>1</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Price>10</Price>
         <Weight>230</Weight>
@@ -231,14 +226,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Clothes</ID>
     <Label>服</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ドレス</Kana>
-        <Power>2</Power>
-        <Evasion>3</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Heavy>false</Heavy>
         <Price>11</Price>
         <Weight>480</Weight>
@@ -256,14 +250,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Robe</ID>
     <Label>ローブ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ローブ</Kana>
-        <Power>3</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>3</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>15</Price>
         <Weight>720</Weight>
@@ -278,14 +271,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Armor</ID>
     <Label>鎧</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>アーマー</Kana>
-        <Power>10</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>10</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>24</Price>
         <Weight>4800</Weight>
@@ -309,14 +301,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Mail</ID>
     <Label>合成鎧</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>コンポジットメイル</Kana>
-        <Power>8</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>8</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>true</Heavy>
         <Price>26</Price>
         <Weight>3400</Weight>
@@ -337,14 +328,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Cuirass</ID>
     <Label>軽鎧</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ライトアーマー</Kana>
-        <Power>5</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>5</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>18</Price>
         <Weight>1800</Weight>
@@ -371,14 +361,13 @@
   <ItemDef Parents="BodyBase">
     <ID>BunnySuit</ID>
     <Label>バニーガールの衣装</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>バニースーツ</Kana>
-        <Power>3</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>3</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Rare>true</Rare>
         <Price>43</Price>
@@ -397,14 +386,13 @@
   <ItemDef Parents="BodyBase">
     <ID>Swimsuit</ID>
     <Label>スクール水着</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>スクールスイムスーツ</Kana>
-        <Power>2</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Rare>true</Rare>
         <Price>41</Price>
@@ -420,14 +408,13 @@
   <ItemDef Parents="ArmsBase">
     <ID>Gloves</ID>
     <Label>手袋</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>グローブ</Kana>
-        <Power>2</Power>
-        <Evasion>3</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Heavy>false</Heavy>
         <Price>10</Price>
         <Weight>200</Weight>
@@ -445,14 +432,13 @@
   <ItemDef Parents="ArmsBase">
     <ID>LightGloves</ID>
     <Label>軽い手袋</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ライトグローブ</Kana>
-        <Power>1</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Price>12</Price>
         <Weight>90</Weight>
@@ -470,14 +456,13 @@
   <ItemDef Parents="ArmsBase">
     <ID>Bracer</ID>
     <Label>籠手</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ガントレット</Kana>
-        <Power>6</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>6</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>15</Price>
         <Weight>1050</Weight>
@@ -498,14 +483,13 @@
   <ItemDef Parents="ArmsBase">
     <ID>CompositeGauntlets</ID>
     <Label>合成籠手</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>コンポジットガントレット</Kana>
-        <Power>5</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>5</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>true</Heavy>
         <Price>18</Price>
         <Weight>870</Weight>
@@ -526,14 +510,13 @@
   <ItemDef Parents="LegsBase">
     <ID>Trousers</ID>
     <Label>パンツ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>パンツ</Kana>
-        <Power>1</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Price>10</Price>
         <Weight>340</Weight>
@@ -551,14 +534,13 @@
   <ItemDef Parents="LegsBase">
     <ID>Greaves</ID>
     <Label>グリーヴ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>グリーヴ</Kana>
-        <Power>7</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>7</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>17</Price>
         <Weight>1550</Weight>
@@ -579,14 +561,13 @@
   <ItemDef Parents="LegsBase">
     <ID>Chausses</ID>
     <Label>ショース</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ショース</Kana>
-        <Power>4</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>4</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>14</Price>
         <Weight>910</Weight>
@@ -607,14 +588,13 @@
   <ItemDef Parents="LegsBase">
     <ID>Tights</ID>
     <Label>タイツ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>タイツ</Kana>
-        <Power>2</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Rare>true</Rare>
         <Price>28</Price>
@@ -630,14 +610,13 @@
   <ItemDef Parents="FeetBase">
     <ID>Boots</ID>
     <Label>ブーツ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ブーツ</Kana>
-        <Power>3</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>3</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>12</Price>
         <Weight>720</Weight>
@@ -658,14 +637,13 @@
   <ItemDef Parents="FeetBase">
     <ID>PlateBoots</ID>
     <Label>プレートブーツ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>プレートブーツ</Kana>
-        <Power>6</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>6</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>18</Price>
         <Weight>1400</Weight>
@@ -683,14 +661,13 @@
   <ItemDef Parents="FeetBase">
     <ID>Shoes</ID>
     <Label>合成靴</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>コンポジットシューズ</Kana>
-        <Power>4</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>4</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>true</Heavy>
         <Price>15</Price>
         <Weight>820</Weight>
@@ -711,14 +688,13 @@
   <ItemDef Parents="FeetBase">
     <ID>Sandals</ID>
     <Label>わらじ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>サンダル</Kana>
-        <Power>1</Power>
-        <Evasion>4</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>4</DodgeValue>
         <Heavy>false</Heavy>
         <Price>6</Price>
         <Weight>160</Weight>
@@ -736,14 +712,13 @@
   <ItemDef Parents="ShieldBase">
     <ID>Buckler</ID>
     <Label>バックラー</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>バックラー</Kana>
-        <Power>2</Power>
-        <Evasion>3</Evasion>
+        <DefenceValue>2</DefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Heavy>false</Heavy>
         <Price>13</Price>
         <Weight>860</Weight>
@@ -761,14 +736,13 @@
   <ItemDef Parents="ShieldBase">
     <ID>Shield</ID>
     <Label>シールド</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>シールド</Kana>
-        <Power>4</Power>
-        <Evasion>2</Evasion>
+        <DefenceValue>4</DefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>16</Price>
         <Weight>1900</Weight>
@@ -789,14 +763,13 @@
   <ItemDef Parents="ShieldBase">
     <ID>KnightShield</ID>
     <Label>騎士盾</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ナイトシールド</Kana>
-        <Power>6</Power>
-        <Evasion>1</Evasion>
+        <DefenceValue>6</DefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>true</Heavy>
         <Price>20</Price>
         <Weight>2900</Weight>
@@ -817,14 +790,13 @@
   <ItemDef Parents="ShieldBase">
     <ID>TowerShield</ID>
     <Label>タワーシールド</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>タワーシールド</Kana>
-        <Power>8</Power>
-        <Evasion>0</Evasion>
+        <DefenceValue>8</DefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>25</Price>
         <Weight>4500</Weight>
@@ -845,14 +817,13 @@
   <ItemDef Parents="RingBase">
     <ID>RingGuard</ID>
     <Label>指輪</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>リング</Kana>
-        <Power>1</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>false</Heavy>
         <Price>16</Price>
         <Weight>25</Weight>
@@ -870,14 +841,13 @@
   <ItemDef Parents="RingBase">
     <ID>CompositeRing</ID>
     <Label>合成指輪</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>コンポジットリング</Kana>
-        <Power>2</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>false</Heavy>
         <Price>22</Price>
         <Weight>50</Weight>
@@ -898,14 +868,13 @@
   <ItemDef Parents="RingBase">
     <ID>Signet</ID>
     <Label>装飾の指輪</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>オーナメントリング</Kana>
-        <Power>1</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>24</Price>
         <Weight>38</Weight>
@@ -926,14 +895,13 @@
   <ItemDef Parents="NeckBase">
     <ID>Collar</ID>
     <Label>首輪</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>カラー</Kana>
-        <Power>2</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>false</Heavy>
         <Price>14</Price>
         <Weight>200</Weight>
@@ -954,14 +922,13 @@
   <ItemDef Parents="NeckBase">
     <ID>Brooch</ID>
     <Label>ブローチ</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ブローチ</Kana>
-        <Power>1</Power>
-        <Evasion>2</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>2</DodgeValue>
         <Heavy>false</Heavy>
         <Price>16</Price>
         <Weight>45</Weight>
@@ -979,14 +946,13 @@
   <ItemDef Parents="NeckBase">
     <ID>Necklace</ID>
     <Label>ネックレス</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ネックレス</Kana>
-        <Power>1</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>1</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>false</Heavy>
         <Price>18</Price>
         <Weight>130</Weight>
@@ -1007,14 +973,13 @@
   <ItemDef Parents="NeckBase">
     <ID>Amulet</ID>
     <Label>アミュレット</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>アミュレット</Kana>
-        <Power>2</Power>
-        <Evasion>1</Evasion>
+        <PartsDefenceValue>2</PartsDefenceValue>
+        <DodgeValue>1</DodgeValue>
         <Heavy>false</Heavy>
         <Price>20</Price>
         <Weight>160</Weight>
@@ -1035,14 +1000,13 @@
   <ItemDef Parents="PetBase">
     <ID>Barding</ID>
     <Label>獣鎧</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>バーディング</Kana>
-        <Power>8</Power>
-        <Evasion>0</Evasion>
+        <PartsDefenceValue>8</PartsDefenceValue>
+        <DodgeValue>0</DodgeValue>
         <Heavy>true</Heavy>
         <Price>22</Price>
         <Weight>3000</Weight>
@@ -1063,14 +1027,13 @@
   <ItemDef Parents="PetBase">
     <ID>PetVest</ID>
     <Label>獣衣</Label>
-    <CategoryID>Armor</CategoryID>
     <Components>
       <li>
         <ID>Armor</ID>
         <Class>Armor</Class>
         <Kana>ペットベスト</Kana>
-        <Power>3</Power>
-        <Evasion>3</Evasion>
+        <PartsDefenceValue>3</PartsDefenceValue>
+        <DodgeValue>3</DodgeValue>
         <Heavy>false</Heavy>
         <Price>14</Price>
         <Weight>650</Weight>

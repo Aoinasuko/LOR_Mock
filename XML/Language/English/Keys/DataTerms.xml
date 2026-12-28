@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="Data.Accuracy">Accuracy</Text>
   <Text key="Data.Alchemy">Alchemy</Text>
   <Text key="Data.ArmorSmith">Armor smith</Text>
-  <Text key="Data.Attack">Attack</Text>
+  <Text key="Data.DamageRoll">Damage roll</Text>
   <Text key="Data.Ball">Ball</Text>
   <Text key="Data.Beam">Beam</Text>
   <Text key="Data.Bed">Bed</Text>
@@ -11,7 +10,6 @@
   <Text key="Data.Blank">Blank</Text>
   <Text key="Data.Bleed">Bleeding</Text>
   <Text key="Data.Bread">Bread</Text>
-  <Text key="Data.Breakfall">Breakfall</Text>
   <Text key="Data.Breath">Breath</Text>
   <Text key="Data.Cabinet">Cabinet</Text>
   <Text key="Data.Charisma">Charisma</Text>
@@ -119,4 +117,9 @@
   <Text key="Data.Tremor">Tremor</Text>
   <Text key="Data.Explosion">Explosion</Text>
   <Text key="Data.Miracle">Miracle</Text>
+  <Text key="Data.fireArrow">Fire Arrow</Text>
+  <Text key="Data.ward">Ward</Text>
+  <Text key="Data.recharge">Recharge</Text>
+  <Text key="Data.light">Light</Text>
+  <Text key="Data.recall">Recall</Text>
 </Language>

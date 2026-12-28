@@ -21,8 +21,8 @@
       <li><ID>ProtectHome</ID><JobID>ProtectHome</JobID><Role>Resident</Role></li>
       <li><ID>Intercept</ID><JobID>Intercept</JobID><Role>Guard</Role></li>
       <li><ID>VisitStorage</ID><JobID>VisitStorage</JobID><Role>Guard</Role></li>
-      <li><ID>Patrol</ID><JobID>Patrol</JobID><Role>Guard</Role></li>
       <li><ID>Serve</ID><JobID>Serve</JobID></li>
+      <li><ID>Patrol</ID><JobID>Patrol</JobID><Role>Guard</Role></li>
       <li><ID>Work</ID><JobID>Work</JobID></li>
     </Nodes>
   </NPCAITreeDef>

@@ -31,19 +31,19 @@
     <ColdBlooded>true</ColdBlooded>
     <Diet>Carnivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -52,31 +52,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>93</Min>
       <Max>103</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Venom</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>48</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantSpider</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Ant</ID>
@@ -94,19 +75,19 @@
     <ColdBlooded>true</ColdBlooded>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -115,31 +96,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>78</Min>
       <Max>88</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>25</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGiantAnt</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Honeybee</ID>
@@ -156,19 +118,19 @@
     <Flies>true</Flies>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -177,25 +139,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>131</Min>
       <Max>141</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Mandible</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>56</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>2</Power>
-        <Weight>44</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcHoneybee</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Chicken</ID>
@@ -210,19 +159,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -231,31 +180,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>83</Min>
       <Max>93</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>4</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Dog</ID>
@@ -276,19 +206,15 @@
       </li>
     </MixedRaces>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -297,31 +223,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>106</Min>
       <Max>116</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Wolf</ID>
@@ -349,19 +256,15 @@
       <li>SmallPack</li>
     </Traits>
     <BaseLevel>4</BaseLevel>
-    <HP>9</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -370,31 +273,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>SilverWolf</ID>
@@ -417,19 +301,39 @@
       <li>WardCold</li>
     </Traits>
     <BaseLevel>9</BaseLevel>
-    <HP>14</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>1</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -438,31 +342,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>127</Min>
       <Max>137</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Shiva</ID>
@@ -483,19 +368,39 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>19</BaseLevel>
-    <HP>24</HP>
-    <BaseAttack>6</BaseAttack>
-    <Defense>2</Defense>
-    <MP>12</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>2</li>
-      <li>2</li>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-1</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -504,31 +409,12 @@
         <SkillID>Evasion</SkillID>
         <Level>9</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>136</Min>
       <Max>146</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>7</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcJackal</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Cat</ID>
@@ -548,19 +434,19 @@
     <Cycle>Nocturnal</Cycle>
     <Diet>Carnivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -569,31 +455,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>117</Min>
       <Max>127</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Fox</ID>
@@ -616,19 +483,19 @@
       </li>
     </MixedRaces>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -637,31 +504,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>118</Min>
       <Max>128</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Lynx</ID>
@@ -686,19 +534,15 @@
       </li>
     </MixedRaces>
     <BaseLevel>4</BaseLevel>
-    <HP>9</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -707,31 +551,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>112</Min>
       <Max>122</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Panther</ID>
@@ -753,19 +578,39 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>10</BaseLevel>
-    <HP>15</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>8</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>6</Level>
@@ -774,31 +619,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>119</Min>
       <Max>129</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Jaguar</ID>
@@ -820,19 +646,39 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>12</BaseLevel>
-    <HP>17</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -841,31 +687,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>121</Min>
       <Max>131</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Lion</ID>
@@ -884,19 +711,39 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>12</BaseLevel>
-    <HP>17</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>9</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>7</Level>
@@ -905,31 +752,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>121</Min>
       <Max>131</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>FireFox</ID>
@@ -954,19 +782,39 @@
       </li>
     </Abilities>
     <BaseLevel>14</BaseLevel>
-    <HP>19</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>10</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>1</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>8</Level>
@@ -975,31 +823,12 @@
         <SkillID>Evasion</SkillID>
         <Level>7</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>126</Min>
       <Max>136</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Rat</ID>
@@ -1022,19 +851,15 @@
     <Cycle>Nocturnal</Cycle>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -1043,25 +868,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>106</Min>
       <Max>116</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gnaw</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>65</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>35</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Rabbit</ID>
@@ -1076,19 +888,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -1097,25 +909,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>129</Min>
       <Max>139</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>3</Power>
-        <Weight>62</Weight>
-      </li>
-      <li>
-        <MethodID>Gnaw</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>38</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRabbit</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Squirrel</ID>
@@ -1131,19 +930,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -1152,25 +951,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>124</Min>
       <Max>134</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gnaw</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>65</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>35</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Deer</ID>
@@ -1185,19 +971,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>4</BaseLevel>
-    <HP>9</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -1206,31 +992,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>123</Min>
       <Max>133</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gore</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Hoof</MethodID>
-        <PartID>Rear</PartID>
-        <Power>2</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>24</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcDeer</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Boar</ID>
@@ -1247,19 +1014,19 @@
     <Diet>Herbivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>6</BaseLevel>
-    <HP>11</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -1268,31 +1035,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>107</Min>
       <Max>117</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Tusk</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>45</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>3</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>17</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBoar</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Weasel</ID>
@@ -1309,19 +1057,19 @@
     <Cycle>Nocturnal</Cycle>
     <Diet>Carnivore</Diet>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1330,31 +1078,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>124</Min>
       <Max>134</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Monkey</ID>
@@ -1368,19 +1097,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>3</BaseLevel>
-    <HP>8</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>5</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1389,31 +1118,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>118</Min>
       <Max>128</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcGoblin</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Marmot</ID>
@@ -1427,19 +1137,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1448,25 +1158,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>86</Min>
       <Max>96</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gnaw</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>65</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>35</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Lizard</ID>
@@ -1481,19 +1178,15 @@
     <ColdBlooded>true</ColdBlooded>
     <Diet>Carnivore</Diet>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1502,31 +1195,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>102</Min>
       <Max>112</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>42</Weight>
-      </li>
-      <li>
-        <MethodID>Tail</MethodID>
-        <PartID>Tail</PartID>
-        <Power>2</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>23</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcLizard</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Ermine</ID>
@@ -1541,19 +1215,19 @@
     <Cycle>Nocturnal</Cycle>
     <Diet>Carnivore</Diet>
     <BaseLevel>3</BaseLevel>
-    <HP>8</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1562,31 +1236,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>131</Min>
       <Max>141</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Fennec</ID>
@@ -1601,19 +1256,19 @@
     <Cycle>Nocturnal</Cycle>
     <Diet>Carnivore</Diet>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1622,31 +1277,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>127</Min>
       <Max>137</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>3</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>2</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Rend</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>14</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSaberToothedTiger</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Gundi</ID>
@@ -1660,19 +1296,19 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -1681,25 +1317,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>89</Min>
       <Max>99</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gnaw</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>65</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>2</Power>
-        <Weight>35</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcRat</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Snake</ID>
@@ -1722,19 +1345,19 @@
     <ColdBlooded>true</ColdBlooded>
     <Diet>Carnivore</Diet>
     <BaseLevel>2</BaseLevel>
-    <HP>7</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1743,31 +1366,12 @@
         <SkillID>Evasion</SkillID>
         <Level>1</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>90</Min>
       <Max>100</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Fangs</MethodID>
-        <PartID>Fangs</PartID>
-        <Power>3</Power>
-        <Weight>42</Weight>
-      </li>
-      <li>
-        <MethodID>Coil</MethodID>
-        <PartID>Core</PartID>
-        <Power>2</Power>
-        <Weight>36</Weight>
-      </li>
-      <li>
-        <MethodID>TailTip</MethodID>
-        <PartID>TailTip</PartID>
-        <Power>4</Power>
-        <Weight>22</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcSnake</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>VenomousSnake</ID>
@@ -1795,19 +1399,15 @@
       <li>PoisonDef</li>
     </Traits>
     <BaseLevel>4</BaseLevel>
-    <HP>9</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -1816,31 +1416,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>97</Min>
       <Max>107</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>ToxicBite</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>53</Weight>
-      </li>
-      <li>
-        <MethodID>Coil</MethodID>
-        <PartID>Core</PartID>
-        <Power>2</Power>
-        <Weight>29</Weight>
-      </li>
-      <li>
-        <MethodID>TailTip</MethodID>
-        <PartID>TailTip</PartID>
-        <Power>4</Power>
-        <Weight>18</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcVenomousSnake</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Sparrow</ID>
@@ -1857,19 +1438,19 @@
     <Flies>true</Flies>
     <Diet>Herbivore</Diet>
     <BaseLevel>1</BaseLevel>
-    <HP>6</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>3</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>7</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -1878,31 +1459,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>127</Min>
       <Max>137</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>4</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Crow</ID>
@@ -1923,19 +1485,19 @@
       <li>Scavenger</li>
     </Traits>
     <BaseLevel>3</BaseLevel>
-    <HP>8</HP>
-    <BaseAttack>3</BaseAttack>
-    <Defense>0</Defense>
-    <MP>4</MP>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>6</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-4</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -1944,31 +1506,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>117</Min>
       <Max>127</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>52</Weight>
-      </li>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>2</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>4</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcPyrolisk</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Hawk</ID>
@@ -1987,19 +1530,23 @@
     <Flies>true</Flies>
     <Diet>Carnivore</Diet>
     <BaseLevel>6</BaseLevel>
-    <HP>11</HP>
-    <BaseAttack>4</BaseAttack>
-    <Defense>0</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>0</li>
-      <li>2</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>8</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -2008,31 +1555,12 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>142</Min>
       <Max>152</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Talon</MethodID>
-        <PartID>Rear</PartID>
-        <Power>4</Power>
-        <Weight>54</Weight>
-      </li>
-      <li>
-        <MethodID>Peck</MethodID>
-        <PartID>Head</PartID>
-        <Power>3</Power>
-        <Weight>30</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>5</Power>
-        <Weight>16</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcVulture</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Buffalo</ID>
@@ -2048,19 +1576,31 @@
     <Diet>Herbivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>6</BaseLevel>
-    <HP>14</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -2069,31 +1609,12 @@
         <SkillID>Evasion</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>88</Min>
       <Max>98</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Gore</MethodID>
-        <PartID>Head</PartID>
-        <Power>5</Power>
-        <Weight>38</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>4</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Stomp</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>30</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBuffalo</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Elephant</ID>
@@ -2108,19 +1629,35 @@
     <Diet>Herbivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>18</BaseLevel>
-    <HP>32</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>3</Defense>
-    <MP>12</MP>
-    <StatOffsets>
-      <li>4</li>
-      <li>4</li>
-      <li>-2</li>
-      <li>2</li>
-      <li>2</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-2</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>0</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>10</Level>
@@ -2129,31 +1666,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>73</Min>
       <Max>83</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Stomp</MethodID>
-        <PartID>Rear</PartID>
-        <Power>7</Power>
-        <Weight>48</Weight>
-      </li>
-      <li>
-        <MethodID>Tusk</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>32</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>8</Power>
-        <Weight>20</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcElephant</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Camel</ID>
@@ -2171,19 +1689,31 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>5</BaseLevel>
-    <HP>12</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>5</MP>
-    <StatOffsets>
-      <li>1</li>
-      <li>2</li>
-      <li>-1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -2192,31 +1722,12 @@
         <SkillID>Evasion</SkillID>
         <Level>2</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>94</Min>
       <Max>104</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Hoof</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>17</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcCamel</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Bear</ID>
@@ -2241,19 +1752,39 @@
       </li>
     </MixedRaces>
     <BaseLevel>9</BaseLevel>
-    <HP>18</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>2</Defense>
-    <MP>7</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>3</li>
-      <li>-1</li>
-      <li>1</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>-1</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>5</Level>
@@ -2262,37 +1793,12 @@
         <SkillID>Evasion</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>92</Min>
       <Max>102</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>4</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>24</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>5</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBear</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>RedBear</ID>
@@ -2312,19 +1818,31 @@
     <Diet>Carnivore</Diet>
     <Territorial>true</Territorial>
     <BaseLevel>16</BaseLevel>
-    <HP>29</HP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
-    <MP>11</MP>
-    <StatOffsets>
-      <li>3</li>
-      <li>4</li>
-      <li>0</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>4</Level>
+      </li>
+      <li>
+        <SkillID>Intelligence</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Magical</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>9</Level>
@@ -2333,37 +1851,12 @@
         <SkillID>Evasion</SkillID>
         <Level>6</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>103</Min>
       <Max>113</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Swipe</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Claw</MethodID>
-        <PartID>Front</PartID>
-        <Power>6</Power>
-        <Weight>34</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>24</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>7</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcBear</AttackSetID>
   </NPCDef>
   <NPCDef Parents="WildAnimal">
     <ID>Horse</ID>
@@ -2377,19 +1870,31 @@
     </Biomes>
     <Diet>Herbivore</Diet>
     <BaseLevel>6</BaseLevel>
-    <HP>14</HP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>1</Defense>
-    <MP>6</MP>
-    <StatOffsets>
-      <li>2</li>
-      <li>2</li>
-      <li>1</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>Strength</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Endurance</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>Dexterity</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>1</Level>
+      </li>
+      <li>
+        <SkillID>DodgeValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>4</Level>
@@ -2398,30 +1903,11 @@
         <SkillID>Evasion</SkillID>
         <Level>5</Level>
       </li>
-    </Proficiencies>
+    </SkillOffsets>
     <Speed>
       <Min>126</Min>
       <Max>136</Max>
     </Speed>
-    <Attacks>
-      <li>
-        <MethodID>Hoof</MethodID>
-        <PartID>Rear</PartID>
-        <Power>5</Power>
-        <Weight>55</Weight>
-      </li>
-      <li>
-        <MethodID>Slam</MethodID>
-        <PartID>Core</PartID>
-        <Power>4</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Bite</MethodID>
-        <PartID>Head</PartID>
-        <Power>6</Power>
-        <Weight>17</Weight>
-      </li>
-    </Attacks>
+    <AttackSetID>NpcCamel</AttackSetID>
   </NPCDef>
 </Defs>

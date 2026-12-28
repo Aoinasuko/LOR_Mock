@@ -272,7 +272,7 @@
   <ItemDef>
     <ID>Sconce</ID>
     <Label>星火の壁掛けたいまつ</Label>
-    <CategoryID>Furniture</CategoryID>
+    <CategoryID>LightSource</CategoryID>
     <Components>
       <li>
         <ID>BuildingPlan</ID>
@@ -455,7 +455,7 @@
   <ItemDef>
     <ID>ArtLamp</ID>
     <Label>飾り灯</Label>
-    <CategoryID>Ornament</CategoryID>
+    <CategoryID>LightSource</CategoryID>
     <Components>
       <li>
         <ID>FurnitureDesign</ID>

@@ -33,7 +33,7 @@
   <Text key="UI.Shortcuts.Actions.19">目印・地表へ</Text>
   <Text key="UI.Shortcuts.Actions.20">街案内・階層図</Text>
   <Text key="UI.Shortcuts.Actions.21">筏</Text>
-  <Text key="UI.Shortcuts.Actions.22">施設・開村</Text>
+  <Text key="UI.Shortcuts.Actions.22">集落案内・開村</Text>
   <Text key="UI.Shortcuts.Actions.23">依頼</Text>
   <Text key="UI.Shortcuts.Actions.24">上る・浮上</Text>
   <Text key="UI.Shortcuts.Actions.25">下りる・潜る</Text>
@@ -102,13 +102,12 @@
   <Text key="UI.Actions.NearbyChoices.17">依頼掲示板</Text>
   <Text key="UI.Actions.NearbyChoices.18">この集落の依頼を読む。</Text>
   <Text key="UI.Actions.NearbyChoices.19">の旗</Text>
-  <Text key="UI.Actions.NearbyChoices.20">の施設</Text>
-  <Text key="UI.Actions.NearbyChoices.21">ギルドの支部や今いる施設を利用する。</Text>
+  <Text key="UI.Actions.NearbyChoices.20">の案内</Text>
   <Text key="UI.Actions.NearbyChoices.22">看板を読む</Text>
   <Text key="UI.Actions.NearbyChoices.23">草や木の実を食べる</Text>
   <Text key="UI.Actions.NearbyChoices.24">足元のものをその場で食べる。毒に注意。</Text>
   <Text key="UI.Actions.NearbyChoices.25">扉の開閉・解錠・罠の解除</Text>
-  <Text key="UI.Actions.NearbyChoices.26">方角を選び、扉を開け閉めするか罠を外す。足元と手持ちは [5] か [.]。</Text>
+  <Text key="UI.Actions.NearbyChoices.26">扉の開閉・罠の解除。</Text>
   <Text key="UI.Actions.NearbyChoices.27">隠し扉・罠を探す</Text>
   <Text key="UI.Actions.NearbyChoices.28">周囲を調査する</Text>
   <Text key="UI.Actions.NearbyChoices.29">方向キーでカーソルを移動し、Enter で対象を選ぶ。</Text>
@@ -127,9 +126,9 @@
   <Text key="UI.Actions.Hunger">満腹度 {0}/100</Text>
   <Text key="UI.Actions.AllChoices.09">1行動（速度依存）</Text>
   <Text key="UI.Actions.AllChoices.10">解錠　窃盗技能・器用&#10;解除に失敗すると罠が作動する。</Text>
-  <Text key="UI.Actions.AllChoices.11">使う、身につける、しまう、共有する、置く、返品する、博物館に残す。</Text>
+  <Text key="UI.Actions.AllChoices.11">所持品を管理する。</Text>
   <Text key="UI.Actions.AllChoices.12">薬を飲む・投げる。種をまく。看板・道標に書く。</Text>
-  <Text key="UI.Actions.AllChoices.13">方角を選ぶ。足元は [5] か [.]。対象が1つならすぐ拾う。箱や看板は [a] で使う。</Text>
+  <Text key="UI.Actions.AllChoices.13">足元の品を拾う。</Text>
   <Text key="UI.Actions.AllChoices.14">武具と装飾品の着脱。ペットの防具、熟練度、耐性。</Text>
   <Text key="UI.Actions.AllChoices.15">部位HP・傷・欠損・耐性・変異。</Text>
   <Text key="UI.Actions.AllChoices.16">六大能力・技能・呪文・種族適性。</Text>
@@ -142,10 +141,10 @@
   <Text key="UI.Actions.AllChoices.21">次の射撃に使う矢の束を選ぶ。</Text>
   <Text key="UI.Actions.AllChoices.22">噂・取引・支払い・雇用・救出・攻撃・餌付け・婚姻。</Text>
   <Text key="UI.Actions.AllChoices.23">仲間、家系、婚姻、捕虜と待遇を確認。</Text>
-  <Text key="UI.Actions.AllChoices.24">施設・ギルド・教会の再生・開村・根城の破壊。</Text>
+  <Text key="UI.Actions.AllChoices.24">集落案内・開村・根城の破壊。</Text>
   <Text key="UI.Actions.AllChoices.25">掲示板で募集。野外では受注分。</Text>
   <Text key="UI.Actions.AllChoices.26">伐採・穴掘り・採掘・柱や壁の撤去。</Text>
-  <Text key="UI.Actions.AllChoices.27">方角を選んで建てる。置いた家具の利用や共有、建物の解体もここから。</Text>
+  <Text key="UI.Actions.AllChoices.27">建築・解体と家具の管理。</Text>
   <Text key="UI.Actions.AllChoices.28">鉱石・宝石の図鑑。金床で精錬。</Text>
   <Text key="UI.Actions.AllChoices.30">料理・栽培・採取・鍛冶・製薬・道具作り・製本。</Text>
   <Text key="UI.Actions.AllChoices.31">噂・不要な情報・生活の知恵・生物の記録。</Text>
@@ -168,15 +167,10 @@
   <Text key="UI.Actions.AllChoices.47">連続歩行</Text>
   <Text key="UI.Actions.AllChoices.48">Shift+方向</Text>
   <Text key="UI.Actions.AllChoices.49">最長20歩。敵・分岐・危険で停止。</Text>
-  <Text key="UI.Actions.AllChoices.50">ギルド</Text>
-  <Text key="UI.Actions.AllChoices.51">戦士の修練、魔術師の注文、盗賊の取引。</Text>
-  <Text key="UI.Actions.AllChoices.52">近くに支部がない。</Text>
-  <Text key="UI.Actions.AllChoices.53">手配中は利用できない。</Text>
-  <Text key="UI.Actions.AllChoices.54">この集落に支部がない。</Text>
   <Text key="UI.Actions.AllChoices.55">捕虜と待遇</Text>
   <Text key="UI.Actions.AllChoices.56">拘束・収容・面会・解放。</Text>
   <Text key="UI.Actions.AllChoices.57">料理</Text>
-  <Text key="UI.Actions.AllChoices.58">焚火や旅鍋で料理する。食材の採取や死体の解体もここから。</Text>
+  <Text key="UI.Actions.AllChoices.58">調理・採取・解体。</Text>
   <Text key="UI.Actions.AllChoices.59">栽培・採取</Text>
   <Text key="UI.Actions.AllChoices.60">種まき・水やり・収穫・農業。</Text>
   <Text key="UI.Actions.AllChoices.61">液体の採取</Text>
@@ -203,10 +197,10 @@
   <Text key="UI.Actions.AllChoices.82">設定を変えるか、セーブしてタイトルに戻る。</Text>
   <Text key="UI.Actions.AllChoices.83">ヘルプ</Text>
   <Text key="UI.Actions.AllChoices.84">操作早見表、旅の手引き。</Text>
-  <Text key="UI.Adventure.Key.01">中断。</Text>
+  <Text key="UI.Adventure.Key.01">歩くのをやめた。</Text>
   <Text key="UI.Adventure.Key.02">記録がない。</Text>
   <Text key="UI.Adventure.Key.03">読込失敗  </Text>
-  <Text key="UI.Adventure.SaveAtExit.01">セーブした。</Text>
+  <Text key="UI.Adventure.SaveAtExit.01">＊保存＊</Text>
   <Text key="UI.Adventure.SaveAtExit.02">保存失敗  </Text>
   <Text key="Setup.Character">= キャラ設定 =</Text>
   <Text key="Setup.World">= 世界設定 =</Text>
@@ -301,7 +295,7 @@
 面会は1時間おき。意志が尽きると奴隷にできる。待遇次第で反乱が起きる。</Text>
   <Text key="UI.Captives.PrisonMenu.07">捕虜と待遇</Text>
   <Text key="UI.Captives.CaptureOptions.01">拘束して連行する</Text>
-  <Text key="UI.Captives.CaptureOptions.02">拘束後の処遇は [Shift+P → 捕虜と待遇] で選ぶ。</Text>
+  <Text key="UI.Captives.CaptureOptions.02">動けない相手を拘束する。</Text>
   <Text key="UI.Captives.CaptiveMenu.01">檻に入れる    </Text>
   <Text key="UI.Captives.CaptiveMenu.02">独房に収容する</Text>
   <Text key="UI.Captives.CaptiveMenu.03">壁と扉で囲んだ独房に入れる。檻は市場で買って床に置く。</Text>
@@ -309,7 +303,7 @@
   <Text key="UI.Captives.CaptiveMenu.05">今は面会できる。</Text>
   <Text key="UI.Captives.CaptiveMenu.06">意識不明</Text>
   <Text key="UI.Captives.CaptiveMenu.07">
-全体HPが30%以上に戻るまで面会できない。</Text>
+回復するまで面会できない。</Text>
   <Text key="UI.Captives.CaptiveMenu.08">話し合う</Text>
   <Text key="UI.Captives.CaptiveMenu.09">
 意志 −15、反乱度 −3</Text>
@@ -323,8 +317,7 @@
 奴隷として同行。反乱度100で敵対。</Text>
   <Text key="UI.Captives.CaptiveMenu.15">
 
-待遇改善  あと{0}分
-反乱度は3時間ごとに更新。空腹や負傷で悪化。</Text>
+待遇改善  あと{0}分</Text>
   <Text key="UI.Captives.CaptiveMenu.16">食事を与える</Text>
   <Text key="UI.Captives.CaptiveMenu.17">
 食料 1 個、反乱度 −12</Text>
@@ -419,7 +412,7 @@
   <Text key="UI.Commands.ChooseSpell.10">{0}
 
 効果不明。唱える？</Text>
-  <Text key="UI.Commands.Rest.01">宿屋   /   一泊 5 G</Text>
+  <Text key="UI.Commands.Rest.01">宿屋   /   一泊 {0} G</Text>
   <Text key="UI.Commands.Rest.02">休息</Text>
   <Text key="UI.Commands.Rest.03"> 時間眠る</Text>
   <Text key="UI.Commands.Rest.05">
@@ -458,13 +451,12 @@
   <Text key="UI.Commands.Meet.09">噂話を聞く</Text>
   <Text key="UI.Commands.Meet.10">鑑定を依頼   8 G</Text>
   <Text key="UI.Commands.Meet.11">仲間に誘う   35 G</Text>
-  <Text key="UI.Commands.Meet.12">を利用</Text>
   <Text key="UI.Commands.Meet.13">食べ物を渡す</Text>
   <Text key="UI.Commands.Meet.14">初撃の命中率 {0}%</Text>
   <Text key="UI.Commands.Meet.15">初撃の命中率  不明</Text>
   <Text key="UI.Commands.Meet.16">攻撃する</Text>
   <Text key="UI.Construction.ConstructionActions.01">建築・家具を教わる</Text>
-  <Text key="UI.Construction.ConstructionActions.02">工法を1つ無料で習う。建築には材料が必要。
+  <Text key="UI.Construction.ConstructionActions.02">工法を1つ無料で習う。
 
 </Text>
   <Text key="UI.Construction.ConstructionActions.03">の工法    /    建築・家具</Text>
@@ -596,7 +588,7 @@
   <Text key="UI.Containers.GroundItems.04">素材</Text>
   <Text key="UI.Containers.Show.01">該当する品がない</Text>
   <Text key="UI.Containers.Show.03">足元の品物</Text>
-  <Text key="UI.Containers.Show.04">商品棚    /    手持ち {0} G    店主に支払う</Text>
+  <Text key="UI.Containers.Show.04">商品棚    /    手持ち {0} G</Text>
   <Text key="UI.Containers.Show.05">[Tab] すべて / 依頼品 / 矢 / 素材</Text>
   <Text key="UI.Containers.GroundItem.01">その品は足元にありません。</Text>
   <Text key="UI.Containers.GroundItem.02">足元    /    </Text>
@@ -629,41 +621,31 @@
   <Text key="UI.Containers.InspectContainer.07">持ち物 {0}/{1}種</Text>
   <Text key="UI.Cooking.DishInfo.01">
 {0} 年に {1} で改良。</Text>
-  <Text key="UI.Cooking.DishInfo.02">栄養 +{0}％（製法 +{1}％、料理技能 +{2}％）
+  <Text key="UI.Cooking.DishInfo.02">栄養 +{0}％
 </Text>
-  <Text key="UI.Cooking.DishInfo.03">満腹度は食材合計 +12、上限100。
+  <Text key="UI.Cooking.DishInfo.03">満腹度  食材の合計 +12
 
 {0}年、{1}で誕生。{2}</Text>
   <Text key="UI.Cooking.CookingLesson.01">料理を教わる   {0} 種</Text>
-  <Text key="UI.Cooking.CookingLesson.02">土地の料理。食材2点と調味料を使う。
-習った後は自分で作れる。</Text>
+  <Text key="UI.Cooking.CookingLesson.02">郷土料理を習う。</Text>
   <Text key="UI.Cooking.CookingLesson.03"> の料理</Text>
   <Text key="UI.Cooking.CookingMenu.01">熱源なし</Text>
-  <Text key="UI.Cooking.CookingMenu.02">
-
-焚火の隣か旅鍋で調理。
-器具・調味料は雑貨屋や酒場で買える。</Text>
   <Text key="UI.Cooking.CookingMenu.03">
 
-生食の危険と「加熱で無毒」の毒は消える。ほかの毒は半減。人肉は加熱後も食中毒の恐れ。薬草・キノコは野菜扱い。</Text>
+加熱後も毒や食中毒の危険が残る場合がある。</Text>
   <Text key="UI.Cooking.CookingMenu.04">食材を焼く</Text>
-  <Text key="UI.Cooking.CookingMenu.05">食材1点を焼く。栄養 +{0}％、満腹度 +6。</Text>
+  <Text key="UI.Cooking.CookingMenu.05">栄養 +{0}％　満腹度 +6</Text>
   <Text key="UI.Cooking.CookingMenu.06">調味料で試作する</Text>
   <Text key="UI.Cooking.CookingMenu.07">食材2点、調味料1点。</Text>
   <Text key="UI.Cooking.CookingMenu.08">焚火をおこす   松明 1 本</Text>
-  <Text key="UI.Cooking.CookingMenu.09">乾いた足元で{0}ターン燃える。
-同じ階の隣1マスでも調理可。</Text>
+  <Text key="UI.Cooking.CookingMenu.09">乾いた足元で{0}ターン燃える。</Text>
   <Text key="UI.Cooking.CookingMenu.10">解体する   死体 {0} 体</Text>
-  <Text key="UI.Cooking.CookingMenu.11">足元か荷物の死体から肉や切り身を取る。
-
-と殺用ナイフで意識不明の相手を解体できる。肉か切り身と、残った内臓を得る。相手は死亡する。</Text>
+  <Text key="UI.Cooking.CookingMenu.11">死体から肉や切り身を取る。</Text>
   <Text key="UI.Cooking.CookingMenu.12">野菜・木の実を採る</Text>
-  <Text key="UI.Cooking.CookingMenu.13">足元か隣の草地・木で採取。
-木の実の種類と毒性は世界ごとに異なる。
-再採取まで720ターン。</Text>
+  <Text key="UI.Cooking.CookingMenu.13">足元か隣の草地や木で採取。</Text>
   <Text key="UI.Cooking.CookingMenu.14">作る  </Text>
   <Text key="UI.Cooking.CookingMenu.15">未習得の郷土料理</Text>
-  <Text key="UI.Cooking.CookingMenu.16">住民に「料理を教わる」か、調味料で試作する。</Text>
+  <Text key="UI.Cooking.CookingMenu.16">まだ郷土料理を知らない。</Text>
   <Text key="UI.Cooking.CookingMenu.17">食材と料理   /   料理 Lv {0}   /   {1}</Text>
   <Text key="UI.Cooking.GatherMenu.02">採る</Text>
   <Text key="UI.Cooking.GatherMenu.03">
@@ -672,7 +654,7 @@
 1食分を入手。生食は軽い食中毒の恐れ。</Text>
   <Text key="UI.Cooking.GatherMenu.05">採れる場所がない</Text>
   <Text key="UI.Cooking.GatherMenu.06">草地か木の隣で採取。</Text>
-  <Text key="UI.Cooking.GatherMenu.07">食材を採る   /   括弧内は東・南への距離</Text>
+  <Text key="UI.Cooking.GatherMenu.07">食材を採る</Text>
   <Text key="UI.Cooking.ButcherMenu.01">荷物  </Text>
   <Text key="UI.Cooking.ButcherMenu.02">足元  </Text>
   <Text key="UI.Cooking.ButcherMenu.03">解体できる死体がない</Text>
@@ -737,11 +719,11 @@
   <Text key="UI.Crafting.CraftMenu.21">製本        {0}    魔法書</Text>
   <Text key="UI.Crafting.CraftMenu.22">
 
-紙・インク・生地を使う。完成した本で術を学ぶ。</Text>
+紙、インク、生地を使う。</Text>
   <Text key="UI.Crafting.CraftMenu.23">製本        {0}    巻物</Text>
   <Text key="UI.Crafting.CraftMenu.24">
 
-紙とインクを使う。巻物を読むと一度だけ発動する。</Text>
+紙とインクを使う。</Text>
   <Text key="UI.Crafting.CraftMenu.25">伐採・採掘</Text>
   <Text key="UI.Crafting.CraftMenu.26">伐採・採掘する方向か足元を選ぶ。</Text>
   <Text key="UI.Crafting.CraftMenu.27">精錬と地質図鑑</Text>
@@ -765,8 +747,8 @@
   <Text key="UI.Crafting.SmithingLesson.03">{0}の製法を教わる    {1} 種</Text>
   <Text key="UI.Crafting.SmithingLesson.04">工房で製法を1つ習う。</Text>
   <Text key="UI.Crafting.SmithingLesson.05">の製法</Text>
-  <Text key="UI.Crafting.SmithingLesson.06">魔法書と巻物の写し方を習う。唱えるには本を読む。</Text>
-  <Text key="UI.Crafting.SmithingLesson.07">製法を1つ習う。製作には作業台と材料が必要。</Text>
+  <Text key="UI.Crafting.SmithingLesson.06">魔法書と巻物の写し方を習う。</Text>
+  <Text key="UI.Crafting.SmithingLesson.07">製法を1つ習う。</Text>
   <Text key="UI.Crafting.SmithingLesson.08">{0}を教わる    {1} 種</Text>
   <Text key="UI.Crafting.SmithingLesson.09">の写し方</Text>
   <Text key="UI.Crafting.PatternNotes.01">・</Text>
@@ -832,10 +814,11 @@
 
 </Text>
   <Text key="UI.Crafting.SalvageMenu.03">解体する    /    </Text>
-  <Text key="UI.CreatureProfiles.CombatStats.01">攻撃 {0}   防御 {1}   速度 {2}
+  <Text key="UI.CreatureProfiles.CombatStats.01">ダメージロール {0}
+防御 {1}   速度 {2}
 </Text>
   <Text key="UI.CreatureProfiles.CombatStats.02">
-基礎命中 {0}   回避 {1}</Text>
+命中力 {0}   回避力 {1}</Text>
   <Text key="UI.CreatureProfiles.Impression.01">非力</Text>
   <Text key="UI.CreatureProfiles.Impression.02">標準的</Text>
   <Text key="UI.CreatureProfiles.Impression.03">強力</Text>
@@ -864,7 +847,7 @@
 </Text>
   <Text key="UI.CreatureProfiles.CreatureTraits.17">技能    格闘 Lv {0}   回避 Lv {1}</Text>
   <Text key="UI.CreatureProfiles.Summary.01">なし</Text>
-  <Text key="UI.CreatureProfiles.CreatureWards.01">耐性と弱点  （1段階で5％）
+  <Text key="UI.CreatureProfiles.CreatureWards.01">耐性と弱点
 </Text>
   <Text key="UI.CreatureProfiles.CreatureWards.02">体質    </Text>
   <Text key="UI.CreatureProfiles.CreatureWards.03">
@@ -957,13 +940,13 @@
   <Text key="UI.Equipment.SlotRow.08">二撃目</Text>
   <Text key="UI.Equipment.SlotRow.09">射撃</Text>
   <Text key="UI.Equipment.SlotRow.10">近接</Text>
-  <Text key="UI.Equipment.SlotRow.11">{0}    命中達成値 {1}    回避 {2}
+  <Text key="UI.Equipment.SlotRow.11">{0}    命中力 {1}    回避力 {2}
 
 </Text>
   <Text key="UI.Equipment.Equipment.04">{0}
 {1}
 戦士ギルド</Text>
-  <Text key="UI.Equipment.Equipment.06">威力 +{0}%    命中度 +{1}
+  <Text key="UI.Equipment.Equipment.06">威力 +{0}%    命中力 +{1}
 {2}</Text>
   <Text key="UI.Equipment.Equipment.10">全身    {0:+0;-0;±0} 段階
 
@@ -974,7 +957,7 @@
   <Text key="UI.Equipment.Equipment.13">[Tab] 装備 / 熟練度 / 耐性    [Enter] 変更</Text>
   <Text key="UI.Equipment.ShootBow.01">弓の標的    /    射程 {0} 歩    {1}</Text>
   <Text key="UI.Equipment.ShootBow.02">  ?%   {0}    {1}歩</Text>
-  <Text key="UI.Equipment.ShootBow.03">命中率 {0}%    命中度 {1}　回避力 {2}</Text>
+  <Text key="UI.Equipment.ShootBow.03">命中率 {0}%    命中力 {1}　回避力 {2}</Text>
   <Text key="UI.Equipment.ShootBow.04">{0,3}%   {1}    {2}歩</Text>
   <Text key="UI.Errands.BoardGuide.01">毎節1日・16日に更新。</Text>
   <Text key="UI.Errands.BoardGuide.02">掲示板を読む</Text>
@@ -1009,7 +992,8 @@
 依頼人    {1}
 居所      {2}
 期限      {3}
-報酬      {4}    好感度 +{5}
+報酬      {4} G    好感度 +{5}
+{6}
 
 </Text>
   <Text key="UI.Errands.ErrandText.14">
@@ -1047,13 +1031,13 @@
   <Text key="UI.Errands.ErrandOptions.04">{0} ×{1} を渡す</Text>
   <Text key="UI.Errands.ErrandOptions.05">
 
-依頼人の現在地に印を付ける。依頼一覧で追跡し、隣で報告する。</Text>
+依頼人に目印を付ける。</Text>
   <Text key="UI.Errands.ErrandOptions.06">自生地</Text>
   <Text key="UI.Errands.ErrandOptions.07">猟場</Text>
   <Text key="UI.Errands.ErrandOptions.08">に目印を付ける</Text>
   <Text key="UI.Errands.ErrandOptions.09">
 
-掲示時の目撃地点。生物は移動し、植物は姿を消すことがある。</Text>
+掲示時の目撃地点。</Text>
   <Text key="UI.Errands.ErrandOptions.10">・</Text>
   <Text key="UI.Errands.ErrandOptions.11">依頼人に目印を付ける</Text>
   <Text key="UI.Errands.ErrandOptions.12">依頼を辞退する</Text>
@@ -1068,7 +1052,7 @@
 
 </Text>
   <Text key="UI.Family.FamilyActions.03">互いの意志を確かめて結婚する。年代記に残る。</Text>
-  <Text key="UI.Family.FamilyActions.04">まだ親しくない。噂話や贈り物で信頼を得よう。</Text>
+  <Text key="UI.Family.FamilyActions.04">まだ親しくない。</Text>
   <Text key="UI.Family.FamilyActions.05">{0}と結婚する</Text>
   <Text key="UI.Family.FamilyActions.06">二人とも望んでいる。結婚する？</Text>
   <Text key="UI.Family.FamilyActions.07">この街で暮らす</Text>
@@ -1081,7 +1065,7 @@
 
 ほかの住民との相性と親しさを見る。</Text>
   <Text key="UI.Family.RestOptions.01">
-食事付きで5 G。</Text>
+食事付きで{0} G。</Text>
   <Text key="UI.Family.RestOptions.02">
 野外では敵の接近に注意。</Text>
   <Text key="UI.Family.RestOptions.03">宿屋での休息</Text>
@@ -1125,7 +1109,7 @@
   <Text key="UI.Family.Inheritance.02">すべて Lv 1</Text>
   <Text key="UI.Family.Inheritance.03">
 
-行動・呪文の熟練度
+行動技能
 </Text>
   <Text key="UI.Family.Inheritance.04">
 
@@ -1163,7 +1147,7 @@
   <Text key="UI.Farming.FarmDescription.09">
 侵食防止    あと {0} 時間</Text>
   <Text key="UI.Farming.FarmDescription.10">
-[草取り・手入れ] で侵食を防げる。</Text>
+侵食に注意。</Text>
   <Text key="UI.Farming.FarmDescription.11">
 踏むときも摘むときも接触に注意。</Text>
   <Text key="UI.Farming.FarmDescription.12">
@@ -1180,27 +1164,21 @@
 
 </Text>
   <Text key="UI.Farming.FarmingMenu.01">耕して種をまく    手持ち {0} 個</Text>
-  <Text key="UI.Farming.FarmingMenu.02">種・種菌は市場で買うか、草原や村で採取。
-
-</Text>
   <Text key="UI.Farming.FarmingMenu.03">足元と周囲8マスの草地・大地が対象。自生地が合えば道具は不要。
 
 </Text>
-  <Text key="UI.Farming.FarmingMenu.04">農業 Lv {0}   成長時間 −{1}%   収量 +{2}
-種まきと収穫で上達。</Text>
+  <Text key="UI.Farming.FarmingMenu.04">農業 Lv {0}   成長時間 −{1}%   収量 +{2}</Text>
   <Text key="UI.Farming.FarmingMenu.05">畑の記録    {0} 区画</Text>
   <Text key="UI.Farming.FarmingMenu.06">離れていても育つ。</Text>
   <Text key="UI.Farming.FarmingMenu.07">近くの自生地を探す</Text>
-  <Text key="UI.Farming.FarmingMenu.08">視界内の野草・キノコに目印を付ける。
+  <Text key="UI.Farming.FarmingMenu.08">見える野草・キノコに目印を付ける。
 
-w 作物    h 薬草    m キノコ
-v 生育中  V 収穫期
-
-赤字は接触・飛散の危険あり。近づく前に調べよう。</Text>
+{0} 作物    {1} 薬草    {2} キノコ
+{3} 生育中  {4} 収穫期</Text>
   <Text key="UI.Farming.FarmingMenu.09">草取り・手入れ</Text>
   <Text key="UI.Farming.FarmingMenu.10">飛んだ種や地下茎からも芽が出る。草取りや根の仕切りで侵食を防ぐ。</Text>
   <Text key="UI.Farming.FarmingMenu.11">繁殖の記録</Text>
-  <Text key="UI.Farming.FarmingMenu.12">旅先で植物が広がった経路を直近24件まで調べる。</Text>
+  <Text key="UI.Farming.FarmingMenu.12">植物が広がった経路を見る。</Text>
   <Text key="UI.Farming.FarmingMenu.13">近くの水源を使う。無料。</Text>
   <Text key="UI.Farming.FarmingMenu.14">蒸留水 ×1</Text>
   <Text key="UI.Farming.FarmingMenu.15">収穫間近。水やり不要。</Text>
@@ -1209,17 +1187,14 @@ v 生育中  V 収穫期
 水やり後    {1}</Text>
   <Text key="UI.Farming.FarmingMenu.17">
 
-水やりは1株1回。川・オアシス・集落の近くでは蒸留水不要。</Text>
+水やりは1株につき1回。</Text>
   <Text key="UI.Farming.FarmingMenu.18">水やり  {0}{1}</Text>
   <Text key="UI.Farming.FarmingMenu.19">蒸留水を 1 本使う</Text>
   <Text key="UI.Farming.FarmingMenu.20">採取できる植物なし</Text>
-  <Text key="UI.Farming.FarmingMenu.21">地表の w・h・m の隣で採取。</Text>
   <Text key="UI.Farming.FarmingMenu.22">栽培・採取    /    農業 Lv {0}    /    {1}</Text>
   <Text key="UI.Farming.WeedMenu.01">畑に根の仕切りを施す</Text>
-  <Text key="UI.Farming.WeedMenu.02">足元と周囲1マスの畑を3日間、地下茎・菌糸の侵食から守る。
-種まき直後も1日間は保護。仕切りは手入れの1日後に修理可。</Text>
-  <Text key="UI.Farming.WeedMenu.03">根こそぎ刈る。収穫はなし。
-3日間は野草が生えない。すぐに種をまける。
+  <Text key="UI.Farming.WeedMenu.02">足元と隣の畑を3日間、侵食から守る。</Text>
+  <Text key="UI.Farming.WeedMenu.03">株を抜く。収穫はない。
 
 </Text>
   <Text key="UI.Farming.WeedMenu.04">除去   {0}{1}</Text>
@@ -1300,6 +1275,7 @@ v 生育中  V 収穫期
   <Text key="UI.Field.Facilities.Barracks">衛兵宿舎</Text>
   <Text key="UI.Field.Facilities.Temple">神殿</Text>
   <Text key="UI.Field.Facilities.Church">教会</Text>
+  <Text key="UI.Field.Facilities.Guild">ギルド支部</Text>
   <Text key="UI.Field.Places.Town">街</Text>
   <Text key="UI.Field.Places.Village">村</Text>
   <Text key="UI.Field.Places.Slum">スラム</Text>
@@ -1393,33 +1369,14 @@ v 生育中  V 収穫期
   <Text key="UI.Floors.DrawFloors.16">[↑↓] 階   [PgUp/Dn] 10階   [Home] 現在地   [Tab] 次の階段   [Esc] 戻る</Text>
   <Text key="UI.Floors.DrawFloors.17">[英字/Enter] 階段へ移動。足元なら昇降。</Text>
   <Text key="UI.Frontispiece.Paint.01">リ ザ ナ ギ ア の 伝 説</Text>
-  <Text key="UI.GuildMenu.GuildMenu.01">武器の熟練度が上がりやすくなる。
-1回 {0} G　{1}ターン　重ねがけ可</Text>
+  <Text key="UI.GuildMenu.GuildMenu.01">武器の訓練　{0} G</Text>
   <Text key="UI.GuildMenu.GuildMenu.02">取扱い {0}種　販売中 {1}点
 {2}　{4}
 予約料 {3} G　品代は入荷後に支払う。</Text>
   <Text key="UI.GuildMenu.GuildMenu.03">盗品も買取可。未払い品は不可。
 奴隷売買の仲介料は1人 {0} G。</Text>
-  <Text key="UI.GuildMenu.GuildMenu.04">支部なし</Text>
-  <Text key="UI.GuildMenu.GuildMenu.05">この集落にギルド支部はない。</Text>
-  <Text key="UI.GuildMenu.GuildMenu.06">ギルド支部    /    {0}    /    {1} G</Text>
-  <Text key="UI.GuildMenu.GuildMenu.07">[Enter] 支部に入る   [Esc] 旅に戻る</Text>
   <Text key="UI.GuildMenu.DeliveryText.01">次の入荷まで {0} 日</Text>
-  <Text key="UI.GuildMenu.TrainingHall.01">受講なし</Text>
-  <Text key="UI.GuildMenu.TrainingHall.02">指導{0}回分が有効。次の終了まで{1}ターン。</Text>
-  <Text key="UI.GuildMenu.TrainingHall.03">現在の熟練度   Lv {0}
-{1}
-
-</Text>
   <Text key="UI.GuildMenu.TrainingHall.04">最高レベルに到達した。</Text>
-  <Text key="UI.GuildMenu.TrainingHall.05">受講料   {0} G     期間   {1} ターン
-</Text>
-  <Text key="UI.GuildMenu.TrainingHall.06">1回の熟練度  {0:0.##}点 → {1:0.##}点
-
-</Text>
-  <Text key="UI.GuildMenu.TrainingHall.07">同じ武器種なら素材を問わない。
-重ねて受講しても期限は各回ごと。</Text>
-  <Text key="UI.GuildMenu.TrainingHall.08">{0}Lv {1,2}     {2,2} 倍</Text>
   <Text key="UI.GuildMenu.TrainingHall.09">{0}    /    武器の訓練    /    {1} G</Text>
   <Text key="UI.GuildMenu.TrainingHall.10">{0} G で受講</Text>
   <Text key="UI.GuildMenu.SpellHall.01">販売中</Text>
@@ -1458,7 +1415,8 @@ v 生育中  V 収穫期
 {3}
 
 </Text>
-  <Text key="UI.GuildMenu.ThievesHall.06">攻撃 {0}   防御 {1}    速度 {2}
+  <Text key="UI.GuildMenu.ThievesHall.06">ダメージロール {0}
+防御 {1}    速度 {2}
 最大 HP 合計 {3}
 
 </Text>
@@ -1466,8 +1424,7 @@ v 生育中  V 収穫期
 合計 {2} G
 
 </Text>
-  <Text key="UI.GuildMenu.ThievesHall.08">購入後は隣に現れる。待遇次第で反乱。
-管理は [Shift+P → 捕虜と待遇]。
+  <Text key="UI.GuildMenu.ThievesHall.08">待遇によっては反乱を起こす。
 
 </Text>
   <Text key="UI.GuildMenu.ThievesHall.09">を購入する</Text>
@@ -1512,7 +1469,7 @@ v 生育中  V 収穫期
 内側の部位
 </Text>
   <Text key="UI.Healing.HealthRows.01">体調と負傷</Text>
-  <Text key="UI.Healing.HealthRows.02">毒 {0}   {1}
+  <Text key="UI.Healing.HealthRows.02">{0}
 
 </Text>
   <Text key="UI.Healing.HealthRows.03">
@@ -1550,8 +1507,7 @@ v 生育中  V 収穫期
 
 初見    {0}</Text>
   <Text key="UI.Informants.CreatureBook.02">記録はまだない</Text>
-  <Text key="UI.Informants.CreatureBook.03">視界に入った生物を記録。
-交戦で知識が深まり、次の旅人にも伝わる。</Text>
+  <Text key="UI.Informants.CreatureBook.03">見かけた生物の記録。</Text>
   <Text key="UI.Informants.CreatureBook.04">情報一覧    /    生物</Text>
   <Text key="UI.Informants.CreatureOffers.01">調査不可</Text>
   <Text key="UI.Informants.CreatureOffers.02">調査の上限はLv {0}。</Text>
@@ -1569,8 +1525,7 @@ v 生育中  V 収穫期
   <Text key="UI.Informants.CreatureOffers.05">ゴールドが足りない。
 </Text>
   <Text key="UI.Informants.CreatureOffers.06">未調査の相手はいない</Text>
-  <Text key="UI.Informants.CreatureOffers.07">一度見た生物を調査できる。
-情報一覧の「生物」で確信的な情報を確認。</Text>
+  <Text key="UI.Informants.CreatureOffers.07">見たことのある生物を調べる。</Text>
   <Text key="UI.Informants.CreatureOffers.08">生物の調査    /    Lv {0} まで    /    手持ち {1} G</Text>
   <Text key="UI.Informants.InformantActions.01">
 
@@ -1584,9 +1539,8 @@ v 生育中  V 収穫期
   <Text key="UI.Informants.InformantActions.06">生活の知恵</Text>
   <Text key="UI.Informants.InformantActions.07">植物の生態、料理、製薬、製本の知識を1つ。</Text>
   <Text key="UI.Informants.InformantActions.08">生物の調査を依頼</Text>
-  <Text key="UI.Informants.InformantActions.09">一度でも視界に入った個体の知識を確信的にする。
+  <Text key="UI.Informants.InformantActions.09">見た生物の知識を確信的にする。
 </Text>
-  <Text key="UI.Informants.InformantActions.10">対象のLv × 5 G。上限は情報屋のLv +10（Lv {0}まで）。</Text>
   <Text key="UI.Informants.InformantActions.11">情報屋に鑑定を依頼    5 G</Text>
   <Text key="UI.Informants.InformantActions.12">精算済みの未鑑定品のみ。
 手持ち {0} G</Text>
@@ -1622,7 +1576,7 @@ v 生育中  V 収穫期
 
 {1}</Text>
   <Text key="UI.Markets.ReturnMerchandise.03">棚に戻す</Text>
-  <Text key="UI.Markets.ReturnMerchandise.04">品物を元の棚に戻す。金貨は消費しない。
+  <Text key="UI.Markets.ReturnMerchandise.04">品物を元の棚に戻す。
 
 </Text>
   <Text key="UI.Markets.ReturnMerchandise.05">[未払い] </Text>
@@ -1636,11 +1590,7 @@ v 生育中  V 収穫期
   <Text key="UI.Mining.MiningMenu.06">精錬    {0}{1}    × {2}</Text>
   <Text key="UI.Mining.MiningMenu.07">なし</Text>
   <Text key="UI.Mining.MiningMenu.08">使用可</Text>
-  <Text key="UI.Mining.MiningMenu.09">道具と作業の手引き</Text>
-  <Text key="UI.Mining.MiningMenu.10">&#10;道具は市場・鍛冶屋で販売。製法は鍛冶屋で習える。</Text>
-  <Text key="UI.Mining.MiningMenu.11">
-
-地表の竪穴にはショベル、岩や地下の掘削にはつるはしを使う。野外で伐採もできる。</Text>
+  <Text key="UI.Mining.MiningMenu.09">道具一覧</Text>
   <Text key="UI.Mining.MiningMenu.12">&#10;精錬には金床が必要。原石・石材・木材はそのまま使える。</Text>
   <Text key="UI.Mining.MiningMenu.13">鉱脈と宝石の分布</Text>
   <Text key="UI.Mining.MiningMenu.14">鉱石・宝石が出る標高、地層、環境を調べる。</Text>
@@ -1736,26 +1686,14 @@ v 生育中  V 収穫期
   <Text key="UI.Pause.DrawShortcuts.09">設定済み    {0} 件</Text>
   <Text key="UI.Pause.DrawShortcuts.10">使用中のキーは指定不可。</Text>
   <Text key="UI.Pause.DrawShortcuts.11">[Del] 解除   [Shift+R] 全て解除   [Home/End] 先頭/末尾</Text>
-  <Text key="UI.Progression.AttributeRow.01">{0}   {1,3}   {2,4}      経験 {3,3} / {4}</Text>
   <Text key="UI.Progression.AttributeRow.02">近接のダイス面数 {0}　固定値 {1}</Text>
-  <Text key="UI.Progression.AttributeRow.03">近接攻撃の命中、制圧、武器鍛冶</Text>
-  <Text key="UI.Progression.AttributeRow.04">最大HP　胴 {0}　頭 {1}　その他 {2}
-全体防御力 {3}</Text>
-  <Text key="UI.Progression.AttributeRow.05">物理攻撃を受ける、水泳、受け身</Text>
-  <Text key="UI.Progression.AttributeRow.06">命中度・回避力 {0}
+  <Text key="UI.Progression.AttributeRow.06">命中力・回避力 {0}
 射撃のダイス面数 {0}　固定値 {1}</Text>
-  <Text key="UI.Progression.AttributeRow.07">物理攻撃、回避成功、武器や矢への塗布、防具鍛冶、道具製作</Text>
   <Text key="UI.Progression.AttributeRow.08">最大MP {0}　詠唱判定 {1}</Text>
-  <Text key="UI.Progression.AttributeRow.09">魔法書、詠唱、新しい証言、弓の命中、調合、採食、製薬</Text>
   <Text key="UI.Progression.AttributeRow.10">最大MP {0}　魔法威力 {1}</Text>
-  <Text key="UI.Progression.AttributeRow.11">魔法、巻物、製本</Text>
   <Text key="UI.Progression.AttributeRow.12">値引き {0}%   調教 {1}
 好感度・取引・動物の懐きやすさに影響。</Text>
-  <Text key="UI.Progression.AttributeRow.13">会話、贈り物、売買、動物の餌付け</Text>
   <Text key="UI.Progression.AttributeRow.14">基礎 {0}   装備 {1}   変異 {2}
-</Text>
-  <Text key="UI.Progression.AttributeRow.15">[{0}]  あと {1} 点で基礎 +1
-
 </Text>
   <Text key="UI.Progression.AttributeRow.16">現在の効果
 {0}
@@ -1765,11 +1703,8 @@ v 生育中  V 収穫期
 
 食事  /  1 食分の経験
 </Text>
-  <Text key="UI.Progression.AttributeRow.17">
-
-満腹に近いと吸収する栄養も減る。</Text>
   <Text key="UI.Progression.TalentRow.01">武器を持たずに攻撃する。</Text>
-  <Text key="UI.Progression.TalentRow.02">素手の威力 +{0}%    命中度 +{1}</Text>
+  <Text key="UI.Progression.TalentRow.02">素手の威力 +{0}%    命中力 +{1}</Text>
   <Text key="UI.Progression.TalentRow.03">行動可能な時に物理攻撃を受ける。</Text>
   <Text key="UI.Progression.TalentRow.04">技能による回避 +{0}    現在の回避 {1}</Text>
   <Text key="UI.Progression.TalentRow.05">会話、食べ物の贈り物、店や行商人との売買。</Text>
@@ -1787,8 +1722,6 @@ v 生育中  V 収穫期
 制圧と筋力が高いほど低下。</Text>
   <Text key="UI.Progression.TalentRow.15">水中で潜る、浮上する。</Text>
   <Text key="UI.Progression.TalentRow.16">息の上限 {0}。水面で補充。</Text>
-  <Text key="UI.Progression.TalentRow.17">高所から落下し、衝撃に耐える。</Text>
-  <Text key="UI.Progression.TalentRow.18">身体への落下ダメージを {0}% 軽減</Text>
   <Text key="UI.Progression.TalentRow.19">栽培・採取で種をまき、育った作物を収穫する。</Text>
   <Text key="UI.Progression.TalentRow.20">生育時間を {0}% 短縮
 栽培した株の収穫量 +{1}</Text>
@@ -1797,7 +1730,7 @@ v 生育中  V 収穫期
   <Text key="UI.Progression.TalentRow.23">ショベルで竪穴を掘る。つるはしで岩を掘る。</Text>
   <Text key="UI.Progression.TalentRow.24">鉱石・宝石・石材の回収量 +{0}</Text>
   <Text key="UI.Progression.TalentRow.25">隠し扉や床・容器の罠を探す。発見した罠を解除する。</Text>
-  <Text key="UI.Progression.TalentRow.26">器用 {0}    探知・器用で発見率と解除率が上がる。</Text>
+  <Text key="UI.Progression.TalentRow.26">器用 {0}</Text>
   <Text key="UI.Progression.TalentRow.27">焚火や調理器具で食材を調理する。</Text>
   <Text key="UI.Progression.TalentRow.28">料理の栄養補正 +{0}ポイント
 焼くだけで元の栄養の{1}%。</Text>
@@ -1807,52 +1740,31 @@ v 生育中  V 収穫期
   <Text key="UI.Progression.TalentRow.32">調薬台での製薬や、ポーション同士の合成。</Text>
   <Text key="UI.Progression.TalentRow.33">調薬台で作る薬の威力 +{0}（変異薬を除く）。合成失敗率も低下。</Text>
   <Text key="UI.Progression.TalentRow.34">製法を覚え、道具を作る。</Text>
-  <Text key="UI.Progression.TalentRow.35">容器の収納量 +{0}    松明の点灯時間 +{1} ターン</Text>
+  <Text key="UI.Progression.TalentRow.35">容器の収納量 +{0}</Text>
   <Text key="UI.Progression.TalentRow.36">魔法書や巻物を作る。</Text>
   <Text key="UI.Progression.TalentRow.37">製本時の原典は最低{0}。
 習得した原典が強ければ優先。</Text>
-  <Text key="UI.Progression.TalentRow.38">魔法書を読む。失敗しても経験が入る。</Text>
-  <Text key="UI.Progression.TalentRow.39">知力 {0}   魔力 {1}
-上達で読書成功率・成功時のストックが増加。</Text>
+  <Text key="UI.Progression.TalentRow.38">魔法書を読む。</Text>
+  <Text key="UI.Progression.TalentRow.39">知力 {0}   魔力 {1}</Text>
   <Text key="UI.Progression.TalentRow.40">【現在の効果】
 {0}
 【伸ばし方】
 {1}
 【熟練】
 {2}</Text>
-  <Text key="UI.Progression.ForgeEffect.01">完成品 Lv {0}～{1}
-レジェンダリー率 {2:0.#}%
-上達で高品質の品が増える。</Text>
-  <Text key="UI.Progression.TechniqueRow.01">派生技能  {0}
-1レベル上がるたびに{1}の経験 +{2}。
-
-</Text>
-  <Text key="UI.Progression.TechniqueRow.02">関連技能　{0}
-{1}</Text>
-  <Text key="UI.Progression.AptitudeRow.01">呪文  {0}</Text>
+  <Text key="UI.Progression.ForgeEffect.01">完成品 Lv {0}～{1}</Text>
   <Text key="UI.Progression.AptitudeRow.02">武器</Text>
-  <Text key="UI.Progression.AptitudeRow.03">呪文</Text>
   <Text key="UI.Progression.AptitudeRow.04">行動</Text>
-  <Text key="UI.Progression.AptitudeRow.05">派生</Text>
-  <Text key="UI.Progression.AptitudeRow.06">
-
-未習得。呪文の適性は習得前から巻物にも働く。</Text>
   <Text key="UI.Progression.AptitudeRow.07">
 
 受け継いだ適性
 </Text>
   <Text key="UI.Progression.AptitudeRow.08">{0} {1:P0}   初期 Lv {2}   {3}%</Text>
   <Text key="UI.Progression.AptitudeRow.09">{0}  {1}初期 Lv {2,2}   {3,3}%</Text>
-  <Text key="UI.Progression.AptitudeRow.10">{0}
-
-現在 Lv {1}    {2}
-
-</Text>
-  <Text key="UI.Progression.AptitudeRow.11">血統による初期Lvと経験倍率。訓練などの一時効果を除く。</Text>
   <Text key="UI.Progression.SpellSummary.02">命中率 {0}%
 </Text>
   <Text key="UI.Progression.SpellSummary.04">原典 {0}    技能・魔力・装備 {1}
-効能補正 +{2}    補正後の効果を表示
+効能補正 +{2}
 
 </Text>
   <Text key="UI.Progression.SpellSummary.06">鑑定 1 回 {0} MP</Text>
@@ -1865,7 +1777,7 @@ v 生育中  V 収穫期
 原典 {0}   技能・魔力・装備 {1}   強さ {2}</Text>
   <Text key="UI.Progression.Abilities.01">六大能力</Text>
   <Text key="UI.Progression.Abilities.02">行動技能</Text>
-  <Text key="UI.Progression.Abilities.03">呪文熟練</Text>
+  <Text key="UI.Progression.Abilities.03">習得魔法</Text>
   <Text key="UI.Progression.Abilities.04">種族適性</Text>
   <Text key="UI.Progression.Abilities.05">    巻物のみ</Text>
   <Text key="UI.Progression.Abilities.06">成長の記録    /    {0}    /    {1}</Text>
@@ -1891,7 +1803,7 @@ v 生育中  V 収穫期
 別の証人を探す。</Text>
   <Text key="UI.Records.Journal.11">まだ情報はない</Text>
   <Text key="UI.Records.Journal.12">討伐済み・入手済みの情報はここに移る。</Text>
-  <Text key="UI.Records.Journal.13">住民に噂を聞こう。竜の噂は酒場や役所で探す。</Text>
+  <Text key="UI.Records.Journal.13">まだ噂を聞いていない。</Text>
   <Text key="UI.Records.Journal.14">情報一覧    /    不要な情報</Text>
   <Text key="UI.Records.Journal.15">情報一覧    /    追跡中</Text>
   <Text key="UI.Records.History.01">年代記</Text>
@@ -1952,10 +1864,11 @@ v 生育中  V 収穫期
   <Text key="UI.Records.Service.02">武具・素材の販売、装備の修理、鍛冶の伝授、作業台の貸出。</Text>
   <Text key="UI.Records.Service.03">魔法書・巻物・魔力薬・紙・インク。製薬・製本を習える。</Text>
   <Text key="UI.Records.Service.04">松明・食料・薬・交換品。まれに義手・義足。製薬や道具作りを習える。</Text>
-  <Text key="UI.Records.Service.05">食事付きの宿泊（5 G）。</Text>
-  <Text key="UI.Records.Service.06">周辺地図の発行、他国への工作。</Text>
-  <Text key="UI.Records.Service.07">解毒・治療（12 G）。</Text>
+  <Text key="UI.Records.Service.05">食事付きの宿泊（{0} G）。</Text>
+  <Text key="UI.Records.Service.06">周辺地図の発行。</Text>
+  <Text key="UI.Records.Service.07">解毒・治療（{0} G）。</Text>
   <Text key="UI.Records.Service.08">全身再生（{0} G）。傷と傷跡を癒し、欠損・義肢を生身に戻す。</Text>
+  <Text key="UI.Records.Service.Guild">支部の担当者がいる。</Text>
   <Text key="UI.Records.Service.09">地元の住民が暮らす。</Text>
   <Text key="UI.Records.Service.10">衛兵の詰め所。昼夜交代で巡回。</Text>
   <Text key="UI.Records.Guide.01">
@@ -1967,7 +1880,7 @@ v 生育中  V 収穫期
   <Text key="UI.Records.Guide.03">郷土の家具</Text>
   <Text key="UI.Records.Guide.04">この地に残る家具の来歴を調べる。
 
-*  飾り    _  絨毯    v  観葉植物
+*  飾り    _  絨毯    {0}  観葉植物
 o  食卓    h  腰掛け
 |  衝立    ]  飾り棚</Text>
   <Text key="UI.Records.DecorRecord.01">{0,4}年  {1}  {2}</Text>
@@ -1988,22 +1901,10 @@ o  食卓    h  腰掛け
 定住すると一行を離れる。</Text>
   <Text key="UI.Records.Civic.03">村を築く</Text>
   <Text key="UI.Records.Civic.04">が定住して村長になる。</Text>
-  <Text key="UI.Records.Civic.05">手配中   施設の利用を拒まれた</Text>
-  <Text key="UI.Records.Civic.06">ギルド支部を訪れる</Text>
-  <Text key="UI.Records.Civic.07">集落の支部とサービスを調べる。</Text>
-  <Text key="UI.Records.Civic.08">製作    /    料理・鍛冶・製薬・道具・製本</Text>
-  <Text key="UI.Records.Civic.09">製法・材料・熱源・作業台を調べる。</Text>
-  <Text key="UI.Records.Civic.10">泊まる   5 G</Text>
-  <Text key="UI.Records.Civic.11">祈祷を受ける   12 G</Text>
-  <Text key="UI.Records.Civic.12">周辺地図の発行   3 G</Text>
-  <Text key="UI.Records.Civic.13">近い順に未訪問の遺跡などを3か所まで地図に記す。</Text>
-  <Text key="UI.Records.Civic.14">他国への工作</Text>
-  <Text key="UI.Records.Civic.15">密告して戦争を起こす。敵国の衛兵に注意。</Text>
-  <Text key="UI.Records.Civic.16">密告の標的</Text>
-  <Text key="UI.Records.Civic.17">開戦を仕向ける</Text>
-  <Text key="UI.Records.Civic.18">の国と開戦する。</Text>
-  <Text key="UI.Records.Civic.19"> に話しかける</Text>
-  <Text key="UI.Records.Civic.20">街の案内</Text>
+  <Text key="UI.Records.Civic.10">泊まる   {0} G</Text>
+  <Text key="UI.Records.Civic.11">祈祷を受ける   {0} G</Text>
+  <Text key="UI.Records.Civic.12">周辺地図の発行   {0} G</Text>
+  <Text key="UI.Records.Civic.13">近い順に未訪問の遺跡などを{0}か所まで地図に記す。</Text>
   <Text key="UI.Records.ControlGuide.01">矢印・テンキー 移動と攻撃　Tab 全行動　/ 検索</Text>
   <Text key="UI.Records.ControlGuide.03">Esc  一時停止 → オプション → キーコンフィグ</Text>
   <Text key="UI.Records.ControlGuide.04">追加キーを優先。元のキーも有効。</Text>
@@ -2047,7 +1948,7 @@ o  食卓    h  腰掛け
 検索中の [Esc] は検索解除。
 
 [A] 使う   [g] または [,] 拾う   [d] 足元に置く
-[Shift+B] 混ぜる・塗る   [@] 施設・開村
+[Shift+B] 混ぜる・塗る   [@] 集落案内・開村
 [e] 食事   [q] ポーションや水を飲む
 
 ログの確認には [y] で実行、[n] で取消。
@@ -2080,7 +1981,7 @@ o  食卓    h  腰掛け
 
 [.] 1ターン待機（2分）   [Space] 1行動待機
 [;] 調査   対象を選ぶ
-[g] 拾う・採取 → 方角（足元は 5 か .）   [f] 射撃
+[g] 足元で拾う・採取   [*] 複数選択   [Enter] 順に拾う   [f] 射撃
 [e] 食事   [q] ポーションや水を飲む
 植物は食べると効能、鑑定すると繁殖方法も分かる。
 [/] ログ</Text>
@@ -2090,7 +1991,7 @@ o  食卓    h  腰掛け
 [Shift+I] 会話・売買・鑑定・救出・餌付け
 [Shift+I] → 方向で隣の相手に干渉。ペットの命名や攻撃もここから。
 [V] 街案内
-[@] 施設の利用。教会で欠損を治せる。荒野では仲間を定住させて開村。
+[@] 集落案内。荒野では仲間を定住させて開村。
 [Shift+P] 仲間の状態・食事</Text>
   <Text key="UI.Records.Help.20">05   装備・魔法・情報</Text>
   <Text key="UI.Records.Help.21">[I] 持ち物。左右で解説、Tabで一覧を送る。
@@ -2100,13 +2001,14 @@ o  食卓    h  腰掛け
 未鑑定品は鑑定で性能が判明。唯一品の来歴は未鑑定でも読める。&#10;エピック以下は主な効能を品名に2つまで表示。
 [W] 装備
 [r] 魔法書・技能書・巻物を読む
-[d] 足元に置く　[g] 拾う。同じ品が複数なら個数を指定。矢は束数、金貨は枚数。空欄で全部。
+[d] 足元に置く　[g] 足元から拾う。同じ品が複数なら個数を指定。矢は束数、金貨は枚数。空欄で全部。
 [m] 魔法・技能。Tabで切替。未知の術は唱えると判明。MP不足1につき全体HPを5失う。
 窃盗は足元か隣の品・所持品・装備が対象。見つかると好感度が下がり、街では衛兵が追ってくる。
 [J] 情報。証言を集めて確度を上げる。入手済みの品は「不要な情報」へ。
 [Shift+H] 年代記   [Tab] 切替</Text>
   <Text key="UI.Records.Help.22">06   休息と危険</Text>
-  <Text key="UI.Records.Help.23">[Shift+R] 休息。夜は松明を。宿なら安全。
+  <Text key="UI.Records.Help.23">[Shift+R] 休息。宿なら安全。
+[w] 光源に松明かランタンを装備。灯油瓶で給油。
 
 頭・首・胴・脳の欠損で即死。腕の傷で命中、脚の傷で回避が下がる。
 
@@ -2122,12 +2024,12 @@ o  食卓    h  腰掛け
   <Text key="UI.Records.Help.28"># 壁    + 閉じた扉    _ 開いた扉    ^ 岩    ~ 水・溶岩    = 橋
 R 鉱石  ◆ 宝石  O 支柱
 </Text>
-  <Text key="UI.Records.Help.29">w 作物  h 薬草  m キノコ  v 若芽  V 収穫期
+  <Text key="UI.Records.Help.29">{0} 作物  {1} 薬草  {2} キノコ  {3} 若芽  {4} 収穫期
 
 </Text>
-  <Text key="UI.Records.Help.30">施設    {0} 市場   {1} 神殿   {2} 教会   {3} 宿屋
+  <Text key="UI.Records.Help.30">施設    [Shift+I] 建物の中の担当者に話す。
 </Text>
-  <Text key="UI.Records.Help.31">室内    o 食卓  h 腰掛け  _ 絨毯  v 観葉植物
+  <Text key="UI.Records.Help.31">室内    o 食卓  h 腰掛け  _ 絨毯  {0} 観葉植物
 </Text>
   <Text key="UI.Records.Help.32">        * 紋飾り  | 衝立  ] 飾り棚
 
@@ -2225,7 +2127,7 @@ R 鉱石  ◆ 宝石  O 支柱
 灯油瓶で鞄や装備を水と冷気から守れる。</Text>
   <Text key="UI.Records.Help.59">19   棚と支払い</Text>
   <Text key="UI.Records.Help.60">金色の = は商品棚。
-[g] 棚の方角を選んで取る   [Shift+I] 店主の方角を選んで支払う
+[g] 棚の上で商品を取る   [Shift+I] 店主の方角を選んで支払う
 [I] 返品
 
 未払いで外に出るか壁を壊すと、店主や衛兵が敵対する。</Text>
@@ -2246,7 +2148,7 @@ R 鉱石  ◆ 宝石  O 支柱
 [Shift+Q] → [y] → [@] で引退。
 引退後は で続ける。</Text>
   <Text key="UI.Records.Help.65">22   ギルド</Text>
-  <Text key="UI.Records.Help.66">街や村で [@] → ギルド。
+  <Text key="UI.Records.Help.66">支部内の担当者に [Shift+I] で話しかける。
 
 戦士     武器の修練。重ねがけ可。
 魔術師   魔法書と巻物。次回入荷分を注文可。
@@ -2544,7 +2446,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Sidebar.DrawConditions.02">コアHP</Text>
   <Text key="UI.Sidebar.DrawConditions.03">臓器不全  {0}−{1}/ターン</Text>
   <Text key="UI.Sidebar.DrawConditions.04">意識不明  HP{0}で復帰</Text>
-  <Text key="UI.Sidebar.DrawConditions.05">毒{0}</Text>
   <Text key="UI.Sidebar.DrawConditions.06">飢餓</Text>
   <Text key="UI.Sidebar.DrawConditions.10">乗船</Text>
   <Text key="UI.Sidebar.DrawConditions.11">筏</Text>
@@ -2563,11 +2464,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.SpellStocks.ReadingNotes.04">成功時のストック    ＋{0} 回</Text>
   <Text key="UI.SpellStocks.ReadingNotes.05">    現在 {0}</Text>
   <Text key="UI.SpellStocks.ReadingNotes.06">    成功率 不明</Text>
-  <Text key="UI.SpellStocks.ReadingNotes.07">
-失敗時  何も起きない50％  混乱30％  魔法の暴走20％
-
-</Text>
-  <Text key="UI.Traps.SearchHint.01">1行動で見通せる周囲{0}マスと手持ちの容器を探す。探知・器用で罠や隠し扉の発見率が上がる。</Text>
+  <Text key="UI.Traps.SearchHint.01">見通せる周囲{0}マスと手持ちの容器を調べる。</Text>
   <Text key="UI.Traps.TrapInfo.01">【発見済み】{0}
 {1}</Text>
   <Text key="UI.Traps.DisarmMenu.01">扉と罠    /    探知 Lv {0}    窃盗 Lv {2}    器用 {1}</Text>
@@ -2586,9 +2483,8 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Doors.Pick">鍵を開ける</Text>
   <Text key="UI.Doors.Shop">店の扉を調べる</Text>
   <Text key="UI.Doors.Open.Info">扉を開けると先が見通せる。</Text>
-  <Text key="UI.Doors.Close.Info">閉めると視線を遮る。誰かが立っていると閉められない。</Text>
-  <Text key="UI.Doors.Pick.Info">鍵が掛かっている。解錠を試みる。
-成功率 {0}%  窃盗技能と器用で上がる。</Text>
+  <Text key="UI.Doors.Close.Info">視線を遮る。</Text>
+  <Text key="UI.Doors.Pick.Info">解錠成功率 {0}%</Text>
   <Text key="UI.Doors.Shop.Info">店の鍵が掛かっている。ここでは解錠できない。</Text>
   <Text key="UI.Travel.TravelLayer.01">水面</Text>
   <Text key="UI.Travel.TravelLayer.02">水面下{0}層</Text>
@@ -2634,25 +2530,19 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Travel.LookKey.01">そこは見えない。</Text>
   <Text key="UI.Travel.LookKey.02">地形    </Text>
   <Text key="UI.Travel.LookKey.03">の旗</Text>
-  <Text key="UI.Travel.LookKey.04">
-
-周囲の賊を倒し、旗の隣で [@] で破壊。</Text>
-  <Text key="Bandit.Warning">{0}の根城はここから{1}。&#10;旗のそばで [@] を押して根城を崩せ。</Text>
+  <Text key="Bandit.Warning">{0}の根城はここから{1}。</Text>
   <Text key="UI.Travel.LookKey.05">の遺品</Text>
   <Text key="UI.Travel.LookKey.06">地面に残る装備
 </Text>
-  <Text key="UI.Travel.LookKey.07">
-
-賊は遺品を奪い、根城に持ち帰る。</Text>
   <Text key="UI.Travel.LookKey.08">作動待ち</Text>
   <Text key="UI.Travel.LookKey.09">残留中</Text>
   <Text key="UI.Travel.LookKey.10">誰にでも作用</Text>
   <Text key="UI.Travel.LookKey.11">あなたも対象</Text>
   <Text key="UI.Travel.LookKey.12">あなたは対象外</Text>
   <Text key="UI.Travel.LookKey.13">
-今回の滞在は判定済み。</Text>
+滞在効果は終了。</Text>
   <Text key="UI.Travel.LookKey.14">
-あなたの滞在判定まで あと {0} ターン。</Text>
+滞在効果まであと{0}ターン。</Text>
   <Text key="UI.Travel.LookKey.15">{0}    残り {1} ターン
 {2}{3}
 
@@ -2662,17 +2552,12 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Travel.ListTargets.02">調査    /    </Text>
   <Text key="UI.Travel.ListTargets.03">[;] 調査を終える</Text>
   <Text key="UI.Travel.ListTargets.04">[Enter] 詳細    [;] 調査を終える</Text>
-  <Text key="UI.Travel.Mark.01">地表へ戻る</Text>
-  <Text key="UI.Travel.Mark.02">歩いて向かう</Text>
-  <Text key="UI.Travel.Mark.03">400歩以内で探索</Text>
-  <Text key="UI.Travel.Mark.04">徒歩は400歩まで</Text>
-  <Text key="UI.Travel.Travel.01">水中だ。[PgUp] 浮上</Text>
-  <Text key="UI.Travel.PlanWalk.01">安全な道がない。水を渡るなら [Y] で筏を出そう。</Text>
+  <Text key="UI.Travel.Travel.01">水中だ。</Text>
+  <Text key="UI.Travel.PlanWalk.01">安全な道がない。</Text>
   <Text key="UI.UseItems.UseVerb.01">読む</Text>
   <Text key="UI.UseItems.UseVerb.02">食べる</Text>
   <Text key="UI.UseItems.UseVerb.03">飲む</Text>
   <Text key="UI.UseItems.UseVerb.04">魔法杖を振る</Text>
-  <Text key="UI.UseItems.UseVerb.05">火をつける</Text>
   <Text key="UI.UseItems.ConfirmUnidentified.01">
 
 残り{0}回　混乱・暴走の恐れ。</Text>
@@ -2686,11 +2571,10 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.UseItems.UseItems.01">使える品がない</Text>
   <Text key="UI.UseItems.UseItems.03">使う    /    手持ちと足元</Text>
   <Text key="UI.UseItems.ButcherAction.01">解体する</Text>
-  <Text key="UI.Walking.UnpaidWarning.01">未払いの品がある。精算か返品が必要だ。</Text>
+  <Text key="UI.Walking.UnpaidWarning.01">未払いの品がある。</Text>
   <Text key="UI.Walking.WalkingHint.01">連続歩行中</Text>
   <Text key="UI.Walking.WalkingHint.02">目的地へ移動中</Text>
   <Text key="UI.Walking.WalkingHint.03">    任意のキーで停止    [Esc] 一時停止メニュー</Text>
-  <Text key="UI.Walking.WalkReport.01">  出発点から</Text>
   <Text key="UI.Walking.StopWalking.01">足を止めた。</Text>
   <Text key="UI.Walking.WalkHazard.01">薬液</Text>
   <Text key="UI.Walking.WalkHazard.02">罠</Text>
@@ -2701,7 +2585,7 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Walking.WalkInterruption.03">負傷した。</Text>
   <Text key="UI.Walking.WalkInterruption.04">体を動かせない。</Text>
   <Text key="UI.Walking.WalkInterruption.05">空腹で足に力が入らない。</Text>
-  <Text key="UI.Walking.WalkInterruption.06">水中だ。[PgUp] 浮上</Text>
+  <Text key="UI.Walking.WalkInterruption.06">水中だ。</Text>
   <Text key="UI.Walking.WalkInterruption.07">{0}に敵がいる。</Text>
   <Text key="UI.Walking.BlockedStep.01">道を外れた。</Text>
   <Text key="UI.Walking.BlockedStep.02">この先に足場がない。</Text>
@@ -2717,7 +2601,6 @@ R 鉱石  ◆ 宝石  O 支柱
   <Text key="UI.Walking.BlockedStep.12">{0}で道が分岐している。</Text>
   <Text key="UI.Walking.StepRoute.01">道を外れた。</Text>
   <Text key="UI.Walking.ReportArrival.01">目的地の隣で足を止めた。</Text>
-  <Text key="UI.Walking.ReportArrival.02">同じ方向に{0}歩進んだ。</Text>
   <Text key="UI.Walking.ReportArrival.03">目的地に着いた。</Text>
   <Text key="UI.Wands.WandActions.04">魔力充填    {0}   {1}</Text>
   <Text key="UI.Wands.MageCharge.01">魔法杖の充填を頼む</Text>

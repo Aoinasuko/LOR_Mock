@@ -1,0 +1,285 @@
+using static Resanagia.Ink;
+namespace Resanagia;
+
+internal sealed partial class Adventure
+{
+    int lookX, lookY;
+    bool overview;
+    (int X, int Y, string Name)? atlasGuide;
+    readonly Queue<(int X, int Y)> route = new();
+    public bool Walking => route.Count > 0;
+    IEnumerable<Site> Known() => g.KnownSites();
+    // A guide gives a single destination, never the neighbouring terrain.
+    string? GuideAt(int x, int y) =>
+        (page == Page.Atlas && atlasGuide is { } point && point.X == x && point.Y == y ? point.Name : null) ??
+        Known().FirstOrDefault(s => s.X == x && s.Y == y)?.Name ??
+        g.Rumors.FirstOrDefault(r => r.Level >= 3 && r.Z == 0 && r.X == x && r.Y == y)?.DisplayName(g) ??
+        (g.MarkGuided && g.MarkX == x && g.MarkY == y ? g.MarkName : null);
+    void Atlas(int x, int y, string? guide = null)
+    {
+        recallRequest = null;
+        overviewSamples = null;
+        atlasGuide = guide == null ? null : (x, y, guide);
+        lookX = x; lookY = y; overview = false; page = Page.Atlas;
+    }
+    static int ClampX(int x) => Math.Clamp(x, 0, Game.W - 1);
+    static int ClampY(int y) => Math.Clamp(y, 0, Game.H - 1);
+    static string TravelLayer(Tile t, int z) => t.Aquatic && t.Flood == null
+        ? z == 0 ? Loc.T("UI.Travel.TravelLayer.01") : Loc.T("UI.Travel.TravelLayer.02", -z) : Game.LevelName(z);
+    string Whereabouts(Actor a)
+    {
+        var t = g.At(a.X, a.Y, a.Z);
+        string area = g.ChartedAt(a.X, a.Y) ? g.Site(t.SiteId)?.Name ?? Biomes[(int)t.Biome] : Loc.T("UI.Travel.Whereabouts.01");
+        string direction = g.AwaitingHeir || P.Distance(a.X, a.Y) == 0 ? "" : "   " + Bearing(a.X, a.Y);
+        return $"{area}   {TravelLayer(t, a.Z)}{direction}";
+    }
+    string DestinationName(int x, int y)
+    {
+        if (!g.ChartedAt(x, y)) return GuideAt(x, y) ?? Loc.T("UI.Travel.DestinationName.01");
+        var t = g.At(x, y);
+        return Known().FirstOrDefault(s => s.Id == t.SiteId)?.Name ?? Biomes[(int)t.Biome] + Loc.T("UI.Travel.DestinationName.02");
+    }
+    internal static char SiteGlyph(Site s) => s.Kind switch
+    {
+        SiteKind.Town => 'O',
+        SiteKind.Village => s.Primitive ? 'p' : 'o',
+        SiteKind.Tribe => 't',
+        SiteKind.Slum => 's',
+        SiteKind.Lair => 'D',
+        SiteKind.Fort => 'F',
+        SiteKind.Tower => '!',
+        SiteKind.Ruin => 'x',
+        _ => '>'
+    };
+    string SiteInfo(Site s, bool includeOrigin = true)
+    {
+        var n = g.Nations.Find(n => n.Id == s.NationId);
+        string limit = s.IsTown ? "" : $"    Lv {s.MinLevel} ～ {s.MaxLevel}";
+        string extent = s.EndZ == 0 ? "" : "  /  " + Game.LevelName(s.EndZ) + Loc.T("UI.Travel.SiteInfo.01");
+        string kind = s is { Kind: SiteKind.Village, Primitive: true } ? Loc.T("Palisade.Type") : Places[(int)s.Kind];
+        return Justice.Notice(g, s) + $"{kind}{extent}{limit}   {n?.Name}\n" + Strongholds.Note(s) +
+            s.Description + (s.Tribute == "" ? "" : Loc.T("UI.Travel.SiteInfo.02", s.Tribute)) +
+            (!includeOrigin || s.Origin.Length == 0 ? "" : Loc.T("UI.Travel.SiteInfo.03", s.Founded, s.Origin)) +
+            (s.IsTown ? "\n" + Technology.Summary(g, s.Id, false) : "");
+    }
+    string InspectCreature(Actor a)
+    {
+        if (Illusion(a) is { } image) return image.Hint + "\n";
+        if (Perception.Hidden(g, a)) return Loc.T("UI.CreatureProfiles.CreatureProfile.01");
+        string name = a.DisplayName(g), species = a.SpeciesLabel;
+        string knowledge = CreatureLore.Label(g, a);
+        return name == species || ItemLevels.IsElite(a)
+            ? Loc.T("Creature.Inspect", name, knowledge)
+            : Loc.T("UI.Travel.InspectText.18", name, species, knowledge);
+    }
+    string InspectText()
+    {
+        if (!Sim.CanSee(g, lookX, lookY)) return Loc.T("UI.Travel.InspectText.01");
+        Tile t = g.At(lookX, lookY, P.Z);
+        var a = g.Occupant(lookX, lookY, P.Z);
+        if (a != null && Perception.Hidden(P, a)) a = null;
+        var i = g.Ground.FirstOrDefault(i => i.X == lookX && i.Y == lookY && i.Z == P.Z);
+        int depth = g.DropDepth(lookX, lookY, P.Z);
+        string feature = t.Aquatic ? Loc.T("UI.Travel.InspectText.02", t.Depth, t.Depth + P.Z) : t.Open ? Loc.T("UI.Travel.InspectText.03", depth, Game.LevelName(P.Z - depth)) : t.Up ? Loc.T("UI.Travel.InspectText.04") : t.Down ? Loc.T("UI.Travel.InspectText.05") : t.Facility != Facility.None ? FacilityLabel(t) : P.Z == 0 ? Loc.T("UI.Travel.InspectText.06") : "";
+        if (Local?.FixedPlanId != null && VisibleShopkeeper(lookX, lookY, t) is { } merchant)
+            feature += "\n" + ShopkeeperDirection(merchant);
+        if (t.Rope != null && t.Up && t.Down) feature += "  " + Loc.T("UI.Travel.InspectText.05");
+        if (t.Lift && t.Rope == null) feature = Loc.T("Storeys.LiftUse");
+        if (t.Flood != null && t.BridgeMaterial == null)
+            feature = (t.Terrain == Terrain.Lava ? Loc.T("UI.Travel.InspectText.07") : Loc.T("UI.Travel.InspectText.08")) + (t.Up ? Loc.T("UI.Travel.InspectText.09") : "");
+        if (t.Rope != null) feature += "\n" + Loc.T("UI.Rope.Warning");
+        if (t.Terrain == Terrain.Door && P.Distance(lookX, lookY) == 1)
+            feature = DoorDetails(DoorAction(t)) + (feature.Length == 0 ? "" : "\n" + feature);
+        if (P.Distance(lookX, lookY) <= 1 && Fishing.Spot(g, lookX, lookY) is { } water)
+        {
+            var gear = Fishing.Select(P);
+            if (Fishing.Problem(P, gear) == null)
+            {
+                int chance = Fishing.Skill.Chance(g, P, Fishing.Chance(P, water, gear));
+                feature += "\n" + Loc.T("Fishing.Spot", Loc.T("Fishing." + water), Bearing(lookX, lookY), chance);
+            }
+        }
+        if (t.FaithAltar is { } altar)
+            feature = $"{Altars.Glyph} {Altars.Name(g, altar)}\n" + feature;
+        if (Sim.FlowHint(g, lookX, lookY, P.Z) is { Length: > 0 } flow) feature += "\n" + flow;
+        string altitude = P.Z == 0 ? Loc.T("UI.Travel.InspectText.10", t.Height) : TravelLayer(t, P.Z);
+        string warnings = t.Trap is { Found: true } trap ? Loc.T("UI.Travel.InspectText.11", trap.Name) : "";
+        if (g.Ground.Any(box => box.X == lookX && box.Y == lookY && box.Z == P.Z && box.Trap is { Found: true }))
+            warnings += Loc.T("UI.Travel.InspectText.12");
+        return $"{TileName(t)}   {altitude}\n" + (feature.Length == 0 ? "" : feature + "\n") +
+            warnings +
+            (Discipline.At(g, lookX, lookY, P.Z) is { } field ? Loc.T("UI.Travel.InspectText.13", field.Symbol, Loc.Label(field.Formula.Name), field.End - g.Turn) : "") +
+            (Errands.Board(g, t) != null ? Loc.T("UI.Travel.InspectText.14") : "") +
+            (t.BridgeMaterial != null ? Bridges.Name(t) + Loc.T("UI.Travel.InspectText.15") : "") +
+            (Construction.At(g, lookX, lookY, P.Z) is { } work ? work.Name + Loc.T("UI.Travel.InspectText.16") : "") +
+            (Heritage.At(g, lookX, lookY, P.Z) is { } decor ? Loc.T("UI.Travel.InspectText.17", decor.Name, decor.Year) : "") +
+            (t.BuiltLevel ? Storeys.Name(t) + Loc.T("UI.Travel.InspectText.15") : "") +
+            Stability.Summary(g, lookX, lookY, P.Z) +
+            Mining.Summary(g, lookX, lookY, P.Z) +
+            PlantSummary(lookX, lookY) +
+            (Sim.Ablaze(g, lookX, lookY, P.Z) ? Loc.T("Fire.Pillar") + "\n" : "") +
+            (Sim.CloudAt(g, lookX, lookY, P.Z) is { } cloud ? cloud + "\n" : "") +
+            (a == null ? "" : InspectCreature(a)) +
+            (t.ShelfId != 0 ? Loc.T("UI.Travel.InspectText.19") : i == null ? "" :
+                Illusion(i)?.Hint ?? (i.Kind == Kind.Sign ? i.Inscription : Loc.T("UI.Travel.InspectText.20") + i.Label));
+    }
+    bool inspectingDetails;
+    void StartInspect(int x, int y)
+    {
+        (lookX, lookY) = (x, y);
+        inspectingDetails = false;
+        page = Page.Inspect;
+    }
+
+    void LookKey(Keys k, bool shift, Item? focus = null)
+    {
+        var (dx, dy) = Direction(k);
+        lookX = ClampX(Math.Clamp(lookX + dx * (shift ? 5 : 1), P.X - 20, P.X + 20));
+        lookY = ClampY(Math.Clamp(lookY + dy * (shift ? 5 : 1), P.Y - 20, P.Y + 20));
+        if (k == Keys.Escape || !shift && InspectKey(k)) { CloseMenu(); return; }
+        if (k == Keys.Home) (lookX, lookY) = (P.X, P.Y);
+        if (k == Keys.Enter && !Sim.CanSee(g, lookX, lookY)) { notice = Loc.T("UI.Travel.LookKey.01"); return; }
+        if (k == Keys.Enter && Sim.CanSee(g, lookX, lookY))
+        {
+            List<Row> detail = [new(Loc.T("UI.Travel.LookKey.02") + TileName(g.At(lookX, lookY, P.Z)), InspectText())];
+            if (g.At(lookX, lookY, P.Z).FaithAltar is { } id)
+                detail.Insert(0, new($"{Altars.Glyph}  {Altars.Name(g, id)}",
+                    ItemCategories.Describe(Altars.Plan, FaithDetails(Faiths.ById[id], P.FaithId == id ? P.Devotion : 0)), null, Altars.Color));
+            if (g.At(lookX, lookY, P.Z).Trap is { Found: true } trap)
+                detail.Insert(0, new("^  " + trap.Name, TrapInfo(trap), null, Coral));
+            if (g.At(lookX, lookY, P.Z).BuiltLevel) detail.Insert(0, StoreyRow(lookX, lookY));
+            if (g.At(lookX, lookY, P.Z).BridgeMaterial != null) detail.Insert(0, BridgeRow(lookX, lookY));
+            if (Heritage.At(g, lookX, lookY, P.Z) is { } decor)
+                detail.Insert(0, new(decor.Name, Heritage.Describe(g, decor), null, decor.Color));
+            if (Construction.At(g, lookX, lookY, P.Z) is { Plan.Kind: not BuildingKind.Altar } furnishing) detail.Insert(0, BuildingRow(furnishing));
+            if (Errands.Board(g, g.At(lookX, lookY, P.Z)) is { } town) detail.Insert(0, BoardGuide(town));
+            if (Farming.At(g, lookX, lookY, P.Z) is { } stand)
+                detail.Insert(0, Illusion(stand)?.InspectRow() ?? PlantRow(stand, () => page = Page.Inspect));
+            if (g.Camps.Find(c => !c.Destroyed && c.X == lookX && c.Y == lookY && P.Z == 0) is { } camp)
+                detail.Insert(0, new(camp.Name + Loc.T("UI.Travel.LookKey.03"), camp.Origin, null, Coral));
+            foreach (var corpse in g.Corpses.Where(b => b.X == lookX && b.Y == lookY && b.Z == P.Z))
+            {
+                var gear = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z && corpse.Items.Contains(i.Id)).ToArray();
+                if (gear.Length > 0)
+                    detail.Add(new(corpse.Name + Loc.T("UI.Travel.LookKey.05"), Loc.T("UI.Travel.LookKey.06") + string.Join("\n", gear.Select(i => Illusion(i)?.Name ?? i.Label)), null, Dim));
+            }
+            foreach (var a in g.Actors.Where(a => a.Alive && a.Distance(lookX, lookY, P.Z) == 0 && !Perception.Hidden(P, a)))
+                detail.Insert(0, Illusion(a)?.InspectRow() ?? new Row($"{a.Glyph}  {a.DisplayName(g)}", Profile(a), null, a.Color));
+            foreach (var field in Discipline.Covering(g, lookX, lookY, P.Z))
+            {
+                var f = field.Formula;
+                string state = field.Armed ? Loc.T("UI.Travel.LookKey.08") : Loc.T("UI.Travel.LookKey.09");
+                string targets = !f.Spell ? Loc.T("UI.Travel.LookKey.10") :
+                    Discipline.Affects(g, f, field.Party, field.Hostile, P) ? Loc.T("UI.Travel.LookKey.11") : Loc.T("UI.Travel.LookKey.12");
+                string dwell = "";
+                if (f.Effects.Any(d => d.When == Trigger.Stay) && field.Entered.TryGetValue(P.Id, out long entered))
+                    dwell = entered < 0 ? Loc.T("UI.Travel.LookKey.13") :
+                        Loc.T("UI.Travel.LookKey.14", Math.Max(0, 2 - (g.Turn - entered)));
+                detail.Insert(0, new($"{field.Symbol}  {Loc.Label(f.Name)}", Loc.T("UI.Travel.LookKey.15", state, field.End - g.Turn, targets, dwell) +
+                    Discipline.Describe(f, field.Bonus), null, f.Effects.Any(d => Discipline.Harmful(d.Effect)) ? Coral : Aqua));
+            }
+            if (g.Site(g.At(lookX, lookY, P.Z).SiteId) is { } s) detail.Add(new(s.Name, SiteInfo(s)));
+            if (P.X == lookX && P.Y == lookY) detail.Add(new("@  " + P.Name, Profile(P), null, Sun));
+            var items = g.Ground.Where(i => i.X == lookX && i.Y == lookY && i.Z == P.Z).ToList();
+            detail.InsertRange(0, items.Select(i => Illusion(i)?.InspectRow() ?? new Row($"{Symbol(i)}  {i.Label}",
+                i.Kind == Kind.Sign ? (i.Inscription == "" ? Loc.T("UI.Travel.LookKey.16") : i.Inscription) : ItemText(i), null, Hue(i),
+                ItemOnly: i.Kind != Kind.Sign, SortItem: i, CompareGear: true)));
+            // A survey is read-only. Do not forward the original construction or harvesting callbacks.
+            inspectingDetails = true;
+            void ListTargets(int index)
+            {
+                Open(Loc.T("UI.Travel.ListTargets.01", Bearing(lookX, lookY)), detail.Select((entry, n) =>
+                {
+                    string description = entry.Choose == null ? entry.Text :
+                        string.Join('\n', entry.Text.Split('\n').Where(line => !line.Contains("[Enter]"))).Trim();
+                    var view = entry with { Text = description, Choose = null };
+                    return view with
+                    {
+                        Choose = () => Open(Loc.T("UI.Travel.ListTargets.02") + entry.Name, [view],
+                        () => ListTargets(n), 0, Loc.T("UI.Travel.ListTargets.03"))
+                    };
+                }), () => StartInspect(lookX, lookY), index, Loc.T("UI.Travel.ListTargets.04"));
+            }
+            ListTargets(focus == null ? 0 : Math.Max(0, items.IndexOf(focus)));
+        }
+    }
+
+
+    void Mark(int x, int y, string name, bool guided = true)
+    {
+        g.MarkX = x; g.MarkY = y; g.MarkName = name; g.MarkGuided = guided; CloseMenu();
+        g.Log(Loc.T("Log.Travel.Mark.01", name));
+    }
+
+    const int WalkLimit = 400;
+    bool SafeStep(Tile t) => t.Walkable && t.Terrain != Terrain.Lava &&
+        (t.Flood == null || t.BridgeMaterial != null) && (!t.Aquatic || P.Z == 0 && Sim.CanFloat(P));
+    // Bounded local search: never allocate a grid proportional to the world dimensions.
+    void Travel(int tx, int ty, bool toShelf = false)
+    {
+        CloseMenu(); BeginWalk(false);
+        if (P.Z == 0 && P.Distance(tx, ty) > WalkLimit) { g.Log(Loc.T("Recall.TooFar", WalkLimit)); return; }
+        if (Here.Aquatic && P.Z < 0) { g.Log(Loc.T("UI.Travel.Travel.01")); return; }
+        PlanWalk(tx, ty, toShelf);
+    }
+
+    void PlanWalk(int tx, int ty, bool toShelf = false)
+    {
+        // A blind order may walk towards the fog, but route finding must not
+        // probe its terrain. Stop the search at a square that will reveal the
+        // first unknown sector, then plan again only after actually arriving.
+        nextLeg = null;
+        if (P.Z == 0)
+            foreach (var (x, y) in Sim.Line(P.X, P.Y, tx, ty))
+                if (!g.ChartedAt(x, y))
+                {
+                    nextLeg = (tx, ty);
+                    (tx, ty) = (x, y);
+                    break;
+                }
+        var start = (P.X, P.Y);
+        int? townId = Local is { IsTown: true } town ? town.Id : null;
+        var occupied = g.Actors.Where(a => a.Alive && a.Z == P.Z && P.Distance(a) <= WalkLimit + 20)
+            .Select(a => (a.X, a.Y)).ToHashSet();
+        // A shelf is used underfoot. Aim for it even if a friendly customer
+        // stands there now. BlockedStep checks the actual swap on arrival.
+        if (toShelf && nextLeg == null && g.At(tx, ty, P.Z).ShelfId != 0 &&
+            g.Occupant(tx, ty, P.Z) is { Hostile: false })
+            occupied.Remove((tx, ty));
+        var queue = new PriorityQueue<(int X, int Y), int>();
+        Dictionary<(int, int), int> costs = new() { [start] = 0 };
+        Dictionary<(int, int), (int, int)> from = [];
+        queue.Enqueue(start, 0);
+        bool Dangerous(int x, int y) => WalkHazard(x, y) != null;
+        int reach = nextLeg == null && (occupied.Contains((tx, ty)) || !SafeStep(g.At(tx, ty, P.Z)) || Dangerous(tx, ty)) ? 1 : 0;
+        if (reach == 1 && P.Distance(tx, ty) > 0) approach = (tx, ty);
+        while (queue.TryDequeue(out var cell, out _) && costs.Count < 48_000)
+        {
+            bool arrived = nextLeg == null ? Util_Grid.Chebyshev(cell.X, cell.Y, tx, ty) <= reach
+                : Math.Abs(cell.X / AtlasScale - tx / AtlasScale) <= 1 && Math.Abs(cell.Y / AtlasScale - ty / AtlasScale) <= 1;
+            if (arrived)
+            {
+                if (cell == start) { ReportArrival(); return; }
+                var steps = new Stack<(int X, int Y)>();
+                for (var k = cell; k != start; k = from[k]) steps.Push(k);
+                foreach (var step in steps) route.Enqueue(step);
+                return;
+            }
+            Tile prev = g.At(cell.X, cell.Y, P.Z);
+            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++)
+            {
+                int x = cell.X + dx, y = cell.Y + dy;
+                if ((dx == 0 && dy == 0) || !g.Inside(x, y, P.Z) || P.Z == 0 && !g.ChartedAt(x, y) || occupied.Contains((x, y))) continue;
+                Tile t = g.At(x, y, P.Z);
+                if (!SafeStep(t) || P.Z != 0 && t.SiteId != townId && !t.Seen && !Sim.CanSee(g, x, y) || Dangerous(x, y)) continue;
+                if (Sim.WouldFall(P, prev, t)) continue;
+                int cost = costs[cell] + (Sim.OnRoad(t) ? 10 : 13) + (dx * dy == 0 ? 0 : 3);
+                if (cost >= costs.GetValueOrDefault((x, y), int.MaxValue)) continue;
+                costs[(x, y)] = cost; from[(x, y)] = cell;
+                int distance = Util_Grid.Chebyshev(x, y, tx, ty);
+                queue.Enqueue((x, y), cost + 16 * distance);
+            }
+        }
+        g.Log(Loc.T("UI.Travel.PlanWalk.01"));
+    }
+}

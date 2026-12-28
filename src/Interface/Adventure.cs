@@ -2,14 +2,6 @@ using static Resanagia.Ink;
 
 namespace Resanagia;
 
-public partial class Game
-{
-    public bool AwaitingHeir;
-    public bool Retired;
-    public int MarkX = -1, MarkY = -1;
-    public string MarkName = "";
-}
-
 internal sealed partial class Adventure
 {
     enum Page { Title, Create, Play, Pause, Options, RunDirection, DigDirection, BuildDirection, SquareDirection, List, Atlas, Aim, Inspect, Actions, Log, Floors, Dead, End, Museum, Mods }
@@ -74,6 +66,7 @@ internal sealed partial class Adventure
             SortKey(k, shift);
             return;
         }
+        if (page == Page.List && markedPickups != null && PickupKey(k, shift)) return;
         // Both A and Shift+A select the printed row. Direction and binding modes own their keys.
         if (k is >= Keys.A and <= Keys.Z &&
             (page is Page.Title or Page.List or Page.Actions or Page.Pause or Page.Create or Page.Mods or Page.Museum
@@ -159,40 +152,16 @@ internal sealed partial class Adventure
     {
         if (!active) return true;
         bool saved;
-        try { store.Save(g); notice = Loc.T("UI.Adventure.SaveAtExit.01"); saved = true; }
+        try
+        {
+            store.Save(g);
+            notice = "";
+            g.Log(Loc.T("UI.Adventure.SaveAtExit.01"), LogTone.Saved);
+            saved = true;
+        }
         catch (Exception e) { notice = Loc.T("UI.Adventure.SaveAtExit.02") + e.Message; saved = false; }
         if (Settings.SaveSound) Signal?.Invoke(!saved);
         return saved;
-    }
-    internal static Game Generate(int seed, string? scenario = null, int playerDamagePercent = 100,
-        int structurePercent = 100, int historyYears = 500, Action<GenerationProgress>? report = null)
-    {
-        var game = new Game
-        {
-            Seed = seed, ScenarioId = scenario ?? Scenarios.Default,
-            PlayerDamagePercent = playerDamagePercent, StructurePercent = structurePercent, HistoryYears = historyYears
-        };
-        WorldGen.Generate(game, report);
-        Society.Generate(game, postRequests: false, report);
-        report?.Invoke(new("Creatures", 0, 4));
-        Sim.Spawn(game);
-        report?.Invoke(new("Creatures", 1, 4));
-        Errands.Refresh(game);
-        Society.SeedRumors(game);
-        MartialArts.Stock(game);
-        WorldGen.DungeonDoors(game);
-        MartialArts.Bury(game);
-        report?.Invoke(new("Creatures", 2, 4));
-        Flasias.Begin(game);
-        Ecology.Seed(game);
-        report?.Invoke(new("Creatures", 3, 4));
-        Errands.Refresh(game);
-        game.History = game.History.OrderBy(e => e.Year).ToList();
-        TreeFurniture.InitialStock(game);
-        TownFurniture.Place(game, game.Sites);
-        ModHooks.WorldCreated(game);
-        report?.Invoke(new("Creatures", 4, 4));
-        return game;
     }
     public (int X, int Y, int Width, int Max, string Value, bool Numeric) InputBox =>
         prompt != null ? (12, 21, Grid.W - 24, prompt.Max, prompt.Initial, prompt.Numeric) :
@@ -227,7 +196,7 @@ internal sealed partial class Adventure
         if (succession) { StartTraveler(); return; }
         StartLoading(new("World", 0, 3), report =>
         {
-            g = Generate(int.Parse(Value(SeedField)), Scenarios.All[storyIndex].Id,
+            g = WorldCreation.Generate(int.Parse(Value(SeedField)), Scenarios.All[storyIndex].Id,
                 DamageSteps[choices[DamageField]], DensitySteps[choices[StructureField]], YearSteps[choices[HistoryField]], report);
             report?.Invoke(new("Departure", 0, 2));
             StartTraveler(report);
@@ -236,105 +205,19 @@ internal sealed partial class Adventure
     }
     void StartTraveler(Action<GenerationProgress>? report = null)
     {
-        string bio = Value(BackgroundField);
-        // Keep the automatic appearance available to family inheritance only while the text still contains it.
-        string look = bio.StartsWith(appearance, StringComparison.Ordinal) ? appearance : "";
-        string story = bio[look.Length..].TrimStart();
-        var kit = StartingKits.Select(g, SelectedRace.Type.Name, story);
-        Site home = StartingKits.Home(g, kit);
-        var p = new Actor
-        {
-            Id = g.Id(),
-            Role = Role.Player,
-            Name = Value(NameField),
-            Age = Value(AgeField),
-            Description = look,
-            Background = story,
-            Color = Sun,
-            X = home.X,
-            Y = home.Y
-        };
-        if (g.Occupant(p.X, p.Y) != null)
-        {
-            var spot = g.Cells(home, 0).Where(c => c.Tile.Walkable && g.Occupant(c.X, c.Y) == null)
-                .MinBy(c => p.Distance(c.X, c.Y));
-            p.X = spot.X; p.Y = spot.Y;
-        }
-        SelectedRace.Type.Apply(p);
-        p.FaithId = Value(FaithField);
-        Family.Player(g, p, choices[SexField] == 0 ? Sex.Female : Sex.Male);
-        Speeds.Assign(g, p);
-        g.PendingTime = 0;
-        Family.ChangeTraveler(g, p);
-        g.Log(Loc.T("Log.Adventure.Start.01", g.Name, home.Name));
-        Society.StartingKit(g, kit);
-        ModHooks.HeroStarted(g);
-        BaseKnowledge.Observe(g);
-        p.ReceiveGold(g, SelectedRace.GoldBonus);
-        if (ModHooks.Active) ModHooks.Journey(g, kit.Id);
-        home.Discovered = true; g.AwaitingHeir = false; active = true;
-        g.ChartSurroundings();
-        CreatureLore.ObserveVisible(g);
-        g.History.Add(new(g.Year, Loc.T("Runtime.Adventure.Start.01", home.Name, g.Generation, p.Name)));
-        if (Scenarios.Current(g).Welcome is { } welcome) g.Log(Loc.T(welcome, home.Name));
+        TravelerCreation.Begin(g, SelectedRace, Value(NameField), Value(AgeField), Value(BackgroundField),
+            appearance, Value(FaithField), choices[SexField] == 0 ? Sex.Female : Sex.Male);
+        active = true;
         report?.Invoke(new("Departure", 1, 2));
-        page = Page.Play; SaveAtExit();
+        page = Page.Play;
+        SaveAtExit();
     }
+
     void NextGeneration() => StartLoading(new("History", 0, 2), AdvanceGeneration);
 
     void AdvanceGeneration(Action<GenerationProgress>? report)
     {
-        if (g.Retired)
-        {
-            foreach (var item in P.Bag.Where(Markets.Unpaid).ToArray()) Markets.Return(g, item);
-            g.History.Add(new(g.Year, Loc.T("Retire.History", P.Name, Location)));
-        }
-        else
-        {
-            Family.OnDeath(g, P);
-            g.History.Add(new(g.Year, Loc.T("Runtime.Adventure.NextGeneration.01", P.Name, Location)));
-        }
-        foreach (var a in g.Actors.Where(a => a.Companion)) { a.Companion = false; a.HomeX = a.X; a.HomeY = a.Y; a.HomeZ = a.Z; }
-        Detention.Succession(g);
-        Justice.Succession(g);
-        g.Generation++; g.AwaitingHeir = true; g.MarkX = -1;
-        g.BattleUntil = 0;
-        g.StudyNotes.Clear();
-        Freshness.Advance(g, 2 * Game.TurnsPerYear / Game.TurnsPerHour);
-        for (int n = 0; n < 2; n++)
-        {
-            WorldGen.AdvanceYear(g);
-            report?.Invoke(new("History", n + 1, 2));
-        }
-        report?.Invoke(new("Succession", 0, 4));
-        Markets.Day(g);
-        Guilds.Advance(g);
-        g.Turn += 2L * Game.TurnsPerYear;
-        Sim.ExpireFloods(g);
-        g.Fires.Clear();
-        for (int day = 0; day < 240 && g.Ash.Count > 0; day++)
-        {
-            int count = g.Ash.Count;
-            Sim.RegrowGrass(g);
-            if (count == g.Ash.Count) break;
-        }
-        Farming.CatchUp(g);
-        report?.Invoke(new("Succession", 1, 4));
-        Flasias.Renew(g, silent: true);
-        report?.Invoke(new("Succession", 2, 4));
-        Errands.Refresh(g);
-        Discipline.Tick(g);
-        foreach (var a in g.Actors.Where(a => a.Alive))
-        {
-            // A guard remembers the fallen adventurer's crime, not a stranger's.
-            a.Rest = Actor.MaxRest;
-            a.Sleep = 0;
-            if (a.BandId != 0 || a.Role is Role.Monster or Role.Boss or Role.Demon or Role.Giant) continue;
-            a.Hostile = false; a.Alert = 0;
-            a.Affinity = a.Role is Role.Animal or Role.Beast ? 0 : Personality.FirstContact(a, g.Roll(-5, 16));
-        }
-        g.Messages.Clear(); g.Log(Loc.T("Log.Adventure.NextGeneration.01", g.Year));
-        report?.Invoke(new("Succession", 3, 4));
+        TravelerSuccession.Advance(g, Location, report);
         SaveAtExit(); SelectHeir();
         report?.Invoke(new("Succession", 4, 4));
     }

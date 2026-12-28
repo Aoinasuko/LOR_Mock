@@ -11,6 +11,41 @@ internal static partial class DefinitionTables
     static XElement One(string type) => DomainRows.For(type).Count == 1 ? DomainRows.For(type)[0]
         : throw new InvalidDataException(Loc.T("Runtime.DefinitionJoins.One.01", type));
 
+    // Family needs the status bases before skill growth and inheritance are loaded.
+    // Resolve each ID once and combine the base and growth rate for the skill table.
+    static XElement RaceSkills(XElement def, XElement race)
+    {
+        var skills = new XElement("Race", new XAttribute("name", race.Required("name")));
+        var aptitude = new Dictionary<string, XElement>();
+        if (def.Element("Aptitudes") is { } rules)
+            foreach (var entry in DefinitionLists.Entries(rules))
+            {
+                var value = Row(entry, "Aptitude");
+                value.Only("skill", "rate");
+                var key = value.Required("skill");
+                if (!aptitude.TryAdd(key, value))
+                    throw entry.Error(Loc.T("Runtime.SkillDefinitions.Load.12", race.Required("name"), key));
+            }
+        var bases = def.Element("SkillBaseValues") ?? throw def.Error("RaceDef / SkillBaseValues");
+        UniqueFields(bases);
+        bases.Only();
+        var statuses = new XElement("SkillBaseValues");
+        CopyOrigin(bases, statuses);
+        foreach (var field in bases.Elements())
+        {
+            var key = DefinitionReferences.QualifiedSkill(field, DomainRows.Key("Skill", field.Name.LocalName));
+            var start = DefinitionReferences.Text(field);
+            if (!aptitude.TryGetValue(key, out var value))
+                aptitude.Add(key, value = new XElement("Aptitude", new XAttribute("skill", key)));
+            Set(value, "start", start, field);
+            if (key.StartsWith("Status:", StringComparison.Ordinal))
+                Set(statuses, field.Name.LocalName, start, field);
+        }
+        race.Add(statuses);
+        skills.Add(aptitude.Values);
+        return skills;
+    }
+
     static void Join(Dictionary<string, XElement> tables)
     {
         XElement Table(string name) => tables[name + ".xml"];
@@ -85,12 +120,9 @@ internal static partial class DefinitionTables
             Table("Skills").Add(Row(def, Value(def, "Kind"), "Kind"));
         foreach (var def in DomainRows.For("Race"))
         {
-            var race = Row(def, "Race", "ID", "Aptitudes", "Traits");
+            var race = Row(def, "Race", "ID", "Aptitudes", "Traits", "SkillBaseValues");
+            Table("Skills").Add(RaceSkills(def, race));
             Table("Races").Add(race);
-            if (def.Element("Aptitudes") is not { } rules) continue;
-            var skill = new XElement("Race", new XAttribute("name", race.Required("name")));
-            foreach (var entry in DefinitionLists.Entries(rules)) skill.Add(Row(entry, "Aptitude"));
-            Table("Skills").Add(skill);
         }
 
         var martial = One("TechniqueGeneration");

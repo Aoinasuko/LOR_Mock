@@ -150,7 +150,6 @@
         <HPRate>18.421</HPRate>
       </li>
     </Parts>
-    <VitalRate>380.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Dwarf</ID>
@@ -302,7 +301,6 @@
         <HPRate>15.909</HPRate>
       </li>
     </Parts>
-    <VitalRate>440.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Hobbit</ID>
@@ -454,7 +452,6 @@
         <HPRate>18.421</HPRate>
       </li>
     </Parts>
-    <VitalRate>380.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Fairy</ID>
@@ -616,7 +613,6 @@
         <HPRate>26.355</HPRate>
       </li>
     </Parts>
-    <VitalRate>332.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Biped</ID>
@@ -780,7 +776,6 @@
         <HPRate>23.972</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Quadruped</ID>
@@ -928,7 +923,6 @@
         <HPRate>23.972</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Winged</ID>
@@ -1065,7 +1059,6 @@
         <HPRate>19.863</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Arthropod</ID>
@@ -1178,7 +1171,6 @@
         <HPRate>23.972</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Shell</ID>
@@ -1300,7 +1292,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Serpent</ID>
@@ -1440,7 +1431,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Fish</ID>
@@ -1562,7 +1552,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Tentacles</ID>
@@ -1644,7 +1633,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Mollusc</ID>
@@ -1719,7 +1707,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Plant</ID>
@@ -1778,7 +1765,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Fungus</ID>
@@ -1837,7 +1823,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Spirit</ID>
@@ -1884,7 +1869,6 @@
         <HPRate>14.384</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Mindveil</ID>
@@ -1948,7 +1932,6 @@
         <Chance>17</Chance>
       </li>
     </Parts>
-    <VitalRate>343.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Eye</ID>
@@ -2006,7 +1989,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Head</ID>
@@ -2065,7 +2047,6 @@
         <HPRate>20.548</HPRate>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Gel</ID>
@@ -2126,7 +2107,6 @@
         <Chance>8</Chance>
       </li>
     </Parts>
-    <VitalRate>322.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Mimic</ID>
@@ -2215,7 +2195,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>401.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Crawler</ID>
@@ -2304,7 +2283,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>327.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Centaur</ID>
@@ -2462,7 +2440,6 @@
         <HPRate>18.71</HPRate>
       </li>
     </Parts>
-    <VitalRate>387.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Undead</ID>
@@ -2541,7 +2518,6 @@
         <HPRate>20.864</HPRate>
       </li>
     </Parts>
-    <VitalRate>335.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>ArmedUndead</ID>
@@ -2621,7 +2597,6 @@
         <HPRate>20.864</HPRate>
       </li>
     </Parts>
-    <VitalRate>335.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Golem</ID>
@@ -2680,7 +2655,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>382.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>FairyGuard</ID>
@@ -2843,7 +2817,6 @@
         <HPRate>26.355</HPRate>
       </li>
     </Parts>
-    <VitalRate>332.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>WingedGuard</ID>
@@ -3006,7 +2979,6 @@
         <HPRate>24.964</HPRate>
       </li>
     </Parts>
-    <VitalRate>350.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Dragon</ID>
@@ -3150,7 +3122,6 @@
         <Chance>10</Chance>
       </li>
     </Parts>
-    <VitalRate>423.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Tiny</ID>
@@ -3287,7 +3258,6 @@
         <HPRate>25.528</HPRate>
       </li>
     </Parts>
-    <VitalRate>284.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Nymph</ID>
@@ -3439,7 +3409,6 @@
         <HPRate>20.349</HPRate>
       </li>
     </Parts>
-    <VitalRate>344.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Giant</ID>
@@ -3592,7 +3561,6 @@
         <HPRate>15.713</HPRate>
       </li>
     </Parts>
-    <VitalRate>445.5</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>FishMammal</ID>
@@ -3714,7 +3682,6 @@
         <Chance>6</Chance>
       </li>
     </Parts>
-    <VitalRate>365.0</VitalRate>
   </BodyDef>
   <BodyDef>
     <ID>Mutable</ID>
@@ -3851,6 +3818,5 @@
         <HPRate>25.0</HPRate>
       </li>
     </Parts>
-    <VitalRate>290.0</VitalRate>
   </BodyDef>
 </Defs>

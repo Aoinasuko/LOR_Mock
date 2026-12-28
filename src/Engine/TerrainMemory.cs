@@ -55,7 +55,7 @@ public partial class Game
     public void Remember(int x, int y, int z, Tile tile)
     {
         if (!Inside(x, y, z)) return;
-        var (glyph, color) = Adventure.MapTile(this, Site(tile.SiteId), tile, x, y, z, Adventure.TileHash(x, y));
+        var (glyph, color) = TerrainSymbols.MapTile(this, Site(tile.SiteId), tile, x, y, z, TerrainSymbols.TileHash(x, y));
         Remember(x, y, z, tile, TerrainMark.Create(tile, z, glyph, color, Ink.Void));
     }
 }

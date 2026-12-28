@@ -2,41 +2,86 @@
 <Defs>
   <ItemCategoryDef>
     <ID>Equipment</ID>
+    <Label>装備</Label>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Furniture</ID>
+    <Label>家具</Label>
     <ParentCategoryID>Tool</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Bed</ID>
+    <Label>寝具</Label>
     <ParentCategoryID>Furniture</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Ornament</ID>
+    <Label>装飾品</Label>
     <ParentCategoryID>Furniture</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>Rack</ID>
+    <Label>防具立て</Label>
     <ParentCategoryID>Furniture</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>WeaponBow</ID>
+    <Label>弓</Label>
     <ParentCategoryID>Weapon</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>WeaponDagger</ID>
+    <Label>短剣</Label>
     <ParentCategoryID>Weapon</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>WeaponMace</ID>
+    <Label>鈍器</Label>
     <ParentCategoryID>Weapon</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>WeaponSword</ID>
+    <Label>剣</Label>
     <ParentCategoryID>Weapon</ParentCategoryID>
   </ItemCategoryDef>
   <ItemCategoryDef>
     <ID>WeaponSpear</ID>
+    <Label>槍</Label>
     <ParentCategoryID>Weapon</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>ArmorShield</ID>
+    <Label>盾</Label>
+    <ParentCategoryID>Armor</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>ArmorRing</ID>
+    <Label>指輪</Label>
+    <ParentCategoryID>Armor</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>ArmorNeck</ID>
+    <Label>首飾り</Label>
+    <ParentCategoryID>Armor</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>ArmorPet</ID>
+    <Label>ペット用防具</Label>
+    <ParentCategoryID>Armor</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>Cookware</ID>
+    <Label>調理器具</Label>
+    <ParentCategoryID>Tool</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>LightSource</ID>
+    <Label>光源</Label>
+    <ParentCategoryID>Tool</ParentCategoryID>
+  </ItemCategoryDef>
+  <ItemCategoryDef>
+    <ID>CraftStation</ID>
+    <Label>制作施設</Label>
+    <ParentCategoryID>Furniture</ParentCategoryID>
   </ItemCategoryDef>
 </Defs>

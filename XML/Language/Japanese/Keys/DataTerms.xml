@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Language>
-  <Text key="Data.Accuracy">命中</Text>
   <Text key="Data.Alchemy">製薬</Text>
   <Text key="Data.ArmorSmith">防具鍛冶</Text>
-  <Text key="Data.Attack">攻撃</Text>
+  <Text key="Data.DamageRoll">ダメージロール</Text>
   <Text key="Data.Ball">球</Text>
   <Text key="Data.Beam">光線</Text>
   <Text key="Data.Bed">寝台</Text>
@@ -11,7 +10,6 @@
   <Text key="Data.Blank">白紙</Text>
   <Text key="Data.Bleed">出血</Text>
   <Text key="Data.Bread">パン</Text>
-  <Text key="Data.Breakfall">受け身</Text>
   <Text key="Data.Breath">吐息</Text>
   <Text key="Data.Cabinet">飾り棚</Text>
   <Text key="Data.Charisma">魅力</Text>
@@ -119,4 +117,9 @@
   <Text key="Data.Tremor">地響き</Text>
   <Text key="Data.Explosion">爆発</Text>
   <Text key="Data.Miracle">奇跡</Text>
+  <Text key="Data.fireArrow">火矢</Text>
+  <Text key="Data.ward">守護</Text>
+  <Text key="Data.recharge">魔力充填</Text>
+  <Text key="Data.light">灯明</Text>
+  <Text key="Data.recall">帰還</Text>
 </Language>

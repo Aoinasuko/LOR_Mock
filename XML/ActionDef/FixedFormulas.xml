@@ -506,7 +506,6 @@
   </ActionDef>
   <ActionDef Parents="Spell">
     <ID>Identify</ID>
-    <SkillID>Identify</SkillID>
     <Label>鑑定</Label>
     <Shape>Projectile</Shape>
     <Cost>4</Cost>
@@ -572,7 +571,6 @@
   </ActionDef>
   <ActionDef Parents="Spell">
     <ID>RemoveCurse</ID>
-    <SkillID>Purify</SkillID>
     <Label>浄化</Label>
     <Shape>Self</Shape>
     <Cost>4</Cost>
@@ -586,7 +584,6 @@
   </ActionDef>
   <ActionDef Parents="Spell">
     <ID>RemoveItemCurse</ID>
-    <SkillID>RemoveCurse</SkillID>
     <Label>解呪</Label>
     <Shape>Self</Shape>
     <Cost>4</Cost>

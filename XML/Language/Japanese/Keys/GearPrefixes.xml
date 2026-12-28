@@ -4,10 +4,8 @@
   <Text key="Gear.Slayer">{0}狩り</Text>
   <Text key="Gear.Decrease">{0}低下</Text>
   <Text key="Gear.OnHit">命中時　{0} {1:+0;-0;0}</Text>
-  <Text key="Gear.GlobalDefense">全体防御力</Text>
   <Text key="Gear.Vitality">全体HP</Text>
   <Text key="Gear.Mana">最大MP</Text>
-  <Text key="Gear.DiceSides">物理ダイス面数</Text>
   <Text key="Gear.Reflection">反射</Text>
   <Text key="Gear.Luck">幸運</Text>
   <Text key="Gear.Levitation">浮遊</Text>

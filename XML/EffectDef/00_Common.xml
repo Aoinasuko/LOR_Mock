@@ -3,7 +3,6 @@
   <EffectDef>
     <ID>Heal</ID>
     <Label>治癒</Label>
-    <ItemName>治癒</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Poison</li>
@@ -49,7 +48,6 @@
   <EffectDef>
     <ID>Regen</ID>
     <Label>自治</Label>
-    <ItemName>自治</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Poison</li>
@@ -95,7 +93,6 @@
   <EffectDef>
     <ID>AllHeal</ID>
     <Label>全治癒</Label>
-    <ItemName>全治癒</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Poison</li>
@@ -141,7 +138,6 @@
   <EffectDef>
     <ID>Damage</ID>
     <Label>負傷</Label>
-    <ItemName>負傷</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Fire</li>
@@ -194,7 +190,6 @@
   <EffectDef>
     <ID>Poison</ID>
     <Label>毒</Label>
-    <ItemName>毒</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Poison</li>
@@ -239,7 +234,6 @@
   <EffectDef>
     <ID>Sleep</ID>
     <Label>睡眠</Label>
-    <ItemName>睡眠</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -285,7 +279,6 @@
   <EffectDef>
     <ID>Paralysis</ID>
     <Label>麻痺</Label>
-    <ItemName>麻痺</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -331,7 +324,6 @@
   <EffectDef>
     <ID>Stone</ID>
     <Label>石化</Label>
-    <ItemName>石化</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -376,7 +368,6 @@
   <EffectDef>
     <ID>Antidote</ID>
     <Label>解毒</Label>
-    <ItemName>解毒</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Holy</li>
@@ -421,7 +412,6 @@
   <EffectDef>
     <ID>Light</ID>
     <Label>照明</Label>
-    <ItemName>照明</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -467,7 +457,6 @@
   <EffectDef>
     <ID>Shield</ID>
     <Label>守護</Label>
-    <ItemName>守護</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -513,7 +502,6 @@
   <EffectDef>
     <ID>Vulnerable</ID>
     <Label>脆弱</Label>
-    <ItemName>脆弱</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -559,7 +547,6 @@
   <EffectDef>
     <ID>ElementShield</ID>
     <Label>属性防御</Label>
-    <ItemName>属性防御</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -605,7 +592,6 @@
   <EffectDef>
     <ID>ElementScar</ID>
     <Label>属性の傷</Label>
-    <ItemName>属性の傷</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -651,7 +637,6 @@
   <EffectDef>
     <ID>Hero</ID>
     <Label>英雄</Label>
-    <ItemName>英雄</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -697,7 +682,6 @@
   <EffectDef>
     <ID>Frailty</ID>
     <Label>虚弱</Label>
-    <ItemName>虚弱</ItemName>
     <Pool>100</Pool>
     <Elements>
       <li>Magic</li>
@@ -743,7 +727,6 @@
   <EffectDef>
     <ID>Lucid</ID>
     <Label>明晰</Label>
-    <ItemName>明晰</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -789,7 +772,6 @@
   <EffectDef>
     <ID>Dementia</ID>
     <Label>痴呆</Label>
-    <ItemName>痴呆</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -835,7 +817,6 @@
   <EffectDef>
     <ID>EagleEye</ID>
     <Label>鷹の目</Label>
-    <ItemName>鷹の目</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -881,7 +862,6 @@
   <EffectDef>
     <ID>Numbness</ID>
     <Label>無感覚</Label>
-    <ItemName>無感覚</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -927,7 +907,6 @@
   <EffectDef>
     <ID>Haste</ID>
     <Label>加速</Label>
-    <ItemName>加速</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -973,7 +952,6 @@
   <EffectDef>
     <ID>Slow</ID>
     <Label>鈍足</Label>
-    <ItemName>鈍足</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1019,7 +997,6 @@
   <EffectDef>
     <ID>Pain</ID>
     <Label>痛み</Label>
-    <ItemName>痛み</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -1065,7 +1042,6 @@
   <EffectDef>
     <ID>Relief</ID>
     <Label>鎮痛</Label>
-    <ItemName>鎮痛</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -1111,7 +1087,6 @@
   <EffectDef>
     <ID>Miasma</ID>
     <Label>瘴気</Label>
-    <ItemName>瘴気</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Fire</li>
@@ -1164,7 +1139,6 @@
   <EffectDef>
     <ID>DeathSentence</ID>
     <Label>死の宣告</Label>
-    <ItemName>死の宣告</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Chaos</li>
@@ -1210,7 +1184,6 @@
   <EffectDef>
     <ID>Death</ID>
     <Label>即死</Label>
-    <ItemName>即死</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Chaos</li>
@@ -1256,7 +1229,6 @@
   <EffectDef>
     <ID>HolyVeil</ID>
     <Label>聖衣</Label>
-    <ItemName>聖衣</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Holy</li>
@@ -1301,7 +1273,6 @@
   <EffectDef>
     <ID>ItemCurse</ID>
     <Label>呪い</Label>
-    <ItemName>呪い</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -1347,7 +1318,6 @@
   <EffectDef>
     <ID>RemoveCurse</ID>
     <Label>浄化</Label>
-    <ItemName>浄化</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Holy</li>
@@ -1392,7 +1362,6 @@
   <EffectDef>
     <ID>RemoveItemCurse</ID>
     <Label>解呪</Label>
-    <ItemName>解呪</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Holy</li>
@@ -1437,7 +1406,6 @@
   <EffectDef>
     <ID>TurnUndead</ID>
     <Label>死返</Label>
-    <ItemName>死返</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Holy</li>
@@ -1482,7 +1450,6 @@
   <EffectDef>
     <ID>ManaHeal</ID>
     <Label>魔復</Label>
-    <ItemName>魔復</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1524,7 +1491,6 @@
   <EffectDef>
     <ID>ManaLost</ID>
     <Label>魔損</Label>
-    <ItemName>魔損</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1570,7 +1536,6 @@
   <EffectDef>
     <ID>EquipBreak</ID>
     <Label>装壊</Label>
-    <ItemName>装壊</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1616,7 +1581,6 @@
   <EffectDef>
     <ID>Magnet</ID>
     <Label>磁石</Label>
-    <ItemName>磁石</ItemName>
     <Pool>60</Pool>
     <Elements>
       <li>Magic</li>
@@ -1661,7 +1625,6 @@
   <EffectDef>
     <ID>HolyShield</ID>
     <Label>聖盾</Label>
-    <ItemName>聖盾</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Holy</li>
@@ -1706,7 +1669,6 @@
   <EffectDef>
     <ID>Reforge</ID>
     <Label>鍛造</Label>
-    <ItemName>鍛造</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1751,7 +1713,6 @@
   <EffectDef>
     <ID>Charge</ID>
     <Label>充填</Label>
-    <ItemName>充填</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Magic</li>
@@ -1796,7 +1757,6 @@
   <EffectDef>
     <ID>Identify</ID>
     <Label>鑑定</Label>
-    <ItemName>鑑定</ItemName>
     <Pool>0</Pool>
     <Elements>
       <li>Magic</li>
@@ -1841,7 +1801,6 @@
   <EffectDef>
     <ID>Sword</ID>
     <Label>剣</Label>
-    <ItemName>剣</ItemName>
     <Pool>30</Pool>
     <Elements>
       <li>Fire</li>
@@ -1893,7 +1852,6 @@
   <EffectDef>
     <ID>ShutterHex</ID>
     <Label>破呪</Label>
-    <ItemName>破呪</ItemName>
     <Pool>0</Pool>
     <Elements>
       <li>Holy</li>
@@ -1938,7 +1896,6 @@
   <EffectDef>
     <ID>Shutter</ID>
     <Label>障壁</Label>
-    <ItemName>障壁</ItemName>
     <Pool>30</Pool>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
@@ -1981,7 +1938,6 @@
   <EffectDef>
     <ID>Tick</ID>
     <Label>遅効</Label>
-    <ItemName>遅効</ItemName>
     <Pool>60</Pool>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
@@ -2025,7 +1981,6 @@
     <ID>Charm</ID>
     <Class>Resanagia.Effect_Charm</Class>
     <Label>魅了</Label>
-    <ItemName>魅了</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -2118,7 +2073,6 @@
     <ID>Hallucination</ID>
     <Class>Resanagia.Effect_Hallucination</Class>
     <Label>幻覚</Label>
-    <ItemName>幻覚</ItemName>
     <Elements>
       <li>Magic</li>
       <li>Mental</li>

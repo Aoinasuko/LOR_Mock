@@ -6,7 +6,7 @@
 
 ## ビルドと導入
 
-[MOD 読み込みの基本](Modding.md)　｜　[サンプルの C#](../SampleMods/SunCharm/SunCharm.cs)　｜　[公開 API](../src/Engine/Modding/ModApi.cs)　｜　[本体が同じ仕組みを使う例](../src/Engine/Modding/CoreBehaviors.cs)
+[MOD 読み込みの基本](Modding.md)　｜　[サンプルの C#](../SampleMods/SunCharm/SunCharm.cs)　｜　[公開 API](../src/Engine/Modding/ModApi.cs)　｜　[松明の装備処理](../src/Components/Items/Item_Torch.cs)
 
 **DLL はゲームと同じ権限で動作する。** コードの出所と内容を確認し、信頼できる MOD だけを個別に許可する。配布された MOD に同梱された設定で自動的に許可されることはない。
 
@@ -31,9 +31,9 @@
 | 拡張点 | 定義・発火時点 |
 |---|---|
 | `GameMod` | 有効かつコード許可済みパックの Assemblies 直下のマネージド DLL から自動検出。クラスごとに 1 インスタンス |
-| `GameComponent` | [実行時のイベント](../src/Engine/Modding/ComponentSystem.cs)を処理する。`Components/li/Class` にDLLの型名を指定。`Events` に受け取る通知を宣言し、`Handle` に処理を書く |
+| `GameComponent` | [実行時のイベント](../src/Components/Events/GameComponent.cs)を処理する。`Components/li/Class` にDLLの型名を指定。`Events` に受け取る通知を宣言し、`Handle` に処理を書く |
 | `NpcJob_Behavior` | `NPCAIJobDef/JobClass` にDLLの型名を指定。手番ごとの処理と中断・完了の通知は[行動ツリー](XML/NPCAI.md)を参照 |
-| `Item_Behavior` | 単体の `ItemDef` の `Class`、または `Weapon` や `Armor` など組み込みコンポーネント内の `Handler`。定義からの作成後に `OnCreated`。装備変更が確定したら外した品すべてに `OnUnequipped`、次いで着けた品に `OnEquipped`。初期装備、防具立て、共有収納、欠損、武装解除、死亡による変更も対象。失敗や取消では通知しない |
+| [Item_Behavior](../src/Components/Items/Item_Behavior.cs) | 単体の [ItemDef](XML/Fields.md#itemdef) の `Class`、または `Weapon` や `Armor` など組み込みコンポーネント内の `Handler`。定義からの作成後に `OnCreated`。装備変更が確定したら外した品すべてに `OnUnequipped`、次いで着けた品に `OnEquipped`。初期装備、防具立て、共有収納、欠損、武装解除、死亡による変更も対象。失敗や取消では通知しない。[光源](XML/Equipment.md#光源)は `WearSlot.LightSource` を渡す。松明が燃え尽きたときも取り外しを通知する |
 | `Item_Usable` | [道具の例](../SampleMods/SunCharm/XML/ItemDef/Tool.xml)。組み込みの `Tool` では `Handler` に型名を指定。所有・支払い・使用条件の確認後、既定の使用動作を置き換える。戻り値 `UseResult` は `Cancel`（不成立）、`Keep`（再利用）、`Consume`（1 点消費）。消費は本体が処理する |
 | `Action_Behavior` | [行動の例](../SampleMods/SunCharm/XML/CommandDef/Action.xml)。`CommandDef/Class` に型名を指定。探索中の行動一覧で `Unavailable` を確認し、`Execute` が成功すると 1 行動分進む |
 | `Stock_Behavior` | 商品の `Quantity` を入荷前に調整。[店と入荷](XML/ShopDesign.md) |
@@ -81,8 +81,8 @@ var gift = ModApi.CreateItem(game, ModApi.ItemKey(id));
 
 | 設計と定義 | 通知 |
 |---|---|
-| [物語と旅支度](../src/Content/Scenarios/Scenarios.cs) | `OnJourneyStarted`、`OnScenarioCompleted` |
-| [攻撃](../src/Content/CombatRules/CombatExtensions.cs)・[矢と塗布](../src/Content/FixedFormulas/FixedFormulas.cs) | `OnStrikeResolved`、`OnWeaponCoated`、`OnArrowCoated`、`OnArrowHit` |
+| [物語と旅支度](../src/Features/Scenarios/Scenarios.cs) | `OnJourneyStarted`、`OnScenarioCompleted` |
+| [攻撃](../src/Features/Combat/CombatExtensions.cs)・[矢と塗布](../src/Features/Spells/FixedFormulas.cs) | `OnStrikeResolved`、`OnWeaponCoated`、`OnArrowCoated`、`OnArrowHit` |
 | [取引と依頼、司法、家族、王統](../src/Engine/Modding/SocietyExtensions.cs) | `OnTrade`、`OnInformationBought`、`OnErrandChanged`、`OnJustice`、`OnBondChanged`、`OnMarriage`、`OnBirth`、`OnAccession` |
 
 画面表示・候補評価・条件判定は同じターンに何度も呼ばれる。品物の消費や経験の加算、文章の記録は行動が確定するメソッドで行う。

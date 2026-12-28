@@ -1,7 +1,7 @@
 <Language>
-  <Text key="Ground.Inside">店に入ってから商品を取ろう。</Text>
+  <Text key="Ground.Mark">[*]選択・解除 {0}件</Text>
   <Text key="Ground.Items">{0}の品物</Text>
-  <Text key="Ground.Help">方角を選んで拾う・採取。足元は 5 か .。同じ品が複数なら個数を指定。空欄で全部。</Text>
+  <Text key="Ground.Help">足元の品を拾う・採取する。[*]で複数選び、[Enter]で順に拾う。個数は空欄で全部。</Text>
   <Text key="Ground.TakeAmount">{1}　拾う個数  1～{0}（空欄で全部）</Text>
   <Text key="Ground.DropAmount">{1}　置く個数  1～{0}（空欄で全部）</Text>
   <Text key="Ground.TakeBundles">{1}　拾う束数  1～{0}（空欄で全部）</Text>

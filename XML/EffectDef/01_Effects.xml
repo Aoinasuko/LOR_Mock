@@ -4,7 +4,6 @@
     <ID>Mana</ID>
     <Pool>0</Pool>
     <Label>魔力回復</Label>
-    <ItemName>魔力回復</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -47,7 +46,6 @@
     <ID>Ward</ID>
     <Pool>0</Pool>
     <Label>守護</Label>
-    <ItemName>守護</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -90,7 +88,6 @@
     <ID>Food</ID>
     <Pool>0</Pool>
     <Label>滋養</Label>
-    <ItemName>滋養</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -133,7 +130,6 @@
     <ID>Fire</ID>
     <Pool>0</Pool>
     <Label>火炎</Label>
-    <ItemName>火炎</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -182,7 +178,6 @@
     <ID>Frost</ID>
     <Pool>0</Pool>
     <Label>冷気</Label>
-    <ItemName>冷気</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -225,7 +220,6 @@
     <ID>Shock</ID>
     <Pool>0</Pool>
     <Label>電撃</Label>
-    <ItemName>電撃</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -311,7 +305,6 @@
     <ID>Ignite</ID>
     <Pool>0</Pool>
     <Label>炎上</Label>
-    <ItemName>炎上</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -354,7 +347,6 @@
     <ID>Blast</ID>
     <Pool>0</Pool>
     <Label>爆発</Label>
-    <ItemName>爆発</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -397,7 +389,6 @@
     <ID>Drowsy</ID>
     <Pool>0</Pool>
     <Label>眠気</Label>
-    <ItemName>眠気</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>1</Risk>
@@ -612,7 +603,6 @@
     <ID>Shelter</ID>
     <Pool>0</Pool>
     <Label>乾燥</Label>
-    <ItemName>乾燥</ItemName>
     <Element>Cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -655,7 +645,6 @@
     <ID>Scorch</ID>
     <Pool>0</Pool>
     <Label>焼損</Label>
-    <ItemName>焼損</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -698,7 +687,6 @@
     <ID>BurnPaper</ID>
     <Pool>0</Pool>
     <Label>焚書</Label>
-    <ItemName>焚書</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -784,7 +772,6 @@
     <ID>Choke</ID>
     <Pool>0</Pool>
     <Label>窒息</Label>
-    <ItemName>窒息</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -827,7 +814,6 @@
     <ID>Soak</ID>
     <Pool>0</Pool>
     <Label>水濡れ</Label>
-    <ItemName>水濡れ</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -870,7 +856,6 @@
     <ID>Taint</ID>
     <Pool>0</Pool>
     <Label>汚染</Label>
-    <ItemName>汚染</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -913,7 +898,6 @@
     <ID>Frostbite</ID>
     <Pool>0</Pool>
     <Label>凍傷</Label>
-    <ItemName>凍傷</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -956,7 +940,6 @@
     <ID>Conduct</ID>
     <Pool>0</Pool>
     <Label>通電</Label>
-    <ItemName>通電</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1042,7 +1025,6 @@
     <ID>Stun</ID>
     <Pool>0</Pool>
     <Label>感電</Label>
-    <ItemName>感電</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1085,7 +1067,6 @@
     <ID>SlowPoison</ID>
     <Pool>0</Pool>
     <Label>遅効毒</Label>
-    <ItemName>遅効毒</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1171,7 +1152,6 @@
     <ID>HolyBurn</ID>
     <Pool>0</Pool>
     <Label>聖痕</Label>
-    <ItemName>聖痕</ItemName>
     <Element>Holy</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1214,7 +1194,6 @@
     <ID>Cut</ID>
     <Pool>0</Pool>
     <Label>裂傷</Label>
-    <ItemName>裂傷</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1257,7 +1236,6 @@
     <ID>Drain</ID>
     <Pool>0</Pool>
     <Label>魔力吸収</Label>
-    <ItemName>魔力吸収</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -1300,7 +1278,6 @@
     <ID>Quake</ID>
     <Pool>0</Pool>
     <Label>地響き</Label>
-    <ItemName>地響き</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1343,7 +1320,6 @@
     <ID>Vampire</ID>
     <Pool>0</Pool>
     <Label>吸血</Label>
-    <ItemName>吸血</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -1386,7 +1362,6 @@
     <ID>SoulBurn</ID>
     <Pool>0</Pool>
     <Label>魂消耗</Label>
-    <ItemName>魂消耗</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>5</Risk>
@@ -1429,7 +1404,6 @@
     <ID>Douse</ID>
     <Pool>0</Pool>
     <Label>消火</Label>
-    <ItemName>消火</ItemName>
     <Element>Cold</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1472,7 +1446,6 @@
     <ID>Pillar</ID>
     <Pool>0</Pool>
     <Label>火柱</Label>
-    <ItemName>火柱</ItemName>
     <Element>Fire</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -1730,7 +1703,6 @@
     <ID>Spring</ID>
     <Pool>0</Pool>
     <Label>癒泉</Label>
-    <ItemName>癒泉</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1859,7 +1831,6 @@
     <ID>Blink</ID>
     <Pool>0</Pool>
     <Label>瞬歩</Label>
-    <ItemName>瞬歩</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -1988,7 +1959,6 @@
     <ID>Reel</ID>
     <Pool>0</Pool>
     <Label>牽引</Label>
-    <ItemName>牽引</ItemName>
     <Element>Magic</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2074,7 +2044,6 @@
     <ID>Scatter</ID>
     <Pool>0</Pool>
     <Label>散開</Label>
-    <ItemName>散開</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2246,7 +2215,6 @@
     <ID>Ambush</ID>
     <Pool>0</Pool>
     <Label>影渡り</Label>
-    <ItemName>影渡り</ItemName>
     <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -2289,7 +2257,6 @@
     <ID>Chain</ID>
     <Pool>0</Pool>
     <Label>連鎖雷</Label>
-    <ItemName>連鎖雷</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>4</Risk>
@@ -2418,7 +2385,6 @@
     <ID>Thunder</ID>
     <Pool>0</Pool>
     <Label>雷鳴</Label>
-    <ItemName>雷鳴</ItemName>
     <Element>Lightning</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2547,7 +2513,6 @@
     <ID>Avalanche</ID>
     <Pool>0</Pool>
     <Label>落石</Label>
-    <ItemName>落石</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -2590,7 +2555,6 @@
     <ID>Caltrops</ID>
     <Pool>0</Pool>
     <Label>撒き菱</Label>
-    <ItemName>撒き菱</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2633,7 +2597,6 @@
     <ID>Aftershock</ID>
     <Pool>0</Pool>
     <Label>余震</Label>
-    <ItemName>余震</ItemName>
     <Element>Physical</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -2676,7 +2639,6 @@
     <ID>Lure</ID>
     <Pool>0</Pool>
     <Label>誘い火</Label>
-    <ItemName>誘い火</ItemName>
     <Element>Chaos</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -2719,7 +2681,6 @@
     <ID>Ripen</ID>
     <Pool>0</Pool>
     <Label>豊穣</Label>
-    <ItemName>豊穣</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -2762,7 +2723,6 @@
     <ID>Blight</ID>
     <Pool>0</Pool>
     <Label>凶作</Label>
-    <ItemName>凶作</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -2891,7 +2851,6 @@
     <ID>Thaw</ID>
     <Pool>0</Pool>
     <Label>雪解け</Label>
-    <ItemName>雪解け</ItemName>
     <Element>Fire</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -3020,7 +2979,6 @@
     <ID>Feast</ID>
     <Pool>0</Pool>
     <Label>宴</Label>
-    <ItemName>宴</ItemName>
     <Element>Holy</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -3063,7 +3021,6 @@
     <ID>Famine</ID>
     <Pool>0</Pool>
     <Label>飢餓</Label>
-    <ItemName>飢餓</ItemName>
     <Element>Poison</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -3106,7 +3063,6 @@
     <ID>FloodLungs</ID>
     <Pool>0</Pool>
     <Label>溺水</Label>
-    <ItemName>溺水</ItemName>
     <Element>Cold</Element>
     <Harmful>true</Harmful>
     <Risk>3</Risk>
@@ -3149,7 +3105,6 @@
     <ID>Foresight</ID>
     <Pool>0</Pool>
     <Label>透視</Label>
-    <ItemName>透視</ItemName>
     <Element>Mental</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>
@@ -3278,7 +3233,6 @@
     <ID>Silence</ID>
     <Pool>0</Pool>
     <Label>沈黙</Label>
-    <ItemName>沈黙</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -3321,7 +3275,6 @@
     <ID>Confuse</ID>
     <Pool>0</Pool>
     <Label>混乱</Label>
-    <ItemName>混乱</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -3364,7 +3317,6 @@
     <ID>Veil</ID>
     <Pool>0</Pool>
     <Label>暗幕</Label>
-    <ItemName>暗幕</ItemName>
     <Element>Mental</Element>
     <Harmful>true</Harmful>
     <Risk>2</Risk>
@@ -3407,7 +3359,6 @@
     <ID>Echo</ID>
     <Pool>0</Pool>
     <Label>反響</Label>
-    <ItemName>反響</ItemName>
     <Element>Magic</Element>
     <Harmful>false</Harmful>
     <Risk>1</Risk>

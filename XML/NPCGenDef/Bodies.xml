@@ -8,7 +8,7 @@
         <ID>BeastLimb</ID>
         <Class>BeastLimb</Class>
         <Side>Front</Side>
-        <Attack>0</Attack>
+        <AttackDiceBonus>0</AttackDiceBonus>
         <Wings>true</Wings>
         <Method>Wing</Method>
       </li>
@@ -22,7 +22,7 @@
         <ID>BeastLimb</ID>
         <Class>BeastLimb</Class>
         <Side>Front</Side>
-        <Attack>2</Attack>
+        <AttackDiceBonus>2</AttackDiceBonus>
         <Method>Sickle</Method>
       </li>
     </Components>
@@ -35,7 +35,7 @@
         <ID>BeastLimb</ID>
         <Class>BeastLimb</Class>
         <Side>Front</Side>
-        <Attack>2</Attack>
+        <AttackDiceBonus>2</AttackDiceBonus>
         <Method>Pincer</Method>
       </li>
     </Components>
@@ -48,7 +48,7 @@
         <ID>BeastLimb</ID>
         <Class>BeastLimb</Class>
         <Side>Front</Side>
-        <Attack>0</Attack>
+        <AttackDiceBonus>0</AttackDiceBonus>
         <Method>Punch</Method>
       </li>
     </Components>
@@ -61,7 +61,7 @@
         <ID>BeastLimb</ID>
         <Class>BeastLimb</Class>
         <Side>Front</Side>
-        <Attack>0</Attack>
+        <AttackDiceBonus>0</AttackDiceBonus>
         <Method>Whip</Method>
       </li>
     </Components>

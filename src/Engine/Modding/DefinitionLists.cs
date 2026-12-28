@@ -32,13 +32,6 @@ internal static class DefinitionLists
         return left + ":" + Value(row,second);
     }
 
-    static string Part(XElement row)
-    {
-        if (row.Element("Choices") is not { } choices) return Pair(row, "ID", "Count");
-        if (row.Elements().Count() != 2) throw row.Error(Loc.Text("Runtime.DefinitionLists.Part.01"));
-        return string.Join('|', Entries(choices).Select(Token)) + ":" + Value(row,"Count");
-    }
-
     static string Command(XElement row)
     {
         UniqueFields(row);
@@ -98,17 +91,14 @@ internal static class DefinitionLists
             ("Creature", "Affinity") => Join(x => Pair(x,"ElementID","Value","Element")),
             ("Creature", "Traits") => Refs("Trait"),
             ("Creature" or "Job", "MixedRaces") => Join(x => Pair(x,"RaceID","Chance","Race")),
-            ("Creature" or "Job", "Proficiencies") => Join(x => Technique(x, "Level") + ":" + Value(x,"Level")),
             ("CreatureMutation","FormMethods") => Refs("AttackMethod"),
             ("CreatureMutation","Wards") => Refs("Element"),
             ("CreatureMutation","Skills") or ("Effects","HitEffects" or "UseEffects" or "BreathEffects") => Join(x => Technique(x)),
             ("Structure","Guards") => Refs("Creature"),
             ("Job","Races") or ("Ecology","Partners") or ("Dynasty","Species") => Refs("Race"),
-            ("AttackSet","Methods") => Join(x => Pair(x,"MethodID","Weight","AttackMethod")),
             ("Biome","Covers") => Join(x => Pair(x,"Terrain","Chance")),
             ("DepthBand","Bands") => Join(x => Value(x,"Weight") + ":" + Value(x,"Min") + "-" + Value(x,"Max")),
-            ("Food" or "Ingredient", "Nutrients") => Join(x => Pair(x,"Stat","Value")),
-            ("BuildingPlan" or "Workbench" or "Recipe","Parts") => Join(Part),
+            ("Food" or "Ingredient", "Nutrients") => Join(x => QualifiedSkill(x.Element("SkillID") ?? throw x.Error("SkillID")) + ":" + Value(x, "Value")),
             ("Item" or "Armor" or "Weapon","Materials") => Join(Material),
             ("Floors" or "GeneratorCommand","Commands") => Join(Command, "; "),
             ("UniqueTool","PowerSources") => Join(Source),
@@ -117,15 +107,15 @@ internal static class DefinitionLists
             ("FoodSource","Names") when (string?)owner.Element("Type") == "Fish" => Join(x => Value(x,"Label"),"|"),
             ("FoodSource","Names") or ("CreatureMutation","Forms" or "Hides") or ("StructureVariant","Names")
                 or ("Faith","Names") or ("Names","Prefixes") or ("TechniqueStyle","Endings") => Join(PlainText,"|"),
-            ("ArmorCoverage","Regions") or ("BuildingPlan","Groups" or "Teachers") or
-            ("CookingRecipe","Types") or ("Creature","StatOffsets") or
+            ("ArmorCoverage","Regions") or ("BuildingPlan","Groups") or
+            ("CookingRecipe","Types") or
             ("Effect","Sources") or ("ExposurePath","Triggers") or ("Faith","Likes" or "Items") or
-            ("FurniturePlacement","Items" or "Rooms") or ("Job","Colors" or "Stats") or
+            ("FurniturePlacement","Items" or "Rooms") or ("Job","Colors") or
             ("Law","Contraband") or ("LiquidSource","Effects") or ("LootTable","Thresholds") or
             ("Material","Tags") or ("Pack","Clans") or ("Plant","Seasons") or
             ("Plant" or "Pond" or "ResourceDeposit" or "Structure" or "Landmark","Biomes") or
-            ("Recipe","Teachers") or ("RequestBoard","Distances") or
-            ("TechniqueStyle","EquipmentItems") or ("UseRule","Targets" or "Uses") or ("Workbench","Shops") => Join(Token),
+            ("RequestBoard","Distances") or
+            ("TechniqueStyle","EquipmentItems") or ("UseRule","Targets" or "Uses") => Join(Token),
             ("ModSettings",_) when field.HasElements && field.Elements().All(e => e.Name == "li" && !e.HasElements) => Join(Token),
             _ => null
         };

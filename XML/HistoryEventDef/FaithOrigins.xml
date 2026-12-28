@@ -1,1511 +1,1212 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <HistoryEventDef>
+  <HistoryEventDef AbstractID="FaithOrigin">
+    <Components>
+      <li>
+        <ID>RelicOrigin</ID>
+        <Class>RelicOrigin</Class>
+        <Category>Faith</Category>
+      </li>
+    </Components>
+  </HistoryEventDef>
+  <HistoryEventDef AbstractID="FaithOriginStrife" Parents="FaithOrigin">
+    <Components>
+      <li>
+        <ID>RelicOrigin</ID>
+        <Faith>Strife</Faith>
+      </li>
+    </Components>
+  </HistoryEventDef>
+  <HistoryEventDef AbstractID="FaithOriginMagic" Parents="FaithOrigin">
+    <Components>
+      <li>
+        <ID>RelicOrigin</ID>
+        <Faith>Magic</Faith>
+      </li>
+    </Components>
+  </HistoryEventDef>
+  <HistoryEventDef AbstractID="FaithOriginSkill" Parents="FaithOrigin">
+    <Components>
+      <li>
+        <ID>RelicOrigin</ID>
+        <Faith>Skill</Faith>
+      </li>
+    </Components>
+  </HistoryEventDef>
+  <HistoryEventDef AbstractID="FaithOriginHarvest" Parents="FaithOrigin">
+    <Components>
+      <li>
+        <ID>RelicOrigin</ID>
+        <Faith>Harvest</Faith>
+      </li>
+    </Components>
+  </HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon01</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}を祀る坂道の百段目で、これを運んだ巡礼の足跡がふっつり途切れている。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon02</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の祭壇にこれを置くと、焼け落ちたはずの鐘楼から鐘の音がした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon03</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の祭りで迷った子がこれを抱いていた。名乗った母親は三年前に死んだ人だった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon04</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に願をかけた石工は、神殿の礎にこれと自分の乳歯を納めた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon05</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の巡礼宿では、路銀の尽きた客がこれを預けると、誰でも一晩泊まれた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon06</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の巫女は神託を一度だけ書き損じた。削り残した一行にこの品の名がある。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon07</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>大水の朝、{god}の社から流れ着いた箱には、これと濡れていない子猫がいた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon08</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神官が七つの偽物を並べたところ、盲目の灯守だけが香りで本物を選んだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon09</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の祭列の最後尾には空の輿があった。坂を下りきると中にこれがあった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon10</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>行方知れずの船乗りを待つ家族は、毎晩これを窓辺に置いて{god}へ灯を捧げた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon11</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の聖堂に住む白鳩が、巣の中でこれを卵のように温めていた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon12</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に仕えた写字生が余白に描いたいたずら絵に、この品を抱えて逃げる本人がいる。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon13</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の縁日でこれを当てた老人は、毎年同じくじを引けるよう一本だけ木を植えた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon14</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神像が握っていたこの品を外すと、掌から砂浜の小さな貝がこぼれた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon15</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>双子の神官がこれの所有を争い、{god}の前で日向と日陰を境に持ち主を決めた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon16</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>雪に閉ざされた{god}の庵で、春まで火を絶やさなかった少年への褒美だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon17</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に帰郷を願った旅人は、故郷の井戸からこれを釣り上げて旅の終わりを知った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon18</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神殿を移す折、これを積んだ荷車だけが古い参道に轍を残した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon19</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に仕える老犬が、息を引き取る前に掘り返した最後の宝だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon20</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>婚礼の日、{god}の前で花嫁がこれを掲げると、遠くの山が二人の誓いを繰り返した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon21</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に捧げる合唱で、声を失った歌い手はこれを膝に置いて拍を取った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon22</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>疫病の村を訪ねた{god}の僧が、村に残った最後の墓掘りにこれを託した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon23</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}への奉納品を売り払った盗人は、翌朝これで宿代を支払われたという。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon24</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>夕暮れに{god}の祠の影が一番長く伸びる日、その先を掘った姉妹がこれを見つけた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon25</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の聖泉から水を汲む者は、先にこれを水面へ映すのが習わしだった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon26</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神官に化けた狐が、正体を見抜いた娘に口止めの礼としてこれを渡した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon27</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に奉仕する渡し守は、名も知らぬ死者の舟賃としてこれを受け取った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon28</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>月のない晩、{god}の祭壇からこれを盗み出した者の影だけが石畳に取り残された。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon29</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の祈祷所でこれを包んだ布は、代々の子供たちのおくるみに仕立て直された。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon30</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>火事で聖堂を失った{god}の信徒は、再建の費用が集まるまでこれを質に入れた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon31</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}を祀る島では、潮が引く一刻の間にだけこれを陸へ運ぶことが許された。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon32</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>初めて文字を覚えた孤児が、これの包み紙に{god}への礼状を綴った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon33</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>王の葬列が通り過ぎるまで、{god}の小さな祠でこれが王冠の代わりを務めた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon34</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に沈黙を誓った修道士がただ一度声を出したのは、これを井戸に落とした時だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon35</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の信徒が残した遺言には、この品を、自分を初めて笑わせてくれた道化へ譲るとあった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon36</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の門前で雨宿りをした旅人たちは、これの由来を一人一行ずつ作って夜を明かした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon37</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>山中で道を失った一行は、この品を担ぐ者が夢に見た{god}の足跡をたどって生還した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon38</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の聖堂の屋根裏で、古い風見鶏の向く先からこれが見つかった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon39</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の祭壇に並べられた百の贈り物のうち、差出人が明かされなかったのはこれ一つだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon40</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>追放された{god}の神官は、国境を越えるとき故郷の土とこれだけを携えていた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon41</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の社の前でこれを拾った者は七歩歩くたびに振り向いた。背後に幼い足音がついてきたのだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon42</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神殿で百夜を徹した灯明の芯には、この品を結んでいた紐が使われた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon43</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>二つの村が一年交代でこれを迎え、受け渡しの日には{god}を讃える芝居を打った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon44</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の名を忘れた老人が、これに手を触れると幼い頃の祈りをすらすらと唱えた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon45</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の神官がこれを包む結び目を教えたのは、木の上で暮らす一匹の猿だけだった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon46</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>地震で祭壇が傾いた夜、これを抱いた{god}の神像だけは町のほうを向いていた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon47</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}に供えたこれを持ち帰る役は、祭りの朝に最初に生まれた子の親が務めた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon48</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>砂に埋もれた{god}の門を掘り出すと、この品まで続く裸足の足跡が現れた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon49</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>{god}の巡礼を終えた老夫婦は、足を悪くして家に残った友のためにこれを持ち帰った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOrigin">
     <ID>RelicOriginCommon50</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
         <Origin>冬至の朝、{god}の社でこれを授かった者は、その日から少しずつ影を取り戻した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife01</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の名に懸けた一騎打ちの賞品だ。両者が同時に倒れたので、審判が持ち帰った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife02</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>武器を失った殿軍はこれを旗印に踏みとどまり、夜明けまで{god}の軍歌を歌った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife03</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}を奉じる老将は、降伏を勧める矢文にこれの在りかを添え、敵将の心を動かした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife04</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の武闘祭で十人抜きを果たした片腕の拳士が、これを最初の対手に贈った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife05</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>籠城の七日目、{god}の軍僧は城壁の上でこれを賭け、敵の弓兵と的当てをした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife06</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の闘士がこれを手に入れた晩、勝利を告げる太鼓は敗者の数だけ鳴らされた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife07</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の戦車隊が谷を渡った折、最後の一台にこれと両軍の負傷者が乗せられた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife08</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>決闘に遅れた剣士がこれを{god}に捧げて詫びた。待ちくたびれた相手とは生涯の友になった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife09</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の陣幕で軍議のたびに敵の本陣を表した品。これを倒す役は新兵に譲られた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife10</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の祭壇で剣を折った傭兵は、最後の給金の代わりにこれを受け取って戦場を去った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife11</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>二つの騎士団がこれを巡って争った末、{god}の前で互いの盾に相手の紋章を描いた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife12</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}を信奉する斥候が敵陣から持ち帰った。報告書には「犬は寝ていた」とだけある。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife13</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>城門を破った巨人が挑戦の証にこれを置いた。{god}の神官は子供用の木剣を送り返した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife14</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の競技場で名を上げた奴隷が、この品と引き換えにかつての仲間を買い戻した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife15</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}に初陣の無事を願った母親が、帰還した息子に戦利品の数を聞かずこれを渡した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife16</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の戦士が負けるたびに結んだ赤い紐が、ついにはこの品を覆い尽くした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife17</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>敵の旗手と味方の槍兵が雪崩の下でこれを見つけ、{god}に誓って助け合い生還した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife18</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の闘技場の地下で、出番を待つ剣闘士たちがこれを回し持ち、故郷の名を告げ合った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife19</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>遠征のたび、{god}の軍旗を守る兵はこれを兜に入れて橋の強さを占った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginStrife">
     <ID>RelicOriginStrife20</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Strife</Faith>
         <Origin>{god}の神前試合で負けを認めた最初の竜が、勝者の小さな手にこれを載せた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic01</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の魔術師が百年に一度だけ開く扉をくぐり、一息のうちにこれを持ち帰った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic02</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の書庫では、これを探す呪文だけが本の外へ逃げて廊下をさまよっている。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic03</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の弟子が初めて召喚陣を描いた夜、現れたのは師匠の寝間着とこの品だった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic04</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の神殿で文字を凍らせる術が試された。春になるとこの品の名から先に溶けた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic05</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>鏡の向こうで暮らす{god}の信徒が、左右の区別を教わった礼にこれを寄越した。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic06</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の星読みが星座を一つ消し、その空白にこれを隠すための座標を書いた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic07</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の導師が夢を瓶に詰めたとき、どうしても口を通らずに残ったのがこの品だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic08</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の秘術で昨夜をやり直した者は、二度目の朝にだけこれを覚えていた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic09</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の術師たちが最も短い呪文を競った。これを浮かせた優勝者は一度まばたきをしただけだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic10</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>魔力を使い果たした{god}の見習いが、この品に宿るかすかな熱で最後の灯をともした。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic11</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の祭壇で封を解いた手紙に、まだ生まれていない術師からこの品の返却依頼があった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic12</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>ある{god}の司書はこれの真名を知り、口にせぬよう舌に忘却の術をかけた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic13</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の塔で使い魔の相続争いが起きた。これを継いだのは一番字のうまい鴉だった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic14</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>月食の一刻だけ重力を逆にした{god}の術師は、天井に積もった塵の中からこれを拾った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic15</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の魔法学校で開かれた最後の授業は、この品に施された封印を一人一つ解くことだった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic16</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>火の精霊と氷の精霊を同時に招いた{god}の巫女は、二人のあいだでこれを冷ました。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic17</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}に祈った人形師は、命を得た最初の木偶から「これは誰の夢か」と尋ねられた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic18</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>七人の魔女がこの品にまつわる記憶を一つずつ分け、{god}の月夜にだけ集まって語った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic19</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}の塔を包む結界が一瞬だけ消えた。外から投げ込まれたのはこの品だった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginMagic">
     <ID>RelicOriginMagic20</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Magic</Faith>
         <Origin>{god}を信じる魔術師は百の言葉でこれを鑑定し、最後に「母のものだ」と付け加えた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill01</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の神官は師匠の仕掛けた七重の錠を針一本で開け、最後の鍵の代わりにこれを見つけた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill02</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>二人の商人が{god}の市でこれを朝から値切った。日暮れには互いに店ごと交換していた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill03</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}を祀る木彫師はこれを寸分違わず彫り上げたが、自分の手の震えで本物を見分けた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill04</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>罠師が{god}に捧げた難問だ。これを取るには、床板を鳴らして番人を起こす必要があった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill05</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>耳の聞こえない調律師が{god}の鐘を直した。指先で音を確かめた職人への謝礼がこれだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill06</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の見習いがこの品を忍ばせた隠し戸は、師匠さえ見つけられず、工房ごと売りに出された。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill07</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}を信じる使節が両国の通訳にこれを渡した。たった一語の訳し直しで戦は避けられた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill08</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>目方の合わない天秤を直した{god}の細工師が、左右の皿の重さをそろえるために使った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill09</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の祭りの綱渡りで、これを頭に載せた芸人が半ばで一礼し、客席の全員を黙らせた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill10</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の信徒が素手で暴いた落とし穴の底で、ばねを押さえていたのがこの品だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill11</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の門前で値を尋ねた旅人は、三日間の問答の末に店主からこれと暖簾を譲られた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill12</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の職人競べでは、これを包む紙を一度も破らずに中身を当てた仕立屋が勝った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill13</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>夜盗が{god}にこれを奉納した翌朝、宝物庫の警備を任された。最初の仕事は自分の抜け道を塞ぐことだった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill14</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の宮大工は釘を使わずにこの品を納める箱を組んだ。蓋を開けると箱は板に戻った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill15</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>市で言葉の通じない二人が、{god}の印を砂に描き、指折り数えてこの品の値を決めた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill16</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}に仕える曲芸師は、舞台で投げたこれを客席の少年が受け止めた日に弟子を取った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill17</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>百の偽印を見破った鑑定人が、一つだけ読めない刻印の礼にこれを{god}へ捧げた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill18</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の交渉人が交わした契約には、この品を貸す間だけ相手の悪口を言わぬという一条がある。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill19</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>{god}の織り手は、これを隠した場所までの道順を花模様に織り込み、娘に持たせた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginSkill">
     <ID>RelicOriginSkill20</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Skill</Faith>
         <Origin>古い金庫を開けた{god}の鍵師は、これを依頼人に返したあと、元の錠に自分の名を彫った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest01</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>飢えた村で{god}に最後の種を捧げた農夫が、翌朝かかしに抱かせていたのがこの品だ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest02</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の祭りの大鍋をかき回した子供が、百人分の粥の底からこれをすくい上げた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest03</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の名を唱えて網を引いた漁師の話では、魚たちはこれを囲んで輪になっていた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest04</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}に初穂を供えた村では、この品を一晩納屋に置いてから翌年の種籾を選んだ。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest05</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>百年に一度花をつける果樹の根元で、{god}の庭師がこれと小さな木の匙を掘り当てた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest06</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}を祀る牧場の乳牛が、この品を積んだ荷車にだけ毎朝ついてきた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest07</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>干ばつの年、{god}の巫女がこれを地面に置いた場所から蟹がはい出し、井戸の場所を教えた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest08</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の茸狩りの朝、籠いっぱいに集めた茸を分けていくと、底にこの品が残った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest09</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の水車小屋で暮らした粉ひきは、ひと袋の麦を挽く間にこれを巡る歌を歌い切った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest10</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>春の市で{god}の養蜂家がこれを手に入れた。巣箱から飛び出した蜂の群れが代金を蜜で払った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest11</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の葡萄園で最後の一房を摘んだ者は、冬のあいだこれを預かる権利を得た。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest12</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の畑を荒らす猪を追った姉弟が、森の奥の古い塩場でこれを拾った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest13</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の豊年祭で一番大きな南瓜を割ると、種に埋もれたこの品が転がり出た。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest14</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>凍った湖で{god}に祈り続けた釣り人は、春の最初の一投でこれを釣った。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest15</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の神殿へパンを焼く一家は、朝一番に膨らんだ生地のそばへこれを置いた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest16</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>刈り入れを終えた{god}の信徒が、鎌を置いてこれを手渡すと、隣村との水争いが終わった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest17</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の薬草園で種を選り分けていた老婆が、名もない草を育てた礼にこれを授かった。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest18</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}に捧げる酒の最初の一滴をこれに垂らした蔵では、冬でも仕込み桶から歌が聞こえた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest19</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の神田を耕した老馬が引退する日、村人は花輪と一緒にこれを鞍に載せた。</Origin>
       </li>
     </Components>
   </HistoryEventDef>
-  <HistoryEventDef>
+  <HistoryEventDef Parents="FaithOriginHarvest">
     <ID>RelicOriginHarvest20</ID>
     <Components>
       <li>
         <ID>RelicOrigin</ID>
-        <Class>RelicOrigin</Class>
-        <Category>Faith</Category>
-        <Faith>Harvest</Faith>
         <Origin>{god}の果樹園に住む小鳥が、孵った雛の数だけこの品のそばに赤い実を並べた。</Origin>
       </li>
     </Components>

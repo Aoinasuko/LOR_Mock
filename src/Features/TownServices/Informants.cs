@@ -1,0 +1,132 @@
+namespace Resanagia;
+
+public partial class Actor
+{
+    public bool Informant;
+    public List<FieldNote> FieldNotes = [];
+
+}
+
+public sealed record FieldNote(string Topic, string Title, string Text);
+internal enum Intelligence { Hearsay, Investigation, Lesson }
+
+public static partial class Society
+{
+    // Prefer the entrance of an enclosed tavern or the keeper of an open stall.
+    internal static void SeatInformant(Game g, Site town)
+    {
+        var host = g.Actors.Find(a => a.SiteId == town.Id && a.Facility == Facility.Tavern && a.Role == Role.Merchant);
+        if (host == null || g.Actors.Any(a => a.SiteId == town.Id && a.Informant)) return;
+        int z = host.HomeZ;
+        (int X, int Y) door = host.Shop is { DoorX: >= 0 } shop ? (shop.DoorX, shop.DoorY) : (host.HomeX, host.HomeY);
+        int dx = host.HomeX - door.X, dy = host.HomeY - door.Y;
+        var spot = g.Cells(town, z).Where(c => c.Tile is { Terrain: Terrain.Floor, ShelfId: 0 } &&
+            Markets.SamePlot(g, host, c.Tile) && (c.Tile.Stall ? Markets.StallSpace(g, c.X, c.Y, z, c.Tile) :
+                Construction.At(g, c.X, c.Y, z) == null))
+            .Select(c => (x: c.X, y: c.Y))
+            .OrderBy(c => (Util_Grid.Chebyshev(c.x, c.y, door.X, door.Y),
+                Math.Abs(c.x - host.HomeX - dy) + Math.Abs(c.y - host.HomeY + dx)))
+            .FirstOrDefault(c => g.Occupant(c.x, c.y, z) == null && g.Player.Distance(c.x, c.y, z) > 0);
+        if (spot == default) return;
+        uint state = g.State;
+        try
+        {
+            g.State = WorldGen.Sample(g.Seed, town.Id, 721) | 1u;
+            var a = Person(g, town, spot.x, spot.y, Role.Resident, Facility.Tavern, z);
+            a.Informant = true;
+            a.Color = 0xffc862;
+            a.Background = Loc.Text("Runtime.Informants.SeatInformant.01");
+        }
+        finally { g.State = state; }
+    }
+
+    static bool Broker(Game g, Actor a, int price) =>
+        g.Player.Alive && a.Informant && a.Facility == Facility.Tavern && !a.Detained && CanSpeak(g, a)
+        && (g.Player.Gold >= price || Fail(g, Loc.T("Log.Informants.Broker.01", price)));
+
+    internal static bool Appraise(Game g, Actor a, Item i)
+    {
+        if (!Broker(g, a, SocialServices.Appraisal) || (!g.Player.Bag.Contains(i) && !Equipped(g.Player).Contains(i)) ||
+            !PlantKnowledge.NeedsAppraisal(g, i) || Markets.Unpaid(i)) return false;
+        g.Player.Gold -= SocialServices.Appraisal;
+        a.Gold += SocialServices.Appraisal;
+        if (!Reveal(g, i)) return false;
+        if (ModHooks.Active) ModHooks.Information(g, a, "Appraisal", SocialServices.Appraisal);
+        return true;
+    }
+
+    internal static int Fee(Intelligence offer) => offer switch
+    {
+        Intelligence.Hearsay => SocialServices.Hearsay,
+        Intelligence.Investigation => SocialServices.Investigation,
+        _ => SocialServices.Lesson
+    };
+
+    internal static bool BuyInformation(Game g, Actor a, Intelligence offer)
+    {
+        var p = g.Player;
+        int price = Fee(offer);
+        if (!Broker(g, a, price)) return false;
+
+        if (offer == Intelligence.Lesson)
+        {
+            var note = TeachTip(g);
+            if (note == null) return Fail(g, Loc.T("Log.Informants.BuyInformation.01"));
+            PlantKnowledge.Record(p, note with { Text = note.Text + Loc.T("Runtime.Informants.BuyInformation.01", a.DisplayName(g), g.Site(a.SiteId)?.Name) });
+            g.Log(Loc.T("Log.Informants.BuyInformation.02", note.Title));
+        }
+        else
+        {
+            bool cheap = offer == Intelligence.Hearsay;
+            var pool = g.Rumors.Where(r => !r.IsDragon && !r.Obsolete && r.Level < (cheap ? 1 : 3)).ToArray();
+            if (pool.Length == 0) return Fail(g, Loc.T("Log.Informants.BuyInformation.03"));
+            var rumor = g.Pick(pool);
+            rumor.Level = cheap ? 1 : rumor.Level == 2 || g.Roll(100) >= 100 - SocialServices.Certainty ? 3 : 2;
+            if (!rumor.Sources.Contains(a.Id)) rumor.Sources.Add(a.Id);
+            string quality = rumor.Level switch { 1 => Loc.Text("Runtime.Informants.BuyInformation.02"), 2 => Loc.Text("Runtime.Informants.BuyInformation.03"), _ => Loc.Text("Runtime.Informants.BuyInformation.04") };
+            g.Log(Loc.T("Log.Informants.BuyInformation.04", quality, rumor.DisplayName(g)));
+            g.Log(RumorText(g, rumor));
+        }
+        p.Gold -= price;
+        a.Gold += price;
+        if (ModHooks.Active) ModHooks.Information(g, a, offer.ToString(), price);
+        return true;
+    }
+
+    static FieldNote? TeachTip(Game g)
+    {
+        var p = g.Player;
+        // Pick a subject first so the large wild flora collection doesn't crowd out recipes.
+        var lessons = new List<Func<FieldNote>>();
+        var seen = p.FieldNotes.Select(n => n.Topic).ToHashSet();
+        var plants = g.Plants.Where(b => !seen.Contains(b.Id)).ToArray();
+        if (plants.Length != 0) lessons.Add(() =>
+        {
+            var plant = g.Pick(plants);
+            return PlantKnowledge.Note(plant);
+        });
+        var food = Cooking.Current(g).Where(r => !p.KnownRecipes.Contains(r.Id)).ToArray();
+        if (food.Length != 0) lessons.Add(() =>
+        {
+            var r = g.Pick(food);
+            p.KnownRecipes.Add(r.Id);
+            var d = Cooking.Definition(r);
+            return new(r.Id, Loc.Text("Runtime.Informants.TeachTip.01") + d.Name, Loc.T("Runtime.Informants.TeachTip.02", r.Year, r.Place, Cooking.Ingredients(d)));
+        });
+        foreach (var kind in new[] { Kind.Potion, Kind.Book })
+        {
+            var plans = Discipline.Plans(g, kind).Where(r => !Smithing.Knows(p, r)).DistinctBy(r => r.Lesson).ToArray();
+            if (plans.Length == 0) continue;
+            lessons.Add(() =>
+            {
+                var plan = g.Pick(plans);
+                p.Blueprints.Add(plan.Lesson);
+                string name = plan.Binding ? Loc.Text("Runtime.Informants.TeachTip.03") + Loc.Label(plan.Spell) : Loc.Text("Runtime.Informants.TeachTip.04") + plan.Name;
+                string costs = string.Join(" ＋ ", plan.Costs.Select(c => $"{c.Part.Name} × {c.Amount}"));
+                return new(plan.Lesson, name, Loc.T("Runtime.Informants.TeachTip.05", plan.Bench.Name, plan.Name, costs) +
+                    (plan.Binding ? Loc.Text("Runtime.Informants.TeachTip.06") : ""));
+            });
+        }
+        return lessons.Count == 0 ? null : g.Pick(lessons)();
+    }
+}

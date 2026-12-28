@@ -1,0 +1,51 @@
+namespace Resanagia;
+
+internal sealed partial class Adventure
+{
+    static string[] PlantPageNames() => [Ui("Overview"), Ui("Effects"), ArcText("Ecology")];
+
+    string PlantPages(Plant plant, string notes = "")
+    {
+        var facts = PlantFacts.For(plant, P);
+        string info = ArcLines(facts.Habitat, facts.Cultivation, notes);
+        if (!facts.Effects)
+            return ArcLines(info, Loc.T("Flora.UnknownEffect"), facts.Habit);
+
+        // Use a preview only: browsing a field guide must not allocate item IDs,
+        // roll effects or teach the reader the plant's propagation strategy.
+        var food = Flora.Harvest(g, plant, preview: true);
+        string cooked = plant.Effect == Essence.Poison && !plant.Detox ? Loc.T("Text.Flora.Describe.07") : "";
+        string effects = ArcLines(PlantContacts(plant), Loc.T("ItemPage.Eat"), FoodEffects(food),
+            cooked.Length == 0 ? "" : ArcText("Cooked"), cooked);
+        if (!facts.Ecology) return ArcLines(info, facts.Habit) + "\f" + effects;
+        return string.Join('\f', info, effects, ArcLines(ArcText("Spread"), facts.Habit,
+            ArcText("Cultivation"), facts.Cultivation));
+    }
+
+    string PlantContacts(Plant plant)
+    {
+        if (!PlantKnowledge.KnowsEffect(P, plant)) return "";
+        var lines = new List<string>();
+        if (plant.OnUse) lines.Add(Loc.T("Tend.Use") + "\n" + Flora.Amount(plant.Effect, plant.Power));
+        string last = "";
+        foreach (var d in plant.Reactions)
+        {
+            string via = Loc.Label(d.Method.ToString());
+            string heading = d.When switch
+            {
+                Trigger.Inhaled => ArcText("Inhale", via),
+                Trigger.Wound => ArcText("Wound", via),
+                Trigger.Heat => ArcText("Hot", via),
+                Trigger.Wet => ArcText("Wet", via),
+                Trigger.Internal when d.Method == Delivery.Sap => ArcText("Wound", via),
+                Trigger.Internal => ArcText("Internal", via),
+                _ when Exposure.Air(d.Method) => ArcText("TouchAir", via),
+                _ => ArcText("Handle")
+            };
+            if (last != heading) lines.Add(heading);
+            last = heading;
+            lines.Add(ReactionText(d));
+        }
+        return string.Join('\n', lines);
+    }
+}

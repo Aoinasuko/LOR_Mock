@@ -8,7 +8,7 @@
   <Text key="Battle.Evade">You dodged {0}’s attack.</Text>
   <Text key="Battle.Dodged">{0} dodged your attack.</Text>
   <Text key="Battle.Evaded">{1} dodged {0}’s attack.</Text>
-  <Text key="Battle.Repeat">{0} ×{1}</Text>
+  <Text key="Battle.Repeat">{0}(x{1})</Text>
   <Text key="Battle.Dizzy">{0} staggered.</Text>
   <Text key="Battle.Follow">{0} followed the blow!</Text>
   <Text key="Battle.FireArrow">You shot a fire arrow at {0}.</Text>
@@ -31,9 +31,8 @@
   <Text key="Battle.Mist">{0} released a cloud of {1}.</Text>
   <Text key="Battle.Ate">You ate {0}.</Text>
   <Text key="Battle.Exposed">Exposed to {1} from {0}.</Text>
-  <Text key="Battle.Base">Base power {0}</Text>
   <Text key="Battle.Form"> ({0})</Text>
-  <Text key="Battle.NaturalPower">{0}  {1}  base {2}×{3}%  rate {4}%</Text>
+  <Text key="Battle.NaturalRoll">{0}  {1}  ({2})×{3}%  rate {4}%</Text>
   <Text key="Battle.Part.Core">Core</Text>
   <Text key="Battle.Part.Head">Head</Text>
   <Text key="Battle.Part.Eyes">Eyes</Text>

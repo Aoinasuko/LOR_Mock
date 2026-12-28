@@ -6,6 +6,5 @@
   <Text key="Infusion.Empty">No eligible item.</Text>
   <Text key="Infusion.Effect">Enhance +1 (up to +{0})</Text>
   <Text key="Infusion.Hint">Gear, potions, wands or tools    Max +{0}</Text>
-  <Text key="Infusion.Preview">Enhancement  +{0} → +{1} (up to +{2})
-Only one item in the stack will be enhanced.</Text>
+  <Text key="Infusion.Preview">Enhancement    +{0} → +{1} (max +{2})</Text>
 </Language>

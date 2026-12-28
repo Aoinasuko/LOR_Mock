@@ -39,15 +39,13 @@ internal sealed partial class Adventure
     [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     static extern short VkKeyScanW(char ch);
 
-    static Keys RetirementKey
+    static Keys CharacterKey(char ch, Keys fallback)
     {
-        get
-        {
-            int key = VkKeyScanW('@');
-            if (key == -1) return Keys.Shift | Keys.D2;
-            return (Keys)((key & 0xff) | ((key & 0x700) << 8));
-        }
+        int key = VkKeyScanW(ch);
+        return key == -1 ? fallback : (Keys)((key & 0xff) | ((key & 0x700) << 8));
     }
+
+    static Keys RetirementKey => CharacterKey('@', Keys.Shift | Keys.D2);
 
     internal bool IsSignature(Keys keys) => pausePoint == PausePoint.Signature && keys == RetirementKey;
 

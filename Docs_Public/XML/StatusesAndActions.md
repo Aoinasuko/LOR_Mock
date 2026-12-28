@@ -27,12 +27,34 @@
 | Blind | Longest | 残り時間と新しい持続時間の長い方を取る |
 | Wet | Extend | 残り時間に加算し、MaxTurns で止める |
 | Miasma | PerElement | 異なる属性の瘴気を個別に扱う。同じ属性の感染中は重複しない |
+| Poison | Extend | 毒量を加算。行動ごとに残量に応じたダメージを受け、毒量が1減る |
+| Paralysis | Longest | 麻痺で行動が止まる |
+| Sleep | Longest | 効能による睡眠。疲れが回復しても持続し、攻撃などで目を覚ます |
+| Petrification | Longest | 石化で行動と出血が止まる |
+| Hallucination | Longest | 幻覚で周囲の見え方が変わる。持続は強度の2倍 |
 
 `Replace` は上書き。持続時間は `BaseTurns + 強度 × PowerRate ÷ PowerDivisor` の整数部を 1 以上、`MaxTurns` 以下に収める。省略時の基礎値は 0、倍率と除数は 1。
+
+`Clock` は通常 `Turn`（世界の1ターン）で、`Action` なら本人の行動終了時に進む。`Wet`・`Blind`・`Miasma` は専用の処理で経過するため省略する。`ImmunityEffect` で無効化判定に使う [効能ID](../../XML/EffectDef) を指定する。`BlocksActions` が有効な間は行動できない。休息や疲労で自然に眠った時間は `Sleep` の残り時間に含めない。
+
+毒の `OnsetTurns` は遅効毒の発症までのターン数。`PoisonDamage` は減少前の毒量を `PowerDivisor` で割り、端数を切り上げてダメージを与える。最も早く受けた毒から消費し、`StatusContext.SourceID` でその発生元を取得できる。`Sim.Detox(game, actor, power)` で発症中の毒、神経毒、遅効毒の順に減らす。
 
 `Components` は `Priority` の小さい順、同値なら記述順に実行する。`Messages` は開始・終了のログ、`ElementScale` は属性ダメージの倍率、`MiasmaDamage` と `MiasmaSpread` は瘴気のダメージと伝播を担当する。
 
 DLL では `StatusComponent` を継承し、完全修飾名を `Class` に指定する。`OnApplied`、`OnTimeElapsed`、`OnExpired`、`ModifyDamage` を必要に応じて実装する。残り時間の延長時は `OnApplied` を呼ばない。途中解除でも `OnExpired` が発生する。`ModApi.Statuses` で ID を列挙し、`ApplyStatus`、`StatusTurns`、`ClearStatus` で操作する。
+
+## 持ち物の分類
+
+[品物](../../XML/ItemDef)の `CategoryID` で指定した [ItemCategoryDef](../../XML/ItemCategoryDef) の `Label` が基本情報に入る。表示は「それは槍に分類される。」の形。未鑑定でも分類は分かる。子にラベルがなければ親を順に探し、どこにもなければ品物の種類名を使う。[英語の分類名](../../XML/Language/English/XML/ItemCategoryDef.xml) は同じIDに `name` を指定する。
+
+| 品物 | 分類のID | 表示 |
+| --- | --- | --- |
+| ランス | `WeaponSpear` | 槍 |
+| 金貨 | `Gold` | 通貨 |
+| 松明・ランタン | `Torch` の親 `LightSource`、または `LightSource` | 光源 |
+| 包帯・ロープ・つるはし | `Tool` | ツール |
+| 金床・調薬台 | `CraftStation` | 制作施設 |
+| 祭壇・稽古人形 | `Furniture` | 家具 |
 
 ## 戦利品
 

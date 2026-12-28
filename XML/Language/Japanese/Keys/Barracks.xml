@@ -1,0 +1,12 @@
+<Language>
+  <Text key="Barracks.Bounties">賞金首</Text>
+  <Text key="Barracks.Service">賞金首の死体と引き換えに賞金を支払う。</Text>
+  <Text key="Barracks.Notice">Lv{0}　賞金　{1} G
+居場所　不明
+期限　{2}</Text>
+  <Text key="Barracks.Missing">死体を持っていない。</Text>
+  <Text key="Barracks.HandOver">死体を引き渡す</Text>
+  <Text key="Barracks.Empty">今は賞金首がいない。</Text>
+  <Text key="Barracks.Unavailable">この賞金は受け取れない。</Text>
+  <Text key="Barracks.Paid">{0}の死体を引き渡し、賞金{1} Gを受け取った。</Text>
+</Language>

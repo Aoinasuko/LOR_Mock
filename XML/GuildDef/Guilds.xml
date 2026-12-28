@@ -6,7 +6,6 @@
     <Service>Training</Service>
     <Chance>72</Chance>
     <Fee>12</Fee>
-    <Turns>720</Turns>
   </GuildDef>
   <GuildDef>
     <ID>Mages</ID>

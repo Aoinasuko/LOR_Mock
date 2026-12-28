@@ -28,9 +28,8 @@
   <TerrainDef>
     <ID>Tree</ID>
     <Layer>Object</Layer>
-    <Glyph>Y</Glyph>
+    <Glyph>♣</Glyph>
     <Variants>
-      <li>♣</li>
       <li>♠</li>
     </Variants>
     <UnderlyingID>Grass</UnderlyingID>

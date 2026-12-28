@@ -41,3 +41,13 @@
 - 全行にIDを持つ一覧は同じIDを差分更新し、新しいIDを末尾に加える。部品の順序も保たれる。重複IDは読み込みエラーになる。
 - 親から受け継ぐ部品だけを消すときは、削除するIDと `<Remove/>` を指定する。たとえば親にある `Preservation` を外す子には `<Components><li><ID>Preservation</ID><Remove/></li></Components>` と書く。
 - IDがない行を含む一覧は子の指定で全体を置き換える。空にする場合は `<Components/>` のように空要素を明示する。必須項目は継承後にも必要になる。
+
+## 本体の親を使う
+
+| 型 | `Parents` の例 | 受け継ぐ値 |
+| --- | --- | --- |
+| [RaceDef](../../XML/RaceDef/Races.xml) | `NonPlayableRace` | プレイ対象外、HP・MP倍率100 |
+| [SkillDef](../../XML/SkillDef/Statuses.xml) | `Status`、`FixedStatus` | 能力の区分。`FixedStatus` では `NoGrouth` も有効 |
+| [HistoryEventDef](../../XML/HistoryEventDef/AncientToolOrigins.xml) | `AncientToolOriginGoldUrn` | `RelicOrigin` 部品の分類と道具のID。子で同じ部品IDに `Origin` を記す |
+
+親の定義は `AbstractID`、個々の定義は `ID` で指定する。既存の来歴に変更を加えるときは、親への変更がすべての子に反映される点に注意する。

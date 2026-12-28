@@ -83,6 +83,9 @@
   <Text key="ArcPage.Origin">[Discovery]</Text>
   <Text key="ArcPage.Parent">[Earlier research]&#10;Year {0}  Derived from {1}</Text>
   <Text key="ArcPage.SkillConditions">[Requirements]</Text>
-  <Text key="ArcPage.TheftOutcome">[On success]&#10;The stolen item goes in your pack.&#10;[When spotted]&#10;Affinity drops by 30 for the owner and 15 for witnesses.&#10;Town guards will pursue you.</Text>
+  <Text key="ArcPage.TheftOutcome">[Success]
+Obtain stolen goods.
+[If seen]
+The owner and witnesses lose trust. Guards give chase.</Text>
   <Text key="ArcPage.ScrollHeal">Restore {0} overall HP and heal each body part by {1}.</Text>
 </Language>

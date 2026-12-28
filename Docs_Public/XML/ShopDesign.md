@@ -13,7 +13,7 @@
 | `Smith` | `Smith` | 武器、防具、矢、技能書、加工材料、作業台 | 樹冠の鍛冶屋も `Smith` |
 | `Tavern` | `Tavern` | 食料、薬、調理用品、調味料 | 幹の中の酒場も `Tavern` |
 
-- [StructurePartsDef](../../XML/StructurePartsDef/Display.xml) の `Facility` が施設の記号、色、出現条件を持つ。店主の生まれる上記4施設には、それぞれ `Default` が `true` の店を1つ置く。宿には店主が生まれないため、寝袋は雑貨店で扱う。
+- [StructurePartsDef](../../XML/StructurePartsDef/Display.xml) の `Facility` が集落案内で使う記号、色、出現条件を持つ。地図には通常の床や壁を表示し、施設の利用は担当者との会話で行う。店主の生まれる上記4施設には、それぞれ `Default` が `true` の店を1つ置く。宿には店主が生まれないため、寝袋は雑貨店で扱う。
 - [StructurePartsDef](../../XML/StructurePartsDef/FixBuild.xml) の `FixBuild` 内の `Stalls/li` や `Houses/li` に `<ShopID>Bakery</ShopID>` と書くと、その店の `FacilityID` が使われる。`Kind` と `ShopID` は同時に指定できない。`Kind` だけならその施設の通常店になる。
 - 塔上の魔術師には `WizardTower` が `true` の魔法店を割り当てる。該当店は1件まで。指定がなければ通常の魔法店を使う。
 - 店舗の在庫、棚、店主、次の入荷日は個別に保存する。`Shopfront.DefinitionId` は店種、`Item.ShopId` は支払い先の店主の個体番号を表す。別の街に同種の店があっても会計は独立している。
@@ -89,4 +89,4 @@ MODの `XML/ShopDef/Bakeries.xml` に置く例。本体の `MarketBase` に雑�
 
 [山守の斧](../../SampleMods/RangerTools/XML/Patches/ShopDef.xml)は鍛冶屋 `Smith` に1本追加する。[川開きの祭り](../../SampleMods/RiverFair/XML/Patches/ShopDef.xml)は500年以降の街の酒場 `Tavern` に釣り餌を3点追加する。パッチは継承展開前に処理するため、雑貨店の共通在庫に商品を加える場合は `<AbstractID>GeneralStoreBase</AbstractID>` を指定する。
 
-[通常の入荷処理](../../src/Society/Markets.cs)の最後に、DLLの `OnDelivery` を呼び、商品棚へ並べる。売れ残った通常入荷品だけを交換する。買い取った品、手元にある未払い品、店主の私物、備え付けの作業台はそのまま。隊商による売買やギルドの注文は別々に処理する。
+[通常の入荷処理](../../src/Features/Trade/Markets.cs)の最後に、DLLの `OnDelivery` を呼び、商品棚へ並べる。売れ残った通常入荷品だけを交換する。買い取った品、手元にある未払い品、店主の私物、備え付けの作業台はそのまま。隊商による売買やギルドの注文は別々に処理する。

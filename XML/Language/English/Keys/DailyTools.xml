@@ -1,11 +1,10 @@
 <Language>
-  <Text key="Daily.Lantern">You light the lantern. {0} turns of light remain.</Text>
   <Text key="Daily.Uses">{0} uses left</Text>
   <Text key="Daily.Unneeded">You have no need for it now.</Text>
   <Text key="Daily.Wet">You need dry ground.</Text>
-  <Text key="Daily.NoLamp">No identified lantern needs oil.</Text>
+  <Text key="Daily.NoLamp">No lantern to refill.</Text>
   <Text key="Daily.Refuel">You refill your lantern.</Text>
-  <Text key="Daily.Surface">Use this on dry ground at the surface.</Text>
+  <Text key="Daily.Surface">You need dry ground on the surface.</Text>
   <Text key="Daily.NoTown">You know of no other settlement.</Text>
   <Text key="Daily.Bearing">{0} lies {1}.</Text>
   <Text key="Daily.NoView">Look from high ground (height 6+) or a tower in daylight.</Text>
@@ -16,7 +15,7 @@
   <Text key="Daily.NoWear">No matching gear needs repair.</Text>
   <Text key="Daily.Repaired">You mend {0}. Durability {1}.</Text>
   <Text key="Daily.Ring">The bell rings out.</Text>
-  <Text key="Daily.NoFish">Find a fishing spot first.</Text>
+  <Text key="Daily.NoFish">You cannot fish here.</Text>
   <Text key="Daily.Full">No room for bait.</Text>
   <Text key="Daily.Bait">You catch {0} pieces of bait.</Text>
   <Text key="Daily.Treat">You bandage your {0}.</Text>
@@ -29,7 +28,7 @@
   <Text key="Daily.ChartKnown">Everything in sight is on your map.</Text>
   <Text key="Daily.Anchor">You need solid footing and a working hand.</Text>
   <Text key="Daily.NoHole">No adjacent pit or cliff.</Text>
-  <Text key="Daily.ChooseHole">Choose a descent.</Text>
+  <Text key="Daily.ChooseHole">Which hole will you descend into?</Text>
   <Text key="Daily.TooDeep">The rope falls short.</Text>
   <Text key="Daily.NoLanding">There is no clear, dry landing.</Text>
   <Text key="Daily.Descent">You descend by rope to {0}.</Text>

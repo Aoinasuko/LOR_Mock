@@ -1,5 +1,4 @@
 <Language>
-  <Text key="Daily.Lantern">ランタンを灯した。あと{0}ターンは明るい。</Text>
   <Text key="Daily.Uses">残り{0}回</Text>
   <Text key="Daily.Unneeded">今は必要ない。</Text>
   <Text key="Daily.Splash">{0}の水をかぶった。</Text>
@@ -9,9 +8,9 @@
   <Text key="Daily.Air">{0}から息を吸った。</Text>
   <Text key="Daily.ChartKnown">見渡す限り、地図にある土地ばかりだ。</Text>
   <Text key="Daily.Wet">ここでは濡れてしまう。</Text>
-  <Text key="Daily.NoLamp">油を足せるランタンがない。鑑定を済ませよう。</Text>
+  <Text key="Daily.NoLamp">油を足せるランタンがない。</Text>
   <Text key="Daily.Refuel">ランタンに油を足した。</Text>
-  <Text key="Daily.Surface">地上の乾いた場所で使おう。</Text>
+  <Text key="Daily.Surface">地上の乾いた場所が必要だ。</Text>
   <Text key="Daily.NoTown">まだ他の集落を知らない。</Text>
   <Text key="Daily.Bearing">ここから{0}までは{1}だ。</Text>
   <Text key="Daily.NoView">昼間に標高6以上の高台か塔の上から見渡そう。</Text>
@@ -22,14 +21,14 @@
   <Text key="Daily.NoWear">手入れできる装備がない。</Text>
   <Text key="Daily.Repaired">{0}を手入れした。耐久が{1}に戻った。</Text>
   <Text key="Daily.Ring">鈴の音が辺りに響いた。</Text>
-  <Text key="Daily.NoFish">釣りのできる水辺で使おう。</Text>
+  <Text key="Daily.NoFish">ここでは釣れない。</Text>
   <Text key="Daily.Full">釣り餌を持ちきれない。</Text>
   <Text key="Daily.Bait">釣り餌を{0}個すくった。</Text>
   <Text key="Daily.Treat">{0}に包帯を巻いた。</Text>
   <Text key="Daily.Splint">{0}に添え木を当てた。</Text>
   <Text key="Daily.Anchor">乾いた足場と、使える手が要る。</Text>
   <Text key="Daily.NoHole">隣に穴も崖もない。</Text>
-  <Text key="Daily.ChooseHole">降りる穴を選ぼう。</Text>
+  <Text key="Daily.ChooseHole">どの穴に降りる？</Text>
   <Text key="Daily.TooDeep">ロープの先が底に届かない。</Text>
   <Text key="Daily.NoLanding">降り立てる場所がない。</Text>
   <Text key="Daily.Descent">ロープを伝い、{0}へ降りた。</Text>

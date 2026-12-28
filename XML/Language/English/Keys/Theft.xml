@@ -3,7 +3,6 @@
   <Text key="Skills.Magic">= Magic =</Text>
   <Text key="Skills.Actions">= Skills =</Text>
   <Text key="Skills.NoSpell">No known spells</Text>
-  <Text key="Skills.Hint">[Tab] Magic / skills    Use [N] in the field to view all proficiencies</Text>
   <Text key="Theft.Name">Theft</Text>
   <Text key="Theft.Title">Theft Lv {0}</Text>
   <Text key="Theft.Items">Theft    /    {0}</Text>

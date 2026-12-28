@@ -5,7 +5,8 @@
   <Text key="Crown.Take">{0}を取り出した。</Text>
   <Text key="Crown.Begin">{0}を{1}に仕込んだ。</Text>
   <Text key="Crown.Rest">少し疲れがとれた。</Text>
-  <Text key="Crown.Practice">人形に一撃を打ち込んだ。</Text>
+  <Text key="Crown.Hit">あなたの攻撃は{0}に命中した。({1})</Text>
+  <Text key="Crown.ElementHit">{1}が{0}に命中した。({2})</Text>
   <Text key="Crown.Water">冷たい水を浴びた。</Text>
   <Text key="Crown.Drink">冷たい井戸水を飲んだ。</Text>
   <Text key="Crown.Well">井戸水を飲む  {0}</Text>
@@ -15,14 +16,12 @@
   <Text key="Crown.Complete">{0}ができている。</Text>
   <Text key="Crown.Empty">使える材料がない。</Text>
   <Text key="Crown.Ready">{0}を取り出す</Text>
-  <Text key="Crown.Furniture">それは家具だ。</Text>
   <Text key="Crown.Action.Seat">腰掛ける</Text>
   <Text key="Crown.Action.Herb">露を飲む</Text>
   <Text key="Crown.Action.Bed">眠る</Text>
   <Text key="Crown.Action.Lamp">灯っている</Text>
   <Text key="Crown.Action.Scope">覗く</Text>
   <Text key="Crown.Action.Nectar">醸す</Text>
-  <Text key="Crown.Action.Dummy">打ち込む</Text>
   <Text key="Crown.Action.Chime">鳴らす</Text>
   <Text key="Crown.Action.Aging">干す</Text>
   <Text key="Crown.Action.Hearth">料理する</Text>

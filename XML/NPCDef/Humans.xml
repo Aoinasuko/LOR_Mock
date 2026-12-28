@@ -8,14 +8,6 @@
     <Diet>Omnivore</Diet>
     <Sex>Random</Sex>
     <BaseLevel>1</BaseLevel>
-    <StatOffsets>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-      <li>0</li>
-    </StatOffsets>
     <HistoryMagic>0</HistoryMagic>
     <HistorySkill>0</HistorySkill>
     <WeaponRate>100</WeaponRate>
@@ -40,13 +32,13 @@
       </li>
     </MixedRaces>
     <BodyID>Person</BodyID>
-    <HP>25</HP>
-    <MP>20</MP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
     <Weight>2</Weight>
-    <Gift>均整のとれた身体。初期資金 +25G</Gift>
-    <Proficiencies>
+    <Gift>人間　均整のとれた身体</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>2</Level>
@@ -63,27 +55,8 @@
         <SkillID>Sword</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcHuman</AttackSetID>
     <Glyph>@</Glyph>
   </NPCDef>
   <NPCDef Parents="TownRace">
@@ -101,14 +74,14 @@
       </li>
     </MixedRaces>
     <BodyID>Person</BodyID>
-    <HP>25</HP>
-    <MP>32</MP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
     <Weight>1</Weight>
     <LongEars>true</LongEars>
-    <Gift>基礎MP +12　冷気に強い</Gift>
-    <Proficiencies>
+    <Gift>魔法威力1　術の威力 +25%</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -125,27 +98,8 @@
         <SkillID>Reading</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcHuman</AttackSetID>
     <Glyph>@</Glyph>
   </NPCDef>
   <NPCDef Parents="TownRace">
@@ -163,13 +117,17 @@
       </li>
     </MixedRaces>
     <BodyID>Dwarf</BodyID>
-    <HP>25</HP>
-    <MP>20</MP>
-    <BaseAttack>9</BaseAttack>
-    <Defense>3</Defense>
     <Weight>1</Weight>
-    <Gift>基礎攻撃 +2　防御 +1　胴の基礎HP +15</Gift>
-    <Proficiencies>
+    <Gift>会心1　物理攻撃で時折会心の一撃</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
@@ -186,27 +144,8 @@
         <SkillID>Mining</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>9</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>10</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>10</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcHuman</AttackSetID>
     <Glyph>@</Glyph>
   </NPCDef>
   <NPCDef Parents="TownRace">
@@ -224,13 +163,13 @@
       </li>
     </MixedRaces>
     <BodyID>Person</BodyID>
-    <HP>25</HP>
-    <MP>28</MP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>3</Defense>
     <Weight>1</Weight>
-    <Gift>基礎MP +8　防御 +1</Gift>
-    <Proficiencies>
+    <Gift>毒無効</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -247,27 +186,8 @@
         <SkillID>Toolmaking</SkillID>
         <Level>4</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcHuman</AttackSetID>
     <Glyph>@</Glyph>
   </NPCDef>
   <NPCDef Parents="TownRace">
@@ -285,13 +205,13 @@
       </li>
     </MixedRaces>
     <BodyID>Hobbit</BodyID>
-    <HP>25</HP>
-    <MP>20</MP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>3</Defense>
     <Weight>1</Weight>
-    <Gift>素早い足。両脚の基礎HP +10　防御 +1</Gift>
-    <Proficiencies>
+    <Gift>睡眠無効</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>3</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -308,27 +228,8 @@
         <SkillID>Negotiation</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>64</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>28</Weight>
-      </li>
-      <li>
-        <MethodID>Headbutt</MethodID>
-        <PartID>Head</PartID>
-        <Power>8</Power>
-        <Weight>8</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcHuman</AttackSetID>
     <Glyph>@</Glyph>
   </NPCDef>
   <NPCDef Parents="TownRace">
@@ -342,15 +243,15 @@
       </li>
     </MixedRaces>
     <BodyID>Fairy</BodyID>
-    <HP>25</HP>
-    <MP>42</MP>
-    <BaseAttack>7</BaseAttack>
-    <Defense>2</Defense>
     <Weight>1</Weight>
     <LongEars>true</LongEars>
     <Flies>true</Flies>
-    <Gift>魔力 +3　1 kg以上の武器・防具は装備不可</Gift>
-    <Proficiencies>
+    <Gift>妖精　回避力 +30　1 kg以上の武器・防具は装備不可</Gift>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
       <li>
         <SkillID>Unarmed</SkillID>
         <Level>1</Level>
@@ -363,31 +264,8 @@
         <SkillID>Mace</SkillID>
         <Level>3</Level>
       </li>
-      <li>
-        <SkillID>Heal</SkillID>
-        <Level>3</Level>
-      </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>7</Power>
-        <Weight>40</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>8</Power>
-        <Weight>35</Weight>
-      </li>
-      <li>
-        <MethodID>Wing</MethodID>
-        <PartID>Wing</PartID>
-        <Power>6</Power>
-        <Weight>25</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcFairy</AttackSetID>
     <Glyph>@</Glyph>
     <HistoryMagic>2</HistoryMagic>
   </NPCDef>
@@ -398,13 +276,17 @@
     <Color>DB7652</Color>
     <BaseLevel>6</BaseLevel>
     <Wits>Human</Wits>
-    <HP>21</HP>
-    <MP>14</MP>
-    <BaseAttack>5</BaseAttack>
-    <Defense>2</Defense>
     <WeaponRate>100</WeaponRate>
     <EquipRate>100</EquipRate>
-    <Proficiencies>
+    <SkillOffsets>
+      <li>
+        <SkillID>DefenceValue</SkillID>
+        <Level>2</Level>
+      </li>
+      <li>
+        <SkillID>AttackDiceBonus</SkillID>
+        <Level>-2</Level>
+      </li>
       <li>
         <SkillID>Dagger</SkillID>
         <Level>5</Level>
@@ -417,21 +299,8 @@
         <SkillID>Unarmed</SkillID>
         <Level>3</Level>
       </li>
-    </Proficiencies>
-    <Attacks>
-      <li>
-        <MethodID>Punch</MethodID>
-        <PartID>Front</PartID>
-        <Power>5</Power>
-        <Weight>60</Weight>
-      </li>
-      <li>
-        <MethodID>Kick</MethodID>
-        <PartID>Rear</PartID>
-        <Power>6</Power>
-        <Weight>40</Weight>
-      </li>
-    </Attacks>
+    </SkillOffsets>
+    <AttackSetID>NpcBrigand</AttackSetID>
     <AITreeID>Standard</AITreeID>
   </NPCDef>
   <NPCDef Parents="Brigand">

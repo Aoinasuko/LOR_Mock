@@ -29,35 +29,6 @@ public abstract class DefinitionBehavior
     public virtual void Configure(XElement definition) { }
 }
 
-public abstract class TraitBase : DefinitionBehavior
-{
-    public virtual string? EquipRestriction(Actor owner, Item item) => null;
-    public virtual void OnTick(Game game, Actor owner) { }
-    public virtual void OnTrigger(Game game, Actor owner, TraitKind trigger, Actor recipient) { }
-}
-
-public abstract class Item_Behavior : DefinitionBehavior
-{
-    public virtual void OnCreated(Game game, Item item) { }
-    public virtual void OnCopied(Game game, Item item, int originalId) { }
-    public virtual void OnEquipped(Game game, Actor wearer, Item item, WearSlot slot) { }
-    public virtual void OnUnequipped(Game game, Actor wearer, Item item, WearSlot slot) { }
-}
-
-public enum UseResult { Cancel, Keep, Consume }
-
-public abstract class Item_Usable : Item_Behavior
-{
-    public abstract UseResult OnUse(Game game, Actor user, Item item);
-    public virtual int NpcScore(Game game, Actor user, Actor? foe, Item item) => 0;
-    public virtual UseResult OnNpcUse(Game game, Actor user, Actor? foe, Item item) => OnUse(game, user, item);
-}
-
-public abstract class Effect_Behavior : DefinitionBehavior
-{
-    public abstract void Apply(Game game, Actor target, int power, Actor? source, bool magic, int seed);
-}
-
 public static partial class ModApi
 {
     public const int Version = 2;

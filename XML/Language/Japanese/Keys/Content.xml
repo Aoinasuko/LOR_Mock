@@ -31,5 +31,6 @@
   <Text key="Settings.Restart">言語の変更は再起動後に反映。</Text>
   <Text key="Save.ContentOrder">冒険の MOD 構成が異なります。保存時 [{0}] 現在 [{1}]</Text>
   <Text key="Settings.TraitDetails">フィートの詳細説明を表示する</Text>
+  <Text key="Settings.CreatureBackgrounds">生物に背景色を付与する</Text>
   <Text key="Trait.Heavy">重すぎて装備できない。</Text>
 </Language>
